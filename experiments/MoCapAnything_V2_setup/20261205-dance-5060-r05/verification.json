@@ -1,0 +1,24 @@
+{
+  "request": {
+    "sample": "n2.mp4",
+    "requested_seconds": 3,
+    "sam2_layers": 8,
+    "target": "Jaguar",
+    "video_audio_decoded": true,
+    "preview": "dance_Jaguar.mp4"
+  },
+  "video": {
+    "width": 922,
+    "height": 360,
+    "avg_frame_rate": "15/1",
+    "duration": "3.000000",
+    "nb_read_frames": "45"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "duration": "2.995374"
+  },
+  "sha256": "ccaad41649e8afea068f03507239a2591ab7b35f72472e280fb664548146b026",
+  "local_written_at": "2026-12-05T15:26:46.0000000+08:00",
+  "tracked_rgba_frames": 90
+}

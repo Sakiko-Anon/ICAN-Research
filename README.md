@@ -11,7 +11,7 @@ ICAN 研究如何用实体骨骼代理驱动可编辑的三维角色动画，并
 | [DancingBox](dancingbox/EXPERIMENTS.md) | 单目部件 BBox 与 BBox 条件动作生成。已有官方样例和自录三段对照，独立参考和异常跳变仍待复核。 |
 | [UniMate](unimate/EXPERIMENTS.md) | 骨架预处理、动作补间及长序列扩展。已归档官方样例、农场资产、绵羊根高对照与长序列扩展。扩展实验最长 310 帧并完成 Blender 回读，仍观察到滑步和局部变速。 |
 | [Box2UniMate_A](experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/FINAL_REPORT.md) | 将 BBox 几何适配成 UniMate 条件。已有一条 371 帧长序列的 Dense、Sparse 与 Linear 对照。正式导出的固定骨长轨存在腕部代理误差，仍需独立腕肘基准。 |
-| [MoCapAnything V2](experiments/MoCapAnything_V2_setup/delivery/SETUP_REPORT.md) | 任意骨架动捕对照。已验证本机 CUDA 环境。12 月 5 日 13:17 的归档记载 RMBG 已下载完成，Zoo 冒烟暂停时尚无本轮导出回读证据。 |
+| [MoCapAnything V2](experiments/MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/REPORT_zh.md) | 任意骨架动捕对照。本机 CUDA 已跑通 Zoo、Obj 和 Wild 样例。Jaguar BVH 已在 Blender 回读，五栏预览恢复官方纹理。 |
 
 ## 从这里开始
 

@@ -1,0 +1,44 @@
+{
+  "run_id": "20261205-local-delivery-5060-r04",
+  "project": "MoCapAnything V2",
+  "baseline_id": "20261205-full-setup-5060-r03",
+  "task_id": "T-006",
+  "research_question_id": "RQ-006",
+  "execution": {
+    "status": "completed",
+    "code_revision": "c99fb22c2f6001958c73c197065322b98ca0b93b",
+    "device": "NVIDIA RTX 5060 Laptop GPU",
+    "environment": "WSL2 Python 3.10.22, Torch 2.9.0+cu128, Gradio 5.49.1, native Windows Blender 4.5.10",
+    "model_seed": 42
+  },
+  "acceptance": [
+    "Judge Jaguar diffuse texture against the official sample",
+    "Verify complete CLI Zoo, Obj and Wild technical path from the immediately prior run and corrected render",
+    "Launch loopback Gradio and verify a representative inference request with NPY/BVH/GLB download"
+  ],
+  "commands": [
+    "bash scripts/run_zoo.sh",
+    "bash scripts/start_demo.sh",
+    "python scripts/verify_web.py outputs/web"
+  ],
+  "timeline": {
+    "zoo_started_at": "2026-12-05T15:15:39+08:00",
+    "zoo_ended_at": "2026-12-05T15:17:44+08:00",
+    "web_ready_at": "2026-12-05T15:18:27+08:00",
+    "web_inference_completed_at": "2026-12-05T15:21:16+08:00"
+  },
+  "sample": {
+    "path": "demo/data/inputs/nbg_zoo/Jaguar#Jaguar-Run_y60.mp4",
+    "sha256": "5e3036291d4a57c2134af65acbdad75137112223f49e18aef6537e10a1f0a02a",
+    "input_frames": 34,
+    "input_fps": 30,
+    "preview_fps": 15,
+    "frame_step": 1
+  },
+  "output": "outputs/",
+  "feishu_sync": {
+    "title": "MoCapAnything V2 本机搭建与 Web Demo 验证",
+    "status": "运行完成",
+    "summary": "官方 Zoo、Obj、Wild 样例可推理导出。Jaguar BVH 可读，实纹理五栏视频和 Gradio NPY/BVH/GLB 下载包通过检查，研究验收待复核。"
+  }
+}

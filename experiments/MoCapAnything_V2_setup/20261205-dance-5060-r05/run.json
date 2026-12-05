@@ -1,0 +1,39 @@
+{
+  "run_id": "20261205-dance-5060-r05",
+  "project": "MoCapAnything V2",
+  "baseline_id": "20261205-local-delivery-5060-r04",
+  "task_id": "T-006",
+  "research_question_id": "RQ-006",
+  "execution": {
+    "status": "completed",
+    "code_revision": "c99fb22c2f6001958c73c197065322b98ca0b93b",
+    "worktree": "Official tracked code clean",
+    "device": "RTX 5060 Laptop GPU",
+    "environment": "WSL2 Python 3.10.22, PyTorch 2.9.0+cu128, Transformers 4.57.1, Gradio 5.49.1, imageio-FFmpeg 9.0.2"
+  },
+  "sources": {
+    "sample": "demo/data/inputs/dance/n2.mp4",
+    "seconds": 3,
+    "target": "Jaguar",
+    "sam2_revision": "b7320756a13354e7530a63935656d35b2f91a290",
+    "seed": "App uses upstream request behavior without a CLI seed override",
+    "standardized_fps": 30,
+    "sample_sha256": "00095922e6e1e4fabe4c4f71486ecbdfcb1b8cdc63c84e18e236277dda50d926",
+    "input_frames_used": 90
+  },
+  "acceptance": [
+    "Official Gradio Dance Anything request can standardize input and identify a person layer",
+    "Generated comparison MP4 has decodable video and audio"
+  ],
+  "command": "bash scripts/start_demo.sh and python ../20261205-local-delivery-5060-r04/scripts/verify_web.py outputs/dance --dance",
+  "timeline": {
+    "web_ready_at": "2026-12-05T15:23:37+08:00",
+    "video_written_at": "2026-12-05T15:26:46+08:00"
+  },
+  "output": "outputs/dance/dance_Jaguar.mp4",
+  "feishu_sync": {
+    "title": "Dance Anything SAM2 与带音轨成片复验",
+    "status": "运行完成",
+    "summary": "官方 n2.mp4 的 3 秒舞蹈样例检出 8 个 SAM2 图层并跟踪 90 帧。网页生成 Jaguar 成片，视频和 AAC 音轨完整解码通过。"
+  }
+}
