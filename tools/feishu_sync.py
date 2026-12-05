@@ -196,11 +196,12 @@ def lark(args, action, *flags):
     return payload["data"]
 
 
-def list_records(args):
+def list_records(args, names):
     records = {}
     offset = 0
+    projection = [arg for name in sorted(names) for arg in ("--field-id", name)]
     while True:
-        page = lark(args, "+record-list", "--limit", "200", "--offset", str(offset))
+        page = lark(args, "+record-list", "--limit", "200", "--offset", str(offset), *projection)
         fields = page["fields"]
         if "实验 ID" not in fields:
             raise SyncError("飞书实验表缺少实验 ID 字段")
@@ -250,11 +251,11 @@ def same_cell(name, current, desired):
 
 
 def synchronize(args, experiments):
-    records = list_records(args)
     schema = {field["name"] for field in lark(args, "+field-list")["fields"]}
     needed = {name for fields in experiments.values() for name, value in fields.items() if value}
     if needed - schema:
         raise SyncError("飞书实验表缺少字段：" + "、".join(sorted(needed - schema)))
+    records = list_records(args, needed)
     counts = {"新增": 0, "更新": 0, "无变化": 0}
     fill_only = {"实验名称", "模块", "代码版本", "源相对路径", "实验日期"}
     for experiment_id, fields in experiments.items():
@@ -269,12 +270,14 @@ def synchronize(args, experiments):
             operation = "无变化"
         elif not args.dry_run:
             selector = ["--record-id", record_id] if record_id else []
+            if not record_id and experiment_id in list_records(args, {"实验 ID"}):
+                raise SyncError(f"实验 {experiment_id} 刚由其他成员登记，请重新预览后同步")
             payload = changes.copy()
             for name, label in (("GitHub 实验报告", "查看报告"), ("实验产物索引", "查看产物索引")):
                 if name in payload:
                     payload[name] = f"[{label}]({payload[name]})"
             lark(args, "+record-upsert", *selector, "--json", json.dumps(payload, ensure_ascii=False))
-            if not record_id and experiment_id not in list_records(args):
+            if not record_id and experiment_id not in list_records(args, {"实验 ID"}):
                 raise SyncError(f"新增后未读到实验 {experiment_id}，请先查阅飞书再重试")
         counts[operation] += 1
         print(f"{operation} {experiment_id}" + (f"（{'、'.join(changes)}）" if changes else ""))
