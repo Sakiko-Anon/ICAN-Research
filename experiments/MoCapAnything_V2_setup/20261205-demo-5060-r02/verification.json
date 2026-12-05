@@ -1,0 +1,263 @@
+{
+  "expected": 5,
+  "verified_exports": 5,
+  "fully_verified": 0,
+  "samples": {
+    "Dog-2#DOG-SwimIdle_y30": {
+      "pose_shape": [
+        61,
+        150,
+        3
+      ],
+      "rotation_shape": [
+        61,
+        150,
+        6
+      ],
+      "bvh": {
+        "frames": 61,
+        "fps": 30.000300003000028,
+        "sha256": "d20300ed087fe1a9d5ae43d08004e8e3727203e31212bd000c8ea429c59c5cc0"
+      },
+      "videos": {
+        "input_panel": {
+          "frames": 61,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 522 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 266994
+        },
+        "skeleton_camera": {
+          "frames": 61,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 833 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 425397
+        },
+        "skeleton_side": {
+          "frames": 61,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 869 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 443496
+        },
+        "final": {
+          "frames": 61,
+          "width": 1200,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1200x400, 513 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 262452
+        }
+      },
+      "video_errors": {
+        "mesh_camera": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera: expected one *_rot6d_pred.mp4, got 0",
+        "mesh_side": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/side: expected one *_rot6d_pred.mp4, got 0"
+      }
+    },
+    "Eagle#Eagle-Landing_y15": {
+      "pose_shape": [
+        91,
+        150,
+        3
+      ],
+      "rotation_shape": [
+        91,
+        150,
+        6
+      ],
+      "bvh": {
+        "frames": 91,
+        "fps": 30.000300003000028,
+        "sha256": "cdbe1bd15c8f698ba3e6b1d420dcf051342cfce08f5921f8d707d6314f486f1b"
+      },
+      "videos": {
+        "input_panel": {
+          "frames": 91,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 425 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 324598
+        },
+        "skeleton_camera": {
+          "frames": 91,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 556 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 423716
+        },
+        "skeleton_side": {
+          "frames": 91,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 617 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 470076
+        },
+        "final": {
+          "frames": 91,
+          "width": 1200,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1200x400, 349 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 266805
+        }
+      },
+      "video_errors": {
+        "mesh_camera": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera: expected one *_rot6d_pred.mp4, got 0",
+        "mesh_side": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/side: expected one *_rot6d_pred.mp4, got 0"
+      }
+    },
+    "Hamster#Hamster-RollAttack_y60": {
+      "pose_shape": [
+        109,
+        150,
+        3
+      ],
+      "rotation_shape": [
+        109,
+        150,
+        6
+      ],
+      "bvh": {
+        "frames": 109,
+        "fps": 30.000300003000028,
+        "sha256": "8bf678ec619cc14bac5f1e701c58994180b61aa53f1abc7442ee59eac33aa369"
+      },
+      "videos": {
+        "input_panel": {
+          "frames": 109,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 1081 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 984206
+        },
+        "skeleton_camera": {
+          "frames": 109,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 855 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 779252
+        },
+        "skeleton_side": {
+          "frames": 109,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 672 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 613088
+        },
+        "final": {
+          "frames": 109,
+          "width": 1200,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1200x400, 485 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 443417
+        }
+      },
+      "video_errors": {
+        "mesh_camera": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera: expected one *_rot6d_pred.mp4, got 0",
+        "mesh_side": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/side: expected one *_rot6d_pred.mp4, got 0"
+      }
+    },
+    "Horse#HorseALL-FeetUp_y30": {
+      "pose_shape": [
+        139,
+        150,
+        3
+      ],
+      "rotation_shape": [
+        139,
+        150,
+        6
+      ],
+      "bvh": {
+        "frames": 139,
+        "fps": 30.000300003000028,
+        "sha256": "4ae9c7e52f41938d4e82dd6b36953bae40a2357f0c6d26fb21d5c2fd125cca3c"
+      },
+      "videos": {
+        "input_panel": {
+          "frames": 139,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 488 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 567801
+        },
+        "skeleton_camera": {
+          "frames": 139,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 806 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 936454
+        },
+        "skeleton_side": {
+          "frames": 139,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 831 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 965653
+        },
+        "final": {
+          "frames": 139,
+          "width": 1200,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1200x400, 397 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 463249
+        }
+      },
+      "video_errors": {
+        "mesh_camera": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera: expected one *_rot6d_pred.mp4, got 0",
+        "mesh_side": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/side: expected one *_rot6d_pred.mp4, got 0"
+      }
+    },
+    "Jaguar#Jaguar-Run_y60": {
+      "pose_shape": [
+        34,
+        150,
+        3
+      ],
+      "rotation_shape": [
+        34,
+        150,
+        6
+      ],
+      "bvh": {
+        "frames": 34,
+        "fps": 30.000300003000028,
+        "sha256": "7450f22e7e98a8b8a8a2726b34b96868a6346438d8b6a989bfbbad552f0f3638"
+      },
+      "videos": {
+        "input_panel": {
+          "frames": 34,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 634 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 180942
+        },
+        "skeleton_camera": {
+          "frames": 34,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 768 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 219011
+        },
+        "skeleton_side": {
+          "frames": 34,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 491 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 140393
+        },
+        "final": {
+          "frames": 34,
+          "width": 1200,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1200x400, 465 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 133209
+        }
+      },
+      "video_errors": {
+        "mesh_camera": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera: expected one *_rot6d_pred.mp4, got 0",
+        "mesh_side": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side: expected one *_rot6d_pred.mp4, got 0"
+      }
+    }
+  },
+  "errors": {}
+}

@@ -1,0 +1,46 @@
+{
+  "run_id": "20261205-zoo-smoke-5060-r01",
+  "project": "MoCapAnything V2",
+  "baseline_id": "MoCapAnything_V2_setup",
+  "task_id": "T-006",
+  "research_question_id": "RQ-006",
+  "handoff_task_id": "20261205-mocapanything-v2-setup",
+  "execution": {
+    "status": "partial",
+    "code_revision": "c99fb22c2f6001958c73c197065322b98ca0b93b",
+    "ican_revision": "7c63467df027811636d32a28e345350752e28877",
+    "worktree": "MoCapAnything V2 tracked code clean, existing .setup_work and setup_docs are untracked",
+    "environment": "WSL2 Ubuntu 22.04; mocapanything_v2 Python 3.10.22; PyTorch 2.9.0+cu128; Blender 4.0.2",
+    "device": "GeForce RTX 5060 Laptop GPU, 8151 MiB",
+    "seed": 42
+  },
+  "sources": {
+    "checkpoint_sha256": "f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f",
+    "dinov2_revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+    "rmbg_revision": "da1d078376e6691105a5530a374a010627fc60b5",
+    "demo_revision": "1a0a2db97229c797b0cd5964f4fb1b1436490aae",
+    "video": "demo/data/inputs/nbg_zoo/Jaguar#Jaguar-Run_y60.mp4",
+    "video_sha256": "5e3036291d4a57c2134af65acbdad75137112223f49e18aef6537e10a1f0a02a",
+    "input_frames": 34,
+    "input_fps": 30,
+    "frame_step": 1,
+    "configured_output_fps": 15
+  },
+  "acceptance": [
+    "CUDA checkpoint load and official CLI success",
+    "finite pose and rot6d NPY",
+    "BVH imported and action inspected in Blender",
+    "decoded two skeleton views, two mesh views and final composition"
+  ],
+  "timeline": {
+    "started_at": "2026-12-05T14:58:12+08:00",
+    "inference_completed_at": "2026-12-05T15:03:07+08:00"
+  },
+  "command": "wsl -- bash /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/scripts/run.sh zoo 'Jaguar#Jaguar-Run_y60.mp4'",
+  "output": "outputs/zoo",
+  "feishu_sync": {
+    "title": "Zoo 单样例 CUDA 推理与 BVH 回读",
+    "status": "运行受阻",
+    "summary": "Jaguar GPU 推理和 34 帧 BVH 回读均通过。WSL Blender 旧版网格渲染中止，随后使用 Windows Blender 复核。"
+  }
+}

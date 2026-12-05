@@ -1,0 +1,4 @@
+# Keep compatibility with the established PyTorch/Transformers 4.x environment.
+gradio==5.49.1
+huggingface-hub==0.36.0
+pygltflib==1.16.5

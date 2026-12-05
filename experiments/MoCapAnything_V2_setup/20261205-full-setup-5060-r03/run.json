@@ -1,0 +1,66 @@
+{
+  "run_id": "20261205-full-setup-5060-r03",
+  "project": "MoCapAnything V2",
+  "task_id": "T-006",
+  "research_question_id": "RQ-006",
+  "baseline_id": "20261205-demo-5060-r02",
+  "execution": {
+    "status": "completed_with_render_notes",
+    "code_revision": "c99fb22c2f6001958c73c197065322b98ca0b93b",
+    "worktree": "Pinned upstream tracked code clean; a temporary render script uses Windows-compatible basenames",
+    "environment": "WSL2 Ubuntu 22.04, Python 3.10.22, torch 2.9.0+cu128, native Blender 4.5.10",
+    "device": "NVIDIA RTX 5060 Laptop GPU",
+    "seed": 42
+  },
+  "sources": {
+    "demo_revision": "1a0a2db97229c797b0cd5964f4fb1b1436490aae",
+    "checkpoint_sha256": "f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f",
+    "input": "Official Zoo, Obj and Wild configurations, one sample per configuration",
+    "decoded_frame_step": 1,
+    "preview_fps": 15
+  },
+  "acceptance": [
+    "Render smoke yields five decoded panels and matching BVH/NPY frame counts",
+    "Official Zoo/Obj/Wild coverage with explicit skip/fail counts",
+    "Local web demo startup and representative request"
+  ],
+  "commands": [
+    "bash scripts/run_batch.sh zoo 'Jaguar#Jaguar-Run_y60.mp4'",
+    "bash scripts/run_remaining_smokes.sh"
+  ],
+  "samples": {
+    "zoo": {
+      "clip": "Jaguar#Jaguar-Run_y60.mp4",
+      "sha256": "5e3036291d4a57c2134af65acbdad75137112223f49e18aef6537e10a1f0a02a",
+      "input_frames": 34,
+      "input_fps": 30,
+      "started_at": "2026-12-05T15:07:30+08:00",
+      "ended_at": "2026-12-05T15:09:42+08:00",
+      "exit_code": 0
+    },
+    "obj": {
+      "clip": "97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30.mp4",
+      "sha256": "69eb2dfc7f73625349a8b310ee0501927eada0958b58ff94f473d9e565091626",
+      "input_frames": 52,
+      "input_fps": 30,
+      "started_at": "2026-12-05T15:09:45+08:00",
+      "ended_at": "2026-12-05T15:12:42+08:00",
+      "exit_code": 0
+    },
+    "wild": {
+      "clip": "Pirrana#Pirrana_Act1.mp4",
+      "sha256": "ea2a8f0ad3a167033441a42774745ebbc9a11a2282fc57760d3ec69b4bc2a20c",
+      "input_frames": 60,
+      "input_fps": 15,
+      "started_at": "2026-12-05T15:12:44+08:00",
+      "ended_at": "2026-12-05T15:15:37+08:00",
+      "exit_code": 0
+    }
+  },
+  "output": "outputs/",
+  "feishu_sync": {
+    "title": "Zoo、Obj、Wild 官方样例端到端验证",
+    "status": "运行完成",
+    "summary": "三条官方样例均通过 CUDA 推理、有限值 NPY、同帧数 BVH 和可解码的五栏视频校验。发现 Jaguar 相对贴图路径问题，继续复核真实纹理。"
+  }
+}

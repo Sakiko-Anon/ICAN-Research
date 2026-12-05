@@ -1,0 +1,39 @@
+{
+  "run_id": "20261205-demo-5060-r02",
+  "project": "MoCapAnything V2",
+  "baseline_id": "20261205-zoo-smoke-5060-r01",
+  "task_id": "T-006",
+  "research_question_id": "RQ-006",
+  "execution": {
+    "status": "partial",
+    "code_revision": "c99fb22c2f6001958c73c197065322b98ca0b93b",
+    "ican_revision": "7c63467df027811636d32a28e345350752e28877",
+    "worktree": "Pinned upstream tracked files clean",
+    "environment": "WSL2 Ubuntu 22.04, Python 3.10.22, torch 2.9.0+cu128, Windows Blender 4.5.10 over WSL interop",
+    "seed": 42,
+    "device": "RTX 5060 Laptop GPU"
+  },
+  "sources": {
+    "dataset": "kehong/MoCapAnythingV2-data-sample@1a0a2db97229c797b0cd5964f4fb1b1436490aae",
+    "weights_sha256": "f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f",
+    "input": "official demo_zoo, demo_obj and demo_wild configuration and clips",
+    "frame_step": 1,
+    "configured_preview_fps": 15
+  },
+  "acceptance": [
+    "Per-config success/skip/fail counts",
+    "Finite pose and rotation data and readable BVH",
+    "Decoded skeleton/mesh/comparison videos"
+  ],
+  "command": "wsl -- bash /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/scripts/run_batch.sh zoo",
+  "output": "outputs/zoo",
+  "timeline": {
+    "started_at": "2026-12-05T15:03:13+08:00",
+    "ended_at": "2026-12-05T15:07:23+08:00"
+  },
+  "feishu_sync": {
+    "title": "Zoo 批量推理与 Windows 渲染验证",
+    "status": "运行受阻",
+    "summary": "五条 Zoo 样例均由 CUDA 生成有效 NPY 和 BVH。Windows Blender 未生成网格视频，已定位为上游脚本对 Windows 路径分隔符的处理问题。"
+  }
+}
