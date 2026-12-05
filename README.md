@@ -24,7 +24,7 @@ python tools/feishu_sync.py --dry-run
 - [环境、依赖与快速预检](docs/environment.md)给出上游固定版本、安装入口和实验所需资料。仓库里的同步工具和本地预览只需要 Python 3.10+、Git，连接飞书时再准备 Lark CLI 与个人授权。
 - [实验总览](experiments/README.md)、[现有复跑规范](experiments/RUN_TEMPLATE.md)和[历史复跑入口](experiments/migration-20261203/README.md)提供实验 ID、报告、参数和产物位置。复跑前核对历史命令的绝对路径和输出目标。
 - [协作指南](CONTRIBUTING.md)说明 Git 提交、飞书同步和组会流程。[AGENTS.md](AGENTS.md)供 Coding Agent 使用。
-- [平台搭建与验收](docs/platform-acceptance.md)记录实际验证和成员邀请事项。
+- [平台搭建与验收](docs/platform-acceptance.md)与[完整实验档案验收](docs/archive-acceptance.md)记录实际验证和成员邀请事项。
 
 ## 目录
 

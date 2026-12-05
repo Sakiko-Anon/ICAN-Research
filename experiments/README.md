@@ -1,6 +1,6 @@
 # ICAN 实验档案总索引
 
-[回工作区](../README.md) · [新实验与复跑规范](RUN_TEMPLATE.md) · [机器可读历史索引](runs.json) · [飞书实验多维表格](https://gcntfe9jqoe9.feishu.cn/base/GjbQbGa9NaQ9L4sBNF1cvpK0nQf?table=tblRNN5L0v7cYfqD) · [飞书云盘大文件档案总目录](https://gcntfe9jqoe9.feishu.cn/drive/folder/CyfZfN87xlJ8rXdS7oBcwJoYnUf) · [ICAN 科研知识库](https://gcntfe9jqoe9.feishu.cn/wiki/Atppw5f6bi8X8YkBtoBc3K0dn7b)
+[回工作区](../README.md) · [新实验与复跑规范](RUN_TEMPLATE.md) · [机器可读历史索引](runs.json) · [档案验收报告](../docs/archive-acceptance.md) · [飞书实验多维表格](https://gcntfe9jqoe9.feishu.cn/base/GjbQbGa9NaQ9L4sBNF1cvpK0nQf?table=tblRNN5L0v7cYfqD) · [飞书云盘大文件档案总目录](https://gcntfe9jqoe9.feishu.cn/drive/folder/CyfZfN87xlJ8rXdS7oBcwJoYnUf) · [ICAN 科研知识库](https://gcntfe9jqoe9.feishu.cn/wiki/Atppw5f6bi8X8YkBtoBc3K0dn7b)
 
 本目录归档 ICAN 项目全部正式实验的过程配置、输入溯源、运行命令、完整日志、有研究价值的中间产物、量化指标、关键帧预览与文件清单（`manifest.json`）。普通小型文件直接保存在 GitHub；大型二进制产物（GLB/FBX/BVH/MP4/NPZ 等）统一归档于团队飞书云盘，并在各实验 `README.md` 与 `manifest.json` 中保留下载链接、字节大小与 SHA256 校验值。
 
