@@ -31,7 +31,10 @@ REPORTS = (
     "REPORT_zh.md", "REPORT.md", "reports/FINAL_REPORT.md",
     "kimi-followup/REPORT_zh.md", "delivery/SETUP_REPORT.md",
 )
-MANIFESTS = ("run.json", "RUN_MANIFEST.json", "media/manifest.json", "verification.json")
+MANIFESTS = (
+    "run.json", "RUN_MANIFEST.json", "media/manifest.json", "preview_manifest_primary.json",
+    "verification.json", "kimi-followup/preview_manifest.json",
+)
 RUN_ID = re.compile(r"^\d{8}-[\w.-]+$", re.ASCII)
 STATUSES = {"运行完成", "运行受阻", "未执行", "待复核", "进行中"}
 
@@ -85,7 +88,9 @@ def github_link(path, archive_sha):
         return None
     if git("diff", "--quiet", archive_sha, "--", name).returncode != 0:
         return None
-    return f"{REPO}/blob/{archive_sha}/{quote(name, safe='/')}"
+    last_change = git("log", "-1", "--format=%H", archive_sha, "--", name)
+    commit = last_change.stdout.strip() if last_change.returncode == 0 else ""
+    return f"{REPO}/blob/{commit or archive_sha}/{quote(name, safe='/')}"
 
 
 def run_fields(directory, module, archive_sha):
@@ -96,14 +101,16 @@ def run_fields(directory, module, archive_sha):
         raise SyncError(f"{manifest} 中的 feishu_sync 应为对象")
     report = first_file(directory, REPORTS)
     plan = first_file(directory, ("PLAN.md", "README.md"))
-    artifact = first_file(directory, MANIFESTS)
     title, summary = report_excerpt(report or plan)
     experiment_id = info.get("run_id") or info.get("run") or directory.name
     validation = info.get("validation") or {}
     execution = info.get("execution") or {}
     status = meta.get("status")
-    if status is None and not report and not info.get("outputs") and validation.get("technical") in (None, "not_run"):
-        if plan or manifest:
+    exit_code = directory / "logs/exit-code.txt"
+    if status is None:
+        if exit_code.is_file():
+            status = "运行完成" if int(exit_code.read_text(encoding="ascii").strip()) == 0 else "运行受阻"
+        elif not report and not info.get("argv") and (plan or manifest) and not info.get("outputs") and validation.get("technical") in (None, "not_run"):
             status = "未执行"
     if status is not None and status not in STATUSES:
         raise SyncError(f"{experiment_id} 的运行状态无法识别：{status}")
@@ -115,6 +122,9 @@ def run_fields(directory, module, archive_sha):
         parsed = urlsplit(artifact_url)
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
             raise SyncError(f"{experiment_id} 的产物链接须为团队可访问的 HTTPS 链接")
+    if not artifact_url:
+        artifact_url = next((link for name in MANIFESTS if (directory / name).is_file()
+                             if (link := github_link(directory / name, archive_sha))), None)
     run_date = meta.get("date")
     if not run_date and RUN_ID.fullmatch(experiment_id):
         run_date = f"{experiment_id[:4]}-{experiment_id[4:6]}-{experiment_id[6:8]}"
@@ -128,7 +138,7 @@ def run_fields(directory, module, archive_sha):
         "源相对路径": relative(archive_path),
         "代码版本": execution.get("code_revision"),
         "GitHub 实验报告": github_link(report or plan, archive_sha),
-        "实验产物索引": artifact_url or github_link(artifact, archive_sha),
+        "实验产物索引": artifact_url,
     }
 
 
@@ -252,6 +262,8 @@ def synchronize(args, experiments):
         changes = {name: value for name, value in fields.items() if value
                    and not same_cell(name, current.get(name), value)
                    and not (name in fill_only and current.get(name))}
+        if not record_id and fields.get("运行状态") == ["运行完成"] and "验收状态" in schema:
+            changes["验收状态"] = ["待验收"]
         operation = "更新" if record_id else "新增"
         if not changes:
             operation = "无变化"

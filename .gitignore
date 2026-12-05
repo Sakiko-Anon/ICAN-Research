@@ -22,11 +22,16 @@ secrets*.json
 /dancingbox/results/
 /dancingbox/results_5090/*
 !/dancingbox/results_5090/camera_tests/
+/dancingbox/results_5090/camera_tests/*
+!/dancingbox/results_5090/camera_tests/*.md
 /dancingbox/results_e2e/
 /dancingbox/retarget_test/
 /unimate/UniMate_Local/UniMate/
 /unimate/UniMate_Local/assets/*
 !/unimate/UniMate_Local/assets/alpaca_diagnosis/
+/unimate/UniMate_Local/assets/alpaca_diagnosis/*
+!/unimate/UniMate_Local/assets/alpaca_diagnosis/ALPACA_RIG_DIAGNOSIS.md
+!/unimate/UniMate_Local/assets/alpaca_diagnosis/AB_MOTION_METRICS.json
 /unimate/work_tmp/
 /unimate/nul
 /MoCapAnything_V2/
@@ -68,6 +73,7 @@ jobs/
 *.fbx
 *.bvh
 *.blend
+*.blend[0-9]*
 *.glb
 *.gltf
 *.bin
