@@ -1,0 +1,342 @@
+{
+  "method": "60 evaluated-skin frames per clip, shared Blender ground z=0, all-four foot minimum z >5% rest height",
+  "root_track_provenance": "External seven-pose guided clip with root-only official motion editing; not unguided text-to-motion",
+  "results": [
+    {
+      "seed": 42,
+      "topology": "original",
+      "root_mode": "unconstrained",
+      "output_tag": "Sheep_jump_up_old_42",
+      "geometry_source": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/factorial_geometry/Sheep_jump_up_old_42.npz",
+      "geometry_origin": "fresh kimi-followup Blender reimport",
+      "glb": "unimate/UniMate_Local/artifacts/farm_animals/Sheep/jump_up/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "546636b595bc07ffe1a0336e95e61de8932594cbd2c616394b5457e6de96aabf",
+      "ground_z": 0.0,
+      "initial_whole_mesh_min_z": -0.022294901311397552,
+      "all_four_airborne_intervals": [
+        [
+          41,
+          59
+        ]
+      ],
+      "all_four_longest_airborne_frames": 19,
+      "all_four_longest_airborne_seconds": 0.6333333333333333,
+      "last3_whole_mesh_min_z": [
+        1.9109770059585571,
+        1.9362939596176147,
+        1.941737174987793
+      ],
+      "last3_root_height_delta_max": 1.9428719282150269,
+      "max_penetration": 0.0504562146961689,
+      "max_adjacent_vertex_displacement": 0.32144944039562234,
+      "worst_frame_p99_edge_stretch": 12.543391850772991,
+      "max_edge_stretch": 23.96615934022924,
+      "edge_stretch_source": "fresh reimported bind-pose edges",
+      "passes_flight": true,
+      "passes_last3_lowest": false,
+      "passes_last3_root": false,
+      "passes_no_penetration_1e-4": false,
+      "per_foot_min_z": {
+        "FrontFoot.L": -0.04395502805709839,
+        "FrontFoot.R": -0.04276399314403534,
+        "BackFoot.L": -0.035018619149923325,
+        "BackFoot.R": -0.023775730282068253
+      }
+    },
+    {
+      "seed": 42,
+      "topology": "repaired_chain",
+      "root_mode": "unconstrained",
+      "output_tag": "Sheep_jump_up_chain_42",
+      "geometry_source": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/factorial_geometry/Sheep_jump_up_chain_42.npz",
+      "geometry_origin": "fresh kimi-followup Blender reimport",
+      "glb": "experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chain_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "daa8c0450751a1b947c40eb46723c91b1640495ab7693897cad7402df9b7216e",
+      "ground_z": 0.0,
+      "initial_whole_mesh_min_z": 0.039362628012895584,
+      "all_four_airborne_intervals": [
+        [
+          4,
+          6
+        ]
+      ],
+      "all_four_longest_airborne_frames": 3,
+      "all_four_longest_airborne_seconds": 0.1,
+      "last3_whole_mesh_min_z": [
+        0.017122849822044373,
+        0.008738338015973568,
+        -0.006472874898463488
+      ],
+      "last3_root_height_delta_max": 0.11218278855085373,
+      "max_penetration": 0.03874354064464569,
+      "max_adjacent_vertex_displacement": 0.07485783159294275,
+      "worst_frame_p99_edge_stretch": 1.5111420798833666,
+      "max_edge_stretch": 1.7046154558722524,
+      "edge_stretch_source": "fresh reimported bind-pose edges",
+      "passes_flight": true,
+      "passes_last3_lowest": true,
+      "passes_last3_root": true,
+      "passes_no_penetration_1e-4": false,
+      "per_foot_min_z": {
+        "FrontFoot.L": 0.04589737579226494,
+        "FrontFoot.R": 0.006485925987362862,
+        "BackFoot.L": -0.023027602583169937,
+        "BackFoot.R": -0.03874354064464569
+      }
+    },
+    {
+      "seed": 42,
+      "topology": "original",
+      "root_mode": "continuous_root",
+      "output_tag": "Sheep_jump_up_roottrack_42",
+      "geometry_source": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/factorial_geometry/Sheep_jump_up_roottrack_42.npz",
+      "geometry_origin": "fresh kimi-followup Blender reimport",
+      "glb": "experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_roottrack_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "9b7563f686c28d95f969803b485349802af167005f6434845c0e89074472f50c",
+      "ground_z": 0.0,
+      "initial_whole_mesh_min_z": -0.0027170192915946245,
+      "all_four_airborne_intervals": [
+        [
+          20,
+          38
+        ]
+      ],
+      "all_four_longest_airborne_frames": 19,
+      "all_four_longest_airborne_seconds": 0.6333333333333333,
+      "last3_whole_mesh_min_z": [
+        0.0196873527020216,
+        0.020159337669610977,
+        0.016382267698645592
+      ],
+      "last3_root_height_delta_max": 0.0019059412879869342,
+      "max_penetration": 0.004975604824721813,
+      "max_adjacent_vertex_displacement": 0.20080721576985505,
+      "worst_frame_p99_edge_stretch": 12.196920331557928,
+      "max_edge_stretch": 23.288507790008,
+      "edge_stretch_source": "fresh reimported bind-pose edges",
+      "passes_flight": true,
+      "passes_last3_lowest": true,
+      "passes_last3_root": true,
+      "passes_no_penetration_1e-4": false,
+      "per_foot_min_z": {
+        "FrontFoot.L": -0.0027170192915946245,
+        "FrontFoot.R": 0.0006517539150081575,
+        "BackFoot.L": 0.006840873043984175,
+        "BackFoot.R": 0.015607798472046852
+      }
+    },
+    {
+      "seed": 42,
+      "topology": "repaired_chain",
+      "root_mode": "continuous_root",
+      "output_tag": "Sheep_jump_up_chaintrack_42",
+      "geometry_source": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/factorial_geometry/Sheep_jump_up_chaintrack_42.npz",
+      "geometry_origin": "fresh kimi-followup Blender reimport",
+      "glb": "experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "e169c64a90f6bc9896bf8f7bf35eb32f4a04206b4fd5313752212328e5989391",
+      "ground_z": 0.0,
+      "initial_whole_mesh_min_z": 0.10588746517896652,
+      "all_four_airborne_intervals": [
+        [
+          0,
+          16
+        ],
+        [
+          20,
+          38
+        ]
+      ],
+      "all_four_longest_airborne_frames": 19,
+      "all_four_longest_airborne_seconds": 0.6333333333333333,
+      "last3_whole_mesh_min_z": [
+        -0.010002660565078259,
+        -0.009636763483285904,
+        -0.011184153147041798
+      ],
+      "last3_root_height_delta_max": 0.0019059368642047048,
+      "max_penetration": 0.011184153147041798,
+      "max_adjacent_vertex_displacement": 0.08585038778304598,
+      "worst_frame_p99_edge_stretch": 1.4952965905698827,
+      "max_edge_stretch": 1.7095449281740112,
+      "edge_stretch_source": "fresh reimported bind-pose edges",
+      "passes_flight": true,
+      "passes_last3_lowest": true,
+      "passes_last3_root": true,
+      "passes_no_penetration_1e-4": false,
+      "per_foot_min_z": {
+        "FrontFoot.L": 0.045698218047618866,
+        "FrontFoot.R": 0.03891636058688164,
+        "BackFoot.L": -0.007696119602769613,
+        "BackFoot.R": -0.011184153147041798
+      }
+    },
+    {
+      "seed": 43,
+      "topology": "original",
+      "root_mode": "unconstrained",
+      "output_tag": "Sheep_jump_up_base_43",
+      "geometry_source": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/factorial_geometry/Sheep_jump_up_base_43.npz",
+      "geometry_origin": "fresh kimi-followup Blender reimport",
+      "glb": "experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_base_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "74af6fbe915da3d345bd290f5a523b14dc60779bc2f13899d78e1c6c8dfe4da2",
+      "ground_z": 0.0,
+      "initial_whole_mesh_min_z": -1.0596956014633179,
+      "all_four_airborne_intervals": [
+        [
+          19,
+          59
+        ]
+      ],
+      "all_four_longest_airborne_frames": 41,
+      "all_four_longest_airborne_seconds": 1.3666666666666667,
+      "last3_whole_mesh_min_z": [
+        1.8313488960266113,
+        2.0211644172668457,
+        2.207066297531128
+      ],
+      "last3_root_height_delta_max": 2.249239206314087,
+      "max_penetration": 1.0596956014633179,
+      "max_adjacent_vertex_displacement": 0.29665909375756533,
+      "worst_frame_p99_edge_stretch": 6.895760276502183,
+      "max_edge_stretch": 19.215509025833917,
+      "edge_stretch_source": "fresh reimported bind-pose edges",
+      "passes_flight": true,
+      "passes_last3_lowest": false,
+      "passes_last3_root": false,
+      "passes_no_penetration_1e-4": false,
+      "per_foot_min_z": {
+        "FrontFoot.L": 0.02381761558353901,
+        "FrontFoot.R": 0.033801015466451645,
+        "BackFoot.L": -0.30306240916252136,
+        "BackFoot.R": -0.2294570505619049
+      }
+    },
+    {
+      "seed": 43,
+      "topology": "repaired_chain",
+      "root_mode": "unconstrained",
+      "output_tag": "Sheep_jump_up_chain_43",
+      "geometry_source": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/factorial_geometry/Sheep_jump_up_chain_43.npz",
+      "geometry_origin": "fresh kimi-followup Blender reimport",
+      "glb": "experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chain_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "5eb3c4910f91427a3f9bcc1b590c76d852a7ea695fc0178be47ca288d98f35f7",
+      "ground_z": 0.0,
+      "initial_whole_mesh_min_z": 0.00155582872685045,
+      "all_four_airborne_intervals": [
+        [
+          51,
+          59
+        ]
+      ],
+      "all_four_longest_airborne_frames": 9,
+      "all_four_longest_airborne_seconds": 0.3,
+      "last3_whole_mesh_min_z": [
+        1.3408989906311035,
+        1.553788423538208,
+        1.7938872575759888
+      ],
+      "last3_root_height_delta_max": 2.0569918155670166,
+      "max_penetration": 0.010720589198172092,
+      "max_adjacent_vertex_displacement": 0.4052185001184205,
+      "worst_frame_p99_edge_stretch": 1.4303161215472031,
+      "max_edge_stretch": 1.731107899285419,
+      "edge_stretch_source": "fresh reimported bind-pose edges",
+      "passes_flight": true,
+      "passes_last3_lowest": false,
+      "passes_last3_root": false,
+      "passes_no_penetration_1e-4": false,
+      "per_foot_min_z": {
+        "FrontFoot.L": 0.08238530904054642,
+        "FrontFoot.R": -0.010159197263419628,
+        "BackFoot.L": -0.005171881057322025,
+        "BackFoot.R": -0.004188775550574064
+      }
+    },
+    {
+      "seed": 43,
+      "topology": "original",
+      "root_mode": "continuous_root",
+      "output_tag": "Sheep_jump_up_roottrack_43",
+      "geometry_source": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/factorial_geometry/Sheep_jump_up_roottrack_43.npz",
+      "geometry_origin": "fresh kimi-followup Blender reimport",
+      "glb": "experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_roottrack_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "068fb2e7170af810c01d96068ba2707b208c8a55c9d6f7e32d52cae9a595da90",
+      "ground_z": 0.0,
+      "initial_whole_mesh_min_z": -1.200749158859253,
+      "all_four_airborne_intervals": [
+        [
+          24,
+          33
+        ]
+      ],
+      "all_four_longest_airborne_frames": 10,
+      "all_four_longest_airborne_seconds": 0.3333333333333333,
+      "last3_whole_mesh_min_z": [
+        -0.19652216136455536,
+        -0.18450812995433807,
+        -0.18063436448574066
+      ],
+      "last3_root_height_delta_max": 0.0019059412879869342,
+      "max_penetration": 1.2073915004730225,
+      "max_adjacent_vertex_displacement": 0.26273500883868034,
+      "worst_frame_p99_edge_stretch": 6.633023598687236,
+      "max_edge_stretch": 15.633680676858537,
+      "edge_stretch_source": "fresh reimported bind-pose edges",
+      "passes_flight": true,
+      "passes_last3_lowest": false,
+      "passes_last3_root": true,
+      "passes_no_penetration_1e-4": false,
+      "per_foot_min_z": {
+        "FrontFoot.L": -0.30327358841896057,
+        "FrontFoot.R": -0.29968297481536865,
+        "BackFoot.L": -0.42006978392601013,
+        "BackFoot.R": -0.35687416791915894
+      }
+    },
+    {
+      "seed": 43,
+      "topology": "repaired_chain",
+      "root_mode": "continuous_root",
+      "output_tag": "Sheep_jump_up_chaintrack_43",
+      "geometry_source": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/factorial_geometry/Sheep_jump_up_chaintrack_43.npz",
+      "geometry_origin": "fresh kimi-followup Blender reimport",
+      "glb": "experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "dca1695244ea3aa72bcaf9e83a9d1edccb728a7fb4e7d501ca50a038f376b7b6",
+      "ground_z": 0.0,
+      "initial_whole_mesh_min_z": 0.034197162836790085,
+      "all_four_airborne_intervals": [
+        [
+          8,
+          18
+        ],
+        [
+          20,
+          38
+        ]
+      ],
+      "all_four_longest_airborne_frames": 19,
+      "all_four_longest_airborne_seconds": 0.6333333333333333,
+      "last3_whole_mesh_min_z": [
+        -0.22180138528347015,
+        -0.24061240255832672,
+        -0.244694784283638
+      ],
+      "last3_root_height_delta_max": 0.0019059368642047048,
+      "max_penetration": 0.244694784283638,
+      "max_adjacent_vertex_displacement": 0.2020000463444843,
+      "worst_frame_p99_edge_stretch": 1.4265631632163713,
+      "max_edge_stretch": 1.7284311421110656,
+      "edge_stretch_source": "fresh reimported bind-pose edges",
+      "passes_flight": true,
+      "passes_last3_lowest": false,
+      "passes_last3_root": true,
+      "passes_no_penetration_1e-4": false,
+      "per_foot_min_z": {
+        "FrontFoot.L": 0.08332938700914383,
+        "FrontFoot.R": -0.013740901835262775,
+        "BackFoot.L": -0.1928347796201706,
+        "BackFoot.R": -0.244694784283638
+      }
+    }
+  ]
+}

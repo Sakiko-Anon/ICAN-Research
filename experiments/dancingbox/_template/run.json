@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "project": "dancingbox",
+  "run_id": null,
+  "comparison_to": null,
+  "execution": {
+    "host": null,
+    "environment": null,
+    "code_revision": null,
+    "checkpoint": {
+      "path": null,
+      "sha256": null
+    },
+    "exact_command_log": "logs/commands.txt"
+  },
+  "inputs": [],
+  "parameters": {
+    "prompt": null,
+    "seed": null,
+    "source_fps": null,
+    "output_fps": null,
+    "frames": null,
+    "cfg_scale": null,
+    "frame_interval": null
+  },
+  "stages": [
+    {
+      "name": "input_and_annotations",
+      "status": "not_run"
+    },
+    {
+      "name": "mocap",
+      "status": "not_run"
+    },
+    {
+      "name": "mogen",
+      "status": "not_run"
+    },
+    {
+      "name": "retarget",
+      "status": "not_run"
+    },
+    {
+      "name": "comparison",
+      "status": "not_run"
+    },
+    {
+      "name": "quality_review",
+      "status": "not_run"
+    }
+  ],
+  "outputs": [],
+  "validation": {
+    "technical": "not_run",
+    "motion_quality": "not_reviewed",
+    "notes": null
+  }
+}

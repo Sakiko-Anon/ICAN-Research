@@ -1,0 +1,9 @@
+history: 8 runs, 49 readable references
+navigation: 88 local links in 9 documents
+all moved scripts match baseline SHA-256
+unimate 20991231-audit-local-r01 exit 0
+unimate ../../dancingbox/results exit 2
+unimate duplicate exit 2
+dancingbox 20991231-audit-local-r01 exit 0
+dancingbox ../../dancingbox/results exit 2
+dancingbox duplicate exit 2

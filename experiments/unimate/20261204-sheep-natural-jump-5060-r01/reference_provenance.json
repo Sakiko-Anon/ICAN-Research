@@ -1,0 +1,105 @@
+{
+  "reference_type": "User-accepted repaired Sheep finish 42: synthetic UniMate result with external root trajectory and pose finishing; not measured ground truth.",
+  "reference_source_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_finish_42/samples/motions/Sheep-jump_up-rep_0-0.npy",
+  "reference_source_sha256": "f83f8e5cbdfc5bb54e8ea85531c31aeca49ed185ed49443815b282d51f628778",
+  "static_rig_source": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain",
+  "static_cond_sha256": "90602f9dc7cfe7e025c5bfd9070f468d31ca926bcf14f9afa4704877ed06d759",
+  "static_glb_sha256": "86fb8219363f918f09e50ea387189f4a80d5a382b04a86e41b67f1907b89ec2c",
+  "prompt": "A sheep jumps up.",
+  "feature_frames": 60,
+  "fps": 30,
+  "apex_frame": 28,
+  "apex_root_y_unimate_z_blender": 0.39693525433540344,
+  "velocity_policy": "All observed physical velocity channels are zero for every model group. Nonobserved x1 slots are zero.",
+  "loader_policy": "The loader receives sparse-derived placeholder clips. The wrapper discards loader x1/GT and reconstructs observations solely from each independent sparse feature file.",
+  "forbidden_inputs": [
+    "original broken-rig UniMate outputs",
+    "old graze",
+    "full reference as model condition",
+    "reference ground alignment",
+    "hidden root trajectory",
+    "hidden velocity"
+  ],
+  "groups": {
+    "a": {
+      "observed_frames": [
+        0,
+        59
+      ],
+      "sparse_package": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/references/sparse_a.npz",
+      "sparse_package_sha256": "9244b901c3e6efdd041a680d62262c50b6f7004810e2b63f90998172fcb37adf",
+      "root_start_xyz": [
+        0.0,
+        0.002832745900377631,
+        0.0
+      ],
+      "root_end_xyz": [
+        1.3966209536723866e-10,
+        0.002832745900377631,
+        0.10000000370305634
+      ],
+      "observed_root_y": [
+        0.002832745900377631,
+        0.002832745900377631
+      ],
+      "root_xz_constraint": "Net displacement between frames 0 and 59 only; identical formula for all model groups.",
+      "extra_anchors": false
+    },
+    "b": {
+      "observed_frames": [
+        0,
+        28,
+        59
+      ],
+      "sparse_package": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/references/sparse_b.npz",
+      "sparse_package_sha256": "c596a5264cb34a7b54dd9e310b93ef57c6efb0ea843c372ddd8670d28611ded0",
+      "root_start_xyz": [
+        0.0,
+        0.002832745900377631,
+        0.0
+      ],
+      "root_end_xyz": [
+        1.3966209536723866e-10,
+        0.002832745900377631,
+        0.10000000370305634
+      ],
+      "observed_root_y": [
+        0.002832745900377631,
+        0.39693525433540344,
+        0.002832745900377631
+      ],
+      "root_xz_constraint": "Net displacement between frames 0 and 59 only; identical formula for all model groups.",
+      "extra_anchors": false
+    },
+    "d": {
+      "observed_frames": [
+        0,
+        19,
+        28,
+        39,
+        59
+      ],
+      "sparse_package": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/references/sparse_d.npz",
+      "sparse_package_sha256": "13ab269aeee72e70c3dd9dcf709c161192aa01252e1c8b1b859aca93adf6abe8",
+      "root_start_xyz": [
+        0.0,
+        0.002832745900377631,
+        0.0
+      ],
+      "root_end_xyz": [
+        1.3966209536723866e-10,
+        0.002832745900377631,
+        0.10000000370305634
+      ],
+      "observed_root_y": [
+        0.002832745900377631,
+        0.017564808949828148,
+        0.39693525433540344,
+        0.017564808949828148,
+        0.002832745900377631
+      ],
+      "root_xz_constraint": "Net displacement between frames 0 and 59 only; identical formula for all model groups.",
+      "extra_anchors": true
+    }
+  }
+}

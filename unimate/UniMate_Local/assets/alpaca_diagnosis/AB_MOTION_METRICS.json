@@ -1,0 +1,408 @@
+{
+  "coordinate_system": "UniMate canonical Y-up; intended forward +Z; 30 fps; 60 frames",
+  "rotation_metric_definition": "Quaternion angular deviation from frame 0, frame-to-frame angular step, and accumulated angular path; not Euler-axis min/max.",
+  "foot_definition": "Last weighted leg joints FrontLowerLeg.L/R and BackLowerLeg.L/R, shared by both groups; zero-weight end bones are not used as feet.",
+  "A": {
+    "motion_file": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/assets/alpaca_diagnosis/A/samples/motions/Alpaca-case_00-rep_0-0.npy",
+    "shape_T_J_D": [
+      60,
+      43,
+      12
+    ],
+    "all_values_finite": true,
+    "root": {
+      "start_xyz": [
+        0.0,
+        0.08816021680831909,
+        0.0
+      ],
+      "end_xyz": [
+        -0.027017471294172535,
+        0.08861756324768066,
+        -0.0018290283811959916
+      ],
+      "net_displacement_xyz": [
+        -0.027017471294172535,
+        0.00045734643936157227,
+        -0.0018290283811959916
+      ],
+      "net_displacement_norm": 0.027083173110185117,
+      "horizontal_net_displacement": 0.02707931129018346,
+      "path_length": 0.11543866448792957,
+      "horizontal_path_length": 0.03137236486153123,
+      "max_frame_step": 0.005216844472916948,
+      "height_range": 0.010218203067779541
+    },
+    "main_joint_rotation": {
+      "Body": {
+        "max_angle_from_frame0_deg": 0.9384645509892752,
+        "max_frame_step_deg": 0.3911879301349346,
+        "rotation_path_deg": 13.38902755112571
+      },
+      "Back": {
+        "max_angle_from_frame0_deg": 1.568520817095004,
+        "max_frame_step_deg": 0.35975530982217885,
+        "rotation_path_deg": 8.602733402841471
+      },
+      "Torso": {
+        "max_angle_from_frame0_deg": 0.8223313751600185,
+        "max_frame_step_deg": 0.579531787683881,
+        "rotation_path_deg": 14.535484847745991
+      },
+      "Torso2": {
+        "max_angle_from_frame0_deg": 0.5389249201490602,
+        "max_frame_step_deg": 0.24324228352401342,
+        "rotation_path_deg": 8.56753981031558
+      },
+      "Torso3": {
+        "max_angle_from_frame0_deg": 2.4997542524463854,
+        "max_frame_step_deg": 0.5282345387390923,
+        "rotation_path_deg": 15.390582749019105
+      },
+      "Neck1": {
+        "max_angle_from_frame0_deg": 1.425638694441147,
+        "max_frame_step_deg": 0.5416167202698459,
+        "rotation_path_deg": 14.466956825464319
+      },
+      "Neck2": {
+        "max_angle_from_frame0_deg": 1.268501517603438,
+        "max_frame_step_deg": 0.5385088513638288,
+        "rotation_path_deg": 13.717060336926677
+      },
+      "Neck3": {
+        "max_angle_from_frame0_deg": 3.4634610514613353,
+        "max_frame_step_deg": 0.7325301773122095,
+        "rotation_path_deg": 14.76351416396171
+      },
+      "Head": {
+        "max_angle_from_frame0_deg": 25.7780421653384,
+        "max_frame_step_deg": 3.438354660008271,
+        "rotation_path_deg": 69.78421073572395
+      },
+      "FrontUpperLeg.L": {
+        "max_angle_from_frame0_deg": 33.85841824292317,
+        "max_frame_step_deg": 3.3353972988743124,
+        "rotation_path_deg": 103.26672600725034
+      },
+      "FrontUpperLeg.R": {
+        "max_angle_from_frame0_deg": 39.60647640635933,
+        "max_frame_step_deg": 3.6806432571851513,
+        "rotation_path_deg": 101.11330417576748
+      },
+      "FrontLowerLeg.L": {
+        "max_angle_from_frame0_deg": 45.731564034161394,
+        "max_frame_step_deg": 4.586503879617182,
+        "rotation_path_deg": 96.27165294570155
+      },
+      "FrontLowerLeg.R": {
+        "max_angle_from_frame0_deg": 58.22088578041683,
+        "max_frame_step_deg": 4.97270438460384,
+        "rotation_path_deg": 112.75867557729504
+      },
+      "BackUpperLeg.L": {
+        "max_angle_from_frame0_deg": 2.3365812925441536,
+        "max_frame_step_deg": 0.8456120462357618,
+        "rotation_path_deg": 15.27373457948253
+      },
+      "BackUpperLeg.R": {
+        "max_angle_from_frame0_deg": 1.1632922480821908,
+        "max_frame_step_deg": 0.5114652348249659,
+        "rotation_path_deg": 13.17273056841685
+      },
+      "BackLowerLeg.L": {
+        "max_angle_from_frame0_deg": 2.580439548066244,
+        "max_frame_step_deg": 0.7701778869508488,
+        "rotation_path_deg": 20.67093844728538
+      },
+      "BackLowerLeg.R": {
+        "max_angle_from_frame0_deg": 7.733998519515059,
+        "max_frame_step_deg": 1.1397805549194693,
+        "rotation_path_deg": 29.811001995967935
+      }
+    },
+    "feet": {
+      "FrontLowerLeg.L": {
+        "height_min": 0.14249508056762114,
+        "height_max": 0.20041859811747215,
+        "height_range": 0.057923517549851006,
+        "path_length": 0.3095163654702503,
+        "horizontal_path_length": 0.2550910652978391,
+        "max_frame_step": 0.010599130478634438,
+        "net_displacement_xyz": [
+          -0.03655837437325795,
+          -0.006903253651350555,
+          -0.02201879475693408
+        ]
+      },
+      "FrontLowerLeg.R": {
+        "height_min": 0.14019973658278329,
+        "height_max": 0.197547866959338,
+        "height_range": 0.0573481303765547,
+        "path_length": 0.34761939361700445,
+        "horizontal_path_length": 0.2928593149398576,
+        "max_frame_step": 0.012380136602608397,
+        "net_displacement_xyz": [
+          -0.036235364020136156,
+          0.0009464483339133023,
+          0.01590487775936894
+        ]
+      },
+      "BackLowerLeg.L": {
+        "height_min": 0.1407364523193191,
+        "height_max": 0.1537837579261855,
+        "height_range": 0.0130473056068664,
+        "path_length": 0.15969660665556762,
+        "horizontal_path_length": 0.09164521244467508,
+        "max_frame_step": 0.00559583992552949,
+        "net_displacement_xyz": [
+          -0.02228037651250738,
+          0.0021632962687047896,
+          -0.007152601632813116
+        ]
+      },
+      "BackLowerLeg.R": {
+        "height_min": 0.16207264039728442,
+        "height_max": 0.17790572873648974,
+        "height_range": 0.015833088339205326,
+        "path_length": 0.1698516119911158,
+        "horizontal_path_length": 0.10105453397779095,
+        "max_frame_step": 0.006237091131298315,
+        "net_displacement_xyz": [
+          -0.022972795066192042,
+          0.005169742121477777,
+          -0.011978039344135993
+        ]
+      }
+    },
+    "foot_height_correlations": {
+      "front_L_vs_R_height": -0.7884710061657297,
+      "back_L_vs_R_height": 0.7807308233460534,
+      "left_front_vs_back_height": -0.4499042277298375,
+      "right_front_vs_back_height": 0.6262288438639904
+    },
+    "continuity": {
+      "joint_position_step_mean": 0.003754368207896478,
+      "joint_position_step_median": 0.003060548776172998,
+      "joint_position_step_max": 0.01575056098267324,
+      "max_position_step_frame": 4,
+      "max_position_step_joint": "Ear4.R_end",
+      "joint_rotation_step_mean_deg": 0.3505911610240593,
+      "joint_rotation_step_median_deg": 0.19768755129891347,
+      "joint_rotation_step_max_deg": 4.97270438460384,
+      "max_rotation_step_frame": 28,
+      "max_rotation_step_joint": "FrontLowerLeg.R",
+      "max_bone_length_abs_error": 1.1102230246251565e-16
+    },
+    "performance": {
+      "elapsed_seconds": 49.946734483,
+      "torch_max_memory_allocated_mib": 441.3076171875,
+      "torch_max_memory_reserved_mib": 516.0,
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "status": "completed"
+    }
+  },
+  "B": {
+    "motion_file": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/assets/alpaca_diagnosis/B/samples/motions/AlpacaFiltered-case_00-rep_0-0.npy",
+    "shape_T_J_D": [
+      60,
+      34,
+      12
+    ],
+    "all_values_finite": true,
+    "root": {
+      "start_xyz": [
+        0.0,
+        0.030409693717956543,
+        0.0
+      ],
+      "end_xyz": [
+        -0.0278562327100781,
+        0.02977985143661499,
+        0.013758916434062698
+      ],
+      "net_displacement_xyz": [
+        -0.0278562327100781,
+        -0.0006298422813415527,
+        0.013758916434062698
+      ],
+      "net_displacement_norm": 0.031075298607365163,
+      "horizontal_net_displacement": 0.0310689150476412,
+      "path_length": 0.10995204545339365,
+      "horizontal_path_length": 0.0351064232956865,
+      "max_frame_step": 0.0044313486875563095,
+      "height_range": 0.009172260761260986
+    },
+    "main_joint_rotation": {
+      "Body": {
+        "max_angle_from_frame0_deg": 0.709056505498752,
+        "max_frame_step_deg": 0.541649203156598,
+        "rotation_path_deg": 16.358562891038453
+      },
+      "Back": {
+        "max_angle_from_frame0_deg": 0.6818156127416268,
+        "max_frame_step_deg": 0.23514291636752643,
+        "rotation_path_deg": 6.760757089557375
+      },
+      "Torso": {
+        "max_angle_from_frame0_deg": 1.2317713095889982,
+        "max_frame_step_deg": 0.42025862130458835,
+        "rotation_path_deg": 11.879027596962615
+      },
+      "Torso2": {
+        "max_angle_from_frame0_deg": 0.5289337002172244,
+        "max_frame_step_deg": 0.23195182855932545,
+        "rotation_path_deg": 6.645921525035216
+      },
+      "Torso3": {
+        "max_angle_from_frame0_deg": 0.46981623635310615,
+        "max_frame_step_deg": 0.4297792155994036,
+        "rotation_path_deg": 11.130446775043941
+      },
+      "Neck1": {
+        "max_angle_from_frame0_deg": 0.6835761937207556,
+        "max_frame_step_deg": 0.5605079373353197,
+        "rotation_path_deg": 11.929780733237703
+      },
+      "Neck2": {
+        "max_angle_from_frame0_deg": 0.4953894326416152,
+        "max_frame_step_deg": 0.4281704342331966,
+        "rotation_path_deg": 10.706270512434314
+      },
+      "Neck3": {
+        "max_angle_from_frame0_deg": 1.5780401776731816,
+        "max_frame_step_deg": 0.40846502429872394,
+        "rotation_path_deg": 11.635954378916821
+      },
+      "Head": {
+        "max_angle_from_frame0_deg": 0.2748188370156082,
+        "max_frame_step_deg": 0.22420655499481354,
+        "rotation_path_deg": 6.742414324862417
+      },
+      "FrontUpperLeg.L": {
+        "max_angle_from_frame0_deg": 13.367818784431892,
+        "max_frame_step_deg": 2.292476072603686,
+        "rotation_path_deg": 40.652028372524114
+      },
+      "FrontUpperLeg.R": {
+        "max_angle_from_frame0_deg": 22.123149779291992,
+        "max_frame_step_deg": 2.179679182399873,
+        "rotation_path_deg": 52.144882131162504
+      },
+      "FrontLowerLeg.L": {
+        "max_angle_from_frame0_deg": 0.0,
+        "max_frame_step_deg": 0.0,
+        "rotation_path_deg": 0.0
+      },
+      "FrontLowerLeg.R": {
+        "max_angle_from_frame0_deg": 0.0,
+        "max_frame_step_deg": 0.0,
+        "rotation_path_deg": 0.0
+      },
+      "BackUpperLeg.L": {
+        "max_angle_from_frame0_deg": 0.8402130283190089,
+        "max_frame_step_deg": 0.5630634076485196,
+        "rotation_path_deg": 15.097961611956562
+      },
+      "BackUpperLeg.R": {
+        "max_angle_from_frame0_deg": 0.843504421080896,
+        "max_frame_step_deg": 0.5509186472232322,
+        "rotation_path_deg": 15.50921097835375
+      },
+      "BackLowerLeg.L": {
+        "max_angle_from_frame0_deg": 0.0,
+        "max_frame_step_deg": 0.0,
+        "rotation_path_deg": 0.0
+      },
+      "BackLowerLeg.R": {
+        "max_angle_from_frame0_deg": 0.0,
+        "max_frame_step_deg": 0.0,
+        "rotation_path_deg": 0.0
+      }
+    },
+    "feet": {
+      "FrontLowerLeg.L": {
+        "height_min": 0.07098934675066473,
+        "height_max": 0.094153745532745,
+        "height_range": 0.023164398782080264,
+        "path_length": 0.19778338402423662,
+        "horizontal_path_length": 0.13890321583755388,
+        "max_frame_step": 0.007707086754693292,
+        "net_displacement_xyz": [
+          -0.029092817777386086,
+          0.004618739060369997,
+          0.030943851536377825
+        ]
+      },
+      "FrontLowerLeg.R": {
+        "height_min": 0.07142390390343537,
+        "height_max": 0.09345758405949631,
+        "height_range": 0.022033680156060942,
+        "path_length": 0.2184313556052232,
+        "horizontal_path_length": 0.1587023370111072,
+        "max_frame_step": 0.007197229975926649,
+        "net_displacement_xyz": [
+          -0.032548406359433533,
+          -0.0013197442324709707,
+          -0.0026356346339136694
+        ]
+      },
+      "BackLowerLeg.L": {
+        "height_min": 0.07307249706542987,
+        "height_max": 0.09007940179308235,
+        "height_range": 0.017006904727652483,
+        "path_length": 0.1586846342961762,
+        "horizontal_path_length": 0.10374690294041077,
+        "max_frame_step": 0.0060778706686694115,
+        "net_displacement_xyz": [
+          -0.02737180605702144,
+          2.9293166660032677e-05,
+          0.01437513270116482
+        ]
+      },
+      "BackLowerLeg.R": {
+        "height_min": 0.06462618726850025,
+        "height_max": 0.07234869445245612,
+        "height_range": 0.007722507183955868,
+        "path_length": 0.1576604648884304,
+        "horizontal_path_length": 0.10289113046734494,
+        "max_frame_step": 0.005173579869134608,
+        "net_displacement_xyz": [
+          -0.02776134283371129,
+          -0.0012196768674038738,
+          0.012391272631367314
+        ]
+      }
+    },
+    "foot_height_correlations": {
+      "front_L_vs_R_height": -0.4084992764720931,
+      "back_L_vs_R_height": 0.5513164337131675,
+      "left_front_vs_back_height": -0.08827021888126088,
+      "right_front_vs_back_height": 0.542261609549227
+    },
+    "continuity": {
+      "joint_position_step_mean": 0.0033784465666604536,
+      "joint_position_step_median": 0.0029425800228427028,
+      "joint_position_step_max": 0.01133692023362656,
+      "max_position_step_frame": 55,
+      "max_position_step_joint": "Ear4.L",
+      "joint_rotation_step_mean_deg": 0.1986969831379845,
+      "joint_rotation_step_median_deg": 0.16843324001131377,
+      "joint_rotation_step_max_deg": 2.292476072603686,
+      "max_rotation_step_frame": 2,
+      "max_rotation_step_joint": "FrontUpperLeg.L",
+      "max_bone_length_abs_error": 1.1102230246251565e-16
+    },
+    "performance": {
+      "elapsed_seconds": 49.658096330999996,
+      "torch_max_memory_allocated_mib": 441.3076171875,
+      "torch_max_memory_reserved_mib": 516.0,
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "status": "completed"
+    }
+  },
+  "comparison": {
+    "root_net_displacement_ratio_B_over_A": 1.1474024288416462,
+    "root_path_length_ratio_B_over_A": 0.9524715652344574,
+    "note": "A/B skeleton widths differ. The same seed and settings do not imply identical random draws or per-joint values. Compare motion behavior, not exact equality."
+  }
+}

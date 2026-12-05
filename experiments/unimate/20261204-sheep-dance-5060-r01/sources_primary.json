@@ -1,0 +1,98 @@
+{
+  "primary_side_step_42": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_42/samples/animated/Sheep-side_step-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_42/samples/animated/Sheep-side_step-rep_0-0.glb",
+    "sha256": "3411c3a01acd8f0c8a4d9fdbb74d34f058cf032fd6825fa3c63db901b219acf9",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/primary_side_step_42.npz",
+    "motion_npy": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_42/samples/motions/Sheep-side_step-rep_0-0.npy",
+    "prompt": "A sheep performs a four-beat side-step dance in place: it steps left with its left feet, brings its right feet toward them, then steps right with its right feet and brings its left feet toward them, swaying gently on every beat.",
+    "seed": 42,
+    "case": "side_step",
+    "group": "primary"
+  },
+  "primary_head_tap_42": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_42/samples/animated/Sheep-head_tap-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_42/samples/animated/Sheep-head_tap-rep_0-0.glb",
+    "sha256": "629939e80aaf15bfbe12aad28806f521220e50b6df869a3c256dc1a85227e2b9",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/primary_head_tap_42.npz",
+    "motion_npy": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_42/samples/motions/Sheep-head_tap-rep_0-0.npy",
+    "prompt": "A sheep dances in place, shaking its head left and right and swaying its body from side to side while alternately tapping the ground with its left and right front hooves in a steady rhythm.",
+    "seed": 42,
+    "case": "head_tap",
+    "group": "primary"
+  },
+  "primary_two_hops_quarter_turn_42": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_42/samples/animated/Sheep-two_hops_quarter_turn-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_42/samples/animated/Sheep-two_hops_quarter_turn-rep_0-0.glb",
+    "sha256": "0b122bd39f6bab3b52b595a2b8d6cd2819021db0eda42d40a41af29b055427cb",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/primary_two_hops_quarter_turn_42.npz",
+    "motion_npy": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_42/samples/motions/Sheep-two_hops_quarter_turn-rep_0-0.npy",
+    "prompt": "A sheep makes two consecutive short hops in place, landing briefly between them, and turns one quarter turn to its left during the second hop.",
+    "seed": 42,
+    "case": "two_hops_quarter_turn",
+    "group": "primary"
+  },
+  "primary_generic_dance_42": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_42/samples/animated/Sheep-generic_dance-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_42/samples/animated/Sheep-generic_dance-rep_0-0.glb",
+    "sha256": "766ad667930c3aea60c317404fdcead11b85e632b1c203e4463815781d7d4906",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/primary_generic_dance_42.npz",
+    "motion_npy": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_42/samples/motions/Sheep-generic_dance-rep_0-0.npy",
+    "prompt": "A sheep dances.",
+    "seed": 42,
+    "case": "generic_dance",
+    "group": "primary"
+  },
+  "primary_side_step_43": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-side_step-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-side_step-rep_0-0.glb",
+    "sha256": "7127bc7c864a79406767f36a345f7f4da43bc0c9ff88f16072ada666093bd13a",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/primary_side_step_43.npz",
+    "motion_npy": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/motions/Sheep-side_step-rep_0-0.npy",
+    "prompt": "A sheep performs a four-beat side-step dance in place: it steps left with its left feet, brings its right feet toward them, then steps right with its right feet and brings its left feet toward them, swaying gently on every beat.",
+    "seed": 43,
+    "case": "side_step",
+    "group": "primary"
+  },
+  "primary_head_tap_43": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-head_tap-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-head_tap-rep_0-0.glb",
+    "sha256": "e730b5f838a4e4887d9903bfe59123da2c4ecb50f01d50e302421bd329a8d90c",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/primary_head_tap_43.npz",
+    "motion_npy": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/motions/Sheep-head_tap-rep_0-0.npy",
+    "prompt": "A sheep dances in place, shaking its head left and right and swaying its body from side to side while alternately tapping the ground with its left and right front hooves in a steady rhythm.",
+    "seed": 43,
+    "case": "head_tap",
+    "group": "primary"
+  },
+  "primary_two_hops_quarter_turn_43": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-two_hops_quarter_turn-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-two_hops_quarter_turn-rep_0-0.glb",
+    "sha256": "c827a02b5d09f6c23c37b63bb4cf8f6e71338e25088c169a9036f19762a48072",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/primary_two_hops_quarter_turn_43.npz",
+    "motion_npy": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/motions/Sheep-two_hops_quarter_turn-rep_0-0.npy",
+    "prompt": "A sheep makes two consecutive short hops in place, landing briefly between them, and turns one quarter turn to its left during the second hop.",
+    "seed": 43,
+    "case": "two_hops_quarter_turn",
+    "group": "primary"
+  },
+  "primary_generic_dance_43": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-generic_dance-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-generic_dance-rep_0-0.glb",
+    "sha256": "e9b41fbc1b9178da1e323617ed2b038cedaae3f1da005f6493a03be2c5351ad6",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/primary_generic_dance_43.npz",
+    "motion_npy": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/motions/Sheep-generic_dance-rep_0-0.npy",
+    "prompt": "A sheep dances.",
+    "seed": 43,
+    "case": "generic_dance",
+    "group": "primary"
+  }
+}

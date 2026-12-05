@@ -1,0 +1,147 @@
+{
+  "method": "Orthographic software rendering of freshly reimported, Blender-evaluated skinned vertices; no motion post-processing",
+  "ground_z": 0.0,
+  "fps": 30,
+  "canvas_per_panel": [
+    520,
+    430
+  ],
+  "keyframes_clip_indices": [
+    0,
+    15,
+    29,
+    44,
+    59
+  ],
+  "camera": {
+    "type": "orthographic",
+    "direction_toward_camera": [
+      0.8774330708611853,
+      -0.38022099737318027,
+      0.2924776902870617
+    ],
+    "right": [
+      0.39760743763430045,
+      0.9175556253099241,
+      -0.0
+    ],
+    "up": [
+      -0.2683645500005472,
+      0.11629130500023714,
+      0.95627234650195
+    ],
+    "pixels_per_world_unit": 221.8841627359461,
+    "projected_center": [
+      -0.13020207158214842,
+      0.534792274062492
+    ],
+    "shared_across_all_clips_in_manifest": true
+  },
+  "sources": {
+    "simple_head_tap_simple_head_tap_42": {
+      "glb_absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_42/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+      "glb_project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_42/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+      "glb_sha256": "d403be9497da2a235074e6de5b88e89d59bfe81d8d1d2afdbd3af6a2b9a638c0",
+      "geometry_project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/simple_head_tap_simple_head_tap_42.npz",
+      "geometry_sha256": "50f96ce57c72a1a85cfa934953a9ff34d309e077c9ffdd55b61aae27725edce5",
+      "prompt": "A sheep sways its head from side to side and alternately lifts its left and right front hooves.",
+      "seed": 42
+    },
+    "simple_head_tap_simple_head_tap_43": {
+      "glb_absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_43/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+      "glb_project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_43/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+      "glb_sha256": "234b444e25725209879be9d7757a48cf61b085a350f58494e2cd18ce6c079146",
+      "geometry_project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/simple_head_tap_simple_head_tap_43.npz",
+      "geometry_sha256": "3bcf34d946e9d987a32a94e5f693aafb9eb5cacf21ac03ecbb488b73c138e141",
+      "prompt": "A sheep sways its head from side to side and alternately lifts its left and right front hooves.",
+      "seed": 43
+    },
+    "simple_head_tap_simple_head_tap_44": {
+      "glb_absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_44/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+      "glb_project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_44/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+      "glb_sha256": "6f26e6bcd0e3251c0ed413d8d0b02c3a0bdfa9bf176b8a2f80483c6675beceff",
+      "geometry_project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/simple_head_tap_simple_head_tap_44.npz",
+      "geometry_sha256": "a39d69facd82116da5636d040a7560498657f5eeac9bc9fb08c04e017e88159b",
+      "prompt": "A sheep sways its head from side to side and alternately lifts its left and right front hooves.",
+      "seed": 44
+    }
+  },
+  "outputs": {
+    "simple_head_tap_simple_head_tap_42.mp4": {
+      "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_simple_head_tap_42.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_simple_head_tap_42.mp4",
+      "sha256": "742d5ff54f8167dc8e9f57cf413ce8b01b58a5749094e4d15854bbae3eeb69cd",
+      "bytes": 98775,
+      "source_tags": [
+        "simple_head_tap_simple_head_tap_42"
+      ]
+    },
+    "simple_head_tap_simple_head_tap_42_keyframes.jpg": {
+      "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_simple_head_tap_42_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_simple_head_tap_42_keyframes.jpg",
+      "sha256": "45bb1bf483a82814a88d5eaf9cf826ffe34ef9069b2749e28e2865d851104bee",
+      "bytes": 286711,
+      "source_tags": [
+        "simple_head_tap_simple_head_tap_42"
+      ]
+    },
+    "simple_head_tap_simple_head_tap_43.mp4": {
+      "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_simple_head_tap_43.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_simple_head_tap_43.mp4",
+      "sha256": "8ccc3a4d1081774d9fa6b5102a46b1a8a7fa94f55581ad686b93c054328d13e2",
+      "bytes": 138633,
+      "source_tags": [
+        "simple_head_tap_simple_head_tap_43"
+      ]
+    },
+    "simple_head_tap_simple_head_tap_43_keyframes.jpg": {
+      "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_simple_head_tap_43_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_simple_head_tap_43_keyframes.jpg",
+      "sha256": "b462978a53dd01f67124e86aa77dedc86122f3bd1659bb39e5baf6013b23c23e",
+      "bytes": 288298,
+      "source_tags": [
+        "simple_head_tap_simple_head_tap_43"
+      ]
+    },
+    "simple_head_tap_simple_head_tap_44.mp4": {
+      "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_simple_head_tap_44.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_simple_head_tap_44.mp4",
+      "sha256": "5c42a00861116b03b1dd242c9cca1b37e37f34d4b51eb995aea840ba1a871c22",
+      "bytes": 90070,
+      "source_tags": [
+        "simple_head_tap_simple_head_tap_44"
+      ]
+    },
+    "simple_head_tap_simple_head_tap_44_keyframes.jpg": {
+      "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_simple_head_tap_44_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_simple_head_tap_44_keyframes.jpg",
+      "sha256": "80345f42648cb7d9a05490a6ea7bb3c192736290910accc0d871af51af6831e1",
+      "bytes": 286234,
+      "source_tags": [
+        "simple_head_tap_simple_head_tap_44"
+      ]
+    },
+    "simple_head_tap_overview.mp4": {
+      "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_overview.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_overview.mp4",
+      "sha256": "8ad4e20e3f66e2cd9e5d6232dfa9c142755b264b7a849324facc6a8de6b8990a",
+      "bytes": 316208,
+      "source_tags": [
+        "simple_head_tap_simple_head_tap_42",
+        "simple_head_tap_simple_head_tap_43",
+        "simple_head_tap_simple_head_tap_44"
+      ]
+    },
+    "simple_head_tap_overview_keyframes.jpg": {
+      "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_overview_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/simple_head_tap_overview_keyframes.jpg",
+      "sha256": "6c1f4a2c75019e865c2c2064bebf3d806f21cbd7325e09e602ab99003bcb7346",
+      "bytes": 871410,
+      "source_tags": [
+        "simple_head_tap_simple_head_tap_42",
+        "simple_head_tap_simple_head_tap_43",
+        "simple_head_tap_simple_head_tap_44"
+      ]
+    }
+  }
+}

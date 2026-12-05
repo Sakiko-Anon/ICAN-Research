@@ -1,0 +1,44 @@
+{
+  "Sheep_old_42": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Sheep/jump_up/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "project_relative_path": "unimate/UniMate_Local/artifacts/farm_animals/Sheep/jump_up/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "sha256": "546636b595bc07ffe1a0336e95e61de8932594cbd2c616394b5457e6de96aabf",
+    "bytes": 130316,
+    "geometry_npz": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/geometry/Sheep_old_42.npz"
+  },
+  "Sheep_chaintrack_42": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "sha256": "e169c64a90f6bc9896bf8f7bf35eb32f4a04206b4fd5313752212328e5989391",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/geometry/Sheep_chaintrack_42.npz"
+  },
+  "Sheep_finish_42": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_finish_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_finish_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "sha256": "8c926eb22dcaefd4de72c1ff05ee9652ee8b2f1f4b2f99ad5526b794ff56ed74",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/geometry/Sheep_finish_42.npz"
+  },
+  "Sheep_old_43": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_base_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_base_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "sha256": "74af6fbe915da3d345bd290f5a523b14dc60779bc2f13899d78e1c6c8dfe4da2",
+    "bytes": 130316,
+    "geometry_npz": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/geometry/Sheep_old_43.npz"
+  },
+  "Sheep_chaintrack_43": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "sha256": "dca1695244ea3aa72bcaf9e83a9d1edccb728a7fb4e7d501ca50a038f376b7b6",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/geometry/Sheep_chaintrack_43.npz"
+  },
+  "Sheep_finish_43": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_finish_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_finish_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "sha256": "682f62812f4c074876dedfdcb7c8af01703c832bba8421888f580db16abc97e8",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/geometry/Sheep_finish_43.npz"
+  }
+}

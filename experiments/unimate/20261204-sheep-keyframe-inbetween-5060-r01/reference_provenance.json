@@ -1,0 +1,72 @@
+{
+  "feature_frames": 60,
+  "raw_pose_frames_per_input_clip": 61,
+  "actual_output_frames": 60,
+  "fps": 30,
+  "endpoint_velocity_policy": "Both observed endpoint velocity channels are set to physical zero before denoising; raw scoring references retain their interior velocities.",
+  "reference_notice": "These are existing generated/processed clips, not newly measured Farm Animal Pack ground truth. Hidden interiors are used only for scoring and counterfactual verification.",
+  "cases": {
+    "jump": {
+      "source_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_finish_42/samples/motions/Sheep-jump_up-rep_0-0.npy",
+      "source_sha256": "f83f8e5cbdfc5bb54e8ea85531c31aeca49ed185ed49443815b282d51f628778",
+      "reference_type": "previous accepted Sheep finish 42, generated and pose-blended",
+      "prompt": "A sheep jumps up.",
+      "endpoint_mean_joint_position_distance": 0.10000000370305633,
+      "endpoint_max_joint_position_distance": 0.1000000037030564,
+      "root_start_xyz": [
+        0.0,
+        0.002832745900377631,
+        0.0
+      ],
+      "root_end_xyz": [
+        1.3966209536723866e-10,
+        0.002832745900377631,
+        0.10000000370305634
+      ],
+      "root_facing_start_wxyz": [
+        0.9999953511344171,
+        -1.023890899390792e-10,
+        -0.0030492145798495965,
+        6.113181001003972e-11
+      ],
+      "root_facing_end_wxyz": [
+        0.9999953511344171,
+        -1.023890899390792e-10,
+        -0.0030492145798495965,
+        6.113181001003972e-11
+      ],
+      "linear_max_abs_endpoint_error": 0.0
+    },
+    "bow": {
+      "source_path": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Sheep/graze/samples/motions/Sheep-graze-rep_0-0.npy",
+      "source_sha256": "0327508ab2611a8ad96b0fe476673bf02491a34dc2702a93b98229ef19a44316",
+      "reference_type": "existing generated Sheep graze, prefix frames 0..36 resampled to 60 frames",
+      "prompt": "A sheep lowers its head to graze.",
+      "endpoint_mean_joint_position_distance": 0.04394087229200205,
+      "endpoint_max_joint_position_distance": 0.26919862681609513,
+      "root_start_xyz": [
+        0.0,
+        -0.0013240575790405273,
+        0.0
+      ],
+      "root_end_xyz": [
+        0.003885894409196849,
+        -0.0022398829460144043,
+        0.006220315194800417
+      ],
+      "root_facing_start_wxyz": [
+        0.9999999188713692,
+        -6.447277487877366e-11,
+        -0.00040281168706280714,
+        -3.692366991140501e-11
+      ],
+      "root_facing_end_wxyz": [
+        0.9999878735588029,
+        -2.3371380581105732e-11,
+        -0.004924706625144382,
+        -4.782889589279274e-11
+      ],
+      "linear_max_abs_endpoint_error": 4.440892098500626e-16
+    }
+  }
+}

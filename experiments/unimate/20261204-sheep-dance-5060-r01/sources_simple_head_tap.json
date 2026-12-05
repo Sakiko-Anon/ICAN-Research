@@ -1,0 +1,38 @@
+{
+  "simple_head_tap_simple_head_tap_42": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_42/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_42/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+    "sha256": "d403be9497da2a235074e6de5b88e89d59bfe81d8d1d2afdbd3af6a2b9a638c0",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/simple_head_tap_simple_head_tap_42.npz",
+    "motion_npy": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_42/samples/motions/Sheep-simple_head_tap-rep_0-0.npy",
+    "prompt": "A sheep sways its head from side to side and alternately lifts its left and right front hooves.",
+    "seed": 42,
+    "case": "simple_head_tap",
+    "group": "simple_head_tap"
+  },
+  "simple_head_tap_simple_head_tap_43": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_43/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_43/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+    "sha256": "234b444e25725209879be9d7757a48cf61b085a350f58494e2cd18ce6c079146",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/simple_head_tap_simple_head_tap_43.npz",
+    "motion_npy": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_43/samples/motions/Sheep-simple_head_tap-rep_0-0.npy",
+    "prompt": "A sheep sways its head from side to side and alternately lifts its left and right front hooves.",
+    "seed": 43,
+    "case": "simple_head_tap",
+    "group": "simple_head_tap"
+  },
+  "simple_head_tap_simple_head_tap_44": {
+    "absolute_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_44/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+    "project_relative_path": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_44/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+    "sha256": "6f26e6bcd0e3251c0ed413d8d0b02c3a0bdfa9bf176b8a2f80483c6675beceff",
+    "bytes": 130448,
+    "geometry_npz": "experiments/unimate/20261204-sheep-dance-5060-r01/geometry/simple_head_tap_simple_head_tap_44.npz",
+    "motion_npy": "experiments/unimate/20261204-sheep-dance-5060-r01/outputs/simple_head_tap_44/samples/motions/Sheep-simple_head_tap-rep_0-0.npy",
+    "prompt": "A sheep sways its head from side to side and alternately lifts its left and right front hooves.",
+    "seed": 44,
+    "case": "simple_head_tap",
+    "group": "simple_head_tap"
+  }
+}

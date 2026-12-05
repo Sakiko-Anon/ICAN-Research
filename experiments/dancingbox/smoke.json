@@ -1,0 +1,28 @@
+{
+  "environment": "s2motion",
+  "source": "dancingbox/DancingBox/step2_motion",
+  "module": "sample.custom_generate_sequence",
+  "required": [
+    "sample/custom_generate_sequence.py",
+    "ckpt/model.pt",
+    "../examples/ASingleBoxJumpping/bboxs.npy"
+  ],
+  "args": [
+    "--model_path",
+    "ckpt/model.pt",
+    "--num_repetitions",
+    "1",
+    "--hint_path",
+    "../examples/ASingleBoxJumpping/bboxs.npy",
+    "--torso_idx",
+    "0",
+    "--target_height",
+    "1.3",
+    "--y_offset",
+    "0.2",
+    "--no_vis_bbox",
+    "--no_dataset",
+    "--text_prompt",
+    "jump"
+  ]
+}

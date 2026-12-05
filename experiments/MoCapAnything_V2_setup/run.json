@@ -1,0 +1,12 @@
+{
+  "run_id": "MoCapAnything_V2_setup",
+  "project": "MoCapAnything V2",
+  "execution": {
+    "code_revision": "c99fb22c2f6001958c73c197065322b98ca0b93b"
+  },
+  "feishu_sync": {
+    "date": "2026-12-05",
+    "status": "运行受阻",
+    "summary": "本机 CUDA 正常。首次官方 Zoo 冒烟在下载 RMBG-1.4 时受阻；13:17 暂停前该模型已下载齐，仍未完成官方冒烟和导出回读。"
+  }
+}

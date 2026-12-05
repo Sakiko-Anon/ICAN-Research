@@ -1,0 +1,25 @@
+{
+  "environment": "unimate",
+  "source": "unimate/UniMate_Local/UniMate",
+  "module": "unimate.inference.sample",
+  "required": [
+    "unimate/inference/sample.py",
+    "assets/examples/eagle/cond.npy",
+    "assets/examples/eagle/annotation.json",
+    "outputs/unimate_uniml3d_f60_v3/config.json",
+    "outputs/unimate_uniml3d_f60_v3/dataset_stats.npy",
+    "outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt"
+  ],
+  "args": [
+    "--exp_dir",
+    "outputs/unimate_uniml3d_f60_v3",
+    "--asset",
+    "assets/examples/eagle",
+    "--prompt",
+    "An object walks forward.",
+    "--num_repetitions",
+    "1",
+    "--seed",
+    "42"
+  ]
+}

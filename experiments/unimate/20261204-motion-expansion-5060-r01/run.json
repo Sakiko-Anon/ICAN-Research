@@ -1,0 +1,479 @@
+{
+  "feishu_sync": {
+    "status": "运行完成",
+    "summary": "5 条运动扩展链通过技术验证，最长 310 帧，GLB 与 FBX 经 Blender 回导。样例接缝连续，仍观察到滑步和局部速度变化。"
+  },
+  "schema_version": 1,
+  "project": "unimate",
+  "run_id": "20261204-motion-expansion-5060-r01",
+  "comparison_to": [
+    "A_o10_s42 (within-run official Go2 control)",
+    "20261204-sheep-observed-velocity-ablation-5060-r01 (SheepChain provenance only; not a comparable motion task)"
+  ],
+  "path_base": {
+    "inputs_and_checkpoint": "ican workspace root",
+    "outputs_and_logs": "this run directory"
+  },
+  "execution": {
+    "gpu_peak_note": "Not measured. Per-case nvidia-smi readings at start and end are not peaks.",
+    "checkpoint": {
+      "path": "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+      "sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6"
+    },
+    "code_revision": "b78c7807df7cf4231d4e67f8d0ece29c5e11025b",
+    "code_revision_evidence": "HEAD observed at archive time; full working tree identity at sampling not asserted; hashes are archive-time snapshots",
+    "commands": "COMMANDS.md",
+    "runtime_log": "logs/runtime.log",
+    "environment": "WSL Ubuntu 22.04.5 LTS, conda unimate, PyTorch 2.8.0+cu128, Blender 4.0.2",
+    "exact_command_log": "logs/commands.txt",
+    "archive_time_code_hashes": {
+      "unimate/inference/sample.py": "9403505f57f9fc43fc35fda77a8ca5a35753e19eb36bc1be0980318ea168bca3",
+      "unimate/inference/motion_expansion.py": "39b8e9f4a990eed5a4c438d1193751bcafb7bdf1ea90c975c5d2f2008108030c",
+      "scripts/run_animate_motion.sh": "e53e3318ecb68bb9345bbd5033623e68694dd999883f1fe189e9dc7578cab1ad",
+      "outputs/unimate_uniml3d_f60_v3/config.json": "bb5bf6a3aa2312e019ea374bc622c1bfab750a7e7bdfeb078600cb630002677e",
+      "run:scripts/analyze_motion.py": "dd3a9479e3d4c29f0bdfeaceb8bd3d5b137b04af4ac68a998322a1d383aa0b1c",
+      "run:scripts/audit_roundtrip.py": "83d021f68ad8bf17b770a87abccce23d6818fe7e03d759a11f1132bc3cf40cde",
+      "run:scripts/compare_overlap.py": "06be957531b9ed350a94d08df8d1a03a31bb8c9d345a6ea5f4b66c627240f92b",
+      "run:scripts/env.sh": "b0ecf50647bf8a19a2279ce626cf2e2dde010aeac611a7ad8f63822f7f2ed7de",
+      "run:scripts/export_case.sh": "ec14dc344cb1f15dad65dfe66619f8256284dfc459d3971a81e86cfee6d4166d",
+      "run:scripts/preflight.sh": "f8648751d2cd5cf05665ed31e89ba04f63b4763e28c9f2c24b0b3da4c9c3eecf",
+      "run:scripts/register_job.py": "5feceffc439474d3747b9d62eabb5ccd720c05a1d855827dd072c947bfef9428",
+      "run:scripts/render_skin.py": "4b691a82e83ae7c4cec81e84c908967308070602f444779851a7d8545d5164c9",
+      "run:scripts/run_case.sh": "ea0ed82905263513897b57a0d531c97ddc9726a2a8a08316849dd4bec35829b7",
+      "run:scripts/run_stage.sh": "f2877b34d76ea885d3cc9fae6fe43b9ce571d4f571eb347147faa13d4feed1de",
+      "run:scripts/runtime.sh": "06a0b3cc089fea2b4dfef7137186fcede84ff1f1371cd6fbec1a47d256a42027",
+      "run:scripts/verify_experiment.py": "11f9071ba0040fd7e409452f4e70e76fa8e79420d850aa1a8eeaa68c9da8dab8"
+    },
+    "host": "Windows / RTX 5060 Laptop GPU"
+  },
+  "inputs": [
+    {
+      "sha256": "46f56a7c5c73119327bc53d16b987307a22a839ad5e96f6a405e5ad0d5b9b4e4",
+      "kind": "canonical_condition",
+      "path": "unimate/UniMate_Local/UniMate/assets/examples/unitree_go2/cond.npy",
+      "bytes": 6850
+    },
+    {
+      "sha256": "c2247dd7ab047fc052fbef83cf3fb12a681112ce008bb3a7e18ed1582cd5f49d",
+      "kind": "canonical_skinned_mesh",
+      "path": "unimate/UniMate_Local/UniMate/assets/examples/unitree_go2/unitree_go2.glb",
+      "bytes": 6459228
+    },
+    {
+      "sha256": "90602f9dc7cfe7e025c5bfd9070f468d31ca926bcf14f9afa4704877ed06d759",
+      "kind": "canonical_condition",
+      "path": "experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/cond.npy",
+      "bytes": 9409
+    },
+    {
+      "sha256": "86fb8219363f918f09e50ea387189f4a80d5a382b04a86e41b67f1907b89ec2c",
+      "kind": "canonical_skinned_mesh",
+      "path": "experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/Sheep.glb",
+      "bytes": 79672
+    },
+    {
+      "sha256": "c9ca45738a1a438397e6ee74d357d51725c3c55ba020e9561d10d9224f3d29f6",
+      "kind": "prompt_chain",
+      "path": "experiments/unimate/20261204-motion-expansion-5060-r01/cases/A.json",
+      "bytes": 261
+    },
+    {
+      "sha256": "238e3800328e763dc4f8296e1ebf765852d4345d7f6d6cf8a757503b3a9b70cd",
+      "kind": "prompt_chain",
+      "path": "experiments/unimate/20261204-motion-expansion-5060-r01/cases/B.json",
+      "bytes": 288
+    },
+    {
+      "sha256": "eb577cd99f0bd273fb9354080c17c716c37a0f0df2683478797248ccfa978ad6",
+      "kind": "prompt_chain",
+      "path": "experiments/unimate/20261204-motion-expansion-5060-r01/cases/C.json",
+      "bytes": 347
+    },
+    {
+      "sha256": "2c521bdbcc82cb13462bb2bd68f6f09450ca6f135e1a195996c1156d0f00ac9e",
+      "kind": "prompt_chain",
+      "path": "experiments/unimate/20261204-motion-expansion-5060-r01/cases/D.json",
+      "bytes": 390
+    }
+  ],
+  "parameters": {
+    "batch_size": 1,
+    "frames": [
+      {
+        "count": 160,
+        "tag": "A_o10_s42"
+      },
+      {
+        "count": 160,
+        "tag": "B_o10_s42"
+      },
+      {
+        "count": 210,
+        "tag": "C_o10_s42"
+      },
+      {
+        "count": 210,
+        "tag": "C_o10_s43"
+      },
+      {
+        "count": 310,
+        "tag": "D_o10_s42"
+      }
+    ],
+    "segment_frames": 60,
+    "prompt": [
+      {
+        "chain": [
+          "An object trots forward.",
+          "An object trots forward.",
+          "An object trots forward."
+        ],
+        "tag": "A_o10_s42"
+      },
+      {
+        "chain": [
+          "An object walks forward.",
+          "An object walks forward.",
+          "An object walks forward."
+        ],
+        "tag": "B_o10_s42"
+      },
+      {
+        "chain": [
+          "An object walks forward.",
+          "An object turns to the left in place.",
+          "An object walks forward.",
+          "An object stands still."
+        ],
+        "tag": "C_o10_s42"
+      },
+      {
+        "chain": [
+          "An object walks forward.",
+          "An object turns to the left in place.",
+          "An object walks forward.",
+          "An object stands still."
+        ],
+        "tag": "C_o10_s43"
+      },
+      {
+        "chain": [
+          "An object walks forward.",
+          "An object walks forward.",
+          "An object walks forward.",
+          "An object walks forward.",
+          "An object walks forward.",
+          "An object walks forward."
+        ],
+        "tag": "D_o10_s42"
+      }
+    ],
+    "source_fps": null,
+    "cfg_scale": 3.0,
+    "output_fps": 30,
+    "overlap_frames": 10,
+    "num_repetitions": 1,
+    "frame_interval": null,
+    "seed": [
+      42,
+      43
+    ]
+  },
+  "stages": [
+    {
+      "name": "rig_preprocess",
+      "status": "reused_existing_canonical"
+    },
+    {
+      "name": "sample",
+      "status": "passed"
+    },
+    {
+      "name": "export",
+      "status": "passed"
+    },
+    {
+      "name": "reimport",
+      "status": "passed"
+    },
+    {
+      "name": "quality_review",
+      "status": "limited_pass"
+    }
+  ],
+  "case_results": [
+    {
+      "seam_first_new_frames": [
+        60,
+        110
+      ],
+      "gpu_memory_before_after_mib": [
+        3447,
+        3496
+      ],
+      "fps": 30,
+      "sample_exit_code": 0,
+      "gpu_peak_mib": null,
+      "metrics": "analysis/A_o10_s42/metrics.json",
+      "prompt": [
+        "An object trots forward.",
+        "An object trots forward.",
+        "An object trots forward."
+      ],
+      "seed": 42,
+      "job": "jobs/A_o10_s42.json",
+      "frames": 160,
+      "tag": "A_o10_s42",
+      "asset": "unitree_go2",
+      "roundtrip": "roundtrip/A_o10_s42/summary.json"
+    },
+    {
+      "seam_first_new_frames": [
+        60,
+        110
+      ],
+      "gpu_memory_before_after_mib": [
+        3722,
+        3772
+      ],
+      "fps": 30,
+      "sample_exit_code": 0,
+      "gpu_peak_mib": null,
+      "metrics": "analysis/B_o10_s42/metrics.json",
+      "prompt": [
+        "An object walks forward.",
+        "An object walks forward.",
+        "An object walks forward."
+      ],
+      "seed": 42,
+      "job": "jobs/B_o10_s42.json",
+      "frames": 160,
+      "tag": "B_o10_s42",
+      "asset": "Sheep",
+      "roundtrip": "roundtrip/B_o10_s42/summary.json"
+    },
+    {
+      "seam_first_new_frames": [
+        60,
+        110,
+        160
+      ],
+      "gpu_memory_before_after_mib": [
+        3650,
+        3854
+      ],
+      "fps": 30,
+      "sample_exit_code": 0,
+      "gpu_peak_mib": null,
+      "metrics": "analysis/C_o10_s42/metrics.json",
+      "prompt": [
+        "An object walks forward.",
+        "An object turns to the left in place.",
+        "An object walks forward.",
+        "An object stands still."
+      ],
+      "seed": 42,
+      "job": "jobs/C_o10_s42.json",
+      "frames": 210,
+      "tag": "C_o10_s42",
+      "asset": "Sheep",
+      "roundtrip": "roundtrip/C_o10_s42/summary.json"
+    },
+    {
+      "seam_first_new_frames": [
+        60,
+        110,
+        160
+      ],
+      "gpu_memory_before_after_mib": [
+        3828,
+        3780
+      ],
+      "fps": 30,
+      "sample_exit_code": 0,
+      "gpu_peak_mib": null,
+      "metrics": "analysis/C_o10_s43/metrics.json",
+      "prompt": [
+        "An object walks forward.",
+        "An object turns to the left in place.",
+        "An object walks forward.",
+        "An object stands still."
+      ],
+      "seed": 43,
+      "job": "jobs/C_o10_s43.json",
+      "frames": 210,
+      "tag": "C_o10_s43",
+      "asset": "Sheep",
+      "roundtrip": "roundtrip/C_o10_s43/summary.json"
+    },
+    {
+      "seam_first_new_frames": [
+        60,
+        110,
+        160,
+        210,
+        260
+      ],
+      "gpu_memory_before_after_mib": [
+        3989,
+        3952
+      ],
+      "fps": 30,
+      "sample_exit_code": 0,
+      "gpu_peak_mib": null,
+      "metrics": "analysis/D_o10_s42/metrics.json",
+      "prompt": [
+        "An object walks forward.",
+        "An object walks forward.",
+        "An object walks forward.",
+        "An object walks forward.",
+        "An object walks forward.",
+        "An object walks forward."
+      ],
+      "seed": 42,
+      "job": "jobs/D_o10_s42.json",
+      "frames": 310,
+      "tag": "D_o10_s42",
+      "asset": "Sheep",
+      "roundtrip": "roundtrip/D_o10_s42/summary.json"
+    }
+  ],
+  "outputs": [
+    {
+      "sha256": "8576dd8e855a824545b2e5fb961957e50f1fbea3c09d03bb2173f621a3cced36",
+      "path": "outputs/A_o10_s42/motion_expand/motions/unitree_go2-A_go2_trot_x3-rep_0-0.npy",
+      "tag": "A_o10_s42",
+      "bytes": 138368
+    },
+    {
+      "sha256": "4fdd271f410ca49df339c7fb91b0e75d89e04639c98937ac8830650a43e5433d",
+      "path": "exports/A_o10_s42/unitree_go2-A_go2_trot_x3-rep_0-0.glb",
+      "tag": "A_o10_s42",
+      "bytes": 8881652
+    },
+    {
+      "sha256": "535143413304c038c08429a5e2d7dabed05d7ee9b1122fd4721cdc13389c10e1",
+      "path": "exports/A_o10_s42/unitree_go2-A_go2_trot_x3-rep_0-0.fbx",
+      "tag": "A_o10_s42",
+      "bytes": 7610972
+    },
+    {
+      "sha256": "0713f5c1998f7c4716d6dd05733f6e2d0f170b623ec7e20dc3c2ba34e9f7efbb",
+      "path": "media/A_o10_s42.mp4",
+      "tag": "A_o10_s42",
+      "bytes": 1147519
+    },
+    {
+      "sha256": "395a476209bf27706ba1cd374887fb8e5cda0cec05e20451675272e67577be9f",
+      "path": "outputs/B_o10_s42/motion_expand/motions/Sheep-B_walk_x3-rep_0-0.npy",
+      "tag": "B_o10_s42",
+      "bytes": 184448
+    },
+    {
+      "sha256": "220007aec4439f1588db271c60cbaf75ab8d21cfd8d39262e0584ac7417aeef0",
+      "path": "exports/B_o10_s42/Sheep-B_walk_x3-rep_0-0.glb",
+      "tag": "B_o10_s42",
+      "bytes": 198152
+    },
+    {
+      "sha256": "55e54f6ca49091047ea07b465d8a4ee003ceb499416fe663a9179db32d203f4a",
+      "path": "exports/B_o10_s42/Sheep-B_walk_x3-rep_0-0.fbx",
+      "tag": "B_o10_s42",
+      "bytes": 280956
+    },
+    {
+      "sha256": "7dc434512a2e0d2d4334e92a25ff2ecb38375e3daaac627d59f999e8ee3b6ce9",
+      "path": "media/B_o10_s42.mp4",
+      "tag": "B_o10_s42",
+      "bytes": 595839
+    },
+    {
+      "sha256": "0a4935f0b51624ff3dd3cb32e141e0a584fe24b1ab3ed1707bfcc1bcd789c7d3",
+      "path": "outputs/C_o10_s42/motion_expand/motions/Sheep-C_walk_left_walk_stand-rep_0-0.npy",
+      "tag": "C_o10_s42",
+      "bytes": 242048
+    },
+    {
+      "sha256": "eee3cf05a1c6b6f0d73434fb9ab339933dcfb4b53560e4a25f40999ff4dcf20b",
+      "path": "exports/C_o10_s42/Sheep-C_walk_left_walk_stand-rep_0-0.glb",
+      "tag": "C_o10_s42",
+      "bytes": 231968
+    },
+    {
+      "sha256": "7b33cdc6273d3b8f4c104a10f417e31f87e511f8e73c0c22dfb53df4afbc599b",
+      "path": "exports/C_o10_s42/Sheep-C_walk_left_walk_stand-rep_0-0.fbx",
+      "tag": "C_o10_s42",
+      "bytes": 293548
+    },
+    {
+      "sha256": "ab50ad4dfbba5782587ed978f4be5f8f8df6891b20f71961e232854f5466600c",
+      "path": "media/C_o10_s42.mp4",
+      "tag": "C_o10_s42",
+      "bytes": 624585
+    },
+    {
+      "sha256": "3bbde77b273ad02d05b1103c612b66fb5cfff564d18c89d88dca4451c3a5f6a4",
+      "path": "outputs/C_o10_s43/motion_expand/motions/Sheep-C_walk_left_walk_stand-rep_0-0.npy",
+      "tag": "C_o10_s43",
+      "bytes": 242048
+    },
+    {
+      "sha256": "19e14a45942b281f327b48a657e95c17f98aa3822ed3d4a4dbebfaca03a435c3",
+      "path": "exports/C_o10_s43/Sheep-C_walk_left_walk_stand-rep_0-0.glb",
+      "tag": "C_o10_s43",
+      "bytes": 231968
+    },
+    {
+      "sha256": "e5b96a3c0b7198d4dbe67bd73e7d2623121da3bed897e79fc540826e7db90c28",
+      "path": "exports/C_o10_s43/Sheep-C_walk_left_walk_stand-rep_0-0.fbx",
+      "tag": "C_o10_s43",
+      "bytes": 298124
+    },
+    {
+      "sha256": "f660fdae654f73b26c55af181be2ae745a3ff3fe798dd102dadbbc15b3684dab",
+      "path": "media/C_o10_s43.mp4",
+      "tag": "C_o10_s43",
+      "bytes": 796084
+    },
+    {
+      "sha256": "3022a1410978f026c7d332a031f6aae53123db4bbcbb69dc6b4dc6c607e0e9a2",
+      "path": "outputs/D_o10_s42/motion_expand/motions/Sheep-D_walk_x6-rep_0-0.npy",
+      "tag": "D_o10_s42",
+      "bytes": 357248
+    },
+    {
+      "sha256": "78965251c2a73d524d6eac6d6c15666de7237c871d1c1af987fe5d03014c59a0",
+      "path": "exports/D_o10_s42/Sheep-D_walk_x6-rep_0-0.glb",
+      "tag": "D_o10_s42",
+      "bytes": 299560
+    },
+    {
+      "sha256": "d714fb4fcf6c75a4ba4d0794abe62043707872b396bfc9bff91578a5732cdd1a",
+      "path": "exports/D_o10_s42/Sheep-D_walk_x6-rep_0-0.fbx",
+      "tag": "D_o10_s42",
+      "bytes": 332812
+    },
+    {
+      "sha256": "d20ee9a5b4ef5fc0fdbeaaa31b890c9cf56bb485d1fae5ceab86632e1f696dfb",
+      "path": "media/D_o10_s42.mp4",
+      "tag": "D_o10_s42",
+      "bytes": 1198974
+    }
+  ],
+  "representatives": {
+    "retained_technical_failure": "logs/A_o10_s42_export_attempt1_python_path.log",
+    "quality_limitation": "analysis/C_o10_s43/seam_windows.csv",
+    "success": "media/D_o10_s42.mp4"
+  },
+  "archive": {
+    "report": "REPORT_zh.md",
+    "independent_acceptance": "ACCEPTANCE_zh.md",
+    "verification": "verification.json",
+    "o20": "not_run: issues were not confined to seams"
+  },
+  "validation": {
+    "technical": "passed_5_of_5",
+    "motion_quality": "limited_pass",
+    "notes": "Motion continuity and semantics are usable in these examples; speed and foot sliding remain problematic. No arbitrary-length or general success claim."
+  }
+}

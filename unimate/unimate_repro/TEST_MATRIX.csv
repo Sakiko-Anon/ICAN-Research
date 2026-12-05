@@ -1,0 +1,10 @@
+experiment_id,name,phase,asset,prompt,reps,seed,status,result_summary
+E1,Environment_Check,1,RTX5090,n/a,n/a,n/a,SUCCESS,torch 2.8.0+cu128 / sm_120 / matmul+conv2d 实测通过；logs/environment_check.log
+M1,Model_Download,2,Linzhan/UniMate,n/a,n/a,n/a,SUCCESS,checkpoint 1.19GB 443 张量加载成功；logs/download_model.log
+T1,Test_A_Eagle,3,assets/examples/eagle,An object flaps its wings.,3,42,SUCCESS,"3rep 全部产物验证通过(13/13 OK)；GLB 含1 animation/102 channels；artifacts/eagle"
+T2,Test_B_UnitreeGo2,3,assets/examples/unitree_go2,An object trots forward.,3,42,SUCCESS,"3rep 13/13 OK；GLB 96+ channels；artifacts/unitree_go2"
+T3,Test_C_Shark,3,assets/examples/shark,An object swims and turns around.,3,42,SUCCESS,"3rep 13/13 OK；artifacts/shark"
+T4,Cross_Skeleton,4,eagle+unitree_go2+shark,An object turns around.,3x3,42,SUCCESS,"同一checkpoint零修改处理3种拓扑；每组13/13 OK；artifacts/cross_skeleton"
+T5,Custom_Rig,5,assets/examples/shark/shark.glb,TBD,1,42,SUCCESS,"rig_preprocess --annotate rule 端到端产出 cond.npy+canonical GLB(16关节,fits)；用示例资产验证不等同未见骨架；artifacts/custom_rig/shark_repro"
+T6,Inbetweening,6,需真实motion clip,clip caption,3,42,NOT_EXECUTED,缺clip数据源；源码级接口分析见 reports/06
+P1,VRAM_Probe,n/a,eagle+shark,An object flaps its wings.,1,42,SUCCESS,采样峰值显存 1148MiB；单条采样 4.2-5.6s；logs/vram_probe2.log

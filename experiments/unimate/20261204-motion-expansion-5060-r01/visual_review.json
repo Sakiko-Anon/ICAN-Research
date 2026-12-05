@@ -1,0 +1,61 @@
+{
+  "review_completed": true,
+  "method": "Actually viewed every full actual-skinned MP4 and its keyframe sheet. Videos are rendered from freshly reimported GLB ARMATURE-modifier evaluated vertices, not NPY skeleton proxies. Numeric metrics were reviewed separately.",
+  "motion_postprocessing": "None. No smoothing, retiming, replacement, or aesthetic motion edits. The Sheep camera target alone was corrected from root to rest-mesh center after the first B render cropped the head; B was rerendered from the same evaluated vertices.",
+  "cases": {
+    "A_o10_s42": {
+      "reviewed_media": ["media/A_o10_s42.mp4", "media/A_o10_s42_keyframes.jpg"],
+      "technical_verdict": "通过：160帧，GLB/FBX均可重导入，蒙皮与动作有效。",
+      "quality_verdict": "有限通过：可辨识连续trot与前进，两个接缝无可见重置；自然度受滑步、地面穿透和逐渐右偏限制。",
+      "observations": [
+        "四肢持续交替摆动，三段均保持前进；60/110附近没有可见瞬移、姿态钉回或动作重启。",
+        "全段yaw净变化-32.50度，属于逐渐右向航向漂移，不是接缝瞬时跳转。",
+        "接触足可见滑移；最大地面穿透0.046115m（帧24），需记录，不能仅凭导出成功称自然步态。"
+      ]
+    },
+    "B_o10_s42": {
+      "reviewed_media": ["media/B_o10_s42.mp4", "media/B_o10_s42_keyframes.jpg"],
+      "technical_verdict": "通过：160帧，GLB/FBX均可重导入，蒙皮与动作有效。",
+      "quality_verdict": "有限通过：连续行走且无接缝重置；第三段步幅/速度明显减小，接触滑步仍存在。",
+      "observations": [
+        "行走语义可辨识，三段根位置均继续前进；接缝60/110未见瞬移或姿态重置。",
+        "三段根水平均速约0.824/0.913/0.251m/s，第三段明显放慢但不是停止，也不是接缝跳变。",
+        "求值蒙皮最大地面穿透为0；足部接触滑步和较小步幅限制自然度。"
+      ]
+    },
+    "C_o10_s42": {
+      "reviewed_media": ["media/C_o10_s42.mp4", "media/C_o10_s42_keyframes.jpg"],
+      "technical_verdict": "通过：210帧，GLB/FBX均可重导入，蒙皮与动作有效。",
+      "quality_verdict": "有限通过：左转、新航向前进、末端静止三项语义分别成立，接缝连续；步行较慢且有接触滑移。",
+      "observations": [
+        "60–109帧身体向左转动72.77度，根路径仅0.04138m，属于原地左转而非右转过前进。",
+        "110–159帧沿新航向投影前进0.31615m，所有步进投影均为正；但均速约0.1966m/s，较慢。",
+        "160–209帧根水平净位移0.00470m、均速0.00642m/s，视觉上保持站立；非根关节仍有约0.04834m/s平均残余运动。",
+        "三个接缝均未见重置；最大地面穿透0.004342m，轻微，不单独否决。"
+      ]
+    },
+    "D_o10_s42": {
+      "reviewed_media": ["media/D_o10_s42.mp4", "media/D_o10_s42_keyframes.jpg"],
+      "technical_verdict": "通过：310帧/10.333秒，五个实际接缝均保留，GLB/FBX与蒙皮有效。",
+      "quality_verdict": "有限通过：六段持续行走且没有累积失效或接缝重置；第三段短暂放慢，后段恢复，滑步限制自然度。",
+      "observations": [
+        "六段根水平均速约0.824/0.913/0.251/0.592/1.045/0.897m/s，第三段下降后并未累积恶化，第五、六段恢复。",
+        "60/110/160/210/260均无可见瞬移或动作重启；全段路径7.745m，净yaw变化+4.68度。",
+        "最大地面穿透为0；接触滑步在多个段内和接缝邻域均存在，不是单纯接缝问题。"
+      ]
+    },
+    "C_o10_s43": {
+      "reviewed_media": ["media/C_o10_s43.mp4", "media/C_o10_s43_keyframes.jpg"],
+      "technical_verdict": "通过：210帧，GLB/FBX均可重导入，蒙皮与动作有效。",
+      "quality_verdict": "有限通过：与seed42一样满足左转/新航向前进/末端静止，无接缝重置；速度和滑步有seed差异。",
+      "observations": [
+        "左转80.89度，根路径0.06149m；新航向投影前进1.50244m且所有步进投影为正。",
+        "末段根水平净位移0.03858m、均速0.02408m/s，非根关节平均残余运动0.04980m/s；视觉保持站立但不如seed42根部稳定。",
+        "接缝60未见瞬移，但非根关节峰值3.820m/s、接触滑移3.896m/s，高于本段内nominal p95，记为显著接触告警而非重置。",
+        "最大地面穿透为0。"
+      ]
+    }
+  },
+  "overlap_20_decision": "未运行。观察到的是全局接触滑步、速度变化和航向漂移，不是局限于接缝且全局指令遵循完好的独立缺陷；因此不满足预注册O=20触发条件。",
+  "robustness_scope": "只对代表C增加seed43；两个seed都满足三项语义，但不据此泛化到全部seed、动作或骨架。"
+}

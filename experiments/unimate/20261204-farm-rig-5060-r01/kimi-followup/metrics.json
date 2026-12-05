@@ -1,0 +1,892 @@
+{
+  "method": "Fresh Blender glTF import; evaluated ARMATURE-modified mesh vertices at every frame; no NPY or bone-only substitution",
+  "blender_version": "4.0.2",
+  "ground_z": 0.0,
+  "flight_definition": "Each foot's weighted (>0.5) vertices all above z=0.05*rest_height; all four feet simultaneously",
+  "landing_definition": "Absolute whole-mesh lowest z in each of the last 3 frames <=0.10*rest_height; root criterion reported separately",
+  "edge_stretch_definition": "Current length / reimported bind-pose length on unique triangulated-mesh edges; rest edges <=1e-4 excluded",
+  "results": {
+    "Sheep_old_42": {
+      "seed": 42,
+      "variant": "old",
+      "glb": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Sheep/jump_up/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "546636b595bc07ffe1a0336e95e61de8932594cbd2c616394b5457e6de96aabf",
+      "coordinate_system": "Blender world, z up; shared ground z=0",
+      "frames": 60,
+      "source_frame_range": [
+        0,
+        59
+      ],
+      "fps": 30,
+      "vertex_count": 1258,
+      "triangle_count": 612,
+      "unique_edge_count": 1547,
+      "valid_edge_count": 1547,
+      "rest_height": 1.124968932996876,
+      "flight_threshold_z": 0.0562484466498438,
+      "landing_tolerance_z": 0.1124968932996876,
+      "whole_mesh_initial_min_z": -0.022294901311397552,
+      "whole_mesh_last3_min_z": [
+        1.9109770059585571,
+        1.9362939596176147,
+        1.941737174987793
+      ],
+      "whole_mesh_last3_max_abs_min_z": 1.941737174987793,
+      "max_ground_penetration": 0.0504562146961689,
+      "max_ground_penetration_clip_frame": 20,
+      "minimum_whole_mesh_z": -0.0504562146961689,
+      "all_four_airborne_frames": 19,
+      "all_four_airborne_seconds": 0.6333333333333333,
+      "all_four_longest_airborne_frames": 19,
+      "all_four_longest_airborne_seconds": 0.6333333333333333,
+      "all_four_airborne_intervals_clip_frames": [
+        [
+          41,
+          59
+        ]
+      ],
+      "last3_root_height_delta_max": 1.9428719282150269,
+      "max_adjacent_vertex_displacement": 0.32144944039562234,
+      "max_adjacent_vertex_displacement_to_clip_frame": 43,
+      "worst_frame_p99_adjacent_vertex_displacement": 0.313734386658633,
+      "worst_frame_p99_edge_stretch": 12.54339151971643,
+      "worst_frame_p99_edge_stretch_clip_frame": 59,
+      "max_edge_stretch": 23.966159568822647,
+      "max_edge_stretch_clip_frame": 56,
+      "max_fraction_edges_over_1_5": 0.13768584356819652,
+      "passes_preregistered_flight": true,
+      "passes_last3_lowest_point": false,
+      "passes_last3_root_height": false,
+      "passes_no_ground_penetration_1e-4": false,
+      "feet": {
+        "FrontFoot.L": {
+          "weighted_vertex_count": 30,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 19,
+          "airborne_seconds": 0.6333333333333333,
+          "longest_airborne_frames": 19,
+          "longest_airborne_seconds": 0.6333333333333333,
+          "airborne_intervals_clip_frames": [
+            [
+              41,
+              59
+            ]
+          ],
+          "minimum_z": -0.04395502805709839,
+          "maximum_penetration": 0.04395502805709839,
+          "last3_minimum_z": [
+            1.9109770059585571,
+            1.9362939596176147,
+            1.941737174987793
+          ]
+        },
+        "FrontFoot.R": {
+          "weighted_vertex_count": 31,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 19,
+          "airborne_seconds": 0.6333333333333333,
+          "longest_airborne_frames": 19,
+          "longest_airborne_seconds": 0.6333333333333333,
+          "airborne_intervals_clip_frames": [
+            [
+              41,
+              59
+            ]
+          ],
+          "minimum_z": -0.04276399314403534,
+          "maximum_penetration": 0.04276399314403534,
+          "last3_minimum_z": [
+            1.9224321842193604,
+            1.9480993747711182,
+            1.9539785385131836
+          ]
+        },
+        "BackFoot.L": {
+          "weighted_vertex_count": 16,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 20,
+          "airborne_seconds": 0.6666666666666666,
+          "longest_airborne_frames": 20,
+          "longest_airborne_seconds": 0.6666666666666666,
+          "airborne_intervals_clip_frames": [
+            [
+              40,
+              59
+            ]
+          ],
+          "minimum_z": -0.035018619149923325,
+          "maximum_penetration": 0.035018619149923325,
+          "last3_minimum_z": [
+            1.945722222328186,
+            1.96670401096344,
+            1.966202974319458
+          ]
+        },
+        "BackFoot.R": {
+          "weighted_vertex_count": 13,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 20,
+          "airborne_seconds": 0.6666666666666666,
+          "longest_airborne_frames": 20,
+          "longest_airborne_seconds": 0.6666666666666666,
+          "airborne_intervals_clip_frames": [
+            [
+              40,
+              59
+            ]
+          ],
+          "minimum_z": -0.023775730282068253,
+          "maximum_penetration": 0.023775730282068253,
+          "last3_minimum_z": [
+            1.9552887678146362,
+            1.9758497476577759,
+            1.9757665395736694
+          ]
+        }
+      }
+    },
+    "Sheep_chaintrack_42": {
+      "seed": 42,
+      "variant": "chaintrack",
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "e169c64a90f6bc9896bf8f7bf35eb32f4a04206b4fd5313752212328e5989391",
+      "coordinate_system": "Blender world, z up; shared ground z=0",
+      "frames": 60,
+      "source_frame_range": [
+        0,
+        59
+      ],
+      "fps": 30,
+      "vertex_count": 1258,
+      "triangle_count": 612,
+      "unique_edge_count": 1547,
+      "valid_edge_count": 1547,
+      "rest_height": 1.124968932996876,
+      "flight_threshold_z": 0.0562484466498438,
+      "landing_tolerance_z": 0.1124968932996876,
+      "whole_mesh_initial_min_z": 0.10588746517896652,
+      "whole_mesh_last3_min_z": [
+        -0.010002660565078259,
+        -0.009636763483285904,
+        -0.011184153147041798
+      ],
+      "whole_mesh_last3_max_abs_min_z": 0.011184153147041798,
+      "max_ground_penetration": 0.011184153147041798,
+      "max_ground_penetration_clip_frame": 59,
+      "minimum_whole_mesh_z": -0.011184153147041798,
+      "all_four_airborne_frames": 36,
+      "all_four_airborne_seconds": 1.2,
+      "all_four_longest_airborne_frames": 19,
+      "all_four_longest_airborne_seconds": 0.6333333333333333,
+      "all_four_airborne_intervals_clip_frames": [
+        [
+          0,
+          16
+        ],
+        [
+          20,
+          38
+        ]
+      ],
+      "last3_root_height_delta_max": 0.0019059368642047048,
+      "max_adjacent_vertex_displacement": 0.08585038778304598,
+      "max_adjacent_vertex_displacement_to_clip_frame": 39,
+      "worst_frame_p99_adjacent_vertex_displacement": 0.08452833463881006,
+      "worst_frame_p99_edge_stretch": 1.495296602209968,
+      "worst_frame_p99_edge_stretch_clip_frame": 0,
+      "max_edge_stretch": 1.709544849387982,
+      "max_edge_stretch_clip_frame": 40,
+      "max_fraction_edges_over_1_5": 0.010342598577892695,
+      "passes_preregistered_flight": true,
+      "passes_last3_lowest_point": true,
+      "passes_last3_root_height": true,
+      "passes_no_ground_penetration_1e-4": false,
+      "feet": {
+        "FrontFoot.L": {
+          "weighted_vertex_count": 30,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 52,
+          "airborne_seconds": 1.7333333333333334,
+          "longest_airborne_frames": 50,
+          "longest_airborne_seconds": 1.6666666666666667,
+          "airborne_intervals_clip_frames": [
+            [
+              0,
+              49
+            ],
+            [
+              58,
+              59
+            ]
+          ],
+          "minimum_z": 0.045698218047618866,
+          "maximum_penetration": 0.0,
+          "last3_minimum_z": [
+            0.05182981491088867,
+            0.05637023225426674,
+            0.06335363537073135
+          ]
+        },
+        "FrontFoot.R": {
+          "weighted_vertex_count": 31,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 48,
+          "airborne_seconds": 1.6,
+          "longest_airborne_frames": 47,
+          "longest_airborne_seconds": 1.5666666666666667,
+          "airborne_intervals_clip_frames": [
+            [
+              0,
+              46
+            ],
+            [
+              59,
+              59
+            ]
+          ],
+          "minimum_z": 0.03891636058688164,
+          "maximum_penetration": 0.0,
+          "last3_minimum_z": [
+            0.049941353499889374,
+            0.05337357148528099,
+            0.05888764560222626
+          ]
+        },
+        "BackFoot.L": {
+          "weighted_vertex_count": 16,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 41,
+          "airborne_seconds": 1.3666666666666667,
+          "longest_airborne_frames": 24,
+          "longest_airborne_seconds": 0.8,
+          "airborne_intervals_clip_frames": [
+            [
+              0,
+              16
+            ],
+            [
+              20,
+              43
+            ]
+          ],
+          "minimum_z": -0.007696119602769613,
+          "maximum_penetration": 0.007696119602769613,
+          "last3_minimum_z": [
+            -0.006828018929809332,
+            -0.006449240725487471,
+            -0.007696119602769613
+          ]
+        },
+        "BackFoot.R": {
+          "weighted_vertex_count": 13,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 39,
+          "airborne_seconds": 1.3,
+          "longest_airborne_frames": 39,
+          "longest_airborne_seconds": 1.3,
+          "airborne_intervals_clip_frames": [
+            [
+              0,
+              38
+            ]
+          ],
+          "minimum_z": -0.011184153147041798,
+          "maximum_penetration": 0.011184153147041798,
+          "last3_minimum_z": [
+            -0.010002660565078259,
+            -0.009636763483285904,
+            -0.011184153147041798
+          ]
+        }
+      }
+    },
+    "Sheep_finish_42": {
+      "seed": 42,
+      "variant": "finish",
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_finish_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "8c926eb22dcaefd4de72c1ff05ee9652ee8b2f1f4b2f99ad5526b794ff56ed74",
+      "coordinate_system": "Blender world, z up; shared ground z=0",
+      "frames": 60,
+      "source_frame_range": [
+        0,
+        59
+      ],
+      "fps": 30,
+      "vertex_count": 1258,
+      "triangle_count": 612,
+      "unique_edge_count": 1547,
+      "valid_edge_count": 1547,
+      "rest_height": 1.124968932996876,
+      "flight_threshold_z": 0.0562484466498438,
+      "landing_tolerance_z": 0.1124968932996876,
+      "whole_mesh_initial_min_z": -1.2934124526964297e-07,
+      "whole_mesh_last3_min_z": [
+        0.0019057566532865167,
+        0.0010683113941922784,
+        -2.1900767421811906e-07
+      ],
+      "whole_mesh_last3_max_abs_min_z": 0.0019057566532865167,
+      "max_ground_penetration": 0.00867996271699667,
+      "max_ground_penetration_clip_frame": 12,
+      "minimum_whole_mesh_z": -0.00867996271699667,
+      "all_four_airborne_frames": 19,
+      "all_four_airborne_seconds": 0.6333333333333333,
+      "all_four_longest_airborne_frames": 19,
+      "all_four_longest_airborne_seconds": 0.6333333333333333,
+      "all_four_airborne_intervals_clip_frames": [
+        [
+          20,
+          38
+        ]
+      ],
+      "last3_root_height_delta_max": 0.001905936747789383,
+      "max_adjacent_vertex_displacement": 0.114182668625837,
+      "max_adjacent_vertex_displacement_to_clip_frame": 39,
+      "worst_frame_p99_adjacent_vertex_displacement": 0.10998469701027844,
+      "worst_frame_p99_edge_stretch": 1.4270214335179767,
+      "worst_frame_p99_edge_stretch_clip_frame": 37,
+      "max_edge_stretch": 1.7083858750508751,
+      "max_edge_stretch_clip_frame": 39,
+      "max_fraction_edges_over_1_5": 0.006464124111182934,
+      "passes_preregistered_flight": true,
+      "passes_last3_lowest_point": true,
+      "passes_last3_root_height": true,
+      "passes_no_ground_penetration_1e-4": false,
+      "feet": {
+        "FrontFoot.L": {
+          "weighted_vertex_count": 30,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 25,
+          "airborne_seconds": 0.8333333333333334,
+          "longest_airborne_frames": 25,
+          "longest_airborne_seconds": 0.8333333333333334,
+          "airborne_intervals_clip_frames": [
+            [
+              17,
+              41
+            ]
+          ],
+          "minimum_z": -0.007586264051496983,
+          "maximum_penetration": 0.007586264051496983,
+          "last3_minimum_z": [
+            0.001905994606204331,
+            0.0010685493471100926,
+            1.708259844690474e-08
+          ]
+        },
+        "FrontFoot.R": {
+          "weighted_vertex_count": 31,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 24,
+          "airborne_seconds": 0.8,
+          "longest_airborne_frames": 24,
+          "longest_airborne_seconds": 0.8,
+          "airborne_intervals_clip_frames": [
+            [
+              17,
+              40
+            ]
+          ],
+          "minimum_z": -0.00867996271699667,
+          "maximum_penetration": 0.00867996271699667,
+          "last3_minimum_z": [
+            0.0019057566532865167,
+            0.0010683113941922784,
+            -2.1900767421811906e-07
+          ]
+        },
+        "BackFoot.L": {
+          "weighted_vertex_count": 16,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 21,
+          "airborne_seconds": 0.7,
+          "longest_airborne_frames": 21,
+          "longest_airborne_seconds": 0.7,
+          "airborne_intervals_clip_frames": [
+            [
+              20,
+              40
+            ]
+          ],
+          "minimum_z": 3.554424381491117e-07,
+          "maximum_penetration": 0.0,
+          "last3_minimum_z": [
+            0.0019063350046053529,
+            0.0010688892798498273,
+            3.554424381491117e-07
+          ]
+        },
+        "BackFoot.R": {
+          "weighted_vertex_count": 13,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 22,
+          "airborne_seconds": 0.7333333333333333,
+          "longest_airborne_frames": 22,
+          "longest_airborne_seconds": 0.7333333333333333,
+          "airborne_intervals_clip_frames": [
+            [
+              17,
+              38
+            ]
+          ],
+          "minimum_z": 3.456634658505209e-07,
+          "maximum_penetration": 0.0,
+          "last3_minimum_z": [
+            0.0019063245272263885,
+            0.0010688795009627938,
+            3.456634658505209e-07
+          ]
+        }
+      }
+    },
+    "Sheep_old_43": {
+      "seed": 43,
+      "variant": "old",
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_base_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "74af6fbe915da3d345bd290f5a523b14dc60779bc2f13899d78e1c6c8dfe4da2",
+      "coordinate_system": "Blender world, z up; shared ground z=0",
+      "frames": 60,
+      "source_frame_range": [
+        0,
+        59
+      ],
+      "fps": 30,
+      "vertex_count": 1258,
+      "triangle_count": 612,
+      "unique_edge_count": 1547,
+      "valid_edge_count": 1547,
+      "rest_height": 1.124968932996876,
+      "flight_threshold_z": 0.0562484466498438,
+      "landing_tolerance_z": 0.1124968932996876,
+      "whole_mesh_initial_min_z": -1.0596956014633179,
+      "whole_mesh_last3_min_z": [
+        1.8313488960266113,
+        2.0211644172668457,
+        2.207066297531128
+      ],
+      "whole_mesh_last3_max_abs_min_z": 2.207066297531128,
+      "max_ground_penetration": 1.0596956014633179,
+      "max_ground_penetration_clip_frame": 0,
+      "minimum_whole_mesh_z": -1.0596956014633179,
+      "all_four_airborne_frames": 41,
+      "all_four_airborne_seconds": 1.3666666666666667,
+      "all_four_longest_airborne_frames": 41,
+      "all_four_longest_airborne_seconds": 1.3666666666666667,
+      "all_four_airborne_intervals_clip_frames": [
+        [
+          19,
+          59
+        ]
+      ],
+      "last3_root_height_delta_max": 2.249239206314087,
+      "max_adjacent_vertex_displacement": 0.29665909375756533,
+      "max_adjacent_vertex_displacement_to_clip_frame": 57,
+      "worst_frame_p99_adjacent_vertex_displacement": 0.2951085404945146,
+      "worst_frame_p99_edge_stretch": 6.895760276509472,
+      "worst_frame_p99_edge_stretch_clip_frame": 0,
+      "max_edge_stretch": 19.215508653124928,
+      "max_edge_stretch_clip_frame": 0,
+      "max_fraction_edges_over_1_5": 0.0989010989010989,
+      "passes_preregistered_flight": true,
+      "passes_last3_lowest_point": false,
+      "passes_last3_root_height": false,
+      "passes_no_ground_penetration_1e-4": false,
+      "feet": {
+        "FrontFoot.L": {
+          "weighted_vertex_count": 30,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 57,
+          "airborne_seconds": 1.9,
+          "longest_airborne_frames": 41,
+          "longest_airborne_seconds": 1.3666666666666667,
+          "airborne_intervals_clip_frames": [
+            [
+              0,
+              15
+            ],
+            [
+              19,
+              59
+            ]
+          ],
+          "minimum_z": 0.02381761558353901,
+          "maximum_penetration": 0.0,
+          "last3_minimum_z": [
+            1.8642462491989136,
+            2.0694656372070312,
+            2.279165744781494
+          ]
+        },
+        "FrontFoot.R": {
+          "weighted_vertex_count": 31,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 59,
+          "airborne_seconds": 1.9666666666666666,
+          "longest_airborne_frames": 42,
+          "longest_airborne_seconds": 1.4,
+          "airborne_intervals_clip_frames": [
+            [
+              0,
+              16
+            ],
+            [
+              18,
+              59
+            ]
+          ],
+          "minimum_z": 0.033801015466451645,
+          "maximum_penetration": 0.0,
+          "last3_minimum_z": [
+            1.8313488960266113,
+            2.0211644172668457,
+            2.207066297531128
+          ]
+        },
+        "BackFoot.L": {
+          "weighted_vertex_count": 16,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 41,
+          "airborne_seconds": 1.3666666666666667,
+          "longest_airborne_frames": 41,
+          "longest_airborne_seconds": 1.3666666666666667,
+          "airborne_intervals_clip_frames": [
+            [
+              19,
+              59
+            ]
+          ],
+          "minimum_z": -0.30306240916252136,
+          "maximum_penetration": 0.30306240916252136,
+          "last3_minimum_z": [
+            2.210885763168335,
+            2.399017572402954,
+            2.5942091941833496
+          ]
+        },
+        "BackFoot.R": {
+          "weighted_vertex_count": 13,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 42,
+          "airborne_seconds": 1.4,
+          "longest_airborne_frames": 42,
+          "longest_airborne_seconds": 1.4,
+          "airborne_intervals_clip_frames": [
+            [
+              18,
+              59
+            ]
+          ],
+          "minimum_z": -0.2294570505619049,
+          "maximum_penetration": 0.2294570505619049,
+          "last3_minimum_z": [
+            2.1617581844329834,
+            2.3266103267669678,
+            2.4919755458831787
+          ]
+        }
+      }
+    },
+    "Sheep_chaintrack_43": {
+      "seed": 43,
+      "variant": "chaintrack",
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "dca1695244ea3aa72bcaf9e83a9d1edccb728a7fb4e7d501ca50a038f376b7b6",
+      "coordinate_system": "Blender world, z up; shared ground z=0",
+      "frames": 60,
+      "source_frame_range": [
+        0,
+        59
+      ],
+      "fps": 30,
+      "vertex_count": 1258,
+      "triangle_count": 612,
+      "unique_edge_count": 1547,
+      "valid_edge_count": 1547,
+      "rest_height": 1.124968932996876,
+      "flight_threshold_z": 0.0562484466498438,
+      "landing_tolerance_z": 0.1124968932996876,
+      "whole_mesh_initial_min_z": 0.034197162836790085,
+      "whole_mesh_last3_min_z": [
+        -0.22180138528347015,
+        -0.24061240255832672,
+        -0.244694784283638
+      ],
+      "whole_mesh_last3_max_abs_min_z": 0.244694784283638,
+      "max_ground_penetration": 0.244694784283638,
+      "max_ground_penetration_clip_frame": 59,
+      "minimum_whole_mesh_z": -0.244694784283638,
+      "all_four_airborne_frames": 30,
+      "all_four_airborne_seconds": 1.0,
+      "all_four_longest_airborne_frames": 19,
+      "all_four_longest_airborne_seconds": 0.6333333333333333,
+      "all_four_airborne_intervals_clip_frames": [
+        [
+          8,
+          18
+        ],
+        [
+          20,
+          38
+        ]
+      ],
+      "last3_root_height_delta_max": 0.0019059368642047048,
+      "max_adjacent_vertex_displacement": 0.2020000463444843,
+      "max_adjacent_vertex_displacement_to_clip_frame": 56,
+      "worst_frame_p99_adjacent_vertex_displacement": 0.19530935696355892,
+      "worst_frame_p99_edge_stretch": 1.4265632014963137,
+      "worst_frame_p99_edge_stretch_clip_frame": 16,
+      "max_edge_stretch": 1.728431062454647,
+      "max_edge_stretch_clip_frame": 17,
+      "max_fraction_edges_over_1_5": 0.006464124111182934,
+      "passes_preregistered_flight": true,
+      "passes_last3_lowest_point": false,
+      "passes_last3_root_height": true,
+      "passes_no_ground_penetration_1e-4": false,
+      "feet": {
+        "FrontFoot.L": {
+          "weighted_vertex_count": 30,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 60,
+          "airborne_seconds": 2.0,
+          "longest_airborne_frames": 60,
+          "longest_airborne_seconds": 2.0,
+          "airborne_intervals_clip_frames": [
+            [
+              0,
+              59
+            ]
+          ],
+          "minimum_z": 0.08332938700914383,
+          "maximum_penetration": 0.0,
+          "last3_minimum_z": [
+            0.6844890117645264,
+            0.7286368012428284,
+            0.7183243036270142
+          ]
+        },
+        "FrontFoot.R": {
+          "weighted_vertex_count": 31,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 37,
+          "airborne_seconds": 1.2333333333333334,
+          "longest_airborne_frames": 19,
+          "longest_airborne_seconds": 0.6333333333333333,
+          "airborne_intervals_clip_frames": [
+            [
+              8,
+              18
+            ],
+            [
+              20,
+              38
+            ],
+            [
+              53,
+              59
+            ]
+          ],
+          "minimum_z": -0.013740901835262775,
+          "maximum_penetration": 0.013740901835262775,
+          "last3_minimum_z": [
+            0.3799336552619934,
+            0.5173889398574829,
+            0.6675026416778564
+          ]
+        },
+        "BackFoot.L": {
+          "weighted_vertex_count": 16,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 44,
+          "airborne_seconds": 1.4666666666666666,
+          "longest_airborne_frames": 38,
+          "longest_airborne_seconds": 1.2666666666666666,
+          "airborne_intervals_clip_frames": [
+            [
+              1,
+              38
+            ],
+            [
+              46,
+              51
+            ]
+          ],
+          "minimum_z": -0.1928347796201706,
+          "maximum_penetration": 0.1928347796201706,
+          "last3_minimum_z": [
+            -0.1928347796201706,
+            -0.175703227519989,
+            -0.1394202560186386
+          ]
+        },
+        "BackFoot.R": {
+          "weighted_vertex_count": 13,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 39,
+          "airborne_seconds": 1.3,
+          "longest_airborne_frames": 37,
+          "longest_airborne_seconds": 1.2333333333333334,
+          "airborne_intervals_clip_frames": [
+            [
+              2,
+              38
+            ],
+            [
+              48,
+              48
+            ],
+            [
+              50,
+              50
+            ]
+          ],
+          "minimum_z": -0.244694784283638,
+          "maximum_penetration": 0.244694784283638,
+          "last3_minimum_z": [
+            -0.22180138528347015,
+            -0.24061240255832672,
+            -0.244694784283638
+          ]
+        }
+      }
+    },
+    "Sheep_finish_43": {
+      "seed": 43,
+      "variant": "finish",
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_finish_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "glb_sha256": "682f62812f4c074876dedfdcb7c8af01703c832bba8421888f580db16abc97e8",
+      "coordinate_system": "Blender world, z up; shared ground z=0",
+      "frames": 60,
+      "source_frame_range": [
+        0,
+        59
+      ],
+      "fps": 30,
+      "vertex_count": 1258,
+      "triangle_count": 612,
+      "unique_edge_count": 1547,
+      "valid_edge_count": 1547,
+      "rest_height": 1.124968932996876,
+      "flight_threshold_z": 0.0562484466498438,
+      "landing_tolerance_z": 0.1124968932996876,
+      "whole_mesh_initial_min_z": -1.2934124526964297e-07,
+      "whole_mesh_last3_min_z": [
+        0.0019057566532865167,
+        0.0010683113941922784,
+        -2.1900767421811906e-07
+      ],
+      "whole_mesh_last3_max_abs_min_z": 0.0019057566532865167,
+      "max_ground_penetration": 0.037008341401815414,
+      "max_ground_penetration_clip_frame": 13,
+      "minimum_whole_mesh_z": -0.037008341401815414,
+      "all_four_airborne_frames": 19,
+      "all_four_airborne_seconds": 0.6333333333333333,
+      "all_four_longest_airborne_frames": 19,
+      "all_four_longest_airborne_seconds": 0.6333333333333333,
+      "all_four_airborne_intervals_clip_frames": [
+        [
+          20,
+          38
+        ]
+      ],
+      "last3_root_height_delta_max": 0.001905936747789383,
+      "max_adjacent_vertex_displacement": 0.1303600619215049,
+      "max_adjacent_vertex_displacement_to_clip_frame": 21,
+      "worst_frame_p99_adjacent_vertex_displacement": 0.12871045013872484,
+      "worst_frame_p99_edge_stretch": 1.3501990329718274,
+      "worst_frame_p99_edge_stretch_clip_frame": 18,
+      "max_edge_stretch": 1.7167448779071484,
+      "max_edge_stretch_clip_frame": 17,
+      "max_fraction_edges_over_1_5": 0.006464124111182934,
+      "passes_preregistered_flight": true,
+      "passes_last3_lowest_point": true,
+      "passes_last3_root_height": true,
+      "passes_no_ground_penetration_1e-4": false,
+      "feet": {
+        "FrontFoot.L": {
+          "weighted_vertex_count": 30,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 26,
+          "airborne_seconds": 0.8666666666666667,
+          "longest_airborne_frames": 26,
+          "longest_airborne_seconds": 0.8666666666666667,
+          "airborne_intervals_clip_frames": [
+            [
+              16,
+              41
+            ]
+          ],
+          "minimum_z": -0.024908702820539474,
+          "maximum_penetration": 0.024908702820539474,
+          "last3_minimum_z": [
+            0.001905994606204331,
+            0.0010685493471100926,
+            1.708259844690474e-08
+          ]
+        },
+        "FrontFoot.R": {
+          "weighted_vertex_count": 31,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 19,
+          "airborne_seconds": 0.6333333333333333,
+          "longest_airborne_frames": 19,
+          "longest_airborne_seconds": 0.6333333333333333,
+          "airborne_intervals_clip_frames": [
+            [
+              20,
+              38
+            ]
+          ],
+          "minimum_z": -0.03672957792878151,
+          "maximum_penetration": 0.03672957792878151,
+          "last3_minimum_z": [
+            0.0019057566532865167,
+            0.0010683113941922784,
+            -2.1900767421811906e-07
+          ]
+        },
+        "BackFoot.L": {
+          "weighted_vertex_count": 16,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 27,
+          "airborne_seconds": 0.9,
+          "longest_airborne_frames": 27,
+          "longest_airborne_seconds": 0.9,
+          "airborne_intervals_clip_frames": [
+            [
+              12,
+              38
+            ]
+          ],
+          "minimum_z": 3.554424381491117e-07,
+          "maximum_penetration": 0.0,
+          "last3_minimum_z": [
+            0.0019063350046053529,
+            0.0010688892798498273,
+            3.554424381491117e-07
+          ]
+        },
+        "BackFoot.R": {
+          "weighted_vertex_count": 13,
+          "airborne_threshold_z": 0.0562484466498438,
+          "airborne_frames": 27,
+          "airborne_seconds": 0.9,
+          "longest_airborne_frames": 27,
+          "longest_airborne_seconds": 0.9,
+          "airborne_intervals_clip_frames": [
+            [
+              12,
+              38
+            ]
+          ],
+          "minimum_z": 3.456634658505209e-07,
+          "maximum_penetration": 0.0,
+          "last3_minimum_z": [
+            0.0019063245272263885,
+            0.0010688795009627938,
+            3.456634658505209e-07
+          ]
+        }
+      }
+    }
+  }
+}

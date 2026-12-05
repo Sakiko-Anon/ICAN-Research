@@ -1,0 +1,2015 @@
+{
+  "status": "PASS",
+  "coordinate_system": "UniMate canonical coordinates, Y up",
+  "frames": 60,
+  "fps": 30,
+  "results": {
+    "jump_raw_42": {
+      "case": "jump",
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/jump_raw_42/samples/inbetween/motions/Sheep-jump-rep_0-0.npy",
+      "source_motion_sha256": "ad7a25b9ee0670cd68daf10b03b89f939954b27fdca0a4008994431d968bc45f",
+      "shape_T_J_D": [
+        60,
+        24,
+        12
+      ],
+      "endpoint": {
+        "joint_position_mean": 0.07731570024614877,
+        "joint_position_max": 0.15463137604508,
+        "joint_position_per_frame_mean": [
+          2.444721758365631e-08,
+          0.15463137604507995
+        ],
+        "root_position_l2": [
+          2.444721758365631e-08,
+          0.15463137604507993
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            2.444721758365631e-08,
+            0.0
+          ],
+          [
+            0.016759484484442096,
+            2.444721758365631e-08,
+            -0.1537204675292463
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          0.154631376045078
+        ],
+        "root_y_abs": [
+          2.444721758365631e-08,
+          2.444721758365631e-08
+        ],
+        "local_rotation_mean_deg": 0.0,
+        "local_rotation_max_deg": 0.0,
+        "local_rotation_per_frame_mean_deg": [
+          0.0,
+          0.0
+        ],
+        "global_rotation_mean_deg": 0.0,
+        "global_rotation_max_deg": 0.0,
+        "root_bone_rotation_deg": [
+          0.0,
+          0.0
+        ],
+        "root_facing_deg": [
+          4.84907347728797e-18,
+          4.84907347728797e-18
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.198554683241608,
+        "joint_position_rmse": 0.2373326419246787,
+        "joint_position_max": 0.45926161553691136,
+        "local_rotation_mean_deg": 7.7866444997130415,
+        "local_rotation_max_deg": 108.33863782469943,
+        "global_rotation_mean_deg": 8.680337338781744,
+        "global_rotation_max_deg": 55.01619705733808
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.005167419586177966,
+        "adjacent_joint_position_p99": 0.04232337459159133,
+        "adjacent_joint_position_max": 0.17581758146067755,
+        "adjacent_joint_position_max_to_frame": 1,
+        "adjacent_local_rotation_mean_deg": 0.7131544148096124,
+        "adjacent_local_rotation_p99_deg": 12.239485778590161,
+        "adjacent_local_rotation_max_deg": 62.53791804196841,
+        "adjacent_local_rotation_max_to_frame": 1
+      },
+      "recognizability": {
+        "root_height_range": 0.07508492469787598,
+        "all_four_joint_airborne_frames": 1,
+        "all_four_joint_longest_airborne_frames": 1,
+        "all_four_joint_airborne_interval_note": "Skeleton-joint proxy only; final media uses evaluated skin.",
+        "per_foot_max_height_above_endpoint_mean": [
+          0.11978396092818722,
+          0.09125287214068709,
+          0.05971039097335934,
+          0.11153107659173561
+        ],
+        "maximum_mean_joint_height_above_endpoints": 0.023551890080338644
+      },
+      "observation_endpoint_position_rotation_max_abs_error": 4.365008049456165e-08,
+      "observation_audit": {
+        "mode": "raw",
+        "case": "jump",
+        "official_sampler": "unimate.inference.motion_inbetweening.inbetween_sample_ode",
+        "wrapper_changes": [
+          "Ignore loader GT values; build x1 solely from the independent two-endpoint feature file.",
+          "Zero every non-keep and padding value before the ODE.",
+          "Set both observed endpoint physical velocity channels to zero using cond mean/std.",
+          "Assert temporal keep indices are exactly feature slots 0 and 59.",
+          "Instrument every fixed-step denoise call and verify the kept replacement path."
+        ],
+        "denoise_calls": 50,
+        "resolved_keep_feature_indices": [
+          0,
+          59
+        ],
+        "actual_output_pose_indices": [
+          0,
+          59
+        ],
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "x1_shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "nonkeep_nonzero_count": 0,
+        "endpoint_max_abs_physical_velocity": 1.1641532182693481e-10,
+        "condition_keys": [
+          "caption",
+          "caption_emb",
+          "caption_mask",
+          "caption_tokens",
+          "crop_start_ind",
+          "edge_indexs",
+          "graph_dist",
+          "joint_depths",
+          "joint_mask",
+          "joint_names_emb",
+          "joint_relations",
+          "lengths_mask",
+          "mean",
+          "motion_length",
+          "n_joints",
+          "object_type",
+          "offsets",
+          "parents",
+          "spectral_feats",
+          "split_tag",
+          "std",
+          "tpos_first_frame",
+          "tpos_first_frame_parents"
+        ],
+        "num_ode_steps": 50,
+        "max_root_projection_error_world_xz": 0.0,
+        "final_root_projection_error_world_xz": null,
+        "status": "completed"
+      }
+    },
+    "jump_raw_43": {
+      "case": "jump",
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/jump_raw_43/samples/inbetween/motions/Sheep-jump-rep_0-0.npy",
+      "source_motion_sha256": "cea066b091962756091397f0f53c735147453089de221ecda6756f5c77be0b1c",
+      "shape_T_J_D": [
+        60,
+        24,
+        12
+      ],
+      "endpoint": {
+        "joint_position_mean": 0.08543822435747067,
+        "joint_position_max": 0.1708764242677239,
+        "joint_position_per_frame_mean": [
+          2.444721758365631e-08,
+          0.17087642426772376
+        ],
+        "root_position_l2": [
+          2.444721758365631e-08,
+          0.17087642426772373
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            2.444721758365631e-08,
+            0.0
+          ],
+          [
+            0.040932010029179296,
+            2.444721758365631e-08,
+            0.1659015458803615
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          0.17087642426772198
+        ],
+        "root_y_abs": [
+          2.444721758365631e-08,
+          2.444721758365631e-08
+        ],
+        "local_rotation_mean_deg": 0.0,
+        "local_rotation_max_deg": 0.0,
+        "local_rotation_per_frame_mean_deg": [
+          0.0,
+          0.0
+        ],
+        "global_rotation_mean_deg": 0.0,
+        "global_rotation_max_deg": 0.0,
+        "root_bone_rotation_deg": [
+          0.0,
+          0.0
+        ],
+        "root_facing_deg": [
+          4.84907347728797e-18,
+          4.84907347728797e-18
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.26919734991183936,
+        "joint_position_rmse": 0.3450938967849525,
+        "joint_position_max": 1.4114097056403994,
+        "local_rotation_mean_deg": 7.919048909919758,
+        "local_rotation_max_deg": 103.14448082172369,
+        "global_rotation_mean_deg": 15.053208887133968,
+        "global_rotation_max_deg": 92.80976722273218
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.046233614325758225,
+        "adjacent_joint_position_p99": 0.9118699322407501,
+        "adjacent_joint_position_max": 1.3245522452453173,
+        "adjacent_joint_position_max_to_frame": 59,
+        "adjacent_local_rotation_mean_deg": 0.9193590741682768,
+        "adjacent_local_rotation_p99_deg": 11.88746555900565,
+        "adjacent_local_rotation_max_deg": 48.00928319921192,
+        "adjacent_local_rotation_max_to_frame": 59
+      },
+      "recognizability": {
+        "root_height_range": 1.0993508696556091,
+        "all_four_joint_airborne_frames": 7,
+        "all_four_joint_longest_airborne_frames": 7,
+        "all_four_joint_airborne_interval_note": "Skeleton-joint proxy only; final media uses evaluated skin.",
+        "per_foot_max_height_above_endpoint_mean": [
+          1.3220318585671307,
+          1.2193506480336167,
+          0.8909256427479078,
+          0.8747377633398314
+        ],
+        "maximum_mean_joint_height_above_endpoints": 1.027481911257953
+      },
+      "observation_endpoint_position_rotation_max_abs_error": 4.365008049456165e-08,
+      "observation_audit": {
+        "mode": "raw",
+        "case": "jump",
+        "official_sampler": "unimate.inference.motion_inbetweening.inbetween_sample_ode",
+        "wrapper_changes": [
+          "Ignore loader GT values; build x1 solely from the independent two-endpoint feature file.",
+          "Zero every non-keep and padding value before the ODE.",
+          "Set both observed endpoint physical velocity channels to zero using cond mean/std.",
+          "Assert temporal keep indices are exactly feature slots 0 and 59.",
+          "Instrument every fixed-step denoise call and verify the kept replacement path."
+        ],
+        "denoise_calls": 50,
+        "resolved_keep_feature_indices": [
+          0,
+          59
+        ],
+        "actual_output_pose_indices": [
+          0,
+          59
+        ],
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "x1_shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "nonkeep_nonzero_count": 0,
+        "endpoint_max_abs_physical_velocity": 1.1641532182693481e-10,
+        "condition_keys": [
+          "caption",
+          "caption_emb",
+          "caption_mask",
+          "caption_tokens",
+          "crop_start_ind",
+          "edge_indexs",
+          "graph_dist",
+          "joint_depths",
+          "joint_mask",
+          "joint_names_emb",
+          "joint_relations",
+          "lengths_mask",
+          "mean",
+          "motion_length",
+          "n_joints",
+          "object_type",
+          "offsets",
+          "parents",
+          "spectral_feats",
+          "split_tag",
+          "std",
+          "tpos_first_frame",
+          "tpos_first_frame_parents"
+        ],
+        "num_ode_steps": 50,
+        "max_root_projection_error_world_xz": 0.0,
+        "final_root_projection_error_world_xz": null,
+        "status": "completed"
+      }
+    },
+    "jump_aligned_42": {
+      "case": "jump",
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/jump_aligned_42/samples/inbetween/motions/Sheep-jump-rep_0-0.npy",
+      "source_motion_sha256": "6aba0a8141fd53e161909dcb711968a98a1e573bcc467c9f15e6dc8066746e99",
+      "shape_T_J_D": [
+        60,
+        24,
+        12
+      ],
+      "endpoint": {
+        "joint_position_mean": 2.4678056229102347e-08,
+        "joint_position_max": 2.490889487572578e-08,
+        "joint_position_per_frame_mean": [
+          2.444721758365631e-08,
+          2.4908894874548387e-08
+        ],
+        "root_position_l2": [
+          2.444721758365631e-08,
+          2.4908894872843753e-08
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            2.444721758365631e-08,
+            0.0
+          ],
+          [
+            -1.2761798777589596e-09,
+            2.444721758365631e-08,
+            -4.599778377634145e-09
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          4.7735307900701215e-09
+        ],
+        "root_y_abs": [
+          2.444721758365631e-08,
+          2.444721758365631e-08
+        ],
+        "local_rotation_mean_deg": 0.0,
+        "local_rotation_max_deg": 0.0,
+        "local_rotation_per_frame_mean_deg": [
+          0.0,
+          0.0
+        ],
+        "global_rotation_mean_deg": 0.0,
+        "global_rotation_max_deg": 0.0,
+        "root_bone_rotation_deg": [
+          0.0,
+          0.0
+        ],
+        "root_facing_deg": [
+          4.84907347728797e-18,
+          4.84907347728797e-18
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.15173445027598542,
+        "joint_position_rmse": 0.20988627022740464,
+        "joint_position_max": 0.4472525257612045,
+        "local_rotation_mean_deg": 8.198211500638285,
+        "local_rotation_max_deg": 107.6412076099062,
+        "global_rotation_mean_deg": 8.98838703994917,
+        "global_rotation_max_deg": 54.38465025620403
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.005364994521168073,
+        "adjacent_joint_position_p99": 0.042073556486670716,
+        "adjacent_joint_position_max": 0.16865845948306468,
+        "adjacent_joint_position_max_to_frame": 1,
+        "adjacent_local_rotation_mean_deg": 0.7064917514086274,
+        "adjacent_local_rotation_p99_deg": 13.916953865146903,
+        "adjacent_local_rotation_max_deg": 60.070697539647945,
+        "adjacent_local_rotation_max_to_frame": 1
+      },
+      "recognizability": {
+        "root_height_range": 0.06632339954376221,
+        "all_four_joint_airborne_frames": 3,
+        "all_four_joint_longest_airborne_frames": 3,
+        "all_four_joint_airborne_interval_note": "Skeleton-joint proxy only; final media uses evaluated skin.",
+        "per_foot_max_height_above_endpoint_mean": [
+          0.1213211498995739,
+          0.09109247637602624,
+          0.06262580286416153,
+          0.11377103838042707
+        ],
+        "maximum_mean_joint_height_above_endpoints": 0.013937355591449263
+      },
+      "observation_endpoint_position_rotation_max_abs_error": 4.365008049456165e-08,
+      "observation_audit": {
+        "mode": "aligned",
+        "case": "jump",
+        "official_sampler": "minimal local copy of official fixed-step Euler sampler plus in-loop root net-displacement projection",
+        "wrapper_changes": [
+          "Ignore loader GT values; build x1 solely from the independent two-endpoint feature file.",
+          "Zero every non-keep and padding value before the ODE.",
+          "Set both observed endpoint physical velocity channels to zero using cond mean/std.",
+          "Assert temporal keep indices are exactly feature slots 0 and 59.",
+          "Instrument every fixed-step denoise call and verify the kept replacement path.",
+          "During every ODE replacement, project only unobserved root XZ velocity slots 1..58 so their integrated net world displacement equals the two endpoint root positions. No intermediate root positions or velocities are read. Observed slots 0 and 59 stay zero."
+        ],
+        "denoise_calls": 50,
+        "resolved_keep_feature_indices": [
+          0,
+          59
+        ],
+        "actual_output_pose_indices": [
+          0,
+          59
+        ],
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "x1_shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "nonkeep_nonzero_count": 0,
+        "endpoint_max_abs_physical_velocity": 1.1641532182693481e-10,
+        "condition_keys": [
+          "caption",
+          "caption_emb",
+          "caption_mask",
+          "caption_tokens",
+          "crop_start_ind",
+          "edge_indexs",
+          "graph_dist",
+          "joint_depths",
+          "joint_mask",
+          "joint_names_emb",
+          "joint_relations",
+          "lengths_mask",
+          "mean",
+          "motion_length",
+          "n_joints",
+          "object_type",
+          "offsets",
+          "parents",
+          "spectral_feats",
+          "split_tag",
+          "std",
+          "tpos_first_frame",
+          "tpos_first_frame_parents"
+        ],
+        "target_root_delta_world_xz": [
+          1.3966210132831947e-10,
+          0.10000000149011612
+        ],
+        "root_constraint_source": "two endpoint world root positions only",
+        "num_ode_steps": 50,
+        "max_root_projection_error_world_xz": 0.0316261425614357,
+        "final_root_projection_error_world_xz": 5.180119111436454e-10,
+        "status": "completed"
+      }
+    },
+    "jump_aligned_43": {
+      "case": "jump",
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/jump_aligned_43/samples/inbetween/motions/Sheep-jump-rep_0-0.npy",
+      "source_motion_sha256": "8e24b3a0c335531d11e536af4ffa7762e58254d3920092d2432b258e3065f65b",
+      "shape_T_J_D": [
+        60,
+        24,
+        12
+      ],
+      "endpoint": {
+        "joint_position_mean": 2.44629527958858e-08,
+        "joint_position_max": 2.4478688008332975e-08,
+        "joint_position_per_frame_mean": [
+          2.444721758365631e-08,
+          2.4478688008115284e-08
+        ],
+        "root_position_l2": [
+          2.444721758365631e-08,
+          2.4478688007711994e-08
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            2.444721758365631e-08,
+            0.0
+          ],
+          [
+            -1.2393947432502038e-09,
+            2.444721758365631e-08,
+            -6.016366571603982e-11
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          1.2408541398039619e-09
+        ],
+        "root_y_abs": [
+          2.444721758365631e-08,
+          2.444721758365631e-08
+        ],
+        "local_rotation_mean_deg": 0.0,
+        "local_rotation_max_deg": 0.0,
+        "local_rotation_per_frame_mean_deg": [
+          0.0,
+          0.0
+        ],
+        "global_rotation_mean_deg": 0.0,
+        "global_rotation_max_deg": 0.0,
+        "root_bone_rotation_deg": [
+          0.0,
+          0.0
+        ],
+        "root_facing_deg": [
+          4.84907347728797e-18,
+          4.84907347728797e-18
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.279129488793419,
+        "joint_position_rmse": 0.35218741411798504,
+        "joint_position_max": 1.2192373827288958,
+        "local_rotation_mean_deg": 8.417593177919118,
+        "local_rotation_max_deg": 104.9956138595721,
+        "global_rotation_mean_deg": 15.146878609639698,
+        "global_rotation_max_deg": 84.77316708136786
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.04279809801168356,
+        "adjacent_joint_position_p99": 0.8642621281468139,
+        "adjacent_joint_position_max": 1.1762042050335004,
+        "adjacent_joint_position_max_to_frame": 59,
+        "adjacent_local_rotation_mean_deg": 0.9964140305705488,
+        "adjacent_local_rotation_p99_deg": 12.35793822292143,
+        "adjacent_local_rotation_max_deg": 40.937649686659014,
+        "adjacent_local_rotation_max_to_frame": 1
+      },
+      "recognizability": {
+        "root_height_range": 1.0439149141311646,
+        "all_four_joint_airborne_frames": 9,
+        "all_four_joint_longest_airborne_frames": 9,
+        "all_four_joint_airborne_interval_note": "Skeleton-joint proxy only; final media uses evaluated skin.",
+        "per_foot_max_height_above_endpoint_mean": [
+          1.179618015499152,
+          1.1011503540831866,
+          0.8610655681332717,
+          0.8184149001785288
+        ],
+        "maximum_mean_joint_height_above_endpoints": 0.9572910560022133
+      },
+      "observation_endpoint_position_rotation_max_abs_error": 4.365008049456165e-08,
+      "observation_audit": {
+        "mode": "aligned",
+        "case": "jump",
+        "official_sampler": "minimal local copy of official fixed-step Euler sampler plus in-loop root net-displacement projection",
+        "wrapper_changes": [
+          "Ignore loader GT values; build x1 solely from the independent two-endpoint feature file.",
+          "Zero every non-keep and padding value before the ODE.",
+          "Set both observed endpoint physical velocity channels to zero using cond mean/std.",
+          "Assert temporal keep indices are exactly feature slots 0 and 59.",
+          "Instrument every fixed-step denoise call and verify the kept replacement path.",
+          "During every ODE replacement, project only unobserved root XZ velocity slots 1..58 so their integrated net world displacement equals the two endpoint root positions. No intermediate root positions or velocities are read. Observed slots 0 and 59 stay zero."
+        ],
+        "denoise_calls": 50,
+        "resolved_keep_feature_indices": [
+          0,
+          59
+        ],
+        "actual_output_pose_indices": [
+          0,
+          59
+        ],
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "x1_shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "nonkeep_nonzero_count": 0,
+        "endpoint_max_abs_physical_velocity": 1.1641532182693481e-10,
+        "condition_keys": [
+          "caption",
+          "caption_emb",
+          "caption_mask",
+          "caption_tokens",
+          "crop_start_ind",
+          "edge_indexs",
+          "graph_dist",
+          "joint_depths",
+          "joint_mask",
+          "joint_names_emb",
+          "joint_relations",
+          "lengths_mask",
+          "mean",
+          "motion_length",
+          "n_joints",
+          "object_type",
+          "offsets",
+          "parents",
+          "spectral_feats",
+          "split_tag",
+          "std",
+          "tpos_first_frame",
+          "tpos_first_frame_parents"
+        ],
+        "target_root_delta_world_xz": [
+          1.3966210132831947e-10,
+          0.10000000149011612
+        ],
+        "root_constraint_source": "two endpoint world root positions only",
+        "num_ode_steps": 50,
+        "max_root_projection_error_world_xz": 0.013479359447956085,
+        "final_root_projection_error_world_xz": 7.450580596923828e-09,
+        "status": "completed"
+      }
+    },
+    "bow_raw_42": {
+      "case": "bow",
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/bow_raw_42/samples/inbetween/motions/Sheep-bow-rep_0-0.npy",
+      "source_motion_sha256": "269f5eacaef801fc5d0149279058997ec15777a26b0fa9d70e55eed5ad13f028",
+      "shape_T_J_D": [
+        60,
+        24,
+        12
+      ],
+      "endpoint": {
+        "joint_position_mean": 0.0188649583923599,
+        "joint_position_max": 0.037729916463133256,
+        "joint_position_per_frame_mean": [
+          7.059303971964624e-10,
+          0.0377299160787894
+        ],
+        "root_position_l2": [
+          0.0,
+          0.037729916000282845
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.00957439901094766,
+            0.0,
+            -0.03649489614956541
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          0.037729916000282845
+        ],
+        "root_y_abs": [
+          0.0,
+          0.0
+        ],
+        "local_rotation_mean_deg": 6.138483056851121e-08,
+        "local_rotation_max_deg": 9.50741924721486e-07,
+        "local_rotation_per_frame_mean_deg": [
+          9.90297479536893e-08,
+          2.3739913183333136e-08
+        ],
+        "global_rotation_mean_deg": 9.97364535138417e-08,
+        "global_rotation_max_deg": 8.108456535447463e-07,
+        "root_bone_rotation_deg": [
+          1.4850359633232958e-08,
+          2.6419820444867716e-08
+        ],
+        "root_facing_deg": [
+          2.860526764998563e-08,
+          2.3032639634058754e-08
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.08278983824919559,
+        "joint_position_rmse": 0.09515924557944345,
+        "joint_position_max": 0.24905434987033287,
+        "local_rotation_mean_deg": 15.13005156773806,
+        "local_rotation_max_deg": 97.0208798180155,
+        "global_rotation_mean_deg": 18.332355492326656,
+        "global_rotation_max_deg": 73.0969238022882
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.0044030762714006725,
+        "adjacent_joint_position_p99": 0.045296892405764504,
+        "adjacent_joint_position_max": 0.20599362305268812,
+        "adjacent_joint_position_max_to_frame": 1,
+        "adjacent_local_rotation_mean_deg": 0.6110717836727659,
+        "adjacent_local_rotation_p99_deg": 13.697663181582534,
+        "adjacent_local_rotation_max_deg": 61.122287552920604,
+        "adjacent_local_rotation_max_to_frame": 1
+      },
+      "recognizability": {
+        "head_root_net_displacement_l2": 0.01798009051411545,
+        "head_root_max_excursion_from_start": 0.023625712178616722,
+        "head_root_net_vertical_change": 0.013918795857776445,
+        "head_root_vertical_range": 0.017344158682323307,
+        "neck_local_net_rotation_deg": 0.22009108930247084
+      },
+      "observation_endpoint_position_rotation_max_abs_error": 4.397564151714661e-08,
+      "observation_audit": {
+        "mode": "raw",
+        "case": "bow",
+        "official_sampler": "unimate.inference.motion_inbetweening.inbetween_sample_ode",
+        "wrapper_changes": [
+          "Ignore loader GT values; build x1 solely from the independent two-endpoint feature file.",
+          "Zero every non-keep and padding value before the ODE.",
+          "Set both observed endpoint physical velocity channels to zero using cond mean/std.",
+          "Assert temporal keep indices are exactly feature slots 0 and 59.",
+          "Instrument every fixed-step denoise call and verify the kept replacement path."
+        ],
+        "denoise_calls": 50,
+        "resolved_keep_feature_indices": [
+          0,
+          59
+        ],
+        "actual_output_pose_indices": [
+          0,
+          59
+        ],
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "x1_shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "nonkeep_nonzero_count": 0,
+        "endpoint_max_abs_physical_velocity": 1.1641532182693481e-10,
+        "condition_keys": [
+          "caption",
+          "caption_emb",
+          "caption_mask",
+          "caption_tokens",
+          "crop_start_ind",
+          "edge_indexs",
+          "graph_dist",
+          "joint_depths",
+          "joint_mask",
+          "joint_names_emb",
+          "joint_relations",
+          "lengths_mask",
+          "mean",
+          "motion_length",
+          "n_joints",
+          "object_type",
+          "offsets",
+          "parents",
+          "spectral_feats",
+          "split_tag",
+          "std",
+          "tpos_first_frame",
+          "tpos_first_frame_parents"
+        ],
+        "num_ode_steps": 50,
+        "max_root_projection_error_world_xz": 0.0,
+        "final_root_projection_error_world_xz": null,
+        "status": "completed"
+      }
+    },
+    "bow_raw_43": {
+      "case": "bow",
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/bow_raw_43/samples/inbetween/motions/Sheep-bow-rep_0-0.npy",
+      "source_motion_sha256": "778f46f2e13c692854a96982056e14ff741021927efe256e722835dc71401232",
+      "shape_T_J_D": [
+        60,
+        24,
+        12
+      ],
+      "endpoint": {
+        "joint_position_mean": 0.023555478386096642,
+        "joint_position_max": 0.04711095644407176,
+        "joint_position_per_frame_mean": [
+          7.059303971964624e-10,
+          0.047110956066262887
+        ],
+        "root_position_l2": [
+          0.0,
+          0.04711095598556486
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.005601469309453931,
+            0.0,
+            -0.046776764696257855
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          0.04711095598556486
+        ],
+        "root_y_abs": [
+          0.0,
+          0.0
+        ],
+        "local_rotation_mean_deg": 6.138483056851121e-08,
+        "local_rotation_max_deg": 9.50741924721486e-07,
+        "local_rotation_per_frame_mean_deg": [
+          9.90297479536893e-08,
+          2.3739913183333136e-08
+        ],
+        "global_rotation_mean_deg": 9.97364535138417e-08,
+        "global_rotation_max_deg": 8.108456535447463e-07,
+        "root_bone_rotation_deg": [
+          1.4850359633232958e-08,
+          2.6419820444867716e-08
+        ],
+        "root_facing_deg": [
+          2.860526764998563e-08,
+          2.3032639634058754e-08
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.0916986426796633,
+        "joint_position_rmse": 0.1130248084245554,
+        "joint_position_max": 0.3261784766961718,
+        "local_rotation_mean_deg": 15.28658259136593,
+        "local_rotation_max_deg": 121.30642559889961,
+        "global_rotation_mean_deg": 20.437879109218958,
+        "global_rotation_max_deg": 75.02580584334308
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.006674993359732373,
+        "adjacent_joint_position_p99": 0.040517163269363034,
+        "adjacent_joint_position_max": 0.20301410441067594,
+        "adjacent_joint_position_max_to_frame": 1,
+        "adjacent_local_rotation_mean_deg": 0.7834779331792525,
+        "adjacent_local_rotation_p99_deg": 11.625582256418129,
+        "adjacent_local_rotation_max_deg": 59.700881347490494,
+        "adjacent_local_rotation_max_to_frame": 1
+      },
+      "recognizability": {
+        "head_root_net_displacement_l2": 0.01798009051411538,
+        "head_root_max_excursion_from_start": 0.2698588381725367,
+        "head_root_net_vertical_change": 0.013918795857776445,
+        "head_root_vertical_range": 0.2539958867249632,
+        "neck_local_net_rotation_deg": 0.22009108930247084
+      },
+      "observation_endpoint_position_rotation_max_abs_error": 4.397564151714661e-08,
+      "observation_audit": {
+        "mode": "raw",
+        "case": "bow",
+        "official_sampler": "unimate.inference.motion_inbetweening.inbetween_sample_ode",
+        "wrapper_changes": [
+          "Ignore loader GT values; build x1 solely from the independent two-endpoint feature file.",
+          "Zero every non-keep and padding value before the ODE.",
+          "Set both observed endpoint physical velocity channels to zero using cond mean/std.",
+          "Assert temporal keep indices are exactly feature slots 0 and 59.",
+          "Instrument every fixed-step denoise call and verify the kept replacement path."
+        ],
+        "denoise_calls": 50,
+        "resolved_keep_feature_indices": [
+          0,
+          59
+        ],
+        "actual_output_pose_indices": [
+          0,
+          59
+        ],
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "x1_shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "nonkeep_nonzero_count": 0,
+        "endpoint_max_abs_physical_velocity": 1.1641532182693481e-10,
+        "condition_keys": [
+          "caption",
+          "caption_emb",
+          "caption_mask",
+          "caption_tokens",
+          "crop_start_ind",
+          "edge_indexs",
+          "graph_dist",
+          "joint_depths",
+          "joint_mask",
+          "joint_names_emb",
+          "joint_relations",
+          "lengths_mask",
+          "mean",
+          "motion_length",
+          "n_joints",
+          "object_type",
+          "offsets",
+          "parents",
+          "spectral_feats",
+          "split_tag",
+          "std",
+          "tpos_first_frame",
+          "tpos_first_frame_parents"
+        ],
+        "num_ode_steps": 50,
+        "max_root_projection_error_world_xz": 0.0,
+        "final_root_projection_error_world_xz": null,
+        "status": "completed"
+      }
+    },
+    "bow_aligned_42": {
+      "case": "bow",
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/bow_aligned_42/samples/inbetween/motions/Sheep-bow-rep_0-0.npy",
+      "source_motion_sha256": "97e45f65b208e39552e107171452f0c0565f0cc98527a505df0918fd7fa7d956",
+      "shape_T_J_D": [
+        60,
+        24,
+        12
+      ],
+      "endpoint": {
+        "joint_position_mean": 1.0958302880144092e-09,
+        "joint_position_max": 3.686275687058163e-09,
+        "joint_position_per_frame_mean": [
+          7.059303971964624e-10,
+          1.4857301788323562e-09
+        ],
+        "root_position_l2": [
+          0.0,
+          1.2907822691771593e-09
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            -3.42765406335932e-10,
+            0.0,
+            -1.2444399313110699e-09
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          1.2907822691771593e-09
+        ],
+        "root_y_abs": [
+          0.0,
+          0.0
+        ],
+        "local_rotation_mean_deg": 6.138483056851121e-08,
+        "local_rotation_max_deg": 9.50741924721486e-07,
+        "local_rotation_per_frame_mean_deg": [
+          9.90297479536893e-08,
+          2.3739913183333136e-08
+        ],
+        "global_rotation_mean_deg": 9.97364535138417e-08,
+        "global_rotation_max_deg": 8.108456535447463e-07,
+        "root_bone_rotation_deg": [
+          1.4850359633232958e-08,
+          2.6419820444867716e-08
+        ],
+        "root_facing_deg": [
+          2.860526764998563e-08,
+          2.3032639634058754e-08
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.08060148671979386,
+        "joint_position_rmse": 0.09455408736957953,
+        "joint_position_max": 0.24558699504392045,
+        "local_rotation_mean_deg": 14.6997773335436,
+        "local_rotation_max_deg": 97.29209073541823,
+        "global_rotation_mean_deg": 18.45242839279051,
+        "global_rotation_max_deg": 72.92788913073771
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.004448639532249749,
+        "adjacent_joint_position_p99": 0.04788111416461437,
+        "adjacent_joint_position_max": 0.20363592901550545,
+        "adjacent_joint_position_max_to_frame": 1,
+        "adjacent_local_rotation_mean_deg": 0.596629018358748,
+        "adjacent_local_rotation_p99_deg": 13.599878201026241,
+        "adjacent_local_rotation_max_deg": 60.78833344281034,
+        "adjacent_local_rotation_max_to_frame": 1
+      },
+      "recognizability": {
+        "head_root_net_displacement_l2": 0.01798009051411538,
+        "head_root_max_excursion_from_start": 0.023008449367380973,
+        "head_root_net_vertical_change": 0.013918795857776445,
+        "head_root_vertical_range": 0.016963932233706958,
+        "neck_local_net_rotation_deg": 0.22009108930247084
+      },
+      "observation_endpoint_position_rotation_max_abs_error": 4.397564151714661e-08,
+      "observation_audit": {
+        "mode": "aligned",
+        "case": "bow",
+        "official_sampler": "minimal local copy of official fixed-step Euler sampler plus in-loop root net-displacement projection",
+        "wrapper_changes": [
+          "Ignore loader GT values; build x1 solely from the independent two-endpoint feature file.",
+          "Zero every non-keep and padding value before the ODE.",
+          "Set both observed endpoint physical velocity channels to zero using cond mean/std.",
+          "Assert temporal keep indices are exactly feature slots 0 and 59.",
+          "Instrument every fixed-step denoise call and verify the kept replacement path.",
+          "During every ODE replacement, project only unobserved root XZ velocity slots 1..58 so their integrated net world displacement equals the two endpoint root positions. No intermediate root positions or velocities are read. Observed slots 0 and 59 stay zero."
+        ],
+        "denoise_calls": 50,
+        "resolved_keep_feature_indices": [
+          0,
+          59
+        ],
+        "actual_output_pose_indices": [
+          0,
+          59
+        ],
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "x1_shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "nonkeep_nonzero_count": 0,
+        "endpoint_max_abs_physical_velocity": 1.1641532182693481e-10,
+        "condition_keys": [
+          "caption",
+          "caption_emb",
+          "caption_mask",
+          "caption_tokens",
+          "crop_start_ind",
+          "edge_indexs",
+          "graph_dist",
+          "joint_depths",
+          "joint_mask",
+          "joint_names_emb",
+          "joint_relations",
+          "lengths_mask",
+          "mean",
+          "motion_length",
+          "n_joints",
+          "object_type",
+          "offsets",
+          "parents",
+          "spectral_feats",
+          "split_tag",
+          "std",
+          "tpos_first_frame",
+          "tpos_first_frame_parents"
+        ],
+        "target_root_delta_world_xz": [
+          0.003885894315317273,
+          0.006220315117388964
+        ],
+        "root_constraint_source": "two endpoint world root positions only",
+        "num_ode_steps": 50,
+        "max_root_projection_error_world_xz": 0.0316261388361454,
+        "final_root_projection_error_world_xz": 4.656612873077393e-10,
+        "status": "completed"
+      }
+    },
+    "bow_aligned_43": {
+      "case": "bow",
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/bow_aligned_43/samples/inbetween/motions/Sheep-bow-rep_0-0.npy",
+      "source_motion_sha256": "3a5ffdddaf34cb794a8db0df4a7e39ee401ed5d8a078ef95f1c8607a9f78123b",
+      "shape_T_J_D": [
+        60,
+        24,
+        12
+      ],
+      "endpoint": {
+        "joint_position_mean": 5.778153122207097e-10,
+        "joint_position_max": 3.686275687058163e-09,
+        "joint_position_per_frame_mean": [
+          7.059303971964624e-10,
+          4.4970022724495704e-10
+        ],
+        "root_position_l2": [
+          0.0,
+          2.468328603321873e-10
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.1825019742849339e-10,
+            0.0,
+            1.1529662728021473e-10
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          2.468328603321873e-10
+        ],
+        "root_y_abs": [
+          0.0,
+          0.0
+        ],
+        "local_rotation_mean_deg": 6.138483056851121e-08,
+        "local_rotation_max_deg": 9.50741924721486e-07,
+        "local_rotation_per_frame_mean_deg": [
+          9.90297479536893e-08,
+          2.3739913183333136e-08
+        ],
+        "global_rotation_mean_deg": 9.97364535138417e-08,
+        "global_rotation_max_deg": 8.108456535447463e-07,
+        "root_bone_rotation_deg": [
+          1.4850359633232958e-08,
+          2.6419820444867716e-08
+        ],
+        "root_facing_deg": [
+          2.860526764998563e-08,
+          2.3032639634058754e-08
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.08133758000328922,
+        "joint_position_rmse": 0.10563383633114316,
+        "joint_position_max": 0.3236828239746033,
+        "local_rotation_mean_deg": 14.776639073406587,
+        "local_rotation_max_deg": 120.92328506789525,
+        "global_rotation_mean_deg": 19.956478453894746,
+        "global_rotation_max_deg": 75.40525845538102
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.006753031861163784,
+        "adjacent_joint_position_p99": 0.04161242179019969,
+        "adjacent_joint_position_max": 0.2088309973336489,
+        "adjacent_joint_position_max_to_frame": 1,
+        "adjacent_local_rotation_mean_deg": 0.7690136987846357,
+        "adjacent_local_rotation_p99_deg": 11.24476433926371,
+        "adjacent_local_rotation_max_deg": 58.675823058442475,
+        "adjacent_local_rotation_max_to_frame": 1
+      },
+      "recognizability": {
+        "head_root_net_displacement_l2": 0.01798009051411538,
+        "head_root_max_excursion_from_start": 0.24614481885823297,
+        "head_root_net_vertical_change": 0.013918795857776445,
+        "head_root_vertical_range": 0.2331700700574354,
+        "neck_local_net_rotation_deg": 0.22009108930247084
+      },
+      "observation_endpoint_position_rotation_max_abs_error": 4.397564151714661e-08,
+      "observation_audit": {
+        "mode": "aligned",
+        "case": "bow",
+        "official_sampler": "minimal local copy of official fixed-step Euler sampler plus in-loop root net-displacement projection",
+        "wrapper_changes": [
+          "Ignore loader GT values; build x1 solely from the independent two-endpoint feature file.",
+          "Zero every non-keep and padding value before the ODE.",
+          "Set both observed endpoint physical velocity channels to zero using cond mean/std.",
+          "Assert temporal keep indices are exactly feature slots 0 and 59.",
+          "Instrument every fixed-step denoise call and verify the kept replacement path.",
+          "During every ODE replacement, project only unobserved root XZ velocity slots 1..58 so their integrated net world displacement equals the two endpoint root positions. No intermediate root positions or velocities are read. Observed slots 0 and 59 stay zero."
+        ],
+        "denoise_calls": 50,
+        "resolved_keep_feature_indices": [
+          0,
+          59
+        ],
+        "actual_output_pose_indices": [
+          0,
+          59
+        ],
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "x1_shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "nonkeep_nonzero_count": 0,
+        "endpoint_max_abs_physical_velocity": 1.1641532182693481e-10,
+        "condition_keys": [
+          "caption",
+          "caption_emb",
+          "caption_mask",
+          "caption_tokens",
+          "crop_start_ind",
+          "edge_indexs",
+          "graph_dist",
+          "joint_depths",
+          "joint_mask",
+          "joint_names_emb",
+          "joint_relations",
+          "lengths_mask",
+          "mean",
+          "motion_length",
+          "n_joints",
+          "object_type",
+          "offsets",
+          "parents",
+          "spectral_feats",
+          "split_tag",
+          "std",
+          "tpos_first_frame",
+          "tpos_first_frame_parents"
+        ],
+        "target_root_delta_world_xz": [
+          0.003885894315317273,
+          0.006220315117388964
+        ],
+        "root_constraint_source": "two endpoint world root positions only",
+        "num_ode_steps": 50,
+        "max_root_projection_error_world_xz": 0.013479355722665787,
+        "final_root_projection_error_world_xz": 4.656612873077393e-10,
+        "status": "completed"
+      }
+    },
+    "jump_text_42": {
+      "case": "jump",
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/jump_text_42/samples/motions/Sheep-text_jump-rep_0-0.npy",
+      "source_motion_sha256": "e71889149bca9ebe51692cfbbc196a8b41cedf9c6ea37eee7d6f702b8da2534b",
+      "shape_T_J_D": [
+        60,
+        24,
+        12
+      ],
+      "endpoint": {
+        "joint_position_mean": 0.15674433815036357,
+        "joint_position_max": 0.3735387736357841,
+        "joint_position_per_frame_mean": [
+          0.1201456607001314,
+          0.19334301560059572
+        ],
+        "root_position_l2": [
+          0.0828382724430412,
+          0.1652053851256934
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            -0.0828382724430412,
+            0.0
+          ],
+          [
+            0.01936379678808144,
+            0.003187204012647271,
+            -0.16403568020116943
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          0.16517463789913525
+        ],
+        "root_y_abs": [
+          0.0828382724430412,
+          0.003187204012647271
+        ],
+        "local_rotation_mean_deg": 15.610432048837046,
+        "local_rotation_max_deg": 112.83087889439281,
+        "local_rotation_per_frame_mean_deg": [
+          19.17744007912591,
+          12.043424018548187
+        ],
+        "global_rotation_mean_deg": 18.439365317296524,
+        "global_rotation_max_deg": 59.64295900741965,
+        "root_bone_rotation_deg": [
+          0.5624763331057344,
+          0.6363899724245143
+        ],
+        "root_facing_deg": [
+          0.3622886640043699,
+          0.308192524382747
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.2158149938417652,
+        "joint_position_rmse": 0.24747541621627286,
+        "joint_position_max": 0.47091096293292906,
+        "local_rotation_mean_deg": 8.387536987670297,
+        "local_rotation_max_deg": 121.09947888484115,
+        "global_rotation_mean_deg": 10.073055857752802,
+        "global_rotation_max_deg": 68.22281210960313
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.00776181145435197,
+        "adjacent_joint_position_p99": 0.02516357467189357,
+        "adjacent_joint_position_max": 0.06656945355485253,
+        "adjacent_joint_position_max_to_frame": 4,
+        "adjacent_local_rotation_mean_deg": 0.509001746054989,
+        "adjacent_local_rotation_p99_deg": 4.7914132968866845,
+        "adjacent_local_rotation_max_deg": 9.803769411788231,
+        "adjacent_local_rotation_max_to_frame": 4
+      },
+      "recognizability": {
+        "root_height_range": 0.1383342742919922,
+        "all_four_joint_airborne_frames": 0,
+        "all_four_joint_longest_airborne_frames": 0,
+        "all_four_joint_airborne_interval_note": "Skeleton-joint proxy only; final media uses evaluated skin.",
+        "per_foot_max_height_above_endpoint_mean": [
+          0.0032598552915759776,
+          0.024905820643566293,
+          0.09858736889743497,
+          0.1669625619641564
+        ],
+        "maximum_mean_joint_height_above_endpoints": 0.06508281324909782
+      }
+    },
+    "jump_cf_aligned_42": {
+      "case": "jump",
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/jump_cf_aligned_42/samples/inbetween/motions/Sheep-jump_cf-rep_0-0.npy",
+      "source_motion_sha256": "6aba0a8141fd53e161909dcb711968a98a1e573bcc467c9f15e6dc8066746e99",
+      "shape_T_J_D": [
+        60,
+        24,
+        12
+      ],
+      "endpoint": {
+        "joint_position_mean": 2.4678056229102347e-08,
+        "joint_position_max": 2.490889487572578e-08,
+        "joint_position_per_frame_mean": [
+          2.444721758365631e-08,
+          2.4908894874548387e-08
+        ],
+        "root_position_l2": [
+          2.444721758365631e-08,
+          2.4908894872843753e-08
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            2.444721758365631e-08,
+            0.0
+          ],
+          [
+            -1.2761798777589596e-09,
+            2.444721758365631e-08,
+            -4.599778377634145e-09
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          4.7735307900701215e-09
+        ],
+        "root_y_abs": [
+          2.444721758365631e-08,
+          2.444721758365631e-08
+        ],
+        "local_rotation_mean_deg": 0.0,
+        "local_rotation_max_deg": 0.0,
+        "local_rotation_per_frame_mean_deg": [
+          0.0,
+          0.0
+        ],
+        "global_rotation_mean_deg": 0.0,
+        "global_rotation_max_deg": 0.0,
+        "root_bone_rotation_deg": [
+          0.0,
+          0.0
+        ],
+        "root_facing_deg": [
+          4.84907347728797e-18,
+          4.84907347728797e-18
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.15173445027598542,
+        "joint_position_rmse": 0.20988627022740464,
+        "joint_position_max": 0.4472525257612045,
+        "local_rotation_mean_deg": 8.198211500638285,
+        "local_rotation_max_deg": 107.6412076099062,
+        "global_rotation_mean_deg": 8.98838703994917,
+        "global_rotation_max_deg": 54.38465025620403
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.005364994521168073,
+        "adjacent_joint_position_p99": 0.042073556486670716,
+        "adjacent_joint_position_max": 0.16865845948306468,
+        "adjacent_joint_position_max_to_frame": 1,
+        "adjacent_local_rotation_mean_deg": 0.7064917514086274,
+        "adjacent_local_rotation_p99_deg": 13.916953865146903,
+        "adjacent_local_rotation_max_deg": 60.070697539647945,
+        "adjacent_local_rotation_max_to_frame": 1
+      },
+      "recognizability": {
+        "root_height_range": 0.06632339954376221,
+        "all_four_joint_airborne_frames": 3,
+        "all_four_joint_longest_airborne_frames": 3,
+        "all_four_joint_airborne_interval_note": "Skeleton-joint proxy only; final media uses evaluated skin.",
+        "per_foot_max_height_above_endpoint_mean": [
+          0.1213211498995739,
+          0.09109247637602624,
+          0.06262580286416153,
+          0.11377103838042707
+        ],
+        "maximum_mean_joint_height_above_endpoints": 0.013937355591449263
+      },
+      "observation_endpoint_position_rotation_max_abs_error": 4.365008049456165e-08,
+      "observation_audit": {
+        "mode": "aligned",
+        "case": "jump_cf",
+        "official_sampler": "minimal local copy of official fixed-step Euler sampler plus in-loop root net-displacement projection",
+        "wrapper_changes": [
+          "Ignore loader GT values; build x1 solely from the independent two-endpoint feature file.",
+          "Zero every non-keep and padding value before the ODE.",
+          "Set both observed endpoint physical velocity channels to zero using cond mean/std.",
+          "Assert temporal keep indices are exactly feature slots 0 and 59.",
+          "Instrument every fixed-step denoise call and verify the kept replacement path.",
+          "During every ODE replacement, project only unobserved root XZ velocity slots 1..58 so their integrated net world displacement equals the two endpoint root positions. No intermediate root positions or velocities are read. Observed slots 0 and 59 stay zero."
+        ],
+        "denoise_calls": 50,
+        "resolved_keep_feature_indices": [
+          0,
+          59
+        ],
+        "actual_output_pose_indices": [
+          0,
+          59
+        ],
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "x1_shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "nonkeep_nonzero_count": 0,
+        "endpoint_max_abs_physical_velocity": 1.1641532182693481e-10,
+        "condition_keys": [
+          "caption",
+          "caption_emb",
+          "caption_mask",
+          "caption_tokens",
+          "crop_start_ind",
+          "edge_indexs",
+          "graph_dist",
+          "joint_depths",
+          "joint_mask",
+          "joint_names_emb",
+          "joint_relations",
+          "lengths_mask",
+          "mean",
+          "motion_length",
+          "n_joints",
+          "object_type",
+          "offsets",
+          "parents",
+          "spectral_feats",
+          "split_tag",
+          "std",
+          "tpos_first_frame",
+          "tpos_first_frame_parents"
+        ],
+        "target_root_delta_world_xz": [
+          1.3966210132831947e-10,
+          0.10000000149011612
+        ],
+        "root_constraint_source": "two endpoint world root positions only",
+        "num_ode_steps": 50,
+        "max_root_projection_error_world_xz": 0.0316261425614357,
+        "final_root_projection_error_world_xz": 5.180119111436454e-10,
+        "status": "completed"
+      }
+    },
+    "bow_cf_aligned_42": {
+      "case": "bow",
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/bow_cf_aligned_42/samples/inbetween/motions/Sheep-bow_cf-rep_0-0.npy",
+      "source_motion_sha256": "97e45f65b208e39552e107171452f0c0565f0cc98527a505df0918fd7fa7d956",
+      "shape_T_J_D": [
+        60,
+        24,
+        12
+      ],
+      "endpoint": {
+        "joint_position_mean": 1.0958302880144092e-09,
+        "joint_position_max": 3.686275687058163e-09,
+        "joint_position_per_frame_mean": [
+          7.059303971964624e-10,
+          1.4857301788323562e-09
+        ],
+        "root_position_l2": [
+          0.0,
+          1.2907822691771593e-09
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            -3.42765406335932e-10,
+            0.0,
+            -1.2444399313110699e-09
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          1.2907822691771593e-09
+        ],
+        "root_y_abs": [
+          0.0,
+          0.0
+        ],
+        "local_rotation_mean_deg": 6.138483056851121e-08,
+        "local_rotation_max_deg": 9.50741924721486e-07,
+        "local_rotation_per_frame_mean_deg": [
+          9.90297479536893e-08,
+          2.3739913183333136e-08
+        ],
+        "global_rotation_mean_deg": 9.97364535138417e-08,
+        "global_rotation_max_deg": 8.108456535447463e-07,
+        "root_bone_rotation_deg": [
+          1.4850359633232958e-08,
+          2.6419820444867716e-08
+        ],
+        "root_facing_deg": [
+          2.860526764998563e-08,
+          2.3032639634058754e-08
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.08060148671979386,
+        "joint_position_rmse": 0.09455408736957953,
+        "joint_position_max": 0.24558699504392045,
+        "local_rotation_mean_deg": 14.6997773335436,
+        "local_rotation_max_deg": 97.29209073541823,
+        "global_rotation_mean_deg": 18.45242839279051,
+        "global_rotation_max_deg": 72.92788913073771
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.004448639532249749,
+        "adjacent_joint_position_p99": 0.04788111416461437,
+        "adjacent_joint_position_max": 0.20363592901550545,
+        "adjacent_joint_position_max_to_frame": 1,
+        "adjacent_local_rotation_mean_deg": 0.596629018358748,
+        "adjacent_local_rotation_p99_deg": 13.599878201026241,
+        "adjacent_local_rotation_max_deg": 60.78833344281034,
+        "adjacent_local_rotation_max_to_frame": 1
+      },
+      "recognizability": {
+        "head_root_net_displacement_l2": 0.01798009051411538,
+        "head_root_max_excursion_from_start": 0.023008449367380973,
+        "head_root_net_vertical_change": 0.013918795857776445,
+        "head_root_vertical_range": 0.016963932233706958,
+        "neck_local_net_rotation_deg": 0.22009108930247084
+      },
+      "observation_endpoint_position_rotation_max_abs_error": 4.397564151714661e-08,
+      "observation_audit": {
+        "mode": "aligned",
+        "case": "bow_cf",
+        "official_sampler": "minimal local copy of official fixed-step Euler sampler plus in-loop root net-displacement projection",
+        "wrapper_changes": [
+          "Ignore loader GT values; build x1 solely from the independent two-endpoint feature file.",
+          "Zero every non-keep and padding value before the ODE.",
+          "Set both observed endpoint physical velocity channels to zero using cond mean/std.",
+          "Assert temporal keep indices are exactly feature slots 0 and 59.",
+          "Instrument every fixed-step denoise call and verify the kept replacement path.",
+          "During every ODE replacement, project only unobserved root XZ velocity slots 1..58 so their integrated net world displacement equals the two endpoint root positions. No intermediate root positions or velocities are read. Observed slots 0 and 59 stay zero."
+        ],
+        "denoise_calls": 50,
+        "resolved_keep_feature_indices": [
+          0,
+          59
+        ],
+        "actual_output_pose_indices": [
+          0,
+          59
+        ],
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "x1_shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "nonkeep_nonzero_count": 0,
+        "endpoint_max_abs_physical_velocity": 1.1641532182693481e-10,
+        "condition_keys": [
+          "caption",
+          "caption_emb",
+          "caption_mask",
+          "caption_tokens",
+          "crop_start_ind",
+          "edge_indexs",
+          "graph_dist",
+          "joint_depths",
+          "joint_mask",
+          "joint_names_emb",
+          "joint_relations",
+          "lengths_mask",
+          "mean",
+          "motion_length",
+          "n_joints",
+          "object_type",
+          "offsets",
+          "parents",
+          "spectral_feats",
+          "split_tag",
+          "std",
+          "tpos_first_frame",
+          "tpos_first_frame_parents"
+        ],
+        "target_root_delta_world_xz": [
+          0.003885894315317273,
+          0.006220315117388964
+        ],
+        "root_constraint_source": "two endpoint world root positions only",
+        "num_ode_steps": 50,
+        "max_root_projection_error_world_xz": 0.0316261388361454,
+        "final_root_projection_error_world_xz": 4.656612873077393e-10,
+        "status": "completed"
+      }
+    }
+  },
+  "control_results": {
+    "jump_reference": {
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/references/jump.npy",
+      "endpoint": {
+        "joint_position_mean": 1.1040731540529518e-11,
+        "joint_position_max": 2.2081481077280756e-11,
+        "joint_position_per_frame_mean": [
+          0.0,
+          2.2081463081059035e-11
+        ],
+        "root_position_l2": [
+          0.0,
+          2.2081454985919204e-11
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.746537905699111e-11,
+            0.0,
+            -1.3511150531719807e-11
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          2.2081454985919204e-11
+        ],
+        "root_y_abs": [
+          0.0,
+          0.0
+        ],
+        "local_rotation_mean_deg": 0.0,
+        "local_rotation_max_deg": 0.0,
+        "local_rotation_per_frame_mean_deg": [
+          0.0,
+          0.0
+        ],
+        "global_rotation_mean_deg": 0.0,
+        "global_rotation_max_deg": 0.0,
+        "root_bone_rotation_deg": [
+          0.0,
+          0.0
+        ],
+        "root_facing_deg": [
+          4.9696166897867474e-17,
+          4.9696166897867474e-17
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.0,
+        "joint_position_rmse": 0.0,
+        "joint_position_max": 0.0,
+        "local_rotation_mean_deg": 0.0,
+        "local_rotation_max_deg": 0.0,
+        "global_rotation_mean_deg": 0.0,
+        "global_rotation_max_deg": 0.0
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.015584535499916482,
+        "adjacent_joint_position_p99": 0.0765552588597232,
+        "adjacent_joint_position_max": 0.1074849531733028,
+        "adjacent_joint_position_max_to_frame": 39,
+        "adjacent_local_rotation_mean_deg": 0.8072624025502545,
+        "adjacent_local_rotation_p99_deg": 10.541573403014002,
+        "adjacent_local_rotation_max_deg": 15.98893158515602,
+        "adjacent_local_rotation_max_to_frame": 41
+      },
+      "recognizability": {
+        "root_height_range": 0.3941025084350258,
+        "all_four_joint_airborne_frames": 20,
+        "all_four_joint_longest_airborne_frames": 20,
+        "all_four_joint_airborne_interval_note": "Skeleton-joint proxy only; final media uses evaluated skin.",
+        "per_foot_max_height_above_endpoint_mean": [
+          0.510689053655911,
+          0.44231775929515554,
+          0.3968629304619758,
+          0.3975733436270727
+        ],
+        "maximum_mean_joint_height_above_endpoints": 0.40251291267967826
+      }
+    },
+    "jump_linear": {
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/controls/linear/jump.npy",
+      "endpoint": {
+        "joint_position_mean": 5.894639833185372e-20,
+        "joint_position_max": 8.673617379884035e-19,
+        "joint_position_per_frame_mean": [
+          0.0,
+          1.1789279666370745e-19
+        ],
+        "root_position_l2": [
+          0.0,
+          1.0501471466666963e-20
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.0501471466666963e-20,
+            0.0,
+            0.0
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          1.0501471466666963e-20
+        ],
+        "root_y_abs": [
+          0.0,
+          0.0
+        ],
+        "local_rotation_mean_deg": 0.0,
+        "local_rotation_max_deg": 0.0,
+        "local_rotation_per_frame_mean_deg": [
+          0.0,
+          0.0
+        ],
+        "global_rotation_mean_deg": 0.0,
+        "global_rotation_max_deg": 0.0,
+        "root_bone_rotation_deg": [
+          0.0,
+          0.0
+        ],
+        "root_facing_deg": [
+          4.9696166897867474e-17,
+          4.9696166897867474e-17
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.1217859412651058,
+        "joint_position_rmse": 0.19314955544982584,
+        "joint_position_max": 0.5131079268591412,
+        "local_rotation_mean_deg": 6.438343883029277,
+        "local_rotation_max_deg": 119.15408118416804,
+        "global_rotation_mean_deg": 7.408452875540684,
+        "global_rotation_max_deg": 71.14644763288858
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.001694915317000955,
+        "adjacent_joint_position_p99": 0.0016949153170010556,
+        "adjacent_joint_position_max": 0.0016949153170010556,
+        "adjacent_joint_position_max_to_frame": 2,
+        "adjacent_local_rotation_mean_deg": 0.0,
+        "adjacent_local_rotation_p99_deg": 0.0,
+        "adjacent_local_rotation_max_deg": 0.0,
+        "adjacent_local_rotation_max_to_frame": 1
+      },
+      "recognizability": {
+        "root_height_range": 4.336808689942018e-19,
+        "all_four_joint_airborne_frames": 0,
+        "all_four_joint_longest_airborne_frames": 0,
+        "all_four_joint_airborne_interval_note": "Skeleton-joint proxy only; final media uses evaluated skin.",
+        "per_foot_max_height_above_endpoint_mean": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maximum_mean_joint_height_above_endpoints": 0.0
+      }
+    },
+    "bow_reference": {
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/references/bow.npy",
+      "endpoint": {
+        "joint_position_mean": 1.0964767718920448e-13,
+        "joint_position_max": 2.1936015806978478e-13,
+        "joint_position_per_frame_mean": [
+          2.5836129384876676e-17,
+          2.1926951824902406e-13
+        ],
+        "root_position_l2": [
+          4.336808689942018e-19,
+          2.1926604573778645e-13
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            -4.336808689942018e-19,
+            0.0
+          ],
+          [
+            2.2908758223749714e-14,
+            0.0,
+            -2.180660166328785e-13
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          2.1926604573778645e-13
+        ],
+        "root_y_abs": [
+          4.336808689942018e-19,
+          0.0
+        ],
+        "local_rotation_mean_deg": 1.7847387255723822e-15,
+        "local_rotation_max_deg": 1.6623375893063862e-14,
+        "local_rotation_per_frame_mean_deg": [
+          1.694748701903598e-15,
+          1.874728749241166e-15
+        ],
+        "global_rotation_mean_deg": 5.295647863780659e-15,
+        "global_rotation_max_deg": 1.9087727763051235e-14,
+        "root_bone_rotation_deg": [
+          1.389117923894815e-17,
+          0.0
+        ],
+        "root_facing_deg": [
+          1.481061363879199e-24,
+          9.93923337957349e-17
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.0,
+        "joint_position_rmse": 0.0,
+        "joint_position_max": 0.0,
+        "local_rotation_mean_deg": 0.0,
+        "local_rotation_max_deg": 0.0,
+        "global_rotation_mean_deg": 0.0,
+        "global_rotation_max_deg": 0.0
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.002006976053473641,
+        "adjacent_joint_position_p99": 0.006895106502991835,
+        "adjacent_joint_position_max": 0.014098092808720788,
+        "adjacent_joint_position_max_to_frame": 23,
+        "adjacent_local_rotation_mean_deg": 0.14566120484868733,
+        "adjacent_local_rotation_p99_deg": 1.2503392685763253,
+        "adjacent_local_rotation_max_deg": 1.6665701515048619,
+        "adjacent_local_rotation_max_to_frame": 23
+      },
+      "recognizability": {
+        "head_root_net_displacement_l2": 0.01798008945271191,
+        "head_root_max_excursion_from_start": 0.01798008945271191,
+        "head_root_net_vertical_change": 0.013918795178130106,
+        "head_root_vertical_range": 0.014350590623736226,
+        "neck_local_net_rotation_deg": 0.22009107555552232
+      }
+    },
+    "bow_linear": {
+      "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/controls/linear/bow.npy",
+      "endpoint": {
+        "joint_position_mean": 5.5743250980221496e-14,
+        "joint_position_max": 1.1152980507685338e-13,
+        "joint_position_per_frame_mean": [
+          2.5836129384876676e-17,
+          1.114606658310581e-13
+        ],
+        "root_position_l2": [
+          4.336808689942018e-19,
+          1.1147511108753871e-13
+        ],
+        "root_position_xyz_error": [
+          [
+            0.0,
+            -4.336808689942018e-19,
+            0.0
+          ],
+          [
+            -7.759938525087051e-14,
+            4.336808689942018e-19,
+            8.003146756419e-14
+          ]
+        ],
+        "root_xz_l2": [
+          0.0,
+          1.114751110866951e-13
+        ],
+        "root_y_abs": [
+          4.336808689942018e-19,
+          4.336808689942018e-19
+        ],
+        "local_rotation_mean_deg": 2.3413319029514972e-15,
+        "local_rotation_max_deg": 1.9829374929961563e-14,
+        "local_rotation_per_frame_mean_deg": [
+          1.694748701903598e-15,
+          2.9879151039993958e-15
+        ],
+        "global_rotation_mean_deg": 7.0666971904400905e-15,
+        "global_rotation_max_deg": 2.4666242761585593e-14,
+        "root_bone_rotation_deg": [
+          1.389117923894815e-17,
+          4.969626205595763e-17
+        ],
+        "root_facing_deg": [
+          1.481061363879199e-24,
+          1.0473003685160923e-24
+        ]
+      },
+      "internal_vs_reference": {
+        "note": "Descriptive error to one existing generated reference; the hidden interior is not unique ground truth.",
+        "joint_position_mean": 0.004904145453960724,
+        "joint_position_rmse": 0.006107073149019456,
+        "joint_position_max": 0.026010325087231115,
+        "local_rotation_mean_deg": 0.810918923612035,
+        "local_rotation_max_deg": 8.819451691877743,
+        "global_rotation_mean_deg": 0.8764125675054693,
+        "global_rotation_max_deg": 7.981628629240313
+      },
+      "continuity": {
+        "adjacent_joint_position_mean": 0.0007490319003704271,
+        "adjacent_joint_position_p99": 0.004603357224746554,
+        "adjacent_joint_position_max": 0.004610322232512843,
+        "adjacent_joint_position_max_to_frame": 59,
+        "adjacent_local_rotation_mean_deg": 0.09980735877452836,
+        "adjacent_local_rotation_p99_deg": 0.7852583875008528,
+        "adjacent_local_rotation_max_deg": 0.7852583875008657,
+        "adjacent_local_rotation_max_to_frame": 10
+      },
+      "recognizability": {
+        "head_root_net_displacement_l2": 0.01798008945271191,
+        "head_root_max_excursion_from_start": 0.01798008945271191,
+        "head_root_net_vertical_change": 0.013918795178130106,
+        "head_root_vertical_range": 0.013918795178130106,
+        "neck_local_net_rotation_deg": 0.22009107555552404
+      }
+    }
+  },
+  "counterfactual_hidden_interior_controls": {
+    "jump": {
+      "seed": 42,
+      "hidden_input_max_abs_position_difference": 0.1932880592807239,
+      "original": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/jump_aligned_42/samples/inbetween/motions/Sheep-jump-rep_0-0.npy",
+      "changed_hidden_interior": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/jump_cf_aligned_42/samples/inbetween/motions/Sheep-jump_cf-rep_0-0.npy",
+      "bitwise_identical_output": true,
+      "max_abs_output_difference": 0.0,
+      "original_sha256": "6aba0a8141fd53e161909dcb711968a98a1e573bcc467c9f15e6dc8066746e99",
+      "changed_sha256": "6aba0a8141fd53e161909dcb711968a98a1e573bcc467c9f15e6dc8066746e99",
+      "same_observed_endpoints": true
+    },
+    "bow": {
+      "seed": 42,
+      "hidden_input_max_abs_position_difference": 0.2542625383131798,
+      "original": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/bow_aligned_42/samples/inbetween/motions/Sheep-bow-rep_0-0.npy",
+      "changed_hidden_interior": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/bow_cf_aligned_42/samples/inbetween/motions/Sheep-bow_cf-rep_0-0.npy",
+      "bitwise_identical_output": true,
+      "max_abs_output_difference": 0.0,
+      "original_sha256": "97e45f65b208e39552e107171452f0c0565f0cc98527a505df0918fd7fa7d956",
+      "changed_sha256": "97e45f65b208e39552e107171452f0c0565f0cc98527a505df0918fd7fa7d956",
+      "same_observed_endpoints": true
+    }
+  }
+}

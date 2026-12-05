@@ -1,0 +1,119 @@
+{
+  "experiment": "Single-variable observed physical velocity ablation on previous five-pose D sampling path.",
+  "previous_run": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01",
+  "previous_sparse_sha256": "13ab269aeee72e70c3dd9dcf709c161192aa01252e1c8b1b859aca93adf6abe8",
+  "reference_type": "User-accepted repaired Sheep finish 42: synthetic UniMate result with external root trajectory and pose finishing; not measured ground truth.",
+  "reference_source_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_finish_42/samples/motions/Sheep-jump_up-rep_0-0.npy",
+  "reference_source_sha256": "f83f8e5cbdfc5bb54e8ea85531c31aeca49ed185ed49443815b282d51f628778",
+  "reference_use": "Evaluation and rendering only. The estimator reads only sparse_d.npz.",
+  "static_cond_sha256": "90602f9dc7cfe7e025c5bfd9070f468d31ca926bcf14f9afa4704877ed06d759",
+  "static_glb_sha256": "86fb8219363f918f09e50ea387189f4a80d5a382b04a86e41b67f1907b89ec2c",
+  "prompt": "A sheep jumps up.",
+  "feature_frames": 60,
+  "fps": 30,
+  "observed_frames": [
+    0,
+    19,
+    28,
+    39,
+    59
+  ],
+  "joint_names": [
+    "root",
+    "Body",
+    "Shoulders",
+    "FrontLeg.L",
+    "FrontLeg.R",
+    "BackLeg.L",
+    "BackLeg.R",
+    "Hips",
+    "Back",
+    "Neck",
+    "FrontUpLeg.L",
+    "FrontUpLeg.R",
+    "BackUpLeg.L",
+    "BackUpLeg.R",
+    "Torso",
+    "Head",
+    "FrontLowLeg.L",
+    "FrontLowLeg.R",
+    "BackLowLeg.L",
+    "BackLowLeg.R",
+    "FrontFoot.L",
+    "FrontFoot.R",
+    "BackFoot.L",
+    "BackFoot.R"
+  ],
+  "root_start_xyz": [
+    0.0,
+    0.002832745900377631,
+    0.0
+  ],
+  "root_end_xyz": [
+    1.3966209536723866e-10,
+    0.002832745900377631,
+    0.10000000370305634
+  ],
+  "root_xz_constraint": "Net displacement between frames 0 and 59 only; identical previous D formula for Z and E.",
+  "forbidden_inputs": [
+    "original broken-rig UniMate outputs",
+    "old graze",
+    "full reference as model condition",
+    "reference ground alignment",
+    "hidden root trajectory",
+    "hidden velocity"
+  ],
+  "estimator": {
+    "name": "PCHIP forward one-frame displacement with destination-facing SLERP",
+    "input": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/references/sparse_d.npz",
+    "input_sha256": "13ab269aeee72e70c3dd9dcf709c161192aa01252e1c8b1b859aca93adf6abe8",
+    "known_frames": [
+      0,
+      19,
+      28,
+      39,
+      59
+    ],
+    "position_interpolation": "scipy.interpolate.PchipInterpolator per global joint XYZ, axis=time, extrapolate=False",
+    "velocity_frames_estimated": [
+      19,
+      28,
+      39
+    ],
+    "forced_zero_frames": [
+      0,
+      59
+    ],
+    "formula": "v_local[t] = facing_slerp(t+1) * (PCHIP(t+1)-PCHIP(t)); v_local[0]=v_local[59]=0",
+    "time_scale": "One-frame displacement; no multiplication or division by fps",
+    "facing": "Piecewise quaternion SLERP between the two adjacent known frames, sign-aligned",
+    "unknown_motion_frames_used": false,
+    "post_export_smoothing": false
+  },
+  "groups": {
+    "z": {
+      "observed_frames": [
+        0,
+        19,
+        28,
+        39,
+        59
+      ],
+      "features": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/references/observed_features_z.npy",
+      "features_sha256": "4d402bc13a28d13ba9a601e549732fd6940b90d100c8a5c609e9e68c6e48a742",
+      "velocity_policy": "All root and joint observed physical velocities are zero."
+    },
+    "e": {
+      "observed_frames": [
+        0,
+        19,
+        28,
+        39,
+        59
+      ],
+      "features": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/references/observed_features_e.npy",
+      "features_sha256": "f0f328af89297805f2dd799dccf7ee7a08796d80c92d922de60f69eb3bc26aa8",
+      "velocity_policy": "PCHIP-estimated at 19/28/39; zero at 0/59; nonobserved slots zero."
+    }
+  }
+}

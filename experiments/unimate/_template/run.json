@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "project": "unimate",
+  "run_id": null,
+  "comparison_to": null,
+  "execution": {
+    "host": null,
+    "environment": null,
+    "code_revision": null,
+    "checkpoint": {
+      "path": null,
+      "sha256": null
+    },
+    "exact_command_log": "logs/commands.txt"
+  },
+  "inputs": [],
+  "parameters": {
+    "prompt": null,
+    "seed": null,
+    "source_fps": null,
+    "output_fps": null,
+    "frames": null,
+    "cfg_scale": null,
+    "frame_interval": null
+  },
+  "stages": [
+    {
+      "name": "rig_preprocess",
+      "status": "not_run"
+    },
+    {
+      "name": "sample",
+      "status": "not_run"
+    },
+    {
+      "name": "export",
+      "status": "not_run"
+    },
+    {
+      "name": "reimport",
+      "status": "not_run"
+    },
+    {
+      "name": "quality_review",
+      "status": "not_run"
+    }
+  ],
+  "outputs": [],
+  "validation": {
+    "technical": "not_run",
+    "motion_quality": "not_reviewed",
+    "notes": null
+  }
+}

@@ -1,0 +1,133 @@
+experiment,path,type,size_bytes,status,description
+cross_skeleton,artifacts/cross_skeleton/eagle/captions.json,json,221,OK,
+cross_skeleton,artifacts/cross_skeleton/eagle/manifest.json,json,2723,OK,
+cross_skeleton,artifacts/cross_skeleton/eagle/animated/Eagle-an_object_turns_around-rep_0-0.fbx,fbx,1701212,OK,
+cross_skeleton,artifacts/cross_skeleton/eagle/animated/Eagle-an_object_turns_around-rep_0-0.glb,glb,1424732,OK,meshes=1 skins=1 animations=1
+cross_skeleton,artifacts/cross_skeleton/eagle/animated/Eagle-an_object_turns_around-rep_1-0.fbx,fbx,1702540,OK,
+cross_skeleton,artifacts/cross_skeleton/eagle/animated/Eagle-an_object_turns_around-rep_1-0.glb,glb,1424732,OK,meshes=1 skins=1 animations=1
+cross_skeleton,artifacts/cross_skeleton/eagle/animated/Eagle-an_object_turns_around-rep_2-0.fbx,fbx,1702204,OK,
+cross_skeleton,artifacts/cross_skeleton/eagle/animated/Eagle-an_object_turns_around-rep_2-0.glb,glb,1424732,OK,meshes=1 skins=1 animations=1
+cross_skeleton,artifacts/cross_skeleton/eagle/animated/textures/eagle_diffuse.jpg,jpg,87597,OK,
+cross_skeleton,artifacts/cross_skeleton/eagle/animated/textures/eagle_normal.jpg,jpg,111809,OK,
+cross_skeleton,artifacts/cross_skeleton/eagle/animated/textures/eagle_specular.png,png,927145,OK,
+cross_skeleton,artifacts/cross_skeleton/eagle/animations/Eagle-an_object_turns_around-rep_0-sample0_fk.mp4,mp4,150189,OK,
+cross_skeleton,artifacts/cross_skeleton/eagle/animations/Eagle-an_object_turns_around-rep_1-sample0_fk.mp4,mp4,106359,OK,
+cross_skeleton,artifacts/cross_skeleton/eagle/animations/Eagle-an_object_turns_around-rep_2-sample0_fk.mp4,mp4,144075,OK,
+cross_skeleton,artifacts/cross_skeleton/eagle/animations/Eagle_tpos.png,png,91986,OK,
+cross_skeleton,artifacts/cross_skeleton/eagle/motions/Eagle-an_object_turns_around-rep_0-0.npy,npy,147008,OK,"shape=(60, 51, 12) dtype=float32"
+cross_skeleton,artifacts/cross_skeleton/eagle/motions/Eagle-an_object_turns_around-rep_1-0.npy,npy,147008,OK,"shape=(60, 51, 12) dtype=float32"
+cross_skeleton,artifacts/cross_skeleton/eagle/motions/Eagle-an_object_turns_around-rep_2-0.npy,npy,147008,OK,"shape=(60, 51, 12) dtype=float32"
+cross_skeleton,artifacts/cross_skeleton/shark/captions.json,json,221,OK,
+cross_skeleton,artifacts/cross_skeleton/shark/manifest.json,json,1763,OK,
+cross_skeleton,artifacts/cross_skeleton/shark/animated/shark-an_object_turns_around-rep_0-0.fbx,fbx,851564,OK,
+cross_skeleton,artifacts/cross_skeleton/shark/animated/shark-an_object_turns_around-rep_0-0.glb,glb,772844,OK,meshes=1 skins=1 animations=1
+cross_skeleton,artifacts/cross_skeleton/shark/animated/shark-an_object_turns_around-rep_1-0.fbx,fbx,851516,OK,
+cross_skeleton,artifacts/cross_skeleton/shark/animated/shark-an_object_turns_around-rep_1-0.glb,glb,772844,OK,meshes=1 skins=1 animations=1
+cross_skeleton,artifacts/cross_skeleton/shark/animated/shark-an_object_turns_around-rep_2-0.fbx,fbx,851516,OK,
+cross_skeleton,artifacts/cross_skeleton/shark/animated/shark-an_object_turns_around-rep_2-0.glb,glb,772844,OK,meshes=1 skins=1 animations=1
+cross_skeleton,artifacts/cross_skeleton/shark/animated/textures/texmap0.png,png,198881,OK,
+cross_skeleton,artifacts/cross_skeleton/shark/animated/textures/texmap1.png,png,104934,OK,
+cross_skeleton,artifacts/cross_skeleton/shark/animated/textures/texmap2.png,png,125055,OK,
+cross_skeleton,artifacts/cross_skeleton/shark/animated/textures/texmap3.png,png,125184,OK,
+cross_skeleton,artifacts/cross_skeleton/shark/animations/shark-an_object_turns_around-rep_0-sample0_fk.mp4,mp4,73578,OK,
+cross_skeleton,artifacts/cross_skeleton/shark/animations/shark-an_object_turns_around-rep_1-sample0_fk.mp4,mp4,71636,OK,
+cross_skeleton,artifacts/cross_skeleton/shark/animations/shark-an_object_turns_around-rep_2-sample0_fk.mp4,mp4,73220,OK,
+cross_skeleton,artifacts/cross_skeleton/shark/animations/shark_tpos.png,png,86096,OK,
+cross_skeleton,artifacts/cross_skeleton/shark/motions/shark-an_object_turns_around-rep_0-0.npy,npy,46208,OK,"shape=(60, 16, 12) dtype=float32"
+cross_skeleton,artifacts/cross_skeleton/shark/motions/shark-an_object_turns_around-rep_1-0.npy,npy,46208,OK,"shape=(60, 16, 12) dtype=float32"
+cross_skeleton,artifacts/cross_skeleton/shark/motions/shark-an_object_turns_around-rep_2-0.npy,npy,46208,OK,"shape=(60, 16, 12) dtype=float32"
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/captions.json,json,239,OK,
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/manifest.json,json,1955,OK,
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/animated/unitree_go2-an_object_turns_around-rep_0-0.fbx,fbx,7573116,OK,
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/animated/unitree_go2-an_object_turns_around-rep_0-0.glb,glb,8833480,OK,meshes=17 skins=1 animations=1
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/animated/unitree_go2-an_object_turns_around-rep_1-0.fbx,fbx,7573148,OK,
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/animated/unitree_go2-an_object_turns_around-rep_1-0.glb,glb,8833480,OK,meshes=17 skins=1 animations=1
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/animated/unitree_go2-an_object_turns_around-rep_2-0.fbx,fbx,7573100,OK,
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/animated/unitree_go2-an_object_turns_around-rep_2-0.glb,glb,8833480,OK,meshes=17 skins=1 animations=1
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/animations/unitree_go2-an_object_turns_around-rep_0-sample0_fk.mp4,mp4,94553,OK,
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/animations/unitree_go2-an_object_turns_around-rep_1-sample0_fk.mp4,mp4,96287,OK,
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/animations/unitree_go2-an_object_turns_around-rep_2-sample0_fk.mp4,mp4,95525,OK,
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/animations/unitree_go2_tpos.png,png,96463,OK,
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/motions/unitree_go2-an_object_turns_around-rep_0-0.npy,npy,51968,OK,"shape=(60, 18, 12) dtype=float32"
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/motions/unitree_go2-an_object_turns_around-rep_1-0.npy,npy,51968,OK,"shape=(60, 18, 12) dtype=float32"
+cross_skeleton,artifacts/cross_skeleton/unitree_go2/motions/unitree_go2-an_object_turns_around-rep_2-0.npy,npy,51968,OK,"shape=(60, 18, 12) dtype=float32"
+custom_rig,artifacts/custom_rig/shark_repro/cond.npy,npy,5876,OK_COND,
+custom_rig,artifacts/custom_rig/shark_repro/preview.png,png,179528,OK,
+custom_rig,artifacts/custom_rig/shark_repro/shark.glb,glb,739800,RESTPOSE,meshes=1 skins=1 animations=0
+custom_rig,artifacts/custom_rig/shark_repro/summary.json,json,1066,OK,
+eagle,artifacts/eagle/captions.json,json,239,OK,
+eagle,artifacts/eagle/manifest.json,json,2971,OK,
+eagle,artifacts/eagle/animated/Eagle-an_object_flaps_its_wings-rep_0-0.fbx,fbx,1698268,OK,
+eagle,artifacts/eagle/animated/Eagle-an_object_flaps_its_wings-rep_0-0.glb,glb,1424732,OK,meshes=1 skins=1 animations=1
+eagle,artifacts/eagle/animated/Eagle-an_object_flaps_its_wings-rep_1-0.fbx,fbx,1698828,OK,
+eagle,artifacts/eagle/animated/Eagle-an_object_flaps_its_wings-rep_1-0.glb,glb,1424732,OK,meshes=1 skins=1 animations=1
+eagle,artifacts/eagle/animated/Eagle-an_object_flaps_its_wings-rep_2-0.fbx,fbx,1699852,OK,
+eagle,artifacts/eagle/animated/Eagle-an_object_flaps_its_wings-rep_2-0.glb,glb,1424732,OK,meshes=1 skins=1 animations=1
+eagle,artifacts/eagle/animated/textures/eagle_diffuse.jpg,jpg,87597,OK,
+eagle,artifacts/eagle/animated/textures/eagle_normal.jpg,jpg,111809,OK,
+eagle,artifacts/eagle/animated/textures/eagle_specular.png,png,927145,OK,
+eagle,artifacts/eagle/animations/Eagle-an_object_flaps_its_wings-rep_0-sample0_fk.mp4,mp4,97812,OK,
+eagle,artifacts/eagle/animations/Eagle-an_object_flaps_its_wings-rep_1-sample0_fk.mp4,mp4,93503,OK,
+eagle,artifacts/eagle/animations/Eagle-an_object_flaps_its_wings-rep_2-sample0_fk.mp4,mp4,90667,OK,
+eagle,artifacts/eagle/animations/Eagle_tpos.png,png,91986,OK,
+eagle,artifacts/eagle/motions/Eagle-an_object_flaps_its_wings-rep_0-0.npy,npy,147008,OK,"shape=(60, 51, 12) dtype=float32"
+eagle,artifacts/eagle/motions/Eagle-an_object_flaps_its_wings-rep_1-0.npy,npy,147008,OK,"shape=(60, 51, 12) dtype=float32"
+eagle,artifacts/eagle/motions/Eagle-an_object_flaps_its_wings-rep_2-0.npy,npy,147008,OK,"shape=(60, 51, 12) dtype=float32"
+shark,artifacts/shark/captions.json,json,281,OK,
+shark,artifacts/shark/manifest.json,json,1853,OK,
+shark,artifacts/shark/animated/shark-an_object_swims_and_turns_around-rep_0-0.fbx,fbx,851580,OK,
+shark,artifacts/shark/animated/shark-an_object_swims_and_turns_around-rep_0-0.glb,glb,772844,OK,meshes=1 skins=1 animations=1
+shark,artifacts/shark/animated/shark-an_object_swims_and_turns_around-rep_1-0.fbx,fbx,851468,OK,
+shark,artifacts/shark/animated/shark-an_object_swims_and_turns_around-rep_1-0.glb,glb,772844,OK,meshes=1 skins=1 animations=1
+shark,artifacts/shark/animated/shark-an_object_swims_and_turns_around-rep_2-0.fbx,fbx,851516,OK,
+shark,artifacts/shark/animated/shark-an_object_swims_and_turns_around-rep_2-0.glb,glb,772844,OK,meshes=1 skins=1 animations=1
+shark,artifacts/shark/animated/textures/texmap0.png,png,198881,OK,
+shark,artifacts/shark/animated/textures/texmap1.png,png,104934,OK,
+shark,artifacts/shark/animated/textures/texmap2.png,png,125055,OK,
+shark,artifacts/shark/animated/textures/texmap3.png,png,125184,OK,
+shark,artifacts/shark/animations/shark-an_object_swims_and_turns_around-rep_0-sample0_fk.mp4,mp4,74026,OK,
+shark,artifacts/shark/animations/shark-an_object_swims_and_turns_around-rep_1-sample0_fk.mp4,mp4,69441,OK,
+shark,artifacts/shark/animations/shark-an_object_swims_and_turns_around-rep_2-sample0_fk.mp4,mp4,69052,OK,
+shark,artifacts/shark/animations/shark_tpos.png,png,86096,OK,
+shark,artifacts/shark/motions/shark-an_object_swims_and_turns_around-rep_0-0.npy,npy,46208,OK,"shape=(60, 16, 12) dtype=float32"
+shark,artifacts/shark/motions/shark-an_object_swims_and_turns_around-rep_1-0.npy,npy,46208,OK,"shape=(60, 16, 12) dtype=float32"
+shark,artifacts/shark/motions/shark-an_object_swims_and_turns_around-rep_2-0.npy,npy,46208,OK,"shape=(60, 16, 12) dtype=float32"
+unitree_go2,artifacts/unitree_go2/captions.json,json,245,OK,
+unitree_go2,artifacts/unitree_go2/manifest.json,json,1964,OK,
+unitree_go2,artifacts/unitree_go2/animated/unitree_go2-an_object_trots_forward-rep_0-0.fbx,fbx,7573196,OK,
+unitree_go2,artifacts/unitree_go2/animated/unitree_go2-an_object_trots_forward-rep_0-0.glb,glb,8833480,OK,meshes=17 skins=1 animations=1
+unitree_go2,artifacts/unitree_go2/animated/unitree_go2-an_object_trots_forward-rep_1-0.fbx,fbx,7573196,OK,
+unitree_go2,artifacts/unitree_go2/animated/unitree_go2-an_object_trots_forward-rep_1-0.glb,glb,8833480,OK,meshes=17 skins=1 animations=1
+unitree_go2,artifacts/unitree_go2/animated/unitree_go2-an_object_trots_forward-rep_2-0.fbx,fbx,7573180,OK,
+unitree_go2,artifacts/unitree_go2/animated/unitree_go2-an_object_trots_forward-rep_2-0.glb,glb,8833480,OK,meshes=17 skins=1 animations=1
+unitree_go2,artifacts/unitree_go2/animations/unitree_go2-an_object_trots_forward-rep_0-sample0_fk.mp4,mp4,57018,OK,
+unitree_go2,artifacts/unitree_go2/animations/unitree_go2-an_object_trots_forward-rep_1-sample0_fk.mp4,mp4,55833,OK,
+unitree_go2,artifacts/unitree_go2/animations/unitree_go2-an_object_trots_forward-rep_2-sample0_fk.mp4,mp4,56677,OK,
+unitree_go2,artifacts/unitree_go2/animations/unitree_go2_tpos.png,png,96463,OK,
+unitree_go2,artifacts/unitree_go2/motions/unitree_go2-an_object_trots_forward-rep_0-0.npy,npy,51968,OK,"shape=(60, 18, 12) dtype=float32"
+unitree_go2,artifacts/unitree_go2/motions/unitree_go2-an_object_trots_forward-rep_1-0.npy,npy,51968,OK,"shape=(60, 18, 12) dtype=float32"
+unitree_go2,artifacts/unitree_go2/motions/unitree_go2-an_object_trots_forward-rep_2-0.npy,npy,51968,OK,"shape=(60, 18, 12) dtype=float32"
+logs,logs/all_examples.log,log,18,OK,
+logs,logs/cross_eagle.log,log,15964,OK,
+logs,logs/cross_shark.log,log,17493,OK,
+logs,logs/cross_unitree_go2.log,log,23081,OK,
+logs,logs/custom_rig.log,log,8298,OK,
+logs,logs/dependency_install.log,log,186454,OK,
+logs,logs/download_model.log,log,1481,OK,
+logs,logs/environment_check.log,log,8129,OK,
+logs,logs/export_eagle.log,log,2668,OK,
+logs,logs/pip_freeze.txt,txt,3069,OK,
+logs,logs/smoke_test.log,log,5356,OK,
+logs,logs/t5_download.log,log,1107,OK,
+logs,logs/test_eagle.log,log,15474,OK,
+logs,logs/test_shark.log,log,17421,OK,
+logs,logs/test_unitree_go2.log,log,22668,OK,
+logs,logs/vram_probe.log,log,4940,OK,
+logs,logs/vram_probe2.log,log,4940,OK,
+reports,reports/00_SUMMARY.md,md,3213,OK,
+reports,reports/01_ENVIRONMENT.md,md,7755,OK,
+reports,reports/02_ARCHITECTURE.md,md,9558,OK,
+reports,reports/03_EXPERIMENTS.md,md,8789,OK,
+reports,reports/04_INPUT_OUTPUT.md,md,7021,OK,
+reports,reports/05_REPRODUCTION.md,md,4452,OK,
+reports,reports/06_RESEARCH_ASSESSMENT.md,md,6624,OK,

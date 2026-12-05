@@ -1,0 +1,606 @@
+{
+  "technical_verification_pass": true,
+  "quality_note": "Artifact and runtime verification does not imply motion quality. See visual_review.json and REPORT_zh.md.",
+  "inputs": {
+    "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt": {
+      "sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6",
+      "bytes": 1185836040,
+      "pass": true
+    },
+    "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/assets/examples/unitree_go2/cond.npy": {
+      "sha256": "46f56a7c5c73119327bc53d16b987307a22a839ad5e96f6a405e5ad0d5b9b4e4",
+      "bytes": 6850,
+      "pass": true
+    },
+    "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/assets/examples/unitree_go2/unitree_go2.glb": {
+      "sha256": "c2247dd7ab047fc052fbef83cf3fb12a681112ce008bb3a7e18ed1582cd5f49d",
+      "bytes": 6459228,
+      "pass": true
+    },
+    "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/cond.npy": {
+      "sha256": "90602f9dc7cfe7e025c5bfd9070f468d31ca926bcf14f9afa4704877ed06d759",
+      "bytes": 9409,
+      "pass": true
+    },
+    "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/Sheep.glb": {
+      "sha256": "86fb8219363f918f09e50ea387189f4a80d5a382b04a86e41b67f1907b89ec2c",
+      "bytes": 79672,
+      "pass": true
+    }
+  },
+  "cases": {
+    "A_o10_s42": {
+      "technical_artifact_pass": true,
+      "frames": 160,
+      "fps": 30,
+      "seed": 42,
+      "overlap": 10,
+      "prompts": [
+        "An object trots forward.",
+        "An object trots forward.",
+        "An object trots forward."
+      ],
+      "mp4_probe": {
+        "nb_read_frames": 160,
+        "avg_frame_rate": "30/1",
+        "decoder": "imageio_ffmpeg full decode with showinfo",
+        "input_fps": 30.0
+      },
+      "mp4_full_decode_pass": true,
+      "artifacts": {
+        "outputs/A_o10_s42/motion_expand/motions/unitree_go2-A_go2_trot_x3-rep_0-0.npy": {
+          "sha256": "8576dd8e855a824545b2e5fb961957e50f1fbea3c09d03bb2173f621a3cced36",
+          "bytes": 138368
+        },
+        "outputs/A_o10_s42/motion_expand/manifest.json": {
+          "sha256": "5acf8ebb6e57da68dd9691120596ad224459931787c3077ab93f0ccfd4b75afe",
+          "bytes": 1519
+        },
+        "outputs/A_o10_s42/motion_expand/captions.json": {
+          "sha256": "33f9146710324e4f832199535dacf617f908ecfaad7cb3832ece3d9efcd26a86",
+          "bytes": 127
+        },
+        "outputs/A_o10_s42/motion_expand/motion_expand.json": {
+          "sha256": "c1ee151a4c49b23e0c53895ade0df270fe711dae78363165fca22c2b4c501b19",
+          "bytes": 26
+        },
+        "exports/A_o10_s42/unitree_go2-A_go2_trot_x3-rep_0-0.glb": {
+          "sha256": "4fdd271f410ca49df339c7fb91b0e75d89e04639c98937ac8830650a43e5433d",
+          "bytes": 8881652
+        },
+        "exports/A_o10_s42/unitree_go2-A_go2_trot_x3-rep_0-0.fbx": {
+          "sha256": "535143413304c038c08429a5e2d7dabed05d7ee9b1122fd4721cdc13389c10e1",
+          "bytes": 7610972
+        },
+        "roundtrip/A_o10_s42/summary.json": {
+          "sha256": "2ff41f991bbd13711992f567466896705954d802497f834227dcca8a4406b681",
+          "bytes": 135395
+        },
+        "roundtrip/A_o10_s42/per_frame_skin.csv": {
+          "sha256": "fae88f66d671d70701cdbe68417c0c5c6cc23807cd93c7ea45c2c3d6e98858ea",
+          "bytes": 56304
+        },
+        "roundtrip/A_o10_s42/geometry.npz": {
+          "sha256": "84f7de52218fd2a6cf12704500f237a5b3a946b9c7e485d4dab1eccefc71caed",
+          "bytes": 196223891
+        },
+        "roundtrip/A_o10_s42/fbx_roots.npy": {
+          "sha256": "872fc9964d31d3e33bfe72787c45c4090a5575160d51966b62db194284c895df",
+          "bytes": 2048
+        },
+        "analysis/A_o10_s42/metrics.json": {
+          "sha256": "40ea95a361f1a2f60a90217a4728d3d4a88372bec6fb132e3207d503010e73d1",
+          "bytes": 12641
+        },
+        "analysis/A_o10_s42/per_frame.csv": {
+          "sha256": "7d733e6e18795903a36a6011477faff127cbb7ffd297e0c770f411080dd53fb3",
+          "bytes": 103908
+        },
+        "analysis/A_o10_s42/seam_windows.csv": {
+          "sha256": "313e495010000ae173153af68aaeb58f3685b04c44402dafc66d9321298a3abe",
+          "bytes": 5940
+        },
+        "media/A_o10_s42.mp4": {
+          "sha256": "0713f5c1998f7c4716d6dd05733f6e2d0f170b623ec7e20dc3c2ba34e9f7efbb",
+          "bytes": 1147519
+        },
+        "media/A_o10_s42_keyframes.jpg": {
+          "sha256": "b6fa4c697d98b2bb75b63f0c1eb7d639da9aaf11995e76eb18701ef9b1644fc2",
+          "bytes": 559840
+        },
+        "media/A_o10_s42_manifest.json": {
+          "sha256": "d4412f768f82819e3224572baaf1172d71132d4072bae46ef914db50463c4927",
+          "bytes": 1267
+        },
+        "jobs/A_o10_s42.json": {
+          "sha256": "e2d3b30fa6b0238a3ac3996c7f6fc66da5676e06b4f6a767e686d831f3d4004d",
+          "bytes": 1880
+        },
+        "logs/A_o10_s42_command.txt": {
+          "sha256": "72a6ab11eb4c5b18c65445b14318f628d4d3419b086f969e07be6a0af921304c",
+          "bytes": 647
+        },
+        "logs/A_o10_s42_sample.log": {
+          "sha256": "4a305fafabc0247da0f53323ae9f10192842f084e874bf3dab326abb1eda4103",
+          "bytes": 7427
+        },
+        "logs/A_o10_s42_export.log": {
+          "sha256": "1f70c92c281d13544b25066846595daeec698b8abc065c2d5ded88aa9beca894",
+          "bytes": 6632
+        },
+        "logs/A_o10_s42_roundtrip.log": {
+          "sha256": "307aa69b7db6003623751ed1b604c58698e176046e70ade4b74287962d5be558",
+          "bytes": 2388
+        },
+        "logs/A_o10_s42_analysis.log": {
+          "sha256": "afe274cc1d679390491416c584db217b46a3188b5386690e8da9ba45b4b3d1df",
+          "bytes": 13188
+        },
+        "logs/A_o10_s42_render.log": {
+          "sha256": "ca1d7006ca315dff4b9b3a5fc0f1a5d462da6807da7317712c1db8cfd4572d78",
+          "bytes": 143
+        }
+      }
+    },
+    "B_o10_s42": {
+      "technical_artifact_pass": true,
+      "frames": 160,
+      "fps": 30,
+      "seed": 42,
+      "overlap": 10,
+      "prompts": [
+        "An object walks forward.",
+        "An object walks forward.",
+        "An object walks forward."
+      ],
+      "mp4_probe": {
+        "nb_read_frames": 160,
+        "avg_frame_rate": "30/1",
+        "decoder": "imageio_ffmpeg full decode with showinfo",
+        "input_fps": 30.0
+      },
+      "mp4_full_decode_pass": true,
+      "artifacts": {
+        "outputs/B_o10_s42/motion_expand/motions/Sheep-B_walk_x3-rep_0-0.npy": {
+          "sha256": "395a476209bf27706ba1cd374887fb8e5cda0cec05e20451675272e67577be9f",
+          "bytes": 184448
+        },
+        "outputs/B_o10_s42/motion_expand/manifest.json": {
+          "sha256": "cf973a97c53ea7448524ec59856cef6240480b9454dd68d11dadc2bb98d961d8",
+          "bytes": 1893
+        },
+        "outputs/B_o10_s42/motion_expand/captions.json": {
+          "sha256": "4d5d8b327b2bb56269e95415095e83d9064030793d1547a33bd552d98b5ad36c",
+          "bytes": 117
+        },
+        "outputs/B_o10_s42/motion_expand/motion_expand.json": {
+          "sha256": "c1ee151a4c49b23e0c53895ade0df270fe711dae78363165fca22c2b4c501b19",
+          "bytes": 26
+        },
+        "exports/B_o10_s42/Sheep-B_walk_x3-rep_0-0.glb": {
+          "sha256": "220007aec4439f1588db271c60cbaf75ab8d21cfd8d39262e0584ac7417aeef0",
+          "bytes": 198152
+        },
+        "exports/B_o10_s42/Sheep-B_walk_x3-rep_0-0.fbx": {
+          "sha256": "55e54f6ca49091047ea07b465d8a4ee003ceb499416fe663a9179db32d203f4a",
+          "bytes": 280956
+        },
+        "roundtrip/B_o10_s42/summary.json": {
+          "sha256": "f9d3aa9c4cd800162c30528e45b51b31470d08bb7128861e41a6132621ad3b5a",
+          "bytes": 134895
+        },
+        "roundtrip/B_o10_s42/per_frame_skin.csv": {
+          "sha256": "3f357d7f252762bf54952b3431eb009f1d9c3a30e068b5869a03dd08266c0e8c",
+          "bytes": 54125
+        },
+        "roundtrip/B_o10_s42/geometry.npz": {
+          "sha256": "18c8a7d99bb8162641882065df3f070121c056400f42fe3d583dd33168b73f99",
+          "bytes": 624332
+        },
+        "roundtrip/B_o10_s42/fbx_roots.npy": {
+          "sha256": "64f962f20c174491d23a1fd28765f5c2c1a49270bb035f7207f17cef206bbc72",
+          "bytes": 2048
+        },
+        "analysis/B_o10_s42/metrics.json": {
+          "sha256": "9f8bb7dca415ba9073ad1046600d80cea096c38305cc32a75011085f640cc694",
+          "bytes": 12851
+        },
+        "analysis/B_o10_s42/per_frame.csv": {
+          "sha256": "4a7374610c22b2367f6bb561aec9c1db759e0cbe2754473dcc9513169b01c8b7",
+          "bytes": 105046
+        },
+        "analysis/B_o10_s42/seam_windows.csv": {
+          "sha256": "81988f23d40616a4eeb9948cdf68958b86ccb9a9b81fae1744d5116eb5625f8a",
+          "bytes": 6112
+        },
+        "media/B_o10_s42.mp4": {
+          "sha256": "7dc434512a2e0d2d4334e92a25ff2ecb38375e3daaac627d59f999e8ee3b6ce9",
+          "bytes": 595839
+        },
+        "media/B_o10_s42_keyframes.jpg": {
+          "sha256": "299ea7d83cd9ed6aeac6fc3be07f27ecb06d6ad725f5cd7cc63ecb16d6486228",
+          "bytes": 564497
+        },
+        "media/B_o10_s42_manifest.json": {
+          "sha256": "e71cce45c1a1e918f7bf4169d0d5e4084f20eb362b74eb811318399c3a7b55fa",
+          "bytes": 1256
+        },
+        "jobs/B_o10_s42.json": {
+          "sha256": "b8d4c73e63c16e9fb0c3326e3b0d54bc1ba4a863df3d8c185a3e74a3205012b8",
+          "bytes": 2101
+        },
+        "logs/B_o10_s42_command.txt": {
+          "sha256": "d4d60643e7885ee278419bd013dceff2b388a983cf1a667ddbbb0d5c2aef2453",
+          "bytes": 647
+        },
+        "logs/B_o10_s42_sample.log": {
+          "sha256": "34b95d7b79f2fa50ebe7721e7df19ad8d1d337d433e0a4cf29478e12ed6a045b",
+          "bytes": 7616
+        },
+        "logs/B_o10_s42_export.log": {
+          "sha256": "85666f0c366d112522ccbdea76119fedb359f944b4b95555a740a93d4e2a51f8",
+          "bytes": 4634
+        },
+        "logs/B_o10_s42_roundtrip.log": {
+          "sha256": "41b7a9430d8e4378588db5c97be15cf9ecfed35e810873faff37dc4b71d4910b",
+          "bytes": 2382
+        },
+        "logs/B_o10_s42_analysis.log": {
+          "sha256": "105625196601cdc1f5f35e7323978abde06c7569b0391e7bdc03b6cf64cf737e",
+          "bytes": 13206
+        },
+        "logs/B_o10_s42_render.log": {
+          "sha256": "42b6f9586e68b3e14197751ef823bc91dba5b50a011253cacaef13dca3964360",
+          "bytes": 286
+        }
+      }
+    },
+    "C_o10_s42": {
+      "technical_artifact_pass": true,
+      "frames": 210,
+      "fps": 30,
+      "seed": 42,
+      "overlap": 10,
+      "prompts": [
+        "An object walks forward.",
+        "An object turns to the left in place.",
+        "An object walks forward.",
+        "An object stands still."
+      ],
+      "mp4_probe": {
+        "nb_read_frames": 210,
+        "avg_frame_rate": "30/1",
+        "decoder": "imageio_ffmpeg full decode with showinfo",
+        "input_fps": 30.0
+      },
+      "mp4_full_decode_pass": true,
+      "artifacts": {
+        "outputs/C_o10_s42/motion_expand/motions/Sheep-C_walk_left_walk_stand-rep_0-0.npy": {
+          "sha256": "0a4935f0b51624ff3dd3cb32e141e0a584fe24b1ab3ed1707bfcc1bcd789c7d3",
+          "bytes": 242048
+        },
+        "outputs/C_o10_s42/motion_expand/manifest.json": {
+          "sha256": "01dded921859864c91e585a7303e5bdbeb2a7763915559cbc132c1dcfd7f0a7f",
+          "bytes": 1958
+        },
+        "outputs/C_o10_s42/motion_expand/captions.json": {
+          "sha256": "4eb8b27e313bfd0b50a624b6b3afc2729783fbb504034cc3b83d18c6844d89d6",
+          "bytes": 169
+        },
+        "outputs/C_o10_s42/motion_expand/motion_expand.json": {
+          "sha256": "c1ee151a4c49b23e0c53895ade0df270fe711dae78363165fca22c2b4c501b19",
+          "bytes": 26
+        },
+        "exports/C_o10_s42/Sheep-C_walk_left_walk_stand-rep_0-0.glb": {
+          "sha256": "eee3cf05a1c6b6f0d73434fb9ab339933dcfb4b53560e4a25f40999ff4dcf20b",
+          "bytes": 231968
+        },
+        "exports/C_o10_s42/Sheep-C_walk_left_walk_stand-rep_0-0.fbx": {
+          "sha256": "7b33cdc6273d3b8f4c104a10f417e31f87e511f8e73c0c22dfb53df4afbc599b",
+          "bytes": 293548
+        },
+        "roundtrip/C_o10_s42/summary.json": {
+          "sha256": "2df8d9a9c275ce702bddc458e552ed74dd0b9c1064f04b6f3949c4eb27ed2fda",
+          "bytes": 175849
+        },
+        "roundtrip/C_o10_s42/per_frame_skin.csv": {
+          "sha256": "cafc34bae0e8d8be7fcb4d3c96ecf6572b77581a73e12be86c555f6606443b03",
+          "bytes": 73880
+        },
+        "roundtrip/C_o10_s42/geometry.npz": {
+          "sha256": "f6a0e7016354916a468127a58dfb098952122f9ae7409ae2f3b26de373eba705",
+          "bytes": 816896
+        },
+        "roundtrip/C_o10_s42/fbx_roots.npy": {
+          "sha256": "b89619ba45ac9eff117c97f31a5ab22f142d4d3fd42591b50d727f7907676b4c",
+          "bytes": 2648
+        },
+        "analysis/C_o10_s42/metrics.json": {
+          "sha256": "37263da429284fa9e490684dddd7615fa82370550b1fe1416094c5b12a9d5122",
+          "bytes": 18424
+        },
+        "analysis/C_o10_s42/per_frame.csv": {
+          "sha256": "89f66918dc9930511347ea5455ddb4927a6c8086145b2b52a649be392ec2a0bf",
+          "bytes": 137919
+        },
+        "analysis/C_o10_s42/seam_windows.csv": {
+          "sha256": "9e61a00fd0fdc77441fe096f6c55e89b2fe5d834f556810457a83fba82b208d1",
+          "bytes": 8955
+        },
+        "media/C_o10_s42.mp4": {
+          "sha256": "ab50ad4dfbba5782587ed978f4be5f8f8df6891b20f71961e232854f5466600c",
+          "bytes": 624585
+        },
+        "media/C_o10_s42_keyframes.jpg": {
+          "sha256": "eea8ad3f00fb404c50dea4e7ae2c4345feb5d9a02bfc4eabf2afa9c29ad58376",
+          "bytes": 805685
+        },
+        "media/C_o10_s42_manifest.json": {
+          "sha256": "17f9cfbaf5d53af18bc4cd060f809aec4251c2cc55cdbd5e80416e011b13f7a7",
+          "bytes": 1300
+        },
+        "jobs/C_o10_s42.json": {
+          "sha256": "e8f3ddd02e3b6d626403f392b7576d1559b49af37d0beb3e45b9a639dbb96afe",
+          "bytes": 2176
+        },
+        "logs/C_o10_s42_command.txt": {
+          "sha256": "34d2d36ab089152891d36cbdfbb4c4ecb37a33b2f54f88120704a2f29781bb0d",
+          "bytes": 647
+        },
+        "logs/C_o10_s42_sample.log": {
+          "sha256": "61ebe07a1eda3cdc24d0c281fdc32d32dd8b0487414e9a361328dd5e7bad92ec",
+          "bytes": 7657
+        },
+        "logs/C_o10_s42_export.log": {
+          "sha256": "ffd1a7ea3ece838c638f5553550dae3db5241250c974c0fc8a5a00e85f015e29",
+          "bytes": 4712
+        },
+        "logs/C_o10_s42_roundtrip.log": {
+          "sha256": "111d8fd4f9426372c34a1c6f6048300fce96c9df801ac6f97657c4d5e19848e7",
+          "bytes": 2382
+        },
+        "logs/C_o10_s42_analysis.log": {
+          "sha256": "b6d38f7861b9339e665494917f14637c9d786502cab1c48116814966d41335de",
+          "bytes": 24400
+        },
+        "logs/C_o10_s42_render.log": {
+          "sha256": "876dfaff1b8fd650374516db6b27d0dab9655ebbc4e0402557417b103687b876",
+          "bytes": 143
+        }
+      }
+    },
+    "C_o10_s43": {
+      "technical_artifact_pass": true,
+      "frames": 210,
+      "fps": 30,
+      "seed": 43,
+      "overlap": 10,
+      "prompts": [
+        "An object walks forward.",
+        "An object turns to the left in place.",
+        "An object walks forward.",
+        "An object stands still."
+      ],
+      "mp4_probe": {
+        "nb_read_frames": 210,
+        "avg_frame_rate": "30/1",
+        "decoder": "imageio_ffmpeg full decode with showinfo",
+        "input_fps": 30.0
+      },
+      "mp4_full_decode_pass": true,
+      "artifacts": {
+        "outputs/C_o10_s43/motion_expand/motions/Sheep-C_walk_left_walk_stand-rep_0-0.npy": {
+          "sha256": "3bbde77b273ad02d05b1103c612b66fb5cfff564d18c89d88dca4451c3a5f6a4",
+          "bytes": 242048
+        },
+        "outputs/C_o10_s43/motion_expand/manifest.json": {
+          "sha256": "dcd20bdcc3b90db065d1ada72711c28ce398a64e5ad0785fba47d60fc6ea76bd",
+          "bytes": 1958
+        },
+        "outputs/C_o10_s43/motion_expand/captions.json": {
+          "sha256": "4eb8b27e313bfd0b50a624b6b3afc2729783fbb504034cc3b83d18c6844d89d6",
+          "bytes": 169
+        },
+        "outputs/C_o10_s43/motion_expand/motion_expand.json": {
+          "sha256": "c1ee151a4c49b23e0c53895ade0df270fe711dae78363165fca22c2b4c501b19",
+          "bytes": 26
+        },
+        "exports/C_o10_s43/Sheep-C_walk_left_walk_stand-rep_0-0.glb": {
+          "sha256": "19e14a45942b281f327b48a657e95c17f98aa3822ed3d4a4dbebfaca03a435c3",
+          "bytes": 231968
+        },
+        "exports/C_o10_s43/Sheep-C_walk_left_walk_stand-rep_0-0.fbx": {
+          "sha256": "e5b96a3c0b7198d4dbe67bd73e7d2623121da3bed897e79fc540826e7db90c28",
+          "bytes": 298124
+        },
+        "roundtrip/C_o10_s43/summary.json": {
+          "sha256": "67039e675864d175cf2e5015176cb768d8aa24103a3e962db1e6a8c8936f7b88",
+          "bytes": 174548
+        },
+        "roundtrip/C_o10_s43/per_frame_skin.csv": {
+          "sha256": "615e844bf61b5add15f5d4c9a5f07294438420bd9a3dc0aec7b6076c4fd345d6",
+          "bytes": 72001
+        },
+        "roundtrip/C_o10_s43/geometry.npz": {
+          "sha256": "93c3c8b3022b694c4a5fa2253a7ebf9fa3b25d5a872f3f52130ce98ba887fa4f",
+          "bytes": 812828
+        },
+        "roundtrip/C_o10_s43/fbx_roots.npy": {
+          "sha256": "da732d98914a02c69cdd3303a90b45cd22ff26592dda86c3747ad45e41850aba",
+          "bytes": 2648
+        },
+        "analysis/C_o10_s43/metrics.json": {
+          "sha256": "f8e4f202e73e9c29cead3436d4e4e016d67e9e5b5f8db1d77c540a21c38860d7",
+          "bytes": 18357
+        },
+        "analysis/C_o10_s43/per_frame.csv": {
+          "sha256": "d67c8ff151b5c76750eddafbb0768634c026ae39f459da4714b086d053f296a9",
+          "bytes": 136467
+        },
+        "analysis/C_o10_s43/seam_windows.csv": {
+          "sha256": "72699dcdaf61f714d3a65b182b8e81fa009b3ea0d9be97cffc900b48f8fd25e2",
+          "bytes": 8864
+        },
+        "media/C_o10_s43.mp4": {
+          "sha256": "f660fdae654f73b26c55af181be2ae745a3ff3fe798dd102dadbbc15b3684dab",
+          "bytes": 796084
+        },
+        "media/C_o10_s43_keyframes.jpg": {
+          "sha256": "fd6fffafb4f86158a747ad36a97d00cff6598fe8f6979ba36870d611adb6f8dc",
+          "bytes": 820014
+        },
+        "media/C_o10_s43_manifest.json": {
+          "sha256": "b4d0cbb856266b842b20b368d556621c1de0405e46ce797be3fa51562374a7bd",
+          "bytes": 1300
+        },
+        "jobs/C_o10_s43.json": {
+          "sha256": "d0a15d0df695d18a0f52b0929c9b9bce2efae07b9a5211023a9fbb132a7b41ad",
+          "bytes": 2176
+        },
+        "logs/C_o10_s43_command.txt": {
+          "sha256": "87509126d103abcdceec9a1cb3c0376cec61ef278a728a31afe9e616135ecd07",
+          "bytes": 647
+        },
+        "logs/C_o10_s43_sample.log": {
+          "sha256": "6effa99e9f54c84341687e8aef66e10eeeb5b01f1fabd58fab8e0d05ac5d0fce",
+          "bytes": 7655
+        },
+        "logs/C_o10_s43_export.log": {
+          "sha256": "9363f4963587ea005ac895697a8f3027bc055b8c22e72b4b0e27a186f7c24504",
+          "bytes": 4711
+        },
+        "logs/C_o10_s43_roundtrip.log": {
+          "sha256": "f8a758b866cc95a1cd42fb570e56b693dbf7b15e9d3abafa3c6bbb93af399f16",
+          "bytes": 2382
+        },
+        "logs/C_o10_s43_analysis.log": {
+          "sha256": "08554bfd62073e9a960892faecfe0af71a9d250b163584e4e24a174c29acbb7a",
+          "bytes": 24316
+        },
+        "logs/C_o10_s43_render.log": {
+          "sha256": "22ddfe47cfb94693495ebebf3b0c77e2bd4647bc5b115f05cb143548bd4fb0d9",
+          "bytes": 143
+        }
+      }
+    },
+    "D_o10_s42": {
+      "technical_artifact_pass": true,
+      "frames": 310,
+      "fps": 30,
+      "seed": 42,
+      "overlap": 10,
+      "prompts": [
+        "An object walks forward.",
+        "An object walks forward.",
+        "An object walks forward.",
+        "An object walks forward.",
+        "An object walks forward.",
+        "An object walks forward."
+      ],
+      "mp4_probe": {
+        "nb_read_frames": 310,
+        "avg_frame_rate": "30/1",
+        "decoder": "imageio_ffmpeg full decode with showinfo",
+        "input_fps": 30.0
+      },
+      "mp4_full_decode_pass": true,
+      "artifacts": {
+        "outputs/D_o10_s42/motion_expand/motions/Sheep-D_walk_x6-rep_0-0.npy": {
+          "sha256": "3022a1410978f026c7d332a031f6aae53123db4bbcbb69dc6b4dc6c607e0e9a2",
+          "bytes": 357248
+        },
+        "outputs/D_o10_s42/motion_expand/manifest.json": {
+          "sha256": "9f1dfb5a76136742ebcb4f25ee2b4cadaf7ccd6bb0a4c1c2a76bf9b18dde42a4",
+          "bytes": 1974
+        },
+        "outputs/D_o10_s42/motion_expand/captions.json": {
+          "sha256": "96db1c556e8f90ab700aca426db142f7b8c1f16d3de1686ec490fd5b199af8b9",
+          "bytes": 198
+        },
+        "outputs/D_o10_s42/motion_expand/motion_expand.json": {
+          "sha256": "c1ee151a4c49b23e0c53895ade0df270fe711dae78363165fca22c2b4c501b19",
+          "bytes": 26
+        },
+        "exports/D_o10_s42/Sheep-D_walk_x6-rep_0-0.glb": {
+          "sha256": "78965251c2a73d524d6eac6d6c15666de7237c871d1c1af987fe5d03014c59a0",
+          "bytes": 299560
+        },
+        "exports/D_o10_s42/Sheep-D_walk_x6-rep_0-0.fbx": {
+          "sha256": "d714fb4fcf6c75a4ba4d0794abe62043707872b396bfc9bff91578a5732cdd1a",
+          "bytes": 332812
+        },
+        "roundtrip/D_o10_s42/summary.json": {
+          "sha256": "3e07b93b6b832ac0a25db9abec7b0dd0d520a6c7ea2ce14abceb5a565fc39ba0",
+          "bytes": 256085
+        },
+        "roundtrip/D_o10_s42/per_frame_skin.csv": {
+          "sha256": "60fbc479de6538b399f5fb0a17c53c65e824ef5f15ab485d17a875bcd7f6a694",
+          "bytes": 105222
+        },
+        "roundtrip/D_o10_s42/geometry.npz": {
+          "sha256": "3f21133e18b51fcca5d89f7885659ec53f93a0dc3b9ade1a1d40e3b7aa0fb5fb",
+          "bytes": 1198076
+        },
+        "roundtrip/D_o10_s42/fbx_roots.npy": {
+          "sha256": "00e6cd41d1d08c8d1e303f27182fc037d22ed87988b9d3fa0f73a502ad83a647",
+          "bytes": 3848
+        },
+        "analysis/D_o10_s42/metrics.json": {
+          "sha256": "2208e0a0f25175451da1a2193e173d9a01ebbf0a1fb5dee57e94bcdba9fe2cbb",
+          "bytes": 24596
+        },
+        "analysis/D_o10_s42/per_frame.csv": {
+          "sha256": "2116bdb8df2764596d845fa85653375b131bf34dc354d4b18498edc78c7fac95",
+          "bytes": 203157
+        },
+        "analysis/D_o10_s42/seam_windows.csv": {
+          "sha256": "90bc375115c1a000695ec57112cae4dd9bde20ed8f08f70dd3e45a5af3807e40",
+          "bytes": 14913
+        },
+        "media/D_o10_s42.mp4": {
+          "sha256": "d20ee9a5b4ef5fc0fdbeaaa31b890c9cf56bb485d1fae5ceab86632e1f696dfb",
+          "bytes": 1198974
+        },
+        "media/D_o10_s42_keyframes.jpg": {
+          "sha256": "aa2c9aba507aae682a29e5c3abf2eda889ba9dcf4cd8a4199f7bb0303b735a93",
+          "bytes": 1284990
+        },
+        "media/D_o10_s42_manifest.json": {
+          "sha256": "e4615abf4b369c61a73f8e05d6ed183358256cebf333faf3d3b5185b16b6b3ff",
+          "bytes": 1393
+        },
+        "jobs/D_o10_s42.json": {
+          "sha256": "9390e259966ca14ad9fbd5c28c596c728edb27ff51952f17c0cdfd0e2450b717",
+          "bytes": 2251
+        },
+        "logs/D_o10_s42_command.txt": {
+          "sha256": "a5161f8418b9e30d7af25c4762647de3927b0dcf9537aaff3a0e26b8b29ca004",
+          "bytes": 647
+        },
+        "logs/D_o10_s42_sample.log": {
+          "sha256": "5079bd20c69dd69fd06467d40485008fee0e9bc30345b28b41aa744e750f4c2c",
+          "bytes": 8111
+        },
+        "logs/D_o10_s42_export.log": {
+          "sha256": "84bf92a4dc1a0f6075ce7ace7c090eb6a999b1ba171a21f9f19c74387afc5a00",
+          "bytes": 4634
+        },
+        "logs/D_o10_s42_roundtrip.log": {
+          "sha256": "e552aff13d45372d96363aa9a90e952b25ac2496a789a47287ea32b5bea4473d",
+          "bytes": 2384
+        },
+        "logs/D_o10_s42_analysis.log": {
+          "sha256": "d1c003335c318c7ed954363d7db94ca362e2ebac38f54b1fe9ec5197aabe8c4e",
+          "bytes": 32701
+        },
+        "logs/D_o10_s42_render.log": {
+          "sha256": "87ee9e1c6e51176ae66d2636ea2f3c3b621437fa8820f99c062ae4b77892149e",
+          "bytes": 143
+        }
+      }
+    }
+  },
+  "D_status": "executed",
+  "seed43_executed": true,
+  "o20_executed": false
+}

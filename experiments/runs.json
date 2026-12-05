@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "path_base": "ican workspace root (parent of this experiments directory)",
+  "evidence": "Existing local experiment reports and paths; earlier GPU runs are not re-executed by this index.",
+  "runs": [
+    {
+      "id": "20261121-unimate-official-5090",
+      "project": "unimate",
+      "environment": "AutoDL RTX 5090；本地为复现记录及回传产物",
+      "title": "官方示例与跨骨架复现",
+      "technical": "报告记录官方推理与导出通过；以测试矩阵区分各案例。",
+      "quality": "验证官方示例能运行，不能据此判断自定义骨架或复杂动作质量。",
+      "replay": "按 05_REPRODUCTION 的先后顺序核对环境、权重与输入；历史脚本固定远端目录，先检查所有写入目标。",
+      "refs": [
+        {
+          "label": "复现报告",
+          "path": "unimate/UniMate_Local/reports/00_SUMMARY.md"
+        },
+        {
+          "label": "测试矩阵",
+          "path": "unimate/unimate_repro/TEST_MATRIX.csv"
+        },
+        {
+          "label": "产物清单",
+          "path": "unimate/unimate_repro/ARTIFACT_MANIFEST.csv"
+        },
+        {
+          "label": "复现步骤",
+          "path": "unimate/UniMate_Local/reports/05_REPRODUCTION.md"
+        },
+        {
+          "label": "本地产物",
+          "path": "unimate/UniMate_Local/artifacts"
+        }
+      ]
+    },
+    {
+      "id": "20261121-unimate-rin-5060-vs-5090",
+      "project": "unimate",
+      "environment": "本机 WSL2 RTX 5060 + AutoDL RTX 5090",
+      "title": "远坂凛 FBX 与双机对照",
+      "technical": "321 骨简化为 22 关节，两端各 3 prompt × 3 次；报告记录最大差异 ≤0.005。",
+      "quality": "人体动作可用；裙发刚性化，附件骨骼裁剪导致手持道具错位。",
+      "replay": "使用已审核的 22 骨 canonical 资产，固定 seed 42；本地 run_local_test.sh 和远端 run_rin_test.sh 都先检查固定输出。",
+      "refs": [
+        {
+          "label": "FBX 报告",
+          "path": "unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md"
+        },
+        {
+          "label": "本机结果",
+          "path": "unimate/UniMate_Local/assets/tohsaka_rin/samples_local"
+        },
+        {
+          "label": "远端回传",
+          "path": "unimate/UniMate_Local/assets/tohsaka_rin/samples"
+        },
+        {
+          "label": "本机入口",
+          "path": "unimate/UniMate_Local/tools/run_local_test.sh"
+        },
+        {
+          "label": "远端入口",
+          "path": "unimate/UniMate_Local/tools/run_rin_test.sh"
+        }
+      ]
+    },
+    {
+      "id": "20261122-unimate-batch19-5060",
+      "project": "unimate",
+      "environment": "本机 WSL2 RTX 5060",
+      "title": "恐龙、鸟、动物包 19 模型批量",
+      "technical": "159 条模型–提示词配置，每条 2 次采样，报告记录 318 条成功导出。",
+      "quality": "报告以抽样渲染和骨架预览评估；318 条导出成功不等于逐条通过动作语义验收。",
+      "replay": "在新位置复制并修改批处理配置，检查批驱动的 ROOT、MANIFEST 及清单内输出路径。顺序为 preprocess → sample → export，先用一条冒烟。",
+      "refs": [
+        {
+          "label": "批量报告",
+          "path": "unimate/UniMate_Local/BATCH_GENERATION_REPORT.md"
+        },
+        {
+          "label": "产物路径清单",
+          "path": "unimate/UniMate_Local/BATCH_ARTIFACT_PATHS.txt"
+        },
+        {
+          "label": "批任务参数",
+          "path": "unimate/work_tmp/batch_manifest.json"
+        },
+        {
+          "label": "批驱动",
+          "path": "unimate/UniMate_Local/tools/batch_generate.py"
+        },
+        {
+          "label": "审查截图",
+          "path": "unimate/UniMate_Local/assets/review_frames_batch"
+        }
+      ]
+    },
+    {
+      "id": "20261202-unimate-alpaca-ab",
+      "project": "unimate",
+      "environment": "以诊断报告、运行日志及 experiment.json 为准",
+      "title": "Alpaca 43 / 34 骨 A/B",
+      "technical": "固定 prompt、seed、权重和帧数；43→34 骨；B 动作成功映回 43 骨。",
+      "quality": "删辅助骨后七个关节成为叶节点并丢失旋转，B 不可视作与 A 等价的质量对照；映回不会恢复丢失旋转。",
+      "replay": "保留 A/B 输入和脚本快照；复测从 A 开始，再核对叶节点旋转槽位；不把单 Seed 的差异全部归因为删骨。",
+      "refs": [
+        {
+          "label": "诊断报告",
+          "path": "unimate/UniMate_Local/assets/alpaca_diagnosis/ALPACA_RIG_DIAGNOSIS.md"
+        },
+        {
+          "label": "配置",
+          "path": "unimate/UniMate_Local/assets/alpaca_diagnosis/experiment.json"
+        },
+        {
+          "label": "骨骼映射",
+          "path": "unimate/UniMate_Local/assets/alpaca_diagnosis/ALPACA_BONE_MAPPING.csv"
+        },
+        {
+          "label": "运动指标",
+          "path": "unimate/UniMate_Local/assets/alpaca_diagnosis/AB_MOTION_METRICS.json"
+        },
+        {
+          "label": "A/B 预览",
+          "path": "unimate/UniMate_Local/assets/alpaca_diagnosis/comparison/AB_keyframes.png"
+        },
+        {
+          "label": "历史脚本",
+          "path": "unimate/work_tmp"
+        }
+      ]
+    },
+    {
+      "id": "20261202-unimate-farm7",
+      "project": "unimate",
+      "environment": "本机工作区；精确配置见 experiment_config.json 与日志",
+      "title": "Farm Animal Pack 七模型 / 21 动作",
+      "technical": "七个模型、21 条推理与导出完成；统一 Blender 场景回导入通过。",
+      "quality": "转身、嗅地及坐下等有不合格样本；部分步行滑步，Sheep 跳跃未落地。",
+      "replay": "沿用 60 帧、seed 42、batch 1、repetition 1，先跑 Pig/walk_forward；随后技术、语义、足部接触分项验收。",
+      "refs": [
+        {
+          "label": "测试报告",
+          "path": "unimate/UniMate_Local/reports/FARM_ANIMAL_UNIMATE_TEST_REPORT.md"
+        },
+        {
+          "label": "实验配置",
+          "path": "unimate/UniMate_Local/artifacts/farm_animals/experiment_config.json"
+        },
+        {
+          "label": "总览 Blender",
+          "path": "unimate/UniMate_Local/artifacts/farm_animals/overview/ALL_FARM_ANIMATIONS.blend"
+        },
+        {
+          "label": "总览视频",
+          "path": "unimate/UniMate_Local/artifacts/farm_animals/overview/ALL_FARM_ANIMATIONS.mp4"
+        },
+        {
+          "label": "质量评审",
+          "path": "unimate/UniMate_Local/artifacts/farm_animals/quality_review.json"
+        },
+        {
+          "label": "运动指标",
+          "path": "unimate/UniMate_Local/artifacts/farm_animals/motion_metrics.json"
+        }
+      ]
+    },
+    {
+      "id": "20261122-dancingbox-local5060",
+      "project": "dancingbox",
+      "environment": "本机 WSL2 RTX 5060（8 GB）",
+      "title": "本机降载、官方 BBox 冒烟与端到端",
+      "technical": "MoGen 官方 BBox 测试与降载的 RGB → BBox → 动作 → BVH 分别完成；Pi3 interval=4，端到端 30 帧。",
+      "quality": "用于核对本机链路；不要与 5090 的全帧结果直接横比。",
+      "replay": "先采用已有 BBox 验证 MoGen；如需重新捕捉，按同一报告记录 interval、清晰度和内存限制，输出到新 run。",
+      "refs": [
+        {
+          "label": "环境搭建",
+          "path": "dancingbox/reports/SETUP_REPORT.md"
+        },
+        {
+          "label": "本机测试＋复现命令",
+          "path": "dancingbox/reports/TEST_REPORT.md"
+        },
+        {
+          "label": "MoGen 冒烟产物",
+          "path": "dancingbox/results"
+        },
+        {
+          "label": "本机端到端产物",
+          "path": "dancingbox/results_e2e"
+        },
+        {
+          "label": "本机 BBox",
+          "path": "dancingbox/DancingBox/results/working_dir_008593amraiseArm/bboxs/bboxs.npy"
+        }
+      ]
+    },
+    {
+      "id": "20261122-dancingbox-official-arm5090",
+      "project": "dancingbox",
+      "environment": "AutoDL RTX 5090；本地为回传结果",
+      "title": "官方举臂、候选 BVH 与双角色绑定",
+      "technical": "输入 123 帧，处理保留 117 帧；10 个 BVH 候选；CesiumMan、UBC 绑定与对比输出。",
+      "quality": "适合作为工程基线；不把可导出或绑定成功当成控制准确。",
+      "replay": "远端环境与本机脚本不同；旧 p2_mocap.sh 会先删除其指定的旧工作目录，不能原地运行。先用历史 BBox 跑独立 MoGen 对照。",
+      "refs": [
+        {
+          "label": "远端准备报告",
+          "path": "dancingbox/reports/REMOTE_SETUP_REPORT.md"
+        },
+        {
+          "label": "最终测试报告",
+          "path": "dancingbox/results_5090/FINAL_TEST_REPORT.md"
+        },
+        {
+          "label": "官方视频",
+          "path": "dancingbox/results_5090/input/008593amraiseArm.mp4"
+        },
+        {
+          "label": "四画面对比",
+          "path": "dancingbox/results_5090/comparison_4way.mp4"
+        },
+        {
+          "label": "候选及 BVH",
+          "path": "dancingbox/results_5090/motion"
+        },
+        {
+          "label": "绑定排查历史",
+          "path": "dancingbox/retarget_test"
+        }
+      ]
+    },
+    {
+      "id": "20261203-dancingbox-camera3-5090",
+      "project": "dancingbox",
+      "environment": "AutoDL RTX 5090；本机审查和归档",
+      "title": "自录 3 段木偶视频：左臂、左腿、多肢",
+      "technical": "3 段 MoCap 与各 10 个候选、6 组角色输出；报告记录回传、回导入、对比时间轴与归档验证。",
+      "quality": "01 左臂存在跳变；02 左腿三段中最好，仍有附加动作；03 双臂大量零帧，链路运行完成不代表完整捕捉。",
+      "replay": "逐段复用各自点击标注和采样参数，不混用。01/02 的 MoCap 为 15 FPS，03 为 30 FPS，MoGen 原生 20 FPS；按帧映射同步。旧 camera_mocap.sh 先清空固定工作目录，需隔离。",
+      "refs": [
+        {
+          "label": "最终报告",
+          "path": "dancingbox/results_5090/camera_tests/CAMERA_TEST_REPORT.md"
+        },
+        {
+          "label": "原交付索引",
+          "path": "dancingbox/results_5090/camera_tests/README.md"
+        },
+        {
+          "label": "三段总览",
+          "path": "dancingbox/results_5090/camera_tests/overview/all_videos_comparison.mp4"
+        },
+        {
+          "label": "本地原始视频目录",
+          "path": "dancingbox/Assets/Camera"
+        },
+        {
+          "label": "video 01",
+          "path": "dancingbox/results_5090/camera_tests/video_01"
+        },
+        {
+          "label": "video 02",
+          "path": "dancingbox/results_5090/camera_tests/video_02"
+        },
+        {
+          "label": "video 03",
+          "path": "dancingbox/results_5090/camera_tests/video_03"
+        },
+        {
+          "label": "检查结果",
+          "path": "dancingbox/results_5090/camera_tests/validation.json"
+        },
+        {
+          "label": "归档检查",
+          "path": "dancingbox/results_5090/camera_tests/archive_validation.json"
+        },
+        {
+          "label": "脚本快照",
+          "path": "dancingbox/results_5090/camera_tests/overview/experiment_scripts.tar.gz"
+        },
+        {
+          "label": "本地验收入口",
+          "path": "dancingbox/results_5090/scripts/camera_local_validate.py"
+        }
+      ]
+    },
+    {
+      "quality": "有限通过：动作序列与主要接缝连续，仍有滑步与变速。",
+      "project": "unimate",
+      "environment": "本机 WSL2 RTX 5060 Laptop",
+      "refs": [
+        {
+          "label": "实验入口",
+          "path": "experiments/unimate/20261204-motion-expansion-5060-r01/README.md"
+        },
+        {
+          "label": "复跑配置",
+          "path": "experiments/unimate/20261204-motion-expansion-5060-r01/run.json"
+        },
+        {
+          "label": "正式报告",
+          "path": "experiments/unimate/20261204-motion-expansion-5060-r01/REPORT_zh.md"
+        },
+        {
+          "label": "10.33 秒预览",
+          "path": "experiments/unimate/20261204-motion-expansion-5060-r01/media/D_o10_s42.mp4"
+        }
+      ],
+      "replay": "先用 run 内 prepare_replay.py 准备新 run；按新目录 COMMANDS.md 操作，禁止原地复跑。",
+      "technical": "5 组 NPY、GLB/FBX Blender 回导、30 fps MP4 验证通过；最长 310 帧。",
+      "title": "Motion Expansion：Go2 与修骨羊长动画",
+      "id": "20261204-motion-expansion-5060-r01"
+    }
+  ]
+}

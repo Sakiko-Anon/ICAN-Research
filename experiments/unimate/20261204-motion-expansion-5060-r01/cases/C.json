@@ -1,0 +1,12 @@
+[
+  {
+    "asset": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain",
+    "id": "C_walk_left_walk_stand",
+    "prompt": [
+      "An object walks forward.",
+      "An object turns to the left in place.",
+      "An object walks forward.",
+      "An object stands still."
+    ]
+  }
+]

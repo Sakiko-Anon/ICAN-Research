@@ -1,0 +1,34 @@
+{
+  "method": "Read both full-length comparison MP4s and their eight-row keyframe sheets, rendered from freshly Blender-reimported evaluated skin vertices.",
+  "files_viewed": [
+    "media/observed_velocity_seed42.mp4",
+    "media/observed_velocity_seed42_keyframes.jpg",
+    "media/observed_velocity_seed43.mp4",
+    "media/observed_velocity_seed43_keyframes.jpg"
+  ],
+  "all_unimate_samples_natural_pass": false,
+  "reviews": {
+    "z_42": {
+      "visual_naturalness": "fail",
+      "rationale": "第28帧是孤立腾空钉帧，27→28→29出现明显高度跳变；主要早段腾空与顶点不连贯，不能算自然跳跃。"
+    },
+    "e_42": {
+      "visual_naturalness": "fail",
+      "rationale": "顶点跳变幅度略减但仍明显，第28帧依旧孤立腾空，主腾空只有5帧；没有形成连续起跳和落地。"
+    },
+    "z_43": {
+      "visual_naturalness": "fail",
+      "rationale": "第28帧仍为孤立顶点，末段50–58帧持续高飞后在59帧瞬间回地，落地不自然。"
+    },
+    "e_43": {
+      "visual_naturalness": "fail",
+      "rationale": "20–36帧形成更明确的中段腾空且顶点两侧跳变减小，但27帧已高于给定顶点，28帧被向下钉回；另有17–18和51–58帧腾空，末帧从高处瞬降，整体仍不通过。"
+    }
+  },
+  "paired_interpretation": {
+    "42": "仅有局部幅度变化，没有质量改善或自然性通过。",
+    "43": "中段腾空与蒙皮变形告警有改善，但多次腾空和末段失败仍在，只能称部分改善，不能称通过。"
+  },
+  "ground_penetration_policy": "按预登记保留并报告；轻微穿地不单独作为否决理由。",
+  "generalization": "两个seed的反应不同，不外推到其他seed、动作或骨架。"
+}

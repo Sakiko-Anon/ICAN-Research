@@ -1,0 +1,348 @@
+{
+  "status": "PASS",
+  "groups": [
+    "primary"
+  ],
+  "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+  "checkpoint_sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6",
+  "cond": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy",
+  "cond_sha256": "90602f9dc7cfe7e025c5bfd9070f468d31ca926bcf14f9afa4704877ed06d759",
+  "canonical_glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/Sheep.glb",
+  "canonical_glb_sha256": "86fb8219363f918f09e50ea387189f4a80d5a382b04a86e41b67f1907b89ec2c",
+  "source_checks": [
+    {
+      "tag": "primary_side_step_42",
+      "glb_sha256": "3411c3a01acd8f0c8a4d9fdbb74d34f058cf032fd6825fa3c63db901b219acf9",
+      "geometry_vertices": [
+        60,
+        1258,
+        3
+      ],
+      "status": "PASS"
+    },
+    {
+      "tag": "primary_head_tap_42",
+      "glb_sha256": "629939e80aaf15bfbe12aad28806f521220e50b6df869a3c256dc1a85227e2b9",
+      "geometry_vertices": [
+        60,
+        1258,
+        3
+      ],
+      "status": "PASS"
+    },
+    {
+      "tag": "primary_two_hops_quarter_turn_42",
+      "glb_sha256": "0b122bd39f6bab3b52b595a2b8d6cd2819021db0eda42d40a41af29b055427cb",
+      "geometry_vertices": [
+        60,
+        1258,
+        3
+      ],
+      "status": "PASS"
+    },
+    {
+      "tag": "primary_generic_dance_42",
+      "glb_sha256": "766ad667930c3aea60c317404fdcead11b85e632b1c203e4463815781d7d4906",
+      "geometry_vertices": [
+        60,
+        1258,
+        3
+      ],
+      "status": "PASS"
+    },
+    {
+      "tag": "primary_side_step_43",
+      "glb_sha256": "7127bc7c864a79406767f36a345f7f4da43bc0c9ff88f16072ada666093bd13a",
+      "geometry_vertices": [
+        60,
+        1258,
+        3
+      ],
+      "status": "PASS"
+    },
+    {
+      "tag": "primary_head_tap_43",
+      "glb_sha256": "e730b5f838a4e4887d9903bfe59123da2c4ecb50f01d50e302421bd329a8d90c",
+      "geometry_vertices": [
+        60,
+        1258,
+        3
+      ],
+      "status": "PASS"
+    },
+    {
+      "tag": "primary_two_hops_quarter_turn_43",
+      "glb_sha256": "c827a02b5d09f6c23c37b63bb4cf8f6e71338e25088c169a9036f19762a48072",
+      "geometry_vertices": [
+        60,
+        1258,
+        3
+      ],
+      "status": "PASS"
+    },
+    {
+      "tag": "primary_generic_dance_43",
+      "glb_sha256": "e9b41fbc1b9178da1e323617ed2b038cedaae3f1da005f6493a03be2c5351ad6",
+      "geometry_vertices": [
+        60,
+        1258,
+        3
+      ],
+      "status": "PASS"
+    }
+  ],
+  "media_checks": [
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_generic_dance_42.mp4",
+      "sha256": "63068f83dfa15885f3c371c7d78fc61938dde261f5849176549b84ba8d38a767",
+      "stream": {
+        "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+        "codec": "h264",
+        "pix_fmt": "yuv420p(progressive)",
+        "fps": 30.0,
+        "source_size": [
+          520,
+          430
+        ],
+        "size": [
+          520,
+          430
+        ],
+        "rotate": 0,
+        "duration": 2.0
+      },
+      "decoded_frames": 60,
+      "duration_seconds": 2.0,
+      "full_decode": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_generic_dance_42_keyframes.jpg",
+      "sha256": "e0229671f539427af5a34cdfd311e90ef38a9cde3a49a5852ae0de138e6535a5",
+      "image_verify": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_head_tap_42.mp4",
+      "sha256": "ce1dceb2db042926a824e29bad75c47c005b9e31af91e1f0ea735e222d3f1a49",
+      "stream": {
+        "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+        "codec": "h264",
+        "pix_fmt": "yuv420p(progressive)",
+        "fps": 30.0,
+        "source_size": [
+          520,
+          430
+        ],
+        "size": [
+          520,
+          430
+        ],
+        "rotate": 0,
+        "duration": 2.0
+      },
+      "decoded_frames": 60,
+      "duration_seconds": 2.0,
+      "full_decode": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_head_tap_42_keyframes.jpg",
+      "sha256": "f4da4cc4ca561d2bd0ba4a82447a8b6b56e140beb3fd24c05b0fcdf0afcb5a42",
+      "image_verify": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_side_step_42.mp4",
+      "sha256": "8da036216566143683b159fc2a59fd09b42366c53ed7fbd74651278e02653928",
+      "stream": {
+        "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+        "codec": "h264",
+        "pix_fmt": "yuv420p(progressive)",
+        "fps": 30.0,
+        "source_size": [
+          520,
+          430
+        ],
+        "size": [
+          520,
+          430
+        ],
+        "rotate": 0,
+        "duration": 2.0
+      },
+      "decoded_frames": 60,
+      "duration_seconds": 2.0,
+      "full_decode": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_side_step_42_keyframes.jpg",
+      "sha256": "eac3e7dfc7840159dd0694d970756821bf341db82faf70c02932f72b67b64861",
+      "image_verify": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_two_hops_quarter_turn_42.mp4",
+      "sha256": "49e7bcae8d9bbea0ee8219229603c6b8fdabbdef7eef9b5a569c5af913d9828d",
+      "stream": {
+        "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+        "codec": "h264",
+        "pix_fmt": "yuv420p(progressive)",
+        "fps": 30.0,
+        "source_size": [
+          520,
+          430
+        ],
+        "size": [
+          520,
+          430
+        ],
+        "rotate": 0,
+        "duration": 2.0
+      },
+      "decoded_frames": 60,
+      "duration_seconds": 2.0,
+      "full_decode": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_two_hops_quarter_turn_42_keyframes.jpg",
+      "sha256": "7482df3b3169de5ce52efc0f411f6c697d7d213a6d016984091d97ea46d087f2",
+      "image_verify": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_generic_dance_43.mp4",
+      "sha256": "35290474552a9d82194505c922c99e83c0f3523183fed7019e4bc5ba47d0bccb",
+      "stream": {
+        "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+        "codec": "h264",
+        "pix_fmt": "yuv420p(progressive)",
+        "fps": 30.0,
+        "source_size": [
+          520,
+          430
+        ],
+        "size": [
+          520,
+          430
+        ],
+        "rotate": 0,
+        "duration": 2.0
+      },
+      "decoded_frames": 60,
+      "duration_seconds": 2.0,
+      "full_decode": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_generic_dance_43_keyframes.jpg",
+      "sha256": "1345947402b5b644e3b479532b609f5d04e3069e9cbd35d68b2d4535fde0ceb9",
+      "image_verify": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_head_tap_43.mp4",
+      "sha256": "574da73208b5e7153b02fc2271ad179e3d82d545a6f9e65dfd89b1e6e9f7969f",
+      "stream": {
+        "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+        "codec": "h264",
+        "pix_fmt": "yuv420p(progressive)",
+        "fps": 30.0,
+        "source_size": [
+          520,
+          430
+        ],
+        "size": [
+          520,
+          430
+        ],
+        "rotate": 0,
+        "duration": 2.0
+      },
+      "decoded_frames": 60,
+      "duration_seconds": 2.0,
+      "full_decode": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_head_tap_43_keyframes.jpg",
+      "sha256": "4ace1466b13b51f1e17a5ace42316dce5902f09f86d2c4c12c22b92affafbd84",
+      "image_verify": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_side_step_43.mp4",
+      "sha256": "245db3eb6fe9e82b5ee72cd1a99c8869343b01b467d9e4149569a868d26b3ce4",
+      "stream": {
+        "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+        "codec": "h264",
+        "pix_fmt": "yuv420p(progressive)",
+        "fps": 30.0,
+        "source_size": [
+          520,
+          430
+        ],
+        "size": [
+          520,
+          430
+        ],
+        "rotate": 0,
+        "duration": 2.0
+      },
+      "decoded_frames": 60,
+      "duration_seconds": 2.0,
+      "full_decode": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_side_step_43_keyframes.jpg",
+      "sha256": "64133cb89a568f578cfead947cfd966d19fa564e907070caea3bd77037a18caa",
+      "image_verify": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_two_hops_quarter_turn_43.mp4",
+      "sha256": "1b72f2f27d71438c8ab8e9a280267bcb509eae9d34a475bda3a9ed35e0d17063",
+      "stream": {
+        "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+        "codec": "h264",
+        "pix_fmt": "yuv420p(progressive)",
+        "fps": 30.0,
+        "source_size": [
+          520,
+          430
+        ],
+        "size": [
+          520,
+          430
+        ],
+        "rotate": 0,
+        "duration": 2.0
+      },
+      "decoded_frames": 60,
+      "duration_seconds": 2.0,
+      "full_decode": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_two_hops_quarter_turn_43_keyframes.jpg",
+      "sha256": "8c348ab5867472284b3ed201e26077819800f68cb8fcd4d2ca868ea49d0faae9",
+      "image_verify": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_overview.mp4",
+      "sha256": "e3da185f1d27ebf53b99cdb60946a17a65a068b35d0fc406c8dbd3ba9f43420b",
+      "stream": {
+        "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+        "codec": "h264",
+        "pix_fmt": "yuv420p(progressive)",
+        "fps": 30.0,
+        "source_size": [
+          2080,
+          860
+        ],
+        "size": [
+          2080,
+          860
+        ],
+        "rotate": 0,
+        "duration": 2.0
+      },
+      "decoded_frames": 60,
+      "duration_seconds": 2.0,
+      "full_decode": "PASS"
+    },
+    {
+      "path": "experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/primary_overview_keyframes.jpg",
+      "sha256": "e16aab8852a5d518483807f02d7bc7d0bf7f36c983a8e81ba7e77476d3ef8663",
+      "image_verify": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "review_basis": [
+    "media/ab_seed42_keyframes.jpg",
+    "media/ab_seed43_keyframes.jpg",
+    "media/c_reference_controls_keyframes.jpg",
+    "media/d_seed42_keyframes.jpg",
+    "media/d_seed43_keyframes.jpg",
+    "media/best_reference_keyframes.jpg"
+  ],
+  "review_note": "Actual Blender-reimported evaluated skin, including non-anchor transition frames 10,14,20,24,33,38,43,48,54 for the best comparison. MP4 files contain every frame.",
+  "reviews": {
+    "reference": {"visual_naturalness": "accepted_synthetic_reference", "reason": "Continuous 20-38 flight and collected feet, but externally rooted and pose-finished; not measured ground truth."},
+    "a_42": {"visual_naturalness": "fail", "reason": "Only a brief early crouch/foot lift; no identifiable full jump."},
+    "a_43": {"visual_naturalness": "fail", "reason": "Late rise through frame 58 followed by a large snap to the endpoint at 59."},
+    "b_42": {"visual_naturalness": "fail", "reason": "The apex is an isolated pinned pose; adjacent frames do not form a natural ascent/descent."},
+    "b_43": {"visual_naturalness": "fail", "reason": "The apex constraint does not prevent the late high rise and terminal snap."},
+    "c_slerp": {"visual_naturalness": "fail_long_hover", "reason": "Continuous but all four feet are airborne for frames 5-53; reads as a long floating translation rather than a jump."},
+    "c_smooth": {"visual_naturalness": "fail_long_hover", "reason": "Smoother than linear C but still has an overlong 8-51 flight and hovering quality."},
+    "d_42": {"visual_naturalness": "fail", "reason": "Five model anchors still leave an isolated frame-28 apex and a large 28-to-29 transition."},
+    "d_43": {"visual_naturalness": "fail", "reason": "Terminal rebound/snap and the highest skin deformation among this run."},
+    "d_slerp": {"visual_naturalness": "acceptable_but_kinked", "reason": "Coherent 20-38 flight and landing, but piecewise linear root velocity changes abruptly at anchors, especially the apex."},
+    "d_smooth": {"visual_naturalness": "pass_sparse_deterministic_baseline", "reason": "Collected feet, coherent 20-37 flight, smooth apex and landing, no terminal rebound or obvious skin breakage in transition frames. Light penetration remains."}
+  },
+  "best": "d_smooth",
+  "best_is_unimate_sample": false,
+  "all_unimate_samples_natural_pass": false
+}

@@ -1,0 +1,2740 @@
+{
+  "run": "20261204-video01-5060-r01",
+  "timezone": "Asia/Shanghai",
+  "input": {
+    "video01": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01",
+    "metadata": {
+      "video_id": "video_01",
+      "original_filename": "VID_20261203_183137.mp4",
+      "original_sha256": "e7b65892530d6c2871764dd9009730e1f3e0d09036c6b575bfcd30bac234f422",
+      "original_bytes": 25800976,
+      "codec": "hevc",
+      "stored_resolution": [
+        1920,
+        1080
+      ],
+      "display_resolution": [
+        1080,
+        1920
+      ],
+      "rotation_metadata_degrees": -90,
+      "fps": 30.0,
+      "frames": 371,
+      "duration_seconds": 12.366667,
+      "pixel_format": "yuv420p",
+      "processed_filename": "processed_h264.mp4",
+      "processed_bytes": 19323760,
+      "processed_sha256": "d7b88a64c07897921aabf212275d05bae4dec943e23531712b52ddbd6c5050ef",
+      "processed_codec": "h264",
+      "processing": "Decode display rotation, H.264 CRF 18, no resizing, no frame sampling, audio removed",
+      "frame_mapping": "identity: processed frame i = original frame i; timestamp_seconds = i / 30; i = 0..370",
+      "motion": "Wooden mannequin left arm raised and lowered; torso and legs mostly fixed on stand",
+      "quality": "Fixed camera, complete mannequin and table visible, strong hand occlusion during manipulation"
+    },
+    "hashes": {
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/metadata.json": {
+        "sha256": "be784710352446be687c7ca22b5b42a54c5a50d648decd5dea32d54ffcece498",
+        "bytes": 1039,
+        "mtime": 1796297624.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/clicks.json": {
+        "sha256": "9a084672649adf42ae1b57138887421c3d39e545c143d6e39c16fed8d6894f2e",
+        "bytes": 435,
+        "mtime": 1796297624.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/frame_mapping.csv": {
+        "sha256": "4b69aa82a4ef4da3eb46b75be46b4aff7273e3b031a511670506453fcb049a49",
+        "bytes": 7692,
+        "mtime": 1796297624.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/mocap_frame_mapping.csv": {
+        "sha256": "8c3d9df294b94c3271b92764a6a4eff902fd0f032413e1f8fcbd849c09f1dee4",
+        "bytes": 4341,
+        "mtime": 1796298363.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/bboxs.npy": {
+        "sha256": "be4bb0e306c3224093d86f5aef456ef7f70dc1efd0eb27f0293a709817fbba69",
+        "bytes": 71552,
+        "mtime": 1796298361.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/tracks.npy": {
+        "sha256": "1cafc5b38b7ca5189917b31c41dc1d893ab27e4f369b29ae830d044e032bb77c",
+        "bytes": 2281753,
+        "mtime": 1796298329.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/tracked_points.npy": {
+        "sha256": "195f27a5d2983ac5c42a1d3c6319ff12a3cb5fb9dc786692730cfcb6a8f17497",
+        "bytes": 3004737,
+        "mtime": 1796298325.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/video_segments.npy": {
+        "sha256": "400db5fed48297f294fe329b121927aba9abc7295e3f542f4e776ae6e7fe5e32",
+        "bytes": 141778670,
+        "mtime": 1796298269.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/diagnostics.json": {
+        "sha256": "74ea57cb5ce862ea94003a1ec146c9b0686b0232f456618ab994b55edb37bcdc",
+        "bytes": 1347,
+        "mtime": 1796298363.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/processed_h264.mp4": {
+        "sha256": "d7b88a64c07897921aabf212275d05bae4dec943e23531712b52ddbd6c5050ef",
+        "bytes": 19323760,
+        "mtime": 1796297623.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/VID_20261203_183137.mp4": {
+        "sha256": "e7b65892530d6c2871764dd9009730e1f3e0d09036c6b575bfcd30bac234f422",
+        "bytes": 25800976,
+        "mtime": 1796293910.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/first_frame.png": {
+        "sha256": "b2412869085516e208f06deca83344b673097b520de230797a37df4d41bb224b",
+        "bytes": 1550275,
+        "mtime": 1796297625.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/annotation_mask_0.png": {
+        "sha256": "da166477317be9575e22b77f2d5b052c81a3fffebb630ee92a1022c22ca2a434",
+        "bytes": 289016,
+        "mtime": 1796298553.1778615
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/annotation_mask_1.png": {
+        "sha256": "fdf913295445da785c95a50cd4338ef93c0c8fac1d1b8cad8b6895e5e7d72ed0",
+        "bytes": 261962,
+        "mtime": 1796298553.511835
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/annotation_mask_2.png": {
+        "sha256": "9408bdb6212f5fc1d5872f49c615703ae7e7ab4c7fd46bb2148b31e2b1dd971c",
+        "bytes": 260756,
+        "mtime": 1796298553.8541327
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/diagnostics/pcds2bbox.log": {
+        "sha256": "00300201848ef81d110b9f4057c728e86e436e109168081e443d3804278d4b47",
+        "bytes": 8893,
+        "mtime": 1796298361.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/diagnostics/stage_timings.csv": {
+        "sha256": "e9dfe8f7babc49d75e2fcc1a35259764ca90741efc714c71aa018fdc40ed8ab1",
+        "bytes": 187,
+        "mtime": 1796298363.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/working_dir.tar.gz": {
+        "sha256": "f01a393ae01ba86ca14b95c9b488412712da656e39fe74a2272105d72747e3b1",
+        "bytes": 1729747070,
+        "mtime": 1796304082.4345837
+      }
+    }
+  },
+  "sampling": {
+    "cfg": 3.0,
+    "ode": "fixed-step Euler",
+    "steps": 50,
+    "batch": 1,
+    "fps": 30.0,
+    "window": 60,
+    "overlap": 15,
+    "stride": 45,
+    "shape": [
+      1,
+      71,
+      12,
+      60
+    ],
+    "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+    "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "stats_key": "objaverse",
+    "prompt": "An object raises its left arm and lowers it.",
+    "seed_policy": "Reset the specified seed before each window"
+  },
+  "seeds": [
+    42,
+    43
+  ],
+  "official_runs": [
+    {
+      "mode": "dense",
+      "seed": 42,
+      "window": 1,
+      "start": 0,
+      "end": 59,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:09:47.595+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_42/window_01",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "b0a14fc90015673055d57266a82ab779efcfbe7e1432bed5f94860338e98fcf1",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "1ca96539757bbde1f7c1ac70125d05298fc8816a3b35e5103d0f0775333498c5"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.451288312000003,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:09:58.253+08:00",
+      "elapsed_s": 10.65638270300002,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 42,
+      "window": 2,
+      "start": 45,
+      "end": 104,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:09:58.274+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_42/window_02",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "596ad35a393551ce6a26beac3990c7087bb12f5af54e83b5144fe67bf57f1b7b",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "0d5312154de2a1fce049d3a1084305509240c3c8cbb0c13b79622e2381f6db6e"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.288536717999989,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:10:08.620+08:00",
+      "elapsed_s": 10.345591970000015,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 42,
+      "window": 3,
+      "start": 90,
+      "end": 149,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:10:08.633+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_42/window_03",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "844cac09203d63c6b13e6277a9c0b76b9768f410edaafd1a7d10f8698ee21e5e",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "7813babb2a51cd1bc50e8764eb044db06ecc2fc5dd97bacdd11055f26436df58"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.23410354699999,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:10:20.990+08:00",
+      "elapsed_s": 10.322447646,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 42,
+      "window": 4,
+      "start": 135,
+      "end": 194,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:10:21.036+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_42/window_04",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "76dbc3a001a78a2917697e249dfc20d167d18d6aa9955efc4736b344bbd6048c",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "c809dedb360b43c477fcfa48cbb715d12fc657a8f39e459bd6b0be2a9f6658f9"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.26175679100001,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:10:31.426+08:00",
+      "elapsed_s": 10.387946091000003,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 42,
+      "window": 5,
+      "start": 180,
+      "end": 239,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:10:31.451+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_42/window_05",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "98fe09f0b67168424ee04d89547378a9578542550da1b4d72298a7caad53e2f8",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "fa00cb4eaf1aad2f2e12f70b42fe7ac51758863fac51841f7ae5f00e9fe8806a"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.344224588000003,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:10:41.886+08:00",
+      "elapsed_s": 10.434318235999996,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 42,
+      "window": 6,
+      "start": 225,
+      "end": 284,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:10:41.900+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_42/window_06",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "ac8f7392bdc76ef32e636e3379d30889b1eef3861e9036c9213e0bc57c239b7e",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "e0a331a07884cb9b5892739fe52dc4d87592a07e52d7f446289aa5bb223a04d8"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.357988286000023,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:10:54.310+08:00",
+      "elapsed_s": 10.409299994999998,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 42,
+      "window": 7,
+      "start": 270,
+      "end": 329,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:10:54.323+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_42/window_07",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "2cbcdb4c7720405e101634f7547178bd7f63a38d8cde4d060c5486442900b587",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "8ef93806050ac8fab6cf0347ae89cca42cbf7b91f75c22bd2e976039e79ed73c"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.336602736000003,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:11:04.718+08:00",
+      "elapsed_s": 10.39398483299999,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 42,
+      "window": 8,
+      "start": 315,
+      "end": 369,
+      "padding": 5,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:11:04.730+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_42/window_08",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "44a3f1cd1cb27ec479b9c216fe145ca7e98cad518049f0d23147d24b1c0b96f2",
+        "keep_mask": "8566f97f77a6e8347fd132407592ff63f3370f21ce1938b4efd9c4f85baef016",
+        "output_features": "c732bdffb89eb12d2a773246635dc7804b4b82f8a21d548e181f4b25bd941724"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.402711418999985,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:11:15.182+08:00",
+      "elapsed_s": 10.451492970000004,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 43,
+      "window": 1,
+      "start": 0,
+      "end": 59,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:11:15.198+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_43/window_01",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "b0a14fc90015673055d57266a82ab779efcfbe7e1432bed5f94860338e98fcf1",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "ccccb3661371bd816787ed92170e0ef4e5b0cb411dc688ba96e27d06d51ba303"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.170147183999973,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:11:25.444+08:00",
+      "elapsed_s": 10.245235707999996,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 43,
+      "window": 2,
+      "start": 45,
+      "end": 104,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:11:25.468+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_43/window_02",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "596ad35a393551ce6a26beac3990c7087bb12f5af54e83b5144fe67bf57f1b7b",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "8e907404b9f261898178d1aca73f65b93940da2e630235c9413c0deea10fa7a2"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.09381052499998,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:11:38.267+08:00",
+      "elapsed_s": 10.15750357600001,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 43,
+      "window": 3,
+      "start": 90,
+      "end": 149,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:11:38.280+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_43/window_03",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "844cac09203d63c6b13e6277a9c0b76b9768f410edaafd1a7d10f8698ee21e5e",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "1d3f200729cccd1d5250d92d661d740368ab4f9b1908d533b31828c7636792ec"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 9.670272005000015,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:11:48.001+08:00",
+      "elapsed_s": 9.720446735999985,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 43,
+      "window": 4,
+      "start": 135,
+      "end": 194,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:11:48.016+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_43/window_04",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "76dbc3a001a78a2917697e249dfc20d167d18d6aa9955efc4736b344bbd6048c",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "93583f9f7d7449a39fc52a6c0e9607cdc5c18c59eab8170b546b0586307ba40a"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 9.846126414000025,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:11:57.922+08:00",
+      "elapsed_s": 9.905328586999985,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 43,
+      "window": 5,
+      "start": 180,
+      "end": 239,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:11:57.936+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_43/window_05",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "98fe09f0b67168424ee04d89547378a9578542550da1b4d72298a7caad53e2f8",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "8573617636a7b689fa67d8f9883d4c6a35a22feeae5e228be3679acd92d26e48"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.134913100999995,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:12:08.225+08:00",
+      "elapsed_s": 10.287733860000003,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 43,
+      "window": 6,
+      "start": 225,
+      "end": 284,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:12:08.243+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_43/window_06",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "ac8f7392bdc76ef32e636e3379d30889b1eef3861e9036c9213e0bc57c239b7e",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "04f2d5ded44d59a26a62027c432b7a7e2d29d7f1fb0201ff089297bc1e8560e7"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.153788537000025,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:12:20.417+08:00",
+      "elapsed_s": 10.23042210899996,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 43,
+      "window": 7,
+      "start": 270,
+      "end": 329,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:12:20.431+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_43/window_07",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "2cbcdb4c7720405e101634f7547178bd7f63a38d8cde4d060c5486442900b587",
+        "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+        "output_features": "83bce0aa9d593e61aada72025382661afe924b520af11c18aa060814d5c1c5da"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 9.999340136,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:12:30.492+08:00",
+      "elapsed_s": 10.060404350999988,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "dense",
+      "seed": 43,
+      "window": 8,
+      "start": 315,
+      "end": 369,
+      "padding": 5,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:12:30.509+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/dense/seed_43/window_08",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "44a3f1cd1cb27ec479b9c216fe145ca7e98cad518049f0d23147d24b1c0b96f2",
+        "keep_mask": "8566f97f77a6e8347fd132407592ff63f3370f21ce1938b4efd9c4f85baef016",
+        "output_features": "c8a921faec9892c8ef406aa405a92c676a33f2c9dbe0ec6e45760407d2886fd5"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.212317977999987,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:12:40.823+08:00",
+      "elapsed_s": 10.312774677999982,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 42,
+      "window": 1,
+      "start": 0,
+      "end": 59,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:12:40.858+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_42/window_01",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "b0a14fc90015673055d57266a82ab779efcfbe7e1432bed5f94860338e98fcf1",
+        "keep_mask": "3837609bc676edf67268e30c76853bf198b185b7a753f471c933df55787fc950",
+        "output_features": "5eb8bab29feda6a91b391e827d046b30a2567e6dd00c11d5db5a237cfafb3efa"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.612977589000025,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:12:53.411+08:00",
+      "elapsed_s": 10.726696309999966,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 42,
+      "window": 2,
+      "start": 45,
+      "end": 104,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:12:53.427+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_42/window_02",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "596ad35a393551ce6a26beac3990c7087bb12f5af54e83b5144fe67bf57f1b7b",
+        "keep_mask": "8b0f953b7fc16a3972c8f9a2a913816fb102eb7ad243a0d945a0c86e838c942d",
+        "output_features": "2d9b1ae0312c47a3cc0bd2fa790529c2ee61355e6b56e7ffa3aadaf3f0149b7a"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.019737702999976,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:13:03.521+08:00",
+      "elapsed_s": 10.093654333000018,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 42,
+      "window": 3,
+      "start": 90,
+      "end": 149,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:13:03.539+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_42/window_03",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "844cac09203d63c6b13e6277a9c0b76b9768f410edaafd1a7d10f8698ee21e5e",
+        "keep_mask": "8dee7e584fd74687912678d49ee46a587059e707cecb52bf38b2dcad83e9ca7b",
+        "output_features": "97d9b5cd17127764e0f7e243d5e997ceeb3c1d4d7c7fe5d59cc8458a92d281fe"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.186615263000022,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:13:13.778+08:00",
+      "elapsed_s": 10.237313739000001,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 42,
+      "window": 4,
+      "start": 135,
+      "end": 194,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:13:13.789+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_42/window_04",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "76dbc3a001a78a2917697e249dfc20d167d18d6aa9955efc4736b344bbd6048c",
+        "keep_mask": "d88973bbfd0193f6b51af3c624fdb562abc8ed7cce5f588ff5a0a6245ba0e310",
+        "output_features": "3624f883536a0016345ebaca565548f06ea5fa966aeabcee727c1df69aa511d0"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.746820885999966,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:13:26.362+08:00",
+      "elapsed_s": 10.796288398000002,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 42,
+      "window": 5,
+      "start": 180,
+      "end": 239,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:13:26.379+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_42/window_05",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "98fe09f0b67168424ee04d89547378a9578542550da1b4d72298a7caad53e2f8",
+        "keep_mask": "80c61403c424bb32d48c913c5a1a04371ed09fa1f76f377da694071196541dde",
+        "output_features": "74ce6b1127abdde767848f2bd4e9eae68c62514bd50ea071213de56d4ab78b4a"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.05158593699997,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:13:36.495+08:00",
+      "elapsed_s": 10.115053090999993,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 42,
+      "window": 6,
+      "start": 225,
+      "end": 284,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:13:36.514+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_42/window_06",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "ac8f7392bdc76ef32e636e3379d30889b1eef3861e9036c9213e0bc57c239b7e",
+        "keep_mask": "5895dbd0c1e90435ba1dc06f8ca47d75347625ee61efa3130efb5b82e8d4d229",
+        "output_features": "1ab26fe62edce064743a9f356513d60e2135611d011e5b15300466d5c9efbc5a"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.044138805999978,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:13:46.611+08:00",
+      "elapsed_s": 10.096279873000015,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 42,
+      "window": 7,
+      "start": 270,
+      "end": 329,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:13:46.625+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_42/window_07",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "2cbcdb4c7720405e101634f7547178bd7f63a38d8cde4d060c5486442900b587",
+        "keep_mask": "75204d18c3b4eaa6c57ef4d6a5cdf6c61cc2b36457dfebfbc6d931de5718e58f",
+        "output_features": "69bf0dd1c83616fd97110f0dc85d4646209e0aa58763829d7fa4502660b67151"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.630505620999998,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:13:57.312+08:00",
+      "elapsed_s": 10.686323832000028,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 42,
+      "window": 8,
+      "start": 315,
+      "end": 369,
+      "padding": 5,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:13:57.335+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_42/window_08",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "44a3f1cd1cb27ec479b9c216fe145ca7e98cad518049f0d23147d24b1c0b96f2",
+        "keep_mask": "856f47dfcedeea40b485e20f7c420c7e731645e75866275c3964d605f47bf483",
+        "output_features": "355166a9668f08e2b96945a5fd029bae6fb3fcf3d76542dbd6fca90e8a1faf06"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.719946730999993,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:14:10.722+08:00",
+      "elapsed_s": 10.798800589000052,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 43,
+      "window": 1,
+      "start": 0,
+      "end": 59,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:14:10.744+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_43/window_01",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "b0a14fc90015673055d57266a82ab779efcfbe7e1432bed5f94860338e98fcf1",
+        "keep_mask": "3837609bc676edf67268e30c76853bf198b185b7a753f471c933df55787fc950",
+        "output_features": "96281b9a597af4d6273e1b0cb0461f5b0d0b4c18d096a08c29739c031090993a"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.466738265000004,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:14:21.319+08:00",
+      "elapsed_s": 10.575003178000031,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 43,
+      "window": 2,
+      "start": 45,
+      "end": 104,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:14:21.350+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_43/window_02",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "596ad35a393551ce6a26beac3990c7087bb12f5af54e83b5144fe67bf57f1b7b",
+        "keep_mask": "8b0f953b7fc16a3972c8f9a2a913816fb102eb7ad243a0d945a0c86e838c942d",
+        "output_features": "b11eacb1d766a1869d9c2def3b7aec740a900ea55303e7286bfedca8d0067948"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.118248844999982,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:14:31.590+08:00",
+      "elapsed_s": 10.237730089000024,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 43,
+      "window": 3,
+      "start": 90,
+      "end": 149,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:14:31.615+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_43/window_03",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "844cac09203d63c6b13e6277a9c0b76b9768f410edaafd1a7d10f8698ee21e5e",
+        "keep_mask": "8dee7e584fd74687912678d49ee46a587059e707cecb52bf38b2dcad83e9ca7b",
+        "output_features": "b8169ebee74b6cf04336438a4e177840f8d1bb7ee63e4aa27cbbc15601704e4d"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.423327215999961,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:14:42.151+08:00",
+      "elapsed_s": 10.534363804000009,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 43,
+      "window": 4,
+      "start": 135,
+      "end": 194,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:14:42.168+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_43/window_04",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "76dbc3a001a78a2917697e249dfc20d167d18d6aa9955efc4736b344bbd6048c",
+        "keep_mask": "d88973bbfd0193f6b51af3c624fdb562abc8ed7cce5f588ff5a0a6245ba0e310",
+        "output_features": "30953020921f048a8f4c50cd242d7571acaeb76584f50a0b3e73b4f7319fbc17"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.616112826000005,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:14:54.944+08:00",
+      "elapsed_s": 10.669059983000011,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 43,
+      "window": 5,
+      "start": 180,
+      "end": 239,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:14:54.957+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_43/window_05",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "98fe09f0b67168424ee04d89547378a9578542550da1b4d72298a7caad53e2f8",
+        "keep_mask": "80c61403c424bb32d48c913c5a1a04371ed09fa1f76f377da694071196541dde",
+        "output_features": "230533a6c5270bda3cfe41e17ac4f1e2daaf6e3dc57a986160fcbbd0758107c2"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.259307435999972,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:15:05.269+08:00",
+      "elapsed_s": 10.311580598000035,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 43,
+      "window": 6,
+      "start": 225,
+      "end": 284,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:15:05.284+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_43/window_06",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "ac8f7392bdc76ef32e636e3379d30889b1eef3861e9036c9213e0bc57c239b7e",
+        "keep_mask": "5895dbd0c1e90435ba1dc06f8ca47d75347625ee61efa3130efb5b82e8d4d229",
+        "output_features": "cc1283e040b9ce1408d90f60d96498ec8b3f496d9f7b8f11420d0b2cebf5f7b7"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.498195399999986,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:15:15.839+08:00",
+      "elapsed_s": 10.554546866999999,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 43,
+      "window": 7,
+      "start": 270,
+      "end": 329,
+      "padding": 0,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:15:15.858+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_43/window_07",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "2cbcdb4c7720405e101634f7547178bd7f63a38d8cde4d060c5486442900b587",
+        "keep_mask": "75204d18c3b4eaa6c57ef4d6a5cdf6c61cc2b36457dfebfbc6d931de5718e58f",
+        "output_features": "1d135b9cacb8a119fd7044c125294750524ac64bde0eb064ad322efcc73301c1"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 10.721500950999996,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:15:26.646+08:00",
+      "elapsed_s": 10.786624173000007,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    },
+    {
+      "mode": "sparse",
+      "seed": 43,
+      "window": 8,
+      "start": 315,
+      "end": 369,
+      "padding": 5,
+      "prompt": "An object raises its left arm and lowers it.",
+      "sampling": {
+        "cfg": 3.0,
+        "ode": "fixed-step Euler",
+        "steps": 50,
+        "batch": 1,
+        "fps": 30.0,
+        "window": 60,
+        "overlap": 15,
+        "stride": 45,
+        "shape": [
+          1,
+          71,
+          12,
+          60
+        ],
+        "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+        "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "stats_key": "objaverse",
+        "prompt": "An object raises its left arm and lowers it.",
+        "seed_policy": "Reset the specified seed before each window"
+      },
+      "start_time": "2026-12-04T23:15:26.663+08:00",
+      "status": "PASS",
+      "directory": "intermediate/m4/sparse/seed_43/window_08",
+      "generation_called": true,
+      "hashes": {
+        "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+        "x1_known": "44a3f1cd1cb27ec479b9c216fe145ca7e98cad518049f0d23147d24b1c0b96f2",
+        "keep_mask": "856f47dfcedeea40b485e20f7c420c7e731645e75866275c3964d605f47bf483",
+        "output_features": "c4a0b30d8c563e5091297789f3eeb7a8cef17e755cdc4bbdc031d7ff2f2eec26"
+      },
+      "tensor_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "generation_elapsed_s": 11.302211094000029,
+      "output_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "output_device": "cuda:0",
+      "nan_count": 0,
+      "inf_count": 0,
+      "kept_abs_max": 0.0,
+      "end_time": "2026-12-04T23:15:40.574+08:00",
+      "elapsed_s": 11.373738683,
+      "peak_vram": {
+        "allocated_bytes": 446799360,
+        "reserved_bytes": 538968064
+      }
+    }
+  ],
+  "linear": {
+    "status": "PASS",
+    "upper_arm_length": 0.2177792561045357,
+    "forearm_length": 0.1825825066291142,
+    "windows": [
+      {
+        "window": 1,
+        "start": 0,
+        "end": 59,
+        "keyframes": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          59
+        ],
+        "sparse_mask_hash": "3837609bc676edf67268e30c76853bf198b185b7a753f471c933df55787fc950",
+        "clamped_frames": 10,
+        "bone_abs_max": 2.220446049250313e-16,
+        "keyframe_wrist_distance_max": 2.924845084205073e-08,
+        "target_projection_distance_max": 0.00017506311102692462,
+        "file": "intermediate/m4/linear_baseline/window_01/positions.npz",
+        "sha256": "02cb8182f608592b4e41603f7a01cf2fdbde40ca0591f863508f11bf0fce0564"
+      },
+      {
+        "window": 2,
+        "start": 45,
+        "end": 104,
+        "keyframes": [
+          45,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104
+        ],
+        "sparse_mask_hash": "8b0f953b7fc16a3972c8f9a2a913816fb102eb7ad243a0d945a0c86e838c942d",
+        "clamped_frames": 11,
+        "bone_abs_max": 1.942890293094024e-16,
+        "keyframe_wrist_distance_max": 2.0627342696698063e-05,
+        "target_projection_distance_max": 0.00017506311102692462,
+        "file": "intermediate/m4/linear_baseline/window_02/positions.npz",
+        "sha256": "8e2a904f94f7c9a9876f61328d6b21ba15f2f54d6adaae43e85f0c3695cf0a7e"
+      },
+      {
+        "window": 3,
+        "start": 90,
+        "end": 149,
+        "keyframes": [
+          90,
+          96,
+          104,
+          112,
+          120,
+          128,
+          136,
+          144,
+          149
+        ],
+        "sparse_mask_hash": "8dee7e584fd74687912678d49ee46a587059e707cecb52bf38b2dcad83e9ca7b",
+        "clamped_frames": 1,
+        "bone_abs_max": 1.6653345369377348e-16,
+        "keyframe_wrist_distance_max": 2.273020134997378e-08,
+        "target_projection_distance_max": 2.273020134997378e-08,
+        "file": "intermediate/m4/linear_baseline/window_03/positions.npz",
+        "sha256": "be3c54628ace8021e1c55c3945bca5a7e0d74531e98a9f9d77a4378d60d676bf"
+      },
+      {
+        "window": 4,
+        "start": 135,
+        "end": 194,
+        "keyframes": [
+          135,
+          136,
+          144,
+          152,
+          160,
+          168,
+          176,
+          184,
+          192,
+          194
+        ],
+        "sparse_mask_hash": "d88973bbfd0193f6b51af3c624fdb562abc8ed7cce5f588ff5a0a6245ba0e310",
+        "clamped_frames": 10,
+        "bone_abs_max": 2.498001805406602e-16,
+        "keyframe_wrist_distance_max": 4.274360403689972e-08,
+        "target_projection_distance_max": 0.0002718809350276015,
+        "file": "intermediate/m4/linear_baseline/window_04/positions.npz",
+        "sha256": "aded4e708a5f1c1dae70032fa570f43dc6be2e78c4d36949afdfbbfb56bed418"
+      },
+      {
+        "window": 5,
+        "start": 180,
+        "end": 239,
+        "keyframes": [
+          180,
+          184,
+          192,
+          200,
+          208,
+          216,
+          224,
+          232,
+          239
+        ],
+        "sparse_mask_hash": "80c61403c424bb32d48c913c5a1a04371ed09fa1f76f377da694071196541dde",
+        "clamped_frames": 0,
+        "bone_abs_max": 1.942890293094024e-16,
+        "keyframe_wrist_distance_max": 0.0,
+        "target_projection_distance_max": 0.0,
+        "file": "intermediate/m4/linear_baseline/window_05/positions.npz",
+        "sha256": "48fdfcd43f8b64e8a868c57e8cbf9ef0c1cf0bad8c25e4c0330d99ebf1741771"
+      },
+      {
+        "window": 6,
+        "start": 225,
+        "end": 284,
+        "keyframes": [
+          225,
+          232,
+          240,
+          248,
+          256,
+          264,
+          272,
+          280,
+          284
+        ],
+        "sparse_mask_hash": "5895dbd0c1e90435ba1dc06f8ca47d75347625ee61efa3130efb5b82e8d4d229",
+        "clamped_frames": 0,
+        "bone_abs_max": 1.942890293094024e-16,
+        "keyframe_wrist_distance_max": 0.0,
+        "target_projection_distance_max": 0.0,
+        "file": "intermediate/m4/linear_baseline/window_06/positions.npz",
+        "sha256": "f804107caebdda1215e9dbd0f951b076ba9fd3d94778fb85e5c04723c27d7cf4"
+      },
+      {
+        "window": 7,
+        "start": 270,
+        "end": 329,
+        "keyframes": [
+          270,
+          272,
+          280,
+          288,
+          296,
+          304,
+          312,
+          320,
+          328,
+          329
+        ],
+        "sparse_mask_hash": "75204d18c3b4eaa6c57ef4d6a5cdf6c61cc2b36457dfebfbc6d931de5718e58f",
+        "clamped_frames": 3,
+        "bone_abs_max": 1.942890293094024e-16,
+        "keyframe_wrist_distance_max": 1.1866472370788257e-07,
+        "target_projection_distance_max": 1.1866472370788257e-07,
+        "file": "intermediate/m4/linear_baseline/window_07/positions.npz",
+        "sha256": "906baabf62616417a1c1f330e5f980373053fd0e58f7c4e95b9dba3989e1c8e9"
+      },
+      {
+        "window": 8,
+        "start": 315,
+        "end": 369,
+        "keyframes": [
+          315,
+          320,
+          328,
+          336,
+          344,
+          352,
+          360,
+          368,
+          369
+        ],
+        "sparse_mask_hash": "856f47dfcedeea40b485e20f7c420c7e731645e75866275c3964d605f47bf483",
+        "clamped_frames": 2,
+        "bone_abs_max": 1.942890293094024e-16,
+        "keyframe_wrist_distance_max": 2.1819812395685134e-08,
+        "target_projection_distance_max": 2.1819812395685134e-08,
+        "file": "intermediate/m4/linear_baseline/window_08/positions.npz",
+        "sha256": "90344b831de465d527a7a500462830ab2a31ebdca4b94e575e62bc1fb7e84342"
+      }
+    ]
+  },
+  "stitch": {
+    "results": [
+      {
+        "sequence": "dense_seed_42",
+        "ranges": [
+          [
+            0,
+            59,
+            0
+          ],
+          [
+            45,
+            104,
+            0
+          ],
+          [
+            90,
+            149,
+            0
+          ],
+          [
+            135,
+            194,
+            0
+          ],
+          [
+            180,
+            239,
+            0
+          ],
+          [
+            225,
+            284,
+            0
+          ],
+          [
+            270,
+            329,
+            0
+          ],
+          [
+            315,
+            369,
+            5
+          ]
+        ],
+        "feature_frames": 370,
+        "pose_frames": 371,
+        "kept_channels": 3700,
+        "normalized_keep_max": 0.0,
+        "wrist_position_max": 8.935000790568205e-12,
+        "fk_wrist_position_max": 0.2784538007821565,
+        "fk_bone_max": 2.220446049250313e-16,
+        "weighted_bone_max": 0.13265641441916143,
+        "terminal_position_max": 1.1866328732887592e-08,
+        "terminal_position_step_max": 0.01152509867394339,
+        "terminal_fk_step_max": 0.013965296725631677,
+        "terminal_rotation_step_max_deg": 3.98225971938012,
+        "preview_error": null,
+        "seam_max": {
+          "input_overlap_position_max": 0.041300303140393624,
+          "input_overlap_rotation_max_deg": 9.706692573682393,
+          "position_entry_step_max": 0.03951167356961215,
+          "position_overlap_step_max": 0.04867149683468827,
+          "position_exit_step_max": 0.0232535493071571,
+          "fk_position_entry_step_max": 0.003108472569399733,
+          "fk_position_overlap_step_max": 0.0031304967895128505,
+          "fk_position_exit_step_max": 0.002776766772129018,
+          "rotation_deg_entry_step_max": 0.5023231847819398,
+          "rotation_deg_overlap_step_max": 0.7119795566115378,
+          "rotation_deg_exit_step_max": 0.5238760268205065
+        }
+      },
+      {
+        "sequence": "dense_seed_43",
+        "ranges": [
+          [
+            0,
+            59,
+            0
+          ],
+          [
+            45,
+            104,
+            0
+          ],
+          [
+            90,
+            149,
+            0
+          ],
+          [
+            135,
+            194,
+            0
+          ],
+          [
+            180,
+            239,
+            0
+          ],
+          [
+            225,
+            284,
+            0
+          ],
+          [
+            270,
+            329,
+            0
+          ],
+          [
+            315,
+            369,
+            5
+          ]
+        ],
+        "feature_frames": 370,
+        "pose_frames": 371,
+        "kept_channels": 3700,
+        "normalized_keep_max": 0.0,
+        "wrist_position_max": 8.935000790568205e-12,
+        "fk_wrist_position_max": 0.5519465676013185,
+        "fk_bone_max": 1.942890293094024e-16,
+        "weighted_bone_max": 0.19071501630175391,
+        "terminal_position_max": 1.1866328732887592e-08,
+        "terminal_position_step_max": 0.01152509867394339,
+        "terminal_fk_step_max": 0.018784919056518773,
+        "terminal_rotation_step_max_deg": 3.627224240745463,
+        "preview_error": null,
+        "seam_max": {
+          "input_overlap_position_max": 0.23143545526607393,
+          "input_overlap_rotation_max_deg": 135.72035536754706,
+          "position_entry_step_max": 0.03951167356961215,
+          "position_overlap_step_max": 0.04867149683468827,
+          "position_exit_step_max": 0.0232535493071571,
+          "fk_position_entry_step_max": 0.01768589462282324,
+          "fk_position_overlap_step_max": 0.029889876215907177,
+          "fk_position_exit_step_max": 0.008943045193163022,
+          "rotation_deg_entry_step_max": 3.851604913467112,
+          "rotation_deg_overlap_step_max": 10.9268681520341,
+          "rotation_deg_exit_step_max": 3.2020084528512456
+        }
+      },
+      {
+        "sequence": "sparse_seed_42",
+        "ranges": [
+          [
+            0,
+            59,
+            0
+          ],
+          [
+            45,
+            104,
+            0
+          ],
+          [
+            90,
+            149,
+            0
+          ],
+          [
+            135,
+            194,
+            0
+          ],
+          [
+            180,
+            239,
+            0
+          ],
+          [
+            225,
+            284,
+            0
+          ],
+          [
+            270,
+            329,
+            0
+          ],
+          [
+            315,
+            369,
+            5
+          ]
+        ],
+        "feature_frames": 370,
+        "pose_frames": 371,
+        "kept_channels": 2773,
+        "normalized_keep_max": 0.0,
+        "wrist_position_max": 8.935000790568205e-12,
+        "fk_wrist_position_max": 0.2791801088432609,
+        "fk_bone_max": 2.220446049250313e-16,
+        "weighted_bone_max": 0.13795546643055195,
+        "terminal_position_max": 1.1866328732887592e-08,
+        "terminal_position_step_max": 0.01152509867394339,
+        "terminal_fk_step_max": 0.0142466141522387,
+        "terminal_rotation_step_max_deg": 3.9814004165117205,
+        "preview_error": null,
+        "seam_max": {
+          "input_overlap_position_max": 0.21334104493516023,
+          "input_overlap_rotation_max_deg": 7.819459238907163,
+          "position_entry_step_max": 0.04345285491800631,
+          "position_overlap_step_max": 0.049870288399605,
+          "position_exit_step_max": 0.03010859884589283,
+          "fk_position_entry_step_max": 0.002642810157060684,
+          "fk_position_overlap_step_max": 0.0028745026299423397,
+          "fk_position_exit_step_max": 0.002472741473738915,
+          "rotation_deg_entry_step_max": 0.43642658369951765,
+          "rotation_deg_overlap_step_max": 0.9218101114918213,
+          "rotation_deg_exit_step_max": 0.4920192449830088
+        }
+      },
+      {
+        "sequence": "sparse_seed_43",
+        "ranges": [
+          [
+            0,
+            59,
+            0
+          ],
+          [
+            45,
+            104,
+            0
+          ],
+          [
+            90,
+            149,
+            0
+          ],
+          [
+            135,
+            194,
+            0
+          ],
+          [
+            180,
+            239,
+            0
+          ],
+          [
+            225,
+            284,
+            0
+          ],
+          [
+            270,
+            329,
+            0
+          ],
+          [
+            315,
+            369,
+            5
+          ]
+        ],
+        "feature_frames": 370,
+        "pose_frames": 371,
+        "kept_channels": 2773,
+        "normalized_keep_max": 0.0,
+        "wrist_position_max": 8.935000790568205e-12,
+        "fk_wrist_position_max": 0.5723975890971126,
+        "fk_bone_max": 1.942890293094024e-16,
+        "weighted_bone_max": 0.2461449387006151,
+        "terminal_position_max": 1.1866328732887592e-08,
+        "terminal_position_step_max": 0.01152509867394339,
+        "terminal_fk_step_max": 0.018664487964024055,
+        "terminal_rotation_step_max_deg": 3.6305923608228317,
+        "preview_error": null,
+        "seam_max": {
+          "input_overlap_position_max": 0.4802228183348772,
+          "input_overlap_rotation_max_deg": 131.64995735807452,
+          "position_entry_step_max": 0.05135349796946074,
+          "position_overlap_step_max": 0.07501968289875036,
+          "position_exit_step_max": 0.05471429155640984,
+          "fk_position_entry_step_max": 0.016147420480572928,
+          "fk_position_overlap_step_max": 0.031468783175823495,
+          "fk_position_exit_step_max": 0.01017298507646009,
+          "rotation_deg_entry_step_max": 3.6330848003519165,
+          "rotation_deg_overlap_step_max": 10.890719869253685,
+          "rotation_deg_exit_step_max": 5.370943183637562
+        }
+      },
+      {
+        "sequence": "linear_baseline",
+        "ranges": [
+          [
+            0,
+            59,
+            0
+          ],
+          [
+            45,
+            104,
+            0
+          ],
+          [
+            90,
+            149,
+            0
+          ],
+          [
+            135,
+            194,
+            0
+          ],
+          [
+            180,
+            239,
+            0
+          ],
+          [
+            225,
+            284,
+            0
+          ],
+          [
+            270,
+            329,
+            0
+          ],
+          [
+            315,
+            369,
+            5
+          ]
+        ],
+        "feature_frames": 370,
+        "pose_frames": 371,
+        "kept_channels": 2773,
+        "normalized_keep_max": 0.0,
+        "wrist_position_max": 8.935000790568205e-12,
+        "fk_wrist_position_max": 0.08349132084322279,
+        "fk_bone_max": 1.3877787807814457e-16,
+        "weighted_bone_max": 0.06400836905875544,
+        "terminal_position_max": 1.1866328732887592e-08,
+        "terminal_position_step_max": 0.01152509867394339,
+        "terminal_fk_step_max": 0.01398648473748889,
+        "terminal_rotation_step_max_deg": 3.552250778339424,
+        "preview_error": null,
+        "seam_max": {
+          "input_overlap_position_max": 0.051788852203809174,
+          "input_overlap_rotation_max_deg": 36.67445910268169,
+          "position_entry_step_max": 0.05069457308817176,
+          "position_overlap_step_max": 0.0552747197461437,
+          "position_exit_step_max": 0.04891622866094694,
+          "fk_position_entry_step_max": 0.04317472823054005,
+          "fk_position_overlap_step_max": 0.055274719706443425,
+          "fk_position_exit_step_max": 0.027269741513078913,
+          "rotation_deg_entry_step_max": 12.389623164105743,
+          "rotation_deg_overlap_step_max": 29.789424033526156,
+          "rotation_deg_exit_step_max": 12.641376453403876
+        }
+      }
+    ],
+    "errors": {}
+  },
+  "evaluation_device": "CPU",
+  "python": "/home/felix/miniconda3/envs/unimate/bin/python",
+  "exports": [
+    "outputs/animated/Box2Unimate_A_comparison.mp4",
+    "outputs/animated/Box2Unimate_A_dense_seed42.fbx",
+    "outputs/animated/Box2Unimate_A_dense_seed42.glb",
+    "outputs/animated/Box2Unimate_A_dense_seed43.glb",
+    "outputs/animated/Box2Unimate_A_sparse_seed42.fbx",
+    "outputs/animated/Box2Unimate_A_sparse_seed42.glb",
+    "outputs/animated/Box2Unimate_A_sparse_seed43.glb"
+  ],
+  "rig_inputs": [
+    "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/assets/tohsaka_rin/tohsaka_rin/cond.npy",
+    "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/assets/tohsaka_rin/tohsaka_rin/annotation_reviewed.json",
+    "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/assets/tohsaka_rin/tohsaka_rin/summary.json",
+    "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/assets/tohsaka_rin/tohsaka_rin/Art_TohsakaRin_00_simplified.glb"
+  ]
+}
