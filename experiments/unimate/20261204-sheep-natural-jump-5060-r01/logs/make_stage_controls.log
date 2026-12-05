@@ -1,0 +1,14 @@
+{
+  "source": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/references/sparse_d.npz",
+  "observed_frames": [
+    0,
+    19,
+    28,
+    39,
+    59
+  ],
+  "method": "Deterministic piecewise joint SLERP plus root translation from five sparse poses only.",
+  "d_slerp": "Linear interpolation within each segment.",
+  "d_smooth": "Independent smoothstep phase within each segment; this is additional smoothing, not a UniMate sample or B result.",
+  "no_hidden_reference_or_full_root_trajectory": true
+}

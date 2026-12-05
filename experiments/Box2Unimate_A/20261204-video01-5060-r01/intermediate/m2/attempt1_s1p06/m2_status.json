@@ -1,0 +1,13 @@
+{
+  "stage": "M2",
+  "status": "PARTIAL",
+  "time": "2026-12-04 22:28:01 Beijing time (Asia/Shanghai, UTC+8)",
+  "bone_length_ok": true,
+  "no_60deg_flip_operated_arm": false,
+  "wrist_median_err": 0.42255275824442806,
+  "wrist_consistency_ok": false,
+  "unreachable_fraction": 1.0,
+  "fk_tpose_maxerr": 0.0,
+  "scale": 1.0613985494375917,
+  "n_frames": 371
+}

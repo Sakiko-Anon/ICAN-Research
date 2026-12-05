@@ -1,0 +1,9 @@
+Rendering official dance sample with 8 SAM2 layers
+{
+  "sample": "n2.mp4",
+  "requested_seconds": 3,
+  "sam2_layers": 8,
+  "target": "Jaguar",
+  "video_audio_decoded": true,
+  "preview": "dance_Jaguar.mp4"
+}

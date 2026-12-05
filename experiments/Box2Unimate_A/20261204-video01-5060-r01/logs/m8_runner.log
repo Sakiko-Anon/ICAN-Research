@@ -1,0 +1,45 @@
+RUN_START 2026-12-04T23:42:07+08:00 m8
+RUN_START 2026-12-04T23:42:08+08:00
+official input hashes {'status': 'PASS'}
+pre-M7 experiment snapshot {'status': 'PASS'}
+checkpoint metadata and official config {'status': 'FAIL', 'detail': "Invalid isoformat string: '2026-11-21 22:03:25.631598200 +0800'"}
+M3 normalization {'status': 'PASS'}
+32 official windows seeds masks and tensors {'status': 'PASS'}
+stitched arrays and 370-frame coverage {'status': 'FAIL', 'detail': 'linear_baseline'}
+GLB/FBX structures and prior complete re-imports {'status': 'PASS'}
+The frame size for reading (160, 120) is different from the source frame size (1280, 960).
+comparison video complete CPU decode {'status': 'PASS'}
+stage status and required failure archives {'status': 'PASS'}
+full input and output checksum inventory {'status': 'FAIL', 'detail': 'FAILURES.md'}
+RUN_END 2026-12-04T23:43:16+08:00 exit=1
+RUN_END 2026-12-04T23:43:16+08:00 m8 exit=1
+RUN_START 2026-12-04T23:43:31+08:00 m8
+RUN_START 2026-12-04T23:43:32+08:00
+official input hashes {'status': 'PASS'}
+pre-M7 experiment snapshot {'status': 'PASS'}
+checkpoint metadata and official config {'status': 'PASS'}
+M3 normalization {'status': 'PASS'}
+32 official windows seeds masks and tensors {'status': 'PASS'}
+stitched arrays and 370-frame coverage {'status': 'PASS'}
+GLB/FBX structures and prior complete re-imports {'status': 'PASS'}
+The frame size for reading (160, 120) is different from the source frame size (1280, 960).
+comparison video complete CPU decode {'status': 'PASS'}
+stage status and required failure archives {'status': 'PASS'}
+full input and output checksum inventory {'status': 'PASS'}
+RUN_END 2026-12-04T23:44:13+08:00 exit=0
+RUN_END 2026-12-04T23:44:13+08:00 m8 exit=0
+RUN_START 2026-12-04T23:44:25+08:00 m8
+RUN_START 2026-12-04T23:44:25+08:00
+official input hashes {'status': 'PASS'}
+pre-M7 experiment snapshot {'status': 'PASS'}
+checkpoint metadata and official config {'status': 'PASS'}
+M3 normalization {'status': 'PASS'}
+32 official windows seeds masks and tensors {'status': 'PASS'}
+stitched arrays and 370-frame coverage {'status': 'PASS'}
+GLB/FBX structures and prior complete re-imports {'status': 'PASS'}
+The frame size for reading (160, 120) is different from the source frame size (1280, 960).
+comparison video complete CPU decode {'status': 'PASS'}
+stage status and required failure archives {'status': 'PASS'}
+full input and output checksum inventory {'status': 'PASS'}
+RUN_END 2026-12-04T23:45:10+08:00 exit=0
+RUN_END 2026-12-04T23:45:10+08:00 m8 exit=0

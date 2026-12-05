@@ -1,0 +1,562 @@
+[
+  {
+    "file": "intermediate/m6/cli_loguru.log",
+    "line": 2,
+    "text": "Traceback (most recent call last):"
+  },
+  {
+    "file": "logs/codex_m3/codex_exec_20261204-224145.log",
+    "line": 51,
+    "text": "RUN_END 2026-12-04 22:38:54 CST exit=1"
+  },
+  {
+    "file": "logs/codex_m3/codex_exec_20261204-224145.log",
+    "line": 59,
+    "text": "reason='recovery mismatch: ric_max=2.776e-17, fk_max=1.195 (tol=0.0001)'"
+  },
+  {
+    "file": "logs/codex_m3/codex_exec_20261204-224145.log",
+    "line": 147,
+    "text": "[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] official _validate_motion valid=False reason='recovery mismatch: ric_max=2.776e-17, fk_max=1.195 (tol=0.0001)' tol=0.0001"
+  },
+  {
+    "file": "logs/codex_m3/codex_exec_20261204-224145.log",
+    "line": 157,
+    "text": "[2026-12-04 22:38:53 Beijing time (Asia/Shanghai, UTC+8)] === M3 done status=FAIL elapsed=8.9s ==="
+  },
+  {
+    "file": "logs/codex_m3/codex_exec_20261204-224145.log",
+    "line": 158,
+    "text": "RUN_END 2026-12-04 22:38:54 CST exit=1"
+  },
+  {
+    "file": "logs/codex_m3/codex_exec_20261204-224145.log",
+    "line": 2158,
+    "text": "add(\\\"原 runner（北京时间 2026-12-04 22:38:43–22:38:54，exit=1）记录了 \\\""
+  },
+  {
+    "file": "logs/codex_m3/pre_codex_first_m3_run/m3_features.log",
+    "line": 19,
+    "text": "[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] official _validate_motion valid=False reason='recovery mismatch: ric_max=2.776e-17, fk_max=1.195 (tol=0.0001)' tol=0.0001"
+  },
+  {
+    "file": "logs/codex_m3/pre_codex_first_m3_run/m3_features.log",
+    "line": 29,
+    "text": "[2026-12-04 22:38:53 Beijing time (Asia/Shanghai, UTC+8)] === M3 done status=FAIL elapsed=8.9s ==="
+  },
+  {
+    "file": "logs/codex_m3/pre_codex_first_m3_run/m3_features_runner.log",
+    "line": 21,
+    "text": "[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] official _validate_motion valid=False reason='recovery mismatch: ric_max=2.776e-17, fk_max=1.195 (tol=0.0001)' tol=0.0001"
+  },
+  {
+    "file": "logs/codex_m3/pre_codex_first_m3_run/m3_features_runner.log",
+    "line": 31,
+    "text": "[2026-12-04 22:38:53 Beijing time (Asia/Shanghai, UTC+8)] === M3 done status=FAIL elapsed=8.9s ==="
+  },
+  {
+    "file": "logs/codex_m3/pre_codex_first_m3_run/m3_features_runner.log",
+    "line": 32,
+    "text": "RUN_END 2026-12-04 22:38:54 CST exit=1"
+  },
+  {
+    "file": "logs/codex_m4/codex_exec_20261204-230646.log",
+    "line": 52,
+    "text": "1. Re-check nvidia-smi and torch CUDA first (local RTX 5060 only). Save logs/nvidia_smi_pre_m4.txt and logs/gpu_precheck_m4.json with Beijing timestamps. If the GPU is not visible, or a competing compute job must be avoided, STOP, do not kill other processes, status BLOCKED, do not start the 32 runs."
+  },
+  {
+    "file": "logs/codex_m4/codex_exec_20261204-230646.log",
+    "line": 100,
+    "text": "- reports/M4_REPORT.md (Chinese is fine): GPU findings, window schedule as measured, Dense vs Sparse mask policy, Linear baseline method, 32-run table with times/VRAM/hashes/kept errors, any failures, M2 residuals, PASS/FAIL/BLOCKED, statement of whether all 32 completed."
+  },
+  {
+    "file": "logs/codex_m4/codex_exec_20261204-230646.log",
+    "line": 110,
+    "text": "State: GPU visibility under danger-full-access; how many of the 32 official generations completed; whether any failed; kept-channel error range; Linear baseline status; M4 PASS/FAIL/BLOCKED; whether M5+ was correctly not started; paths; process exit codes."
+  },
+  {
+    "file": "logs/codex_m4/codex_exec_20261204-230646.log",
+    "line": 349,
+    "text": "status = dict(stage=\"Smoke Test\", status=\"BLOCKED\", invocation=precheck[\"invocation\"],"
+  },
+  {
+    "file": "logs/codex_m4/codex_exec_20261204-230646.log",
+    "line": 375,
+    "text": "return {\"PASS\": 0, \"FAIL\": 1, \"BLOCKED\": 2}[status[\"status\"]]"
+  },
+  {
+    "file": "logs/codex_m4/codex_exec_20261204-230646.log",
+    "line": 1431,
+    "text": "status.update(status=\"BLOCKED\", error=\"GPU visibility or competing compute gate failed\")"
+  },
+  {
+    "file": "logs/codex_m4/codex_exec_20261204-230646.log",
+    "line": 1448,
+    "text": "process_exit={\"PASS\": 0, \"FAIL\": 1, \"BLOCKED\": 2}[status[\"status\"]])"
+  },
+  {
+    "file": "logs/codex_m4/codex_exec_20261204-230646.log",
+    "line": 2070,
+    "text": "if status[\\\"status\\\"] == \\\"BLOCKED\\\":"
+  },
+  {
+    "file": "logs/codex_m5/codex_exec_20261204-232011.log",
+    "line": 61,
+    "text": "If stitching requires no GPU, do not occupy the GPU. If you would use the GPU, first re-check nvidia-smi and torch CUDA, save logs/nvidia_smi_pre_m5.txt, and if a competing compute job is using the GPU, do not kill it; stop and report BLOCKED."
+  },
+  {
+    "file": "logs/codex_m5/codex_exec_20261204-232011.log",
+    "line": 96,
+    "text": "- reports/M5_REPORT.md (Chinese is fine): method, measured window ranges, blend/SLERP details, constraint re-application, velocity recomputation, 371-frame confirmation, seam metrics, any jumps, M2/Linear residuals, PASS/FAIL/BLOCKED, statement that M6+ was not started."
+  },
+  {
+    "file": "logs/codex_m5/codex_exec_20261204-232011.log",
+    "line": 113,
+    "text": "State: M5 PASS/FAIL/BLOCKED; which sequences were stitched; measured pose-frame count; seam-error summary; whether previews were written; process exit codes; whether M6+ was correctly not started; paths of new files."
+  },
+  {
+    "file": "logs/codex_m5/codex_exec_20261204-232011.log",
+    "line": 1574,
+    "text": "Traceback (most recent call last):"
+  },
+  {
+    "file": "logs/codex_m5/codex_exec_20261204-232011.log",
+    "line": 1580,
+    "text": "RUN_END 2026-12-04T23:22:31+08:00 Beijing (Asia/Shanghai, UTC+8) exit=1"
+  },
+  {
+    "file": "logs/codex_m5/codex_exec_20261204-232011.log",
+    "line": 1659,
+    "text": "Traceback (most recent call last):"
+  },
+  {
+    "file": "logs/codex_m5/codex_exec_20261204-232011.log",
+    "line": 1665,
+    "text": "RUN_END 2026-12-04T23:22:31+08:00 Beijing (Asia/Shanghai, UTC+8) exit=1"
+  },
+  {
+    "file": "logs/codex_m5/codex_exec_20261204-232011.log",
+    "line": 1694,
+    "text": "Traceback (most recent call last):"
+  },
+  {
+    "file": "logs/codex_m5/codex_exec_20261204-232011.log",
+    "line": 1700,
+    "text": "RUN_END 2026-12-04T23:22:31+08:00 Beijing (Asia/Shanghai, UTC+8) exit=1"
+  },
+  {
+    "file": "logs/codex_m5/codex_exec_20261204-232011.log",
+    "line": 1948,
+    "text": "RUN_END 2026-12-04T23:22:31+08:00 Beijing (Asia/Shanghai, UTC+8) exit=1"
+  },
+  {
+    "file": "logs/codex_m6/codex_exec_20261204-232738.log",
+    "line": 59,
+    "text": "If export or video would use the GPU, first re-check nvidia-smi and torch CUDA, save logs/nvidia_smi_pre_m6.txt. If another compute job is using the GPU, do not kill it; stop and report BLOCKED. If work is CPU-only, say so."
+  },
+  {
+    "file": "logs/codex_m6/codex_exec_20261204-232738.log",
+    "line": 63,
+    "text": "Prefer official UniMate animation recovery and Blender export. Do not invent a second FK inconsistent with official recovery. Do not train, edit weights, download models, or install new dependencies (including Blender). If the official path needs a Blender executable or a bpy feature that is missing, STOP, status BLOCKED or FAIL as appropriate, record the exact missing tool, and do not work around"
+  },
+  {
+    "file": "logs/codex_m6/codex_exec_20261204-232738.log",
+    "line": 86,
+    "text": "- reports/M6_REPORT.md (Chinese is fine): environment (blender/bpy), export path, which track was exported, re-import measurements, comparison-video status, M5/M2 residuals, PASS/FAIL/BLOCKED, M7+ not started."
+  },
+  {
+    "file": "logs/codex_m6/codex_exec_20261204-232738.log",
+    "line": 91,
+    "text": "Never mark a failed or blocked stage as PASS. Do not hide a mesh explosion, missing file, or failed encode."
+  },
+  {
+    "file": "logs/codex_m6/codex_exec_20261204-232738.log",
+    "line": 95,
+    "text": "State M6 PASS/FAIL/BLOCKED; which files exist; re-import results; whether comparison video was written; blender/bpy findings; exit codes; whether M7+ was correctly not started."
+  },
+  {
+    "file": "logs/codex_m6/codex_exec_20261204-232738.log",
+    "line": 1235,
+    "text": "Traceback (most recent call last):"
+  },
+  {
+    "file": "logs/codex_m6/codex_exec_20261204-232738.log",
+    "line": 2059,
+    "text": "2026-12-04T23:30:38+08:00 END cli_loguru exit=1 log=intermediate/m6/cli_loguru.log"
+  },
+  {
+    "file": "logs/codex_m6/codex_exec_20261204-232738.log",
+    "line": 2188,
+    "text": "2026-12-04T23:30:38+08:00 END cli_loguru exit=1 log=intermediate/m6/cli_loguru.log"
+  },
+  {
+    "file": "logs/codex_m6/codex_exec_20261204-232738.log",
+    "line": 2229,
+    "text": "2026-12-04T23:30:38+08:00 END cli_loguru exit=1 log=intermediate/m6/cli_loguru.log"
+  },
+  {
+    "file": "logs/codex_m6/codex_exec_20261204-232738.log",
+    "line": 2401,
+    "text": "2026-12-04T23:30:38+08:00 END cli_loguru exit=1 log=intermediate/m6/cli_loguru.log"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 60,
+    "text": "M4 32 official generations all passed kept-channel abs max 0.0. Smoke and M3 official round-trip passed. First hand M3 FAIL (fk_max=1.195) is archived. First Smoke was BLOCKED under workspace-write (not FAIL). First M5 runner exit=1 is in the log."
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 64,
+    "text": "M7/M8 should be CPU-only unless you have a measured need for GPU. If any GPU work is needed, re-check nvidia-smi and torch CUDA first, save logs/nvidia_smi_pre_m7.txt, and if another compute job is using the GPU, do not kill it; stop and report BLOCKED. Otherwise state that work was CPU-only."
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 130,
+    "text": "- FAILURES.md (failures and fixes, including: first M3 official FK fail fk_max=1.195 and the tpos-offset correction; workspace-write Smoke BLOCKED; M5 first runner exit=1; documented residuals; any M7 misses)"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 1609,
+    "text": "/bin/bash -lc \"cat reports/M7_REPORT.md | head -22; cat intermediate/m4/linear_baseline/summary.json | head -25; ls references/*; rg -n 'def |keep|mean' scripts/m4_inference.py | head -45; cat /etc/os-release | head -3; ls -l /mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input; rg -n 'exit=1|1.195|tpos' reports/CODEX_M{3,5}_NOTE.md; head -30 scripts/run_m6.sh; rg -n 'GPU|P"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 2179,
+    "text": "require(\\\"exit=1\\\" in Path(\\\"logs/m5_runner.log\\\").read_text(),\\\"M5 failure log\\\")"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 2359,
+    "text": "| 初次 Smoke 在 workspace-write 下 **BLOCKED** | 保留 logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/。full-access 重试通过，见 reports/CODEX_SMOKE_NOTE.md。 |"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 2360,
+    "text": "| M5 首次运行 **FAIL**，exit=1 | 官方 condition 字段嵌套在 rig key 下，修正读取后通过。见 logs/m5_runner.log、reports/CODEX_M5_NOTE.md。 |"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 2361,
+    "text": "| M6 Blender CLI 的 Loguru 导入探测 exit=1 | 改用已安装的 UniMate conda bpy/Loguru，六次重导入通过。见 reports/CODEX_M6_NOTE.md。 |"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 2417,
+    "text": "初次 M3 FK max 1.195，修正 tpos-offset；workspace-write 下首次 Smoke BLOCKED；首次 M5 runner exit=1，修正官方 condition 的 rig key。归档及剩余误差见 FAILURES.md。"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 2841,
+    "text": "RUN_END 2026-12-04T23:43:16+08:00 exit=1"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 2842,
+    "text": "RUN_END 2026-12-04T23:43:16+08:00 m8 exit=1"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 2852,
+    "text": "首轮校验期间交付文件仍在编辑，校验器捕获 FAILURES.md 校验和变化，验证程序 exit=1；同时 shell 脚本并发更新导致外层命令 exit=2。后续冻结文件后仅刷新 M7/M8 已修改条目的校验和，再用入口脚本执行验证。"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 3002,
+    "text": "RUN_END 2026-12-04T23:43:16+08:00 exit=1"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 3003,
+    "text": "RUN_END 2026-12-04T23:43:16+08:00 m8 exit=1"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 3057,
+    "text": "RUN_END 2026-12-04T23:43:16+08:00 exit=1"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 3058,
+    "text": "RUN_END 2026-12-04T23:43:16+08:00 m8 exit=1"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 3133,
+    "text": "230:    \"text\": \"| 初次 Smoke 在 workspace-write 下 **BLOCKED** | 保留 logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/。full-access 重试通过，见 reports/CODEX_SMOKE_NOTE.md。 |\""
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 3134,
+    "text": "360:    \"text\": \"- logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/  (previous Smoke BLOCKED evidence; the wrapper archives it)\""
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 3135,
+    "text": "415:    \"text\": \"The prior sandbox-blocked attempt remains archived at `logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/`.\""
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 3140,
+    "text": "RUN_END 2026-12-04T23:43:16+08:00 exit=1"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 3141,
+    "text": "RUN_END 2026-12-04T23:43:16+08:00 m8 exit=1"
+  },
+  {
+    "file": "logs/codex_m7m8/codex_exec_20261204-233612.log",
+    "line": 3178,
+    "text": "dict(status=\\\"FAIL\\\", time=stamp(), process_exit=1, error=repr(exc)), indent=2))"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 105,
+    "text": "- If another job is using the GPU (compute processes that are not this Smoke Test, or a clearly occupied card), do NOT kill anything. Stop immediately. Write reports/SMOKE_REPORT.md and logs/smoke_status.json with status BLOCKED (not PASS), include the nvidia-smi evidence, and exit. Do not load the UniMate checkpoint."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 106,
+    "text": "- If nvidia-smi or CUDA is unavailable because of sandbox/device restrictions, record the exact error, do not use forbidden CLI flags, do not work around by installing packages, and stop with status BLOCKED."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 165,
+    "text": "- Never mark a failed or blocked stage as PASS."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 173,
+    "text": "- reports/SMOKE_REPORT.md (Chinese is fine). Include: nvidia-smi/CUDA findings, window start/end, mask policy and per-frame inventory summary, official APIs used, measured shapes, NaN/Inf, kept-channel errors, timing, peak VRAM, hashes, M2 residuals, PASS/FAIL/BLOCKED, and a clear statement that the 32 runs were not started."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 175,
+    "text": "- logs/smoke_status.json with at least: stage, status (PASS|FAIL|BLOCKED), time, cuda_available, gpu_name, nvidia_smi_summary, window_start, window_end, official_kept_channel_abs_max, kept_tol, has_nan_or_inf, seed, gpu_work_started, full_32_runs_started (must be false), peak_vram, elapsed_s."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 186,
+    "text": "- Smoke Test status PASS, FAIL, or BLOCKED"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 218,
+    "text": "Failed to initialize NVML: GPU access blocked by the operating system"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 219,
+    "text": "Failed to properly shut down NVML: GPU access blocked by the operating system"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 221,
+    "text": "RUN_END 2026-12-04T22:49:27+08:00 nvidia-smi exit=255"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 223,
+    "text": "Traceback (most recent call last):"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 233,
+    "text": "RUN_END 2026-12-04T22:49:30+08:00 torch CUDA probe exit=1"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 243,
+    "text": "summary = \\\"NVML initialization and shutdown were blocked by the operating system. GPU occupancy and device name could not be verified.\\\""
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 246,
+    "text": "\\\"time\\\": time, \\\"status\\\": \\\"BLOCKED\\\", \\\"cuda_available\\\": False,"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 260,
+    "text": "f\\\"RUN_SKIPPED {time} GPU precheck BLOCKED. No inference process was launched. exit=N/A\\\\n\\\""
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 262,
+    "text": "Path(\\\"reports/SMOKE_REPORT.md\\\").write_text(f\\\"\\\"\\\"# Smoke Test — BLOCKED"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 266,
+    "text": "\"'`nvidia-smi` exited 255 with `Failed to initialize NVML: GPU access blocked by the operating system` and the same operating-system denial during shutdown. PyTorch reported `torch.cuda.is_available() == False` and exited 1 while querying device 0. The traceback ended with:"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 286,
+    "text": "Beijing time {time}. GPU precheck gate **BLOCKED**. Smoke implementation and execution were conditional on passing the gate. No inference entry, model load, or Smoke artifacts were produced."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 307,
+    "text": "python3 -c '\"'import json; from pathlib import Path; p=json.loads(Path(\\\"logs/smoke_status.json\\\").read_text()); assert p[\\\"status\\\"]==\\\"BLOCKED\\\" and not p[\\\"gpu_work_started\\\"] and not p[\\\"full_32_runs_started\\\"]; print(\\\"Verified BLOCKED status and launch flags\\\")'\" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 309,
+    "text": "Verified BLOCKED status and launch flags"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 312,
+    "text": "**Smoke Test status: BLOCKED.** `nvidia-smi` exited `255` because the operating system blocked NVML access. PyTorch reported CUDA unavailable and exited `1` while querying device 0. The intended device was the local RTX 5060 Laptop. Its name and occupancy could not be verified."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-224912.log",
+    "line": 326,
+    "text": "**Smoke Test status: BLOCKED.** `nvidia-smi` exited `255` because the operating system blocked NVML access. PyTorch reported CUDA unavailable and exited `1` while querying device 0. The intended device was the local RTX 5060 Laptop. Its name and occupancy could not be verified."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-225916.log",
+    "line": 27,
+    "text": "You are the implementer for the next authorized Box2Unimate_A work after a verified M3 PASS and a previous Smoke Test BLOCKED under workspace-write sandbox. Follow this prompt exactly."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-225916.log",
+    "line": 39,
+    "text": "- logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/  (previous Smoke BLOCKED evidence; the wrapper archives it)"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-225916.log",
+    "line": 43,
+    "text": "You may write new Smoke / M4 files (new reports, logs, scripts, intermediate/m4 or intermediate/smoke). If you replace reports/SMOKE_REPORT.md or logs/smoke_status.json, that is OK only because the previous BLOCKED copies were archived first. Do not edit the archive directory."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-225916.log",
+    "line": 57,
+    "text": "- Previous Smoke attempt under `-s workspace-write` was BLOCKED, not FAIL, at 2026-12-04 22:49:12–22:50:03 Beijing time: nvidia-smi exit=255 (NVML blocked by OS), torch found no NVIDIA driver, no weights loaded, no inference, no 32 runs. That evidence is archived. Do not treat it as a completed Smoke Test."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-225916.log",
+    "line": 90,
+    "text": "- If the GPU is still not visible (nvidia-smi or CUDA fails), STOP immediately. Write reports/SMOKE_REPORT.md and logs/smoke_status.json with status BLOCKED (not PASS, not a fabricated FAIL of the generation itself). Include the raw errors. Do not load the UniMate checkpoint. Do not invent workarounds and do not use forbidden CLI flags."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-225916.log",
+    "line": 91,
+    "text": "- If another job is using the GPU (compute processes that are not this Smoke Test, or a clearly occupied card that must be avoided), do NOT kill anything. Stop immediately with status BLOCKED, include the nvidia-smi evidence, and do not load the checkpoint."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-225916.log",
+    "line": 151,
+    "text": "- Never mark a failed or blocked stage as PASS."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-225916.log",
+    "line": 159,
+    "text": "- reports/SMOKE_REPORT.md (Chinese is fine). Include: nvidia-smi/CUDA findings (and that this used danger-full-access), window start/end, mask policy and per-frame inventory summary, official APIs used, measured shapes, NaN/Inf, kept-channel errors, timing, peak VRAM, hashes, M2 residuals, PASS/FAIL/BLOCKED, and a clear statement that the 32 runs were not started."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-225916.log",
+    "line": 161,
+    "text": "- logs/smoke_status.json with at least: stage, status (PASS|FAIL|BLOCKED), time, invocation (danger-full-access), cuda_available, gpu_name, nvidia_smi_summary, window_start, window_end, official_kept_channel_abs_max, kept_tol, has_nan_or_inf, seed, gpu_work_started, full_32_runs_started (must be false), peak_vram, elapsed_s."
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-225916.log",
+    "line": 172,
+    "text": "- Smoke Test status PASS, FAIL, or BLOCKED"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-225916.log",
+    "line": 2433,
+    "text": "status = dict(stage=\"Smoke Test\", status=\"BLOCKED\", invocation=precheck[\"invocation\"],"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-225916.log",
+    "line": 2459,
+    "text": "return {\"PASS\": 0, \"FAIL\": 1, \"BLOCKED\": 2}[status[\"status\"]]"
+  },
+  {
+    "file": "logs/codex_smoke/codex_exec_20261204-225916.log",
+    "line": 2843,
+    "text": "The prior sandbox-blocked attempt remains archived at `logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/`."
+  },
+  {
+    "file": "logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/smoke_runner.log",
+    "line": 1,
+    "text": "RUN_SKIPPED 2026-12-04T22:49:55 GPU precheck BLOCKED. No inference process was launched. exit=N/A"
+  },
+  {
+    "file": "logs/m0_audit_runner.log",
+    "line": 25,
+    "text": "Traceback (most recent call last):"
+  },
+  {
+    "file": "logs/m0_audit_runner.log",
+    "line": 31,
+    "text": "RUN_END 2026-12-04 21:43:56 CST exit=1"
+  },
+  {
+    "file": "logs/m3_features.log",
+    "line": 19,
+    "text": "[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] official _validate_motion valid=False reason='recovery mismatch: ric_max=2.776e-17, fk_max=1.195 (tol=0.0001)' tol=0.0001"
+  },
+  {
+    "file": "logs/m3_features.log",
+    "line": 29,
+    "text": "[2026-12-04 22:38:53 Beijing time (Asia/Shanghai, UTC+8)] === M3 done status=FAIL elapsed=8.9s ==="
+  },
+  {
+    "file": "logs/m3_features_runner.log",
+    "line": 21,
+    "text": "[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] official _validate_motion valid=False reason='recovery mismatch: ric_max=2.776e-17, fk_max=1.195 (tol=0.0001)' tol=0.0001"
+  },
+  {
+    "file": "logs/m3_features_runner.log",
+    "line": 31,
+    "text": "[2026-12-04 22:38:53 Beijing time (Asia/Shanghai, UTC+8)] === M3 done status=FAIL elapsed=8.9s ==="
+  },
+  {
+    "file": "logs/m3_features_runner.log",
+    "line": 32,
+    "text": "RUN_END 2026-12-04 22:38:54 CST exit=1"
+  },
+  {
+    "file": "logs/m5_runner.log",
+    "line": 2,
+    "text": "Traceback (most recent call last):"
+  },
+  {
+    "file": "logs/m5_runner.log",
+    "line": 8,
+    "text": "RUN_END 2026-12-04T23:22:31+08:00 Beijing (Asia/Shanghai, UTC+8) exit=1"
+  },
+  {
+    "file": "logs/m6_runner.log",
+    "line": 57,
+    "text": "2026-12-04T23:30:38+08:00 END cli_loguru exit=1 log=intermediate/m6/cli_loguru.log"
+  },
+  {
+    "file": "logs/m8_runner.log",
+    "line": 14,
+    "text": "RUN_END 2026-12-04T23:43:16+08:00 exit=1"
+  },
+  {
+    "file": "logs/m8_runner.log",
+    "line": 15,
+    "text": "RUN_END 2026-12-04T23:43:16+08:00 m8 exit=1"
+  },
+  {
+    "file": "logs/run_all.log",
+    "line": 11,
+    "text": "RUN_END 2026-12-04T23:43:16+08:00 exit=1"
+  },
+  {
+    "file": "logs/verify_all.log",
+    "line": 14,
+    "text": "RUN_END 2026-12-04T23:43:16+08:00 exit=1"
+  },
+  {
+    "file": "logs/verify_all.log",
+    "line": 15,
+    "text": "RUN_END 2026-12-04T23:43:16+08:00 m8 exit=1"
+  }
+]

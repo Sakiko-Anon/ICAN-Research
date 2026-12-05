@@ -1,0 +1,192 @@
+{
+  "stage": "M1",
+  "time": "2026-12-04 22:17:29 Beijing time (Asia/Shanghai, UTC+8)",
+  "elapsed_seconds": 1.5673553943634033,
+  "n_mocap": 186,
+  "n_video_30fps": 371,
+  "interval": 2,
+  "bbox_to_label": {
+    "0": 1,
+    "1": 2
+  },
+  "jump_records_raw": [
+    {
+      "bbox_index": 0,
+      "mapped_label": 1,
+      "max_step": 0.022448674934252424,
+      "mocap_frame": 173,
+      "processed_frame": 346,
+      "timestamp_seconds": 11.533333333,
+      "visibility": 1.0,
+      "center": [
+        0.2684837501274291,
+        -0.06401770812400862,
+        0.09385682979683113
+      ],
+      "n_steps_gt_0_2": 0,
+      "n_steps_gt_0_4": 0,
+      "step_around_skip_mid": 0.021160127092251353,
+      "looks_like_isolated_spike": false,
+      "tpc_rot_step": 0.018837546003966768,
+      "bbox_minus_tpc_rot": 0.016203614073776608
+    },
+    {
+      "bbox_index": 1,
+      "mapped_label": 2,
+      "max_step": 1.1267384463640557,
+      "mocap_frame": 147,
+      "processed_frame": 294,
+      "timestamp_seconds": 9.8,
+      "visibility": 0.136986301369863,
+      "center": [
+        -0.27150169093690774,
+        0.04890832064371961,
+        0.3683381710870175
+      ],
+      "n_steps_gt_0_2": 24,
+      "n_steps_gt_0_4": 9,
+      "step_around_skip_mid": 1.1422754118475733,
+      "looks_like_isolated_spike": false,
+      "tpc_rot_step": 0.45050885296666515,
+      "bbox_minus_tpc_rot": 0.48087334513147173
+    }
+  ],
+  "clean_policy": {
+    "hampel_window": 11,
+    "hampel_nsigmas": 3.0,
+    "VIS_LOW": 0.25,
+    "DISAGREE_ARM": 0.25,
+    "MAX_GAP_mocap_frames": 3,
+    "SMOOTH_SIGMA_frames": 1.0,
+    "arm_untrusted_center_replaced_by_tpc_rot": true,
+    "tpc_replacement_is_estimate_not_official_bbox": true,
+    "raw_never_modified": true,
+    "no_interpolation_across_gaps_longer_than_MAX_GAP_without_tpc_basis": true
+  },
+  "clean_flags_counts": {
+    "0": {
+      "hampel": 24,
+      "lowvis_disagree": 0,
+      "center_from_tpc": 0,
+      "rot_interp": 0,
+      "center_interp": 21
+    },
+    "1": {
+      "hampel": 22,
+      "lowvis_disagree": 30,
+      "center_from_tpc": 45,
+      "rot_interp": 4,
+      "center_interp": 0
+    }
+  },
+  "T_world_to_target": {
+    "R": [
+      [
+        0.4814085599037249,
+        -0.0,
+        0.8764963197010136
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        -0.8764963197010138,
+        0.0,
+        0.481408559903725
+      ]
+    ],
+    "t": [
+      -0.20264787311060456,
+      0.5152556729574438,
+      0.1917068292032291
+    ],
+    "homogeneous": [
+      [
+        0.4814085599037249,
+        -0.0,
+        0.8764963197010136,
+        -0.20264787311060456
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.5152556729574438
+      ],
+      [
+        -0.8764963197010138,
+        0.0,
+        0.481408559903725,
+        0.1917068292032291
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "t_ref_mocap_frame": 0,
+    "up_source": "official_desk_aligned_+Y_verified_against_torso_PCA",
+    "torso_pca_axis_abs_dot_Y": [
+      0.9935566404334893,
+      0.011083221005577746,
+      0.11279345930797306
+    ],
+    "torso_up_axis_index": 0,
+    "ground_Y_source": "median_Y_of_desk_tracked_points_rotated_by_approx_R_desk",
+    "ground_Y_source_units": -0.5152556729574438,
+    "facing_source": "initial_torso_and_left_arm_offset_at_t_ref; NOT whole-sequence motion direction",
+    "target_convention": "+X = character left (moving arm side), +Y = up, +Z = forward",
+    "origin": "initial torso center projected to ground plane (Y=ground), then mapped",
+    "scale": 1.0,
+    "scale_note": "Relative only. No measured checkerboard square size was found. Do not claim metric camera calibration. Official pcds2bboxs comments use metres, but that is not independently verified.",
+    "arm_minus_torso_in_target_at_t_ref": [
+      0.40860037764320156,
+      -0.1586633518579283,
+      -1.8146911339750762e-17
+    ],
+    "R_desk_from_tracks_is_approximate": true,
+    "bboxs_already_in_official_desk_Y_up_frame": true
+  },
+  "preservation": {
+    "0": {
+      "n_checked": 186,
+      "max_err": 0.0,
+      "all_lt_1e-12": true
+    },
+    "clean_0": {
+      "n_checked": 183,
+      "max_err": 0.0,
+      "all_lt_1e-12": true
+    },
+    "1": {
+      "n_checked": 186,
+      "max_err": 0.0,
+      "all_lt_1e-12": true
+    },
+    "clean_1": {
+      "n_checked": 186,
+      "max_err": 0.0,
+      "all_lt_1e-12": true
+    }
+  },
+  "clean_30fps_angular": {
+    "0": {
+      "max_deg": 6.402344746697856,
+      "n_gt_30deg": 0,
+      "n_gt_60deg": 0,
+      "frames_gt_60": []
+    },
+    "1": {
+      "max_deg": 34.303387267782426,
+      "n_gt_30deg": 2,
+      "n_gt_60deg": 0,
+      "frames_gt_60": []
+    }
+  },
+  "source_bboxs_unchanged": true,
+  "status": "PASS"
+}

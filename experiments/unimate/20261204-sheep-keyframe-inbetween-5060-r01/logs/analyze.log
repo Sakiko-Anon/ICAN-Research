@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "runs": 11,
+  "counterfactuals": {
+    "jump": {
+      "seed": 42,
+      "hidden_input_max_abs_position_difference": 0.1932880592807239,
+      "original": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/jump_aligned_42/samples/inbetween/motions/Sheep-jump-rep_0-0.npy",
+      "changed_hidden_interior": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/jump_cf_aligned_42/samples/inbetween/motions/Sheep-jump_cf-rep_0-0.npy",
+      "bitwise_identical_output": true,
+      "max_abs_output_difference": 0.0,
+      "original_sha256": "6aba0a8141fd53e161909dcb711968a98a1e573bcc467c9f15e6dc8066746e99",
+      "changed_sha256": "6aba0a8141fd53e161909dcb711968a98a1e573bcc467c9f15e6dc8066746e99",
+      "same_observed_endpoints": true
+    },
+    "bow": {
+      "seed": 42,
+      "hidden_input_max_abs_position_difference": 0.2542625383131798,
+      "original": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/bow_aligned_42/samples/inbetween/motions/Sheep-bow-rep_0-0.npy",
+      "changed_hidden_interior": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/outputs/bow_cf_aligned_42/samples/inbetween/motions/Sheep-bow_cf-rep_0-0.npy",
+      "bitwise_identical_output": true,
+      "max_abs_output_difference": 0.0,
+      "original_sha256": "97e45f65b208e39552e107171452f0c0565f0cc98527a505df0918fd7fa7d956",
+      "changed_sha256": "97e45f65b208e39552e107171452f0c0565f0cc98527a505df0918fd7fa7d956",
+      "same_observed_endpoints": true
+    }
+  }
+}

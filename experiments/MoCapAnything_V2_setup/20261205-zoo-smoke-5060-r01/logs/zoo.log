@@ -1,0 +1,83 @@
+2026-12-05T14:58:12+08:00
+c99fb22c2f6001958c73c197065322b98ca0b93b
+Command: /home/felix/miniconda3/envs/mocapanything_v2/bin/python inference/video2pose2rot.py --config /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/config.yaml
+12/05/2026 14:58:18 - INFO - matplotlib.font_manager - generated new fontManager
+12/05/2026 14:58:23 - INFO - utils.logger - Using device: cuda
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+12/05/2026 14:58:34 - INFO - utils.logger - Loaded checkpoint: ./checkpoints/video2pos2rot_epoch60.pt
+12/05/2026 14:58:34 - INFO - utils.logger - [nbg_zoo] found 1 videos (shard 0/1)
+12/05/2026 14:58:35 - INFO - utils.logger - [nbg_zoo] Jaguar#Jaguar-Run_y60: 34 frames -> 推理
+/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (34, 257, 1024)
+12/05/2026 14:58:44 - INFO - utils.logger - [EVALMETRIC] Jaguar#Jaguar-Run_y60 pose_mpjpe=0.059086 pose_mpjve=0.016057 rot_l1=0.062807 rot_l2=0.012351 angle_l1=11.4907 fk_l1=6.676601
+12/05/2026 14:58:44 - INFO - utils.logger - [Inference] Completed inference for Jaguar#Jaguar-Run_y60
+12/05/2026 14:58:44 - INFO - utils.logger - [Complete] Saved pose predictions to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60
+[INFO] Using skeleton structure: ./demo/data/zoo1030/bvh/Jaguar#Jaguar-Attack/y0.bvh, valid joints=150, valid chains=12
+12/05/2026 14:58:45 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 14:58:45 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4'
+[DONE] Saved camera view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4
+12/05/2026 14:58:46 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 14:58:46 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4'
+[DONE] Saved side view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4
+12/05/2026 14:58:47 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 14:58:47 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4'
+[DONE] Saved image view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:02.27, start: 0.000000, bitrate: 638 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 634 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:02.27, start: 0.000000, bitrate: 772 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 768 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+[in#2 @ 0x5a6250726640] Error opening input: No such file or directory
+Error opening input file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2', '-y', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_front.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (NORMAL mode)
+Detected species: Jaguar
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/Jaguar_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh
+Detected species: Jaguar
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/Jaguar_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh
+exporting mesh:   0%|          | 0/34 [00:00<?, ?it/s]exporting mesh:   6%|▌         | 2/34 [00:00<00:02, 15.82it/s]exporting mesh:  12%|█▏        | 4/34 [00:00<00:01, 16.73it/s]exporting mesh:  21%|██        | 7/34 [00:00<00:01, 18.85it/s]exporting mesh:  29%|██▉       | 10/34 [00:00<00:01, 22.15it/s]exporting mesh:  38%|███▊      | 13/34 [00:00<00:00, 22.96it/s]exporting mesh:  47%|████▋     | 16/34 [00:00<00:00, 22.59it/s]exporting mesh:  56%|█████▌    | 19/34 [00:00<00:00, 20.53it/s]exporting mesh:  65%|██████▍   | 22/34 [00:01<00:00, 20.17it/s]exporting mesh:  74%|███████▎  | 25/34 [00:01<00:00, 21.01it/s]exporting mesh:  82%|████████▏ | 28/34 [00:01<00:00, 20.85it/s]exporting mesh:  91%|█████████ | 31/34 [00:01<00:00, 20.74it/s]exporting mesh: 100%|██████████| 34/34 [00:01<00:00, 21.41it/s]exporting mesh: 100%|██████████| 34/34 [00:01<00:00, 20.87it/s]
+12/05/2026 15:03:06 - WARNING - utils.logger - [render skip] Jaguar: Blender render failed (Command '['./blender_mocapanything.sh', '-P', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/utils/blender_mesh_utils.py', '-b', '--', '--folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh', '--scene', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/blank.blend', '--out-folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images', '--use-mtl', '--character-folder', './demo/data/zoo1030/characters_fix_facezplus/Jaguar', '--camera-traj', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/camera_trajectory.npy', '--samples', '32', '--fast', '--resolution', '480']' died with <Signals.SIGTERM: 15>.); pose/BVH outputs are already saved — check BLENDER_BIN if you want the mesh render.
+12/05/2026 15:03:07 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.034970
+12/05/2026 15:03:07 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.055438
+12/05/2026 15:03:07 - INFO - utils.logger - [DONE] 成功 1 / 失败 0
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-zoo-smoke-5060-r01/scripts/run.sh: line 66: unexpected EOF while looking for matching `"'

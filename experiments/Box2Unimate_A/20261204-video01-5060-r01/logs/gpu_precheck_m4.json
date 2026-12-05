@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-04T23:07:17.180532+08:00",
+  "torch_version": "2.8.0+cu128",
+  "cuda": true,
+  "devices": [
+    "NVIDIA GeForce RTX 5060 Laptop GPU"
+  ],
+  "compute_query_exit": 0,
+  "compute_processes": "",
+  "compute_query_stderr": "",
+  "vram_free_total_bytes": [
+    7374635008,
+    8518041600
+  ]
+}

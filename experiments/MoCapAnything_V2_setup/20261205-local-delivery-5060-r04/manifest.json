@@ -1,0 +1,1858 @@
+{
+  "schema_version": 2,
+  "run_id": "20261205-local-delivery-5060-r04",
+  "project": "mocapanything_v2_setup",
+  "title": "MoCapAnything V2 本机搭建与 Web Demo 验证",
+  "date": "2026-12-05",
+  "status": "运行完成",
+  "summary": "修复角色漫反射贴图绝对路径并恢复 Jaguar 豹纹五栏视频；本机 Gradio 127.0.0.1:7860 完成 Jaguar 推理与 NPY/BVH/GLB 下载包校验。",
+  "execution": {
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU (8151 MiB)",
+    "environment": "WSL2 Python 3.10.22; PyTorch 2.9.0+cu128; Gradio 5.49.1; Windows Blender 4.5.10 (角色绝对路径包装); NVIDIA RTX 5060 Laptop GPU; SAM2.1 Hiera Base Plus (b7320756a13354e7530a63935656d35b2f91a290 预载); seed 42",
+    "code_revision": "c99fb22c2f6001958c73c197065322b98ca0b93b",
+    "weights": [
+      {
+        "name": "video2pos2rot_epoch60.pt",
+        "path": "MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt",
+        "sha256": "f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "path": "MoCapAnything_V2/demo/data/inputs/nbg_zoo/Jaguar#Jaguar-Run_y60.mp4",
+      "desc": "官方 Zoo Jaguar 样例（34 帧，30 FPS）",
+      "sha256": "5e3036291d4a57c2134af65acbdad75137112223f49e18aef6537e10a1f0a02a"
+    },
+    {
+      "path": "MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt",
+      "desc": "官方主权重",
+      "sha256": "f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f"
+    }
+  ],
+  "primary_preview": "outputs/zoo/Jaguar-preview.png",
+  "feishu_drive": {
+    "folder_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/NyC8f6PpblVV00dtLrJcKNQjnAg",
+    "primary_preview_url": "https://gcntfe9jqoe9.feishu.cn/file/Ml3ZbAIlkoz1Mvx11jmcONenn6c",
+    "files": [
+      {
+        "name": "20261205-local-delivery-5060-r04_outputs_full_part01.zip",
+        "token": "ICIMbw5TYoHpHzxLyXhcEjJ0nGe",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/ICIMbw5TYoHpHzxLyXhcEjJ0nGe",
+        "local_path": null,
+        "size_bytes": 8458380,
+        "sha256": "31bbda19f314c8f15c4b102ca350316ddc70855f09691c3de499c32c83afcc4b"
+      },
+      {
+        "name": "20261205-local-delivery-5060-r04_outputs_full_part02.zip",
+        "token": "ZZ5GbflOOocFRzxKgm2cAt93nfd",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/ZZ5GbflOOocFRzxKgm2cAt93nfd",
+        "local_path": null,
+        "size_bytes": 6278922,
+        "sha256": "2e86f3528fcc59077ef54992c00b17cdbfc46318f91cee81aab2695c89732cd8"
+      },
+      {
+        "name": "Jaguar-final.mp4",
+        "token": "Ml3ZbAIlkoz1Mvx11jmcONenn6c",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Ml3ZbAIlkoz1Mvx11jmcONenn6c",
+        "local_path": "outputs/zoo/Jaguar-final.mp4",
+        "size_bytes": 172414,
+        "sha256": "71cc81750edf473c760710c3453ca29bee828c136b6b25b4f0ae34dbefc63667"
+      },
+      {
+        "name": "Jaguar_mesh.glb",
+        "token": "RsRMbhFLaodZPRxeo5ncZwXPntn",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/RsRMbhFLaodZPRxeo5ncZwXPntn",
+        "local_path": "intermediate/gradio/171f22581c66076a975a7fd2cf12baf40e78bc045a95ded1dae113dcf3e532d7/Jaguar_mesh.glb",
+        "size_bytes": 2294756,
+        "sha256": "f4e0d98fc81e1ae8ed0939d9d8a665e09cdea56add6f8db7760d627d5cd984d2"
+      },
+      {
+        "name": "Jaguar_req455184073_final.mp4",
+        "token": "XwKubu5uqoKAGixGw0kcas9cnqf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/XwKubu5uqoKAGixGw0kcas9cnqf",
+        "local_path": "intermediate/gradio/150cc128a4d85f764490b4a3338b7b7fa0583c29d7316141dd5592a28f9887bd/Jaguar_req455184073_final.mp4",
+        "size_bytes": 151857,
+        "sha256": "5a9e9b6859a3f5f0c4c57c80522ae193ff627d473ad3c3b3849297b7b22f18ca"
+      },
+      {
+        "name": "Jaguar_skeleton.glb",
+        "token": "HTbPbh1IjoTvgyxovgYcF6itnVe",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/HTbPbh1IjoTvgyxovgYcF6itnVe",
+        "local_path": "intermediate/gradio/9393e09d5f0b73082ebf322a7cd90853b3117a3e52f644626effd1aa4fedb4fb/Jaguar_skeleton.glb",
+        "size_bytes": 67340,
+        "sha256": "5d1a722a050a8fb467b81827cccaf7b9305087662396d34e69a5ea3ab2be95b6"
+      },
+      {
+        "name": "mocapanything_Jaguar.zip",
+        "token": "VLfWby2gPobm6XxZyZOchVt0nuh",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/VLfWby2gPobm6XxZyZOchVt0nuh",
+        "local_path": "intermediate/gradio/80cbae55d2f4c68551acc093fb2114d91b134eda22e65e23c7cb87dc2fdcfbb3/mocapanything_Jaguar.zip",
+        "size_bytes": 1895695,
+        "sha256": "c3584e9bd2fcdaa8c193099f105705d57d47f0e7b0af37d047690c9c4617964a"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "COMMANDS.md",
+      "size_bytes": 511,
+      "storage": "github",
+      "sha256": "d3224f015e16bd81e7a6bde5632053dede626104464eb898b8582ee08459a3d9"
+    },
+    {
+      "path": "config/README.md",
+      "size_bytes": 234,
+      "storage": "github",
+      "sha256": "f16581c5415f905d4b792e497aa70a526d47f11aafbfdfef9bd80f774ba32400"
+    },
+    {
+      "path": "inputs/README.md",
+      "size_bytes": 413,
+      "storage": "github",
+      "sha256": "9d6e3f8cc9054dc4a12dd0bdd104a3eedbb5d923ebf9e733e17f697090cbb223"
+    },
+    {
+      "path": "intermediate/gradio/01a43d3ee699f7cb8d02c9a6454f01a122db8f6e1361ddc46b1bcf968e68adc7/Raptor_Raptor_Act1.jpg",
+      "size_bytes": 3358,
+      "storage": "local_or_drive",
+      "sha256": "2754c06d02bf77902e14dd21508831333e5f8c4754711fc964bf4698ed9979ef"
+    },
+    {
+      "path": "intermediate/gradio/10d3f7f5955ca8c2599c4d62c665502914ced813adf5c2ae098770a4b9a4ace7/HermitCrab.jpg",
+      "size_bytes": 7120,
+      "storage": "local_or_drive",
+      "sha256": "11ea7afa9e623e883b3541dd241182f854678965d3505959d77ac3e7bda2b362"
+    },
+    {
+      "path": "intermediate/gradio/10f7d195f83d4c72129bf148c009d881056f43ce10450caf681b92b957a78b3e/Rhino.jpg",
+      "size_bytes": 3136,
+      "storage": "local_or_drive",
+      "sha256": "87ad0bc4d6eb50adc6ae20e986e0741b7587d6dc771087108ba6750e6ff3afbb"
+    },
+    {
+      "path": "intermediate/gradio/1104c0fda7138d90e7abbd41863b89717f64c36b7c1401a3a9a9a26bc254643e/Coyote_Coyote_Act1.jpg",
+      "size_bytes": 3110,
+      "storage": "local_or_drive",
+      "sha256": "047c7b5218cd4e5474995cc7be1d77c294d0aac0c4e60073ea7acd5a587c0be0"
+    },
+    {
+      "path": "intermediate/gradio/150cc128a4d85f764490b4a3338b7b7fa0583c29d7316141dd5592a28f9887bd/Jaguar_req455184073_final.mp4",
+      "size_bytes": 151857,
+      "storage": "feishu_drive",
+      "sha256": "5a9e9b6859a3f5f0c4c57c80522ae193ff627d473ad3c3b3849297b7b22f18ca",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/XwKubu5uqoKAGixGw0kcas9cnqf"
+    },
+    {
+      "path": "intermediate/gradio/171f22581c66076a975a7fd2cf12baf40e78bc045a95ded1dae113dcf3e532d7/Jaguar_mesh.glb",
+      "size_bytes": 2294756,
+      "storage": "feishu_drive",
+      "sha256": "f4e0d98fc81e1ae8ed0939d9d8a665e09cdea56add6f8db7760d627d5cd984d2",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/RsRMbhFLaodZPRxeo5ncZwXPntn"
+    },
+    {
+      "path": "intermediate/gradio/1fa5e97ed3fdf1aeb3db7246b9ee30b9bfa5c6faaabb5fc39b7e6b858ea34fe0/Tyranno_Tyranno_Act1.jpg",
+      "size_bytes": 3805,
+      "storage": "local_or_drive",
+      "sha256": "c5077a86460e723742275f14eb02d6bf79665449e4268bd8b9aca0af9a8fed89"
+    },
+    {
+      "path": "intermediate/gradio/29df3f9a74716bb949e07aac8704177281e90207f0d27db2f23be4a175a03ab5/SabreToothTiger.jpg",
+      "size_bytes": 2843,
+      "storage": "local_or_drive",
+      "sha256": "01cf52a1f09a63b51d5a512512e857b888e9a4cd91423bfa2e14d2bbb5b11d43"
+    },
+    {
+      "path": "intermediate/gradio/2c9f5a47ea2bab86426818206d65c44c6238a3abc662de90cea3b476c6035a0c/KingCobra.jpg",
+      "size_bytes": 2922,
+      "storage": "local_or_drive",
+      "sha256": "1dc8216c8a1487249a65152116ca4fdf2635f2e97948ef09c10481a257e63444"
+    },
+    {
+      "path": "intermediate/gradio/2e28e5fa562b5d51d289aee0d3353875dca383d8ebdf5d9e0694ab08916619ad/Puppy.jpg",
+      "size_bytes": 4579,
+      "storage": "local_or_drive",
+      "sha256": "00a1acefb4836c6437703b47d95f39f2ff50371151c79f324328793eb6a1bcb2"
+    },
+    {
+      "path": "intermediate/gradio/329179d3b33c1e03aaebccae0d7754155b821c50f9ea6b962b1dcc7e450f7610/Buffalo_Buffalo-Act0.jpg",
+      "size_bytes": 5238,
+      "storage": "local_or_drive",
+      "sha256": "02ce0cb25de2d9e257fbfff221a78ba5ae26485dceeffc1d71d327d0d1293013"
+    },
+    {
+      "path": "intermediate/gradio/32e1c1438799c22406bf5da3bcaed554592d3b6d04b56b62383cc0cf627ade17/Camel.jpg",
+      "size_bytes": 4408,
+      "storage": "local_or_drive",
+      "sha256": "5e30aa77a9749975e68aadea14a4e616f2118bb3f901832d8e46bb33d86e47ba"
+    },
+    {
+      "path": "intermediate/gradio/334357bdedeced8083c149233d5bacc06e1dcd9c4ce6b253a45884321eafb3fe/Dog.jpg",
+      "size_bytes": 3830,
+      "storage": "local_or_drive",
+      "sha256": "ff3f1c5755b7df98875b6ff5dfdcfbe7444363ad527751aed0adedd8e64a8219"
+    },
+    {
+      "path": "intermediate/gradio/36a180662a99120747d37845008b5966e67539958b5f757d89c80795f3e4b7ac/Jaws.jpg",
+      "size_bytes": 3178,
+      "storage": "local_or_drive",
+      "sha256": "c9f65463233f3cb673a2497c3e53fd38374dfca57004129e94fabb92af366285"
+    },
+    {
+      "path": "intermediate/gradio/3b00dfd1ad4c19c22a9aac260da369b952bef01ec8e909bc5e73b807fc7b317b/PolarBear.jpg",
+      "size_bytes": 4908,
+      "storage": "local_or_drive",
+      "sha256": "ba1496ff896d6d2e7ea624443fdf7bd255f5db25947ca8d5902bf8e77969ae98"
+    },
+    {
+      "path": "intermediate/gradio/3e3d3166ea27e9ee19c6add37559325357bc1b5cfc17f6149d435db8cdc7020b/Scorpion-2.jpg",
+      "size_bytes": 3854,
+      "storage": "local_or_drive",
+      "sha256": "8e2a27f017c01680f333be704a215a1bf38a9e63aef6da538b479a0334bfbfbf"
+    },
+    {
+      "path": "intermediate/gradio/40899b439375fb3e455f7e16a4c2676db8b4c87f22c782b13a7840984915c01a/Tyranno.jpg",
+      "size_bytes": 3383,
+      "storage": "local_or_drive",
+      "sha256": "a0c3ea6e96474e5ba13800c5651eae2ba342089a7835c812e6a969f596d4932d"
+    },
+    {
+      "path": "intermediate/gradio/42dd608a19ab77902e208074d875ee858bf944bdfac0baae9488926a40a685f1/Stego.jpg",
+      "size_bytes": 3625,
+      "storage": "local_or_drive",
+      "sha256": "3feeed6e30558f39321b03b093b733727ebfe1c7fd179459ab9ade9dd0e963c9"
+    },
+    {
+      "path": "intermediate/gradio/449b51ba0327b51190e5ddc3b0485c0c811a5c8539c503b7c0f3b43b74292efd/Parrot_Parrot_Act2.jpg",
+      "size_bytes": 3671,
+      "storage": "local_or_drive",
+      "sha256": "8061808efd22651f9b2ba9bf7bf87d6d81552ed6bb4cd7a1c194f445fa572e50"
+    },
+    {
+      "path": "intermediate/gradio/44a45f2b02b12de1a92df5e6fcee564172b93f50c4fe8654ede823523c1c5cbe/SandMouse.jpg",
+      "size_bytes": 3283,
+      "storage": "local_or_drive",
+      "sha256": "3a26c69c7bafea3f2d75b691272e5485263bb5802381e38dd49049b80b6e9270"
+    },
+    {
+      "path": "intermediate/gradio/49f08e7f78612d2e8def02010252a99268133337fa70d2cdcd9d5d191b062456/Cat.jpg",
+      "size_bytes": 3640,
+      "storage": "local_or_drive",
+      "sha256": "7ab423788f65bb600e70434c6440cfd13d47c6d979cc1a416634c3568fc4cd9d"
+    },
+    {
+      "path": "intermediate/gradio/4b033a5c786ad9ebec2adc69f66b9abbe6e62e1b09fe078a143dd949d62f9f14/_ex_Jaguar_Jaguar-Run_y60.mp4",
+      "size_bytes": 134228,
+      "storage": "local_or_drive",
+      "sha256": "5e3036291d4a57c2134af65acbdad75137112223f49e18aef6537e10a1f0a02a"
+    },
+    {
+      "path": "intermediate/gradio/4d537d08291072ce5420127b22c79f8486f880e811d8f9d951ddab2cd4850549/Turtle.jpg",
+      "size_bytes": 4294,
+      "storage": "local_or_drive",
+      "sha256": "b1bddf9514bb1ab854dbb8c475b9c810be77faa7a149521ef498e0fc254678e3"
+    },
+    {
+      "path": "intermediate/gradio/4fb0fc50ed0c9ea2154358140f72c2b30de918d378aa18a78e58cca908ab00a1/Raptor2.jpg",
+      "size_bytes": 3059,
+      "storage": "local_or_drive",
+      "sha256": "1258a08764fcd87a0a971eaaa246053670a632498dbc117de0614e6873e35a6d"
+    },
+    {
+      "path": "intermediate/gradio/57c705b8c914310ea22a987253e80fd08f46a3d03dec4e8e4b5151a2bf0f4b06/Lion_Lion_Act2.jpg",
+      "size_bytes": 8386,
+      "storage": "local_or_drive",
+      "sha256": "77242be36800096dfd693d088ef124f88ceac64dc63458995593597b80f31ded"
+    },
+    {
+      "path": "intermediate/gradio/5a2d684d40aa53f23517fbf0a9cb412a673b68c9e28ec415e00e2d7f25ba3d30/Chicken_Chicken_Act2.jpg",
+      "size_bytes": 5378,
+      "storage": "local_or_drive",
+      "sha256": "16bc6b11b37c69a6977cc420f9d7be9fcb3619f30b49efd947b4551c94086b3f"
+    },
+    {
+      "path": "intermediate/gradio/5c765a4f3f36066da7f33210add0aa4364944a828aa795f849524590171cea7d/Elephant.jpg",
+      "size_bytes": 3583,
+      "storage": "local_or_drive",
+      "sha256": "4a047e84a09b6db1199bfdb92b9cd55b7d8cf0d64565728668c4675b31e5c5f4"
+    },
+    {
+      "path": "intermediate/gradio/5fc7fb82057f376cf5deacd2b35b08cf4f01b23b4d43c8b1847f3e40db80076d/Bear.jpg",
+      "size_bytes": 4341,
+      "storage": "local_or_drive",
+      "sha256": "2c54793558e1a4ca290b95266027c1ebe30d41b0bc014410d9548957866c6314"
+    },
+    {
+      "path": "intermediate/gradio/61682551f4677ec5dd52208c4b575a06afd4de8bfc2e90af83d2656d890cff1e/Goat.jpg",
+      "size_bytes": 4360,
+      "storage": "local_or_drive",
+      "sha256": "1b38925fea428f4e485f8e5b0a39fbba13cb03bf99e9e9a724fd1407a19cd64e"
+    },
+    {
+      "path": "intermediate/gradio/62223ab05c4ffee5ef4a9a5f71e321cd2ea9cc01a0aeb71e234bfdb51ffc4b9d/Flamingo.jpg",
+      "size_bytes": 4515,
+      "storage": "local_or_drive",
+      "sha256": "44d5d519433bc50e23ad08184a33462db303235a7841ca4c18380ba2e2c5cbec"
+    },
+    {
+      "path": "intermediate/gradio/715fd39dd2b7aadc81931dad71bbde87308aa119c1362b7d91f4d450b8ced02f/Jaguar.jpg",
+      "size_bytes": 3602,
+      "storage": "local_or_drive",
+      "sha256": "5ad1cb996a7a7acfd6e3bc07dab8118e90b1f63d41f3ea7bad65a3eabbd95130"
+    },
+    {
+      "path": "intermediate/gradio/7327b0aade4fd1c1e7ebbbb181b2e0223550b2c1abeaa67c164a544938e066ad/Jaguar_Jaguar_Act1.jpg",
+      "size_bytes": 8746,
+      "storage": "local_or_drive",
+      "sha256": "0c5c2865dbb770e2c107df1bf7e9fabfab7d6b2eaae153a431631aeef092aa2d"
+    },
+    {
+      "path": "intermediate/gradio/74476deb97f7f82b4ff9d23a537952883d0ab4cdd8bbcb95f1ac0d6ef23a03f3/Mammoth.jpg",
+      "size_bytes": 3113,
+      "storage": "local_or_drive",
+      "sha256": "91fbadc9e54faa57053c9f9d51af7ce12ac8209b243bf5c80607e19e427c7517"
+    },
+    {
+      "path": "intermediate/gradio/7581e36e578c28a9391d0a92788b371a9950fe355036b64c22741af79b6d3411/Coyote.jpg",
+      "size_bytes": 4119,
+      "storage": "local_or_drive",
+      "sha256": "8efb0aea7e258728d658a4931bb0c272ed4b4955981143caa739e6fc99666c45"
+    },
+    {
+      "path": "intermediate/gradio/75c310e646dc80b269c272a798217d44472689017e537d405d9804a3798b8136/SpiderG.jpg",
+      "size_bytes": 5580,
+      "storage": "local_or_drive",
+      "sha256": "0fa762c70a2f110b851a5f1ee1326e7ded864e3e4874a2862cfb3aad67d07869"
+    },
+    {
+      "path": "intermediate/gradio/775b84ac1c658a4c3aec66d8dec4467bccb72f8c599b48fc9340a78fb61b5949/Dog_Dog_Act1.jpg",
+      "size_bytes": 2981,
+      "storage": "local_or_drive",
+      "sha256": "01313263e786b085bd7d904feec0e42a57a0e27e21ee17f73d3b9ffea05c8359"
+    },
+    {
+      "path": "intermediate/gradio/7a5ea335283e4fdec08e2b4d29a7a97c55556232a0dcf3212f56d421b01494e8/Spider.jpg",
+      "size_bytes": 5884,
+      "storage": "local_or_drive",
+      "sha256": "0569d1db03586e506ce10ea851d41d15bd772f976088ba58ee7187cd51d0b9e9"
+    },
+    {
+      "path": "intermediate/gradio/7b28b6a7e49f8ee2ec05d9ec95e12a643b8aac6b327b3655c0afd3aae6f4cc81/Leapord_Leapord_Act4.jpg",
+      "size_bytes": 2310,
+      "storage": "local_or_drive",
+      "sha256": "c9e395e7e81141c12c1bd38c71a6ea4650f62ae04534b92acedf0331ea52946e"
+    },
+    {
+      "path": "intermediate/gradio/7c6e8ce1a44ec4c46638e6d5c8af2d017bfae75bc229bbbad9b9e7116493b278/FireAnt.jpg",
+      "size_bytes": 5930,
+      "storage": "local_or_drive",
+      "sha256": "a0eaf4d844ee352b24d22596b5cd81329b6f387486649b524124498385cb7f9c"
+    },
+    {
+      "path": "intermediate/gradio/8002917aedcc7412a7ea7b2ec3df2a627eef23170a7dac3772dcba09c762de8e/PolarBear_PolarBear_Act1.jpg",
+      "size_bytes": 1911,
+      "storage": "local_or_drive",
+      "sha256": "b91477ed00dbba0a03ebd978ee1b3d165418eff078c568f897f7d43e00b5bb5e"
+    },
+    {
+      "path": "intermediate/gradio/80cbae55d2f4c68551acc093fb2114d91b134eda22e65e23c7cb87dc2fdcfbb3/mocapanything_Jaguar.zip",
+      "size_bytes": 1895695,
+      "storage": "feishu_drive",
+      "sha256": "c3584e9bd2fcdaa8c193099f105705d57d47f0e7b0af37d047690c9c4617964a",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/VLfWby2gPobm6XxZyZOchVt0nuh"
+    },
+    {
+      "path": "intermediate/gradio/82823ecc26c551fea47fb823b9d1e013547cd5c7b7ad856e99fceca67dd089b3/Pigeon.jpg",
+      "size_bytes": 2986,
+      "storage": "local_or_drive",
+      "sha256": "e6cd42b0fe05477015fac52d2172c2ba7747c6ed9e9d40d775d0f07331588585"
+    },
+    {
+      "path": "intermediate/gradio/82e8334bc61a8ce0bc6d992d301177b681bafccc62d9b7468b85aab27a50efca/Parrot2.jpg",
+      "size_bytes": 3850,
+      "storage": "local_or_drive",
+      "sha256": "fedfba605ea0c55980eb37a127df9823c322a938a479339491c6538dfe5beb59"
+    },
+    {
+      "path": "intermediate/gradio/83b26de27a1a791bfccb570d30a454627034c6ac8593e9131460e92cb7ac5aa2/Raptor.jpg",
+      "size_bytes": 4322,
+      "storage": "local_or_drive",
+      "sha256": "d707e6da019c34ec30452e9b1aefcca420aff86e8a8b3dc1498b51db4c027a10"
+    },
+    {
+      "path": "intermediate/gradio/86e0302b81c2f4d71f7fade91e8fc110f909bbf3f005d72322adf1a388f44fa8/Horse.jpg",
+      "size_bytes": 3377,
+      "storage": "local_or_drive",
+      "sha256": "9e8deda497fde7a464815efaed94668400dcee79a088eeb1efe4999e7034e22e"
+    },
+    {
+      "path": "intermediate/gradio/8b7b8a7c43da0fe1d1c7c0a778408d3b75c75b4aaad233cb8d43882f05edf600/Raindeer.jpg",
+      "size_bytes": 4348,
+      "storage": "local_or_drive",
+      "sha256": "1babcbb9b0d5dc5f3e2b5af8a5a90ab1e61804c855450d7161707d83de67d180"
+    },
+    {
+      "path": "intermediate/gradio/8e021183fd331bdf5c76238be53f01fc0c5587e3418c991817b0e2a7dc44baa6/Ostrich.jpg",
+      "size_bytes": 5061,
+      "storage": "local_or_drive",
+      "sha256": "73e579c995665acaa0a2882df76518730e12fbe1d619bd2b77a9df43515388e9"
+    },
+    {
+      "path": "intermediate/gradio/8edb45cccfc0e32d2f953ad6bd6d39cac35cca157fbe45252b365c08fbc34b3c/Centipede.jpg",
+      "size_bytes": 4656,
+      "storage": "local_or_drive",
+      "sha256": "8ca9577037039222d963b16925f93232f755fe947c1a245b521f8a9621a416a6"
+    },
+    {
+      "path": "intermediate/gradio/8fb43714ff1dc8d9993bb5ddaecd475c0f02af8cce9329a950eb3beff3cad58c/Bird.jpg",
+      "size_bytes": 2850,
+      "storage": "local_or_drive",
+      "sha256": "7ac685504a804b2945ad24537d2812013cf2cf0fa183721cc321af0e6803b0e5"
+    },
+    {
+      "path": "intermediate/gradio/90acc050b4ce6e85d7f9ec7b3ea5df4cd54461ef86624c5e1f61675be5cf6000/Camel_Camel-Act2.jpg",
+      "size_bytes": 2766,
+      "storage": "local_or_drive",
+      "sha256": "86c53beb798e56f55c23981784e8a045b35935a9e6c5a13190211844b0474f4a"
+    },
+    {
+      "path": "intermediate/gradio/90c71be794cbdcb36ecf3d878deb0d8adb1bcf9ce7f3388f2cb1b3d34421fbdf/_ex_Cat_Cat_Act0.mp4",
+      "size_bytes": 380374,
+      "storage": "local_or_drive",
+      "sha256": "3a71c098829e8dd824479587448e30a2ec42a022960b1c0de9b323a4f4e7e368"
+    },
+    {
+      "path": "intermediate/gradio/92c7ac9380496cd5de37abf7a5fcf998266347b5b5ef6fb0b2c37e3edf2ba4e5/BrownBear.jpg",
+      "size_bytes": 4421,
+      "storage": "local_or_drive",
+      "sha256": "1d014a83be33cb245cbd23aa0e0ff58448f10c9c536345d20f0adbd9cd3f09ba"
+    },
+    {
+      "path": "intermediate/gradio/9393e09d5f0b73082ebf322a7cd90853b3117a3e52f644626effd1aa4fedb4fb/Jaguar_skeleton.glb",
+      "size_bytes": 67340,
+      "storage": "feishu_drive",
+      "sha256": "5d1a722a050a8fb467b81827cccaf7b9305087662396d34e69a5ea3ab2be95b6",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/HTbPbh1IjoTvgyxovgYcF6itnVe"
+    },
+    {
+      "path": "intermediate/gradio/9544853b778c54a75fd35527838cd59bfd3f9dac06e8eff31a1a0784b3ea8da7/Trex.jpg",
+      "size_bytes": 2858,
+      "storage": "local_or_drive",
+      "sha256": "3e2b470f3296ae24418958d3480d6a484eab6546ce059883a8e61933cda39323"
+    },
+    {
+      "path": "intermediate/gradio/9738b67f047f7e3edac666e077a84a8a2b00fc4af7befdb5ba0d772c2db6aceb/Eagle_Eagle_Act3.jpg",
+      "size_bytes": 1699,
+      "storage": "local_or_drive",
+      "sha256": "6f3c4572868e5a2c82842b43609ed0295a92958c705b4c31ffd63ae5b45f1322"
+    },
+    {
+      "path": "intermediate/gradio/97989ec2fd875287e8baffa271b48faadd005c3a2188b142da5e19ede4ccdd58/Crocodile.jpg",
+      "size_bytes": 2998,
+      "storage": "local_or_drive",
+      "sha256": "0e54422b53fab9f861c70ae2a4e7515a0826d78c87a8fe5ae560898f307c45b5"
+    },
+    {
+      "path": "intermediate/gradio/9aebefdc99c8c0f81eabe450249188ad6c8613060f6acdd3d9973b05b4c26dfe/Pirrana_Pirrana_Act1.jpg",
+      "size_bytes": 5648,
+      "storage": "local_or_drive",
+      "sha256": "e6ba49b3ce58c55da6340696d2386a8a1463d0e140c60608f4780750eb67f0fa"
+    },
+    {
+      "path": "intermediate/gradio/9cc0bd90e460f389670f0113fd7f344a7efc581dd27449f95bac295bf44cb65c/Cat_Cat_Act0.jpg",
+      "size_bytes": 4593,
+      "storage": "local_or_drive",
+      "sha256": "5e8ca0e0a0ac161f0b099b343924bc46b5b645ad45a1dfd3dbf5c470dd4fdbd8"
+    },
+    {
+      "path": "intermediate/gradio/9d7939377de3e327656e0b6128a48eb054d26a44928d2581ffd58de297fc83d2/Pirrana.jpg",
+      "size_bytes": 2775,
+      "storage": "local_or_drive",
+      "sha256": "8efe021a22eb94d3960a3b54e742c4762ad4155d83d0c4ee04e8afe778b106e2"
+    },
+    {
+      "path": "intermediate/gradio/9df9a0933f770979886f03f2926d2b7136cd0f493e8a154716f60298f85d73a5/Hamster.jpg",
+      "size_bytes": 5243,
+      "storage": "local_or_drive",
+      "sha256": "521f35b3111945e6c7379e704687705afe3cf4caf3b4256da6c23bf4331229e3"
+    },
+    {
+      "path": "intermediate/gradio/9ede85ab331596c53d45e9eb7c1f7af0135f2f1601e2929f0202424b06a1a256/Fox.jpg",
+      "size_bytes": 3481,
+      "storage": "local_or_drive",
+      "sha256": "67a683146187a63204c8751e70fd9050681dbeb119ab62b8e004828955f92900"
+    },
+    {
+      "path": "intermediate/gradio/a5fcace64e1776238a358b5e88d2678d01269348baf91e0eae1240beb67c7c4a/Hippopotamus.jpg",
+      "size_bytes": 3051,
+      "storage": "local_or_drive",
+      "sha256": "f816fdd2463047f61721480afc716354660d8a1984e41221ece64e141e6d7928"
+    },
+    {
+      "path": "intermediate/gradio/a91eae9414acd409a1bd24c3057561851f168de565dfef0acfacec8d1c4cf436/Anaconda.jpg",
+      "size_bytes": 2074,
+      "storage": "local_or_drive",
+      "sha256": "e682c74528efda89e05a48945c2e82e0107de16863eecc88dc7527d903b2462e"
+    },
+    {
+      "path": "intermediate/gradio/ae5554745ec87d3ef93a8725bc18609c5a851e30d590983a800072fb3f327492/Alligator.jpg",
+      "size_bytes": 2633,
+      "storage": "local_or_drive",
+      "sha256": "ebddb86f683c179140687bceaee5a769fef33aaebede633e5dc5e1fe276bb082"
+    },
+    {
+      "path": "intermediate/gradio/af38767ab68ebad34c385aa7532d24b3de8b9ebcbec26ddf645761d1543778bc/eva_jiesuan.jpg",
+      "size_bytes": 17870,
+      "storage": "local_or_drive",
+      "sha256": "3da1c126507f720c8c92a1df5c85c0e2058e1d2db332791b8a6962b4fa0f2dcd"
+    },
+    {
+      "path": "intermediate/gradio/b0127350b52e0ff7ca2cf755dbe079d64126f8fcd8a5749a295a3aae741d8e9c/Comodoa.jpg",
+      "size_bytes": 5475,
+      "storage": "local_or_drive",
+      "sha256": "7bc1b2e793a6ea8e353ca1bdf53713a7416bc1f67b16f7cd328599beaf89b80a"
+    },
+    {
+      "path": "intermediate/gradio/b167b05d87d643167d88cec8faa3324fe4e2a25a4ecb73c78614b5799d1b4331/Lynx.jpg",
+      "size_bytes": 4741,
+      "storage": "local_or_drive",
+      "sha256": "10293055c5a96523683a8c7413999aefb5c80cb2f1f1c46280ad2ce9b83a2af7"
+    },
+    {
+      "path": "intermediate/gradio/b3afe7db7f85788a1638ab8e03e48e59ba638230641adea0e3fc4cd0e831c7a2/Rat.jpg",
+      "size_bytes": 2777,
+      "storage": "local_or_drive",
+      "sha256": "d39e272d0c73497269fd75ce2ec0b0d3e9651adbf420418ae3eb657bedd5e252"
+    },
+    {
+      "path": "intermediate/gradio/b9905b6c10a0fe9598dc466549420e0383e5282ed6d065f8ff7c8c30966c139b/Alligator_Alligator_Act1.jpg",
+      "size_bytes": 5071,
+      "storage": "local_or_drive",
+      "sha256": "411c1f74940b0a352dbca97c048eb87de6703ecda78690e418b5a894297f2ff9"
+    },
+    {
+      "path": "intermediate/gradio/b9f8a06b91bc621e73d0a2181950bbc5cb983705fc230d463399c9de2067d801/Buffalo.jpg",
+      "size_bytes": 5361,
+      "storage": "local_or_drive",
+      "sha256": "584dfc77188611eb217143294a80b3c249ccdd4921b9581765afd007c74f5333"
+    },
+    {
+      "path": "intermediate/gradio/bb7b66cc170681ef428854d2cbd1a98329ed225dd4abaed9732e432ff36196b2/Skunk.jpg",
+      "size_bytes": 5086,
+      "storage": "local_or_drive",
+      "sha256": "411bea08a59a6e43de61f9a424a391a6539a0905bccb8b357ee85549b2c77183"
+    },
+    {
+      "path": "intermediate/gradio/be10031eb99c7dc2053e3fd81a02c8e476303f208f9722d0ad70f1ae0918e2a2/Cat_Cat_Act1.jpg",
+      "size_bytes": 2530,
+      "storage": "local_or_drive",
+      "sha256": "33fbb2c8656c2360f30f4a3789a2382f7479099e4f3c3b9e22faef6ceb8b8c4c"
+    },
+    {
+      "path": "intermediate/gradio/c05ba4a8e82eef18b5e4ed7596f85250b5b7c109ed34731fec5ad49e591a6a61/Cricket.jpg",
+      "size_bytes": 5205,
+      "storage": "local_or_drive",
+      "sha256": "198198fae391330483e7b8733666fd2734d26e42e09d5bf92c2ed4b5e2866bab"
+    },
+    {
+      "path": "intermediate/gradio/c293e5ed9132e1344be44bd95a685ef95ba752802bb351a34894ca3194d6b987/n2.jpg",
+      "size_bytes": 37868,
+      "storage": "local_or_drive",
+      "sha256": "ee7ad52e7b4e20a37beff819eb4fee4160d7f2a32f3ee29ca67d447c6928b4ab"
+    },
+    {
+      "path": "intermediate/gradio/c29f0d66a8081c42edf2d792cf995d01de96fab5cb9a925f72df78523fade576/Bat.jpg",
+      "size_bytes": 4088,
+      "storage": "local_or_drive",
+      "sha256": "400d958ad32dd1cfd52d239d92b16cd6c89ba67694dbf512a6e7b6c9a06566e1"
+    },
+    {
+      "path": "intermediate/gradio/c5b94276ce75323be2a3abccb5e66b86907a8ed26b364500f198dbfb4dd8d9dc/Giantbee.jpg",
+      "size_bytes": 4394,
+      "storage": "local_or_drive",
+      "sha256": "fb417e78c854eff2093397d7d9dcbdb6efbe50a38a54ebc3f5c1994344b65cba"
+    },
+    {
+      "path": "intermediate/gradio/c6327d53c936587f912bc56678319cc44e183e2a09011a5a86aa7165c08f5bf6/Buzzard.jpg",
+      "size_bytes": 4752,
+      "storage": "local_or_drive",
+      "sha256": "359c2c355abc12f8379b84246e994b1d88279ce5a47ecca35c713ad40a35af3c"
+    },
+    {
+      "path": "intermediate/gradio/cb99e6b8aa4878369417e56b041a845983b0e08f007b5491a6dfd7205f3e805c/Leapord.jpg",
+      "size_bytes": 3508,
+      "storage": "local_or_drive",
+      "sha256": "322d2d192aaf24cdd9af8bbf11cdc4d49c51a48d59d6f373bba3036329126abf"
+    },
+    {
+      "path": "intermediate/gradio/cbb5cfa798382c069aca7f853c2033b73e6847c70578d62d6f4b09e94de1e689/trap.jpg",
+      "size_bytes": 20413,
+      "storage": "local_or_drive",
+      "sha256": "a38d9596ad53ff8366098913791c7e1b2085bca65edabb30eb3dcfadcb026561"
+    },
+    {
+      "path": "intermediate/gradio/ce2d227b76964e575f4283487eee6dcb845684ebed6d0d45b6d0bda759141d66/Scorpion.jpg",
+      "size_bytes": 4242,
+      "storage": "local_or_drive",
+      "sha256": "794f0e1b70ddf09c32cd92408068ac7e062a1be5d114ac5d0b15627364d9f5fa"
+    },
+    {
+      "path": "intermediate/gradio/d0e53714b8cd43d1606b284a05e30a4365e200dd7c580977009cfb2ed299678a/Lion_Lion_Act1.jpg",
+      "size_bytes": 6361,
+      "storage": "local_or_drive",
+      "sha256": "458bebea0963515bd2a2a345fdc8b4777f5ca64c38b94fff57ad29c9641e6f79"
+    },
+    {
+      "path": "intermediate/gradio/d61efee9ecba1536ede83635f6eebd6fc7c1d8b9e950f2da0b846ad99666da16/Parrot.jpg",
+      "size_bytes": 4800,
+      "storage": "local_or_drive",
+      "sha256": "449d69ba24488232fa1c4de027bb40d42cf6df52c1092dc4587d1eb7219fcdb0"
+    },
+    {
+      "path": "intermediate/gradio/d6b636504fbeb01404f369776b523dd44b16b41dc51e364197fdb41c0c13e237/Deer.jpg",
+      "size_bytes": 5674,
+      "storage": "local_or_drive",
+      "sha256": "d121d9e042b13ebf445a7aee84103319ad13829b8b365e75d3270c45bbf879a8"
+    },
+    {
+      "path": "intermediate/gradio/d8754939fcfa6ce0064a7857fe01c2bee601a4bee38874cd836195c23bdf1038/Eagle.jpg",
+      "size_bytes": 4974,
+      "storage": "local_or_drive",
+      "sha256": "51f52290281b61bf2030c240e036251314b5eb0595745cfca85a95ee86265633"
+    },
+    {
+      "path": "intermediate/gradio/d9c6b5453c095671e23402c385bd34bbb6400b399efd868943ec7108d7ef62a8/Roach.jpg",
+      "size_bytes": 3801,
+      "storage": "local_or_drive",
+      "sha256": "a9134036e2df94298192fe84feebef890cc55a1ef622dc5be0b5859f2ad339b5"
+    },
+    {
+      "path": "intermediate/gradio/dbee31c0b86cb8409947260eb917132f057a68bf1568ad909b98ba1aee0c334d/Dragon.jpg",
+      "size_bytes": 4119,
+      "storage": "local_or_drive",
+      "sha256": "7233de6b233f567d89f6dd5fcf2fc655469546567f5c96de0420548e8023c7c9"
+    },
+    {
+      "path": "intermediate/gradio/df4086ce9a6dedc416627185b057087cb359dfdbb5e3879d1f6d1867baed771f/_ex_n2.mp4",
+      "size_bytes": 2329727,
+      "storage": "local_or_drive",
+      "sha256": "00095922e6e1e4fabe4c4f71486ecbdfcb1b8cdc63c84e18e236277dda50d926"
+    },
+    {
+      "path": "intermediate/gradio/dfe825ac420f7e3a3dd02d52e6c1d4aa648b0db7308c2077575a61b65edd25e4/Hound.jpg",
+      "size_bytes": 4148,
+      "storage": "local_or_drive",
+      "sha256": "1d023396807158c8c96579a22bf60f15f0f4a6c7f57a355ed898ed784b0c9420"
+    },
+    {
+      "path": "intermediate/gradio/e3bb0c6e9cd96c4825747139ebf37ecf21af4b459f514c36a47e32ad64b6a144/Tricera.jpg",
+      "size_bytes": 4467,
+      "storage": "local_or_drive",
+      "sha256": "fa65f65a9dc9e553971b71c4b1895e4e2f9b173f4ec1eb375d34ac9afc0d9a04"
+    },
+    {
+      "path": "intermediate/gradio/e40537359188ab051fc8a589ade6e492ae2c025f8198f6d8ff9ab181a8a5dde4/Jaguar_Jaguar_Act2.jpg",
+      "size_bytes": 11403,
+      "storage": "local_or_drive",
+      "sha256": "1bb7f641fefec0b5bffd14b90c8235b20ba88637bb13b2991ece669c865d40c7"
+    },
+    {
+      "path": "intermediate/gradio/e4b59bee14d487dfe053d193af2dbdb4cd4ca7dc79b8a01cd27d8045ae7ed83b/Crab.jpg",
+      "size_bytes": 5393,
+      "storage": "local_or_drive",
+      "sha256": "1038386b239957a5ef29892750d1e3baa0829fbdc1d8b199a927e3ade549029a"
+    },
+    {
+      "path": "intermediate/gradio/e518586d365e8b09d81e2fd169269ce868bb25741d6d7283a2f14c83fa505afc/Chicken.jpg",
+      "size_bytes": 5350,
+      "storage": "local_or_drive",
+      "sha256": "912bb6606add3d1f0bfc11b05506e88850d8ad6f5076e252e9d5171104bff981"
+    },
+    {
+      "path": "intermediate/gradio/e66b81e7044f2fec82d9ceeb10b50e768585e22e1f833343e6c56df5454377be/Dog-2.jpg",
+      "size_bytes": 3367,
+      "storage": "local_or_drive",
+      "sha256": "b2b868f79168f72a0d19db6394882d8e019eefca5a7a4bf41f6517bd90a24049"
+    },
+    {
+      "path": "intermediate/gradio/e681d761ca1601a67c902cb07f29c7a0196e44f06f2d93d9912e3c27be0a1891/Eagle_Eagle_Act2.jpg",
+      "size_bytes": 2512,
+      "storage": "local_or_drive",
+      "sha256": "b7113a62997fd93982dcaae653d8c87595f91af32dd4675ec577f83d8b970779"
+    },
+    {
+      "path": "intermediate/gradio/e77cd56f7ed31cae69cd295e7509784963aacf1c8ae3a86a4974856a4cfe3a36/Gazelle.jpg",
+      "size_bytes": 4337,
+      "storage": "local_or_drive",
+      "sha256": "0c959ca17e39d159653504dedf8916391a68c76727e8be6af039c06286e14280"
+    },
+    {
+      "path": "intermediate/gradio/e93c5eb4ff894af848c0826bd27a24e4f958ca7c82b0dd026cbfb0b4145fe42d/Raptor3.jpg",
+      "size_bytes": 3331,
+      "storage": "local_or_drive",
+      "sha256": "cefaaea97e3244ffc1a0045d7e2ebcedfda558106faed5cc050f03c55d07cf75"
+    },
+    {
+      "path": "intermediate/gradio/ead7c3cad45b126d3078c312bdf58e18c78c008227ac6085e7e0750cbcbc2359/Leapord_Leapord_Act3.jpg",
+      "size_bytes": 2230,
+      "storage": "local_or_drive",
+      "sha256": "35c5d68025ac0c09911b570dd0185038063530e080931cba54563174338e890d"
+    },
+    {
+      "path": "intermediate/gradio/eb4bfdc1d117ed05cef6ea6d2d0e33e9f72d849ac351668366685ea6d6feed59/Dog_Dog_Act2.jpg",
+      "size_bytes": 8215,
+      "storage": "local_or_drive",
+      "sha256": "207b8ac1acde6c45e12df2b7de2065d7aa3b3e31bc8bcddbbdbc48470687d558"
+    },
+    {
+      "path": "intermediate/gradio/ed0d2af635d91dade06146f299c63da5cb48cc6a8d702e0a4d85f81bafb8cec5/PolarBearB.jpg",
+      "size_bytes": 4029,
+      "storage": "local_or_drive",
+      "sha256": "cb02e5d6bdc26c3d9becfad7b9ead2255d1a3df4e0c6d9f4620dce8ab2988a35"
+    },
+    {
+      "path": "intermediate/gradio/edfbda416c52e7d4d012333af81fe088cf5dcf35c784755ba82b747f2b26217f/Bear_Bear_Act0.jpg",
+      "size_bytes": 3992,
+      "storage": "local_or_drive",
+      "sha256": "77c0b598675edb09479c55d4ff730613761a0caa76bffd46864c3d437ea2473b"
+    },
+    {
+      "path": "intermediate/gradio/eed33340ab03cd99675c19a76e3da4262099d514e3b22afc7b118f6dc1d9d65b/Pteranodon.jpg",
+      "size_bytes": 2983,
+      "storage": "local_or_drive",
+      "sha256": "b51312393b2236dc77a08c8e2b3bc0f24019cb51c08270a40f89eb6ed3833e08"
+    },
+    {
+      "path": "intermediate/gradio/f2eac72d599a62c230abbf88aaecf7b949477dd0c860383b7b2b9d0d7101ba72/Tukan.jpg",
+      "size_bytes": 2947,
+      "storage": "local_or_drive",
+      "sha256": "eddb14836f49afe593568acbd2e73e62886d8c19b1e0339a87c8150378e91fbf"
+    },
+    {
+      "path": "intermediate/gradio/f79e9d6bf04af85456723931abe5d30c6849f2a03726bd389b0a05fab227bb3f/Lion.jpg",
+      "size_bytes": 3666,
+      "storage": "local_or_drive",
+      "sha256": "299cb542a7e9800718d532a5257919181819b9b1b97c549b6ade3596ca48e367"
+    },
+    {
+      "path": "intermediate/gradio/f8653f8e0e784479348e69aeb767c20274ebc360f422ed82276467ccfd7d5eb6/Isopetra.jpg",
+      "size_bytes": 5171,
+      "storage": "local_or_drive",
+      "sha256": "9bf6c0032741ce75a547f695097d95a1bab122a6d926d65d0f6b3d207476a43c"
+    },
+    {
+      "path": "intermediate/gradio/fa538ea3b5e5b50924cdcf5bf5162834b50ea1f218cb75a5024858e0045f2cef/Ant.jpg",
+      "size_bytes": 5285,
+      "storage": "local_or_drive",
+      "sha256": "9e33a859ad70ec1073357170bd2d28f2592c75b0454380de494d645ce6d8a0e7"
+    },
+    {
+      "path": "intermediate/gradio/fb3fee11fcc3ba12671afbb2bda174d35c63e1a9d143feedbaa753c1bd528453/Cat_Cat_Act2.jpg",
+      "size_bytes": 4088,
+      "storage": "local_or_drive",
+      "sha256": "4910089c650777e2021dee2db5c4da0f2d07add3d6ae23ea7e8d5246927390a1"
+    },
+    {
+      "path": "intermediate/gradio/fc1ca194f73c172011457ef1463f05de124691561f991e980ec95ca07ad92a7b/Eagle_Eagle_Act1.jpg",
+      "size_bytes": 3458,
+      "storage": "local_or_drive",
+      "sha256": "7e0acb0e35a3b81f1b598a7cc088463adc57fe89e092c86c88967fd4a606e368"
+    },
+    {
+      "path": "intermediate/Jaguar-HTTP-download.zip",
+      "size_bytes": 1895695,
+      "storage": "local_or_drive",
+      "sha256": "c3584e9bd2fcdaa8c193099f105705d57d47f0e7b0af37d047690c9c4617964a"
+    },
+    {
+      "path": "intermediate/matplotlib/fontlist-v330.json",
+      "size_bytes": 34199,
+      "storage": "local_or_drive",
+      "sha256": "f631209982fdebf42ef1a5331dc51a0d0d029d379021dbfdfb04b06c1701a883"
+    },
+    {
+      "path": "logs/dance-verification.log",
+      "size_bytes": 883,
+      "storage": "github",
+      "sha256": "389b28fc3485d5455cf3b478717f484285989b3695d6c6ec92d6f55dfe173449"
+    },
+    {
+      "path": "logs/local-service.log",
+      "size_bytes": 1051,
+      "storage": "github",
+      "sha256": "0a62061e2330321a645ad66d5228f6fd0a1c66d15149f05f2bd03d96f6769082"
+    },
+    {
+      "path": "logs/web-download.json",
+      "size_bytes": 104,
+      "storage": "github",
+      "sha256": "1a27dbb1b8e994b72c84e21d63e2a140bccc53d9175fe51e7b4adc7327825b44"
+    },
+    {
+      "path": "logs/web-server.log",
+      "size_bytes": 27650,
+      "storage": "github",
+      "sha256": "da887db49d0432075a518abbeae92e95634deb985a765a8a2d450d3144f879cb"
+    },
+    {
+      "path": "logs/web-verification.log",
+      "size_bytes": 430,
+      "storage": "github",
+      "sha256": "6d2ceeeed88c95becfaa6eccc218d7b537e394875beade01ad1295c05f279386"
+    },
+    {
+      "path": "logs/zoo-gpu.csv",
+      "size_bytes": 4082,
+      "storage": "github",
+      "sha256": "0976d09ce7269e18725c71ac004f966fb3ed545046c246d1b3280babb4bed74c"
+    },
+    {
+      "path": "logs/zoo-verification.json",
+      "size_bytes": 2350,
+      "storage": "github",
+      "sha256": "81cced2004adfba50ce67e7f5ba5e83e2c9a1a5a6b437c9b6dfb5ba118a77b7a"
+    },
+    {
+      "path": "logs/zoo.log",
+      "size_bytes": 26007,
+      "storage": "github",
+      "sha256": "c2ef07763b97cfdb48905bf60abd7567532df9d83d161f6e8fb29429295262a2"
+    },
+    {
+      "path": "outputs/web/Jaguar_mesh.glb",
+      "size_bytes": 2294756,
+      "storage": "local_or_drive",
+      "sha256": "f4e0d98fc81e1ae8ed0939d9d8a665e09cdea56add6f8db7760d627d5cd984d2"
+    },
+    {
+      "path": "outputs/web/Jaguar_req455184073_final.mp4",
+      "size_bytes": 151857,
+      "storage": "local_or_drive",
+      "sha256": "5a9e9b6859a3f5f0c4c57c80522ae193ff627d473ad3c3b3849297b7b22f18ca"
+    },
+    {
+      "path": "outputs/web/Jaguar_skeleton.glb",
+      "size_bytes": 67340,
+      "storage": "local_or_drive",
+      "sha256": "5d1a722a050a8fb467b81827cccaf7b9305087662396d34e69a5ea3ab2be95b6"
+    },
+    {
+      "path": "outputs/web/mocapanything_Jaguar.zip",
+      "size_bytes": 1895695,
+      "storage": "local_or_drive",
+      "sha256": "c3584e9bd2fcdaa8c193099f105705d57d47f0e7b0af37d047690c9c4617964a"
+    },
+    {
+      "path": "outputs/zoo/config.yaml",
+      "size_bytes": 2273,
+      "storage": "github",
+      "sha256": "b8ad26d19478ff974b078bacf6169cc52daa4179bb0a1884ee6da4a182d93f7d"
+    },
+    {
+      "path": "outputs/zoo/exit-code",
+      "size_bytes": 2,
+      "storage": "github",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "outputs/zoo/Jaguar-final.mp4",
+      "size_bytes": 172414,
+      "storage": "feishu_drive",
+      "sha256": "71cc81750edf473c760710c3453ca29bee828c136b6b25b4f0ae34dbefc63667",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/Ml3ZbAIlkoz1Mvx11jmcONenn6c"
+    },
+    {
+      "path": "outputs/zoo/Jaguar-preview.png",
+      "size_bytes": 152815,
+      "storage": "github",
+      "sha256": "3486240347076d4eb54fa2182a238d15bc0c0b1a65cf14be29a4613bcff670a2"
+    },
+    {
+      "path": "outputs/zoo/Jaguar-texture-preview.png",
+      "size_bytes": 22064,
+      "storage": "github",
+      "sha256": "f517cec8d5b883a127e159b9fbbc443a78a67f48fa4dfe3096ee01272bc8959d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/blender.log",
+      "size_bytes": 182181,
+      "storage": "github",
+      "sha256": "4ecac1fcabff6e46bf54043f9fd733718aaebc9a96689a9ab67ccd901c6c73e1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/camera_trajectory.npy",
+      "size_bytes": 944,
+      "storage": "local_or_drive",
+      "sha256": "b0cacbd2e3bdf14f3e612c9aa06fdc3a85cf991402bf5790f3c7b7211473891b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00000.png",
+      "size_bytes": 25811,
+      "storage": "local_or_drive",
+      "sha256": "b887016d0accc64b6b356b54d7bea59dc94bcb69e6326b74a390dcf62a45c8af"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00001.png",
+      "size_bytes": 25747,
+      "storage": "local_or_drive",
+      "sha256": "9d8a12b0b43c39e33ce66aabeb2d9d2741be3d6dfd470306f4b806a64f64eff3"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00002.png",
+      "size_bytes": 25800,
+      "storage": "local_or_drive",
+      "sha256": "8cd31be18f2297b6dd76d59a30562a1bfba83b507f60c591bddbf181ec96c671"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00003.png",
+      "size_bytes": 25480,
+      "storage": "local_or_drive",
+      "sha256": "fd30daa9404a17b230c0aa015e6caecda971ff85897fd27bfa8709c008d5bea0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00004.png",
+      "size_bytes": 25038,
+      "storage": "local_or_drive",
+      "sha256": "441a7d838a8c560370afd457126e5037aff3233345bede8147a3e0a91444b2d3"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00005.png",
+      "size_bytes": 24770,
+      "storage": "local_or_drive",
+      "sha256": "6079862b5a0421125c81b07ba2737ca03a6add05bceadabfd145754f0740a4a5"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00006.png",
+      "size_bytes": 24747,
+      "storage": "local_or_drive",
+      "sha256": "642c5928a251e3603bd757a55efe0308b7f9fdf52d2f1b321ae058d3d4801848"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00007.png",
+      "size_bytes": 24620,
+      "storage": "local_or_drive",
+      "sha256": "be424c623bd03b6f546655f66a6eb0cdf83935d01e70bc484885f3c44575db43"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00008.png",
+      "size_bytes": 24107,
+      "storage": "local_or_drive",
+      "sha256": "2fb264980168e76ca66bc7aa1dbfe18e71d8b29b3d90da73a22cb21dace5e63a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00009.png",
+      "size_bytes": 23630,
+      "storage": "local_or_drive",
+      "sha256": "843dc272acd920fd75ccc8e986035ce4e9eda22cd642be1ec3f6d6723abd8871"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00010.png",
+      "size_bytes": 23048,
+      "storage": "local_or_drive",
+      "sha256": "b1c0546b76fc0cb3461db671761d33945df24f1df545ec02ab0a62255e789c1b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00011.png",
+      "size_bytes": 22164,
+      "storage": "local_or_drive",
+      "sha256": "a628680bca60c2b9438ff72ba272ba6e8f639726a0c3bc8b17966758635011fb"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00012.png",
+      "size_bytes": 21085,
+      "storage": "local_or_drive",
+      "sha256": "6d1191636b714bb1eaa013cdca26187a8e310566406778e3828596cdb5b14b2b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00013.png",
+      "size_bytes": 20292,
+      "storage": "local_or_drive",
+      "sha256": "286c10ac5b17d3853ef124fbd29b998d013a439645940440fa78dfa422e45feb"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00014.png",
+      "size_bytes": 19911,
+      "storage": "local_or_drive",
+      "sha256": "537399fa91af77bddc31997230831602507f49aaad62cd844ed71af1e516356d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00015.png",
+      "size_bytes": 19895,
+      "storage": "local_or_drive",
+      "sha256": "e23d34d48a40815a23827aeba78ea19973c09dd728b77a52d9b2b8e2f4bb42d4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00016.png",
+      "size_bytes": 19991,
+      "storage": "local_or_drive",
+      "sha256": "196bd4423c295fdee7f33ce23bacfc1b378491f8eebd97564ce2c0b32e5591f0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00017.png",
+      "size_bytes": 20142,
+      "storage": "local_or_drive",
+      "sha256": "c302281458ae303403a1d64fe7c3d460708f40a0a190fd1f1d840ae20e215563"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00018.png",
+      "size_bytes": 20344,
+      "storage": "local_or_drive",
+      "sha256": "31d9ecea705dfcca73f37c4a697a99e8875d5eeb245c7ed730e6e4ca582a9a65"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00019.png",
+      "size_bytes": 20720,
+      "storage": "local_or_drive",
+      "sha256": "d7743af9261d1b28f28db2ca93022855c929a45bdb38853f932456ed94d54573"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00020.png",
+      "size_bytes": 21448,
+      "storage": "local_or_drive",
+      "sha256": "52ae5628bb46068f7cc5695bde14351224262ccd76328bc4bd88629a77b9cf74"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00021.png",
+      "size_bytes": 22092,
+      "storage": "local_or_drive",
+      "sha256": "b986df5ece595b68bd54f2666e55182ce75731e7877f693ef0c3ad65e7cc8db4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00022.png",
+      "size_bytes": 22960,
+      "storage": "local_or_drive",
+      "sha256": "3b93dfedc7131f88db06174522fa89377bd249637b00e8585753a8de0671c46c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00023.png",
+      "size_bytes": 24093,
+      "storage": "local_or_drive",
+      "sha256": "dd1a23c8785fa210129bf57703e56e1c17923f95804114b5f20354e1095f3109"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00024.png",
+      "size_bytes": 25355,
+      "storage": "local_or_drive",
+      "sha256": "2b743ed3dfaa3d9e3d491c42ed13cc37470f216d938316054e821c371f642704"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00025.png",
+      "size_bytes": 25942,
+      "storage": "local_or_drive",
+      "sha256": "66c7bcdd81680f3f8ebee69aa2b564917616d8ad68462b1f14b259cf8b6e365d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00026.png",
+      "size_bytes": 26165,
+      "storage": "local_or_drive",
+      "sha256": "4db87007fab7685452a28fff2d43ac0c16d994a6c6cc1f4e958a5092f8f56e59"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00027.png",
+      "size_bytes": 25758,
+      "storage": "local_or_drive",
+      "sha256": "b11387e48b71817a9b80892ef6e7ca1dc9bf709568d1a06853f0e7b08a8d79e8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00028.png",
+      "size_bytes": 25322,
+      "storage": "local_or_drive",
+      "sha256": "60c2dca3d63c8933565e743e6cced80f2da79b563e0a62181b4de1377308fcdc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00029.png",
+      "size_bytes": 25017,
+      "storage": "local_or_drive",
+      "sha256": "6a3d0ea4a24501855e0e101af7b5605c05cf97555bcfee1b890b0eb85239e967"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00030.png",
+      "size_bytes": 25877,
+      "storage": "local_or_drive",
+      "sha256": "ff82514fd305a9c418d8ce252830c2e8babc8e4527aca477184ba8a83db300fb"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00031.png",
+      "size_bytes": 25811,
+      "storage": "local_or_drive",
+      "sha256": "2cdb23cd9ab7b403886c9829c442761e19549eec37065070a1bf13ca185d093b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00032.png",
+      "size_bytes": 25933,
+      "storage": "local_or_drive",
+      "sha256": "0d84d808bedd5cc14a2c8283db73ea446a371e6a5e3ff9ca5757a453bc307a4f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00033.png",
+      "size_bytes": 26014,
+      "storage": "local_or_drive",
+      "sha256": "0409e492deb938fa6ab7050c0a85ebbf1a82ab384350e0701b5d7320ccd4b8e5"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/Jaguar_Jaguar_rot6d_pred.mp4",
+      "size_bytes": 63092,
+      "storage": "local_or_drive",
+      "sha256": "a0dc5a35e947e563d650e503d14eaba69eb7733fe20016f6373da805c05032a4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0000.obj",
+      "size_bytes": 387971,
+      "storage": "local_or_drive",
+      "sha256": "ccee885e0eed651c3839791648131d1dd1bec12b007f58cc816d7066eb4ca58b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0001.obj",
+      "size_bytes": 388102,
+      "storage": "local_or_drive",
+      "sha256": "806582d8fe8ed7267a673b243820489fae425b86ceaf431173902f4e540a4c02"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0002.obj",
+      "size_bytes": 388266,
+      "storage": "local_or_drive",
+      "sha256": "87293d4ae6a5f1daa8382c569f81b777a756147a322d2d93935a48a3c6ebf4fc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0003.obj",
+      "size_bytes": 388409,
+      "storage": "local_or_drive",
+      "sha256": "72f1b08045e090f7f216837a15859ac4f710797933f6bf70faf52434ff188db4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0004.obj",
+      "size_bytes": 388357,
+      "storage": "local_or_drive",
+      "sha256": "474ba9d7249ee6b5fd6921b614031a3657e6d8274015073f163f7ab488dbfb2c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0005.obj",
+      "size_bytes": 388562,
+      "storage": "local_or_drive",
+      "sha256": "2fa0da446ae74e5c0e3f9731a006cfa8f534b1f6edfb993a195bfbc7788d2a3b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0006.obj",
+      "size_bytes": 388635,
+      "storage": "local_or_drive",
+      "sha256": "5c471c957662f60c1db4c409ad30c84a389fad70ebb77d593a5136fe26ab8cd7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0007.obj",
+      "size_bytes": 388711,
+      "storage": "local_or_drive",
+      "sha256": "2193746d1867685dfc198f1704fc4ae496bd3dd916a22af7682aeb4c6fb34736"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0008.obj",
+      "size_bytes": 389038,
+      "storage": "local_or_drive",
+      "sha256": "4b0775cfbbf7740a553ae2a3fc757d30e1c30b6fc9d0a4ae3de22329d9ccea91"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0009.obj",
+      "size_bytes": 389404,
+      "storage": "local_or_drive",
+      "sha256": "e21a3b8fda6804b6ec54bebce0809aff6e15ea9a3d78239718897fb0178b1ae6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0010.obj",
+      "size_bytes": 389335,
+      "storage": "local_or_drive",
+      "sha256": "ec6c7b3d773027dd9e229e19fc7a9d620f4fa2d393d67244220e75cdc5edb102"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0011.obj",
+      "size_bytes": 389273,
+      "storage": "local_or_drive",
+      "sha256": "f375bf90d4dcb700d5b9ab6b36b9772190d9d558b5f9c63462ad4ddc9f887a10"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0012.obj",
+      "size_bytes": 389202,
+      "storage": "local_or_drive",
+      "sha256": "1b14fde8ca70dbf53e44ec537908323e3918f0b83ee85caa81a484a69ae2ea88"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0013.obj",
+      "size_bytes": 389112,
+      "storage": "local_or_drive",
+      "sha256": "586c4dfc5bbcd9835fcfe6580dbedec5cfd4229ddd3bff0aae31c313b5e40d94"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0014.obj",
+      "size_bytes": 389042,
+      "storage": "local_or_drive",
+      "sha256": "1296efce6d22588980a676a6f0a1180b99a973467f10f336040e0eefa82cf902"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0015.obj",
+      "size_bytes": 388859,
+      "storage": "local_or_drive",
+      "sha256": "1282fc21a0b877ec3b8f44c7ea06bb92102db528d3ee994c9d4c03963f0673fb"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0016.obj",
+      "size_bytes": 388819,
+      "storage": "local_or_drive",
+      "sha256": "e98576e7295e0b9747b89227e8730420d08699d0d075e15a569dc126e2cbca67"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0017.obj",
+      "size_bytes": 388876,
+      "storage": "local_or_drive",
+      "sha256": "7bded05c14c52754163dd65855dd50fc73b7e698e2060f825f8a769c47464eab"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0018.obj",
+      "size_bytes": 388935,
+      "storage": "local_or_drive",
+      "sha256": "216bcf31d6e22cc5a8a94909668d9310ae449c46da74eff7c1ecdb75a0d0daaa"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0019.obj",
+      "size_bytes": 388991,
+      "storage": "local_or_drive",
+      "sha256": "5f581bf20a17a52ea08c7fcbaa78c820e03af6c0a8c1515d96ef006be350346f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0020.obj",
+      "size_bytes": 388802,
+      "storage": "local_or_drive",
+      "sha256": "deb7693e7e3abb145215b517ad2c0fffde28661573557846f21e10703b795fb2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0021.obj",
+      "size_bytes": 388687,
+      "storage": "local_or_drive",
+      "sha256": "9783817e329bd611ed9ad95328a43ed87b69d8e30bc12597bfac9d6a2195082a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0022.obj",
+      "size_bytes": 388525,
+      "storage": "local_or_drive",
+      "sha256": "66a44080a34b4e764c4fb99d26deed6e49af7344866bff130fffdf3e420c7d62"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0023.obj",
+      "size_bytes": 388291,
+      "storage": "local_or_drive",
+      "sha256": "1d67cc6451ec86c297a64c5f48be55945b0f6067b6fa682e62dbc479cf810fbd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0024.obj",
+      "size_bytes": 388198,
+      "storage": "local_or_drive",
+      "sha256": "3acec422608f83721bbc346646fa7a83dadb4373608a4fe0fa0c975d51c77da8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0025.obj",
+      "size_bytes": 388072,
+      "storage": "local_or_drive",
+      "sha256": "155904636c1a80f55803ba072eb456c8ab3945f88031c2deba009fc5a5fcb9ce"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0026.obj",
+      "size_bytes": 388153,
+      "storage": "local_or_drive",
+      "sha256": "299af4045f36555fccb2ba73fba7d0ac8275b874b7f384431eda8231951551bf"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0027.obj",
+      "size_bytes": 388216,
+      "storage": "local_or_drive",
+      "sha256": "9f3f4ae6e2fec3e6489915a8f96dfc2ebd4d92564542cd026fd438db6206aee0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0028.obj",
+      "size_bytes": 388561,
+      "storage": "local_or_drive",
+      "sha256": "0977ab57f1831d178e4fdce7d8c7415422f2d91d7ccd0101ad6a6422c1d890e7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0029.obj",
+      "size_bytes": 388796,
+      "storage": "local_or_drive",
+      "sha256": "dd97d0d55315b2dc8e6f173f7e5b52f86b810c14e57806c5f00681cc2b7c4862"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0030.obj",
+      "size_bytes": 388948,
+      "storage": "local_or_drive",
+      "sha256": "bb933e526a5e3ad8c01ec035dc30b9587b67e01ed5d79615ec482296108e05f8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0031.obj",
+      "size_bytes": 388962,
+      "storage": "local_or_drive",
+      "sha256": "54e808ee070e0fc5ca90b2bac687d535f9b0460e912974b0bfecd36c21347a33"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0032.obj",
+      "size_bytes": 388986,
+      "storage": "local_or_drive",
+      "sha256": "4dc18fc19e305640036611208efadc6716080c79c2098942dd891eb81b3afc8a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0033.obj",
+      "size_bytes": 389078,
+      "storage": "local_or_drive",
+      "sha256": "a5c8c49b51b8e62e5658367a36d0715ac034a85d28daa6cfc72c32cf5e259132"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4",
+      "size_bytes": 219011,
+      "storage": "local_or_drive",
+      "sha256": "37bea28c32270556c5397543cabaff633c4418e174c371c17d4e2b4d1ab76b7c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4",
+      "size_bytes": 180942,
+      "storage": "local_or_drive",
+      "sha256": "efefaf33a749c996d529b1bc5a351a5a35121f23dec3954362178ad60b8cf14b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4",
+      "size_bytes": 140393,
+      "storage": "local_or_drive",
+      "sha256": "5402811109def6c0a6b880bffb772fff80a84986e8d256d59154bbe073c512c7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_pred.npy",
+      "size_bytes": 61328,
+      "storage": "local_or_drive",
+      "sha256": "8c3eb03f66e946f36123ce7d2b3441e37112851cab2b45964aa8d28132dee7b2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh",
+      "size_bytes": 46005,
+      "storage": "local_or_drive",
+      "sha256": "7450f22e7e98a8b8a8a2726b34b96868a6346438d8b6a989bfbbad552f0f3638"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.npy",
+      "size_bytes": 122528,
+      "storage": "local_or_drive",
+      "sha256": "fabca30aa091d3f3a904877eae221c6d3b1adf13a2a82b3f90baed4481baa19c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_pose_gt.npy",
+      "size_bytes": 61328,
+      "storage": "local_or_drive",
+      "sha256": "e4aba501fa18836f2b22cee7eb66f49189af8c4242571e9c05ba8fa6edb32505"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh",
+      "size_bytes": 45975,
+      "storage": "local_or_drive",
+      "sha256": "69ace1e15f592d6d8c6fa3d85222d0b905d402e7ce7d81934fec88705551f914"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.npy",
+      "size_bytes": 122528,
+      "storage": "local_or_drive",
+      "sha256": "61657886093a5eac0223b0bee2aabc51eff171e9ebd8ee2364071ed32703b76a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/blender.log",
+      "size_bytes": 181981,
+      "storage": "github",
+      "sha256": "b1daca1f4da8b02deb0e7af94888be7cc4287f34a6547005b710dd58e650a984"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/camera_trajectory.npy",
+      "size_bytes": 944,
+      "storage": "local_or_drive",
+      "sha256": "a7febc78e2fc22484036cf8b79415cd09cafd578d416cf97ed682446bd099511"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00000.png",
+      "size_bytes": 13521,
+      "storage": "local_or_drive",
+      "sha256": "baaf9a5c7701079208c51fb2c2eaeb4a6230a09813558e011fcaf1e3b2443a7d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00001.png",
+      "size_bytes": 13387,
+      "storage": "local_or_drive",
+      "sha256": "3a025160b604603fd76d784d57b615ca5de71625efbaf36f8122d198c44eeeb7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00002.png",
+      "size_bytes": 13364,
+      "storage": "local_or_drive",
+      "sha256": "f2225b5ec9598e50408c37d61b073c1fadf0c550f18f154d04385c07edb585aa"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00003.png",
+      "size_bytes": 13396,
+      "storage": "local_or_drive",
+      "sha256": "818015f9a90c635e196174e6615511d60c12a2ece752f3d33080ffda85042b4f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00004.png",
+      "size_bytes": 13484,
+      "storage": "local_or_drive",
+      "sha256": "db18755865ac24b77b9b67898187bcfc88e74b651a27f784ab648e150965c73e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00005.png",
+      "size_bytes": 13578,
+      "storage": "local_or_drive",
+      "sha256": "10adb7baf1dd1bac10fe7e8b32ac8b483bfb51c3faa574625da5533c034cb704"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00006.png",
+      "size_bytes": 13878,
+      "storage": "local_or_drive",
+      "sha256": "54fc2a207e718318fd763960874ef9b86f17f43cd849a8409a25e12d946c3a9b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00007.png",
+      "size_bytes": 14010,
+      "storage": "local_or_drive",
+      "sha256": "9161f287c4458c82494e2bd65d2b8842daf1d255d2fd5dbe0ed95ce6fc0f434f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00008.png",
+      "size_bytes": 13982,
+      "storage": "local_or_drive",
+      "sha256": "bada0c6d7bd0df9ac274ed88fe8912ff61c2714830c9955b151543feda7e63b7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00009.png",
+      "size_bytes": 13552,
+      "storage": "local_or_drive",
+      "sha256": "490074de28ba7f68af3ee21e0a39b50a682038ce61128a9e64b484200ea5c451"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00010.png",
+      "size_bytes": 13085,
+      "storage": "local_or_drive",
+      "sha256": "aab15abf799d3f51ed8eb214e61ab3c2f40af54e5698268d193a8a4473d17b11"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00011.png",
+      "size_bytes": 12517,
+      "storage": "local_or_drive",
+      "sha256": "c125f351641613c717aa2c02df552d9d34c97441fb7efba8e72cebefb5e0f1b9"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00012.png",
+      "size_bytes": 11964,
+      "storage": "local_or_drive",
+      "sha256": "87e73731d8e9995294ccf3c14e912a57f212f89fdca8f69acb7a8f848ed55f6a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00013.png",
+      "size_bytes": 11399,
+      "storage": "local_or_drive",
+      "sha256": "5e63ec69ea28b1f72de8ef5e8c8333ce399ab804c7c94cff0f2a1d7e0235e684"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00014.png",
+      "size_bytes": 10917,
+      "storage": "local_or_drive",
+      "sha256": "7e552b98e97b808a59f671789110994e387f77272e99768166d44ba4275d4c8b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00015.png",
+      "size_bytes": 10524,
+      "storage": "local_or_drive",
+      "sha256": "f1d364aead9caae0bf4fcda69998818448ed851c0ae6f577f52a26a7c4aafc52"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00016.png",
+      "size_bytes": 10336,
+      "storage": "local_or_drive",
+      "sha256": "ae300cc274944b109cfc23fd0a14a9fc77795f1ec10048c3f47a9250a8b43752"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00017.png",
+      "size_bytes": 10227,
+      "storage": "local_or_drive",
+      "sha256": "b043a2b1d7ad9cf5192b7dca0f815afb0a1eca6b7e69f5c5d28dc974ee1f49c8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00018.png",
+      "size_bytes": 10299,
+      "storage": "local_or_drive",
+      "sha256": "1b2f792e8e3c2947c603f2be7ada82d16dffea0ce670c1ed04579a6d646f27ef"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00019.png",
+      "size_bytes": 10573,
+      "storage": "local_or_drive",
+      "sha256": "8d4164bf30a7583c329d46d94245e6877beaf015f98d6b6b22d898bb9da7a002"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00020.png",
+      "size_bytes": 10749,
+      "storage": "local_or_drive",
+      "sha256": "25b3c4476ea9a9fb12b5b482e68f702472a672193997205c6c6011d48df27698"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00021.png",
+      "size_bytes": 11006,
+      "storage": "local_or_drive",
+      "sha256": "01b2bccf94aa4af74e91b5d7e37fe9a9a805413a1b6f188268c24aa13830f71b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00022.png",
+      "size_bytes": 11452,
+      "storage": "local_or_drive",
+      "sha256": "19805bfe7806a51c5ffd34c46ad3fb62791b00f8a9d40f3df280860b8138d75b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00023.png",
+      "size_bytes": 12022,
+      "storage": "local_or_drive",
+      "sha256": "5a4bc38d0cd0b2bdd2e69ffbd8c847f1fc22530b096c10cc02b47387d290002a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00024.png",
+      "size_bytes": 12769,
+      "storage": "local_or_drive",
+      "sha256": "ada45430c18e2f6a2a684ef7812574b77eaa33d848f5e29f3c5cab578b2999df"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00025.png",
+      "size_bytes": 13379,
+      "storage": "local_or_drive",
+      "sha256": "def9f210e9fce5f80fac4e50402690facd6a3c2d6a5a2435e207148791e32a1e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00026.png",
+      "size_bytes": 13472,
+      "storage": "local_or_drive",
+      "sha256": "3a987121878cd07c9071bb9b5495d94cf666d87033d9f7299231961bee2017ad"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00027.png",
+      "size_bytes": 13339,
+      "storage": "local_or_drive",
+      "sha256": "aa8757f70ecf8f3f7e5d99293ae18c0ba16c46a3fb31a86b313b485a0db0a003"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00028.png",
+      "size_bytes": 13142,
+      "storage": "local_or_drive",
+      "sha256": "db37f813b83452ef1f047fc88d39b322a97b814165275a2ad9ffe499ca34d9bf"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00029.png",
+      "size_bytes": 13238,
+      "storage": "local_or_drive",
+      "sha256": "ed92165a70ba39d259c3541dfcce6738cb3ee94a66666ad24b0d5a6fdb31a2e1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00030.png",
+      "size_bytes": 13206,
+      "storage": "local_or_drive",
+      "sha256": "65487073b714cd6642088c260f4350881c01f44a8fa91a1e4fbc1370d4fc1467"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00031.png",
+      "size_bytes": 13024,
+      "storage": "local_or_drive",
+      "sha256": "e0b3b10209224a85fb6200ac1a57df1f555c467f86892c43fdff3ffcba55e061"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00032.png",
+      "size_bytes": 12780,
+      "storage": "local_or_drive",
+      "sha256": "c8bc2c736ea3acbe12a3448b2ae7dd01ab3ead2252013bf6cc4e3ad17ff97131"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00033.png",
+      "size_bytes": 12605,
+      "storage": "local_or_drive",
+      "sha256": "ae68dcf059da6b05ec52f86e41961cf3a692a486b1cb7833554bcdc4a9bd48b0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/Jaguar_Jaguar_rot6d_pred.mp4",
+      "size_bytes": 35556,
+      "storage": "local_or_drive",
+      "sha256": "c61c81813644223fa1496519e340bf9bda94e4f69e77dfa320dd98d1febddd52"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0000.obj",
+      "size_bytes": 386428,
+      "storage": "local_or_drive",
+      "sha256": "9770efc49f2507d0c02cd08c47f853197b8b39c268a90b8739d2cba3e3a8510c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0001.obj",
+      "size_bytes": 386475,
+      "storage": "local_or_drive",
+      "sha256": "b1797af8b0f70aa77f6de50869b63626c256c928610579089e3a037393523a28"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0002.obj",
+      "size_bytes": 386571,
+      "storage": "local_or_drive",
+      "sha256": "b6eb7a3fbeacba227cb949411a08db85fd5a5582e19a86403741fb3becca67c7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0003.obj",
+      "size_bytes": 386774,
+      "storage": "local_or_drive",
+      "sha256": "5da2302b3e505234c717d21bcb75f2364a3192a1e26f0caf4a32fd946c509007"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0004.obj",
+      "size_bytes": 386785,
+      "storage": "local_or_drive",
+      "sha256": "56e55eeb2ef63e6a373e9e3f4a719aa8e4b3cccd3646378278146c1fea52a6c8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0005.obj",
+      "size_bytes": 387198,
+      "storage": "local_or_drive",
+      "sha256": "00be6e06d3e3810bc8a0683edcb8609072178ebfd9e685818b47c0de90abfce3"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0006.obj",
+      "size_bytes": 387353,
+      "storage": "local_or_drive",
+      "sha256": "a8fe023317264eaa769cb7851d75bc5f296e81d175f785d4f6777e81837c4863"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0007.obj",
+      "size_bytes": 387525,
+      "storage": "local_or_drive",
+      "sha256": "c82622abc39354b0cc61facd6f3ab299e5836b4e19a516eb9ab3ea79618fbb49"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0008.obj",
+      "size_bytes": 387717,
+      "storage": "local_or_drive",
+      "sha256": "fdeb41078ae3282f228dcfa05bab779bb0532c1a03c0a954b0b295a00bd484b0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0009.obj",
+      "size_bytes": 388068,
+      "storage": "local_or_drive",
+      "sha256": "cc2fc9c6051719c4ab35d066433bc508a15880d0328ace0b38f230013383c31a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0010.obj",
+      "size_bytes": 387783,
+      "storage": "local_or_drive",
+      "sha256": "973b2ddab4cd8ff19b8cc9a6dc167bc3fa0de2bfdca7591bfafa4dfdf403bbe8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0011.obj",
+      "size_bytes": 387831,
+      "storage": "local_or_drive",
+      "sha256": "78e5f7266b3865bc2087f0cbf267095465a57e089443242cc42704d3f6219262"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0012.obj",
+      "size_bytes": 387900,
+      "storage": "local_or_drive",
+      "sha256": "7b596941d6b99cab389c948bc55bd823194846be6d55846791b34bcf0deb861b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0013.obj",
+      "size_bytes": 387625,
+      "storage": "local_or_drive",
+      "sha256": "9670622ee57a37403144cdd6a3e570e8b057761ab4dd76d72d7be4c1b6707dfa"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0014.obj",
+      "size_bytes": 387482,
+      "storage": "local_or_drive",
+      "sha256": "2b300a8fcf150df85122257e8100f36a3db076067654f0f8fbc7b86e6b52e3d6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0015.obj",
+      "size_bytes": 387441,
+      "storage": "local_or_drive",
+      "sha256": "2108092f8753ecaf59fea792d0c35c8ed7a94318fdecd926b5f63c2645b25a9a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0016.obj",
+      "size_bytes": 387316,
+      "storage": "local_or_drive",
+      "sha256": "8401381dea71aea984566a3d88d244659391f49660692c8e2b1b050c1e6552c1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0017.obj",
+      "size_bytes": 387320,
+      "storage": "local_or_drive",
+      "sha256": "afc13b9f992e4ebda090808c969d2fbdc81ff5cda798239be27ceb95aa56f9c9"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0018.obj",
+      "size_bytes": 387198,
+      "storage": "local_or_drive",
+      "sha256": "4a348ad720c9e21d77b4ebee40583341dbc2bd33d17b7943143bfea86d4b0ffc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0019.obj",
+      "size_bytes": 387120,
+      "storage": "local_or_drive",
+      "sha256": "c28bdd73bf3cb41da992919be76b997bc0a412b42c14c2d9b76b6d63ce36013d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0020.obj",
+      "size_bytes": 386890,
+      "storage": "local_or_drive",
+      "sha256": "394987946fe0d5b9843a66cc983ddad80c6b146693dccf57ca82c3b18d5b9906"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0021.obj",
+      "size_bytes": 386780,
+      "storage": "local_or_drive",
+      "sha256": "35e93e1b34f9702b11cf12c49f21f7068491742f2e1bad994b748d783940a1bd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0022.obj",
+      "size_bytes": 386687,
+      "storage": "local_or_drive",
+      "sha256": "41c50c1d971caedfff42216b5b0fa1f2ebb5e5a3bf2e60d66bd6c1fcba6a1c03"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0023.obj",
+      "size_bytes": 386625,
+      "storage": "local_or_drive",
+      "sha256": "0c524b9bc7b9e4a84d7645fca6d92f27a816d0d784333eedbd159cd79c1d2ab2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0024.obj",
+      "size_bytes": 386314,
+      "storage": "local_or_drive",
+      "sha256": "6bf20dc69fb9cac85937f9ffc02846d5db782954f9ffe2534ed5a85a9c8a580a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0025.obj",
+      "size_bytes": 386170,
+      "storage": "local_or_drive",
+      "sha256": "566942cda9aa4f93ed684742d5927b84f187fb852ff42fa78d61337ed403b485"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0026.obj",
+      "size_bytes": 386152,
+      "storage": "local_or_drive",
+      "sha256": "5642526a009dc39cfe382a991d41d8410eae763a76fae21cdb7097a24d7659ff"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0027.obj",
+      "size_bytes": 385821,
+      "storage": "local_or_drive",
+      "sha256": "a08b0f74a5699352e54fd6a536a545d3ebbeb2abce900c995ddb9495bd743bf2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0028.obj",
+      "size_bytes": 385826,
+      "storage": "local_or_drive",
+      "sha256": "5dd0b2f790cb758d23d95262ad87b9b8af363799cdd43686e49c88dbac95053e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0029.obj",
+      "size_bytes": 385828,
+      "storage": "local_or_drive",
+      "sha256": "84fcc418fbd33cf7de1b35271236f38ef570992cb63455ff9666e9b89cde9fcc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0030.obj",
+      "size_bytes": 385698,
+      "storage": "local_or_drive",
+      "sha256": "0bd4c97937ecd3241c44be01f10087c52d82f8dfa3db17ff57f5b2f6f8f13e02"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0031.obj",
+      "size_bytes": 385658,
+      "storage": "local_or_drive",
+      "sha256": "a0ecad4e1110ebb2272c3a629a564932012a8111e49ca918751f85fb3402cffc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0032.obj",
+      "size_bytes": 385689,
+      "storage": "local_or_drive",
+      "sha256": "3896783f6c3bdbbb3100cb78551c3344f5d3c220b1fd90ae36a38d25db08c6ee"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0033.obj",
+      "size_bytes": 385685,
+      "storage": "local_or_drive",
+      "sha256": "8d825e0dac1106d28311eb27a44d9ff870d687ddfae8214afd3e536daf83016c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60_final.mp4",
+      "size_bytes": 172414,
+      "storage": "local_or_drive",
+      "sha256": "71cc81750edf473c760710c3453ca29bee828c136b6b25b4f0ae34dbefc63667"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 5339,
+      "storage": "github",
+      "sha256": "39258701ec97d72d42d60ca280808886ae42e1155efe1c9363acf8129a129579"
+    },
+    {
+      "path": "REPORT_zh.md",
+      "size_bytes": 3517,
+      "storage": "github",
+      "sha256": "99edf246ef4e94d225ef348c15aa59e283b8ec116a602e15f6a141ab0b5f0d37"
+    },
+    {
+      "path": "run.json",
+      "size_bytes": 1718,
+      "storage": "github",
+      "sha256": "e16825f4138d38fa40d4e6706cda0d91c36743654eb4a7f42801e78233c6ff14"
+    },
+    {
+      "path": "scripts/__pycache__/verify_web.cpython-311.pyc",
+      "size_bytes": 11059,
+      "storage": "local_or_drive",
+      "sha256": "b24fa5c04c8f8df7f1a2d74285d09987fa8dd7f6935757fa22701d8f9ca63208"
+    },
+    {
+      "path": "scripts/blender_windows.sh",
+      "size_bytes": 438,
+      "storage": "github",
+      "sha256": "1e0edd6331fc5806e3223dfb9870c4a614fe76c6159c110bae545f4cf477c222"
+    },
+    {
+      "path": "scripts/ffmpeg_compat.sh",
+      "size_bytes": 259,
+      "storage": "github",
+      "sha256": "27c47ff3e650b67dbc6157b255408eb6bea3aba13ab78a007a72e5e6731414df"
+    },
+    {
+      "path": "scripts/run_zoo.sh",
+      "size_bytes": 351,
+      "storage": "github",
+      "sha256": "4efb255c69e20be11984ff56ff0f61aa1dfb0a88bcfbe467fa7e17244828b74a"
+    },
+    {
+      "path": "scripts/start_demo.sh",
+      "size_bytes": 548,
+      "storage": "github",
+      "sha256": "841455e1069423bf75013b47a6e24cb2b6ea26723a227ac7595c6b7270ab90aa"
+    },
+    {
+      "path": "scripts/verify_web.py",
+      "size_bytes": 5580,
+      "storage": "github",
+      "sha256": "ea8b4996a4b2952c700c725b5d42ea0b2fbeb7bc45dcf08379638384212e3448"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 3474,
+      "storage": "github",
+      "sha256": "41f7af6458751624006be3acf24eedc66260465731994c3117ebab9db16f4a91"
+    }
+  ],
+  "file_summary": {
+    "total_files": 291,
+    "total_bytes": 43758602,
+    "github_files": 26,
+    "github_bytes": 626255,
+    "local_only_files": 265,
+    "local_only_bytes": 43132347,
+    "large_github_files": []
+  }
+}

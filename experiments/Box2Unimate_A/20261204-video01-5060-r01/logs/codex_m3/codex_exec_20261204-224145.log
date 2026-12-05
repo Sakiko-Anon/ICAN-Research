@@ -1,0 +1,2432 @@
+RUN_START 2026-12-04 22:41:45 CST
+codex=/home/felix/.local/bin/codex
+codex_version=codex-cli 0.174.0
+cwd_will_be=/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+prompt=/mnt/c/Users/felix/AppData/Local/Temp/codex_m3_prompt.md
+PRESERVED_FIRST_M3_RUN /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m3/pre_codex_first_m3_run
+WROTE_BEFORE /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m3/snapshot_before_20261204-224145.txt
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a24181-22a2-72b0-8e2d-2be781739dd8
+--------
+user
+You are the implementer for remaining M3 work on Box2Unimate_A. Follow this prompt exactly.
+
+# Working root (the only place you may write)
+
+/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/
+
+Windows equivalent: D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261204-video01-5060-r01\
+
+Write only inside this experiment directory. Do not modify original DancingBox or UniMate workspaces, weights, or existing results. Do not use --add-dir to make those trees writable. Read them only.
+
+Do not delete or redo M0, M1, or M2 artifacts, including:
+- intermediate/m2/attempt1_s1p06/
+- intermediate/m2/attempt2_s0497_2CS/
+unless a later measured gate proves those artifacts are factually wrong (they are not the issue here).
+
+# Already done (do not treat as end-to-end success)
+
+- M0 and M1 PASS, M2 PASS with documented residuals, all on this same r01 run.
+- Mapping: Label 0=desk, 1=torso, 2=left arm; bbox0->label1, bbox1->label2.
+- M2 residuals that must stay visible in later reports: wrist is an estimated Clean-arm-center proxy, not a joint observation; elbow is two-bone IK, not MoCap; scale s=0.496558 is an estimate (height-based ~2.21 was not used); 82/371 frames slightly clamped to Lu+Lf (max reach error 0.0514), frames were not dropped; no skinned preview (no blender executable; that is M6).
+
+# M3 already started — your job is to finish the official Feature Round-trip correctly
+
+A previous scheduler (not a Coding Agent) already wrote scripts/m3_features.py and ran it.
+
+Runner log: logs/m3_features_runner.log
+  RUN_START 2026-12-04 22:38:43 CST
+  RUN_END 2026-12-04 22:38:54 CST exit=1
+
+Measured results from that run (verify in the log / reports, do not assume they are complete or correctly interpreted):
+
+- Official feature shape (370, 22, 12), no NaN/Inf.
+- Canonicalization with official align_initial_facing + align_root_xz_to_origin + scale_factor=1.0 + align_root_to_ground: frame-0 facing quat is identity ([1,0,0,0]); ground_height ~0; non-root offsets unchanged.
+- Official dataset_stats.npy used; requested stats_dataset "general" resolved via official STATS_FALLBACK to "objaverse"; the three keys truebones/mixamo/objaverse were measured identical. Normalization used official apply_normalization; invert maxerr 1.11e-16.
+- Official _validate_motion: valid=False
+  reason='recovery mismatch: ric_max=2.776e-17, fk_max=1.195 (tol=0.0001)'
+- RIC vs canonical GT is essentially exact (max ~2.8e-17).
+- recover_unimate_joint_pos_from_rot vs GT is large (Euclidean max ~1.379, worst joint Toes_R; facing ~169 deg off). Root trajectory still matches (~0). FK-recovered bone lengths match rest (~1e-16). recover_unimate_anim_from_rot locals vs tpos-rebased were only ~0.04 deg max.
+
+# Your required work
+
+1. Diagnose the official Feature Round-trip, especially why RIC recovery matches and recover_unimate_joint_pos_from_rot / FK does not. The brief requires you to reuse official recover_unimate_joint_pos_from_ric(), recover_unimate_anim_from_rot(), and related functions, and to verify their actual usage conditions (HML reorder, which offsets, which rotation space, facing, etc.). Read official UniMate sources only; do not edit them.
+
+   Official sources (read-only):
+   - /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py
+   - /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py  (_validate_motion, feature load path)
+   - /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/skeleton.py
+   - /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py
+   - cond: /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/assets/tohsaka_rin/tohsaka_rin/cond.npy
+   - stats: /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/dataset_stats.npy
+   - IK input: intermediate/m2/ik_motion.npz
+
+2. If the M3 script's feature extraction or canonicalize path is inconsistent with official training/inference, fix the script or add a new script only under this experiment directory, then re-run. Record process exit codes in raw logs. All times in Beijing time (Asia/Shanghai, UTC+8).
+
+3. Use conda env unimate. Prefer:
+     /home/felix/miniconda3/envs/unimate/bin/python
+   Export: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HOME=/home/felix/hf-cache
+   No new dependency installs, no new model downloads, no training, no weight edits.
+
+4. HARD GATE: If Feature Round-trip fails the official criterion, status must be FAIL (never mark a failed stage PASS). Do not hide a failure by loosening recovery_tol, dropping joints or frames, shrinking the sequence, or changing seeds. Do not start GPU inference, nvidia-smi work, Smoke Test, or the 32 runs.
+
+5. If, after you apply the official usage conditions correctly, the official _validate_motion (or equivalent official RIC+FK recovery against canonical poses 0..T-2, tol 1e-4) passes, write status PASS with measured errors. Still keep M2 residuals visible. Do not self-declare experiment acceptance.
+
+6. Deliverables inside the experiment dir (update in place is OK):
+   - reports/M3_REPORT.md (Chinese is fine; include diagnosis, official function usage conditions, measured errors, M2 residuals, PASS/FAIL)
+   - intermediate/m3/motion_features.npy
+   - intermediate/m3/motion_features_normalized.npy
+   - intermediate/m3/feature_statistics.json
+   - logs/m3_features.log and/or a new runner log with exit=...
+   - logs/m3_status.json
+   - reports/CODEX_M3_NOTE.md (what you changed, commands, exit codes, gate result, files touched)
+   - plots if useful
+
+7. Measure from files. Do not treat brief tables as facts. Estimates must not be presented as observations.
+
+8. When finished, your last message must state: stage status (PASS or FAIL), official validate result and measured ric_max / fk_max, whether GPU work was correctly not started, and paths of new/updated files under the experiment directory.
+
+Environment constraints recap: WSL Ubuntu-22.04, no remote 5090, no rerunning Pi3/SAM2/CoTracker3.
+
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  session-flags: `sandbox_permissions` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  session-flags: `sandbox_permissions` is ignored.
+codex
+I’ll verify the previous M3 measurements against the run artifacts, then trace how UniMate extracts features and reconstructs poses before rerunning the gate.
+exec
+/bin/bash -lc "rg --files -g 'AGENTS.md' -g '*m3*' -g '*M3*' -g '*M2*'
+cat logs/m3_features_runner.log
+cat scripts/m3_features.py" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 169ms:
+logs/m3_features.log
+logs/m3_status.json
+logs/m3_features_runner.log
+reports/M3_REPORT.md
+scripts/m3_features.py
+visualizations/m3_roundtrip_trajectories.png
+visualizations/m3_roundtrip_per_joint.png
+visualizations/m3_roundtrip_error.png
+logs/codex_m3/pre_codex_first_m3_run/m3_features_runner.log
+logs/codex_m3/pre_codex_first_m3_run/m3_features.log
+logs/codex_m3/pre_codex_first_m3_run/M3_REPORT.md
+logs/codex_m3/pre_codex_first_m3_run/m3_status.json
+RUN_START 2026-12-04 22:38:43 CST
+python=/home/felix/miniconda3/envs/unimate/bin/python
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] === M3 start ===
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] IK motion poses=371 joints=22 expected features=370
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] face_joint_idxs=[15, 16] names=['Shoulder_R', 'Shoulder_L'] body_axis=False
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] cond.scale_factor=0.956049069032627 (offsets already in this units; canonicalize scale_factor=1.0)
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] FK(M2 locals, offsets) vs stored global_positions maxerr=0.000e+00
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] canonicalize scale_factor passed=1.0 returned=1.0
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] root_pose_init_xz=[0. 0. 0.] ground_height=-6.938893903907228e-17
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] |manual official steps - canonicalize_anim(scale=1)| max=0.000e+00
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] non-root offset change after canonicalize max=0.000e+00 (expect ~0 if scale=1)
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] root offset [0.         0.88773312 0.        ] was [0.         0.88773312 0.        ]
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] canon pos root t0=[0.         0.88773312 0.        ] Ymin=0.000000 joint=Toes_R
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] frame0 facing quat=[ 1. -0.  0.  0.] |w|=1.000000 (identity => face +Z)
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] features shape=(370, 22, 12) (expect (370, 22, 12))
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] features nan=0 inf=0
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] stats requested=general resolved=objaverse (STATS_FALLBACK['general']) keys_identical=True
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] normalize invert maxerr=1.110e-16
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] norm features nan=0 inf=0
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] saved motion_features.npy, motion_features_normalized.npy, canonical_motion.npz
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] official _validate_motion valid=False reason='recovery mismatch: ric_max=2.776e-17, fk_max=1.195 (tol=0.0001)' tol=0.0001
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] RIC vs GT: max=2.77556e-17 mean=1.16288e-18 worst={'joint': 'Wrist_L', 'index': 21, 'mean': 1.0420061960428254e-18, 'max': 2.7755575615628914e-17}
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] FK  vs GT: max=1.37905 mean=0.587241 worst={'joint': 'Toes_R', 'index': 14, 'mean': 1.3790513774696154, 'max': 1.3790513774696158}
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] RIC vs FK: max=1.37905 mean=0.587241
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] root traj {'ric_vs_gt_max': 2.168404344971009e-19, 'fk_vs_gt_max': 2.168404344971009e-19, 'ric_vs_fk_max': 0.0}
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] bone length {'gt_vs_rest_max': 1.5856549573367573e-08, 'ric_vs_rest_max': 1.5856549573367573e-08, 'fk_vs_rest_max': 1.6653345369377348e-16, 'ric_vs_gt_max': 5.551115123125783e-17, 'fk_vs_gt_max': 1.5856549628878724e-08}
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] facing {'ric_vs_gt_max_deg': 0.0, 'fk_vs_gt_max_deg': 169.39746515071576, 'ric_vs_gt_mean_deg': 0.0, 'fk_vs_gt_mean_deg': 169.3974651507158, 'frame0_facing_w': 1.0}
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] decoded root from features {'decoded_root_facing_vs_get_root_facing_max_deg': 0.0, 'decoded_root_pos_vs_gt_max': 2.168404344971009e-19}
+[2026-12-04 22:38:52 Beijing time (Asia/Shanghai, UTC+8)] rotation recovery {'recovered_anim_vs_rebased_pose_frames_max_deg': 0.0408059882655315, 'mean_deg': 0.009409320747561182, 'note': 'recover_unimate_anim_from_rot returns BVH-ordered locals after official HML inverse; compare with caution vs tpos-rebased input.'}
+[2026-12-04 22:38:53 Beijing time (Asia/Shanghai, UTC+8)] wrote /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/M3_REPORT.md
+[2026-12-04 22:38:53 Beijing time (Asia/Shanghai, UTC+8)] === M3 done status=FAIL elapsed=8.9s ===
+RUN_END 2026-12-04 22:38:54 CST exit=1
+#!/usr/bin/env python3
+"""M3: UniMate official motion features, one-sequence canonicalization, official
+normalization, and feature round-trip.
+
+Writes only under --exp. Does not modify UniMate / DancingBox sources or weights.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+ZONE = "Beijing time (Asia/Shanghai, UTC+8)"
+UNIMATE_ROOT_DEFAULT = "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate"
+
+
+def now_bj() -> str:
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S") + " " + ZONE
+
+
+def write_json(path: Path, obj: Any) -> None:
+    def _conv(o):
+        if isinstance(o, (np.integer,)):
+            return int(o)
+        if isinstance(o, (np.floating,)):
+            return float(o)
+        if isinstance(o, np.ndarray):
+            return o.tolist()
+        if isinstance(o, Path):
+            return str(o)
+        raise TypeError(type(o))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False, default=_conv) + "\n", encoding="utf-8")
+
+
+def add_unimate_path(unimate_pkg: Path) -> None:
+    """Put official UniMate package root on sys.path (read-only use)."""
+    p = str(unimate_pkg)
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+
+def bone_lengths(pos: np.ndarray, parents: np.ndarray) -> np.ndarray:
+    T, J, _ = pos.shape
+    out = np.full((T, J), np.nan)
+    for j, p in enumerate(parents):
+        if int(p) < 0:
+            continue
+        out[:, j] = np.linalg.norm(pos[:, j] - pos[:, int(p)], axis=1)
+    return out
+
+
+def main() -> int:
+    t0 = time.time()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--exp", required=True)
+    ap.add_argument("--unimate", default="/mnt/d/Projects/SSH/ican/unimate/UniMate_Local")
+    args = ap.parse_args()
+    exp = Path(args.exp).resolve()
+    uni = Path(args.unimate)
+    uni_pkg = uni / "UniMate"
+    add_unimate_path(uni_pkg)
+
+    # Official imports (read-only)
+    from Animation import Animation, positions_global
+    from Quaternions import Quaternions
+    from data_process.utils.skeleton import (
+        get_root_facing_quat, align_initial_facing,
+        align_root_xz_to_origin, align_root_to_ground, canonicalize_anim,
+    )
+    from unimate.utils.motion_utils import (
+        compute_rots_from_tpos, compute_unimate_motion_feats,
+        recover_unimate_joint_pos_from_ric, recover_unimate_joint_pos_from_rot,
+        recover_unimate_anim_from_rot, recover_unimate_root_quat_and_pos,
+        realign_unimate_clip,
+    )
+    from unimate.dataset.transforms import apply_normalization
+    from unimate.dataset.mixture.dataset import _validate_motion, STATS_FALLBACK
+
+    out_int = exp / "intermediate" / "m3"
+    out_vis = exp / "visualizations"
+    out_rep = exp / "reports"
+    out_log = exp / "logs"
+    for d in (out_int, out_vis, out_rep, out_log):
+        d.mkdir(parents=True, exist_ok=True)
+    logp = out_log / "m3_features.log"
+
+    def log(msg: str) -> None:
+        line = f"[{now_bj()}] {msg}"
+        print(line, flush=True)
+        with open(logp, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+
+    log("=== M3 start ===")
+    ik_path = exp / "intermediate" / "m2" / "ik_motion.npz"
+    ik = np.load(ik_path, allow_pickle=True)
+    pos_in = np.asarray(ik["global_positions"], dtype=np.float64)
+    local_in = np.asarray(ik["local_rotations"], dtype=np.float64)  # WXYZ, raw tpos space
+    parents = np.asarray(ik["parents"], dtype=int)
+    offsets = np.asarray(ik["offsets"], dtype=np.float64)
+    names = [str(x) for x in ik["joint_names"]]
+    tpos_lr = np.asarray(ik["tpos_local_rotations"], dtype=np.float64)
+    root_in = np.asarray(ik["root_positions"], dtype=np.float64) if "root_positions" in ik.files else pos_in[:, 0]
+    Tpose, J = pos_in.shape[0], pos_in.shape[1]
+    log(f"IK motion poses={Tpose} joints={J} expected features={Tpose-1}")
+    if Tpose != 371:
+        log(f"NOTE: pose count is {Tpose}, not the brief's expected 371 (measured from file)")
+
+    # cond for face joints and scale_factor (already baked into offsets; do not re-apply)
+    cond = np.load(uni / "assets/tohsaka_rin/tohsaka_rin/cond.npy", allow_pickle=True).item()
+    entry = cond["Art_TohsakaRin_00_simplified"]
+    face_idxs_raw = entry.get("face_joint_idxs")
+    # cond stores dict {'r_hip': 15, 'l_hip': 16, 'body_axis': False} — official
+    # get_root_facing_quat wants [r_hip, l_hip] or 4-tuple.
+    body_axis = False
+    if isinstance(face_idxs_raw, dict):
+        face_idxs = [int(face_idxs_raw["r_hip"]), int(face_idxs_raw["l_hip"])]
+        body_axis = bool(face_idxs_raw.get("body_axis", False))
+    else:
+        face_idxs = [int(x) for x in np.asarray(face_idxs_raw).tolist()]
+    log(f"face_joint_idxs={face_idxs} names={[names[i] for i in face_idxs]} body_axis={body_axis}")
+    log(f"cond.scale_factor={entry.get('scale_factor')} (offsets already in this units; canonicalize scale_factor=1.0)")
+
+    # Build official Animation from M2 local rots + offsets + root translation
+    anim_positions = np.repeat(offsets[None, :, :], Tpose, axis=0)
+    anim_positions[:, 0] = root_in
+    anim = Animation(
+        rotations=Quaternions(local_in),
+        positions=anim_positions,
+        offsets=offsets,
+        parents=parents,
+        orients=Quaternions.id(0),
+    )
+    # Sanity: FK matches stored global positions before canonicalize
+    fk_in = positions_global(anim)
+    fk_err = float(np.max(np.abs(fk_in - pos_in)))
+    log(f"FK(M2 locals, offsets) vs stored global_positions maxerr={fk_err:.3e}")
+
+    # ----- one-sequence canonicalization (official steps, once on all 371 frames) -----
+    # Use official helpers, but scale_factor=1.0: M2 already lives in cond offset /
+    # tpos units. Re-running diameter→2.0 or cond.scale_factor=0.956 again would
+    # change official bone lengths the model expects.
+    rotated = align_initial_facing(anim, face_idxs, body_axis=body_axis)
+    centered, root_pose_init_xz = align_root_xz_to_origin(rotated, root_pose_init_xz=None)
+    # skip scale (identity)
+    grounded, ground_height = align_root_to_ground(centered, ground_height=None)
+    # Also record what canonicalize_anim would have done if scale_factor=1.0
+    # (facing, xz, *1.0, ground) — should match grounded.
+    canon_official, xz2, gh2, sf2 = canonicalize_anim(
+        anim, face_idxs, body_axis=body_axis,
+        root_pose_init_xz=None, ground_height=None,
+        scale_method="diameter", scale_factor=1.0,
+    )
+    pos_c = positions_global(grounded)
+    pos_c2 = positions_global(canon_official)
+    log(f"canonicalize scale_factor passed=1.0 returned={sf2}")
+    log(f"root_pose_init_xz={np.asarray(root_pose_init_xz)} ground_height={ground_height}")
+    log(f"|manual official steps - canonicalize_anim(scale=1)| max={np.max(np.abs(pos_c-pos_c2)):.3e}")
+    # use canonicalize_anim result as the canonical sequence
+    anim_c = canon_official
+    pos_c = pos_c2
+    local_c = np.asarray(anim_c.rotations.qs, dtype=np.float64)  # WXYZ
+    offsets_c = np.asarray(anim_c.offsets, dtype=np.float64)
+    # offsets[0] may have been rotated by align_initial_facing; non-root offsets should match
+    off_nr = float(np.max(np.abs(offsets_c[1:] - offsets[1:])))
+    log(f"non-root offset change after canonicalize max={off_nr:.3e} (expect ~0 if scale=1)")
+    log(f"root offset {offsets_c[0]} was {offsets[0]}")
+    log(f"canon pos root t0={pos_c[0,0]} Ymin={pos_c[:,:,1].min():.6f} joint={names[int(np.argmin(pos_c[:,:,1].reshape(-1)) % J) if False else int(np.unravel_index(np.argmin(pos_c[:,:,1]), pos_c[:,:,1].shape)[1])]}")
+
+    # per-frame facing on the already-canonical sequence (official extract_clip_feats)
+    facing = get_root_facing_quat(pos_c, face_idxs, body_axis=body_axis)
+    facing_qs = np.asarray(facing.qs, dtype=np.float64)
+    # After align_initial_facing, frame 0 should face +Z ≈ identity facing quat
+    q0 = facing_qs[0]
+    # identity is [1,0,0,0] or [-1,0,0,0]
+    ident_dot = abs(float(q0[0]))  # |w| if almost identity
+    log(f"frame0 facing quat={q0} |w|={ident_dot:.6f} (identity => face +Z)")
+
+    # rebase local rotations vs T-pose (official dataset loader)
+    tpos_q = np.broadcast_to(tpos_lr[None], local_c.shape).copy()
+    rebased = compute_rots_from_tpos(Quaternions(tpos_q), Quaternions(local_c), parents)
+    feats = compute_unimate_motion_feats(pos_c, rebased, parents, facing)
+    feats = np.asarray(feats, dtype=np.float64)  # (T-1, J, 12)
+    log(f"features shape={feats.shape} (expect ({Tpose-1}, {J}, 12))")
+    if feats.shape != (Tpose - 1, J, 12):
+        log("ERROR: unexpected feature shape")
+
+    n_nan = int(np.isnan(feats).sum())
+    n_inf = int(np.isinf(feats).sum())
+    log(f"features nan={n_nan} inf={n_inf}")
+
+    # ----- official normalization -----
+    stats_path = uni_pkg / "outputs" / "unimate_uniml3d_f60_v3" / "dataset_stats.npy"
+    stats_all = np.load(stats_path, allow_pickle=True).item()
+    summary = json.loads((uni / "assets/tohsaka_rin/tohsaka_rin/summary.json").read_text(encoding="utf-8"))
+    requested_type = str(summary.get("stats_dataset") or summary.get("profile") or "general")
+    # Official resolve_stats_key logic (duplicated here without needing a Mixture instance)
+    if requested_type in stats_all:
+        stats_key = requested_type
+        resolve_why = "exact key"
+    elif STATS_FALLBACK.get(requested_type) in stats_all:
+        stats_key = STATS_FALLBACK[requested_type]
+        resolve_why = f"STATS_FALLBACK[{requested_type!r}]"
+    else:
+        entries = list(stats_all.values())
+        arrays = ("mean_root", "std_root", "mean_local", "std_local")
+        same = all(all(np.array_equal(e[k], entries[0][k]) for k in arrays) for e in entries)
+        if same:
+            stats_key = next(iter(stats_all))
+            resolve_why = "all dataset_stats keys are identical; using first"
+        else:
+            raise ValueError(f"No stats for {requested_type}; have {sorted(stats_all)}")
+    # Verify identity of the three official keys
+    keys_identical = all(
+        all(np.array_equal(stats_all[a][k], stats_all[b][k])
+            for k in ("mean_root", "std_root", "mean_local", "std_local"))
+        for a, b in (("truebones", "mixamo"), ("truebones", "objaverse"))
+    )
+    st = stats_all[stats_key]
+    mean = np.zeros((J, 12), dtype=np.float64)
+    std = np.zeros((J, 12), dtype=np.float64)
+    mean[0, :], std[0, :] = st["mean_root"], st["std_root"]
+    mean[1:, :], std[1:, :] = st["mean_local"], st["std_local"]
+    feats_norm = apply_normalization(feats, mean, std)
+    # invert check
+    feats_denorm = feats_norm * std[None, :, :] + mean[None, :, :]
+    denorm_err = float(np.max(np.abs(feats_denorm - feats)))
+    log(f"stats requested={requested_type} resolved={stats_key} ({resolve_why}) keys_identical={keys_identical}")
+    log(f"normalize invert maxerr={denorm_err:.3e}")
+    log(f"norm features nan={int(np.isnan(feats_norm).sum())} inf={int(np.isinf(feats_norm).sum())}")
+
+    np.save(out_int / "motion_features.npy", feats)
+    np.save(out_int / "motion_features_normalized.npy", feats_norm)
+    # also save canonical pose for later stages
+    np.savez_compressed(
+        out_int / "canonical_motion.npz",
+        global_positions=pos_c,
+        local_rotations=local_c,
+        parents=parents,
+        offsets=offsets_c,
+        offsets_original=offsets,
+        joint_names=np.array(names),
+        root_facing_quat=facing_qs,
+        tpos_local_rotations=tpos_lr,
+        root_pose_init_xz=np.asarray(root_pose_init_xz),
+        ground_height=np.array(ground_height, dtype=np.float64),
+        canonicalize_scale_factor=np.array(1.0),
+        quaternion_order=np.array("WXYZ"),
+        fps=np.array(30.0),
+        n_pose_frames=np.array(Tpose),
+        n_feature_frames=np.array(feats.shape[0]),
+        face_joint_idxs=np.array(face_idxs),
+        body_axis=np.array(body_axis),
+        stats_key=np.array(stats_key),
+        local_rotation_space=np.array("canonical_world_after_align_initial_facing_not_tpos_rebased"),
+        feature_local_rotation_space=np.array("tpos_rebased_via_compute_rots_from_tpos"),
+    )
+    np.savez_compressed(out_int / "normalization_arrays.npz", mean=mean, std=std)
+    log("saved motion_features.npy, motion_features_normalized.npy, canonical_motion.npz")
+
+    # ----- Feature Round-trip (official recover + official _validate_motion) -----
+    recovery_tol = 1e-4  # official default in _validate_motion
+    valid, reason = _validate_motion(
+        feats, parents=parents, offsets=offsets_c,
+        gt_global_positions=pos_c, recovery_tol=recovery_tol,
+    )
+    log(f"official _validate_motion valid={valid} reason={reason!r} tol={recovery_tol}")
+
+    rec_ric = recover_unimate_joint_pos_from_ric(feats)
+    rec_fk = recover_unimate_joint_pos_from_rot(feats, parents, offsets_c)
+    gt = pos_c[:-1]  # official: compare to all but last pose frame
+    err_ric = np.abs(rec_ric - gt)
+    err_fk = np.abs(rec_fk - gt)
+    err_ric_fk = np.abs(rec_ric - rec_fk)
+
+    def summarize_err(err, names, parents):
+        # err: (T, J, 3)
+        per_joint = np.linalg.norm(err, axis=-1)  # (T,J)
+        rows = []
+        for j, n in enumerate(names):
+            rows.append({
+                "joint": n, "index": int(j),
+                "mean": float(per_joint[:, j].mean()),
+                "max": float(per_joint[:, j].max()),
+            })
+        rows.sort(key=lambda r: r["max"], reverse=True)
+        return {
+            "max": float(per_joint.max()),
+            "mean": float(per_joint.mean()),
+            "median": float(np.median(per_joint)),
+            "max_component": float(err.max()),
+            "worst_joints": rows[:8],
+        }
+
+    ric_s = summarize_err(err_ric, names, parents)
+    fk_s = summarize_err(err_fk, names, parents)
+    both_s = summarize_err(err_ric_fk, names, parents)
+    log(f"RIC vs GT: max={ric_s['max']:.6g} mean={ric_s['mean']:.6g} worst={ric_s['worst_joints'][0]}")
+    log(f"FK  vs GT: max={fk_s['max']:.6g} mean={fk_s['mean']:.6g} worst={fk_s['worst_joints'][0]}")
+    log(f"RIC vs FK: max={both_s['max']:.6g} mean={both_s['mean']:.6g}")
+
+    # root trajectory
+    root_ric = rec_ric[:, 0]
+    root_fk = rec_fk[:, 0]
+    root_gt = gt[:, 0]
+    root_stats = {
+        "ric_vs_gt_max": float(np.linalg.norm(root_ric - root_gt, axis=-1).max()),
+        "fk_vs_gt_max": float(np.linalg.norm(root_fk - root_gt, axis=-1).max()),
+        "ric_vs_fk_max": float(np.linalg.norm(root_ric - root_fk, axis=-1).max()),
+    }
+    log(f"root traj {root_stats}")
+
+    # bone lengths
+    bl_gt = bone_lengths(gt, parents)
+    bl_ric = bone_lengths(rec_ric, parents)
+    bl_fk = bone_lengths(rec_fk, parents)
+    rest = np.array([np.nan if int(parents[j]) < 0 else float(np.linalg.norm(offsets_c[j])) for j in range(J)])
+    bl_stats = {
+        "gt_vs_rest_max": float(np.nanmax(np.abs(bl_gt - rest[None, :]))),
+        "ric_vs_rest_max": float(np.nanmax(np.abs(bl_ric - rest[None, :]))),
+        "fk_vs_rest_max": float(np.nanmax(np.abs(bl_fk - rest[None, :]))),
+        "ric_vs_gt_max": float(np.nanmax(np.abs(bl_ric - bl_gt))),
+        "fk_vs_gt_max": float(np.nanmax(np.abs(bl_fk - bl_gt))),
+    }
+    log(f"bone length {bl_stats}")
+
+    # facing on recovered positions vs canonical
+    face_gt = np.asarray(get_root_facing_quat(gt, face_idxs, body_axis=body_axis).qs)
+    face_ric = np.asarray(get_root_facing_quat(rec_ric, face_idxs, body_axis=body_axis).qs)
+    face_fk = np.asarray(get_root_facing_quat(rec_fk, face_idxs, body_axis=body_axis).qs)
+
+    def quat_ang(a, b):
+        d = np.abs(np.clip(np.sum(a * b, axis=-1), -1.0, 1.0))
+        return 2.0 * np.degrees(np.arccos(d))
+
+    face_stats = {
+        "ric_vs_gt_max_deg": float(quat_ang(face_ric, face_gt).max()),
+        "fk_vs_gt_max_deg": float(quat_ang(face_fk, face_gt).max()),
+        "ric_vs_gt_mean_deg": float(quat_ang(face_ric, face_gt).mean()),
+        "fk_vs_gt_mean_deg": float(quat_ang(face_fk, face_gt).mean()),
+        "frame0_facing_w": float(facing_qs[0, 0]),
+    }
+    log(f"facing {face_stats}")
+
+    # recovered root facing from feature channels (official recover)
+    r_rot_quat, r_pos = recover_unimate_root_quat_and_pos(feats[:, 0, :])
+    r_rot_qs = np.asarray(r_rot_quat.qs, dtype=np.float64)
+    # compare to facing[:-1] (features correspond to pose frames 0..T-2)
+    face_feat_stats = {
+        "decoded_root_facing_vs_get_root_facing_max_deg": float(quat_ang(r_rot_qs, facing_qs[:-1]).max()),
+        "decoded_root_pos_vs_gt_max": float(np.linalg.norm(np.asarray(r_pos) - root_gt, axis=-1).max()),
+    }
+    log(f"decoded root from features {face_feat_stats}")
+
+    # rotation: recovered Animation locals vs rebased (after official HML path)
+    try:
+        rec_anim = recover_unimate_anim_from_rot(feats, parents, offsets_c)
+        rec_loc = np.asarray(rec_anim.rotations.qs)
+        reb_qs = np.asarray(rebased.qs)[:-1]  # (T-1, J, 4)
+        # recovered are BVH-ordered; may not equal rebased if HML reorder is involved
+        rot_ang = quat_ang(rec_loc, reb_qs)
+        rot_stats = {
+            "recovered_anim_vs_rebased_pose_frames_max_deg": float(np.nanmax(rot_ang)),
+            "mean_deg": float(np.nanmean(rot_ang)),
+            "note": "recover_unimate_anim_from_rot returns BVH-ordered locals after official HML inverse; compare with caution vs tpos-rebased input.",
+        }
+    except Exception as e:
+        rot_stats = {"error": repr(e)}
+        rec_loc = None
+        rot_ang = None
+    log(f"rotation recovery {rot_stats}")
+
+    # official gate
+    ric_ok = ric_s["max"] <= recovery_tol or ric_s["max_component"] <= recovery_tol
+    # official uses component-wise abs max, not Euclidean
+    ric_comp = float(err_ric.max())
+    fk_comp = float(err_fk.max())
+    official_ok = bool(valid) and (ric_comp <= recovery_tol) and (fk_comp <= recovery_tol)
+    shape_ok = feats.shape == (Tpose - 1, J, 12)
+    finite_ok = n_nan == 0 and n_inf == 0
+    denorm_ok = denorm_err < 1e-10
+    bl_ok = bl_stats["fk_vs_rest_max"] < 1e-5 or bl_stats["fk_vs_gt_max"] < 1e-4
+
+    if official_ok and shape_ok and finite_ok:
+        status = "PASS"
+    else:
+        status = "FAIL"
+    # residuals that don't fail official gate still get recorded; do not upgrade FAIL
+
+    feature_statistics = {
+        "n_pose_frames": int(Tpose),
+        "n_feature_frames": int(feats.shape[0]),
+        "n_joints": int(J),
+        "feature_shape": list(feats.shape),
+        "normalized_shape": list(feats_norm.shape),
+        "quaternion_order": "WXYZ",
+        "stats_path": str(stats_path),
+        "stats_requested": requested_type,
+        "stats_key_resolved": stats_key,
+        "stats_resolve_why": resolve_why,
+        "stats_keys_identical": bool(keys_identical),
+        "mean_shape": list(mean.shape),
+        "std_shape": list(std.shape),
+        "normalization": "(motion - mean) / std via official apply_normalization; root uses mean_root/std_root, other joints mean_local/std_local",
+        "denormalize_invert_maxerr": denorm_err,
+        "canonicalize": {
+            "steps": "align_initial_facing -> align_root_xz_to_origin -> scale_factor=1.0 -> align_root_to_ground, once on all pose frames",
+            "face_joint_idxs": face_idxs,
+            "face_joint_names": [names[i] for i in face_idxs],
+            "body_axis": body_axis,
+            "root_pose_init_xz": np.asarray(root_pose_init_xz).tolist() if root_pose_init_xz is not None else None,
+            "ground_height": float(np.asarray(ground_height).reshape(-1)[0]) if ground_height is not None else None,
+            "scale_factor_applied": 1.0,
+            "cond_scale_factor_not_reapplied": entry.get("scale_factor"),
+            "reason_scale_1": "IK already uses official cond offsets / tpos units. Re-fitting diameter or re-applying 0.956 would change bone lengths.",
+        },
+        "roundtrip": {
+            "official_validate_motion": {"valid": bool(valid), "reason": reason, "recovery_tol": recovery_tol},
+            "ric_vs_gt": ric_s,
+            "fk_vs_gt": fk_s,
+            "ric_vs_fk": both_s,
+            "ric_component_abs_max": ric_comp,
+            "fk_component_abs_max": fk_comp,
+            "root": root_stats,
+            "bone_lengths": bl_stats,
+            "facing": face_stats,
+            "decoded_root_from_features": face_feat_stats,
+            "rotations": rot_stats,
+        },
+        "m2_residuals_carried": {
+            "wrist_is_estimated_proxy": True,
+            "elbow_is_ik_inferred": True,
+            "scale_s": 0.496558285189238,
+            "clamped_frames": 82,
+            "attempt1_and_attempt2_archived": True,
+        },
+        "status": status,
+        "time": now_bj(),
+    }
+    write_json(out_int / "feature_statistics.json", feature_statistics)
+    write_json(out_log / "m3_status.json", {
+        "stage": "M3",
+        "status": status,
+        "time": now_bj(),
+        "official_validate_motion": bool(valid),
+        "reason": reason,
+        "ric_component_abs_max": ric_comp,
+        "fk_component_abs_max": fk_comp,
+        "recovery_tol": recovery_tol,
+        "feature_shape": list(feats.shape),
+        "stats_key": stats_key,
+        "enter_gpu_allowed": bool(status == "PASS"),
+    })
+
+    return finish_m3(dict(
+        t0=t0, exp=exp, log=log, out_int=out_int, out_vis=out_vis, out_rep=out_rep, out_log=out_log,
+        status=status, valid=valid, reason=reason, recovery_tol=recovery_tol,
+        feats=feats, feats_norm=feats_norm, pos_c=pos_c, rec_ric=rec_ric, rec_fk=rec_fk,
+        names=names, parents=parents, Tpose=Tpose, J=J,
+        ric_s=ric_s, fk_s=fk_s, both_s=both_s, ric_comp=ric_comp, fk_comp=fk_comp,
+        root_stats=root_stats, bl_stats=bl_stats, face_stats=face_stats,
+        face_feat_stats=face_feat_stats, rot_stats=rot_stats,
+        feature_statistics=feature_statistics, denorm_err=denorm_err,
+        fk_in_err=fk_err, ident_dot=ident_dot, stats_key=stats_key,
+        requested_type=requested_type, resolve_why=resolve_why,
+        offsets_c=offsets_c,
+    ))
+
+
+def finish_m3(g: dict) -> int:
+    log = g["log"]
+    out_vis, out_rep, out_int, out_log = g["out_vis"], g["out_rep"], g["out_int"], g["out_log"]
+    names, pos_c, rec_ric, rec_fk = g["names"], g["pos_c"], g["rec_ric"], g["rec_fk"]
+    Tpose, J = g["Tpose"], g["J"]
+    gt = pos_c[:-1]
+    i_wr = names.index("Wrist_L") if "Wrist_L" in names else J - 1
+    i_root = 0
+
+    # plots: root and wrist XY / Y time, error curves
+    fig, axes = plt.subplots(2, 2, figsize=(11, 8))
+    for ax, j, title in [(axes[0,0], i_root, "Root X-Z"), (axes[0,1], i_wr, "Wrist_L X-Z")]:
+        ax.plot(gt[:, j, 0], gt[:, j, 2], color="k", lw=1.5, label="canonical GT")
+        ax.plot(rec_ric[:, j, 0], rec_ric[:, j, 2], color="#1f77b4", ls="--", label="RIC recover")
+        ax.plot(rec_fk[:, j, 0], rec_fk[:, j, 2], color="#d62728", ls=":", label="FK recover")
+        ax.set_aspect("equal", adjustable="datalim")
+        ax.set_xlabel("X"); ax.set_ylabel("Z"); ax.set_title(title)
+        ax.legend(fontsize=7); ax.grid(True, alpha=0.3)
+    for ax, j, title in [(axes[1,0], i_root, "Root Y"), (axes[1,1], i_wr, "Wrist_L Y")]:
+        ax.plot(gt[:, j, 1], color="k", label="canonical GT")
+        ax.plot(rec_ric[:, j, 1], color="#1f77b4", ls="--", label="RIC")
+        ax.plot(rec_fk[:, j, 1], color="#d62728", ls=":", label="FK")
+        ax.set_xlabel("feature frame"); ax.set_ylabel("Y"); ax.set_title(title)
+        ax.legend(fontsize=7); ax.grid(True, alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(out_vis / "m3_roundtrip_trajectories.png", dpi=140)
+    plt.close(fig)
+
+    ric_e = np.linalg.norm(rec_ric - gt, axis=-1)
+    fk_e = np.linalg.norm(rec_fk - gt, axis=-1)
+    fig, ax = plt.subplots(figsize=(12, 4))
+    ax.plot(ric_e.max(axis=1), label="RIC max-joint err")
+    ax.plot(fk_e.max(axis=1), label="FK max-joint err")
+    ax.axhline(g["recovery_tol"], color="r", ls="--", alpha=0.6, label=f"official tol {g['recovery_tol']}")
+    ax.set_xlabel("feature frame"); ax.set_ylabel("meters in skeleton units (Euclidean)")
+    ax.set_title("Round-trip position error vs official GT (canonical poses 0..T-2)")
+    ax.legend(fontsize=8); ax.grid(True, alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(out_vis / "m3_roundtrip_error.png", dpi=140)
+    plt.close(fig)
+
+    # per-joint max bar
+    fig, ax = plt.subplots(figsize=(12, 4))
+    xs = np.arange(J)
+    ax.bar(xs - 0.2, ric_e.max(0), width=0.4, label="RIC max")
+    ax.bar(xs + 0.2, fk_e.max(0), width=0.4, label="FK max")
+    ax.set_xticks(xs)
+    ax.set_xticklabels(names, rotation=90, fontsize=7)
+    ax.set_ylabel("max Euclidean err")
+    ax.set_title("Per-joint round-trip max error")
+    ax.legend(fontsize=8); ax.grid(True, axis="y", alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(out_vis / "m3_roundtrip_per_joint.png", dpi=140)
+    plt.close(fig)
+
+    elapsed = time.time() - g["t0"]
+    official_ok = g["status"] == "PASS"
+    lines = []
+    def add(s=""):
+        lines.append(s)
+    add("# M3 REPORT — UniMate Motion Feature Adapter 与 Feature Round-trip")
+    add()
+    add(f"- 生成时间：{now_bj()}")
+    add(f"- 实验目录：`{g['exp']}`")
+    add(f"- 本阶段耗时：{elapsed:.1f} s")
+    add("- 原始 DancingBox / UniMate 工作区、权重与已有实验结果未被修改。只读官方函数与 `dataset_stats.npy` / `cond.npy`。")
+    add("- M0–M2 未重跑。M2 残留（腕为估计代理、肘为 IK 推断、s=0.496558 为估计、82/371 帧轻微夹紧、前两轮失败已归档）在特征中仍然存在，不得当作已消失。")
+    add()
+    add("## 1. 验收 / 门控")
+    add()
+    add("| 条款 | 结论 | 说明 |")
+    add("|---|---|---|")
+    add(f"| 特征形状 (370, 22, 12) 以实测为准 | {'是' if g['feats'].shape==(g['Tpose']-1,g['J'],12) else '否'} | 实测 {g['feats'].shape}；位姿帧 {g['Tpose']}，特征帧 = 位姿−1 |")
+    add(f"| 官方 `_validate_motion`（RIC 与 FK 恢复，tol={g['recovery_tol']}） | {'通过' if g['valid'] else '未通过'} | {g['reason'] or 'ok'} |")
+    add(f"| RIC 分量绝对最大误差 | {g['ric_comp']:.6g} | 官方比较的是逐分量 abs，不是欧氏距离 |")
+    add(f"| FK  分量绝对最大误差 | {g['fk_comp']:.6g} | 同上 |")
+    add(f"| 归一化可逆 | {g['denorm_err']:.3e} | 官方 `apply_normalization` 的代数逆 |")
+    add(f"| **阶段状态 / 是否允许进入 GPU** | **{g['status']}** / {'允许' if official_ok else '禁止'} | M3 不通过则禁止 GPU 推理与 32 次运行 |")
+    add()
+    add("## 2. 特征提取（官方实现，未自写特征定义）")
+    add()
+    add("流程与训练数据加载器一致：")
+    add()
+    add("1. 由 M2 的局部旋转（WXYZ，T-pose 空间）和官方 `offsets` 构造 `Animation`，FK 与存盘全局坐标对齐。")
+    add("2. **全序列一次** canonicalization（官方 `canonicalize_anim`，见第 3 节）。")
+    add("3. `get_root_facing_quat`（官方 `data_process.utils.skeleton`）在已对齐序列上按帧计算，face pair 为官方 cond 的 Shoulder_R / Shoulder_L。")
+    add("4. `compute_rots_from_tpos` 把局部旋转变到 T-pose 相对表示。")
+    add("5. `compute_unimate_motion_feats` 得到每关节 12D：RIFKE(3) + 6D rot(6) + local vel(3)，形状 (T−1, J, 12)。")
+    add()
+    add("不能把 371 个位姿帧和 370 个特征帧当成同一长度。")
+    add()
+    add("## 3. 全序列 Canonicalization")
+    add()
+    add("只做一次，不对每个 60 帧窗口重定 Facing 或 Root Origin。官方步骤：`align_initial_facing` → `align_root_xz_to_origin` → 缩放 → `align_root_to_ground`。")
+    add()
+    add("- **Facing +Z**：用官方 face pair（角色坐标系，不是画面左右）把第 0 帧朝向旋到 +Z，并将该旋转应用到整段根节点。")
+    add("- **Root XZ**：用官方函数把整段相对这一次算出的初始 XZ 原点平移，不按窗口重新累计。")
+    add("- **Scale：传入 scale_factor=1.0**。M2 已使用官方 cond 的 `offsets` / T-pose 单位。若再按直径缩放到 2.0，或再次乘上 cond 里已经用过的 0.956，会改变模型期望的骨长。这一点已写入 `feature_statistics.json`。")
+    add("- **Ground**：官方 `align_root_to_ground` 对整段做一次。")
+    add("- 每帧的 `root_facing_quat` 是特征表示所需，不是“每个窗口重新定义面向”。")
+    add()
+    add("```json")
+    add(json.dumps(g["feature_statistics"]["canonicalize"], indent=2, ensure_ascii=False))
+    add("```")
+    add()
+    add("## 4. 归一化（官方 Mean / Std）")
+    add()
+    add(f"- 文件：`outputs/unimate_uniml3d_f60_v3/dataset_stats.npy`")
+    add(f"- 资产 `stats_dataset`/`profile` 请求值：`{g['requested_type']}`")
+    add(f"- 解析键：`{g['stats_key']}`（{g['resolve_why']}）。官方 `STATS_FALLBACK['general']='objaverse'`。实测 truebones / mixamo / objaverse 四组数组完全相同。")
+    add("- 根关节用 `mean_root`/`std_root`，其余关节用 `mean_local`/`std_local`，经官方 `apply_normalization`：`(x-mean)/std`。")
+    add("- **禁止**用当前 370 帧重算统计量。未重算。")
+    add(f"- 反归一化最大误差：{g['denorm_err']:.3e}")
+    add()
+    add("## 5. Feature Round-trip")
+    add()
+    add("```text")
+    add("IK Motion (canonical 371 poses)")
+    add("    → official feature extraction (370 x 22 x 12)")
+    add("    → recover_unimate_joint_pos_from_ric")
+    add("    → recover_unimate_joint_pos_from_rot / recover_unimate_anim_from_rot")
+    add("    → compare to canonical poses 0..369")
+    add("```")
+    add()
+    add("最后一帧位姿不进入特征（速度通道需要下一帧），与官方加载器一致。")
+    add()
+    add("位置（欧氏，skeleton units）与官方逐分量 abs 最大值：")
+    add()
+    add("```json")
+    add(json.dumps({
+        "official_validate": {"valid": g["valid"], "reason": g["reason"], "tol": g["recovery_tol"]},
+        "ric_vs_gt": g["ric_s"],
+        "fk_vs_gt": g["fk_s"],
+        "ric_vs_fk": g["both_s"],
+        "component_abs_max": {"ric": g["ric_comp"], "fk": g["fk_comp"]},
+        "root": g["root_stats"],
+        "bone_lengths": g["bl_stats"],
+        "facing_deg": g["face_stats"],
+        "decoded_root_from_features": g["face_feat_stats"],
+        "rotations": g["rot_stats"],
+    }, indent=2, ensure_ascii=False))
+    add("```")
+    add()
+    add("## 6. 产物")
+    add()
+    add("- `intermediate/m3/motion_features.npy`")
+    add("- `intermediate/m3/motion_features_normalized.npy`")
+    add("- `intermediate/m3/feature_statistics.json`")
+    add("- `intermediate/m3/canonical_motion.npz`、`normalization_arrays.npz`")
+    add("- `visualizations/m3_roundtrip_trajectories.png`、`m3_roundtrip_error.png`、`m3_roundtrip_per_joint.png`")
+    add("- `reports/M3_REPORT.md`（本文件）")
+    add("- `logs/m3_features.log`、`logs/m3_status.json`")
+    add()
+    add("## 7. 事实 / 估计 / 未声称")
+    add()
+    add("- **事实**：特征形状、官方校验函数返回值、恢复误差、所用 stats 键、源工作区未改。")
+    add("- **随 M2 带入的估计**：腕代理、肘 IK、相似变换尺度、82 帧夹紧。特征忠实反映这些输入，不是新的观测。")
+    add("- **未声称**：端到端成功；公制标定；若本门控失败仍可进入 GPU。")
+    add()
+    add(f"## 8. 阶段状态：{g['status']}")
+    add()
+    if g["status"] != "PASS":
+        add("**门控：Feature Round-trip 未通过，禁止进入 GPU 推理，不得开始 32 次推理。**")
+    add()
+    (out_rep / "M3_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    log(f"wrote {out_rep / 'M3_REPORT.md'}")
+    log(f"=== M3 done status={g['status']} elapsed={elapsed:.1f}s ===")
+    return 0 if g["status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+exec
+/bin/bash -lc "U=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+rg -n 'def |offsets|compute_rots_from_tpos' \""'$U/unimate/utils/motion_utils.py"
+rg -n '"'offsets|extract_clip_feats|_validate_motion|compute_rots_from_tpos' \""'$U/unimate/dataset/mixture/dataset.py" "$U/data_process/utils/motion_features.py"
+rg -n '"'0.0514|0.496558|82/371' reports
+ls -a" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 71ms:
+4:are T-pose-relative (see :func:`compute_rots_from_tpos`) and HML-reordered
+36:def compute_rots_from_tpos(
+76:def compute_cont6d_params(global_positions, local_rotations, parents,
+116:def compute_rifke(global_positions, root_facing_quat):
+136:def compute_local_velocity(global_positions, root_facing_quat):
+154:def compute_unimate_motion_feats(
+186:def realign_unimate_clip(clip_feats, parents):
+212:def rotate_unimate_facing(clip_feats, parents, q):
+251:def hml_rotations_to_bvh_quaternions(motion_rot6d_hml, parents):
+288:def fk_global_positions(rotations_bvh, parents, offsets, root_positions):
+298:        offsets: (J, 3) rest-pose bone offsets.
+307:    anim_positions = offsets[None].repeat(T, axis=0)  # (T, J, 3)
+312:        offsets=offsets,
+323:def recover_unimate_root_quat_and_pos(data):
+348:def recover_unimate_joint_pos_from_ric(data):
+372:def recover_unimate_joint_pos_from_rot(data, parents, offsets):
+381:        offsets: Rest-pose bone offsets (J, 3).
+388:    return fk_global_positions(bvh_rots, parents, offsets, r_pos)
+391:def recover_unimate_anim_from_rot(data, parents, offsets):
+402:        offsets: Rest-pose bone offsets (J, 3).
+411:    anim_positions = offsets[None].repeat(nframes, axis=0)  # (T, J, 3)
+418:        offsets=offsets,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:5:                                      scale + rest offsets.
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:11:    4. ``extract_clip_feats`` + ``save_clip``
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:39:    offsets_from_positions
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:246:        offsets=rest_local_pos,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:285:        offsets=tpos_data['rest_local_pos'],
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:342:    ``scale_factor``, ``ground_height`` (and ``offsets``) are threaded
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:350:            (all-zero bone offsets), which would make diameter scaling divide
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:354:        Tuple of (tpos_anim, offsets, scale_factor, ground_height,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:374:    offsets = np.array(tpos_anim.offsets).copy()  # (J, 3)
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:376:    return (tpos_anim, offsets, scale_factor, ground_height,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:381:def build_topology_cond(object_type, parents, offsets, names, clean_joint_names,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:407:    tpos_offsets = offsets_from_positions(tpos_global_pos, parents_arr)
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:412:        'offsets': offsets,                           # (J, 3)
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:413:        'tpos_offsets': tpos_offsets,                 # (J, 3)
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:473:def extract_clip_feats(motion_anim, clip_start, clip_end,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:691:             clip_root_facing_quat) = extract_clip_feats(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:822:        (tpos_anim, offsets, scale_factor, tpos_ground_height,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:857:        object_type, parents, offsets, names, clean_names_bfs,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:36:    compute_rots_from_tpos,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:45:from Animation import offsets_from_positions
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:113:def _validate_motion(motion_data, parents=None, offsets=None,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:137:            recover_unimate_joint_pos_from_rot(motion_data, parents, offsets) - gt
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:146:        fk_pos = recover_unimate_joint_pos_from_rot(motion_data, parents, offsets)
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:616:        offsets = offsets_from_positions(condition['tpos'], condition['parents'])  # (J, 3)
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:622:            'offsets': offsets,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:639:        offsets = meta['offsets']
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:657:        rebased = compute_rots_from_tpos(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:664:        valid, reason = _validate_motion(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:667:            offsets=offsets,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:676:            'offsets': offsets,                                  # (J, 3)
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:837:        rebased = compute_rots_from_tpos(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:841:        valid, reason = _validate_motion(motion_feats, parents=parents,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:842:                                         offsets=meta['offsets'],
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:847:        entry = {'motion': motion_feats, 'offsets': meta['offsets'],
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:1063:            valid, reason = _validate_motion(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:1066:                offsets=aug['offsets'],
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:1116:            'offsets': aug['offsets'],
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:1163:            'offsets':           data['offsets'].copy(),
+reports/IK_REPORT.md:64:修订后采用 **s = 0.496558**（来源：s_skel_arm_over_bbox_long_extent_and_t0_midarm_model），平移 tvec 使初始躯干中心对准 T-pose 中躯干中点。第二轮曾把腕设为 2C-S（中点模型），因 t0 的 |C-S| 已大于半臂长，357/371 帧仍然不可达，该次保留在 attempt2。第三轮改用 Clean 臂中心作为粗糙的腕/远端代理（估计，不是关节观测）。高抬或残差跳变仍可能超出 Lu+Lf，夹紧帧会计数，不丢弃。备选候选全部写入 skeleton_mapping.json。
+reports/IK_REPORT.md:70:  "s_skel_arm_over_bbox_long_extent": 0.496558285189238,
+reports/IK_REPORT.md:87:  "s_used": 0.496558285189238,
+reports/IK_REPORT.md:108:- 不可达帧：82/371，最大 reach error 0.0514。
+reports/M3_REPORT.md:7:- M0–M2 未重跑。M2 残留（腕为估计代理、肘为 IK 推断、s=0.496558 为估计、82/371 帧轻微夹紧、前两轮失败已归档）在特征中仍然存在，不得当作已消失。
+reports/bbox_audit.csv:135:66,132,132,4.4,1,2,1,-0.058170757180165907,0.05406034515271324,0.5205344621783798,0.8059940388409759,0.28277310523855764,0.1031814536273047,0.051451451970648814,0.6438174028532879,0.45234658485767293,0.41875487600690725,-0.45334983486407826,0.1764116883277893,-0.1875307410955429,0.21907806396484375,0.1855795847093556,-0.05866121519013771,0.27641117979670843,73,0.3150684931506849
+reports/bbox_audit.csv:368:183,366,366,12.2,0,1,1,0.26626829269106483,-0.06480083117469054,0.09384102282670584,0.31781735172014913,0.16159886614397007,0.09485144284519018,0.0012865554308301125,0.3975544417094185,0.6172616621724106,-0.5853771182913277,-0.3439071614116321,0.24419629573822021,-0.11085908114910126,0.0514933317899704,0.2505301446998217,-0.05922821061065559,0.09110321404247797,189,1.0
+.
+..
+.agents
+.aws
+.codex
+.git
+configs
+intermediate
+logs
+outputs
+references
+reports
+scripts
+visualizations
+
+exec
+/bin/bash -lc 'U=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+cat "$U/unimate/utils/motion_utils.py"
+sed -n '"'113,157p;602,680p' \""'$U/unimate/dataset/mixture/dataset.py"
+sed -n '"'381,423p;473,523p' \""'$U/data_process/utils/motion_features.py"
+rg -n '"'def .*|body_axis' \""'$U/data_process/utils/skeleton.py"
+rg --files --hidden -g AGENTS.md -g '"'"'!outputs/**'"'
+ls intermediate/m2
+rg -n 'tpos_local_rotations|reach_error|clamped' scripts/*ik*" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 188ms:
+"""Construction and recovery of the UniMate (12-dim) motion representation.
+
+Per joint: ``RIFKE_pos(3) | rotation_6d(6) | local_velocity(3)``. Rotations
+are T-pose-relative (see :func:`compute_rots_from_tpos`) and HML-reordered
+(see :func:`compute_cont6d_params`). The root slot uses a special encoding:
+position is ``[0, Y_height, 0]``, the 6D channels store the facing-direction
+quaternion, and velocity is ``[XZ_vel_x, Y_vel, XZ_vel_z]`` (the XZ
+trajectory is recovered via cumulative integration).
+"""
+
+import numpy as np
+
+from Quaternions import Quaternions
+
+from unimate.utils.rotation_conversions import matrix_to_quaternion_np, rotation_6d_to_matrix_np
+
+
+# ===========================================================================
+# UniMate 12-dim
+# ===========================================================================
+#
+# Layout: ``[RIFKE_pos(3) | rot6d(6) | local_velocity(3)]`` per joint.
+# Root is special (see ``compute_cont6d_params`` / ``compute_rifke``):
+#   pos = ``[0, Y_height, 0]``,  rot6d = facing quat,
+#   vel = ``[XZ_vel_x, Y_vel, XZ_vel_z]``.
+#
+# Sections below:
+#   1. Forward feature construction
+#   2. Clip alignment
+#   3. HML ↔ BVH and Animation FK helpers (shared by recovery / augmentation)
+#   4. Recovery from motion features
+# ---------------------------------------------------------------------------
+# 1. Forward feature construction
+# ---------------------------------------------------------------------------
+
+def compute_rots_from_tpos(
+    tpos_quats: Quaternions,
+    anim_quats: Quaternions,
+    parents: np.ndarray,
+) -> Quaternions:
+    """Re-express animation rotations relative to a canonical T-pose.
+
+    For every joint, the transformed rotation represents the delta from the
+    T-pose orientation, conjugated into the parent's cumulative T-pose frame.
+    This makes rotations skeleton-agnostic (invariant to rest-pose choice).
+
+    Exported clip NPZs store raw BVH local rotations (see
+    ``data_process/utils/motion_features.py::save_clip``); the dataset loader
+    applies this rebase before feature extraction so the model always sees
+    T-pose-relative rotations.
+
+    Args:
+        tpos_quats: T-pose rotations (F, J) as a Quaternions array.
+        anim_quats: Animation rotations (F, J) as a Quaternions array.
+        parents: Parent indices (J,).
+
+    Returns:
+        New (F, J) Quaternions expressed relative to *tpos_quats*.
+    """
+    new_rots = anim_quats.copy()
+    # Root: cancel the T-pose root orientation from the animation root.
+    new_rots[:, 0] = new_rots[:, 0] * -tpos_quats[:, 0]
+
+    # Non-root joints: propagate cumulative T-pose rotations down the chain
+    # and re-express each joint rotation in the parent's cumulative frame.
+    cum_rots = tpos_quats.copy()
+    for j, p in enumerate(parents[1:], start=1):
+        cum_rots[:, j] = cum_rots[:, p] * tpos_quats[:, j]
+        new_rots[:, j] = (
+            cum_rots[:, p] * anim_quats[:, j] * -tpos_quats[:, j] * -cum_rots[:, p]
+        )
+
+    return new_rots
+
+
+def compute_cont6d_params(global_positions, local_rotations, parents,
+                          root_facing_quat):
+    """Extract continuous 6D rotation parameters with HML joint reordering.
+
+    BVH convention stores parent-to-child rotation at the parent joint.
+    HML reordering shifts each child's rotation to the child index, so
+    joint j stores the rotation that was at its parent. The root stores
+    the facing-direction quaternion in 6D form instead.
+
+    Also computes root linear velocity (in facing frame) and root angular
+    velocity as quaternion differences.
+
+    Args:
+        global_positions: Global joint positions (T, J, 3).
+        local_rotations: Parent-relative joint rotations (T, J) as Quaternions.
+        parents: Parent joint indices (J,).
+        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+
+    Returns:
+        Tuple of (cont_6d_reordered (T, J, 6), r_velocity (T-1, 4),
+        velocity (T-1, 3)).
+    """
+    cont_6d_params = local_rotations.copy().rotation_matrix(cont6d=True)  # (T, J, 6)
+
+    # Reorder: each joint stores its own rotation (parent -> self)
+    cont_6d_params_reordered = np.zeros_like(cont_6d_params)
+    for j, p in enumerate(parents[1:], 1):
+        cont_6d_params_reordered[:, j] = cont_6d_params[:, p]
+    cont_6d_params_reordered[:, 0] = root_facing_quat.copy().rotation_matrix(cont6d=True)
+
+    # Root linear velocity (T-1, 3)
+    velocity = (global_positions[1:, 0] - global_positions[:-1, 0]).copy()
+    velocity = root_facing_quat[1:] * velocity  # rotate into root-facing frame
+
+    # Root angular velocity (T-1, 4)
+    r_velocity = root_facing_quat[1:] * -root_facing_quat[:-1]
+
+    return cont_6d_params_reordered, r_velocity, velocity
+
+
+def compute_rifke(global_positions, root_facing_quat):
+    """Compute Root-Invariant Forward Kinematics (RIFKE) positions.
+
+    Subtracts root XZ from all joints (making root XZ always zero), then
+    rotates into the root-facing frame. Y (height) is kept as absolute value.
+
+    Args:
+        global_positions: Global joint positions (T, J, 3).
+        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+
+    Returns:
+        RIFKE positions (T, J, 3).
+    """
+    positions = global_positions.copy()
+    positions[..., 0] -= positions[:, 0:1, 0]
+    positions[..., 2] -= positions[:, 0:1, 2]
+    positions = np.repeat(root_facing_quat[:, None], positions.shape[1], axis=1) * positions
+    return positions
+
+
+def compute_local_velocity(global_positions, root_facing_quat):
+    """Compute per-joint local velocity in the root-facing frame.
+
+    For each frame, the global position difference is rotated into the
+    root coordinate system of the *destination* frame.
+
+    Args:
+        global_positions: Global joint positions (T, J, 3).
+        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+
+    Returns:
+        Local velocity (T-1, J, 3).
+    """
+    velocity = global_positions[1:] - global_positions[:-1]
+    velocity = np.repeat(root_facing_quat[1:, None], velocity.shape[1], axis=1) * velocity
+    return velocity
+
+
+def compute_unimate_motion_feats(
+    global_positions: np.ndarray,
+    local_rotations: Quaternions,
+    parents: np.ndarray,
+    root_facing_quat: Quaternions,
+):
+    """Extract 12-dim UniMate motion features.
+
+    Per joint: RIFKE_pos(3) | rotation_6d(6) | local_velocity(3).
+
+    Args:
+        global_positions: Global joint positions (T, J, 3).
+        local_rotations: Parent-relative joint rotations (T, J) as Quaternions.
+        parents: Parent joint indices (J,).
+        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+
+    Returns:
+        Motion features (F-1, J, 12).
+    """
+    cont_6d_params, _, _ = compute_cont6d_params(
+        global_positions, local_rotations, parents, root_facing_quat)
+
+    positions = compute_rifke(global_positions, root_facing_quat)  # (T, J, 3)
+    local_vel = compute_local_velocity(global_positions, root_facing_quat)  # (T-1, J, 3)
+
+    return np.concatenate([positions[:-1], cont_6d_params[:-1], local_vel], axis=-1)  # (T-1, J, 12)
+
+
+# ---------------------------------------------------------------------------
+# 2. Clip alignment
+# ---------------------------------------------------------------------------
+
+def realign_unimate_clip(clip_feats, parents):
+    """Re-align a clip so the root facing at frame 0 is identity (faces Z+).
+
+    The root facing quaternion (joint 0, channels 3:9) is the rotation that
+    maps the current facing direction to Z+, not the facing direction itself.
+    To make frame 0 identity, we right-multiply by the inverse of the
+    first-frame facing quat: ``q_t * q_0^{-1}``.
+
+    Direct children of the root store the root's local rotation (HML
+    reordering). These need the facing rotation applied: ``q_0 * q_child``.
+
+    RIFKE positions and velocities are per-frame root-relative and invariant
+    to global Y rotation, so only the 6D rotation channels need adjustment.
+
+    Args:
+        clip_feats: Clip motion features (T, J, 12).
+        parents: Parent index list (J,).
+
+    Returns:
+        Re-aligned clip features (T, J, 12).
+    """
+    q0 = Quaternions(matrix_to_quaternion_np(
+        rotation_6d_to_matrix_np(clip_feats[0, 0, 3:9][None])))[0]
+    return rotate_unimate_facing(clip_feats, parents, q0)
+
+
+def rotate_unimate_facing(clip_feats, parents, q):
+    """Re-express a clip in a world frame rotated by the facing quaternion ``q``.
+
+    Root facing (joint 0) becomes ``q_t * q^{-1}`` and the slots of the
+    root's direct children (which hold the root's world rotation, HML
+    reordering) become ``q * q_child``. RIFKE positions and local velocities
+    are expressed in the per-frame facing frame and do not change.
+
+    ``rotate_unimate_facing(clip, parents, q0)`` with ``q0`` the frame-0
+    facing is :func:`realign_unimate_clip`; applying ``-q0`` afterwards
+    restores the original frame.
+
+    Args:
+        clip_feats: Clip motion features (T, J, 12).
+        parents: Parent index list (J,).
+        q: Facing rotation as a single-element ``Quaternions``.
+
+    Returns:
+        Rotated clip features (T, J, 12).
+    """
+    clip = clip_feats.copy()
+
+    root_6d = clip[:, 0, 3:9]
+    q_root = Quaternions(matrix_to_quaternion_np(rotation_6d_to_matrix_np(root_6d)))
+    clip[:, 0, 3:9] = (q_root * -q).rotation_matrix(cont6d=True)
+
+    for j, p in enumerate(parents):
+        if p == 0:
+            child_6d = clip[:, j, 3:9]
+            q_child = Quaternions(matrix_to_quaternion_np(rotation_6d_to_matrix_np(child_6d)))
+            clip[:, j, 3:9] = (q * q_child).rotation_matrix(cont6d=True)
+
+    return clip
+
+
+# ---------------------------------------------------------------------------
+# 3. HML ↔ BVH and Animation FK helpers
+# ---------------------------------------------------------------------------
+
+def hml_rotations_to_bvh_quaternions(motion_rot6d_hml, parents):
+    """Invert the HML joint re-ordering back to BVH-ordered rotations.
+
+    HML convention (see :func:`compute_cont6d_params`):
+    ``hml[j] = bvh[parents[j]]`` for ``j >= 1``. Slot 0 holds the root
+    facing quaternion — it's ignored here, since the root's global rotation
+    is recovered from the child-of-root slots (which store ``bvh[0]``).
+
+    A joint with several children has one copy of its rotation per child.
+    They are identical in real data but differ slightly in generated motion,
+    and a motion edit may pin only some of them, so the decoded rotation is
+    their chordal mean (the sum of the matrices projected back onto SO(3))
+    rather than any single copy. Leaf joints keep the identity.
+
+    Args:
+        motion_rot6d_hml: 6D rotations in HML order (T, J, 6).
+        parents: Parent indices (J,).
+
+    Returns:
+        BVH-ordered rotations as ``Quaternions`` (T, J).
+    """
+    T, J, _ = motion_rot6d_hml.shape
+    bvh_rot_mat = np.tile(np.eye(3), (T, J, 1, 1))  # identity defaults
+    hml_mat = rotation_6d_to_matrix_np(motion_rot6d_hml)
+    copy_sum = np.zeros((T, J, 3, 3))
+    has_child = np.zeros(J, dtype=bool)
+    for j, p in enumerate(parents[1:], 1):
+        copy_sum[:, p] += hml_mat[:, j]
+        has_child[p] = True
+    U, _, Vt = np.linalg.svd(copy_sum[:, has_child])
+    # Flip the last singular direction where needed so the result is a
+    # rotation (det +1), not a reflection.
+    U[..., :, -1] *= np.sign(np.linalg.det(U @ Vt))[..., None]
+    bvh_rot_mat[:, has_child] = U @ Vt
+    return Quaternions(matrix_to_quaternion_np(bvh_rot_mat))
+
+
+def fk_global_positions(rotations_bvh, parents, offsets, root_positions):
+    """Run FK via the Animation library with BVH-ordered rotations.
+
+    Mirrors the FK call used during feature extraction (``positions_global``
+    in ``data_process/utils/motion_features.py``), so positions produced here
+    match the training data exactly.
+
+    Args:
+        rotations_bvh: Quaternions (T, J) in BVH order.
+        parents: (J,) parent indices.
+        offsets: (J, 3) rest-pose bone offsets.
+        root_positions: (T, 3) per-frame root world positions. Pass zeros to
+            obtain positions with the root pinned at the origin.
+
+    Returns:
+        Global joint positions (T, J, 3).
+    """
+    from Animation import Animation, positions_global
+    T = rotations_bvh.shape[0]
+    anim_positions = offsets[None].repeat(T, axis=0)  # (T, J, 3)
+    anim_positions[:, 0] = root_positions
+    anim = Animation(
+        rotations=rotations_bvh,
+        positions=anim_positions,
+        offsets=offsets,
+        parents=parents,
+        orients=Quaternions.id(0),
+    )
+    return positions_global(anim)
+
+
+# ---------------------------------------------------------------------------
+# 4. Recovery from motion features
+# ---------------------------------------------------------------------------
+
+def recover_unimate_root_quat_and_pos(data):
+    """Recover root quaternion and global root position from 12-dim root features.
+
+    Root rotation is decoded from the 6D channels [3:9].
+    XZ trajectory is recovered by cumulatively integrating velocity channels
+    [9] and [11] (rotated back to world frame). Y is read directly from
+    the absolute height channel [1].
+
+    Args:
+        data: Root joint features, shape (..., T, 12).
+
+    Returns:
+        (r_rot_quat (..., T), r_pos (..., T, 3)).
+    """
+    r_rot_quat = Quaternions(matrix_to_quaternion_np(rotation_6d_to_matrix_np(data[:, 3:9])))
+
+    r_pos = np.zeros(data.shape[:-1] + (3,))  # (T, 3)
+    r_pos[..., 1:, [0, 2]] = data[..., :-1, [9, 11]]  # XZ velocity
+    r_pos = -r_rot_quat * r_pos  # Rotate back to world frame
+    r_pos = np.cumsum(r_pos, axis=-2)
+    r_pos[..., 1] = data[..., 1]
+
+    return r_rot_quat, r_pos
+
+
+def recover_unimate_joint_pos_from_ric(data):
+    """Recover global joint positions from 12-dim features using RIFKE positions.
+
+    Inverts compute_rifke: un-rotates joint positions from the facing frame back to
+    world frame, then adds back the root XZ trajectory.
+
+    Args:
+        data: 12-dim features, shape (..., J, 12).
+
+    Returns:
+        Global positions, shape (..., J, 3).
+    """
+    r_rot_quat, r_pos = recover_unimate_root_quat_and_pos(data[..., 0, :])
+
+    positions = data[..., 1:, :3]
+    positions = np.repeat(-r_rot_quat[..., None, :], positions.shape[-2], axis=-2) * positions
+
+    positions[..., 0] += r_pos[..., 0:1]
+    positions[..., 2] += r_pos[..., 2:3]
+
+    positions = np.concatenate([r_pos[..., np.newaxis, :], positions], axis=-2)
+    return positions
+
+
+def recover_unimate_joint_pos_from_rot(data, parents, offsets):
+    """Recover global positions via FK from 12-dim rotation channels.
+
+    Reverses HML joint reordering, integrates the root trajectory from the
+    velocity channels, and runs FK via the Animation library.
+
+    Args:
+        data: 12-dim features (T, J, 12).
+        parents: Parent indices (J,).
+        offsets: Rest-pose bone offsets (J, 3).
+
+    Returns:
+        Global joint positions (T, J, 3).
+    """
+    _, r_pos = recover_unimate_root_quat_and_pos(data[:, 0])
+    bvh_rots = hml_rotations_to_bvh_quaternions(data[:, :, 3:9], parents)
+    return fk_global_positions(bvh_rots, parents, offsets, r_pos)
+
+
+def recover_unimate_anim_from_rot(data, parents, offsets):
+    """Recover an Animation object from 12-dim rotation channels.
+
+    Similar to ``recover_unimate_joint_pos_from_rot`` but returns the decoded
+    ``Animation`` (BVH-ordered local rotations, integrated root trajectory,
+    facing quaternions as orients) instead of running FK to positions — used
+    to re-apply generated motion to rigged characters.
+
+    Args:
+        data: 12-dim features (T, J, 12).
+        parents: Parent indices (J,).
+        offsets: Rest-pose bone offsets (J, 3).
+
+    Returns:
+        The recovered ``Animation`` object.
+    """
+    nframes, njoints = data.shape[:2]
+    r_rot_quat, r_pos = recover_unimate_root_quat_and_pos(data[:, 0])
+    bvh_rots = hml_rotations_to_bvh_quaternions(data[:, :, 3:9], parents)
+
+    anim_positions = offsets[None].repeat(nframes, axis=0)  # (T, J, 3)
+    anim_positions[:, 0] = r_pos
+
+    from Animation import Animation
+    anim = Animation(
+        rotations=bvh_rots,
+        positions=anim_positions,
+        offsets=offsets,
+        parents=parents,
+        orients=r_rot_quat,
+    )
+    return anim
+def _validate_motion(motion_data, parents=None, offsets=None,
+                     gt_global_positions=None, recovery_tol=1e-4,
+                     cross_check=False):
+    """Check motion array for NaN/Inf/zero-length. Returns (is_valid, reason).
+
+    For 12-dim UniMate features:
+      - ``gt_global_positions`` provided → round-trip via RIC and FK; both
+        must match GT within ``recovery_tol``.
+      - ``cross_check=True`` (no GT, e.g. post-aug) → RIC and FK must agree;
+        divergence signals the aug broke the position↔rotation invariant.
+    """
+    if motion_data.size == 0 or motion_data.shape[0] == 0:
+        return False, "empty motion (0 frames)"
+    if np.isnan(motion_data).any():
+        nan_pct = 100 * np.isnan(motion_data).sum() / motion_data.size
+        return False, f"contains NaN ({nan_pct:.1f}% of values)"
+    if np.isinf(motion_data).any():
+        inf_count = np.isinf(motion_data).sum()
+        return False, f"contains {inf_count} Inf values"
+
+    if gt_global_positions is not None:
+        gt = gt_global_positions[:-1]
+        err_ric = np.abs(recover_unimate_joint_pos_from_ric(motion_data) - gt).max()
+        err_fk = np.abs(
+            recover_unimate_joint_pos_from_rot(motion_data, parents, offsets) - gt
+        ).max()
+        if err_ric > recovery_tol or err_fk > recovery_tol:
+            return False, (
+                f"recovery mismatch: ric_max={err_ric:.4g}, fk_max={err_fk:.4g} "
+                f"(tol={recovery_tol:g})"
+            )
+    elif cross_check:
+        ric_pos = recover_unimate_joint_pos_from_ric(motion_data)
+        fk_pos = recover_unimate_joint_pos_from_rot(motion_data, parents, offsets)
+        err = np.abs(ric_pos - fk_pos).max()
+        if err > recovery_tol:
+            return False, (
+                f"RIC↔FK divergence: max={err:.4g} (tol={recovery_tol:g})"
+            )
+
+    return True, ""
+
+
+def model_joint_names(cond_entry, object_type):
+    """Joint names the model is conditioned on — the CLEANED vocabulary.
+        # otherwise the network sees two different Y references when
+        # ``topology_condition_type='tpos'``.
+        if self.ground_motion_height:
+            condition['tpos'] = condition['tpos'].copy()
+            condition['tpos'][..., 1] -= condition['tpos'][..., 1].min()
+
+        joint_names = model_joint_names(cond_entry, object_type)
+        joint_names_emb = np.stack(
+            [self._joint_name_emb[n] for n in joint_names]
+        )  # (J, emb_dim)
+        assert joint_names_emb.shape[0] == condition['parents'].shape[0], (
+            f"Joints names embedding / joint count mismatch for {object_type}."
+        )
+
+        offsets = offsets_from_positions(condition['tpos'], condition['parents'])  # (J, 3)
+
+        return {
+            'object_type': object_type,
+            'joint_names_emb': joint_names_emb,
+            'condition': condition,
+            'offsets': offsets,
+            'tpos_local_rotations': np.asarray(cond_entry['tpos_local_rotations']),
+        }
+
+    def _load_motion_file(self, motion_dir, motion_name, dataset_type, meta, captions):
+        """Load one clip, validate it, and build its entry dict. Returns
+        ``None`` when the file is invalid or has no caption.
+        """
+        # Check caption first — depends only on the filename, so failing here
+        # avoids the NPZ load + feature compute for any clip we'd discard.
+        clip_key = os.path.splitext(motion_name)[0]
+        caption = captions.get(clip_key, '')
+        if not caption and self._target_object_types is None:
+            logger.warning(f'Skipping {motion_name}: missing caption for {clip_key}')
+            return None
+
+        parents = meta['condition']['parents']
+        offsets = meta['offsets']
+        npz = np.load(pjoin(motion_dir, motion_name), allow_pickle=False)
+        global_positions = npz['global_positions']              # (F, J, 3)
+        local_rotations = npz['local_rotations']                # (F, J, 4)
+        root_facing_quat = npz['root_facing_quat']              # (F, 4)
+        self._check_clip_fps(motion_dir, motion_name, npz)
+
+        if self.ground_motion_height:
+            global_positions = global_positions.copy()
+            global_positions[..., 1] -= global_positions[..., 1].min()
+
+        # Rebase against the T-pose reference so features live in a
+        # topology-consistent rotation frame.
+        tpos_q = np.broadcast_to(
+            meta['tpos_local_rotations'][None],
+            local_rotations.shape,
+        ).copy()
+
+        rebased = compute_rots_from_tpos(
+            Quaternions(tpos_q), Quaternions(local_rotations), parents,
+        )
+        motion_feats = compute_unimate_motion_feats(
+            global_positions, rebased, parents, Quaternions(root_facing_quat),
+        )  # (F-1, J, 12)
+
+        valid, reason = _validate_motion(
+            motion_feats,
+            parents=parents,
+            offsets=offsets,
+            gt_global_positions=global_positions,
+        )
+        if not valid:
+            logger.warning(f'Skipping {motion_name}: {reason}')
+            return None
+
+        entry = {
+            'motion': motion_feats,                              # (F-1, J, 12)
+            'offsets': offsets,                                  # (J, 3)
+            'object_type': meta['object_type'],
+            'joint_names_emb': meta['joint_names_emb'],          # (J, emb_dim)
+            'dataset_type': dataset_type,
+        }
+def build_topology_cond(object_type, parents, offsets, names, clean_joint_names,
+                        tpos_global_pos, tpos_local_rot, tpos_global_rot,
+                        max_path_len=5, max_freqs=8,
+                        face_joint_idxs=None, body_axis=False,
+                        scale_factor=1.0, ground_height=None):
+    """Build the topology conditioning dict from a canonicalized T-pose.
+
+    Produces every field consumed by the training dataset loader plus the
+    joint-name and optional face-joint metadata fields.
+
+    ``ground_height`` is the vertical offset actually subtracted from every
+    clip of this object type, or None when each motion was grounded on its
+    own minimum Y (the default). It is recorded together with
+    ``ground_height_mode`` (``'tpos'`` / ``'per_motion'``) so the cond stays
+    self-describing — do not pass the T-pose's own ground height here unless
+    that same value was reused for the motions.
+    """
+    parents_arr = np.asarray(parents)
+    joint_relations, joint_graph_dists = compute_edge_relations_and_distances(
+        parents_arr, max_path_len=max_path_len,
+    )
+    joint_depths = compute_joint_depths(parents_arr)
+    edge_indexs = compute_edge_indexs(parents_arr)
+    spectral_feats, _ = compute_laplacian_eigenvectors(parents_arr, max_freqs=max_freqs)
+    kinematic_chains = compute_kinematic_chains(parents_arr)
+
+    tpos_offsets = offsets_from_positions(tpos_global_pos, parents_arr)
+
+    cond = {
+        'object_type': object_type,
+        'parents': parents,
+        'offsets': offsets,                           # (J, 3)
+        'tpos_offsets': tpos_offsets,                 # (J, 3)
+        'joint_names': names,
+        'clean_joint_names': clean_joint_names,
+        'tpos_first_frame': tpos_global_pos,           # (J, 3)
+        'tpos_local_rotations': tpos_local_rot,       # (J, 4) quaternion
+        'tpos_global_rotations': tpos_global_rot,     # (J, 4) quaternion
+        'joint_relations': joint_relations,           # (J, J)
+        'joint_graph_dists': joint_graph_dists,       # (J, J)
+        'joint_depths': joint_depths,                 # (J,)
+        'edge_indexs': edge_indexs,                   # (2, 2*(J-1))
+        'spectral_feats': spectral_feats,             # (J, K)
+def extract_clip_feats(motion_anim, clip_start, clip_end,
+                       face_joint_idxs, body_axis=False):
+    """Slice a canonicalized motion into a clip and extract per-frame data.
+
+    The motion is assumed to already be canonicalized against T-pose
+    calibration (facing / XZ / ground / scale) by
+    :func:`load_and_canonicalize_motion`, so clips are simple slices — no
+    per-clip re-centering.
+
+    Returns:
+        Tuple of (local_rotations (F, J, 4), global_positions (F, J, 3),
+        root_facing_quat (F, 4)).
+    """
+    clip_anim = motion_anim[clip_start:clip_end]
+    local_rotations = clip_anim.rotations.copy()  # (F, J, 4)
+    global_positions = positions_global(clip_anim)
+    root_facing_quat = get_root_facing_quat(
+        global_positions, face_joint_idxs, body_axis=body_axis)
+
+    return local_rotations.qs, global_positions, root_facing_quat.qs
+
+
+def _activity_below_threshold(global_positions, threshold):
+    """Return (is_low, metrics) from joint-activity metrics for a sequence."""
+    metrics = get_motion_activity_metrics(global_positions)
+    is_low = (metrics['joint_activity_topk'] < threshold
+              and metrics['root_activity'] < threshold)
+    return is_low, metrics
+
+
+def _discontinuity_metrics(global_positions):
+    """Per-frame mean joint displacement in clip extents (the largest side of
+    the box the whole clip sweeps, root travel included), plus its median / max.
+
+    A clip stitched together from several actions (or one with a teleporting
+    root) shows a single frame whose displacement dwarfs the rest of the clip.
+    """
+    if len(global_positions) < 2:
+        return {'step_med': 0.0, 'step_max': 0.0, 'jump_ratio': 0.0, 'jump_frames': 0}
+    extent = float(np.ptp(global_positions.reshape(-1, 3), axis=0).max()) or 1.0
+    step = np.linalg.norm(np.diff(global_positions, axis=0), axis=2).mean(1) / extent
+    med = float(np.median(step))
+    mx = float(step.max())
+    return {'step_med': med, 'step_max': mx,
+            'jump_ratio': float(mx / med) if med > 1e-9 else float('inf'),
+            'jump_frames': int((step > max(6 * med, 0.05)).sum())}
+
+
+def _discontinuity_above_threshold(global_positions, step_threshold, ratio_threshold):
+    """Return (is_discontinuous, metrics).
+
+29:def bfs_reorder_joints(parents, offsets=None):
+93:def reorder_anim_bfs(anim):
+110:def get_skeleton_diameter(anim):
+141:    def _bfs_farthest(start):
+174:def scale_anim(anim, scale_factor):
+185:def scale_by_diameter(anim, scale_factor=None, target_diameter=2.0):
+202:def scale_by_bone_length(anim, scale_factor=None, target_bone_len=None):
+227:def _translated_anim(anim, new_positions, new_offsets):
+238:def align_root_xz_to_origin(anim, root_pose_init_xz=None):
+264:def align_root_to_ground(anim, ground_height=None):
+307:def _normalize(v, eps=1e-8):
+313:def get_root_facing_quat(joints, face_joint_idxs, body_axis=False):
+324:    rotates that forward vector onto Z+. When *body_axis* is True (e.g.
+338:        body_axis: If True, treat the joint vector as body-axis (forward)
+387:    if body_axis:
+402:def align_initial_facing(anim, face_joint_idxs, body_axis=False):
+418:        body_axis: If True, apply an extra -90° Y correction (e.g. snakes).
+438:        global_pos, face_joint_idxs, body_axis=body_axis,
+464:def canonicalize_anim(anim,
+465:                        face_joint_idxs, body_axis=False,
+476:        body_axis: If True, apply an extra -90° Y correction (e.g. snakes).
+489:    rotated = align_initial_facing(anim, face_joint_idxs, body_axis=body_axis)
+510:def get_motion_activity_metrics(positions, top_k_ratio=0.25, top_k_min=2):
+582:def line_ratio(points):
+590:def similarity_fit(X, Y):
+609:def motion_axis_alignment(motion_rest_global, motion_names, rig_rest_global, rig_names,
+attempt1_s1p06
+attempt2_s0497_2CS
+ik_flags.json
+ik_motion.npz
+skeleton_mapping.json
+117:    """Analytic two-bone IK. Returns elbow, wrist_used, unreachable, reach_error."""
+228:    tpos_lr = np.asarray(entry["tpos_local_rotations"], dtype=np.float64)  # WXYZ
+363:    # check is recorded; leftover frames slightly past reach are clamped and counted,
+673:        tpos_local_rotations=tpos_lr,
+680:        reach_error=reach_err,
+
+exec
+/bin/bash -lc "U=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+sed -n '580,617p' \""'$U/unimate/dataset/mixture/dataset.py"
+rg -n '"'recover_unimate_anim_from_rot|tpos_offsets' \""'$U/unimate" | head -55
+sed -n '"'650,700p' scripts/*ik*.py
+cat intermediate/m2/ik_flags.json | head -95
+ls -l /home/felix/miniconda3/envs/unimate/bin/python
+git status --short" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ exited 128 in 231ms:
+        # 'cross_attn' attends, and the pooled vector text_cond='adaln' reads
+        # — the latter exactly as the encoder produced it, so adaLN gets the
+        # same number the pooled encoder always returned. Only a cache MISS
+        # falls back to pooling the sequence here.
+        tokens_by_key, pooled_by_key = {}, {}
+        for k in caption_by_clip:
+            if k in cache:
+                tokens, pooled = cache[k]
+            else:
+                tokens = by_text.get(caption_by_clip[k])
+                if tokens is None:
+                    continue
+                pooled = pool_tokens(tokens)
+            tokens_by_key[k] = tokens
+            pooled_by_key[k] = pooled
+        return tokens_by_key, pooled_by_key
+
+    def _precompute_object_type_meta(self, object_type, cond_entry):
+        """Per-object-type meta reused across all clips of that type."""
+        condition = create_condition(cond_entry, max_freqs=self.max_freqs)
+
+        # Ground the T-pose to match how ``_load_motion_file`` grounds motion;
+        # otherwise the network sees two different Y references when
+        # ``topology_condition_type='tpos'``.
+        if self.ground_motion_height:
+            condition['tpos'] = condition['tpos'].copy()
+            condition['tpos'][..., 1] -= condition['tpos'][..., 1].min()
+
+        joint_names = model_joint_names(cond_entry, object_type)
+        joint_names_emb = np.stack(
+            [self._joint_name_emb[n] for n in joint_names]
+        )  # (J, emb_dim)
+        assert joint_names_emb.shape[0] == condition['parents'].shape[0], (
+            f"Joints names embedding / joint count mismatch for {object_type}."
+        )
+
+        offsets = offsets_from_positions(condition['tpos'], condition['parents'])  # (J, 3)
+
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py:391:def recover_unimate_anim_from_rot(data, parents, offsets):
+        flip_stats[n] = {"max_deg": float(np.max(angs)), "n_gt_30": int(np.sum(np.array(angs)>30)),
+                         "n_gt_60": int(np.sum(np.array(angs)>60)),
+                         "frames_gt_60": [int(t+1) for t,a in enumerate(angs) if a>60][:20]}
+        log(f"local rot steps {n}: {flip_stats[n]}")
+
+    # source bboxs unchanged check (should be untouched)
+    src_bbox = video01 / "mocap" / "bboxs.npy"
+    # we never wrote it; still record a load-only check
+    _ = np.load(src_bbox)
+
+    np.savez_compressed(
+        out_int / "ik_motion.npz",
+        global_positions=pos,
+        local_rotations=local,  # WXYZ, parent-relative, RAW tpos space (not rebased)
+        parents=parents,
+        joint_names=np.array(names),
+        clean_joint_names=np.array(clean_names),
+        confidence=confidence,
+        observed_mask=observed_mask,
+        inferred_mask=inferred_mask,
+        prior_mask=prior_mask,
+        root_positions=root_pos,
+        offsets=offsets,
+        tpos_local_rotations=tpos_lr,
+        wrist_target=wrist_tgt,
+        wrist_used=wrist_used,
+        elbow_ik=elbow_pos,
+        wrist_source=np.array(wrist_src),
+        wrist_conf=wrist_conf,
+        unreachable=unreachable,
+        reach_error=reach_err,
+        scale=np.array(s),
+        tvec=tvec,
+        fps=np.array(30.0),
+        quaternion_order=np.array("WXYZ"),
+        local_rotation_space=np.array("raw_bvh_tpos_local_not_rebased"),
+        bbox_to_label=np.array(b2l),
+        operated_arm=np.array("left_character_+X"),
+    )
+    write_json(out_int / "ik_flags.json", {
+        "wrist_source_counts": {k: int(sum(1 for x in wrist_src if x==k)) for k in sorted(set(wrist_src))},
+        "unreachable_frames": int(unreachable.sum()),
+        "unreachable_indices_sample": [int(i) for i in np.where(unreachable)[0][:30]],
+        "bone_length_max_abs_dev": bl_err_max,
+        "wrist_err_to_target": {"mean": float(wr_err.mean()), "max": float(wr_err.max()), "median": float(np.median(wr_err))},
+        "wrist_err_to_used": {"mean": float(wr_err_used.mean()), "max": float(wr_err_used.max())},
+        "flip_stats": flip_stats,
+        "scale": cand,
+        "fk_tpose_maxerr": fk_err,
+    })
+    log("saved ik_motion.npz")
+{
+  "wrist_source_counts": {
+    "clean_arm_center_proxy": 371
+  },
+  "unreachable_frames": 82,
+  "unreachable_indices_sample": [
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    146,
+    147
+  ],
+  "bone_length_max_abs_dev": {
+    "Spine1_M": 8.136619156218217e-11,
+    "Hip_L": 7.224494613655708e-11,
+    "Hip_R": 7.030501181226612e-11,
+    "Spine2_M": 8.136613605103094e-11,
+    "Knee_L": 4.176565204794258e-10,
+    "Knee_R": 1.5299809530411324e-08,
+    "Chest_M": 8.136627482890901e-11,
+    "Ankle_L": 3.5574543311156503e-10,
+    "Ankle_R": 1.5856549573367573e-08,
+    "Scapula_R": 1.7649344485892726e-10,
+    "Scapula_L": 1.5290609056695104e-10,
+    "Neck_M": 2.2136928401472744e-10,
+    "Toes_L": 1.7972209831462749e-09,
+    "Toes_R": 2.1782902426270567e-09,
+    "Shoulder_R": 6.370719229931154e-10,
+    "Shoulder_L": 2.208066229858474e-09,
+    "Head_M": 2.246056118870854e-11,
+    "Elbow_R": 1.684682282565575e-09,
+    "Elbow_L": 1.2459205195325396e-08,
+    "Wrist_R": 1.3639804008480638e-09,
+    "Wrist_L": 1.1644708863833841e-08
+  },
+  "wrist_err_to_target": {
+    "mean": 0.010181686891589147,
+    "max": 0.051499736699803525,
+    "median": 0.0031170860026793167
+  },
+  "wrist_err_to_used": {
+    "mean": 0.0025937272027605693,
+    "max": 0.013889860558071085
+  },
+  "flip_stats": {
+    "Shoulder_L": {
+      "max_deg": 16.977838199866227,
+      "n_gt_30": 0,
+      "n_gt_60": 0,
+      "frames_gt_60": []
+    },
+    "Elbow_L": {
+      "max_deg": 22.887667626714013,
+      "n_gt_30": 0,
+      "n_gt_60": 0,
+      "frames_gt_60": []
+    },
+    "Wrist_L": {
+      "max_deg": 0.0,
+      "n_gt_30": 0,
+      "n_gt_60": 0,
+      "frames_gt_60": []
+    },
+    "Root_M": {
+      "max_deg": 0.0,
+      "n_gt_30": 0,
+      "n_gt_60": 0,
+      "frames_gt_60": []
+    }
+  },
+lrwxrwxrwx 1 felix felix 10 Nov 21 22:10 /home/felix/miniconda3/envs/unimate/bin/python -> python3.10
+fatal: not a git repository (or any parent up to mount point /mnt)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+
+exec
+/bin/bash -lc "U=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+rg -n 'def create_condition|recover_unimate_anim_from_rot\\(' \""'$U" -g '"'*.py' | head -35
+rg -n 'height|s_used' intermediate/m2/skeleton_mapping.json
+ls -ld /home/felix/miniconda3/envs/unimate/bin/python3.10
+sed -n '402,463p' \""'$U/data_process/utils/skeleton.py"' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 270ms:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:85:def create_condition(cond_dict, max_freqs=8):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_motion.py:164:        anim = recover_unimate_anim_from_rot(anim_data, parents, offsets)
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py:391:def recover_unimate_anim_from_rot(data, parents, offsets):
+57:    "s_height_midtorso_over_torsoY0": 2.214014530470262,
+76:    "s_used": 0.496558285189238,
+77:    "s_used_source": "s_skel_arm_over_bbox_long_extent_and_t0_midarm_model",
+-rwxr-xr-x 1 felix felix 17275576 Nov 21 22:10 /home/felix/miniconda3/envs/unimate/bin/python3.10
+def align_initial_facing(anim, face_joint_idxs, body_axis=False):
+    """Rotate the entire motion so the skeleton faces Z+ at the first frame.
+
+    Computes the facing-direction quaternion from the first frame using
+    ``get_root_facing_quat`` and applies it to the root joint across all
+    frames. Non-root joints are unaffected at the rotation level (the
+    rotation propagates through the root's orientation at render time).
+
+    When ``face_joint_idxs`` is None or the sentinel ``[-1, -1]`` (face
+    joint names unavailable), the animation is returned unchanged
+    (identity facing rotation).
+
+    Args:
+        anim: Animation object.
+        face_joint_idxs: Indices [r_hip, l_hip] or
+            [r_hip, l_hip, r_shoulder, l_shoulder], or ``[-1, -1]`` sentinel.
+        body_axis: If True, apply an extra -90° Y correction (e.g. snakes).
+
+    Returns:
+        New Animation with rotated root.
+    """
+    if face_joint_idxs is None or (
+        len(face_joint_idxs) >= 2
+        and face_joint_idxs[0] == -1
+        and face_joint_idxs[1] == -1
+    ):
+        return Animation(
+            rotations=anim.rotations.copy(),
+            positions=anim.positions.copy(),
+            orients=anim.orients.copy(),
+            offsets=anim.offsets.copy(),
+            parents=anim.parents.copy(),
+        )
+
+    global_pos = positions_global(anim)
+    quat = get_root_facing_quat(
+        global_pos, face_joint_idxs, body_axis=body_axis,
+    )[0]
+
+    nframes = anim.shape[0]
+    quat_tiled = quat.repeat(nframes, axis=0)
+
+    new_rots = anim.rotations.copy()
+    new_pos = anim.positions.copy()
+    new_offsets = anim.offsets.copy()
+    new_rots[:, 0] = quat_tiled * new_rots[:, 0]
+    new_pos[:, 0] = quat_tiled * new_pos[:, 0]
+    new_offsets[0] = quat * new_offsets[0]
+
+    return Animation(
+        rotations=new_rots,
+        positions=new_pos,
+        orients=anim.orients.copy(),
+        offsets=new_offsets,
+        parents=anim.parents.copy(),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Full alignment pipeline
+# ---------------------------------------------------------------------------
+
+
+exec
+/bin/bash -lc "U=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+sed -n '85,112p' \""'$U/unimate/dataset/mixture/dataset.py"
+sed -n '"'110,192p' \""'$U/data_process/mesh_animation/animate_motion.py"
+head -85 intermediate/m2/skeleton_mapping.json
+pwd' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 39ms:
+def create_condition(cond_dict, max_freqs=8):
+    """Extract skeleton topology fields from a per-object condition dict.
+
+    All fields are pre-computed by
+    ``data_process.utils.motion_features.build_topology_cond`` — reading them here
+    avoids dataloader-init recomputation and pins eigenvector signs that
+    ``compute_laplacian_eigenvectors`` would otherwise pick non-deterministically.
+    """
+    parents = np.asarray(cond_dict['parents'])
+    spectral_feats = np.asarray(cond_dict['spectral_feats'])
+    if spectral_feats.shape[-1] != max_freqs:
+        logger.warning(
+            f"Saved spectral_feats has shape[-1]={spectral_feats.shape[-1]} "
+            f"but max_freqs={max_freqs}; recomputing from parents."
+        )
+        spectral_feats, _ = compute_laplacian_eigenvectors(parents, max_freqs=max_freqs)
+
+    return {
+        'parents':          parents,                                        # (J,)
+        'edge_indexs':      np.asarray(cond_dict['edge_indexs']),           # (2, 2*(J-1))
+        'joint_graph_dist': np.asarray(cond_dict['joint_graph_dists']),     # (J, J)
+        'joint_relations':  np.asarray(cond_dict['joint_relations']),       # (J, J)
+        'joint_depths':     np.asarray(cond_dict['joint_depths']),          # (J,)
+        'spectral_feats':   spectral_feats,                                 # (J, K)
+        'tpos':             np.asarray(cond_dict['tpos_first_frame']),      # (J, 3)
+    }
+
+
+
+    anim_positions = anim_data['global_positions'] / scale_factor
+    anim_positions[:, 1:] = offsets_scaled[1:][None]
+
+    anim = Animation(
+        rotations=Quaternions(motion_local_rot),
+        positions=anim_positions,
+        orients=Quaternions.id(nbones),
+        offsets=offsets_scaled,
+        parents=parents,
+    )
+    rest_anim = Animation(
+        rotations=Quaternions(tpos_local_rot[None]),
+        positions=tpos_positions[None],
+        orients=Quaternions.id(nbones),
+        offsets=offsets_scaled,
+        parents=parents,
+    )
+    return anim, rest_anim, None, anim_data
+
+
+def build_anim_from_npy(anim_path, cond_data, anim_mode, scale_factor=None):
+    """Build ``(anim, rest_anim, tpos_global_rot, raw_anim_data)`` from a
+    ``.npy`` of model motion features (the format ``unimate.inference.sample`` saves).
+    *scale_factor* as in :func:`build_anim_from_npz`.
+
+    Decoding model features back into an ``Animation`` requires the
+    training/inference package (``unimate.utils.motion_utils``), which is
+    imported lazily here so the NPZ path stays usable without it.
+    """
+    try:
+        from unimate.utils.motion_utils import (
+            recover_unimate_anim_from_rot,
+            recover_unimate_joint_pos_from_ric,
+        )
+    except ImportError as exc:  # pragma: no cover — depends on the model package
+        raise RuntimeError(
+            ".npy model motion features need the training/inference package "
+            "(unimate.utils.motion_utils); pass a feature-format .npz instead."
+        ) from exc
+
+    parents = cond_data['parents']
+    if scale_factor is None:
+        scale_factor = npz_scalar(cond_data, 'scale_factor', 1.0)
+    tpos_global_rot = cond_data['tpos_global_rotations']
+
+    offsets = cond_data['tpos_offsets']
+    offsets_scaled = offsets / scale_factor
+
+    anim_data = np.load(anim_path)
+    nbones = anim_data.shape[1]
+
+    if anim_mode == 'fk':
+        logger.info("Recovering animation using FK mode")
+        anim = recover_unimate_anim_from_rot(anim_data, parents, offsets)
+        anim = scale_anim(anim, 1. / scale_factor)
+    elif anim_mode == 'ik':
+        logger.info("Recovering animation using IK mode")
+        from InverseKinematics import animation_from_positions
+        recover_pos_ric = recover_unimate_joint_pos_from_ric(anim_data)
+        ik_anim, ik_order, _ = animation_from_positions(
+            recover_pos_ric, parents, offsets, iterations=150,
+        )
+        inverse_order = np.argsort(ik_order)
+        ik_anim_reordered = Animation(
+            rotations=ik_anim.rotations[:, inverse_order],
+            positions=ik_anim.positions[:, inverse_order],
+            orients=ik_anim.orients[:, inverse_order],
+            offsets=offsets,
+            parents=parents,
+        )
+        anim = scale_anim(ik_anim_reordered, 1. / scale_factor)
+    else:
+        raise RuntimeError(f"Unsupported anim_mode: {anim_mode}")
+
+    rest_anim = Animation(
+        rotations=Quaternions.id((1, nbones)),
+        positions=offsets_scaled[None],
+        orients=Quaternions.id(nbones),
+        offsets=offsets_scaled,
+        parents=parents,
+    )
+    return anim, rest_anim, tpos_global_rot, anim_data
+{
+  "physical_proxy": {
+    "torso_bbox": {
+      "bbox_index": 0,
+      "label": 1,
+      "maps_to": [
+        "Root_M/Hips",
+        "Spine1_M",
+        "Spine2_M",
+        "Chest_M"
+      ],
+      "role": "anchors standing root XZ (scaled) and mid-torso correspondence; local spine joints stay at T-pose (prior)."
+    },
+    "moving_arm_bbox_and_points": {
+      "bbox_index": 1,
+      "label": 2,
+      "side": "character_left",
+      "maps_to": [
+        "Shoulder_L",
+        "Elbow_L",
+        "Wrist_L"
+      ],
+      "note": "A single bbox cannot recover all joint angles. Wrist is ESTIMATED. Elbow is INFERRED by two-bone IK, never a MoCap observation."
+    },
+    "distal_endpoint": {
+      "maps_to": [
+        "Wrist_L"
+      ],
+      "status": "estimated"
+    },
+    "unoperated_arm": {
+      "side": "character_right",
+      "maps_to": [
+        "Scapula_R",
+        "Shoulder_R",
+        "Elbow_R",
+        "Wrist_R"
+      ],
+      "status": "prior_initial_Tpose"
+    },
+    "legs": {
+      "maps_to": [
+        "Hip_L",
+        "Knee_L",
+        "Ankle_L",
+        "Toes_L",
+        "Hip_R",
+        "Knee_R",
+        "Ankle_R",
+        "Toes_R"
+      ],
+      "status": "prior_initial_stance"
+    }
+  },
+  "side_rule": "Left/right from the character's own frame after T_world_to_target and official T-pose (Shoulder_L / Hip_L have +X). Not from image left/right (back view: image-right is character-left).",
+  "scale": {
+    "s_height_midtorso_over_torsoY0": 2.214014530470262,
+    "s_rootY_over_torsoY0": 1.96595248881168,
+    "s_skel_arm_over_bbox_long_extent": 0.496558285189238,
+    "s_midtorso_midarm_sep": 0.9180381289478506,
+    "torso_Y0_target": 0.4515536994866652,
+    "torso_Y_span_target": 0.0074834558239421645,
+    "arm_center_span_target": [
+      0.7409356166317884,
+      0.7468621040525054,
+      0.6111024476103756
+    ],
+    "skel_arm_shoulder_to_wrist": 0.400223017799623,
+    "bbox_long_extent": 0.8059940388409758,
+    "sep0_target": 0.2702061158119868,
+    "sep_skel_midtorso_midarm": 0.24805951699030257,
+    "s_skel_arm_over_arm_points_pca_span": 1.2047589699273327,
+    "s_attempt1_abandoned": 1.0613985494375917,
+    "s_attempt1_source": "mean(s_points, s_midtorso_midarm_sep)",
+    "s_attempt1_unreachable_fraction": 1.0,
+    "s_used": 0.496558285189238,
+    "s_used_source": "s_skel_arm_over_bbox_long_extent_and_t0_midarm_model",
+    "revision_note": "First M2 run with s=1.061 left all 371 frames unreachable. Scale was revised to the arm-extent / mid-arm t0 model (~0.497). Attempt-1 flags are kept under intermediate/m2/attempt1_s1p06/.",
+    "tvec": [
+      -1.384501753096235e-08,
+      0.7755237212631239,
+      0.0033388019179631852
+    ]
+  },
+  "points_diag": {
+/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+
+codex
+I found the mismatch in the official loader. It pairs T-pose-relative rotations with offsets derived from global T-pose positions. The earlier M3 run passed raw rig offsets to FK. I’ll test both offset sets on the same features and canonical poses to isolate the effect.
+exec
+/bin/bash -lc "python3 - <<'PY'
+from pathlib import Path
+p=Path(\"scripts/m3_features.py\")
+s=p.read_text().replace(\"from datetime import datetime\",\"from datetime import datetime\\nfrom zoneinfo import ZoneInfo\").replace(\"datetime.now()\",\"datetime.now(ZoneInfo('Asia/Shanghai'))\").replace(\"from Animation import Animation, positions_global\",\"from Animation import Animation, offsets_from_positions, positions_global\").replace(\"        realign_unimate_clip,\\n\",\"\")
+s=s.replace('    face_idxs_raw = entry.get(\"face_joint_idxs\")','''    if not np.array_equal(parents, entry[\"parents\"]) or names "'!= list(entry["joint_names"]):
+        raise ValueError("M2 topology differs from the official condition")
+    cond_tpos_lr = np.asarray(entry["tpos_local_rotations"], dtype=np.float64)
+    if not np.array_equal(tpos_lr, cond_tpos_lr):
+        raise ValueError("M2 T-pose reference differs from the official condition")
+    # Match Mixture._precompute_object_type_meta: offsets in the rebased frame.
+    offsets_fk = offsets_from_positions(np.asarray(entry["tpos_first_frame"]), parents)
+    saved_tpos_offset_delta = float(np.max(np.abs(offsets_fk - entry["tpos_offsets"])))
+    raw_offset_delta = float(np.max(np.abs(offsets_fk[1:] - offsets[1:])))
+    log(f"FK offsets: derived vs cond tpos_offsets max={saved_tpos_offset_delta:.9g}; "
+        f"derived vs raw rig offsets (non-root) max={raw_offset_delta:.9g}")
+    m2_scale = json.loads((ik_path.parent / "skeleton_mapping.json").read_text())["scale"]
+    m2_residuals = {
+        "wrist_source_counts": dict(zip(*np.unique(ik["wrist_source"], return_counts=True))),
+        "wrist_is_estimated_proxy": True,
+        "elbow_is_two_bone_ik": True,
+        "scale_s_estimate": float(ik["scale"]),
+        "unused_height_scale_estimate": m2_scale["s_height_midtorso_over_torsoY0"],
+        "clamped_frames": int(ik["unreachable"].sum()),
+        "pose_frames": Tpose,
+        "max_reach_error": float(ik["reach_error"].max()),
+        "skinned_preview": False,
+    }
+    face_idxs_raw = entry.get("face_joint_idxs")'"''').replace(\"tpos_lr[None], local_c.shape\",\"cond_tpos_lr[None], local_c.shape\")
+s=s.replace(\"        offsets_original=offsets,\",\"        offsets_original=offsets,\\n        feature_fk_tpos_offsets=offsets_fk,\")
+s=s.replace(\"feats, parents=parents, offsets=offsets_c,\",\"feats, parents=parents, offsets=offsets_fk,\")
+s=s.replace(\"rec_fk = recover_unimate_joint_pos_from_rot(feats, parents, offsets_c)\",\"rec_fk = recover_unimate_joint_pos_from_rot(feats, parents, offsets_fk)\")
+s=s.replace(\"    err_ric = np.abs(rec_ric - gt)\",'''    wrong_fk = recover_unimate_joint_pos_from_rot(feats, parents, offsets_c)
+    wrong_fk_error = np.abs(wrong_fk - gt)
+    offset_diagnostics = {
+        \"derived_vs_cond_tpos_offsets_max\": saved_tpos_offset_delta,
+        \"derived_vs_raw_non_root_offsets_max\": raw_offset_delta,
+        \"raw_offset_fk_component_max\": float(wrong_fk_error.max()),
+        \"raw_offset_fk_euclidean_max\": float(np.linalg.norm(wrong_fk_error, axis=-1).max()),
+    }
+    log(f\"Offset control (same features and canonical poses): {offset_diagnostics}\")
+    err_ric = np.abs(rec_ric - gt)''')
+s=s.replace(\"np.linalg.norm(offsets_c[j])\",\"np.linalg.norm(offsets_fk[j])\")
+s=s.replace(\"        d = np.abs(np.clip(np.sum(a * b, axis=-1), -1.0, 1.0))\",\"        d = np.abs(np.sum(a * b, axis=-1)) / (np.linalg.norm(a, axis=-1) * np.linalg.norm(b, axis=-1))\\n        d = np.clip(d, 0.0, 1.0)\")
+a=s.index(\"    # rotation: recovered Animation\")
+b=s.index(\"    if official_ok\",a)
+s=s[:a]+'''    rec_anim = recover_unimate_anim_from_rot(feats, parents, offsets_fk)
+    has_child = np.isin(np.arange(J), parents[1:])
+    rot_ang = quat_ang(rec_anim.rotations.qs[:, has_child], rebased.qs[:-1, has_child])
+    anim_pos = positions_global(rec_anim)
+    anim_fk_delta = float(np.max(np.abs(anim_pos - rec_fk)))
+    rot_stats = {
+        \"nonleaf_joint_count\": int(has_child.sum()),
+        \"recovered_vs_rebased_nonleaf_max_deg\": float(rot_ang.max()),
+        \"animation_fk_vs_position_fk_component_max\": anim_fk_delta,
+        \"animation_fk_vs_gt_component_max\": float(np.max(np.abs(anim_pos - gt))),
+        \"note\": \"HML inverse restores BVH joint order; leaves decode to identity.\",
+    }
+    log(f\"rotation recovery {rot_stats}\")
+
+    # Use the official component-wise criterion over every frame and joint.
+    ric_comp = float(err_ric.max())
+    fk_comp = float(err_fk.max())
+    official_ok = bool(valid) and ric_comp <= recovery_tol and fk_comp <= recovery_tol
+    shape_ok = feats.shape == (Tpose - 1, J, 12)
+    finite_ok = np.isfinite(feats).all() and np.isfinite(feats_norm).all()
+
+'''+s[b:]
+a=s.index('        \"m2_residuals_carried\": {')
+b=s.index('        \"status\": status,',a)
+s=s[:a]+'''        \"fk_offset_diagnostics\": offset_diagnostics,
+        \"m2_residuals_carried\": m2_residuals,
+'''+s[b:]
+s=s.replace('        \"enter_gpu_allowed\": bool(status == \"PASS\"),','        \"official_roundtrip_gate_passed\": status == \"PASS\",\\n        \"gpu_work_started\": False,')
+a=s.index('    add(\"- M0–M2 未重跑。')
+b=s.index('    add()',a)
+s=s[:a]+'''    residuals = g[\"feature_statistics\"][\"m2_residuals_carried\"]
+    add(\"M0–M2 保留原有产物。腕为 Clean 臂中心估计代理，肘为双骨 IK 推断。\")
+    add(f\"尺度估计为 {residuals['scale_s_estimate']:.9g}，未采用身高尺度估计 \"
+        f\"{residuals['unused_height_scale_estimate']:.9g}。{residuals['clamped_frames']}/\"
+        f\"{residuals['pose_frames']} 帧超过 Lu+Lf 后夹紧，最大 reach error \"
+        f\"{residuals['max_reach_error']:.9g}，所有 M2 位姿均保留。\")
+    add(\"本阶段无蒙皮预览，Blender 缺失作为 M6 残留。\")
+'''+s[b:]
+s=s.replace('| **阶段状态 / 是否允许进入 GPU** | **{g[\\'status\\']}** / {\\'允许\\' if official_ok else \\'禁止\\'} | M3 不通过则禁止 GPU 推理与 32 次运行 |','| **M3 阶段状态** | **{g[\\'status\\']}** | 本次仅执行 CPU 特征门控 |')
+a=s.index('    add(\"## 5. Feature Round-trip\")')
+b=s.index('    add(\""'```text")'"',a)
+s=s[:a]+'''    add(\"## 5. Feature Round-trip 与失配诊断\")
+    add()
+    add(\"原 runner（北京时间 2026-12-04 22:38:43–22:38:54，exit=1）记录了 \"
+        \"RIC 2.776e-17、FK 1.195、FK 骨长误差约 1.7e-16 和朝向偏差 169.4°。\"
+        \"本次用同一组特征和 canonical GT 复现原 FK 偏差。\")
+    add()
+    add(\"RIC 用逐帧 facing 四元数的逆变换还原 RIFKE 坐标，累积由目标帧 facing \"
+        \"解码的根 XZ 速度，并从根位置通道取 Y。该路径独立于骨架 offsets 与非根 6D 旋转。\"
+        \"原 FK 解出的根轨迹和骨长仍吻合，因为根轨迹沿用同一积分，错误的骨向量保留了长度。\")
+    add()
+    add(\"训练 loader 的 "'`_precompute_object_type_meta` 用 "
+        "`offsets_from_positions(condition['"'tpos'], parents)"'`，其中 `tpos` 来自 "
+        "`cond['"'tpos_first_frame']"'`。该偏移等价于保存的 `cond['"'tpos_offsets']"'`，"
+        "其非根向量是在全局 T-pose 方向上用子减父得到的。原脚本却用 M2 raw BVH "
+        "父局部 offsets 进行 FK，这些向量只适用于 raw BVH 局部旋转。"
+        "本次保留 raw offsets 构造 canonical GT，恢复时改用 T-pose offsets。"
+        "官方推理后处理 `build_anim_from_npy` 同样使用 `tpos_offsets`，"
+        "且在恢复之后才为导出做逆缩放。")
+    add()
+    add("官方 `compute_rots_from_tpos` 取消 T-pose 局部旋转并按累计父级 T-pose "
+        "方向换基。HML 6D 用子节点槽存父旋转，根槽存 world→+Z 的 facing。"
+        "官方逆 HML 忽略根槽的 facing 来构造 FK 旋转，从根的直接子节点恢复根旋转，"
+        "合并同父副本并让叶关节保持单位旋转。两条旋转恢复路径均输入同一未归一化特征，"
+        "使用原 BVH 拓扑与 T-pose offsets，且无需再施加 facing 或再做 HML 重排。"
+        "`positions_global(recover_unimate_anim_from_rot(...))` 直接与位置 FK 交叉核验。")
+    add()
+    add("```json")
+    add(json.dumps(g["feature_statistics"]["fk_offset_diagnostics"], indent=2))
+    add("```")
+    add()
+'"'''+s[b:]
+s=s.replace('    official_ok = g[\"status\"] == \"PASS\"\\n','')
+s=s.replace('    add(\"- **未声称**：端到端成功；公制标定；若本门控失败仍可进入 GPU。\")','    add(\"本次结论限于 M3 门控。GPU 推理、nvidia-smi、Smoke Test 和 32 次运行均未启动。\")')
+p.write_text(s)
+PY
+mkdir -p logs/codex_m3/runtime
+export TZ=Asia/Shanghai HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HOME=/home/felix/hf-cache PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR=\""'$PWD/logs/codex_m3/runtime"
+{
+  date '"'+RUN_START %Y-%m-%d %H:%M:%S %Z (Asia/Shanghai, UTC+8)'
+  /home/felix/miniconda3/envs/unimate/bin/python -B scripts/m3_features.py --exp \""'$PWD"
+  m3_exit=$?
+  date "+RUN_END %Y-%m-%d %H:%M:%S %Z (Asia/Shanghai, UTC+8) exit=$m3_exit"
+} > logs/m3_features_codex_runner.log 2>&1
+cat logs/m3_features_codex_runner.log
+exit "$m3_exit"' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 10515ms:
+RUN_START 2026-12-04 22:43:18 CST (Asia/Shanghai, UTC+8)
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] === M3 start ===
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] IK motion poses=371 joints=22 expected features=370
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] FK offsets: derived vs cond tpos_offsets max=0; derived vs raw rig offsets (non-root) max=0.405214887
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] face_joint_idxs=[15, 16] names=['Shoulder_R', 'Shoulder_L'] body_axis=False
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] cond.scale_factor=0.956049069032627 (offsets already in this units; canonicalize scale_factor=1.0)
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] FK(M2 locals, offsets) vs stored global_positions maxerr=0.000e+00
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] canonicalize scale_factor passed=1.0 returned=1.0
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] root_pose_init_xz=[0. 0. 0.] ground_height=-6.938893903907228e-17
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] |manual official steps - canonicalize_anim(scale=1)| max=0.000e+00
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] non-root offset change after canonicalize max=0.000e+00 (expect ~0 if scale=1)
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] root offset [0.         0.88773312 0.        ] was [0.         0.88773312 0.        ]
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] canon pos root t0=[0.         0.88773312 0.        ] Ymin=0.000000 joint=Toes_R
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] frame0 facing quat=[ 1. -0.  0.  0.] |w|=1.000000 (identity => face +Z)
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] features shape=(370, 22, 12) (expect (370, 22, 12))
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] features nan=0 inf=0
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] stats requested=general resolved=objaverse (STATS_FALLBACK['general']) keys_identical=True
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] normalize invert maxerr=1.110e-16
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] norm features nan=0 inf=0
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] saved motion_features.npy, motion_features_normalized.npy, canonical_motion.npz
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] official _validate_motion valid=True reason='' tol=0.0001
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] Offset control (same features and canonical poses): {'derived_vs_cond_tpos_offsets_max': 0.0, 'derived_vs_raw_non_root_offsets_max': 0.4052148865229153, 'raw_offset_fk_component_max': 1.195001197711627, 'raw_offset_fk_euclidean_max': 1.3790513774696158}
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] RIC vs GT: max=2.77556e-17 mean=1.16288e-18 worst={'joint': 'Wrist_L', 'index': 21, 'mean': 1.0420061960428254e-18, 'max': 2.7755575615628914e-17}
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] FK  vs GT: max=2.61689e-08 mean=1.38182e-09 worst={'joint': 'Wrist_L', 'index': 21, 'mean': 1.8539575438687353e-08, 'max': 2.6168890334671673e-08}
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] RIC vs FK: max=2.61689e-08 mean=1.38182e-09
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] root traj {'ric_vs_gt_max': 2.168404344971009e-19, 'fk_vs_gt_max': 2.168404344971009e-19, 'ric_vs_fk_max': 0.0}
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] bone length {'gt_vs_rest_max': 1.2615662514647852e-08, 'ric_vs_rest_max': 1.2615662514647852e-08, 'fk_vs_rest_max': 1.3877787807814457e-16, 'ric_vs_gt_max': 5.551115123125783e-17, 'fk_vs_gt_max': 1.2615662570159003e-08}
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] facing {'ric_vs_gt_max_deg': 0.0, 'fk_vs_gt_max_deg': 0.0, 'ric_vs_gt_mean_deg': 0.0, 'fk_vs_gt_mean_deg': 0.0, 'frame0_facing_w': 1.0}
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] decoded root from features {'decoded_root_facing_vs_get_root_facing_max_deg': 0.0, 'decoded_root_pos_vs_gt_max': 2.168404344971009e-19}
+[2026-12-04 22:43:27 Beijing time (Asia/Shanghai, UTC+8)] rotation recovery {'nonleaf_joint_count': 17, 'recovered_vs_rebased_nonleaf_max_deg': 2.4148365394514667e-06, 'animation_fk_vs_position_fk_component_max': 0.0, 'animation_fk_vs_gt_component_max': 2.1468009786529407e-08, 'note': 'HML inverse restores BVH joint order; leaves decode to identity.'}
+[2026-12-04 22:43:27 Beijing time (Asia/Shanghai, UTC+8)] wrote /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/M3_REPORT.md
+[2026-12-04 22:43:27 Beijing time (Asia/Shanghai, UTC+8)] === M3 done status=PASS elapsed=8.4s ===
+RUN_END 2026-12-04 22:43:28 CST (Asia/Shanghai, UTC+8) exit=0
+
+codex
+The corrected CPU run passed UniMate’s validator at `1e-4`. Using the raw offsets on the same features reproduced the previous FK error of `1.195001`, while the official offsets reduced it to `2.146801e-08`. I’ll now verify the saved arrays and status files.
+exec
+/bin/bash -lc "export TZ=Asia/Shanghai HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HOME=/home/felix/hf-cache PYTHONDONTWRITEBYTECODE=1
+{
+date '+RUN_START %Y-%m-%d %H:%M:%S %Z (Asia/Shanghai, UTC+8)'
+/home/felix/miniconda3/envs/unimate/bin/python -B - <<'PY'
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, \"/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate\")
+from Animation import positions_global
+from unimate.dataset.mixture.dataset import _validate_motion
+from unimate.utils.motion_utils import (
+    recover_unimate_anim_from_rot,
+    recover_unimate_joint_pos_from_ric,
+    recover_unimate_joint_pos_from_rot,
+)
+
+p = Path(\"intermediate/m3\")
+f = np.load(p / \"motion_features.npy\")
+n = np.load(p / \"motion_features_normalized.npy\")
+c = np.load(p / \"canonical_motion.npz\")
+stats = np.load(p / \"normalization_arrays.npz\")
+status = json.loads(Path(\"logs/m3_status.json\").read_text())
+assert f.shape == n.shape == (370, 22, 12)
+assert c[\"global_positions\"].shape == (371, 22, 3)
+assert np.isfinite(f).all() and np.isfinite(n).all()
+recovered = n * stats[\"std\"] + stats[\"mean\"]
+print(\"Normalization inverse max:\", np.max(np.abs(recovered - f)))
+np.testing.assert_allclose(recovered, f, atol=1e-10, rtol=0)
+parents, offsets, gt = (c[k] for k in (\"parents\", \"feature_fk_tpos_offsets\", \"global_positions\"))
+for label, feats in ((\"saved raw\", f), (\"saved normalized after inversion\", recovered)):
+    valid, reason = _validate_motion(feats, parents, offsets, gt, recovery_tol=1e-4)
+    ric = float(np.max(np.abs(recover_unimate_joint_pos_from_ric(feats) - gt[:-1])))
+    fk_pos = recover_unimate_joint_pos_from_rot(feats, parents, offsets)
+    fk = float(np.max(np.abs(fk_pos - gt[:-1])))
+    anim_fk = positions_global(recover_unimate_anim_from_rot(feats, parents, offsets))
+    np.testing.assert_array_equal(anim_fk, fk_pos)
+    print(f\"{label}: official_valid={valid}, reason={reason"'!r}, ric_max={ric:.17g}, fk_max={fk:.17g}")
+    assert valid and ric <= 1e-4 and fk <= 1e-4
+    if label == "saved raw":
+        assert status["ric_component_abs_max"] == ric
+        assert status["fk_component_abs_max"] == fk
+assert status["status"] == "PASS" and status["official_validate_motion"] and not status["gpu_work_started"]
+PY
+m3_verify_exit=$?
+date "+RUN_END %Y-%m-%d %H:%M:%S %Z (Asia/Shanghai, UTC+8) exit=$m3_verify_exit"
+} >> logs/m3_features_codex_runner.log 2>&1
+tail -8 logs/m3_features_codex_runner.log
+exit "$m3_verify_exit"' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 4864ms:
+[2026-12-04 22:43:27 Beijing time (Asia/Shanghai, UTC+8)] wrote /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/M3_REPORT.md
+[2026-12-04 22:43:27 Beijing time (Asia/Shanghai, UTC+8)] === M3 done status=PASS elapsed=8.4s ===
+RUN_END 2026-12-04 22:43:28 CST (Asia/Shanghai, UTC+8) exit=0
+RUN_START 2026-12-04 22:43:48 CST (Asia/Shanghai, UTC+8)
+Normalization inverse max: 1.1102230246251565e-16
+saved raw: official_valid=True, reason='', ric_max=2.7755575615628914e-17, fk_max=2.1468009786529407e-08
+saved normalized after inversion: official_valid=True, reason='', ric_max=5.5511151231257827e-17, fk_max=2.1468009758773832e-08
+RUN_END 2026-12-04 22:43:53 CST (Asia/Shanghai, UTC+8) exit=0
+
+exec
+/bin/bash -lc "cat > reports/CODEX_M3_NOTE.md <<'EOF'
+# M3 implementation note
+
+M3 **PASS**. UniMate's unmodified "'`_validate_motion` returned `(True, "")`
+at `1e-4` over 370 feature frames and all 22 joints. The maximum absolute
+coordinate errors were `ric_max=2.7755575615628914e-17` and
+`fk_max=2.1468009786529407e-08`. FK through the recovered Animation matched
+the official position FK exactly. This result covers the M3 gate only.
+
+`scripts/m3_features.py` now derives FK offsets from the official
+`tpos_first_frame`, as the training loader does. The derived offsets match
+the condition'"'s "'`tpos_offsets` exactly. The raw BVH offsets still construct
+the canonical input poses. Passing those raw offsets to FK with the same
+features reproduced the original failure (maximum coordinate error
+1.195001197711627). The script also checks the M2 topology and T-pose
+reference against the condition, records both offset sets and reads the M2
+residuals from disk.
+
+The wrist remains an estimated Clean-arm-center proxy. The elbow remains
+a two-bone IK estimate. The scale estimate is 0.496558285189238 and the
+unused height-based estimate is 2.214014530470262. The M2 input retains
+all 371 poses, including 82 reach-clamped poses (maximum reach error
+approximately 0.0514). Skinned preview remains M6 work.
+
+## Commands and exit codes
+
+Run from the experiment root with Beijing time (Asia/Shanghai, UTC+8).
+
+```bash
+export TZ=Asia/Shanghai HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export HF_HOME=/home/felix/hf-cache PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR="$PWD/logs/codex_m3/runtime"
+mkdir -p "$MPLCONFIGDIR"
+/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m3_features.py --exp "$PWD"
+```
+
+- Original scheduler run, 2026-12-04 22:38:43–22:38:54, exit **1**. Original evidence in `logs/m3_features_runner.log`.
+- Corrected run, 2026-12-04 22:43:18–22:43:28, exit **0**.
+- Reload verification, 2026-12-04 22:43:48–22:43:53, exit **0**. Used the same Python with `-B -` and an inline verifier. Reloaded both feature arrays, canonical poses, FK offsets, normalization arrays and status. Re-ran the official gate on the saved features and on the inverse-normalized features, checked both FK APIs, and matched the raw maxima against the status file.
+- Both Codex run records and their process exit codes are in `logs/m3_features_codex_runner.log`.
+
+## Files updated
+
+- `scripts/m3_features.py`
+- `reports/M3_REPORT.md` and `reports/CODEX_M3_NOTE.md`
+- `intermediate/m3/motion_features.npy`, `motion_features_normalized.npy`, `feature_statistics.json`, `canonical_motion.npz` and `normalization_arrays.npz`
+- `logs/m3_features.log`, `logs/m3_features_codex_runner.log` and `logs/m3_status.json`
+- `visualizations/m3_roundtrip_error.png`, `m3_roundtrip_per_joint.png` and `m3_roundtrip_trajectories.png`
+
+GPU inference, nvidia-smi, the Smoke Test and the 32 runs were never started.
+The experiment'"'s earlier milestones and official source trees were accessed read-only.
+EOF
+ls logs/codex_m3/runtime
+cat logs/m3_status.json
+rg -n 'max_reach_error|clamped_frames' intermediate/m3/feature_statistics.json
+ls -l reports/{M3_REPORT,CODEX_M3_NOTE}.md intermediate/m3/* visualizations/m3*" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 205ms:
+fontlist-v390.json
+{
+  "stage": "M3",
+  "status": "PASS",
+  "time": "2026-12-04 22:43:27 Beijing time (Asia/Shanghai, UTC+8)",
+  "official_validate_motion": true,
+  "reason": "",
+  "ric_component_abs_max": 2.7755575615628914e-17,
+  "fk_component_abs_max": 2.1468009786529407e-08,
+  "recovery_tol": 0.0001,
+  "feature_shape": [
+    370,
+    22,
+    12
+  ],
+  "stats_key": "objaverse",
+  "official_roundtrip_gate_passed": true,
+  "gpu_work_started": false
+}
+273:    "clamped_frames": 82,
+275:    "max_reach_error": 0.051419329444180095,
+-rwxrwxrwx 1 felix felix 163704 Dec  4 22:43 intermediate/m3/canonical_motion.npz
+-rwxrwxrwx 1 felix felix   7809 Dec  4 22:43 intermediate/m3/feature_statistics.json
+-rwxrwxrwx 1 felix felix 781568 Dec  4 22:43 intermediate/m3/motion_features.npy
+-rwxrwxrwx 1 felix felix 781568 Dec  4 22:43 intermediate/m3/motion_features_normalized.npy
+-rwxrwxrwx 1 felix felix    750 Dec  4 22:43 intermediate/m3/normalization_arrays.npz
+-rwxrwxrwx 1 felix felix   2927 Dec  4 22:44 reports/CODEX_M3_NOTE.md
+-rwxrwxrwx 1 felix felix  12584 Dec  4 22:43 reports/M3_REPORT.md
+-rwxrwxrwx 1 felix felix  51806 Dec  4 22:43 visualizations/m3_roundtrip_error.png
+-rwxrwxrwx 1 felix felix  40184 Dec  4 22:43 visualizations/m3_roundtrip_per_joint.png
+-rwxrwxrwx 1 felix felix 234870 Dec  4 22:43 visualizations/m3_roundtrip_trajectories.png
+
+exec
+/bin/bash -lc 'unlink logs/codex_m3/runtime/fontlist-v390.json
+rmdir logs/codex_m3/runtime
+tail -2 logs/m3_features_codex_runner.log' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 15ms:
+saved normalized after inversion: official_valid=True, reason='', ric_max=5.5511151231257827e-17, fk_max=2.1468009758773832e-08
+RUN_END 2026-12-04 22:43:53 CST (Asia/Shanghai, UTC+8) exit=0
+
+codex
+**M3 PASS.** UniMate’s official `_validate_motion` returned `(True, "")` at tolerance `1e-4` across all 370 feature frames and 22 joints. The saved features reproduced `ric_max = 2.7755575615628914e-17` and `fk_max = 2.1468009786529407e-08`. The corrected run and saved-file verification both exited `0`.
+
+The previous FK check paired T-pose-relative rotations with raw BVH offsets. Those offsets reproduced `fk_max = 1.195001197711627` on the same features. Using offsets derived from the official T-pose positions resolved the mismatch. RIC already matched because it reconstructs positions independently of the skeleton offsets.
+
+The M2 residuals remain documented, including the estimated wrist proxy, two-bone IK elbow, estimated scale, and 82 of 371 reach-clamped poses. The maximum reach error was `0.0514193`. The skinned preview remains pending for M6. GPU work was correctly left unstarted, including `nvidia-smi`, inference, the Smoke Test, and the 32 runs.
+
+Updated paths relative to the experiment root:
+
+- `reports/M3_REPORT.md` and `reports/CODEX_M3_NOTE.md`
+- `scripts/m3_features.py`
+- `intermediate/m3/` — `motion_features.npy`, `motion_features_normalized.npy`, `feature_statistics.json`, `canonical_motion.npz`, and `normalization_arrays.npz`
+- `logs/` — `m3_features.log`, `m3_features_codex_runner.log`, and `m3_status.json`
+- `visualizations/` — `m3_roundtrip_error.png`, `m3_roundtrip_per_joint.png`, and `m3_roundtrip_trajectories.png`
+tokens used
+46,301
+**M3 PASS.** UniMate’s official `_validate_motion` returned `(True, "")` at tolerance `1e-4` across all 370 feature frames and 22 joints. The saved features reproduced `ric_max = 2.7755575615628914e-17` and `fk_max = 2.1468009786529407e-08`. The corrected run and saved-file verification both exited `0`.
+
+The previous FK check paired T-pose-relative rotations with raw BVH offsets. Those offsets reproduced `fk_max = 1.195001197711627` on the same features. Using offsets derived from the official T-pose positions resolved the mismatch. RIC already matched because it reconstructs positions independently of the skeleton offsets.
+
+The M2 residuals remain documented, including the estimated wrist proxy, two-bone IK elbow, estimated scale, and 82 of 371 reach-clamped poses. The maximum reach error was `0.0514193`. The skinned preview remains pending for M6. GPU work was correctly left unstarted, including `nvidia-smi`, inference, the Smoke Test, and the 32 runs.
+
+Updated paths relative to the experiment root:
+
+- `reports/M3_REPORT.md` and `reports/CODEX_M3_NOTE.md`
+- `scripts/m3_features.py`
+- `intermediate/m3/` — `motion_features.npy`, `motion_features_normalized.npy`, `feature_statistics.json`, `canonical_motion.npz`, and `normalization_arrays.npz`
+- `logs/` — `m3_features.log`, `m3_features_codex_runner.log`, and `m3_status.json`
+- `visualizations/` — `m3_roundtrip_error.png`, `m3_roundtrip_per_joint.png`, and `m3_roundtrip_trajectories.png`
+CODEX_PROCESS_EXIT=0
+RUN_END 2026-12-04 22:44:27 CST exit=0
+WROTE_AFTER /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m3/snapshot_after_20261204-224145.txt
+=== protected tree snapshot diff (should be empty or metadata-only if clocks unchanged) ===
+PROTECTED_TREES_UNCHANGED

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/scripts/verify_experiment.py", line 76, in <module>
+    assert decoded_frames == list(range(job['expected_frames'])), (tag, len(decoded_frames))
+AssertionError: ('A_o10_s42', 321)
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/scripts/verify_experiment.py", line 76, in <module>
+    assert decoded_frames == list(range(job['expected_frames'])), (tag, len(decoded_frames))
+AssertionError: ('A_o10_s42', 160)
+VERIFIED 5 cases; D executed

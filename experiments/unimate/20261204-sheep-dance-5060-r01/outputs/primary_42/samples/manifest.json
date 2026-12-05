@@ -1,0 +1,84 @@
+{
+  "format": "unimate-samples/1",
+  "motions_dir": "motions",
+  "runs": [
+    {
+      "exp_dir": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3",
+      "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+      "cfg_scale": 3.0,
+      "seed": 42,
+      "mode": "text"
+    }
+  ],
+  "assets": {
+    "Sheep": {
+      "source": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain",
+      "dataset": null,
+      "cond_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy",
+      "cond_key": "Sheep",
+      "canonical_glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/Sheep.glb",
+      "stats_dataset": "general",
+      "joint_names": [
+        "root",
+        "Body",
+        "Shoulders",
+        "FrontLeg.L",
+        "FrontLeg.R",
+        "BackLeg.L",
+        "BackLeg.R",
+        "Hips",
+        "Back",
+        "Neck",
+        "FrontUpLeg.L",
+        "FrontUpLeg.R",
+        "BackUpLeg.L",
+        "BackUpLeg.R",
+        "Torso",
+        "Head",
+        "FrontLowLeg.L",
+        "FrontLowLeg.R",
+        "BackLowLeg.L",
+        "BackLowLeg.R",
+        "FrontFoot.L",
+        "FrontFoot.R",
+        "BackFoot.L",
+        "BackFoot.R"
+      ],
+      "frame_digest": "003b495a972b3048a562ceb942cbe773b7e84020"
+    }
+  },
+  "samples": {
+    "Sheep-side_step-rep_0-0.npy": {
+      "asset": "Sheep",
+      "case_id": "Sheep-side_step",
+      "prompt": "A sheep performs a four-beat side-step dance in place: it steps left with its left feet, brings its right feet toward them, then steps right with its right feet and brings its left feet toward them, swaying gently on every beat.",
+      "kind": "sample",
+      "run": 0,
+      "frame_digest": "003b495a972b3048a562ceb942cbe773b7e84020"
+    },
+    "Sheep-head_tap-rep_0-0.npy": {
+      "asset": "Sheep",
+      "case_id": "Sheep-head_tap",
+      "prompt": "A sheep dances in place, shaking its head left and right and swaying its body from side to side while alternately tapping the ground with its left and right front hooves in a steady rhythm.",
+      "kind": "sample",
+      "run": 0,
+      "frame_digest": "003b495a972b3048a562ceb942cbe773b7e84020"
+    },
+    "Sheep-two_hops_quarter_turn-rep_0-0.npy": {
+      "asset": "Sheep",
+      "case_id": "Sheep-two_hops_quarter_turn",
+      "prompt": "A sheep makes two consecutive short hops in place, landing briefly between them, and turns one quarter turn to its left during the second hop.",
+      "kind": "sample",
+      "run": 0,
+      "frame_digest": "003b495a972b3048a562ceb942cbe773b7e84020"
+    },
+    "Sheep-generic_dance-rep_0-0.npy": {
+      "asset": "Sheep",
+      "case_id": "Sheep-generic_dance",
+      "prompt": "A sheep dances.",
+      "kind": "sample",
+      "run": 0,
+      "frame_digest": "003b495a972b3048a562ceb942cbe773b7e84020"
+    }
+  }
+}

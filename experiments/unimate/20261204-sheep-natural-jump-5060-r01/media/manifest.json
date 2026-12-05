@@ -1,0 +1,490 @@
+{
+  "method": "Orthographic software rendering of freshly reimported Blender-evaluated skinned vertices; no NPY skeleton-only rendering.",
+  "fps": 30,
+  "keyframes_clip_indices_default": [
+    0,
+    7,
+    19,
+    28,
+    39,
+    50,
+    58,
+    59
+  ],
+  "keyframes_clip_indices_by_video": {
+    "best_reference": [
+      0,
+      10,
+      14,
+      20,
+      24,
+      28,
+      33,
+      38,
+      43,
+      48,
+      54,
+      59
+    ]
+  },
+  "canvas_per_panel": [
+    420,
+    360
+  ],
+  "camera_direction_toward_camera": [
+    0.8774330708611853,
+    -0.38022099737318027,
+    0.2924776902870617
+  ],
+  "camera_shared_within_each_video": true,
+  "sources": {
+    "a_42": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/a_42/Sheep-a_42-rep_0-0.glb",
+      "glb_sha256": "91e0a3b9f36b8ea0607f47f61b0e55608053767b64f530e2915428a2b204e325",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/geometry/a_42.npz",
+      "geometry_sha256": "d17e00b91fc21e33b3ad14653d9fc6c55a15adadc37a6f6fe150183583ee0d86"
+    },
+    "a_43": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/a_43/Sheep-a_43-rep_0-0.glb",
+      "glb_sha256": "975c332991cfe442303a9c5112055b4f6cb6dec842c3ae8c93a83b0ed9d9f5d2",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/geometry/a_43.npz",
+      "geometry_sha256": "68e7bea4817876a109bff73898930ae9dcbee0195b807d268e6390417cbbf731"
+    },
+    "b_42": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/b_42/Sheep-b_42-rep_0-0.glb",
+      "glb_sha256": "540f97cd8ef19fdc560f2479592644ae36f45b6223e1efb1347b8b5a0264e0a2",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/geometry/b_42.npz",
+      "geometry_sha256": "d8c936e3ecb17ca0fd369ceaefbbc42e7cd1dbe3902a928c616e0896c03619ad"
+    },
+    "b_43": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/b_43/Sheep-b_43-rep_0-0.glb",
+      "glb_sha256": "6fab5c8a7e4f98aaf486b96d11d7140682a84b4d50c241175dd3a797f3b54e92",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/geometry/b_43.npz",
+      "geometry_sha256": "b9536c312050b71c1da7a7b51be2f07fd3c92cbba7e59723ff6e131025c20097"
+    },
+    "c_slerp": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/c_slerp/Sheep-c_slerp-rep_0-0.glb",
+      "glb_sha256": "b85dc4be671154384b084444473433abcbaec01bdd75e5f804a06b73e7eb6d91",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/geometry/c_slerp.npz",
+      "geometry_sha256": "09e305373137045917137e185a1f43fc0d14ef3cd0d3944b0cb88e959862b3d0"
+    },
+    "c_smooth": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/c_smooth/Sheep-c_smooth-rep_0-0.glb",
+      "glb_sha256": "a85a8b3051de84901272487d95986bd8c446b98421405e34c65384382f71193e",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/geometry/c_smooth.npz",
+      "geometry_sha256": "05228f15c18a5654fae403cf0e38572f498962df0dab94ddb42a4f04646e806d"
+    },
+    "d_42": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_42/Sheep-d_42-rep_0-0.glb",
+      "glb_sha256": "b5c21320d0a06ea8833170cd8ae20d1291e75f947931a0759d28eb922e3333d4",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/geometry/d_42.npz",
+      "geometry_sha256": "17fb161a142f6ef48a397be837ebd9262515caf3133dba8b2ae87d1e555739d9"
+    },
+    "d_43": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_43/Sheep-d_43-rep_0-0.glb",
+      "glb_sha256": "4d6276e03d39703325e980fa6472aab0c97acb2fdb5ed52c4f24d12d9aa45ee8",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/geometry/d_43.npz",
+      "geometry_sha256": "9b038d79f5beaf410a251df85afa900f68d4744b429b35deae2d94869fd64d1e"
+    },
+    "d_slerp": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_slerp/Sheep-d_slerp-rep_0-0.glb",
+      "glb_sha256": "4a7d2ca7c2c7661272550ac590c7f687cf5d61593d1e63601c12be11f03cce06",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/geometry/d_slerp.npz",
+      "geometry_sha256": "21d113719b19d7430f48a2fb5dae6eab1d6312e9abad7941e17039e076b9c030"
+    },
+    "d_smooth": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_smooth/Sheep-d_smooth-rep_0-0.glb",
+      "glb_sha256": "f660c50560ae52c9bca83b9269ca09cf6918ddcef6279c7b8d235b7764a8b637",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/geometry/d_smooth.npz",
+      "geometry_sha256": "28f616b61884c93256c573549e17acf2b24f86ca398a0298c7ad91d03a58759a"
+    },
+    "reference": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/reference/Sheep-reference-rep_0-0.glb",
+      "glb_sha256": "be3b6c60572e1603f6c15fe974302b215769565c2631da91de484594af176f79",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/geometry/reference.npz",
+      "geometry_sha256": "e7b84507a4e197e650b24cbebb30c4f150e4ab4c440a0388f31d64d126705c23"
+    }
+  },
+  "outputs": {
+    "ab_seed42.mp4": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/ab_seed42.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/ab_seed42.mp4",
+      "sha256": "faa2cd4651170f1021bc32667cbb3f2ce7fd4e8cc984e04036297ba2b61a5955",
+      "bytes": 407403,
+      "source_tags": [
+        "reference",
+        "a_42",
+        "b_42",
+        "c_slerp"
+      ],
+      "pixels_per_world_unit": 153.2010155631062,
+      "projected_center": [
+        -0.16056313289175755,
+        0.7005259795891504
+      ],
+      "canvas": [
+        1680,
+        360
+      ],
+      "keyframes": [
+        0,
+        7,
+        19,
+        28,
+        39,
+        50,
+        58,
+        59
+      ]
+    },
+    "ab_seed42_keyframes.jpg": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/ab_seed42_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/ab_seed42_keyframes.jpg",
+      "sha256": "08a82051b0eeb0b334b08ebbb9899203b40274f718bd029ecbcbb94780dcae5d",
+      "bytes": 1271237,
+      "source_tags": [
+        "reference",
+        "a_42",
+        "b_42",
+        "c_slerp"
+      ],
+      "pixels_per_world_unit": 153.2010155631062,
+      "projected_center": [
+        -0.16056313289175755,
+        0.7005259795891504
+      ],
+      "canvas": [
+        1680,
+        2880
+      ],
+      "keyframes": [
+        0,
+        7,
+        19,
+        28,
+        39,
+        50,
+        58,
+        59
+      ]
+    },
+    "ab_seed43.mp4": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/ab_seed43.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/ab_seed43.mp4",
+      "sha256": "3b58b9b06334c89c042f6168b84c9fb671869a66565c84b4cc1e0deddd364081",
+      "bytes": 388459,
+      "source_tags": [
+        "reference",
+        "a_43",
+        "b_43",
+        "c_slerp"
+      ],
+      "pixels_per_world_unit": 110.80704914800653,
+      "projected_center": [
+        -0.11514841309659851,
+        1.0189348825426425
+      ],
+      "canvas": [
+        1680,
+        360
+      ],
+      "keyframes": [
+        0,
+        7,
+        19,
+        28,
+        39,
+        50,
+        58,
+        59
+      ]
+    },
+    "ab_seed43_keyframes.jpg": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/ab_seed43_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/ab_seed43_keyframes.jpg",
+      "sha256": "99c8285ea92cbb2e34554ac45938c5f67683db5b5e546696ca1fd38a991f85f7",
+      "bytes": 1192214,
+      "source_tags": [
+        "reference",
+        "a_43",
+        "b_43",
+        "c_slerp"
+      ],
+      "pixels_per_world_unit": 110.80704914800653,
+      "projected_center": [
+        -0.11514841309659851,
+        1.0189348825426425
+      ],
+      "canvas": [
+        1680,
+        2880
+      ],
+      "keyframes": [
+        0,
+        7,
+        19,
+        28,
+        39,
+        50,
+        58,
+        59
+      ]
+    },
+    "c_reference_controls.mp4": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/c_reference_controls.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/c_reference_controls.mp4",
+      "sha256": "82493880fc0b7a1634e2d329714f709014c787afb57b27463830137d8ff9a4fa",
+      "bytes": 321237,
+      "source_tags": [
+        "reference",
+        "c_slerp",
+        "c_smooth"
+      ],
+      "pixels_per_world_unit": 153.2010155631062,
+      "projected_center": [
+        -0.16205368879409066,
+        0.7005259795891504
+      ],
+      "canvas": [
+        1260,
+        360
+      ],
+      "keyframes": [
+        0,
+        7,
+        19,
+        28,
+        39,
+        50,
+        58,
+        59
+      ]
+    },
+    "c_reference_controls_keyframes.jpg": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/c_reference_controls_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/c_reference_controls_keyframes.jpg",
+      "sha256": "382144db2bf198065385b6d5f8f511b4907b355fbcd9fdb09fc6f303a7fb6a97",
+      "bytes": 966001,
+      "source_tags": [
+        "reference",
+        "c_slerp",
+        "c_smooth"
+      ],
+      "pixels_per_world_unit": 153.2010155631062,
+      "projected_center": [
+        -0.16205368879409066,
+        0.7005259795891504
+      ],
+      "canvas": [
+        1260,
+        2880
+      ],
+      "keyframes": [
+        0,
+        7,
+        19,
+        28,
+        39,
+        50,
+        58,
+        59
+      ]
+    },
+    "d_seed42.mp4": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/d_seed42.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/d_seed42.mp4",
+      "sha256": "ec4d8221f9f5ca726bb55332ecf2bac23ef54fe2c2146b22dccdede86b5d4b59",
+      "bytes": 528343,
+      "source_tags": [
+        "reference",
+        "b_42",
+        "d_42",
+        "d_slerp",
+        "d_smooth"
+      ],
+      "pixels_per_world_unit": 152.88436080959812,
+      "projected_center": [
+        -0.16068148039518293,
+        0.6988960205715785
+      ],
+      "canvas": [
+        2100,
+        360
+      ],
+      "keyframes": [
+        0,
+        7,
+        19,
+        28,
+        39,
+        50,
+        58,
+        59
+      ]
+    },
+    "d_seed42_keyframes.jpg": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/d_seed42_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/d_seed42_keyframes.jpg",
+      "sha256": "d0e451adcf3058c97f99f1f1788867e58021d4077371f12fa1bc6043881c4834",
+      "bytes": 1602966,
+      "source_tags": [
+        "reference",
+        "b_42",
+        "d_42",
+        "d_slerp",
+        "d_smooth"
+      ],
+      "pixels_per_world_unit": 152.88436080959812,
+      "projected_center": [
+        -0.16068148039518293,
+        0.6988960205715785
+      ],
+      "canvas": [
+        2100,
+        2880
+      ],
+      "keyframes": [
+        0,
+        7,
+        19,
+        28,
+        39,
+        50,
+        58,
+        59
+      ]
+    },
+    "d_seed43.mp4": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/d_seed43.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/d_seed43.mp4",
+      "sha256": "397d6d9b020ffe5229c69d5fce7e9af8c2f5ab3c81d5db0fc662f2878aa45117",
+      "bytes": 477792,
+      "source_tags": [
+        "reference",
+        "b_43",
+        "d_43",
+        "d_slerp",
+        "d_smooth"
+      ],
+      "pixels_per_world_unit": 108.33567015888276,
+      "projected_center": [
+        -0.12391422409365999,
+        0.9923853974857939
+      ],
+      "canvas": [
+        2100,
+        360
+      ],
+      "keyframes": [
+        0,
+        7,
+        19,
+        28,
+        39,
+        50,
+        58,
+        59
+      ]
+    },
+    "d_seed43_keyframes.jpg": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/d_seed43_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/d_seed43_keyframes.jpg",
+      "sha256": "41c54fa6785b088b5b8129a524d750def6102ed83b896c8eeedd55bc19d6e0a7",
+      "bytes": 1524502,
+      "source_tags": [
+        "reference",
+        "b_43",
+        "d_43",
+        "d_slerp",
+        "d_smooth"
+      ],
+      "pixels_per_world_unit": 108.33567015888276,
+      "projected_center": [
+        -0.12391422409365999,
+        0.9923853974857939
+      ],
+      "canvas": [
+        2100,
+        2880
+      ],
+      "keyframes": [
+        0,
+        7,
+        19,
+        28,
+        39,
+        50,
+        58,
+        59
+      ]
+    },
+    "best_reference.mp4": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/best_reference.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/best_reference.mp4",
+      "sha256": "c3ec1f593c317cfbea169451bab13e1018c7a24a027f37910b5e9df1da08d1e5",
+      "bytes": 326646,
+      "source_tags": [
+        "reference",
+        "d_slerp",
+        "d_smooth"
+      ],
+      "pixels_per_world_unit": 152.89295728042313,
+      "projected_center": [
+        -0.16217453428962542,
+        0.6988491306144601
+      ],
+      "canvas": [
+        1260,
+        360
+      ],
+      "keyframes": [
+        0,
+        10,
+        14,
+        20,
+        24,
+        28,
+        33,
+        38,
+        43,
+        48,
+        54,
+        59
+      ]
+    },
+    "best_reference_keyframes.jpg": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/best_reference_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/best_reference_keyframes.jpg",
+      "sha256": "312415c3e07a4b2c1f259e4b4db8756f2d68d1a5cc110df436b02847632c0dcb",
+      "bytes": 1455140,
+      "source_tags": [
+        "reference",
+        "d_slerp",
+        "d_smooth"
+      ],
+      "pixels_per_world_unit": 152.89295728042313,
+      "projected_center": [
+        -0.16217453428962542,
+        0.6988491306144601
+      ],
+      "canvas": [
+        1260,
+        4320
+      ],
+      "keyframes": [
+        0,
+        10,
+        14,
+        20,
+        24,
+        28,
+        33,
+        38,
+        43,
+        48,
+        54,
+        59
+      ]
+    }
+  }
+}

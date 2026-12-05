@@ -1,0 +1,178 @@
+{
+  "method": "Orthographic software rendering of freshly reimported Blender-evaluated skinned vertices; no NPY skeleton-only rendering.",
+  "fps": 30,
+  "keyframes_clip_indices_default": [
+    0,
+    19,
+    27,
+    28,
+    29,
+    39,
+    58,
+    59
+  ],
+  "canvas_per_panel": [
+    420,
+    360
+  ],
+  "camera_direction_toward_camera": [
+    0.8774330708611853,
+    -0.38022099737318027,
+    0.2924776902870617
+  ],
+  "camera_shared_within_each_video": true,
+  "sources": {
+    "e_42": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/exports/glb/e_42/Sheep-e_42-rep_0-0.glb",
+      "glb_sha256": "23c91b2fab0a9ae86882024bf1180699f6331646f0dff098c3b1123b5fc9310c",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/exports/geometry/e_42.npz",
+      "geometry_sha256": "d40610b203b9abc69e436d0f6498d48106d1689008fae5deb2ac58af813fe24f"
+    },
+    "e_43": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/exports/glb/e_43/Sheep-e_43-rep_0-0.glb",
+      "glb_sha256": "b999c03bec5837bf534ea81636b925e5475604f3db273af14e7bec29f1eef7a8",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/exports/geometry/e_43.npz",
+      "geometry_sha256": "52db26c71766432910d0a73e3c96e70b33afec24babca4935f495299f7fdd76f"
+    },
+    "h_42": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/exports/glb/h_42/Sheep-h_42-rep_0-0.glb",
+      "glb_sha256": "2ef64bf8f74b78cc205d111d5db834ddfdd52ba6ccfbc0056f90899bfc9c6e03",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/exports/geometry/h_42.npz",
+      "geometry_sha256": "4622eaf5218e48457716a21049a76d4a0a4127009ea81c2664e83a92f12e0f39"
+    },
+    "h_43": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/exports/glb/h_43/Sheep-h_43-rep_0-0.glb",
+      "glb_sha256": "9e95c9314170da78ea879d5dab24d39492ce1fd64f39d9c0183eaffacbca7563",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/exports/geometry/h_43.npz",
+      "geometry_sha256": "121f3fcf7d76fe9026cdb0789cacf4dc176e57191933bad42ad7e0c5e527b712"
+    },
+    "reference": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/exports/glb/reference/Sheep-reference-rep_0-0.glb",
+      "glb_sha256": "be3b6c60572e1603f6c15fe974302b215769565c2631da91de484594af176f79",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/exports/geometry/reference.npz",
+      "geometry_sha256": "2644eeac373e5cb12580a3fcb3462199c54008948535080b8904c6191206b302"
+    }
+  },
+  "outputs": {
+    "root_height_seed42.mp4": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/media/root_height_seed42.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-root-height-5060-r01/media/root_height_seed42.mp4",
+      "sha256": "cdb2f34b9a0f47bdca315d0b6798fe755e6e13f8765cc4b01f96d7b729716beb",
+      "bytes": 327558,
+      "source_tags": [
+        "reference",
+        "e_42",
+        "h_42"
+      ],
+      "pixels_per_world_unit": 152.97175510990715,
+      "projected_center": [
+        -0.15884164534395268,
+        0.7008672211649574
+      ],
+      "canvas": [
+        1260,
+        360
+      ],
+      "keyframes": [
+        0,
+        19,
+        27,
+        28,
+        29,
+        39,
+        58,
+        59
+      ]
+    },
+    "root_height_seed42_keyframes.jpg": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/media/root_height_seed42_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-root-height-5060-r01/media/root_height_seed42_keyframes.jpg",
+      "sha256": "bd37b9045e83084cf139fa70cfae9ae9f65c57c66dc429f4cf3208cf20f1bca3",
+      "bytes": 983522,
+      "source_tags": [
+        "reference",
+        "e_42",
+        "h_42"
+      ],
+      "pixels_per_world_unit": 152.97175510990715,
+      "projected_center": [
+        -0.15884164534395268,
+        0.7008672211649574
+      ],
+      "canvas": [
+        1260,
+        2880
+      ],
+      "keyframes": [
+        0,
+        19,
+        27,
+        28,
+        29,
+        39,
+        58,
+        59
+      ]
+    },
+    "root_height_seed43.mp4": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/media/root_height_seed43.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-root-height-5060-r01/media/root_height_seed43.mp4",
+      "sha256": "9d0f99debb73c3a9b8078dfb865b0637d51b733bc22c151a08e46d0864abb5d2",
+      "bytes": 331006,
+      "source_tags": [
+        "reference",
+        "e_43",
+        "h_43"
+      ],
+      "pixels_per_world_unit": 112.7256218091971,
+      "projected_center": [
+        -0.05193058215530949,
+        0.9862645971652496
+      ],
+      "canvas": [
+        1260,
+        360
+      ],
+      "keyframes": [
+        0,
+        19,
+        27,
+        28,
+        29,
+        39,
+        58,
+        59
+      ]
+    },
+    "root_height_seed43_keyframes.jpg": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/media/root_height_seed43_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-root-height-5060-r01/media/root_height_seed43_keyframes.jpg",
+      "sha256": "ad6ef6aefc1dc6b436061eac02ac94076fc8f7a131c70d17524b9e3507b9c8e1",
+      "bytes": 938383,
+      "source_tags": [
+        "reference",
+        "e_43",
+        "h_43"
+      ],
+      "pixels_per_world_unit": 112.7256218091971,
+      "projected_center": [
+        -0.05193058215530949,
+        0.9862645971652496
+      ],
+      "canvas": [
+        1260,
+        2880
+      ],
+      "keyframes": [
+        0,
+        19,
+        27,
+        28,
+        29,
+        39,
+        58,
+        59
+      ]
+    }
+  }
+}

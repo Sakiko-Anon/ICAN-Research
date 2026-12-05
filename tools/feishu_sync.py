@@ -32,9 +32,17 @@ REPORTS = (
     "kimi-followup/REPORT_zh.md", "delivery/SETUP_REPORT.md",
 )
 MANIFESTS = (
-    "run.json", "RUN_MANIFEST.json", "media/manifest.json", "preview_manifest_primary.json",
-    "verification.json", "kimi-followup/preview_manifest.json",
+    "manifest.json", "run.json", "RUN_MANIFEST.json", "media/manifest.json",
+    "preview_manifest_primary.json", "verification.json", "kimi-followup/preview_manifest.json",
 )
+URL_FIELD_LABELS = {
+    "GitHub 实验报告": "查看报告",
+    "实验产物索引": "查看产物索引",
+    "GitHub 实验目录": "查看目录",
+    "GitHub README": "查看 README",
+    "最终产物及预览": "查看预览",
+    "飞书云盘档案": "查看云盘大文件",
+}
 RUN_ID = re.compile(r"^\d{8}-[\w.-]+$", re.ASCII)
 STATUSES = {"运行完成", "运行受阻", "未执行", "待复核", "进行中"}
 
@@ -93,52 +101,102 @@ def github_link(path, archive_sha):
     return f"{REPO}/blob/{commit or archive_sha}/{quote(name, safe='/')}"
 
 
+def github_dir_link(path, archive_sha):
+    if path is None or not archive_sha:
+        return None
+    name = relative(path)
+    if git("cat-file", "-e", f"{archive_sha}:{name}").returncode != 0:
+        return None
+    last_change = git("log", "-1", "--format=%H", archive_sha, "--", name)
+    commit = last_change.stdout.strip() if last_change.returncode == 0 else ""
+    return f"{REPO}/tree/{commit or archive_sha}/{quote(name, safe='/')}"
+
+
+def validate_https_url(url, experiment_id):
+    if url is None:
+        return None
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        raise SyncError(f"{experiment_id} 的链接须为团队可访问的 HTTPS 链接：{url}")
+    return url
+
+
 def run_fields(directory, module, archive_sha):
-    manifest = first_file(directory, ("run.json", "RUN_MANIFEST.json"))
-    info = read_json(manifest) if manifest else {}
+    manifest_std = directory / "manifest.json"
+    std_info = read_json(manifest_std) if manifest_std.is_file() else {}
+    legacy_manifest = first_file(directory, ("run.json", "RUN_MANIFEST.json"))
+    info = read_json(legacy_manifest) if legacy_manifest else {}
     meta = info.get("feishu_sync", {})
     if not isinstance(meta, dict):
-        raise SyncError(f"{manifest} 中的 feishu_sync 应为对象")
+        raise SyncError(f"{legacy_manifest} 中的 feishu_sync 应为对象")
     report = first_file(directory, REPORTS)
+    readme = first_file(directory, ("README.md",))
     plan = first_file(directory, ("PLAN.md", "README.md"))
     title, summary = report_excerpt(report or plan)
-    experiment_id = info.get("run_id") or info.get("run") or directory.name
+    experiment_id = std_info.get("run_id") or info.get("run_id") or info.get("run") or directory.name
     validation = info.get("validation") or {}
-    execution = info.get("execution") or {}
-    status = meta.get("status")
+    execution = info.get("execution") or std_info.get("execution") or {}
+    status = meta.get("status") or std_info.get("status")
     exit_code = directory / "logs/exit-code.txt"
     if status is None:
         if exit_code.is_file():
             status = "运行完成" if int(exit_code.read_text(encoding="ascii").strip()) == 0 else "运行受阻"
-        elif not report and not info.get("argv") and (plan or manifest) and not info.get("outputs") and validation.get("technical") in (None, "not_run"):
+        elif not report and not info.get("argv") and (plan or legacy_manifest) and not info.get("outputs") and validation.get("technical") in (None, "not_run"):
             status = "未执行"
     if status is not None and status not in STATUSES:
         raise SyncError(f"{experiment_id} 的运行状态无法识别：{status}")
     if not isinstance(experiment_id, str) or not experiment_id.strip():
         raise SyncError(f"{directory} 的实验 ID 无效")
-    archive_path = report or plan or manifest or directory
-    artifact_url = meta.get("artifacts_url")
-    if artifact_url is not None:
-        parsed = urlsplit(artifact_url)
-        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
-            raise SyncError(f"{experiment_id} 的产物链接须为团队可访问的 HTTPS 链接")
-    if not artifact_url:
-        artifact_url = next((link for name in MANIFESTS if (directory / name).is_file()
-                             if (link := github_link(directory / name, archive_sha))), None)
-    run_date = meta.get("date")
+    archive_path = report or plan or manifest_std or legacy_manifest or directory
+
+    drive_meta = std_info.get("feishu_drive") or {}
+    drive_url = validate_https_url(drive_meta.get("folder_url") or meta.get("artifacts_url"), experiment_id)
+
+    artifact_url = next((link for name in MANIFESTS if (directory / name).is_file()
+                         if (link := github_link(directory / name, archive_sha))), None)
+    preview_rel = std_info.get("primary_preview")
+    preview_url = None
+    if preview_rel and (directory / preview_rel).is_file():
+        preview_url = github_link(directory / preview_rel, archive_sha)
+    if not preview_url:
+        outputs_readme = directory / "outputs/README.md"
+        if outputs_readme.is_file():
+            preview_url = github_link(outputs_readme, archive_sha)
+    if not preview_url and drive_meta.get("primary_preview_url"):
+        preview_url = validate_https_url(drive_meta["primary_preview_url"], experiment_id)
+
+    evidence_lines = []
+    for candidate in ("README.md", "COMMANDS.md", "commands.md", "manifest.json", "run.json", "RUN_MANIFEST.json", "verification.json", "outputs/README.md"):
+        if (directory / candidate).is_file():
+            rel_c = relative(directory / candidate)
+            if rel_c not in evidence_lines:
+                evidence_lines.append(rel_c)
+    if preview_rel and (directory / preview_rel).is_file():
+        rel_p = relative(directory / preview_rel)
+        if rel_p not in evidence_lines:
+            evidence_lines.append(rel_p)
+    if drive_url:
+        evidence_lines.append(f"飞书云盘: {drive_url}")
+
+    run_date = meta.get("date") or std_info.get("date")
     if not run_date and RUN_ID.fullmatch(experiment_id):
         run_date = f"{experiment_id[:4]}-{experiment_id[4:6]}-{experiment_id[6:8]}"
     return {
         "实验 ID": experiment_id.strip(),
-        "实验名称": meta.get("title") or title or experiment_id,
-        "模块": [MODULES.get(str(info.get("project") or module).casefold(), MODULES[module])],
-        "档案摘要": meta.get("summary") or summary,
+        "实验名称": meta.get("title") or std_info.get("title") or title or experiment_id,
+        "模块": [MODULES.get(str(info.get("project") or std_info.get("project") or module).casefold(), MODULES[module])],
+        "档案摘要": meta.get("summary") or std_info.get("summary") or summary,
         "运行状态": [status] if status else None,
         "实验日期": date.fromisoformat(run_date).isoformat() + " 00:00" if run_date else None,
         "源相对路径": relative(archive_path),
         "代码版本": execution.get("code_revision"),
+        "GitHub 实验目录": github_dir_link(directory, archive_sha),
+        "GitHub README": github_link(readme, archive_sha),
         "GitHub 实验报告": github_link(report or plan, archive_sha),
-        "实验产物索引": artifact_url,
+        "实验产物索引": artifact_url or drive_url,
+        "最终产物及预览": preview_url,
+        "飞书云盘档案": drive_url,
+        "补充证据路径": "\n".join(evidence_lines) if evidence_lines else None,
     }
 
 
@@ -151,15 +209,39 @@ def scan(directory, archive_sha):
             report = ROOT / entry["refs"][0]["path"]
             artifact = next((ROOT / ref["path"] for ref in entry["refs"]
                              if "清单" in ref["label"] and (ROOT / ref["path"]).is_file()), index)
+            exp_dir = ROOT / entry["dir"] if entry.get("dir") else report.parent
+            readme_path = ROOT / entry["readme"] if entry.get("readme") else None
+            preview_path = ROOT / entry["preview"] if entry.get("preview") else None
+            drive_url = validate_https_url(entry.get("feishu_drive_url"), entry["id"])
+            preview_url = github_link(preview_path, archive_sha) if preview_path and preview_path.is_file() else None
+            if not preview_url and entry.get("preview_feishu_url"):
+                preview_url = validate_https_url(entry["preview_feishu_url"], entry["id"])
+            extra = [ref["path"] for ref in entry["refs"]]
+            if drive_url:
+                extra.append(f"飞书云盘: {drive_url}")
             yield {
-                "实验 ID": entry["id"], "实验名称": entry["title"],
-                "模块": [MODULES[entry["project"].casefold()]], "档案摘要": entry["technical"],
+                "实验 ID": entry["id"],
+                "实验名称": entry["title"],
+                "模块": [MODULES[entry["project"].casefold()]],
+                "档案摘要": entry["technical"],
                 "实验日期": f"{entry['id'][:4]}-{entry['id'][4:6]}-{entry['id'][6:8]} 00:00",
-                "源相对路径": relative(report), "GitHub 实验报告": github_link(report, archive_sha),
+                "源相对路径": relative(report),
+                "GitHub 实验目录": github_dir_link(exp_dir, archive_sha),
+                "GitHub README": github_link(readme_path, archive_sha) if readme_path and readme_path.is_file() else github_link(index.parent / "README.md", archive_sha),
+                "GitHub 实验报告": github_link(report, archive_sha),
                 "实验产物索引": github_link(artifact, archive_sha),
+                "最终产物及预览": preview_url,
+                "飞书云盘档案": drive_url,
+                "补充证据路径": "\n".join(extra),
             }
     name = directory.name.casefold()
-    if name == "mocapanything_v2_setup" or RUN_ID.fullmatch(name) or (directory / "run.json").is_file():
+    if name == "mocapanything_v2_setup":
+        yield run_fields(directory, name, archive_sha)
+        for child in sorted(directory.iterdir()):
+            if child.is_dir() and not child.is_symlink() and RUN_ID.fullmatch(child.name):
+                yield from scan(child, archive_sha)
+        return
+    if RUN_ID.fullmatch(name) or (directory / "run.json").is_file() or (directory / "manifest.json").is_file():
         module = name if name in MODULES else directory.parent.name.casefold()
         if module not in MODULES:
             raise SyncError(f"无法判断实验模块：{directory}")
@@ -242,7 +324,7 @@ def write_lock(args):
 def same_cell(name, current, desired):
     if isinstance(current, list) and len(current) == 1 and isinstance(current[0], dict):
         current = current[0].get("link") or current[0].get("text")
-    if name in {"GitHub 实验报告", "实验产物索引"} and isinstance(current, str):
+    if name in URL_FIELD_LABELS and isinstance(current, str):
         markdown_link = re.fullmatch(r"\[[^\]]*\]\((.*)\)", current)
         return (markdown_link.group(1) if markdown_link else current) == desired
     if name == "实验日期" and isinstance(current, str):
@@ -273,7 +355,7 @@ def synchronize(args, experiments):
             if not record_id and experiment_id in list_records(args, {"实验 ID"}):
                 raise SyncError(f"实验 {experiment_id} 刚由其他成员登记，请重新预览后同步")
             payload = changes.copy()
-            for name, label in (("GitHub 实验报告", "查看报告"), ("实验产物索引", "查看产物索引")):
+            for name, label in URL_FIELD_LABELS.items():
                 if name in payload:
                     payload[name] = f"[{label}]({payload[name]})"
             lark(args, "+record-upsert", *selector, "--json", json.dumps(payload, ensure_ascii=False))

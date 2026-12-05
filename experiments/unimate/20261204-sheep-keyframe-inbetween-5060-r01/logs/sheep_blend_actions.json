@@ -1,0 +1,69 @@
+{
+  "blend": "/mnt/d/Projects/SSH/ican/provided_models/Farm Animal Pack/Blends/Sheep.blend",
+  "actions": [
+    {
+      "name": "Death",
+      "frame_range": [
+        0.0,
+        26.0
+      ],
+      "users": 2,
+      "fcurves": 95
+    },
+    {
+      "name": "Idle",
+      "frame_range": [
+        0.0,
+        150.0
+      ],
+      "users": 3,
+      "fcurves": 95
+    },
+    {
+      "name": "Jump",
+      "frame_range": [
+        0.0,
+        27.0
+      ],
+      "users": 2,
+      "fcurves": 76
+    },
+    {
+      "name": "Run",
+      "frame_range": [
+        0.0,
+        20.0
+      ],
+      "users": 1,
+      "fcurves": 84
+    },
+    {
+      "name": "Walk",
+      "frame_range": [
+        0.0,
+        64.0
+      ],
+      "users": 2,
+      "fcurves": 96
+    },
+    {
+      "name": "WalkSlow",
+      "frame_range": [
+        0.0,
+        48.0
+      ],
+      "users": 2,
+      "fcurves": 88
+    }
+  ],
+  "objects": [
+    {
+      "name": "Armature",
+      "type": "ARMATURE"
+    },
+    {
+      "name": "Sheep",
+      "type": "MESH"
+    }
+  ]
+}

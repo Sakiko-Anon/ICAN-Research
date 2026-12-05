@@ -1,0 +1,6 @@
+START primary seed=42 2026-12-04T11:12:21+08:00
+mkdir: cannot create directory ‘/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_42’: No such file or directory
+FAILED primary seed=42 exit=1 2026-12-04T11:12:21+08:00
+START primary seed=43 2026-12-04T11:12:21+08:00
+mkdir: cannot create directory ‘/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43’: No such file or directory
+FAILED primary seed=43 exit=1 2026-12-04T11:12:21+08:00

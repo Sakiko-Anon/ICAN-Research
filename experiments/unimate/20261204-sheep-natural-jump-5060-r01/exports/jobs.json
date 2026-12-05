@@ -1,0 +1,101 @@
+[
+  {
+    "tag": "reference",
+    "variant": "synthetic_reference",
+    "seed": null,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/references/finish42_evaluation_only.npy",
+    "source_motion_sha256": "4e4293c43547d7b1cfa828785a0ac3a8e7b129cf82da1aef781001740ce6c111",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/manifests/reference",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/reference"
+  },
+  {
+    "tag": "c_slerp",
+    "variant": "deterministic_piecewise_slerp_linear_root",
+    "seed": null,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/controls/c_slerp.npy",
+    "source_motion_sha256": "c1a85c34c303067518b261d1d3bc86ab753f8a182081082d5b35427569a83267",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/manifests/c_slerp",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/c_slerp"
+  },
+  {
+    "tag": "c_smooth",
+    "variant": "deterministic_piecewise_slerp_smoothstep_root",
+    "seed": null,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/controls/c_smooth.npy",
+    "source_motion_sha256": "92e2c5c20a42a2f6fa18dde9a2948c46bf9e2c332fb72b49d5eeb43522733365",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/manifests/c_smooth",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/c_smooth"
+  },
+  {
+    "tag": "d_slerp",
+    "variant": "five_pose_deterministic_piecewise_slerp_linear_root",
+    "seed": null,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/controls/d_slerp.npy",
+    "source_motion_sha256": "9772e4982dc1a568add2dc5f3f3683cff51c0551b234150fd8db52b8bcc42ac3",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/manifests/d_slerp",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_slerp"
+  },
+  {
+    "tag": "d_smooth",
+    "variant": "five_pose_deterministic_piecewise_slerp_smoothstep_root",
+    "seed": null,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/controls/d_smooth.npy",
+    "source_motion_sha256": "6f9879b58851edf18b5fe020b0a993cc4ed7bd667e300a4b869bae8274bc5c3d",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/manifests/d_smooth",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_smooth"
+  },
+  {
+    "tag": "a_42",
+    "variant": "unimate_aligned_sparse",
+    "seed": 42,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/outputs/a_42/samples/inbetween/motions/Sheep-a-rep_0-0.npy",
+    "source_motion_sha256": "6aba0a8141fd53e161909dcb711968a98a1e573bcc467c9f15e6dc8066746e99",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/manifests/a_42",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/a_42"
+  },
+  {
+    "tag": "a_43",
+    "variant": "unimate_aligned_sparse",
+    "seed": 43,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/outputs/a_43/samples/inbetween/motions/Sheep-a-rep_0-0.npy",
+    "source_motion_sha256": "8e24b3a0c335531d11e536af4ffa7762e58254d3920092d2432b258e3065f65b",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/manifests/a_43",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/a_43"
+  },
+  {
+    "tag": "b_42",
+    "variant": "unimate_aligned_sparse",
+    "seed": 42,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/outputs/b_42/samples/inbetween/motions/Sheep-b-rep_0-0.npy",
+    "source_motion_sha256": "e9e00d0de99790674879e9182b7ac4748cfd9d6581d326993b1210d2d4cc3cf5",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/manifests/b_42",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/b_42"
+  },
+  {
+    "tag": "b_43",
+    "variant": "unimate_aligned_sparse",
+    "seed": 43,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/outputs/b_43/samples/inbetween/motions/Sheep-b-rep_0-0.npy",
+    "source_motion_sha256": "a9fe918cc6e4968dfdffec745022e239256656b407c56fd5c9b3edac319cb581",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/manifests/b_43",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/b_43"
+  },
+  {
+    "tag": "d_42",
+    "variant": "unimate_aligned_sparse",
+    "seed": 42,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/outputs/d_42/samples/inbetween/motions/Sheep-d-rep_0-0.npy",
+    "source_motion_sha256": "ba73673f67325ce472a560d98b7e1e869788dbd7e171767d8785d9358c3c1570",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/manifests/d_42",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_42"
+  },
+  {
+    "tag": "d_43",
+    "variant": "unimate_aligned_sparse",
+    "seed": 43,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/outputs/d_43/samples/inbetween/motions/Sheep-d-rep_0-0.npy",
+    "source_motion_sha256": "50c5c3aeb9817f3ed550bad81f3dca5b63de45b2173c91b72ffdcd4949657cce",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/manifests/d_43",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_43"
+  }
+]

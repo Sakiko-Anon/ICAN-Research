@@ -1,0 +1,72 @@
+{
+  "stage": "Smoke Test",
+  "status": "PASS",
+  "invocation": "danger-full-access",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "nvidia_smi_summary": {
+    "time": "2026-12-04T22:59:42+08:00",
+    "invocation": "danger-full-access",
+    "nvidia_smi_exit": 0,
+    "torch_cuda_exit": 0,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "memory_used_mib": 2960,
+    "memory_total_mib": 8151,
+    "utilization_pct": 5,
+    "process_table": "No running processes found",
+    "display_active": true,
+    "gate": "PROCEED",
+    "raw_log": "logs/nvidia_smi_pre_smoke.txt"
+  },
+  "window_start": 155,
+  "window_end": 214,
+  "official_kept_channel_abs_max": 0.0,
+  "kept_tol": 1e-05,
+  "has_nan_or_inf": false,
+  "seed": 42,
+  "prompt": "An object raises its left arm and lowers it.",
+  "gpu_work_started": true,
+  "full_32_runs_started": false,
+  "generation_calls": 1,
+  "peak_vram": {
+    "source": "torch.cuda",
+    "allocated_bytes": 454288896,
+    "reserved_bytes": 538968064
+  },
+  "fps": 30.0,
+  "cfg": 3.0,
+  "ode": "fixed-step Euler",
+  "ode_steps": 50,
+  "input_shape": [
+    60,
+    22,
+    12
+  ],
+  "tensor_shape": [
+    1,
+    71,
+    12,
+    60
+  ],
+  "kept_elements": 600,
+  "hashes": {
+    "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+    "x1_known_slice": "aca75282cbd11acb0f0d81b4a059143304ae4e2f2c61c6b4b14e4520b1650c83",
+    "x1_known": "bfefcff5f0e51a31de1c8e5e07a47a6d218a39d50c62c516fa7cdd74a286a6de",
+    "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+    "output_features": "9ec427aedc9e556dd231270d00d431005eeaef1b29f99087a0a58b620ba34b5a"
+  },
+  "generation_elapsed_s": 10.39985167399999,
+  "output_device": "cuda:0",
+  "output_shape": [
+    1,
+    71,
+    12,
+    60
+  ],
+  "nan_count": 0,
+  "inf_count": 0,
+  "elapsed_s": 32.306693912,
+  "time": "2026-12-04T23:01:50+08:00"
+}

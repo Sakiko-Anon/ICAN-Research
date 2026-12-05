@@ -1,0 +1,55 @@
+{
+  "path_base": "ican workspace root",
+  "source_clip": null,
+  "note": "Static canonical and prompt lists only; no earlier animation used.",
+  "assets": [
+    {
+      "sha256": "46f56a7c5c73119327bc53d16b987307a22a839ad5e96f6a405e5ad0d5b9b4e4",
+      "kind": "canonical_condition",
+      "path": "unimate/UniMate_Local/UniMate/assets/examples/unitree_go2/cond.npy",
+      "bytes": 6850
+    },
+    {
+      "sha256": "c2247dd7ab047fc052fbef83cf3fb12a681112ce008bb3a7e18ed1582cd5f49d",
+      "kind": "canonical_skinned_mesh",
+      "path": "unimate/UniMate_Local/UniMate/assets/examples/unitree_go2/unitree_go2.glb",
+      "bytes": 6459228
+    },
+    {
+      "sha256": "90602f9dc7cfe7e025c5bfd9070f468d31ca926bcf14f9afa4704877ed06d759",
+      "kind": "canonical_condition",
+      "path": "experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/cond.npy",
+      "bytes": 9409
+    },
+    {
+      "sha256": "86fb8219363f918f09e50ea387189f4a80d5a382b04a86e41b67f1907b89ec2c",
+      "kind": "canonical_skinned_mesh",
+      "path": "experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/Sheep.glb",
+      "bytes": 79672
+    },
+    {
+      "sha256": "c9ca45738a1a438397e6ee74d357d51725c3c55ba020e9561d10d9224f3d29f6",
+      "kind": "prompt_chain",
+      "path": "experiments/unimate/20261204-motion-expansion-5060-r01/cases/A.json",
+      "bytes": 261
+    },
+    {
+      "sha256": "238e3800328e763dc4f8296e1ebf765852d4345d7f6d6cf8a757503b3a9b70cd",
+      "kind": "prompt_chain",
+      "path": "experiments/unimate/20261204-motion-expansion-5060-r01/cases/B.json",
+      "bytes": 288
+    },
+    {
+      "sha256": "eb577cd99f0bd273fb9354080c17c716c37a0f0df2683478797248ccfa978ad6",
+      "kind": "prompt_chain",
+      "path": "experiments/unimate/20261204-motion-expansion-5060-r01/cases/C.json",
+      "bytes": 347
+    },
+    {
+      "sha256": "2c521bdbcc82cb13462bb2bd68f6f09450ca6f135e1a195996c1156d0f00ac9e",
+      "kind": "prompt_chain",
+      "path": "experiments/unimate/20261204-motion-expansion-5060-r01/cases/D.json",
+      "bytes": 390
+    }
+  ]
+}

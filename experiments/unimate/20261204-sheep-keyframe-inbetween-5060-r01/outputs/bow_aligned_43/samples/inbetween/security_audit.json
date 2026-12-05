@@ -1,0 +1,70 @@
+{
+  "mode": "aligned",
+  "case": "bow",
+  "official_sampler": "minimal local copy of official fixed-step Euler sampler plus in-loop root net-displacement projection",
+  "wrapper_changes": [
+    "Ignore loader GT values; build x1 solely from the independent two-endpoint feature file.",
+    "Zero every non-keep and padding value before the ODE.",
+    "Set both observed endpoint physical velocity channels to zero using cond mean/std.",
+    "Assert temporal keep indices are exactly feature slots 0 and 59.",
+    "Instrument every fixed-step denoise call and verify the kept replacement path.",
+    "During every ODE replacement, project only unobserved root XZ velocity slots 1..58 so their integrated net world displacement equals the two endpoint root positions. No intermediate root positions or velocities are read. Observed slots 0 and 59 stay zero."
+  ],
+  "denoise_calls": 50,
+  "resolved_keep_feature_indices": [
+    0,
+    59
+  ],
+  "actual_output_pose_indices": [
+    0,
+    59
+  ],
+  "mask_shape": [
+    1,
+    1,
+    1,
+    60
+  ],
+  "x1_shape": [
+    1,
+    71,
+    12,
+    60
+  ],
+  "nonkeep_nonzero_count": 0,
+  "endpoint_max_abs_physical_velocity": 1.1641532182693481e-10,
+  "condition_keys": [
+    "caption",
+    "caption_emb",
+    "caption_mask",
+    "caption_tokens",
+    "crop_start_ind",
+    "edge_indexs",
+    "graph_dist",
+    "joint_depths",
+    "joint_mask",
+    "joint_names_emb",
+    "joint_relations",
+    "lengths_mask",
+    "mean",
+    "motion_length",
+    "n_joints",
+    "object_type",
+    "offsets",
+    "parents",
+    "spectral_feats",
+    "split_tag",
+    "std",
+    "tpos_first_frame",
+    "tpos_first_frame_parents"
+  ],
+  "target_root_delta_world_xz": [
+    0.003885894315317273,
+    0.006220315117388964
+  ],
+  "root_constraint_source": "two endpoint world root positions only",
+  "num_ode_steps": 50,
+  "max_root_projection_error_world_xz": 0.013479355722665787,
+  "final_root_projection_error_world_xz": 4.656612873077393e-10,
+  "status": "completed"
+}

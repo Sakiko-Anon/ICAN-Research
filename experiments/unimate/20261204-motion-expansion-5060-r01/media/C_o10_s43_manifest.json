@@ -1,0 +1,38 @@
+{
+  "tag": "C_o10_s43",
+  "method": "Actual GLB reimported in Blender; every frame uses ARMATURE-modifier evaluated mesh vertices. Software orthographic shading only; no motion edits, smoothing, retiming or aesthetic replacement.",
+  "camera": "Fixed world orientation, root-following center; blue ground trail retains world displacement.",
+  "fps": 30,
+  "frames": 210,
+  "duration_seconds": 7.0,
+  "source_glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/exports/C_o10_s43/Sheep-C_walk_left_walk_stand-rep_0-0.glb",
+  "source_glb_sha256": "19e14a45942b281f327b48a657e95c17f98aa3822ed3d4a4dbebfaca03a435c3",
+  "video": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/media/C_o10_s43.mp4",
+  "video_sha256": "f660fdae654f73b26c55af181be2ae745a3ff3fe798dd102dadbbc15b3684dab",
+  "video_bytes": 796084,
+  "keyframes": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/media/C_o10_s43_keyframes.jpg",
+  "keyframe_indices": [
+    0,
+    55,
+    59,
+    60,
+    61,
+    65,
+    105,
+    109,
+    110,
+    111,
+    115,
+    155,
+    159,
+    160,
+    161,
+    165,
+    209
+  ],
+  "keyframes_sha256": "fd6fffafb4f86158a747ad36a97d00cff6598fe8f6979ba36870d611adb6f8dc",
+  "canvas": [
+    512,
+    420
+  ]
+}

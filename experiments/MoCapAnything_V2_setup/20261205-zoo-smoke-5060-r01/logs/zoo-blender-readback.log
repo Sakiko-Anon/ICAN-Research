@@ -1,0 +1,21 @@
+	parsing bvh 'D:\\Projects\\SSH\\ican\\experiments\\MoCapAnything_V2_setup\\20261205-zoo-smoke-5060-r01\\outputs\\zoo\\results\\demo_zoo\\nbg_zoo\\Jaguar#Jaguar-Run_y60\\Jaguar_Jaguar_rot6d_pred.bvh'...	zero length node found: Hips
+	zero length node found: BN_Tail_04
+	zero length node found: Bip01_R_Foot
+	zero length node found: Bip01_L_Foot
+	zero length node found: Bip01_R_Finger0
+	zero length node found: Bip01_L_Finger0
+	zero length node found: BN_Eye_R_01
+	zero length node found: BN_Eye_L_01
+	zero length node found: BN_Ear_R_01
+	zero length node found: BN_Ear_L_01
+	zero length node found: BN_Beard_L_01
+	zero length node found: BN_Beard_R_01
+	zero length node found: BN_Tongue_02
+0.0028
+	updating scene FPS (was 24.000000) to BVH FPS (30.000300)
+	importing to blender...Done in 0.0146
+
+MOCAP_READBACK {"bones": 39, "action": "Jaguar_Jaguar_rot6d_pred", "action_frame_range": [1.0, 34.0], "curves": 120, "animated_curves": 117, "blender_fps": 30.00030041041785}
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+
+Blender quit

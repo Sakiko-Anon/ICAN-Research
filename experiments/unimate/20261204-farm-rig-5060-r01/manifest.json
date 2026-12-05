@@ -1,0 +1,2603 @@
+{
+  "schema_version": 2,
+  "run_id": "20261204-farm-rig-5060-r01",
+  "project": "unimate",
+  "title": "Farm Animal Pack 脚链拓扑修复与 Sheep 蒙皮矩阵核验",
+  "date": "2026-12-04",
+  "status": "运行完成",
+  "summary": "修复 Foot->LowLeg 拓扑将 Sheep 最差 p99 边长比由 6.6–12.5 降至 1.43–1.51；8 格因子矩阵与 Sheep finish 42/43 完成 Blender 求值蒙皮核验（finish 42 为展示候选，含外部根轨迹与末段处理）。",
+  "execution": {
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "environment": "WSL Ubuntu-22.04; Conda unimate; PyTorch 2.8.0+cu128; Blender 4.0.2",
+    "code_revision": null,
+    "weights": [
+      {
+        "name": "checkpoint_step_150000.pt",
+        "path": "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "path": "inputs/SheepChain/Sheep.glb",
+      "desc": "修复脚链后的静态 Sheep GLB",
+      "sha256": "86fb8219363f918f09e50ea387189f4a80d5a382b04a86e41b67f1907b89ec2c"
+    },
+    {
+      "path": "inputs/SheepChain/cond.npy",
+      "desc": "SheepChain 静态骨架条件",
+      "sha256": "90602f9dc7cfe7e025c5bfd9070f468d31ca926bcf14f9afa4704877ed06d759"
+    }
+  ],
+  "primary_preview": "kimi-followup/media/Sheep_old_chaintrack_finish_42_keyframes.jpg",
+  "feishu_drive": {
+    "folder_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/XzE0fxtnhlCoOPdYeQsc2zXmneb",
+    "primary_preview_url": "https://gcntfe9jqoe9.feishu.cn/file/AL4sbDzmyoqyiNx2qXAc8BBinwb",
+    "files": [
+      {
+        "name": "20261204-farm-rig-5060-r01_binaries_all_part01.zip",
+        "token": "TpSgbYJMIoeDdMxMuAwc0Fumnbf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/TpSgbYJMIoeDdMxMuAwc0Fumnbf",
+        "local_path": null,
+        "size_bytes": 13772726,
+        "sha256": "1367f2f4451435c7be161bf36da48263de41f3ce800cb4590a4036226c15520f"
+      },
+      {
+        "name": "20261204-farm-rig-5060-r01_binaries_all_part02.zip",
+        "token": "VuRabcBoBoAI2VxbHggcbblknsc",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/VuRabcBoBoAI2VxbHggcbblknsc",
+        "local_path": null,
+        "size_bytes": 4461952,
+        "sha256": "98e7f1a470db81f4a26810f62d8306df96f7fc31e11e40a0faebad608cdaf59c"
+      },
+      {
+        "name": "Sheep-jump_up_finish_42.glb",
+        "token": "Ln9wb3ZmBoOVPxxhvZ9cmnNpnye",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Ln9wb3ZmBoOVPxxhvZ9cmnNpnye",
+        "local_path": null,
+        "size_bytes": 130448,
+        "sha256": "8c926eb22dcaefd4de72c1ff05ee9652ee8b2f1f4b2f99ad5526b794ff56ed74"
+      },
+      {
+        "name": "Sheep-jump_up_finish_43.glb",
+        "token": "WRU0b4vI3ozSdAxQ3xucDedKnMg",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/WRU0b4vI3ozSdAxQ3xucDedKnMg",
+        "local_path": null,
+        "size_bytes": 130448,
+        "sha256": "682f62812f4c074876dedfdcb7c8af01703c832bba8421888f580db16abc97e8"
+      },
+      {
+        "name": "Sheep_old_chaintrack_finish_42.mp4",
+        "token": "AL4sbDzmyoqyiNx2qXAc8BBinwb",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/AL4sbDzmyoqyiNx2qXAc8BBinwb",
+        "local_path": "kimi-followup/media/Sheep_old_chaintrack_finish_42.mp4",
+        "size_bytes": 218178,
+        "sha256": "d1da0e8c1c21efbe388f4b8a4bc71c709726e1e9fd31452a9606982037242295"
+      },
+      {
+        "name": "Sheep_old_chaintrack_finish_43.mp4",
+        "token": "Hm6SbEWVqoACYAxVSZwcUKtwnWh",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Hm6SbEWVqoACYAxVSZwcUKtwnWh",
+        "local_path": "kimi-followup/media/Sheep_old_chaintrack_finish_43.mp4",
+        "size_bytes": 241339,
+        "sha256": "bd60da9ec5fbf7f3ab63f92f5bd2dc7b2a1e54068291b37986e19eb03557a78d"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "COMMANDS.md",
+      "size_bytes": 1172,
+      "storage": "github",
+      "sha256": "ae2114053f46046fc0f16444f1fd40ad6abf2eb26b90bdb1e40c5bb40e2cad30"
+    },
+    {
+      "path": "config/README.md",
+      "size_bytes": 542,
+      "storage": "github",
+      "sha256": "2018c4b0fc34e7cacc87ed6316aa7f8282d47236d1e01d59ee7de71b60b21dd9"
+    },
+    {
+      "path": "FINISH_PLAN.md",
+      "size_bytes": 710,
+      "storage": "github",
+      "sha256": "8aa253fce560a27b54f53fae49bd37bd057b3292ac2859841e4295eb580df2d8"
+    },
+    {
+      "path": "inputs/chain_cases.json",
+      "size_bytes": 170,
+      "storage": "github",
+      "sha256": "332d34c59e99cb5a93db610299696f7fbce9c089d4a9f5d1ef8b4ae3b2523189"
+    },
+    {
+      "path": "inputs/Cow/cond.npy",
+      "size_bytes": 11175,
+      "storage": "local_or_drive",
+      "sha256": "f59d14ce749979e8b68f4668ba44e4e25b3d6f99b95106de6aff204a327a24a8"
+    },
+    {
+      "path": "inputs/Cow/Cow.glb",
+      "size_bytes": 103596,
+      "storage": "local_or_drive",
+      "sha256": "86ccc127a9256a8e9b8cf99fe97a9a97f656d7a650c5b323769eeff6b7474721"
+    },
+    {
+      "path": "inputs/Cow/invariants.json",
+      "size_bytes": 766,
+      "storage": "github",
+      "sha256": "2630326b9882aac33a051de6a772b13898129fc952223ee2ab734b949f5a7e3d"
+    },
+    {
+      "path": "inputs/Cow/summary.json",
+      "size_bytes": 1419,
+      "storage": "github",
+      "sha256": "611a61beb8ba4a14cfb38e8b3fc61b4bfe36e019a95c606bc2159349292d01ed"
+    },
+    {
+      "path": "inputs/guide_cases.json",
+      "size_bytes": 165,
+      "storage": "github",
+      "sha256": "b7b451ff7eadbc2942f50bfd22e695e38960a2acf5b522f74f765c4acc3773b8"
+    },
+    {
+      "path": "inputs/Pig_prompt.json",
+      "size_bytes": 135,
+      "storage": "github",
+      "sha256": "e921b59fc18522de1f1bbd3bcd30b572ea7ff813fb3b8ad653f1e0320864b5d8"
+    },
+    {
+      "path": "inputs/Sheep/cond.npy",
+      "size_bytes": 9272,
+      "storage": "local_or_drive",
+      "sha256": "007e97dfa1d62fac48b3b33a7df255d38300f54b68ba59762de07a8730a3f85f"
+    },
+    {
+      "path": "inputs/Sheep/guide.json",
+      "size_bytes": 1016,
+      "storage": "github",
+      "sha256": "0c091d9766c1c5b3a3fe9ecec371aa4c96883216863d1bff9a7bfaa5285fd327"
+    },
+    {
+      "path": "inputs/Sheep/motions/Sheep-anchor.npz",
+      "size_bytes": 84994,
+      "storage": "local_or_drive",
+      "sha256": "b89fb3473897cf819cb9029e9519e9868b6439ee91526e9f6bd850ad139e7f36"
+    },
+    {
+      "path": "inputs/Sheep/Sheep.glb",
+      "size_bytes": 79608,
+      "storage": "local_or_drive",
+      "sha256": "063afa374c7dba8fe594ab3b9c42fed5e912b8d15506515854d5a27e278f90ad"
+    },
+    {
+      "path": "inputs/Sheep/summary.json",
+      "size_bytes": 1357,
+      "storage": "github",
+      "sha256": "3374c57425cf84cb9af36d9d90fbff1afc48710bb7ed148fafd750a348bc2f57"
+    },
+    {
+      "path": "inputs/Sheep_prompt.json",
+      "size_bytes": 149,
+      "storage": "github",
+      "sha256": "ee7703f1a6f5ff879fed3540d48c102f21579a1bc48a0e76903250e357a74667"
+    },
+    {
+      "path": "inputs/SheepChain/cond.npy",
+      "size_bytes": 9409,
+      "storage": "local_or_drive",
+      "sha256": "90602f9dc7cfe7e025c5bfd9070f468d31ca926bcf14f9afa4704877ed06d759"
+    },
+    {
+      "path": "inputs/SheepChain/invariants.json",
+      "size_bytes": 736,
+      "storage": "github",
+      "sha256": "ee946c2a65ca6b543793cf6b7b9e33dcd0d8c0c7ad061aa1fe0215526e755733"
+    },
+    {
+      "path": "inputs/SheepChain/motions/Sheep-anchor.npz",
+      "size_bytes": 84994,
+      "storage": "local_or_drive",
+      "sha256": "7c6966ff84a83bd7900a9faf706bf0a279b9f43c3a4ea4e4dd30416ae9beb2cc"
+    },
+    {
+      "path": "inputs/SheepChain/Sheep.glb",
+      "size_bytes": 79672,
+      "storage": "local_or_drive",
+      "sha256": "86fb8219363f918f09e50ea387189f4a80d5a382b04a86e41b67f1907b89ec2c"
+    },
+    {
+      "path": "inputs/SheepChain/summary.json",
+      "size_bytes": 1447,
+      "storage": "github",
+      "sha256": "c142cba8300329b9cf78cd3305ac323e0bd2686ce418929586bd05ec92af40bf"
+    },
+    {
+      "path": "intermediate/README.md",
+      "size_bytes": 487,
+      "storage": "github",
+      "sha256": "4c547aad4a9c853551d998d979c6b01bc4007f107293a280f38c92c8da3e0c75"
+    },
+    {
+      "path": "kimi-followup/control_checks.json",
+      "size_bytes": 2657,
+      "storage": "github",
+      "sha256": "4198ac23bb6013253e1dd55fb7573b5c11eedb19fb1e28820788a8d896aa7734"
+    },
+    {
+      "path": "kimi-followup/cow_pig_status.json",
+      "size_bytes": 7672,
+      "storage": "github",
+      "sha256": "b19d31b5719279f85115d889b83315b3b19182ff042fed5cf4dd98687d850326"
+    },
+    {
+      "path": "kimi-followup/factorial_geometry/Sheep_jump_up_base_43.npz",
+      "size_bytes": 231554,
+      "storage": "local_or_drive",
+      "sha256": "9e7f11f194bd753588c7109b60cab3583a066d181e27f1af133b3f60a8b140dc"
+    },
+    {
+      "path": "kimi-followup/factorial_geometry/Sheep_jump_up_chain_42.npz",
+      "size_bytes": 232535,
+      "storage": "local_or_drive",
+      "sha256": "f9f08cf9641895b797432e544d09eee26ec24d232aee8a3f334b23b6af59e3d4"
+    },
+    {
+      "path": "kimi-followup/factorial_geometry/Sheep_jump_up_chain_43.npz",
+      "size_bytes": 231535,
+      "storage": "local_or_drive",
+      "sha256": "75c01659b24b7a5ba70cd06196e93dda30cee8f26eccff9edb61b28524bf4aea"
+    },
+    {
+      "path": "kimi-followup/factorial_geometry/Sheep_jump_up_chaintrack_42.npz",
+      "size_bytes": 230142,
+      "storage": "local_or_drive",
+      "sha256": "56fd3158796910fc8507c0b71ce1427f3eab12ae034119c7e7fb25c122fdaa2a"
+    },
+    {
+      "path": "kimi-followup/factorial_geometry/Sheep_jump_up_chaintrack_43.npz",
+      "size_bytes": 230330,
+      "storage": "local_or_drive",
+      "sha256": "2814ce9d64745ea6c68c9002ba065a19330055e5bc6c6b26ba5ab98aa0c25643"
+    },
+    {
+      "path": "kimi-followup/factorial_geometry/Sheep_jump_up_old_42.npz",
+      "size_bytes": 232642,
+      "storage": "local_or_drive",
+      "sha256": "fea3aa5e3c05ce9bb1e9ceb014708f2f6cee117f69d8fe72cbb597908efd79ce"
+    },
+    {
+      "path": "kimi-followup/factorial_geometry/Sheep_jump_up_roottrack_42.npz",
+      "size_bytes": 231378,
+      "storage": "local_or_drive",
+      "sha256": "a5156509614c1311bcc44a2bdd098a5855b8cb2812afe5e10d04e9bbde72654a"
+    },
+    {
+      "path": "kimi-followup/factorial_geometry/Sheep_jump_up_roottrack_43.npz",
+      "size_bytes": 232895,
+      "storage": "local_or_drive",
+      "sha256": "a6300380c8181c861a2887765b336c11327fc6c0804a20fc64410bc747d4ea89"
+    },
+    {
+      "path": "kimi-followup/factorial_metrics.json",
+      "size_bytes": 13862,
+      "storage": "github",
+      "sha256": "eed9decaff654e6ce05db2a9501de76c3e33e5e6e627d3cdeb665c1875c7b178"
+    },
+    {
+      "path": "kimi-followup/geometry/Sheep_chaintrack_42.npz",
+      "size_bytes": 231115,
+      "storage": "local_or_drive",
+      "sha256": "bf425a6a106d25132b290d1ef699d05a4348d53c17c79a026698e573e5e057c0"
+    },
+    {
+      "path": "kimi-followup/geometry/Sheep_chaintrack_43.npz",
+      "size_bytes": 231303,
+      "storage": "local_or_drive",
+      "sha256": "d5c8291f197c1c7f52aabaf1084603f33b8524a03022d5136969fda1ce025e7d"
+    },
+    {
+      "path": "kimi-followup/geometry/Sheep_finish_42.npz",
+      "size_bytes": 200104,
+      "storage": "local_or_drive",
+      "sha256": "48123c938c50052eda80b77a2fce96a624b69eb8ea0d98d28cdfb5c8f64d3a21"
+    },
+    {
+      "path": "kimi-followup/geometry/Sheep_finish_43.npz",
+      "size_bytes": 199901,
+      "storage": "local_or_drive",
+      "sha256": "75ae39c4714f4cfc4e2ce46efd5756fedd37b89098cf3db18587e2a517a3bdef"
+    },
+    {
+      "path": "kimi-followup/geometry/Sheep_old_42.npz",
+      "size_bytes": 233615,
+      "storage": "local_or_drive",
+      "sha256": "3e346788606ee2f7690320d6680476d1adbea7b0a6993610706b2da6c4232ae2"
+    },
+    {
+      "path": "kimi-followup/geometry/Sheep_old_43.npz",
+      "size_bytes": 232527,
+      "storage": "local_or_drive",
+      "sha256": "ed49b0dcdfdb7536393d8ff6e9a256c53072f3b0f793af0c52d27272d11b2b15"
+    },
+    {
+      "path": "kimi-followup/logs/analyze_matrix.log",
+      "size_bytes": 1212,
+      "storage": "github",
+      "sha256": "d7f9c2c2f80e8a0f7e62e5d91d0f8172d3c663e5164046972656886d68894ff9"
+    },
+    {
+      "path": "kimi-followup/logs/analyze_matrix_retry.log",
+      "size_bytes": 2049,
+      "storage": "github",
+      "sha256": "598a5f7dc2652d802f870a68ec738373e01fd1d0cc7245e059fc088b17eadc87"
+    },
+    {
+      "path": "kimi-followup/logs/audit_factorial.log",
+      "size_bytes": 8020,
+      "storage": "github",
+      "sha256": "be653b0fe689acbe363d2592c9a0cdb15c7e278e21f85894bfdf17932529762a"
+    },
+    {
+      "path": "kimi-followup/logs/audit_skins.log",
+      "size_bytes": 1570,
+      "storage": "github",
+      "sha256": "a88cd5df4e7202ab15774736fd54b352013e04f0212952780dacdb0f2cf9e4ce"
+    },
+    {
+      "path": "kimi-followup/logs/audit_skins_retry.log",
+      "size_bytes": 6261,
+      "storage": "github",
+      "sha256": "79ad72af587d95d844e31009809614a5c9cfa947fd5329a429c70a17ada8e48d"
+    },
+    {
+      "path": "kimi-followup/logs/render_comparisons.log",
+      "size_bytes": 516,
+      "storage": "github",
+      "sha256": "cd378e62ade5b0c63cc701a4c1c8a0c55e89b8b0fdcef28bc4c155994b693ed8"
+    },
+    {
+      "path": "kimi-followup/logs/verify_artifacts.log",
+      "size_bytes": 1944,
+      "storage": "github",
+      "sha256": "16bbe108515578f30f9d38cd5db2d868595c89eca2bc782f72e926d5b54e6c6c"
+    },
+    {
+      "path": "kimi-followup/media/Sheep_old_chaintrack_finish_42.mp4",
+      "size_bytes": 218178,
+      "storage": "feishu_drive",
+      "sha256": "d1da0e8c1c21efbe388f4b8a4bc71c709726e1e9fd31452a9606982037242295",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/AL4sbDzmyoqyiNx2qXAc8BBinwb"
+    },
+    {
+      "path": "kimi-followup/media/Sheep_old_chaintrack_finish_42_keyframes.jpg",
+      "size_bytes": 620830,
+      "storage": "github",
+      "sha256": "1c2fed3581a1fd65d300fe34dfc9c96d3c6669ecb49d07667e4389136861f89a"
+    },
+    {
+      "path": "kimi-followup/media/Sheep_old_chaintrack_finish_43.mp4",
+      "size_bytes": 241339,
+      "storage": "feishu_drive",
+      "sha256": "bd60da9ec5fbf7f3ab63f92f5bd2dc7b2a1e54068291b37986e19eb03557a78d",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/Hm6SbEWVqoACYAxVSZwcUKtwnWh"
+    },
+    {
+      "path": "kimi-followup/media/Sheep_old_chaintrack_finish_43_keyframes.jpg",
+      "size_bytes": 624401,
+      "storage": "github",
+      "sha256": "016992d9ef5c523e9de99447a3e5ff2c7721bcf1f139523bc002a8bc1fb1f044"
+    },
+    {
+      "path": "kimi-followup/metrics.json",
+      "size_bytes": 30060,
+      "storage": "github",
+      "sha256": "d4e4a137a0d654cde99dba23a4f02b02deaffafc70b0bad3cd826725445b9cf8"
+    },
+    {
+      "path": "kimi-followup/per_frame_metrics.csv",
+      "size_bytes": 83076,
+      "storage": "github",
+      "sha256": "2d9e07c20bacf44a0912596c0b1ae03250409e92723ff014d682433d0eaf66ba"
+    },
+    {
+      "path": "kimi-followup/preview_manifest.json",
+      "size_bytes": 8131,
+      "storage": "github",
+      "sha256": "279e075b5635c8b90e1e78c8a54b48fc4993ee10169059e4ce14643340dec393"
+    },
+    {
+      "path": "kimi-followup/REPORT_zh.md",
+      "size_bytes": 13415,
+      "storage": "github",
+      "sha256": "dc5338b70f540d213f938c9adab414dbf2a8f7275cd656195e80569ca428f354"
+    },
+    {
+      "path": "kimi-followup/scripts/analyze_matrix.py",
+      "size_bytes": 8294,
+      "storage": "github",
+      "sha256": "a28e94635079aee0a3c0fe8292bfa2c233474cf014b333ebc1ee6269abbf3851"
+    },
+    {
+      "path": "kimi-followup/scripts/audit_factorial.py",
+      "size_bytes": 6479,
+      "storage": "github",
+      "sha256": "cc5c9a3f6a6992fa310956151d51f220ff6fea3af0c83dbb914a0bc6a06e952a"
+    },
+    {
+      "path": "kimi-followup/scripts/audit_skins.py",
+      "size_bytes": 11266,
+      "storage": "github",
+      "sha256": "29d42f729b0d54043cecd765cd99193b95e2d6923ee1c45a171383eab16b7fdd"
+    },
+    {
+      "path": "kimi-followup/scripts/render_comparisons.py",
+      "size_bytes": 6574,
+      "storage": "github",
+      "sha256": "5a46bc98d9080fdb25ff1f40ec8c987d131e9df24cc9354793260f46d5330186"
+    },
+    {
+      "path": "kimi-followup/scripts/verify_artifacts.py",
+      "size_bytes": 3395,
+      "storage": "github",
+      "sha256": "a000198e7a0886d8f81c37e87abc0c4a1b958cb429b646f45b798da49eb4bed8"
+    },
+    {
+      "path": "kimi-followup/sheep_matrix.json",
+      "size_bytes": 13729,
+      "storage": "github",
+      "sha256": "3c59b503e051f60826a30932d22e44cd223f8ea3c958cb341eb29fe5fb96eb44"
+    },
+    {
+      "path": "kimi-followup/sources.json",
+      "size_bytes": 3386,
+      "storage": "github",
+      "sha256": "d037b64d029de35b7b3ef525804d3e2ab013b8ca518cc7017768bb7af5180a7d"
+    },
+    {
+      "path": "kimi-followup/verification.json",
+      "size_bytes": 1943,
+      "storage": "github",
+      "sha256": "b8517abb05fc3b080dcec40f9d19525112e8c28d0b19d1c3d1400428c41f01b2"
+    },
+    {
+      "path": "logs/build_chain.log",
+      "size_bytes": 567,
+      "storage": "github",
+      "sha256": "93b88047d97ed68ebaea84773172f246815c68ae8ee9963a374cc8c6dacf0c42"
+    },
+    {
+      "path": "logs/finish_poses.log",
+      "size_bytes": 50,
+      "storage": "github",
+      "sha256": "558a31addb0609da2d24457643403b755b9024f0b9bb453fd076d13d53970297"
+    },
+    {
+      "path": "logs/fixed_motion.log",
+      "size_bytes": 1100,
+      "storage": "github",
+      "sha256": "d18a89d469882d157bb3102ed86a6c7436113152d8f552210763f68608fbd4c8"
+    },
+    {
+      "path": "logs/geometry_final.log",
+      "size_bytes": 2325,
+      "storage": "github",
+      "sha256": "a93c0d64cdb5643a4853923371c9ba24043de864890849a6a60f8db7ec5be316"
+    },
+    {
+      "path": "logs/guide_build.log",
+      "size_bytes": 0,
+      "storage": "github",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/measure.log",
+      "size_bytes": 3276,
+      "storage": "github",
+      "sha256": "d938697f33deebce8923d0f89baf86f47b6fa52146bed437d57890708eaf5015"
+    },
+    {
+      "path": "logs/mpl/fontlist-v390.json",
+      "size_bytes": 34199,
+      "storage": "local_or_drive",
+      "sha256": "1ab3dfbca2d1817b7dc96ede6b4044f7f61c3485aa674499dfd9d6be7bfba969"
+    },
+    {
+      "path": "logs/rest_floor.json",
+      "size_bytes": 64,
+      "storage": "github",
+      "sha256": "485a49a0aa6570ddae40710d5c1cb9c966d56ff85b4305b3eb75606a427e621c"
+    },
+    {
+      "path": "logs/rest_floor.log",
+      "size_bytes": 1492,
+      "storage": "github",
+      "sha256": "e7c0e080f7240fcbb02407d86a11d8fbe12829cb3acf5d2b7a61fa13b76aebeb"
+    },
+    {
+      "path": "logs/sheep_chain.log",
+      "size_bytes": 553,
+      "storage": "github",
+      "sha256": "09dfa9584ebe7f5bf0f9c37a0b93f1264c17f8ea0fa936054421ef2bf98a55e2"
+    },
+    {
+      "path": "logs/source_audit.json",
+      "size_bytes": 10466,
+      "storage": "github",
+      "sha256": "1570865ff083a87cbec2bc550ac387ab4b8c7567332edd5607e4efc0bbd09201"
+    },
+    {
+      "path": "logs/surfaces.log",
+      "size_bytes": 2387,
+      "storage": "github",
+      "sha256": "d7779435f11d2165fefb4d1b2088186ca46ec7777c1925444918eb83b48ba6aa"
+    },
+    {
+      "path": "outputs/comparisons/Cow_walk_42.mp4",
+      "size_bytes": 180813,
+      "storage": "local_or_drive",
+      "sha256": "d9b557f756db0e1a6ffb15affd611207fd39f468ab8077f74d47550431c0984f"
+    },
+    {
+      "path": "outputs/comparisons/Cow_walk_42_keyframes.jpg",
+      "size_bytes": 323260,
+      "storage": "github",
+      "sha256": "89cea51afd646697b3a06e10b24d51d4afcf728c3396e8199a674136cf1a74d3"
+    },
+    {
+      "path": "outputs/comparisons/Cow_walk_43.mp4",
+      "size_bytes": 179795,
+      "storage": "local_or_drive",
+      "sha256": "cc4be4e629db24884b57a5dfdbaa7d296cfa883f0eeaffafae176ff364a56f17"
+    },
+    {
+      "path": "outputs/comparisons/Cow_walk_43_keyframes.jpg",
+      "size_bytes": 421998,
+      "storage": "github",
+      "sha256": "22fd182f20c8df004cbe5533212af8539ff4eca4caf15458dd540c136b87b582"
+    },
+    {
+      "path": "outputs/comparisons/Pig_turn_42.mp4",
+      "size_bytes": 153842,
+      "storage": "local_or_drive",
+      "sha256": "6f98aa62b69259ba63197f60c8c5815dfcafd1486919e36d365d205e9116fda0"
+    },
+    {
+      "path": "outputs/comparisons/Pig_turn_42_keyframes.jpg",
+      "size_bytes": 332669,
+      "storage": "github",
+      "sha256": "7cd09b49e6d921c93625944b525cab97279816c6490b1cfda6829a3cd2562b58"
+    },
+    {
+      "path": "outputs/comparisons/Pig_turn_43.mp4",
+      "size_bytes": 261057,
+      "storage": "local_or_drive",
+      "sha256": "da9840ae95f17f23e60a41eeb3c35ea99a03fd7cea9d9efc3f0e7bb2d5653129"
+    },
+    {
+      "path": "outputs/comparisons/Pig_turn_43_keyframes.jpg",
+      "size_bytes": 344699,
+      "storage": "github",
+      "sha256": "5f1659d57f33ef1982219cf670f72f3bb35caab8ffec8a675e0a61e78897f4ba"
+    },
+    {
+      "path": "outputs/comparisons/Sheep_guided_42.mp4",
+      "size_bytes": 174000,
+      "storage": "local_or_drive",
+      "sha256": "ec05442a375114ad4533f79d2ed104b67b3b7b57501e0297b3d3ae6c9f4531b1"
+    },
+    {
+      "path": "outputs/comparisons/Sheep_guided_42_keyframes.jpg",
+      "size_bytes": 314119,
+      "storage": "github",
+      "sha256": "abfbafd27fa5127c4d67f11a76a13bfa6f4488897c3e22041d853a441259cb66"
+    },
+    {
+      "path": "outputs/comparisons/Sheep_guided_43.mp4",
+      "size_bytes": 171264,
+      "storage": "local_or_drive",
+      "sha256": "2f5fd3dddb43d498f3c54778cb80f370a650fc7ba3a1e55fcd9b2adae16866a0"
+    },
+    {
+      "path": "outputs/comparisons/Sheep_guided_43_keyframes.jpg",
+      "size_bytes": 335941,
+      "storage": "github",
+      "sha256": "2f7091db444a337afad46f320f88eda2faea3d619ea9e8e7c7abf0872a0ee159"
+    },
+    {
+      "path": "outputs/comparisons/Sheep_text_42.mp4",
+      "size_bytes": 151802,
+      "storage": "local_or_drive",
+      "sha256": "c58adc1508928c08c8dcf6b83f0dc94fb4093b8484219dbafe710c9ef26bc139"
+    },
+    {
+      "path": "outputs/comparisons/Sheep_text_42_keyframes.jpg",
+      "size_bytes": 313501,
+      "storage": "github",
+      "sha256": "288b0f902ad56d02d8dcb59cec35012bb2e595f2f039a7e16805042295955c6d"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_42/driver.log",
+      "size_bytes": 28304,
+      "storage": "github",
+      "sha256": "0c18604e7dd2565b98a36e060cbeaf30ba773d0e4d9e8fbbb7fbe1f70461ebaf"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_42/export.log",
+      "size_bytes": 4469,
+      "storage": "github",
+      "sha256": "8ff232d550465ef836a4ee54df2b71ddf30c1e46c8789f00218f51b9beb2691e"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_42/sample.log",
+      "size_bytes": 6318,
+      "storage": "github",
+      "sha256": "52790580d4de73063b7cfec2980350a0a4a2734de31b20fb57ae7da15b1242ab"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_42/samples/animated/Cow-walk_forward-rep_0-0.fbx",
+      "size_bytes": 280812,
+      "storage": "local_or_drive",
+      "sha256": "2b837fb0a8c55c87bde14cdac253f295e26d90e2222e5042023327ce2128142a"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_42/samples/animated/Cow-walk_forward-rep_0-0.glb",
+      "size_bytes": 163048,
+      "storage": "local_or_drive",
+      "sha256": "6d78ab3db14ff17ecb34bd39bc75ea53a804b767902c74e32bd228c9499381f2"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_42/samples/animations/Cow-walk_forward-rep_0-sample0_fk.mp4",
+      "size_bytes": 65987,
+      "storage": "local_or_drive",
+      "sha256": "9ad5c9a5a130f1516ae7e1c99f9d23a1f798f19f0227046c32f8edf9a296c00a"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_42/samples/animations/Cow_tpos.png",
+      "size_bytes": 97294,
+      "storage": "github",
+      "sha256": "1a9d6c3eaa7fb4cf95e15b93a822bd01a3d54dcf01911adfea34268261c03a9d"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_42/samples/captions.json",
+      "size_bytes": 60,
+      "storage": "github",
+      "sha256": "ee541566549686a15ff0da9b95b4bd308a13df881092978a1e52c7eb7f0fd940"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_42/samples/manifest.json",
+      "size_bytes": 1798,
+      "storage": "github",
+      "sha256": "d81eb28d0d98aaa3b3a0b69aa52188679253e0f9a3c7cc590d283b7f6ca8b68f"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_42/samples/motions/Cow-walk_forward-rep_0-0.npy",
+      "size_bytes": 80768,
+      "storage": "local_or_drive",
+      "sha256": "ed7e5893409a2f4b149ae18d3387d1178aa5c5cbf03721eb766229078a3c6783"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_42/samples/performance.json",
+      "size_bytes": 1510,
+      "storage": "github",
+      "sha256": "4d2bcf595c18c6aed8367f1ce61307cccec656215368ef0f8ac55f65d8d69e2b"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_43/driver.log",
+      "size_bytes": 24507,
+      "storage": "github",
+      "sha256": "f746981bd51cefb734865eba25060205c11fed977a91faa2956bb4e2f9c648ae"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_43/export.log",
+      "size_bytes": 4468,
+      "storage": "github",
+      "sha256": "b3815cea90de71fb4ed0f603a00d2525831304cd331c6c77c42566485d20cebd"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_43/sample.log",
+      "size_bytes": 6179,
+      "storage": "github",
+      "sha256": "337a4d15fc2406f370d5ec42465cf57fefbb79ebb9fe9a848ee0dbe8dc12fdf6"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_43/samples/animated/Cow-walk_forward-rep_0-0.fbx",
+      "size_bytes": 284284,
+      "storage": "local_or_drive",
+      "sha256": "55147cf6b43a07b811996fafc2b9e53a7d8a1ce245e53e60203aa356376a9050"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_43/samples/animated/Cow-walk_forward-rep_0-0.glb",
+      "size_bytes": 163048,
+      "storage": "local_or_drive",
+      "sha256": "9a242b39c9f2b9b11b3ae13eae7927e510ab6e4da5db565fb4c3807eb9473bf4"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_43/samples/animations/Cow-walk_forward-rep_0-sample0_fk.mp4",
+      "size_bytes": 76307,
+      "storage": "local_or_drive",
+      "sha256": "1f4f2a90801de53df1a306b4755a7c7453e987035fc03cb250d1713e8f14844d"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_43/samples/animations/Cow_tpos.png",
+      "size_bytes": 97294,
+      "storage": "github",
+      "sha256": "1a9d6c3eaa7fb4cf95e15b93a822bd01a3d54dcf01911adfea34268261c03a9d"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_43/samples/captions.json",
+      "size_bytes": 60,
+      "storage": "github",
+      "sha256": "ee541566549686a15ff0da9b95b4bd308a13df881092978a1e52c7eb7f0fd940"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_43/samples/manifest.json",
+      "size_bytes": 1798,
+      "storage": "github",
+      "sha256": "742cdf1eedb1f9cc156838ae5d1a4743f43e381ee4d2669b4257633afd79417c"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_43/samples/motions/Cow-walk_forward-rep_0-0.npy",
+      "size_bytes": 80768,
+      "storage": "local_or_drive",
+      "sha256": "ad7802c0cd15140ede062012ee9be73576868a56b78693040685652678263e27"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_base_43/samples/performance.json",
+      "size_bytes": 1514,
+      "storage": "github",
+      "sha256": "7b6b1bec71b7d6f1ee2d2287114e1d809abd47168624e57807f6f8d66b015633"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_42/driver.log",
+      "size_bytes": 24601,
+      "storage": "github",
+      "sha256": "35868de7d340aba51c57dbb5ba41c15b37af71254d3dfa601e05dda439cddf9b"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_42/export.log",
+      "size_bytes": 4461,
+      "storage": "github",
+      "sha256": "763667fbd7391c0fc506ee03240eaf3875938e94f0646720b2b481efcb725b01"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_42/sample.log",
+      "size_bytes": 6309,
+      "storage": "github",
+      "sha256": "26382e3100c731b0e14170774c49013fc61750f77edcdec746d56ed308ebff9e"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_42/samples/animated/Cow-walk_forward-rep_0-0.fbx",
+      "size_bytes": 288076,
+      "storage": "local_or_drive",
+      "sha256": "8690a2f647842a99c0add907f61a1942a325430e2b4c9b5c647e7493fa6d62fe"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_42/samples/animated/Cow-walk_forward-rep_0-0.glb",
+      "size_bytes": 163212,
+      "storage": "local_or_drive",
+      "sha256": "389e9fa2c96ec81873c45444556050162e4874c55408e65018d0b01335505d5c"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_42/samples/animations/Cow-walk_forward-rep_0-sample0_fk.mp4",
+      "size_bytes": 64473,
+      "storage": "local_or_drive",
+      "sha256": "14c099f73bf2a9135e9c9a0910721c317bba5d4e5ccae468073edf6b88e82bdc"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_42/samples/animations/Cow_tpos.png",
+      "size_bytes": 95292,
+      "storage": "github",
+      "sha256": "88deeec6b9239ff9fa4fd12c8d9ae0d68c9a7f6ea5117192afce6b49d7893c53"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_42/samples/captions.json",
+      "size_bytes": 60,
+      "storage": "github",
+      "sha256": "ee541566549686a15ff0da9b95b4bd308a13df881092978a1e52c7eb7f0fd940"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_42/samples/manifest.json",
+      "size_bytes": 1795,
+      "storage": "github",
+      "sha256": "fea2eebf7bea682e2deadf19f5d907d1bf7c5fe56f0f374a03524350fdc1a11c"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_42/samples/motions/Cow-walk_forward-rep_0-0.npy",
+      "size_bytes": 80768,
+      "storage": "local_or_drive",
+      "sha256": "562d6e8e42e56c3aa08adf06ea089f557975eea7881de7f5a026968b4173fa2b"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_42/samples/performance.json",
+      "size_bytes": 1508,
+      "storage": "github",
+      "sha256": "909dda211182787e910d0ffd77ff41dd14d2417f95be7bbea9882219a3694d98"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_43/driver.log",
+      "size_bytes": 24601,
+      "storage": "github",
+      "sha256": "6f13417048c965dff15e95d22073003a19c6e309eac37656bcecdec53c8fcd15"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_43/export.log",
+      "size_bytes": 4461,
+      "storage": "github",
+      "sha256": "96524787f28f77b2709766179847af3d8cd5eeea469a816f9a451cda78e1c51e"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_43/sample.log",
+      "size_bytes": 6180,
+      "storage": "github",
+      "sha256": "37604ce1220a2a3292280fab9fc489685bdbad425a96a9791aeab1e00589656e"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_43/samples/animated/Cow-walk_forward-rep_0-0.fbx",
+      "size_bytes": 291788,
+      "storage": "local_or_drive",
+      "sha256": "596e647b887f92b932c21fe2d565ca474f7e348f9a665d2d602a1031bce606ae"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_43/samples/animated/Cow-walk_forward-rep_0-0.glb",
+      "size_bytes": 163212,
+      "storage": "local_or_drive",
+      "sha256": "cf663fda43593a18414236764da3aee55247af27c587d29240189ea72c77f8ce"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_43/samples/animations/Cow-walk_forward-rep_0-sample0_fk.mp4",
+      "size_bytes": 64361,
+      "storage": "local_or_drive",
+      "sha256": "a511b961eb5cfa78d8d17d572a9e349d9c7ff6d7751aa73289fceab6bc16f22b"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_43/samples/animations/Cow_tpos.png",
+      "size_bytes": 95292,
+      "storage": "github",
+      "sha256": "88deeec6b9239ff9fa4fd12c8d9ae0d68c9a7f6ea5117192afce6b49d7893c53"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_43/samples/captions.json",
+      "size_bytes": 60,
+      "storage": "github",
+      "sha256": "ee541566549686a15ff0da9b95b4bd308a13df881092978a1e52c7eb7f0fd940"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_43/samples/manifest.json",
+      "size_bytes": 1795,
+      "storage": "github",
+      "sha256": "63a30e7e9ae497f0d87c73542ebc2b0d8e2bc9ab80e483ed0dd973fa243aa87b"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_43/samples/motions/Cow-walk_forward-rep_0-0.npy",
+      "size_bytes": 80768,
+      "storage": "local_or_drive",
+      "sha256": "33603e0494ec6a85c5c0e1f4285b9b31650332754a59653d40537d99aa5ddf1c"
+    },
+    {
+      "path": "outputs/Cow_walk_forward_chain_43/samples/performance.json",
+      "size_bytes": 1515,
+      "storage": "github",
+      "sha256": "1201c36e651a20865d8f71a9612dbcd02dbc0b918129934f4649303dc37f2629"
+    },
+    {
+      "path": "outputs/fixed_motion.json",
+      "size_bytes": 1445,
+      "storage": "github",
+      "sha256": "0b07fc6b78a474794427bebdd2f8a021be710b30286dd2ae3494dcc26bb2391e"
+    },
+    {
+      "path": "outputs/geometry/Cow_walk_forward_base_42.npz",
+      "size_bytes": 331311,
+      "storage": "local_or_drive",
+      "sha256": "519021b5bc0d1494bdbce438db881b9fb978665ab36df8cbc0271c13526f5f7d"
+    },
+    {
+      "path": "outputs/geometry/Cow_walk_forward_base_43.npz",
+      "size_bytes": 332507,
+      "storage": "local_or_drive",
+      "sha256": "82a056337018700f91c51327e5d0100a47eed4d0cc37a6eb42da5b2368894023"
+    },
+    {
+      "path": "outputs/geometry/Cow_walk_forward_chain_42.npz",
+      "size_bytes": 330582,
+      "storage": "local_or_drive",
+      "sha256": "2b772f2ce84d2db360929d8c42020bd31658ba26cdb9ef9ce7a7039aa9fa66bd"
+    },
+    {
+      "path": "outputs/geometry/Cow_walk_forward_chain_43.npz",
+      "size_bytes": 330724,
+      "storage": "local_or_drive",
+      "sha256": "c75824d7fba016d3dbd576f570f9bb160d01d1541e12113d1642a2b657f7df4a"
+    },
+    {
+      "path": "outputs/geometry/Cow_walk_forward_old_42.npz",
+      "size_bytes": 331280,
+      "storage": "local_or_drive",
+      "sha256": "87627780b027c538e1e197b7030331e5053e2de6375552a10df5570a3fa80b82"
+    },
+    {
+      "path": "outputs/geometry/Horse_walk_forward_old_42.npz",
+      "size_bytes": 284065,
+      "storage": "local_or_drive",
+      "sha256": "92675b7b9f6b88f936445ce70dc75729832518846fe630ee78c63a7ffae70e47"
+    },
+    {
+      "path": "outputs/geometry/Pig_turn_around_base_43.npz",
+      "size_bytes": 231558,
+      "storage": "local_or_drive",
+      "sha256": "63c652a2b7d745b972dbe2b9e8e0d23b655535dc131613d59828e372a2a8fae8"
+    },
+    {
+      "path": "outputs/geometry/Pig_turn_around_old_42.npz",
+      "size_bytes": 231171,
+      "storage": "local_or_drive",
+      "sha256": "83f3506a480402143fbb43514f810ccaf2dce0905c3b43c6801e0290ff9a4977"
+    },
+    {
+      "path": "outputs/geometry/Pig_turn_around_prompt_42.npz",
+      "size_bytes": 230805,
+      "storage": "local_or_drive",
+      "sha256": "0778041842c7fdffd0afdb38fa1e2ce2e7185b82db647b45f74f6b60736b694d"
+    },
+    {
+      "path": "outputs/geometry/Pig_turn_around_prompt_43.npz",
+      "size_bytes": 231463,
+      "storage": "local_or_drive",
+      "sha256": "da1266b10dc9ffc131db63eeda4175e295eba557115927b9570bec5d46324591"
+    },
+    {
+      "path": "outputs/geometry/Sheep_jump_up_base_43.npz",
+      "size_bytes": 250590,
+      "storage": "local_or_drive",
+      "sha256": "f854d90b916197c8dd3f33d34b31dd4faa046f21b9bdceebd302685ae0e13463"
+    },
+    {
+      "path": "outputs/geometry/Sheep_jump_up_chaintrack_42.npz",
+      "size_bytes": 248750,
+      "storage": "local_or_drive",
+      "sha256": "a3cd532249487a0a8d3a96701d3e051910b4a0d7b3384ac6b8b5bf239208a4c0"
+    },
+    {
+      "path": "outputs/geometry/Sheep_jump_up_chaintrack_43.npz",
+      "size_bytes": 249180,
+      "storage": "local_or_drive",
+      "sha256": "3f41f65192f14b951eef687501f710dcb574751c763baea5c2c57e49c88d17a5"
+    },
+    {
+      "path": "outputs/geometry/Sheep_jump_up_guided_42.npz",
+      "size_bytes": 250795,
+      "storage": "local_or_drive",
+      "sha256": "f6da122e7808dd418072e0391180362075d72d2392e0b5f165ab6aa26c586948"
+    },
+    {
+      "path": "outputs/geometry/Sheep_jump_up_guided_43.npz",
+      "size_bytes": 249462,
+      "storage": "local_or_drive",
+      "sha256": "27138e9457a8b4d121c57b4ac561423056adbb1f1afc911c863ebe6426e9afd1"
+    },
+    {
+      "path": "outputs/geometry/Sheep_jump_up_old_42.npz",
+      "size_bytes": 251362,
+      "storage": "local_or_drive",
+      "sha256": "1b00ab0cec1448675746b3a4d1fcda19d342a77ffc6f7546c53c7ce6b079aebb"
+    },
+    {
+      "path": "outputs/geometry/Sheep_jump_up_prompt_42.npz",
+      "size_bytes": 250613,
+      "storage": "local_or_drive",
+      "sha256": "ad42cb216f756c55501bce480741b6c3e4a63f980cc7d89f470bbd4cc429aa18"
+    },
+    {
+      "path": "outputs/geometry/Sheep_jump_up_roottrack_42.npz",
+      "size_bytes": 250019,
+      "storage": "local_or_drive",
+      "sha256": "745dbe962aab5ee8e1ebd44e9f68de5fb6d5a1611f9cb489c4e20c37fb8abde1"
+    },
+    {
+      "path": "outputs/geometry/Sheep_jump_up_roottrack_43.npz",
+      "size_bytes": 252066,
+      "storage": "local_or_drive",
+      "sha256": "b41ba635142cbf67ed1c424157a4060fc99b763a1b14fe7b3d657bf8d4a52179"
+    },
+    {
+      "path": "outputs/metrics.json",
+      "size_bytes": 46353,
+      "storage": "github",
+      "sha256": "d781844610df1a6382a212fe0ec3ee8333dba7e57afb2f37c4569d8e05d0d91f"
+    },
+    {
+      "path": "outputs/Pig_turn_around_base_43/driver.log",
+      "size_bytes": 24503,
+      "storage": "github",
+      "sha256": "55ba307655d24cd5abeb67692d90f2cfa83b69c54b534d47862c66cd681ade49"
+    },
+    {
+      "path": "outputs/Pig_turn_around_base_43/export.log",
+      "size_bytes": 4459,
+      "storage": "github",
+      "sha256": "629f4c099a62dfa4db817aca518db03407e529076d0d8e047327944bab49d35d"
+    },
+    {
+      "path": "outputs/Pig_turn_around_base_43/sample.log",
+      "size_bytes": 6182,
+      "storage": "github",
+      "sha256": "d892d67a90658047e2ef0c3b1987092df79d37b7385029d74e8aa2c7ad31e425"
+    },
+    {
+      "path": "outputs/Pig_turn_around_base_43/samples/animated/Pig-turn_around-rep_0-0.fbx",
+      "size_bytes": 237564,
+      "storage": "local_or_drive",
+      "sha256": "f235ba3342806316ea80be592ccbf722246a8821b677ebbfd01ebca7279f4726"
+    },
+    {
+      "path": "outputs/Pig_turn_around_base_43/samples/animated/Pig-turn_around-rep_0-0.glb",
+      "size_bytes": 125304,
+      "storage": "local_or_drive",
+      "sha256": "f0a533d6636498b8a7d6b9993258a942e3313ac64435ea6f38a1c1e52eeed72c"
+    },
+    {
+      "path": "outputs/Pig_turn_around_base_43/samples/animations/Pig-turn_around-rep_0-sample0_fk.mp4",
+      "size_bytes": 113393,
+      "storage": "local_or_drive",
+      "sha256": "c73de551328ad88e7807c3dde0dcc04ab783bf8f57ddb1445385494c7c94a57c"
+    },
+    {
+      "path": "outputs/Pig_turn_around_base_43/samples/animations/Pig_tpos.png",
+      "size_bytes": 97544,
+      "storage": "github",
+      "sha256": "da0caca635c98c4c61aac85c646e8c55036e990555851ed618cddbeeffd980b5"
+    },
+    {
+      "path": "outputs/Pig_turn_around_base_43/samples/captions.json",
+      "size_bytes": 58,
+      "storage": "github",
+      "sha256": "dd46d19cae3cdef2d4894f79d6e2e1987d8b2fdf45d18af61604b0837c8457e7"
+    },
+    {
+      "path": "outputs/Pig_turn_around_base_43/samples/manifest.json",
+      "size_bytes": 1727,
+      "storage": "github",
+      "sha256": "31bdd1b637ee0ea11763f964ec4bcaedc370cfcdd2e0fad875572d55c0055534"
+    },
+    {
+      "path": "outputs/Pig_turn_around_base_43/samples/motions/Pig-turn_around-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "5e56604b9f0ae36476a4aae2fab602a6b4ad9432ac93ebe0f7a2d7b3eb0e6072"
+    },
+    {
+      "path": "outputs/Pig_turn_around_base_43/samples/performance.json",
+      "size_bytes": 1515,
+      "storage": "github",
+      "sha256": "62cb3afed9cef084b0335632fb0ababff3c21690d8195d3d0f162dea1e019a38"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_42/driver.log",
+      "size_bytes": 24610,
+      "storage": "github",
+      "sha256": "1bc61f6f01749d50d5a45af62bb00af8c166ba159e57d3866f3fe329dec915ad"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_42/export.log",
+      "size_bytes": 4470,
+      "storage": "github",
+      "sha256": "7178d8b1fe4f0dad2dd96208d56cb5e0dbec2b06ac9b2c8fabdbf77156ac7a6f"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_42/sample.log",
+      "size_bytes": 6182,
+      "storage": "github",
+      "sha256": "025e8138a83f4a8d5bf668652f740534a21f55065a4b26545533abafe1d96296"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_42/samples/animated/Pig-turn_around-rep_0-0.fbx",
+      "size_bytes": 236844,
+      "storage": "local_or_drive",
+      "sha256": "4474f2a03690a3b46ea97598cb79b622f820d21a70e495f7cbc7be8489fa43ec"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_42/samples/animated/Pig-turn_around-rep_0-0.glb",
+      "size_bytes": 125304,
+      "storage": "local_or_drive",
+      "sha256": "c66e23b8a8198d1cf4df9333f02f30082948300341c79055f8dbdef5565f3dcb"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_42/samples/animations/Pig-turn_around-rep_0-sample0_fk.mp4",
+      "size_bytes": 58651,
+      "storage": "local_or_drive",
+      "sha256": "7ee704461dd7822e540fe238d46a6e4a9bc6a6db3a598a92a622efa1f9c6a14c"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_42/samples/animations/Pig_tpos.png",
+      "size_bytes": 97544,
+      "storage": "github",
+      "sha256": "da0caca635c98c4c61aac85c646e8c55036e990555851ed618cddbeeffd980b5"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_42/samples/captions.json",
+      "size_bytes": 152,
+      "storage": "github",
+      "sha256": "7bbe4a2f6f8b66ba85203b9560fdd1c3cee8323f32e65c13029343350d4b8b1a"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_42/samples/manifest.json",
+      "size_bytes": 1821,
+      "storage": "github",
+      "sha256": "c0cd4676be20fb28b88bd39b633e4a6407e94f6082845465ade9a4356694ef42"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_42/samples/motions/Pig-turn_around-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "1c1a593a039b79eb10cf615748adcd9ac2bb4b5c2af1b36599c76f564a11e1c6"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_42/samples/performance.json",
+      "size_bytes": 1510,
+      "storage": "github",
+      "sha256": "c6dfd868979439d4b506b2a155c34479ab68a02f1bd4e0846e8ce5ffbee5c62f"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_43/driver.log",
+      "size_bytes": 24610,
+      "storage": "github",
+      "sha256": "2e28b3e14b43f1d35b7d370988bb4fb07a79453969a4932b9f229cea0a489b85"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_43/export.log",
+      "size_bytes": 4471,
+      "storage": "github",
+      "sha256": "eb3c257ad61e234168864edd302769fa16b56ab1b26633816d34aac85d0ff5ce"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_43/sample.log",
+      "size_bytes": 6182,
+      "storage": "github",
+      "sha256": "52cd972e9a12a3aaeae440c78a7b7ce2cd60dedaf971b03b3d945f86f40a607c"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_43/samples/animated/Pig-turn_around-rep_0-0.fbx",
+      "size_bytes": 237804,
+      "storage": "local_or_drive",
+      "sha256": "3dc65ef73bb2e3deb98fb970bd07107dbd8e8f5fe315b722865154e77aec512b"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_43/samples/animated/Pig-turn_around-rep_0-0.glb",
+      "size_bytes": 125304,
+      "storage": "local_or_drive",
+      "sha256": "8f64c2648422f494930e1c61f2244fd6a2a409b13972eb684f5af038a1531fd2"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_43/samples/animations/Pig-turn_around-rep_0-sample0_fk.mp4",
+      "size_bytes": 106963,
+      "storage": "local_or_drive",
+      "sha256": "071e70cb0ad7a2063b6673103382341d6062800d2292139b444eebf483f9d5b5"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_43/samples/animations/Pig_tpos.png",
+      "size_bytes": 97544,
+      "storage": "github",
+      "sha256": "da0caca635c98c4c61aac85c646e8c55036e990555851ed618cddbeeffd980b5"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_43/samples/captions.json",
+      "size_bytes": 152,
+      "storage": "github",
+      "sha256": "7bbe4a2f6f8b66ba85203b9560fdd1c3cee8323f32e65c13029343350d4b8b1a"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_43/samples/manifest.json",
+      "size_bytes": 1821,
+      "storage": "github",
+      "sha256": "9ec4b8933dfb6f51e380882d53c272f96217bd5e03c668409a368cf6d4e8ed7c"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_43/samples/motions/Pig-turn_around-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "13d85db5e2ce757ff05510975b3f71a8c20597e4da9a8cb7eb4f59cd25884807"
+    },
+    {
+      "path": "outputs/Pig_turn_around_prompt_43/samples/performance.json",
+      "size_bytes": 1510,
+      "storage": "github",
+      "sha256": "eebcba65dd9084df21dc6db06cf513c3c2cf53b5048a4d849cc5753c949e4aa9"
+    },
+    {
+      "path": "outputs/review/Cow_walk_42.mp4",
+      "size_bytes": 188484,
+      "storage": "local_or_drive",
+      "sha256": "cdec3d2b015116ec079e43ff42bdbc9ba0e8b5e2e3152259e20e12e130a4a4af"
+    },
+    {
+      "path": "outputs/review/Cow_walk_42_keyframes.jpg",
+      "size_bytes": 365344,
+      "storage": "github",
+      "sha256": "893f98933c23aa00de9b38b805a98b0eeecccbf1c5b3b04dd107a081cb4637fb"
+    },
+    {
+      "path": "outputs/review/Cow_walk_43.mp4",
+      "size_bytes": 193163,
+      "storage": "local_or_drive",
+      "sha256": "8a46d150a5696b17569af00609ba68dcf09797c0568393f18c4c8ed7494af639"
+    },
+    {
+      "path": "outputs/review/Cow_walk_43_keyframes.jpg",
+      "size_bytes": 441145,
+      "storage": "github",
+      "sha256": "0a221198ac95c0b733f34c9cb8b0e65bb15912e9c2a901b7058751a3e73ad797"
+    },
+    {
+      "path": "outputs/review/Pig_turn_42.mp4",
+      "size_bytes": 164211,
+      "storage": "local_or_drive",
+      "sha256": "dd9c14808480b379c55691f2c6ace4988d4a48e3f94133ec9291d8aacde1b2ab"
+    },
+    {
+      "path": "outputs/review/Pig_turn_42_keyframes.jpg",
+      "size_bytes": 357989,
+      "storage": "github",
+      "sha256": "b93c28587ca64bc19fbc127393f58a156b7236e16558f2f5d9fc56fdc63bacb9"
+    },
+    {
+      "path": "outputs/review/Pig_turn_43.mp4",
+      "size_bytes": 269057,
+      "storage": "local_or_drive",
+      "sha256": "fc2ce24887639c0594cd270c532e49e31a8cb7608392a91528ac9baaf81c0dbe"
+    },
+    {
+      "path": "outputs/review/Pig_turn_43_keyframes.jpg",
+      "size_bytes": 364828,
+      "storage": "github",
+      "sha256": "a3a25eff6f57d633c9d2474d0c9eb97211a5b3326eb1e561f71af51900729ac2"
+    },
+    {
+      "path": "outputs/review/Sheep_final_42.mp4",
+      "size_bytes": 164930,
+      "storage": "local_or_drive",
+      "sha256": "a5bf7e5c59a874af820c5a563b9eadd884ca85aefac4754fe7a59f1c6aa4ff33"
+    },
+    {
+      "path": "outputs/review/Sheep_final_42_keyframes.jpg",
+      "size_bytes": 330778,
+      "storage": "github",
+      "sha256": "b8e5c7c3f91bb1a8c4a970c634c59003d060f83bdf0e467dc6ea9f45d4e08553"
+    },
+    {
+      "path": "outputs/review/Sheep_final_43.mp4",
+      "size_bytes": 170571,
+      "storage": "local_or_drive",
+      "sha256": "17a607b59e7db0303ce2ae62f9a0db3d7bac2512104d9184ee1db3a0c09875a4"
+    },
+    {
+      "path": "outputs/review/Sheep_final_43_keyframes.jpg",
+      "size_bytes": 349262,
+      "storage": "github",
+      "sha256": "e5f0f4b542748644b43d8a93a27bd32351c3e9addd0e0ba32785dc2fb90ba751"
+    },
+    {
+      "path": "outputs/review/Sheep_guided_42.mp4",
+      "size_bytes": 181473,
+      "storage": "local_or_drive",
+      "sha256": "6d11c435791ca61f5a0281792f5475656e0c330f6de9c7526c2f0560f4915c7e"
+    },
+    {
+      "path": "outputs/review/Sheep_guided_42_keyframes.jpg",
+      "size_bytes": 323237,
+      "storage": "github",
+      "sha256": "6b39f23bc81a76ceaa4a129840547b363304cc840b72e2eae65fdf48d4744a83"
+    },
+    {
+      "path": "outputs/review/Sheep_guided_43.mp4",
+      "size_bytes": 183432,
+      "storage": "local_or_drive",
+      "sha256": "b9f0264d6e97bb18e61eadbf2585003c56db7c0379d1a39904dd196a182c079c"
+    },
+    {
+      "path": "outputs/review/Sheep_guided_43_keyframes.jpg",
+      "size_bytes": 341882,
+      "storage": "github",
+      "sha256": "ad78e1f150363b5f23988d41201747e58b106ab8e19561a0264ac6816992d0dc"
+    },
+    {
+      "path": "outputs/review/Sheep_root_track_42.mp4",
+      "size_bytes": 174297,
+      "storage": "local_or_drive",
+      "sha256": "7abd2473d66940a0751de5e74c443bb515daa37760ccbd3bd3a15f7f362b2a2b"
+    },
+    {
+      "path": "outputs/review/Sheep_root_track_42_keyframes.jpg",
+      "size_bytes": 325382,
+      "storage": "github",
+      "sha256": "7558aa7904e6e9de61772f7e6b9e55a0a43d8a890365d7ec2d36ed3f48ff0ebd"
+    },
+    {
+      "path": "outputs/review/Sheep_root_track_43.mp4",
+      "size_bytes": 179583,
+      "storage": "local_or_drive",
+      "sha256": "fc4683cecbbb6b636602f0e39bd60cbb485cb66ebe735d5c810fd9ee47d7db40"
+    },
+    {
+      "path": "outputs/review/Sheep_root_track_43_keyframes.jpg",
+      "size_bytes": 332157,
+      "storage": "github",
+      "sha256": "8141cc04b9b9390b8b4113f43b770293b5d5080ed6aa8787a1a43d7ed321c6eb"
+    },
+    {
+      "path": "outputs/review/Sheep_text_42.mp4",
+      "size_bytes": 157763,
+      "storage": "local_or_drive",
+      "sha256": "c5217a9fe054c71a3d0cb2c9df1e30a3e65f962429ebea75dde272bc4699cef6"
+    },
+    {
+      "path": "outputs/review/Sheep_text_42_keyframes.jpg",
+      "size_bytes": 321938,
+      "storage": "github",
+      "sha256": "28e8e227d19097ddec20b2fcdcb54f200371baf9b7ea364963801694b10a8987"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_base_43/driver.log",
+      "size_bytes": 24499,
+      "storage": "github",
+      "sha256": "1e0648cac97cc364d23203ba4326333114f714b5251497e7412a64e6ab82f866"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_base_43/export.log",
+      "size_bytes": 4452,
+      "storage": "github",
+      "sha256": "d912b09fe519dce703007d89283db939d2937725477822c9a23b714d73a4f2c2"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_base_43/sample.log",
+      "size_bytes": 6184,
+      "storage": "github",
+      "sha256": "1ca07fc518ca318784782c55fa2e242c2b6035fb1c7647a45aa568febd0d7ecd"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_base_43/samples/animated/Sheep-jump_up-rep_0-0.fbx",
+      "size_bytes": 244348,
+      "storage": "local_or_drive",
+      "sha256": "2b9d027dbd45d9beaf0eaebe617a34cc52bab3cc8b56b44edf1e746aafc7668c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_base_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "size_bytes": 130316,
+      "storage": "local_or_drive",
+      "sha256": "74af6fbe915da3d345bd290f5a523b14dc60779bc2f13899d78e1c6c8dfe4da2"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_base_43/samples/animations/Sheep-jump_up-rep_0-sample0_fk.mp4",
+      "size_bytes": 69615,
+      "storage": "local_or_drive",
+      "sha256": "f9dfa623e23b55dd5d11906f04785bf74baf7d9ddaab9d418a28e06ebe061a12"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_base_43/samples/animations/Sheep_tpos.png",
+      "size_bytes": 98842,
+      "storage": "github",
+      "sha256": "6875ceb973705baa0904e1922cb2b1061477ab221cd264188e409464324fd4e0"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_base_43/samples/captions.json",
+      "size_bytes": 54,
+      "storage": "github",
+      "sha256": "f663bdb590668546fa838e3be4e0ebeb1522402ecbafae158be6c1c4a1152e1c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_base_43/samples/manifest.json",
+      "size_bytes": 1735,
+      "storage": "github",
+      "sha256": "8bb0ad9d0fee69bcb455cb3fc3629aac821d3763658c7ed684d82d125bfa8373"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_base_43/samples/motions/Sheep-jump_up-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "2a616d13b44d0ea6ee3c413cec532f49c573d32fb223ea0853f0b29bbc12c75c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_base_43/samples/performance.json",
+      "size_bytes": 1509,
+      "storage": "github",
+      "sha256": "d852b3d4f7a12853e9a048689ee56e1081d47ae5365d156f610c0c49d285b721"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_42/driver.log",
+      "size_bytes": 24719,
+      "storage": "github",
+      "sha256": "d26f283bc30480fffd835005c1a91e7ae62736932b21ac07953954c08979435a"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_42/export.log",
+      "size_bytes": 4470,
+      "storage": "github",
+      "sha256": "5f94c586006032017f07584c1f60f4ef368a40afbd6eee3fa9f968ecd638cf43"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_42/sample.log",
+      "size_bytes": 6186,
+      "storage": "github",
+      "sha256": "8b619ef051d878b3a5ab4e38f40641a7c9187a81f06215e38cdd79ca708b8e2c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_42/samples/animated/Sheep-jump_up-rep_0-0.fbx",
+      "size_bytes": 246540,
+      "storage": "local_or_drive",
+      "sha256": "d259cbbc6f251ff1a9dfbac4102325232075c0acd46fe87a22339365d058549f"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "daa8c0450751a1b947c40eb46723c91b1640495ab7693897cad7402df9b7216e"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_42/samples/animations/Sheep-jump_up-rep_0-sample0_fk.mp4",
+      "size_bytes": 89452,
+      "storage": "local_or_drive",
+      "sha256": "83de705d566818c15701acbb35c34bbaedbbe65f8e80df9ca107a1431dfb1e43"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_42/samples/animations/Sheep_tpos.png",
+      "size_bytes": 98405,
+      "storage": "github",
+      "sha256": "5d489d4a2370f5b2ed6906df3ea0c76c100c2d9846ec1c0b95dad269163a7872"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_42/samples/captions.json",
+      "size_bytes": 54,
+      "storage": "github",
+      "sha256": "f663bdb590668546fa838e3be4e0ebeb1522402ecbafae158be6c1c4a1152e1c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_42/samples/manifest.json",
+      "size_bytes": 1747,
+      "storage": "github",
+      "sha256": "9431ee42cdfd9d455ee6fc9ab7f318800a1cc4de50d6eee39d9058eee8c4b8fd"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_42/samples/motions/Sheep-jump_up-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "e71889149bca9ebe51692cfbbc196a8b41cedf9c6ea37eee7d6f702b8da2534b"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_42/samples/performance.json",
+      "size_bytes": 1516,
+      "storage": "github",
+      "sha256": "b584e17309a19bc4889e7918afeb3d30feda05d84c553aa87c1edaa24d1a1173"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_43/driver.log",
+      "size_bytes": 24719,
+      "storage": "github",
+      "sha256": "14d37a834e1093c26fcccd648112f74b2cb62530ce9551ce31d68708935b00d3"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_43/export.log",
+      "size_bytes": 4471,
+      "storage": "github",
+      "sha256": "77bc78e619c729a5ddcfc5c84da45dc77be51d2b9ff89372fbc5fc7416cf1f68"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_43/sample.log",
+      "size_bytes": 6188,
+      "storage": "github",
+      "sha256": "a95fe7e40482bde494c92d9c977565c418e6c7113cb539bbb947db04fb29d5f3"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_43/samples/animated/Sheep-jump_up-rep_0-0.fbx",
+      "size_bytes": 246844,
+      "storage": "local_or_drive",
+      "sha256": "14da488b83a98562366115a9ff3347a8e3a7e1cb21d6321db5e49fd9567ac905"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "5eb3c4910f91427a3f9bcc1b590c76d852a7ea695fc0178be47ca288d98f35f7"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_43/samples/animations/Sheep-jump_up-rep_0-sample0_fk.mp4",
+      "size_bytes": 62414,
+      "storage": "local_or_drive",
+      "sha256": "2f53a14ec948115159fc2651ca5c52493dbd1b7d5c6aa211b0284e5f19b4ba31"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_43/samples/animations/Sheep_tpos.png",
+      "size_bytes": 98405,
+      "storage": "github",
+      "sha256": "5d489d4a2370f5b2ed6906df3ea0c76c100c2d9846ec1c0b95dad269163a7872"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_43/samples/captions.json",
+      "size_bytes": 54,
+      "storage": "github",
+      "sha256": "f663bdb590668546fa838e3be4e0ebeb1522402ecbafae158be6c1c4a1152e1c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_43/samples/manifest.json",
+      "size_bytes": 1747,
+      "storage": "github",
+      "sha256": "a5bda3b10f6b6c9e7e43e3ac0521c9bc50c1d0fd6139c944e4e5a1b953afd946"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_43/samples/motions/Sheep-jump_up-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "5c3533b8911d3b8b6132c0fa856d012797130168497bad5dc7548f23111a6b85"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chain_43/samples/performance.json",
+      "size_bytes": 1518,
+      "storage": "github",
+      "sha256": "e2762f7da87db27a45dcc37dd33cd8972e166ba3303130348fa065d5529f8028"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/driver.log",
+      "size_bytes": 944,
+      "storage": "github",
+      "sha256": "7213d1c4f7cb20e4ae1e807b9e1c93158df22911e546b1bf29dc72418c90ba58"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/export.log",
+      "size_bytes": 4512,
+      "storage": "github",
+      "sha256": "531b7f5a93b51c17c474f829f7d264fee52c31c89325f812eda69953bc46713f"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/sample.log",
+      "size_bytes": 7631,
+      "storage": "github",
+      "sha256": "95a4181fc4370f633829d365106ae4a37968c2c86946482cb08cf0b49861e4d1"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/samples/animated/Sheep-jump_up-rep_0-0.fbx",
+      "size_bytes": 245372,
+      "storage": "local_or_drive",
+      "sha256": "278ce916a99754962602896f3fc612a1c1cc85f10e9f25d86412f6823c97ac42"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "e169c64a90f6bc9896bf8f7bf35eb32f4a04206b4fd5313752212328e5989391"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/samples/motion_edit/animations/Sheep-jump_up-gt_rep_0-sample0_fk.mp4",
+      "size_bytes": 65483,
+      "storage": "local_or_drive",
+      "sha256": "7f776a77671254750a86e34be9f8aeeae9c0818f5dc9c50e251bf9a31352a00a"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/samples/motion_edit/animations/Sheep-jump_up-rep_0-sample0_fk.mp4",
+      "size_bytes": 85693,
+      "storage": "local_or_drive",
+      "sha256": "656c7f060faeec04bb4171b58dbe1cfb1bf936534cefd4b3410b426a526fc420"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/samples/motion_edit/animations/Sheep_tpos.png",
+      "size_bytes": 98405,
+      "storage": "github",
+      "sha256": "5d489d4a2370f5b2ed6906df3ea0c76c100c2d9846ec1c0b95dad269163a7872"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/samples/motion_edit/captions.json",
+      "size_bytes": 54,
+      "storage": "github",
+      "sha256": "f663bdb590668546fa838e3be4e0ebeb1522402ecbafae158be6c1c4a1152e1c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/samples/motion_edit/manifest.json",
+      "size_bytes": 2005,
+      "storage": "github",
+      "sha256": "d31284349bcac283e56cd95680a97974aa07092ab9a88e153ca93272ea00f77f"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/samples/motion_edit/motion_edit_keep.json",
+      "size_bytes": 37,
+      "storage": "github",
+      "sha256": "4b244d0ec22c5474a21e8f4a65721ee966e2d0d1bf6e6362f2f8329874c0fa70"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/samples/motion_edit/motions/Sheep-jump_up-gt_rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "2f26869ef298d17fdb8e6d3dd03cc3ab8062e1a9ff8f07c5214c70228a5cc61b"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/samples/motion_edit/motions/Sheep-jump_up-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "103717a9f6b1143c03d67f526385ec6d840e3d1e928a8fb6c10cdf0a560e5f15"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_42/samples/performance.json",
+      "size_bytes": 1416,
+      "storage": "github",
+      "sha256": "7d2be681104b6ee46b9946cd9af085c982379f29df7fd8f77a51f179d452fa82"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/driver.log",
+      "size_bytes": 944,
+      "storage": "github",
+      "sha256": "f09378e89fd9ce5f44b5ce644e655527ec4be2ca27cb3e0314d78ace7768a94f"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/export.log",
+      "size_bytes": 4510,
+      "storage": "github",
+      "sha256": "9860d46a19d99124b55528dee5cb45a3044b879e7c49f8c513e748dcfa77cb10"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/sample.log",
+      "size_bytes": 7480,
+      "storage": "github",
+      "sha256": "442c38515e4d9ec445fa63dc1470d3c3a6d894f9e37620ad524f8df1cfe13ecd"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/samples/animated/Sheep-jump_up-rep_0-0.fbx",
+      "size_bytes": 246012,
+      "storage": "local_or_drive",
+      "sha256": "a45f8475ecaba190944b0f4627c595b2974bf2be8861620bd077e5cbcdb141da"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "dca1695244ea3aa72bcaf9e83a9d1edccb728a7fb4e7d501ca50a038f376b7b6"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/samples/motion_edit/animations/Sheep-jump_up-gt_rep_0-sample0_fk.mp4",
+      "size_bytes": 65483,
+      "storage": "local_or_drive",
+      "sha256": "7f776a77671254750a86e34be9f8aeeae9c0818f5dc9c50e251bf9a31352a00a"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/samples/motion_edit/animations/Sheep-jump_up-rep_0-sample0_fk.mp4",
+      "size_bytes": 92879,
+      "storage": "local_or_drive",
+      "sha256": "3c3ffe7aa7aa7aaf1628e106fe88cbbaf1e36420eaf565b85bd03877ffba2b21"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/samples/motion_edit/animations/Sheep_tpos.png",
+      "size_bytes": 98405,
+      "storage": "github",
+      "sha256": "5d489d4a2370f5b2ed6906df3ea0c76c100c2d9846ec1c0b95dad269163a7872"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/samples/motion_edit/captions.json",
+      "size_bytes": 54,
+      "storage": "github",
+      "sha256": "f663bdb590668546fa838e3be4e0ebeb1522402ecbafae158be6c1c4a1152e1c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/samples/motion_edit/manifest.json",
+      "size_bytes": 2005,
+      "storage": "github",
+      "sha256": "234cee9ccd30233e5c8ef83e6d338277098ab33a92aba24a2da40f771b836686"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/samples/motion_edit/motion_edit_keep.json",
+      "size_bytes": 37,
+      "storage": "github",
+      "sha256": "4b244d0ec22c5474a21e8f4a65721ee966e2d0d1bf6e6362f2f8329874c0fa70"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/samples/motion_edit/motions/Sheep-jump_up-gt_rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "2f26869ef298d17fdb8e6d3dd03cc3ab8062e1a9ff8f07c5214c70228a5cc61b"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/samples/motion_edit/motions/Sheep-jump_up-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "462cf339ae80b992f4061eb60d2a5da6bc230ad58e94241407a5b46f22747fae"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_chaintrack_43/samples/performance.json",
+      "size_bytes": 1410,
+      "storage": "github",
+      "sha256": "296c7fc06db6dbe1a1afa57a6d46df9e232f5363bd325b01ea273863b5f0c13c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_42/driver.log",
+      "size_bytes": 149,
+      "storage": "github",
+      "sha256": "2aa4a039214ed85a47fe23efa7b5903605b7f703e7809f77ffe6120b47cf9573"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_42/export.log",
+      "size_bytes": 4476,
+      "storage": "github",
+      "sha256": "a39ee060cd3d7b429d826d63f7461d926069766682a54130138d8d53bc3c1c3a"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_42/samples/animated/Sheep-jump_up-rep_0-0.fbx",
+      "size_bytes": 239356,
+      "storage": "local_or_drive",
+      "sha256": "f7ae546b484123347c5edf4b0e4a3c7ecc7afb55466c0de34ddd94dce4fc9ac5"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "8c926eb22dcaefd4de72c1ff05ee9652ee8b2f1f4b2f99ad5526b794ff56ed74"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_42/samples/captions.json",
+      "size_bytes": 50,
+      "storage": "github",
+      "sha256": "5feea681cb2d39706ef0b6898537fa335dd89999a31563f986d2f125628a468b"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_42/samples/manifest.json",
+      "size_bytes": 3031,
+      "storage": "github",
+      "sha256": "336230b94700b748bb2f0ed163ae9b4d1a1c11f3483bc636250c5ba3740585eb"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_42/samples/motions/Sheep-jump_up-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "f83f8e5cbdfc5bb54e8ea85531c31aeca49ed185ed49443815b282d51f628778"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_43/driver.log",
+      "size_bytes": 149,
+      "storage": "github",
+      "sha256": "b99995eae4af3e4b1ad650caa89a1447e152fc87d9ce08b5675bd4d47385c424"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_43/export.log",
+      "size_bytes": 4476,
+      "storage": "github",
+      "sha256": "25ea9f71c4a83c73e6059c6da8b4ae0d17909a8eab08735f1882a1e8e650584c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_43/samples/animated/Sheep-jump_up-rep_0-0.fbx",
+      "size_bytes": 238908,
+      "storage": "local_or_drive",
+      "sha256": "782bccf9ec1b5a4a657f05a945af98880029933785b8eff105a26954a762f7a2"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "682f62812f4c074876dedfdcb7c8af01703c832bba8421888f580db16abc97e8"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_43/samples/captions.json",
+      "size_bytes": 50,
+      "storage": "github",
+      "sha256": "5feea681cb2d39706ef0b6898537fa335dd89999a31563f986d2f125628a468b"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_43/samples/manifest.json",
+      "size_bytes": 3031,
+      "storage": "github",
+      "sha256": "5e0ad3579c0f9001b8a51cd976314908e470af585ac87373bbb10411bfc41b0f"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_finish_43/samples/motions/Sheep-jump_up-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "dae149fbefffb7cc3ec6be135ef9d7b6354e74acff370df5d1380d983ba15a90"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/driver.log",
+      "size_bytes": 943,
+      "storage": "github",
+      "sha256": "6fabf21474e637d024d34b20ebe3e65449e1bf9976b54e03e089dd0af461aa5a"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/export.log",
+      "size_bytes": 4470,
+      "storage": "github",
+      "sha256": "7926bc643590ca0e1a8f9467a6c1253a606562219f60f79a88f5eb9cc5f0d084"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/sample.log",
+      "size_bytes": 7568,
+      "storage": "github",
+      "sha256": "4e8c402c790c6fd7d31593962894437ee0d67f70e316e235b8838bee92754eb2"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/samples/animated/Sheep-jump_up-rep_0-0.fbx",
+      "size_bytes": 242924,
+      "storage": "local_or_drive",
+      "sha256": "8bd0d7bae585639e942b85fbcba876ffa39cef49bc69a0c40034fd071a185974"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "size_bytes": 130316,
+      "storage": "local_or_drive",
+      "sha256": "5759c45631967ec471128be72993bff379c9a03bb90ccd722b10ba838f5ee684"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/samples/inbetween/animations/Sheep-jump_up-gt_rep_0-sample0_fk.mp4",
+      "size_bytes": 88698,
+      "storage": "local_or_drive",
+      "sha256": "6059d7fbf7fd0f9664d39b0bcd4d8079973f16fc412595ce055260e3b50c2888"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/samples/inbetween/animations/Sheep-jump_up-rep_0-sample0_fk.mp4",
+      "size_bytes": 80833,
+      "storage": "local_or_drive",
+      "sha256": "2556a723c0d1e12c499c5501cfef3a68324603d495205e9567c3856bbe4db016"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/samples/inbetween/animations/Sheep_tpos.png",
+      "size_bytes": 98842,
+      "storage": "github",
+      "sha256": "6875ceb973705baa0904e1922cb2b1061477ab221cd264188e409464324fd4e0"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/samples/inbetween/captions.json",
+      "size_bytes": 54,
+      "storage": "github",
+      "sha256": "f663bdb590668546fa838e3be4e0ebeb1522402ecbafae158be6c1c4a1152e1c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/samples/inbetween/inbetween_keep.json",
+      "size_bytes": 80,
+      "storage": "github",
+      "sha256": "e627ef8271cc6647f7677a50b5ee271bdf55e17ba69520e397d2f34b25390927"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/samples/inbetween/manifest.json",
+      "size_bytes": 1988,
+      "storage": "github",
+      "sha256": "a123391a508acbd4d99d5d71fe6292bad5f2b09ac1f706488d7a686b359c48b3"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/samples/inbetween/motions/Sheep-jump_up-gt_rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "c0a88c0070c14492f41a061ee77bba8d57b5f7ca9f6899e7b5da5419aedf2bdd"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/samples/inbetween/motions/Sheep-jump_up-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "d494b416a25a46ae559e43e598c0f2e4439126e307ab0efc3b197c54a1530ca9"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_42/samples/performance.json",
+      "size_bytes": 1424,
+      "storage": "github",
+      "sha256": "6256cf377d3bf73ebf620f15102a50654f464b10b92ee80488846276d60999b9"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/driver.log",
+      "size_bytes": 943,
+      "storage": "github",
+      "sha256": "7963e969ce26177856de39c83f1d80c5a58606f44263730ad00f3825fa97e6b2"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/export.log",
+      "size_bytes": 4470,
+      "storage": "github",
+      "sha256": "e283967997a84a503225fdd3793f228376ff1bc41fce8eea5cbdaeab3e69e3c8"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/sample.log",
+      "size_bytes": 7568,
+      "storage": "github",
+      "sha256": "69bcc958162162d0913b7fcb91e2f3d60a3ca57b634ff6dda84e60b0d82df0f3"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/samples/animated/Sheep-jump_up-rep_0-0.fbx",
+      "size_bytes": 244396,
+      "storage": "local_or_drive",
+      "sha256": "d88fcbf3de835cb69b8360fb0fb31f570c9b3b4863437e496a0605e90a369a48"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "size_bytes": 130316,
+      "storage": "local_or_drive",
+      "sha256": "e56b4266010a65c27e1de18cc1e24f8e2967634d03e0d033862a6be23e6361d9"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/samples/inbetween/animations/Sheep-jump_up-gt_rep_0-sample0_fk.mp4",
+      "size_bytes": 88698,
+      "storage": "local_or_drive",
+      "sha256": "6059d7fbf7fd0f9664d39b0bcd4d8079973f16fc412595ce055260e3b50c2888"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/samples/inbetween/animations/Sheep-jump_up-rep_0-sample0_fk.mp4",
+      "size_bytes": 84420,
+      "storage": "local_or_drive",
+      "sha256": "16717a7e169671ec70b6ba6414fa4502b3e25d620fdc7254dea3577549d30c62"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/samples/inbetween/animations/Sheep_tpos.png",
+      "size_bytes": 98842,
+      "storage": "github",
+      "sha256": "6875ceb973705baa0904e1922cb2b1061477ab221cd264188e409464324fd4e0"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/samples/inbetween/captions.json",
+      "size_bytes": 54,
+      "storage": "github",
+      "sha256": "f663bdb590668546fa838e3be4e0ebeb1522402ecbafae158be6c1c4a1152e1c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/samples/inbetween/inbetween_keep.json",
+      "size_bytes": 80,
+      "storage": "github",
+      "sha256": "e627ef8271cc6647f7677a50b5ee271bdf55e17ba69520e397d2f34b25390927"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/samples/inbetween/manifest.json",
+      "size_bytes": 1988,
+      "storage": "github",
+      "sha256": "169d5535ad7764104847af5497f09adc4679feff3860efa7b2faf699f66e7685"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/samples/inbetween/motions/Sheep-jump_up-gt_rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "c0a88c0070c14492f41a061ee77bba8d57b5f7ca9f6899e7b5da5419aedf2bdd"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/samples/inbetween/motions/Sheep-jump_up-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "737a1833df94cf49138d8eaefeda646ba2ef86f4ee9e72836dd6b10f54318b25"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_guided_43/samples/performance.json",
+      "size_bytes": 1424,
+      "storage": "github",
+      "sha256": "7593f006ff35325079793809f0914178c6b25ff48234738add8c9272cbdf3d7a"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_prompt_42/driver.log",
+      "size_bytes": 24612,
+      "storage": "github",
+      "sha256": "3f07c6f0468411728a8bc629612b9cb14652fde45f39a019dfc8a85292705601"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_prompt_42/export.log",
+      "size_bytes": 4464,
+      "storage": "github",
+      "sha256": "087ca71adbab6d96a13b93e4a9cbb7c03867aecce1e8efad99333026ab2c2914"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_prompt_42/sample.log",
+      "size_bytes": 6187,
+      "storage": "github",
+      "sha256": "34c0e35ae3716cd7a8659cc516f62ca4f85aa68d6e4e165715fdcd344e2b0326"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_prompt_42/samples/animated/Sheep-jump_up-rep_0-0.fbx",
+      "size_bytes": 240252,
+      "storage": "local_or_drive",
+      "sha256": "0a618637ca005b3ae2d15628384e9bc40dc51d7396ff7e96afbf70157ddf8d80"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_prompt_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "size_bytes": 130316,
+      "storage": "local_or_drive",
+      "sha256": "0e82e96a5523c772987dd7ef4c545adbda69abe022a897428d48de7078620d75"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_prompt_42/samples/animations/Sheep-jump_up-rep_0-sample0_fk.mp4",
+      "size_bytes": 77797,
+      "storage": "local_or_drive",
+      "sha256": "f1729e138e9453416a40ba18460825bf4f74ea54f7b86d6e9f35aa5103ccbb56"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_prompt_42/samples/animations/Sheep_tpos.png",
+      "size_bytes": 98842,
+      "storage": "github",
+      "sha256": "6875ceb973705baa0904e1922cb2b1061477ab221cd264188e409464324fd4e0"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_prompt_42/samples/captions.json",
+      "size_bytes": 166,
+      "storage": "github",
+      "sha256": "c5089ee32968bbf7e6b076486f242be57206e1c2f3fd8fef00b341f5e99a339a"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_prompt_42/samples/manifest.json",
+      "size_bytes": 1847,
+      "storage": "github",
+      "sha256": "5367d8f1f0c656d2bac4cae27513da5dc99a6f51e7a0ebba4f3d57359c902b4c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_prompt_42/samples/motions/Sheep-jump_up-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "1c74a3316392a5eb111c6c48b9e58a0632d9d3c9814bc10d3837dc156a394459"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_prompt_42/samples/performance.json",
+      "size_bytes": 1511,
+      "storage": "github",
+      "sha256": "81defecbbb57fc38a757b9cd652f41c01afbd93774032fd8844e80584b9807fc"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/driver.log",
+      "size_bytes": 941,
+      "storage": "github",
+      "sha256": "8b5fe1022ce6e7e4ff0002c00bc83607f310c58d6f8e61015cc66fa2a6573b23"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/export.log",
+      "size_bytes": 4490,
+      "storage": "github",
+      "sha256": "a0d0004159720141d20ec2b5fcc1b92555ca11266b4830d9e90b67b271daf22c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/sample.log",
+      "size_bytes": 7628,
+      "storage": "github",
+      "sha256": "e7d5d9e6b14da349d6116ace4eaa2ae5b963ec03d14028a03d419bedb1019f65"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/samples/animated/Sheep-jump_up-rep_0-0.fbx",
+      "size_bytes": 242460,
+      "storage": "local_or_drive",
+      "sha256": "f1dbbe3d1754da23282e34cd41efba19f2e523a0dfcc56536a03a06b6af7f230"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "size_bytes": 130316,
+      "storage": "local_or_drive",
+      "sha256": "9b7563f686c28d95f969803b485349802af167005f6434845c0e89074472f50c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/samples/motion_edit/animations/Sheep-jump_up-gt_rep_0-sample0_fk.mp4",
+      "size_bytes": 88698,
+      "storage": "local_or_drive",
+      "sha256": "6059d7fbf7fd0f9664d39b0bcd4d8079973f16fc412595ce055260e3b50c2888"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/samples/motion_edit/animations/Sheep-jump_up-rep_0-sample0_fk.mp4",
+      "size_bytes": 90615,
+      "storage": "local_or_drive",
+      "sha256": "2ec12d524d6460c16e593471b811ab185dffdcb4d898cdf235afc3d8f8e836ee"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/samples/motion_edit/animations/Sheep_tpos.png",
+      "size_bytes": 98842,
+      "storage": "github",
+      "sha256": "6875ceb973705baa0904e1922cb2b1061477ab221cd264188e409464324fd4e0"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/samples/motion_edit/captions.json",
+      "size_bytes": 54,
+      "storage": "github",
+      "sha256": "f663bdb590668546fa838e3be4e0ebeb1522402ecbafae158be6c1c4a1152e1c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/samples/motion_edit/manifest.json",
+      "size_bytes": 1990,
+      "storage": "github",
+      "sha256": "c0dea788593aa608d565a17cbc77b6f76e9d20f0517f0b691b738c6f9b0508a1"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/samples/motion_edit/motion_edit_keep.json",
+      "size_bytes": 37,
+      "storage": "github",
+      "sha256": "4b244d0ec22c5474a21e8f4a65721ee966e2d0d1bf6e6362f2f8329874c0fa70"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/samples/motion_edit/motions/Sheep-jump_up-gt_rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "c0a88c0070c14492f41a061ee77bba8d57b5f7ca9f6899e7b5da5419aedf2bdd"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/samples/motion_edit/motions/Sheep-jump_up-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "c727b9e6aa52a5293867495191937ee7a7c153ff35be4a079126a1ba61737059"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_42/samples/performance.json",
+      "size_bytes": 1416,
+      "storage": "github",
+      "sha256": "7fdd35b83273fda220f81819159f54e8e020602021f64391f70ef8a8659e1570"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/driver.log",
+      "size_bytes": 941,
+      "storage": "github",
+      "sha256": "be898ee773631cfa663d86980cab236184d26ae7034f77f656555f53a37d8e3d"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/export.log",
+      "size_bytes": 4490,
+      "storage": "github",
+      "sha256": "8a7dbf248346ce5118f7f1057179e489ba455f6d8174bc9ec22746370f46c6e9"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/sample.log",
+      "size_bytes": 7487,
+      "storage": "github",
+      "sha256": "b109ec539b5edd4d5a7dda7643c6ee0560fd2b7b575d4e70374938019b27a5d3"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/samples/animated/Sheep-jump_up-rep_0-0.fbx",
+      "size_bytes": 243660,
+      "storage": "local_or_drive",
+      "sha256": "7cd5055d783488a7530de8f3ba469d992526d8448cc37bfbc38aef16fc18100b"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+      "size_bytes": 130316,
+      "storage": "local_or_drive",
+      "sha256": "068fb2e7170af810c01d96068ba2707b208c8a55c9d6f7e32d52cae9a595da90"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/samples/motion_edit/animations/Sheep-jump_up-gt_rep_0-sample0_fk.mp4",
+      "size_bytes": 88698,
+      "storage": "local_or_drive",
+      "sha256": "6059d7fbf7fd0f9664d39b0bcd4d8079973f16fc412595ce055260e3b50c2888"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/samples/motion_edit/animations/Sheep-jump_up-rep_0-sample0_fk.mp4",
+      "size_bytes": 93352,
+      "storage": "local_or_drive",
+      "sha256": "1e51254ff8b38b10a44eba1e5396da4e73011b93d7261c25d9454a11dd5dadf0"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/samples/motion_edit/animations/Sheep_tpos.png",
+      "size_bytes": 98842,
+      "storage": "github",
+      "sha256": "6875ceb973705baa0904e1922cb2b1061477ab221cd264188e409464324fd4e0"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/samples/motion_edit/captions.json",
+      "size_bytes": 54,
+      "storage": "github",
+      "sha256": "f663bdb590668546fa838e3be4e0ebeb1522402ecbafae158be6c1c4a1152e1c"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/samples/motion_edit/manifest.json",
+      "size_bytes": 1990,
+      "storage": "github",
+      "sha256": "866ada9ebc40a03dde4d3a3b8d3a323da5dc199ec547c3d3b030b817700333af"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/samples/motion_edit/motion_edit_keep.json",
+      "size_bytes": 37,
+      "storage": "github",
+      "sha256": "4b244d0ec22c5474a21e8f4a65721ee966e2d0d1bf6e6362f2f8329874c0fa70"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/samples/motion_edit/motions/Sheep-jump_up-gt_rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "c0a88c0070c14492f41a061ee77bba8d57b5f7ca9f6899e7b5da5419aedf2bdd"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/samples/motion_edit/motions/Sheep-jump_up-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "d88fe1aae7e7e9627a9721bb8b489886453f23d2cdc756c2502a6015fdd519dd"
+    },
+    {
+      "path": "outputs/Sheep_jump_up_roottrack_43/samples/performance.json",
+      "size_bytes": 1416,
+      "storage": "github",
+      "sha256": "4b6afde645023f8770398c0cd8c66ed6d1194682d59776588457574ca6a89c18"
+    },
+    {
+      "path": "outputs/surfaces/Cow_walk_forward_base_42.npz",
+      "size_bytes": 1910,
+      "storage": "local_or_drive",
+      "sha256": "33063a53b8fdf38654c223d4fadcacaa40ece5367dcc946cf611881e785e284a"
+    },
+    {
+      "path": "outputs/surfaces/Cow_walk_forward_base_43.npz",
+      "size_bytes": 2169,
+      "storage": "local_or_drive",
+      "sha256": "deb4ee7551ac55528b0e70f8e05cf36f71e457ab8fe31644a9d2e38a48841275"
+    },
+    {
+      "path": "outputs/surfaces/Cow_walk_forward_chain_42.npz",
+      "size_bytes": 1907,
+      "storage": "local_or_drive",
+      "sha256": "2b8888286367cbd3c6d14f02a0b9b683bd31a42a06ed1198008c0be03aa99c12"
+    },
+    {
+      "path": "outputs/surfaces/Cow_walk_forward_chain_43.npz",
+      "size_bytes": 1932,
+      "storage": "local_or_drive",
+      "sha256": "ad60c4cdc9718bb493fc3b116ccecc3b682b104a87c67f3e9f886e590b5dafb1"
+    },
+    {
+      "path": "outputs/surfaces/Cow_walk_forward_old_42.npz",
+      "size_bytes": 1910,
+      "storage": "local_or_drive",
+      "sha256": "33063a53b8fdf38654c223d4fadcacaa40ece5367dcc946cf611881e785e284a"
+    },
+    {
+      "path": "outputs/surfaces/Horse_walk_forward_old_42.npz",
+      "size_bytes": 2055,
+      "storage": "local_or_drive",
+      "sha256": "18bfc0e9686a1a8892428ec4454ea53162de107b0957a3c9be7c20717f4c3b37"
+    },
+    {
+      "path": "outputs/surfaces/Pig_turn_around_base_43.npz",
+      "size_bytes": 1940,
+      "storage": "local_or_drive",
+      "sha256": "ddb2098de4eb149a243692bcc8b94435cc97ddf7ca30ba41e797fed4e7fe4715"
+    },
+    {
+      "path": "outputs/surfaces/Pig_turn_around_old_42.npz",
+      "size_bytes": 1932,
+      "storage": "local_or_drive",
+      "sha256": "ebaf0a9e6b6842e96cf0fdda0855e184f74288e727e6a2fed84b07c0b63cf635"
+    },
+    {
+      "path": "outputs/surfaces/Pig_turn_around_prompt_42.npz",
+      "size_bytes": 1930,
+      "storage": "local_or_drive",
+      "sha256": "684c719efab7593cd4cbdb8fdbcb4b95e2caac52351ebecc25e642e6fc31ddff"
+    },
+    {
+      "path": "outputs/surfaces/Pig_turn_around_prompt_43.npz",
+      "size_bytes": 1958,
+      "storage": "local_or_drive",
+      "sha256": "4f42ed814adbb0282d6d3099090d1f16adf276007ba6e22f0ef93fa8018e7ccf"
+    },
+    {
+      "path": "outputs/surfaces/Sheep_jump_up_base_43.npz",
+      "size_bytes": 2189,
+      "storage": "local_or_drive",
+      "sha256": "126d49f0dec6267aa49081678d7ff954b46463f00bf18e8257f9ec9c4f2c72b1"
+    },
+    {
+      "path": "outputs/surfaces/Sheep_jump_up_chaintrack_42.npz",
+      "size_bytes": 1954,
+      "storage": "local_or_drive",
+      "sha256": "e739f0b5525880e7d746c2b8f79a93efbfa7b8f8cd4154ae981b43d951fff0bd"
+    },
+    {
+      "path": "outputs/surfaces/Sheep_jump_up_chaintrack_43.npz",
+      "size_bytes": 1944,
+      "storage": "local_or_drive",
+      "sha256": "e4a92f1124c0b02062e3d6d27ce6f9f67974c7fe381f29a80ad8a3fa82e38ab0"
+    },
+    {
+      "path": "outputs/surfaces/Sheep_jump_up_guided_42.npz",
+      "size_bytes": 2174,
+      "storage": "local_or_drive",
+      "sha256": "8d143d005c15431eb5f778d220aceece1d64bd910c7d60b77e6419f5f3e8a786"
+    },
+    {
+      "path": "outputs/surfaces/Sheep_jump_up_guided_43.npz",
+      "size_bytes": 2182,
+      "storage": "local_or_drive",
+      "sha256": "329547c5e935c27d8f022849dd6fc17e22f4856106c5098a3d47872c0eb2fe38"
+    },
+    {
+      "path": "outputs/surfaces/Sheep_jump_up_old_42.npz",
+      "size_bytes": 2160,
+      "storage": "local_or_drive",
+      "sha256": "0029d149e62c0bbc4251fa9397730fcea732ad587da59f798b3841d147a7b46f"
+    },
+    {
+      "path": "outputs/surfaces/Sheep_jump_up_prompt_42.npz",
+      "size_bytes": 2148,
+      "storage": "local_or_drive",
+      "sha256": "bcac0ef31ece100d930acef73021168abbb9e37355e91b140e2883a1ab4a2a27"
+    },
+    {
+      "path": "outputs/surfaces/Sheep_jump_up_roottrack_42.npz",
+      "size_bytes": 2161,
+      "storage": "local_or_drive",
+      "sha256": "407bff0f4254b7ecee0600b2cd1a47a6c1c3afc6a02dc7df68eefc41b8b39728"
+    },
+    {
+      "path": "outputs/surfaces/Sheep_jump_up_roottrack_43.npz",
+      "size_bytes": 2178,
+      "storage": "local_or_drive",
+      "sha256": "8bfb6ebbbe8d666bf93475ac43eef10e8c02cff35e15f805c1085a2d9b5f5b7f"
+    },
+    {
+      "path": "PLAN.md",
+      "size_bytes": 2753,
+      "storage": "github",
+      "sha256": "61eb7de008639c7b833ea9fc67bc7f1da678111456066e167b652c24b07e78a1"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 5390,
+      "storage": "github",
+      "sha256": "043dcdd304f4800073139bdc1a99b378af53bba7d49d0e005526d80df0df8bb3"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/animated/Sheep-jump_up-rep_0-0.fbx",
+      "size_bytes": 245372,
+      "storage": "local_or_drive",
+      "sha256": "48ca9765a0199ff4d7502a34550e5601dda4484a0cfa10791cf4304daccde241"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/animated/Sheep-jump_up-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "e169c64a90f6bc9896bf8f7bf35eb32f4a04206b4fd5313752212328e5989391"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/commands.json",
+      "size_bytes": 1216,
+      "storage": "github",
+      "sha256": "66dec03a7adf36081341be3bac1678bb34aa0adffda5113553fc5b5ed19edb30"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/export.log",
+      "size_bytes": 4574,
+      "storage": "github",
+      "sha256": "73dbf565e6202ae067809b9f277fde7abf33e9fb146852b8a065e854e183c330"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/sample.log",
+      "size_bytes": 7729,
+      "storage": "github",
+      "sha256": "97ac739705ee8ec2c543445f3d877d5b65e1003b7493e94a612b7124e05bfe27"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/samples/motion_edit/animations/Sheep-jump_up-gt_rep_0-sample0_fk.mp4",
+      "size_bytes": 65483,
+      "storage": "local_or_drive",
+      "sha256": "7f776a77671254750a86e34be9f8aeeae9c0818f5dc9c50e251bf9a31352a00a"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/samples/motion_edit/animations/Sheep-jump_up-rep_0-sample0_fk.mp4",
+      "size_bytes": 85693,
+      "storage": "local_or_drive",
+      "sha256": "656c7f060faeec04bb4171b58dbe1cfb1bf936534cefd4b3410b426a526fc420"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/samples/motion_edit/animations/Sheep_tpos.png",
+      "size_bytes": 98405,
+      "storage": "github",
+      "sha256": "5d489d4a2370f5b2ed6906df3ea0c76c100c2d9846ec1c0b95dad269163a7872"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/samples/motion_edit/captions.json",
+      "size_bytes": 54,
+      "storage": "github",
+      "sha256": "f663bdb590668546fa838e3be4e0ebeb1522402ecbafae158be6c1c4a1152e1c"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/samples/motion_edit/manifest.json",
+      "size_bytes": 2005,
+      "storage": "github",
+      "sha256": "d31284349bcac283e56cd95680a97974aa07092ab9a88e153ca93272ea00f77f"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/samples/motion_edit/motion_edit_keep.json",
+      "size_bytes": 37,
+      "storage": "github",
+      "sha256": "4b244d0ec22c5474a21e8f4a65721ee966e2d0d1bf6e6362f2f8329874c0fa70"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/samples/motion_edit/motions/Sheep-jump_up-gt_rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "2f26869ef298d17fdb8e6d3dd03cc3ab8062e1a9ff8f07c5214c70228a5cc61b"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/samples/motion_edit/motions/Sheep-jump_up-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "103717a9f6b1143c03d67f526385ec6d840e3d1e928a8fb6c10cdf0a560e5f15"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/samples/performance.json",
+      "size_bytes": 1433,
+      "storage": "github",
+      "sha256": "60d2b26cbbe45b10b0da49769fd657e1b59f8bee0f430e78bca3eefac9799821"
+    },
+    {
+      "path": "replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/verify.json",
+      "size_bytes": 583,
+      "storage": "github",
+      "sha256": "853b6963f08768d993e055d25dca87448b5583c7ad749be2a94a038d5ab2261f"
+    },
+    {
+      "path": "REPORT_zh.md",
+      "size_bytes": 1376,
+      "storage": "github",
+      "sha256": "520c446524aa4059796fb378f5b6e227d9c6ac71b1b10bdae8009f8bcd5e9cd4"
+    },
+    {
+      "path": "ROOT_TRACK_PLAN.md",
+      "size_bytes": 547,
+      "storage": "github",
+      "sha256": "2d7e3f4c037c2d8159e8b93a6c2ea6f8f94c7daebba8f251397c91bda2426df5"
+    },
+    {
+      "path": "scripts/build_chain.py",
+      "size_bytes": 4342,
+      "storage": "github",
+      "sha256": "4593bd38750059641f118e344533240f3c3cb654705f31a0f1635d481c041806"
+    },
+    {
+      "path": "scripts/chain_guide.py",
+      "size_bytes": 776,
+      "storage": "github",
+      "sha256": "acd086c30455c03c6f4ed0032f3bdad8537237cb777125b3db57fa2baaabca9b"
+    },
+    {
+      "path": "scripts/chaintrack.sh",
+      "size_bytes": 730,
+      "storage": "github",
+      "sha256": "9a496bcd1426f90a112ff08fb78a48db468655cfb59b1176c0284620a016cc3a"
+    },
+    {
+      "path": "scripts/compare.py",
+      "size_bytes": 5007,
+      "storage": "github",
+      "sha256": "a20aba77d101978549c8dfb6bebe378576c37b755acec60e1919a71cdd0b558e"
+    },
+    {
+      "path": "scripts/env.sh",
+      "size_bytes": 480,
+      "storage": "github",
+      "sha256": "fe10aa653c204ec27dacd6ac4dacb5425e3b5635dfb36fa0901c4726086b84a1"
+    },
+    {
+      "path": "scripts/finish_poses.py",
+      "size_bytes": 2509,
+      "storage": "github",
+      "sha256": "12d924a3642d3f087b253a756f6d80c4f8ce268b03676cf273f6d5b3e88e21fa"
+    },
+    {
+      "path": "scripts/finish_poses.sh",
+      "size_bytes": 438,
+      "storage": "github",
+      "sha256": "eec0c5a45080c869242d6eff8554cdcf74acc05fb4d55d5045e1bd8fa1c2135f"
+    },
+    {
+      "path": "scripts/finish_sampling.sh",
+      "size_bytes": 209,
+      "storage": "github",
+      "sha256": "fefdee217f96c6a56d464b5eb87d00e6e7cb17de92f5030f59a3f6cd1b29437f"
+    },
+    {
+      "path": "scripts/fixed_motion.py",
+      "size_bytes": 1951,
+      "storage": "github",
+      "sha256": "203f689666a8c9d36ecbc4acba20a1c838f56a55db5623969ca387e175afeb97"
+    },
+    {
+      "path": "scripts/fixed_motion.sh",
+      "size_bytes": 134,
+      "storage": "github",
+      "sha256": "43b8aadb0e52aed9286a3abd91570b290a9c5af7bc33c81c36c3f249a6155ab6"
+    },
+    {
+      "path": "scripts/geometry.sh",
+      "size_bytes": 159,
+      "storage": "github",
+      "sha256": "0f70077efcad0364e1c10f85c39664bd31e2804e13ee1d63df0777fb55484c0e"
+    },
+    {
+      "path": "scripts/guide.py",
+      "size_bytes": 2069,
+      "storage": "github",
+      "sha256": "ba7e246bf86c5e332fb76d8d1f7243c74e5b1c67763606072b0224e34d45fdce"
+    },
+    {
+      "path": "scripts/guided.sh",
+      "size_bytes": 818,
+      "storage": "github",
+      "sha256": "5f6b22e97f57a477566301a45d766c93dbbd204b634f7dfe8bac3794f6daa44f"
+    },
+    {
+      "path": "scripts/inspect_scene.py",
+      "size_bytes": 3899,
+      "storage": "github",
+      "sha256": "f77d311a71be596be2ba9f753a806af4bd23f637b9f3a108480e3ca717c0df72"
+    },
+    {
+      "path": "scripts/measure.py",
+      "size_bytes": 5689,
+      "storage": "github",
+      "sha256": "b9cb4b6ee1ded9eb79f9a005c4cc646bc6448f044974d3cb11bd47203400b000"
+    },
+    {
+      "path": "scripts/measure.sh",
+      "size_bytes": 123,
+      "storage": "github",
+      "sha256": "7e9c1e918b677caf0462d2d38d0e9b186604685465dc372a40e29a3dc8817865"
+    },
+    {
+      "path": "scripts/phase2.sh",
+      "size_bytes": 394,
+      "storage": "github",
+      "sha256": "8e3615f4630e00177f48e573deff9a35785072bee98b89bea99069a23b1294dd"
+    },
+    {
+      "path": "scripts/replay_one.py",
+      "size_bytes": 2035,
+      "storage": "github",
+      "sha256": "299b3b9fc65d716343ffe9379a4ffb41ed1d3d89a5ff1a7def8c22c4e5799011"
+    },
+    {
+      "path": "scripts/replay_one.sh",
+      "size_bytes": 101,
+      "storage": "github",
+      "sha256": "89f3206be8d66beb11e60b334de4f84c7089b5d8435d064d4d3f3025af59b38a"
+    },
+    {
+      "path": "scripts/restfloor.py",
+      "size_bytes": 486,
+      "storage": "github",
+      "sha256": "edb7a8217a40e52944bf5f203d964bafccc6d91ae9bbfebafef761ea34fc353b"
+    },
+    {
+      "path": "scripts/review.sh",
+      "size_bytes": 279,
+      "storage": "github",
+      "sha256": "75183616120234ef1e6e16d12e49c91196891d1fff2b0b9aaab814a22dba7a18"
+    },
+    {
+      "path": "scripts/roottrack.sh",
+      "size_bytes": 810,
+      "storage": "github",
+      "sha256": "539407ffb0c15006a303ee731c994f9257fdfacc265994db1644d524b010f704"
+    },
+    {
+      "path": "scripts/sample.sh",
+      "size_bytes": 1457,
+      "storage": "github",
+      "sha256": "031ce2fc6ebbdedfd2dc720f2444784cd71e66fd8a3b01d085c79a747880ecf2"
+    },
+    {
+      "path": "scripts/scenes.py",
+      "size_bytes": 4074,
+      "storage": "github",
+      "sha256": "c44f170f88f078771dbf134efbd5b4cf01c03f0e5ba2abb04398f7641f015280"
+    },
+    {
+      "path": "scripts/scenes.sh",
+      "size_bytes": 174,
+      "storage": "github",
+      "sha256": "44044ede84993ae132f05ebb0e769fb71f41bd6c864e853df2c181b7505f26b4"
+    },
+    {
+      "path": "scripts/sheep_factorial.sh",
+      "size_bytes": 337,
+      "storage": "github",
+      "sha256": "5d800588114289b987ca83fc597c263303afa65ecb621ec75edc8db69a9ab98d"
+    },
+    {
+      "path": "scripts/surface.py",
+      "size_bytes": 2097,
+      "storage": "github",
+      "sha256": "11b4f0c9855bffff253103007942b683f503a9a6833310c3e5a45436ce7acfde"
+    },
+    {
+      "path": "SHEEP_ADDENDUM.md",
+      "size_bytes": 692,
+      "storage": "github",
+      "sha256": "c0a698eb5008d0c6f46d5dfdc4992c53a0556264aa74d3cfe8828e7d409f0830"
+    },
+    {
+      "path": "SHEEP_TOPOLOGY_PLAN.md",
+      "size_bytes": 821,
+      "storage": "github",
+      "sha256": "6e373447c3ec480e954d67e6ddb64914f3c2b41b7be9983e40cc0092c30379c4"
+    }
+  ],
+  "file_summary": {
+    "total_files": 417,
+    "total_bytes": 34449819,
+    "github_files": 244,
+    "github_bytes": 10178239,
+    "local_only_files": 173,
+    "local_only_bytes": 24271580,
+    "large_github_files": []
+  }
+}

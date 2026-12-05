@@ -1,0 +1,434 @@
+{
+  "Cow": {
+    "file": "/mnt/d/Projects/SSH/ican/provided_models/Farm Animal Pack/Blends/Cow.blend",
+    "sha256": "07ad993b793fd9661a73331e1875e5021fa9b36d3228f11a7e316be249e537ea",
+    "constraints": [
+      [
+        "FrontLowLeg.R",
+        "IK",
+        "FrontFoot.R",
+        3,
+        1.0
+      ],
+      [
+        "BackLowLeg.R",
+        "IK",
+        "BackFoot.R",
+        3,
+        1.0
+      ],
+      [
+        "FrontLowLeg.L",
+        "IK",
+        "FrontFoot.L",
+        3,
+        1.0
+      ],
+      [
+        "BackLowLeg.L",
+        "IK",
+        "BackFoot.L",
+        3,
+        1.0
+      ]
+    ],
+    "actions": {
+      "Death": {
+        "range": [
+          0.0,
+          30.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Idle": {
+        "range": [
+          0.0,
+          150.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Jump": {
+        "range": [
+          0.0,
+          41.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Run": {
+        "range": [
+          0.0,
+          34.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Walk": {
+        "range": [
+          0.0,
+          80.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "WalkSlow": {
+        "range": [
+          0.0,
+          50.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      }
+    }
+  },
+  "Pig": {
+    "file": "/mnt/d/Projects/SSH/ican/provided_models/Farm Animal Pack/Blends/Pig.blend",
+    "sha256": "8aec801123f31ca475000c738287dcd075dda6be4c5650c03b5657d801a847ef",
+    "constraints": [
+      [
+        "FrontLowLeg.R",
+        "IK",
+        "FrontFoot.R",
+        3,
+        1.0
+      ],
+      [
+        "BackLowLeg.R",
+        "IK",
+        "BackFoot.R",
+        3,
+        1.0
+      ],
+      [
+        "FrontLowLeg.L",
+        "IK",
+        "FrontFoot.L",
+        3,
+        1.0
+      ],
+      [
+        "BackLowLeg.L",
+        "IK",
+        "BackFoot.L",
+        3,
+        1.0
+      ]
+    ],
+    "actions": {
+      "Death": {
+        "range": [
+          0.0,
+          26.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Idle": {
+        "range": [
+          0.0,
+          150.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Jump": {
+        "range": [
+          0.0,
+          36.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Run": {
+        "range": [
+          0.0,
+          22.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Walk": {
+        "range": [
+          0.0,
+          64.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "WalkSlow": {
+        "range": [
+          0.0,
+          48.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      }
+    }
+  },
+  "Sheep": {
+    "file": "/mnt/d/Projects/SSH/ican/provided_models/Farm Animal Pack/Blends/Sheep.blend",
+    "sha256": "d4f137f393e5b3e5ba28af0977efbaef6e0ba7a6682e35b35f868f5caff47c7e",
+    "constraints": [
+      [
+        "FrontLowLeg.R",
+        "IK",
+        "FrontFoot.R",
+        3,
+        1.0
+      ],
+      [
+        "BackLowLeg.R",
+        "IK",
+        "BackFoot.R",
+        3,
+        1.0
+      ],
+      [
+        "FrontLowLeg.L",
+        "IK",
+        "FrontFoot.L",
+        3,
+        1.0
+      ],
+      [
+        "BackLowLeg.L",
+        "IK",
+        "BackFoot.L",
+        3,
+        1.0
+      ]
+    ],
+    "actions": {
+      "Death": {
+        "range": [
+          0.0,
+          26.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Idle": {
+        "range": [
+          0.0,
+          150.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Jump": {
+        "range": [
+          0.0,
+          27.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Run": {
+        "range": [
+          0.0,
+          20.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Walk": {
+        "range": [
+          0.0,
+          64.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "WalkSlow": {
+        "range": [
+          0.0,
+          48.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      }
+    }
+  },
+  "Horse": {
+    "file": "/mnt/d/Projects/SSH/ican/provided_models/Farm Animal Pack/Blends/Horse.blend",
+    "sha256": "decc922bd8d1c1a57d58b7cb3fcfa5a6138bebaab522b8dbc3ca750f7e9790ed",
+    "constraints": [
+      [
+        "FrontLowLeg.R",
+        "IK",
+        "FrontFoot.R",
+        3,
+        1.0
+      ],
+      [
+        "BackLowLeg.R",
+        "IK",
+        "BackFoot.R",
+        3,
+        1.0
+      ],
+      [
+        "FrontLowLeg.L",
+        "IK",
+        "FrontFoot.L",
+        3,
+        1.0
+      ],
+      [
+        "BackLowLeg.L",
+        "IK",
+        "BackFoot.L",
+        3,
+        1.0
+      ]
+    ],
+    "actions": {
+      "Death": {
+        "range": [
+          0.0,
+          26.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Idle": {
+        "range": [
+          0.0,
+          150.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Jump": {
+        "range": [
+          0.0,
+          36.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Run": {
+        "range": [
+          0.0,
+          20.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "Walk": {
+        "range": [
+          0.0,
+          64.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      },
+      "WalkSlow": {
+        "range": [
+          0.0,
+          48.0
+        ],
+        "foot_location_channels": [
+          "pose.bones[\"BackFoot.L\"].location",
+          "pose.bones[\"BackFoot.R\"].location",
+          "pose.bones[\"FrontFoot.L\"].location",
+          "pose.bones[\"FrontFoot.R\"].location"
+        ]
+      }
+    }
+  }
+}

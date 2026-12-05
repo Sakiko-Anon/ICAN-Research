@@ -1,0 +1,4 @@
+START_UTC=2026-12-04T08:43:28Z
+scripts/run_animate_motion.sh: line 69: python: command not found
+
+Preserved from the captured failed launcher output. The wrapper's initial redirect truncated this two-line log when the corrected export was launched; this file retains the original failure verbatim apart from this note.

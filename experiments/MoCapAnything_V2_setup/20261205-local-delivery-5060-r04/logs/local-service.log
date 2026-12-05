@@ -1,0 +1,13 @@
+[app] mode=local blender=True
+[app] loading models on CPU …
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[app] preloading SAM2 (transformers) on CPU …
+You are using a model of type sam2_video to instantiate a model of type sam2. This is not supported for all configurations of models and can yield errors.
+[app] SAM2 ready
+[app] models ready
+[app] refs: zoo=72 zoo_side=72 obj=19
+[app] samples: wild=25 human=5 dance=3 zoo=5 obj=5
+* Running on local URL:  http://127.0.0.1:7860
+12/05/2026 15:27:48 - INFO - httpx - HTTP Request: GET http://127.0.0.1:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+12/05/2026 15:27:48 - INFO - httpx - HTTP Request: HEAD http://127.0.0.1:7860/ "HTTP/1.1 200 OK"
+* To create a public link, set `share=True` in `launch()`.

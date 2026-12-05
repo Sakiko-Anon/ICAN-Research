@@ -1,0 +1,70 @@
+{
+  "expected": 1,
+  "verified_exports": 1,
+  "fully_verified": 1,
+  "samples": {
+    "Jaguar#Jaguar-Run_y60": {
+      "pose_shape": [
+        34,
+        150,
+        3
+      ],
+      "rotation_shape": [
+        34,
+        150,
+        6
+      ],
+      "bvh": {
+        "frames": 34,
+        "fps": 30.000300003000028,
+        "sha256": "7450f22e7e98a8b8a8a2726b34b96868a6346438d8b6a989bfbbad552f0f3638"
+      },
+      "videos": {
+        "input_panel": {
+          "frames": 34,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 634 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 180942
+        },
+        "skeleton_camera": {
+          "frames": 34,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 768 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 219011
+        },
+        "skeleton_side": {
+          "frames": 34,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 491 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 140393
+        },
+        "mesh_camera": {
+          "frames": 34,
+          "width": 480,
+          "height": 480,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 480x480, 218 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 63092
+        },
+        "mesh_side": {
+          "frames": 34,
+          "width": 480,
+          "height": 480,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 480x480, 121 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 35556
+        },
+        "final": {
+          "frames": 34,
+          "width": 2000,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 2000x400, 604 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 172414
+        }
+      },
+      "video_errors": {}
+    }
+  },
+  "errors": {}
+}

@@ -1,0 +1,811 @@
+{
+  "tag": "D_o10_s42",
+  "frames": 310,
+  "seams": [
+    {
+      "first_new_frame": 60,
+      "window_inclusive": [
+        55,
+        65
+      ],
+      "previous_frame": 59,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.03507045875026661,
+        0.03042304515838623,
+        1.6204484041581906
+      ],
+      "root_at_first_new": [
+        -0.03537104568230488,
+        0.03485673666000366,
+        1.6336829108295423
+      ],
+      "root_displacement_across_seam": [
+        -0.00030058693203827147,
+        0.004433691501617432,
+        0.013234506671351731
+      ],
+      "root_horizontal_displacement_across_seam": 0.013237919751145405,
+      "root_horizontal_speed_across_seam": 0.39713759253436215,
+      "root_horizontal_speed_to_previous": 0.4436628274081368,
+      "root_horizontal_speed_to_next": 0.9178243400367934,
+      "yaw_at_previous": 1.1053409815636215,
+      "yaw_at_first_new": 1.0598794349420078,
+      "yaw_step_across_seam_deg": -0.045461546621613724,
+      "limb_mean_speed_across_seam": 0.01745083001559669,
+      "limb_max_speed_across_seam": 0.4188199203743206,
+      "limb_max_joint_across_seam": "root",
+      "limb_max_displacement_across_seam": 0.013960664012477354,
+      "contact_slide_max_across_seam": 0.0,
+      "window_root_horizontal_speed_max": 1.0363293920034717,
+      "window_root_horizontal_speed_mean": 0.7714674824077704,
+      "window_limb_max_speed_max": 1.0364244754549805,
+      "window_abs_yaw_step_max_deg": 0.49058860199133714,
+      "window_contact_slide_max": 2.053250312805176,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.36817004287275457,
+      "nominal_limb_max_speed_p95": 1.0798179926612548,
+      "seam_limb_speed_over_nominal_p95": 0.38786158706442936,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    },
+    {
+      "first_new_frame": 110,
+      "window_inclusive": [
+        105,
+        115
+      ],
+      "previous_frame": 109,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.07527337440543848,
+        0.026258349418640137,
+        3.1239344043864516
+      ],
+      "root_at_first_new": [
+        -0.07605193009135325,
+        0.033223748207092285,
+        3.1506171021631304
+      ],
+      "root_displacement_across_seam": [
+        -0.0007785556859147696,
+        0.0069653987884521484,
+        0.026682697776678754
+      ],
+      "root_horizontal_displacement_across_seam": 0.026694053824731223,
+      "root_horizontal_speed_across_seam": 0.8008216147419367,
+      "root_horizontal_speed_to_previous": 0.828256194879088,
+      "root_horizontal_speed_to_next": 0.6176277938834721,
+      "yaw_at_previous": 1.8031439621640348,
+      "yaw_at_first_new": 2.2066240791761023,
+      "yaw_step_across_seam_deg": 0.40348011701206743,
+      "limb_mean_speed_across_seam": 0.034484808473256974,
+      "limb_max_speed_across_seam": 0.8276354033581673,
+      "limb_max_joint_across_seam": "root",
+      "limb_max_displacement_across_seam": 0.02758784677860558,
+      "contact_slide_max_across_seam": 0.0,
+      "window_root_horizontal_speed_max": 0.8948995016561538,
+      "window_root_horizontal_speed_mean": 0.6758899002601072,
+      "window_limb_max_speed_max": 0.8958241274476465,
+      "window_abs_yaw_step_max_deg": 0.40348011701206743,
+      "window_contact_slide_max": 2.14681339263916,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.742409013338259,
+      "nominal_limb_max_speed_p95": 1.0798179926612548,
+      "seam_limb_speed_over_nominal_p95": 0.766458244799595,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    },
+    {
+      "first_new_frame": 160,
+      "window_inclusive": [
+        155,
+        165
+      ],
+      "previous_frame": 159,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.0885873100258865,
+        0.02699190378189087,
+        3.5607727492223247
+      ],
+      "root_at_first_new": [
+        -0.0890984016368622,
+        0.02938985824584961,
+        3.5684191513045236
+      ],
+      "root_displacement_across_seam": [
+        -0.0005110916109756919,
+        0.0023979544639587402,
+        0.007646402082198911
+      ],
+      "root_horizontal_displacement_across_seam": 0.007663463932026141,
+      "root_horizontal_speed_across_seam": 0.22990391796078422,
+      "root_horizontal_speed_to_previous": 0.2214260188814521,
+      "root_horizontal_speed_to_next": 0.3703609028224468,
+      "yaw_at_previous": 2.371288881026415,
+      "yaw_at_first_new": 2.490283114299293,
+      "yaw_step_across_seam_deg": 0.11899423327287773,
+      "limb_mean_speed_across_seam": 0.010037341612128714,
+      "limb_max_speed_across_seam": 0.24089619869108914,
+      "limb_max_joint_across_seam": "root",
+      "limb_max_displacement_across_seam": 0.008029873289702972,
+      "contact_slide_max_across_seam": 1.0021886825561523,
+      "window_root_horizontal_speed_max": 0.53947429622206,
+      "window_root_horizontal_speed_mean": 0.33842237059620234,
+      "window_limb_max_speed_max": 0.5399598418631284,
+      "window_abs_yaw_step_max_deg": 0.1330858056600075,
+      "window_contact_slide_max": 1.0021886825561523,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.21313453302689397,
+      "nominal_limb_max_speed_p95": 1.0798179926612548,
+      "seam_limb_speed_over_nominal_p95": 0.22308963207530075,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    },
+    {
+      "first_new_frame": 210,
+      "window_inclusive": [
+        205,
+        215
+      ],
+      "previous_frame": 209,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.08847842785896441,
+        0.02284163236618042,
+        4.53432450179835
+      ],
+      "root_at_first_new": [
+        -0.08872497854929245,
+        0.02792757749557495,
+        4.543155520211657
+      ],
+      "root_displacement_across_seam": [
+        -0.0002465506903280429,
+        0.005085945129394531,
+        0.008831018413307135
+      ],
+      "root_horizontal_displacement_across_seam": 0.008834459432193398,
+      "root_horizontal_speed_across_seam": 0.26503378296580193,
+      "root_horizontal_speed_to_previous": 0.2893087039950746,
+      "root_horizontal_speed_to_next": 0.7785993565922551,
+      "yaw_at_previous": 3.104074010927165,
+      "yaw_at_first_new": 3.3140898935012997,
+      "yaw_step_across_seam_deg": 0.2100158825741345,
+      "limb_mean_speed_across_seam": 0.012742308422527568,
+      "limb_max_speed_across_seam": 0.3058154021406616,
+      "limb_max_joint_across_seam": "root",
+      "limb_max_displacement_across_seam": 0.010193846738022054,
+      "contact_slide_max_across_seam": 0.6555045247077942,
+      "window_root_horizontal_speed_max": 0.9609745400909474,
+      "window_root_horizontal_speed_mean": 0.6020766874460322,
+      "window_limb_max_speed_max": 0.9615644240412672,
+      "window_abs_yaw_step_max_deg": 0.2100158825741345,
+      "window_contact_slide_max": 1.7786134481430054,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.24570199616347016,
+      "nominal_limb_max_speed_p95": 1.0798179926612548,
+      "seam_limb_speed_over_nominal_p95": 0.2832101374667478,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    },
+    {
+      "first_new_frame": 260,
+      "window_inclusive": [
+        255,
+        265
+      ],
+      "previous_frame": 259,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.07069159027807807,
+        0.030821800231933594,
+        6.249517788773968
+      ],
+      "root_at_first_new": [
+        -0.06958393015668493,
+        0.02908158302307129,
+        6.2774294381723905
+      ],
+      "root_displacement_across_seam": [
+        0.001107660121393142,
+        -0.0017402172088623047,
+        0.02791164939842261
+      ],
+      "root_horizontal_displacement_across_seam": 0.027933619226390805,
+      "root_horizontal_speed_across_seam": 0.8380085767917241,
+      "root_horizontal_speed_to_previous": 1.035323648499569,
+      "root_horizontal_speed_to_next": 0.9851044572694858,
+      "yaw_at_previous": 3.55103646263769,
+      "yaw_at_first_new": 3.606901516708071,
+      "yaw_step_across_seam_deg": 0.05586505407038134,
+      "limb_mean_speed_across_seam": 0.034984716283931815,
+      "limb_max_speed_across_seam": 0.8396331908143636,
+      "limb_max_joint_across_seam": "root",
+      "limb_max_displacement_across_seam": 0.027987773027145453,
+      "contact_slide_max_across_seam": 0.4048328399658203,
+      "window_root_horizontal_speed_max": 1.0686699465448217,
+      "window_root_horizontal_speed_mean": 0.9971533357406944,
+      "window_limb_max_speed_max": 1.069124443752038,
+      "window_abs_yaw_step_max_deg": 0.3147782125540526,
+      "window_contact_slide_max": 2.076476573944092,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.7768835271328531,
+      "nominal_limb_max_speed_p95": 1.0798179926612548,
+      "seam_limb_speed_over_nominal_p95": 0.7775691797328307,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    }
+  ],
+  "C_semantic_measurements": null
+}
+{
+  "tag": "D_o10_s42",
+  "frames": 310,
+  "seams": [
+    {
+      "first_new_frame": 60,
+      "window_inclusive": [
+        55,
+        65
+      ],
+      "previous_frame": 59,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.03507045875026661,
+        0.03042304515838623,
+        1.6204484041581906
+      ],
+      "root_at_first_new": [
+        -0.03537104568230488,
+        0.03485673666000366,
+        1.6336829108295423
+      ],
+      "root_displacement_across_seam": [
+        -0.00030058693203827147,
+        0.004433691501617432,
+        0.013234506671351731
+      ],
+      "root_horizontal_displacement_across_seam": 0.013237919751145405,
+      "root_horizontal_speed_across_seam": 0.39713759253436215,
+      "root_horizontal_speed_to_previous": 0.4436628274081368,
+      "root_horizontal_speed_to_next": 0.9178243400367934,
+      "yaw_at_previous": 1.1053409815636215,
+      "yaw_at_first_new": 1.0598794349420078,
+      "yaw_step_across_seam_deg": -0.045461546621613724,
+      "limb_mean_speed_across_seam": 0.01745083001559669,
+      "limb_max_speed_across_seam": 0.4188199203743206,
+      "limb_max_joint_across_seam": "root",
+      "nonroot_mean_speed_across_seam": 0.0,
+      "nonroot_max_speed_across_seam": 0.0,
+      "nonroot_max_joint_across_seam": "Body",
+      "nonroot_max_displacement_across_seam": 0.0,
+      "contact_slide_max_across_seam": 0.0,
+      "window_root_horizontal_speed_max": 1.0363293920034717,
+      "window_root_horizontal_speed_mean": 0.7714674824077704,
+      "window_limb_max_speed_max": 1.0364244754549805,
+      "window_nonroot_max_speed_max": 0.0,
+      "window_abs_yaw_step_max_deg": 0.49058860199133714,
+      "window_contact_slide_max": 2.053250312805176,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.36817004287275457,
+      "nominal_nonroot_max_speed_p95": 0.0,
+      "seam_nonroot_speed_over_nominal_p95": 0.0,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    },
+    {
+      "first_new_frame": 110,
+      "window_inclusive": [
+        105,
+        115
+      ],
+      "previous_frame": 109,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.07527337440543848,
+        0.026258349418640137,
+        3.1239344043864516
+      ],
+      "root_at_first_new": [
+        -0.07605193009135325,
+        0.033223748207092285,
+        3.1506171021631304
+      ],
+      "root_displacement_across_seam": [
+        -0.0007785556859147696,
+        0.0069653987884521484,
+        0.026682697776678754
+      ],
+      "root_horizontal_displacement_across_seam": 0.026694053824731223,
+      "root_horizontal_speed_across_seam": 0.8008216147419367,
+      "root_horizontal_speed_to_previous": 0.828256194879088,
+      "root_horizontal_speed_to_next": 0.6176277938834721,
+      "yaw_at_previous": 1.8031439621640348,
+      "yaw_at_first_new": 2.2066240791761023,
+      "yaw_step_across_seam_deg": 0.40348011701206743,
+      "limb_mean_speed_across_seam": 0.034484808473256974,
+      "limb_max_speed_across_seam": 0.8276354033581673,
+      "limb_max_joint_across_seam": "root",
+      "nonroot_mean_speed_across_seam": 0.0,
+      "nonroot_max_speed_across_seam": 0.0,
+      "nonroot_max_joint_across_seam": "Body",
+      "nonroot_max_displacement_across_seam": 0.0,
+      "contact_slide_max_across_seam": 0.0,
+      "window_root_horizontal_speed_max": 0.8948995016561538,
+      "window_root_horizontal_speed_mean": 0.6758899002601072,
+      "window_limb_max_speed_max": 0.8958241274476465,
+      "window_nonroot_max_speed_max": 0.0,
+      "window_abs_yaw_step_max_deg": 0.40348011701206743,
+      "window_contact_slide_max": 2.14681339263916,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.742409013338259,
+      "nominal_nonroot_max_speed_p95": 0.0,
+      "seam_nonroot_speed_over_nominal_p95": 0.0,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    },
+    {
+      "first_new_frame": 160,
+      "window_inclusive": [
+        155,
+        165
+      ],
+      "previous_frame": 159,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.0885873100258865,
+        0.02699190378189087,
+        3.5607727492223247
+      ],
+      "root_at_first_new": [
+        -0.0890984016368622,
+        0.02938985824584961,
+        3.5684191513045236
+      ],
+      "root_displacement_across_seam": [
+        -0.0005110916109756919,
+        0.0023979544639587402,
+        0.007646402082198911
+      ],
+      "root_horizontal_displacement_across_seam": 0.007663463932026141,
+      "root_horizontal_speed_across_seam": 0.22990391796078422,
+      "root_horizontal_speed_to_previous": 0.2214260188814521,
+      "root_horizontal_speed_to_next": 0.3703609028224468,
+      "yaw_at_previous": 2.371288881026415,
+      "yaw_at_first_new": 2.490283114299293,
+      "yaw_step_across_seam_deg": 0.11899423327287773,
+      "limb_mean_speed_across_seam": 0.010037341612128714,
+      "limb_max_speed_across_seam": 0.24089619869108914,
+      "limb_max_joint_across_seam": "root",
+      "nonroot_mean_speed_across_seam": 0.0,
+      "nonroot_max_speed_across_seam": 0.0,
+      "nonroot_max_joint_across_seam": "Body",
+      "nonroot_max_displacement_across_seam": 0.0,
+      "contact_slide_max_across_seam": 1.0021886825561523,
+      "window_root_horizontal_speed_max": 0.53947429622206,
+      "window_root_horizontal_speed_mean": 0.33842237059620234,
+      "window_limb_max_speed_max": 0.5399598418631284,
+      "window_nonroot_max_speed_max": 0.0,
+      "window_abs_yaw_step_max_deg": 0.1330858056600075,
+      "window_contact_slide_max": 1.0021886825561523,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.21313453302689397,
+      "nominal_nonroot_max_speed_p95": 0.0,
+      "seam_nonroot_speed_over_nominal_p95": 0.0,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    },
+    {
+      "first_new_frame": 210,
+      "window_inclusive": [
+        205,
+        215
+      ],
+      "previous_frame": 209,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.08847842785896441,
+        0.02284163236618042,
+        4.53432450179835
+      ],
+      "root_at_first_new": [
+        -0.08872497854929245,
+        0.02792757749557495,
+        4.543155520211657
+      ],
+      "root_displacement_across_seam": [
+        -0.0002465506903280429,
+        0.005085945129394531,
+        0.008831018413307135
+      ],
+      "root_horizontal_displacement_across_seam": 0.008834459432193398,
+      "root_horizontal_speed_across_seam": 0.26503378296580193,
+      "root_horizontal_speed_to_previous": 0.2893087039950746,
+      "root_horizontal_speed_to_next": 0.7785993565922551,
+      "yaw_at_previous": 3.104074010927165,
+      "yaw_at_first_new": 3.3140898935012997,
+      "yaw_step_across_seam_deg": 0.2100158825741345,
+      "limb_mean_speed_across_seam": 0.012742308422527568,
+      "limb_max_speed_across_seam": 0.3058154021406616,
+      "limb_max_joint_across_seam": "root",
+      "nonroot_mean_speed_across_seam": 0.0,
+      "nonroot_max_speed_across_seam": 0.0,
+      "nonroot_max_joint_across_seam": "Body",
+      "nonroot_max_displacement_across_seam": 0.0,
+      "contact_slide_max_across_seam": 0.6555045247077942,
+      "window_root_horizontal_speed_max": 0.9609745400909474,
+      "window_root_horizontal_speed_mean": 0.6020766874460322,
+      "window_limb_max_speed_max": 0.9615644240412672,
+      "window_nonroot_max_speed_max": 0.0,
+      "window_abs_yaw_step_max_deg": 0.2100158825741345,
+      "window_contact_slide_max": 1.7786134481430054,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.24570199616347016,
+      "nominal_nonroot_max_speed_p95": 0.0,
+      "seam_nonroot_speed_over_nominal_p95": 0.0,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    },
+    {
+      "first_new_frame": 260,
+      "window_inclusive": [
+        255,
+        265
+      ],
+      "previous_frame": 259,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.07069159027807807,
+        0.030821800231933594,
+        6.249517788773968
+      ],
+      "root_at_first_new": [
+        -0.06958393015668493,
+        0.02908158302307129,
+        6.2774294381723905
+      ],
+      "root_displacement_across_seam": [
+        0.001107660121393142,
+        -0.0017402172088623047,
+        0.02791164939842261
+      ],
+      "root_horizontal_displacement_across_seam": 0.027933619226390805,
+      "root_horizontal_speed_across_seam": 0.8380085767917241,
+      "root_horizontal_speed_to_previous": 1.035323648499569,
+      "root_horizontal_speed_to_next": 0.9851044572694858,
+      "yaw_at_previous": 3.55103646263769,
+      "yaw_at_first_new": 3.606901516708071,
+      "yaw_step_across_seam_deg": 0.05586505407038134,
+      "limb_mean_speed_across_seam": 0.034984716283931815,
+      "limb_max_speed_across_seam": 0.8396331908143636,
+      "limb_max_joint_across_seam": "root",
+      "nonroot_mean_speed_across_seam": 0.0,
+      "nonroot_max_speed_across_seam": 0.0,
+      "nonroot_max_joint_across_seam": "Body",
+      "nonroot_max_displacement_across_seam": 0.0,
+      "contact_slide_max_across_seam": 0.4048328399658203,
+      "window_root_horizontal_speed_max": 1.0686699465448217,
+      "window_root_horizontal_speed_mean": 0.9971533357406944,
+      "window_limb_max_speed_max": 1.069124443752038,
+      "window_nonroot_max_speed_max": 0.0,
+      "window_abs_yaw_step_max_deg": 0.3147782125540526,
+      "window_contact_slide_max": 2.076476573944092,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.7768835271328531,
+      "nominal_nonroot_max_speed_p95": 0.0,
+      "seam_nonroot_speed_over_nominal_p95": 0.0,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    }
+  ],
+  "C_semantic_measurements": null
+}
+{
+  "tag": "D_o10_s42",
+  "frames": 310,
+  "seams": [
+    {
+      "first_new_frame": 60,
+      "window_inclusive": [
+        55,
+        65
+      ],
+      "previous_frame": 59,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.03507045875026661,
+        0.03042304515838623,
+        1.6204484041581906
+      ],
+      "root_at_first_new": [
+        -0.03537104568230488,
+        0.03485673666000366,
+        1.6336829108295423
+      ],
+      "root_displacement_across_seam": [
+        -0.00030058693203827147,
+        0.004433691501617432,
+        0.013234506671351731
+      ],
+      "root_horizontal_displacement_across_seam": 0.013237919751145405,
+      "root_horizontal_speed_across_seam": 0.39713759253436215,
+      "root_horizontal_speed_to_previous": 0.4436628274081368,
+      "root_horizontal_speed_to_next": 0.9178243400367934,
+      "yaw_at_previous": 1.1053409815636215,
+      "yaw_at_first_new": 1.0598794349420078,
+      "yaw_step_across_seam_deg": -0.045461546621613724,
+      "limb_mean_speed_across_seam": 0.4707460629082482,
+      "limb_max_speed_across_seam": 0.6872325371344016,
+      "limb_max_joint_across_seam": "BackFoot.L",
+      "nonroot_mean_speed_across_seam": 0.4730037212792883,
+      "nonroot_max_speed_across_seam": 0.6872325371344016,
+      "nonroot_max_joint_across_seam": "BackFoot.L",
+      "nonroot_max_displacement_across_seam": 0.022907751237813388,
+      "contact_slide_max_across_seam": 0.0,
+      "window_root_horizontal_speed_max": 1.0363293920034717,
+      "window_root_horizontal_speed_mean": 0.7714674824077704,
+      "window_limb_max_speed_max": 2.069187534912538,
+      "window_nonroot_max_speed_max": 2.069187534912538,
+      "window_abs_yaw_step_max_deg": 0.49058860199133714,
+      "window_contact_slide_max": 2.053250312805176,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.36817004287275457,
+      "nominal_nonroot_max_speed_p95": 2.500778094447845,
+      "seam_nonroot_speed_over_nominal_p95": 0.27480748438263086,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    },
+    {
+      "first_new_frame": 110,
+      "window_inclusive": [
+        105,
+        115
+      ],
+      "previous_frame": 109,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.07527337440543848,
+        0.026258349418640137,
+        3.1239344043864516
+      ],
+      "root_at_first_new": [
+        -0.07605193009135325,
+        0.033223748207092285,
+        3.1506171021631304
+      ],
+      "root_displacement_across_seam": [
+        -0.0007785556859147696,
+        0.0069653987884521484,
+        0.026682697776678754
+      ],
+      "root_horizontal_displacement_across_seam": 0.026694053824731223,
+      "root_horizontal_speed_across_seam": 0.8008216147419367,
+      "root_horizontal_speed_to_previous": 0.828256194879088,
+      "root_horizontal_speed_to_next": 0.6176277938834721,
+      "yaw_at_previous": 1.8031439621640348,
+      "yaw_at_first_new": 2.2066240791761023,
+      "yaw_step_across_seam_deg": 0.40348011701206743,
+      "limb_mean_speed_across_seam": 0.8580401260078713,
+      "limb_max_speed_across_seam": 2.1829955595797266,
+      "limb_max_joint_across_seam": "FrontFoot.R",
+      "nonroot_mean_speed_across_seam": 0.859362070470902,
+      "nonroot_max_speed_across_seam": 2.1829955595797266,
+      "nonroot_max_joint_across_seam": "FrontFoot.R",
+      "nonroot_max_displacement_across_seam": 0.07276651865265756,
+      "contact_slide_max_across_seam": 0.0,
+      "window_root_horizontal_speed_max": 0.8948995016561538,
+      "window_root_horizontal_speed_mean": 0.6758899002601072,
+      "window_limb_max_speed_max": 2.668592160017587,
+      "window_nonroot_max_speed_max": 2.668592160017587,
+      "window_abs_yaw_step_max_deg": 0.40348011701206743,
+      "window_contact_slide_max": 2.14681339263916,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.742409013338259,
+      "nominal_nonroot_max_speed_p95": 2.500778094447845,
+      "seam_nonroot_speed_over_nominal_p95": 0.8729265361154395,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    },
+    {
+      "first_new_frame": 160,
+      "window_inclusive": [
+        155,
+        165
+      ],
+      "previous_frame": 159,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.0885873100258865,
+        0.02699190378189087,
+        3.5607727492223247
+      ],
+      "root_at_first_new": [
+        -0.0890984016368622,
+        0.02938985824584961,
+        3.5684191513045236
+      ],
+      "root_displacement_across_seam": [
+        -0.0005110916109756919,
+        0.0023979544639587402,
+        0.007646402082198911
+      ],
+      "root_horizontal_displacement_across_seam": 0.007663463932026141,
+      "root_horizontal_speed_across_seam": 0.22990391796078422,
+      "root_horizontal_speed_to_previous": 0.2214260188814521,
+      "root_horizontal_speed_to_next": 0.3703609028224468,
+      "yaw_at_previous": 2.371288881026415,
+      "yaw_at_first_new": 2.490283114299293,
+      "yaw_step_across_seam_deg": 0.11899423327287773,
+      "limb_mean_speed_across_seam": 0.291390598715482,
+      "limb_max_speed_across_seam": 0.9952719556169924,
+      "limb_max_joint_across_seam": "FrontFoot.R",
+      "nonroot_mean_speed_across_seam": 0.2935860074121947,
+      "nonroot_max_speed_across_seam": 0.9952719556169924,
+      "nonroot_max_joint_across_seam": "FrontFoot.R",
+      "nonroot_max_displacement_across_seam": 0.03317573185389975,
+      "contact_slide_max_across_seam": 1.0021886825561523,
+      "window_root_horizontal_speed_max": 0.53947429622206,
+      "window_root_horizontal_speed_mean": 0.33842237059620234,
+      "window_limb_max_speed_max": 0.9952719556169924,
+      "window_nonroot_max_speed_max": 0.9952719556169924,
+      "window_abs_yaw_step_max_deg": 0.1330858056600075,
+      "window_contact_slide_max": 1.0021886825561523,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.21313453302689397,
+      "nominal_nonroot_max_speed_p95": 2.500778094447845,
+      "seam_nonroot_speed_over_nominal_p95": 0.39798491430593796,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    },
+    {
+      "first_new_frame": 210,
+      "window_inclusive": [
+        205,
+        215
+      ],
+      "previous_frame": 209,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.08847842785896441,
+        0.02284163236618042,
+        4.53432450179835
+      ],
+      "root_at_first_new": [
+        -0.08872497854929245,
+        0.02792757749557495,
+        4.543155520211657
+      ],
+      "root_displacement_across_seam": [
+        -0.0002465506903280429,
+        0.005085945129394531,
+        0.008831018413307135
+      ],
+      "root_horizontal_displacement_across_seam": 0.008834459432193398,
+      "root_horizontal_speed_across_seam": 0.26503378296580193,
+      "root_horizontal_speed_to_previous": 0.2893087039950746,
+      "root_horizontal_speed_to_next": 0.7785993565922551,
+      "yaw_at_previous": 3.104074010927165,
+      "yaw_at_first_new": 3.3140898935012997,
+      "yaw_step_across_seam_deg": 0.2100158825741345,
+      "limb_mean_speed_across_seam": 0.43204861653707605,
+      "limb_max_speed_across_seam": 1.4457850104606937,
+      "limb_max_joint_across_seam": "BackFoot.L",
+      "nonroot_mean_speed_across_seam": 0.437537017163007,
+      "nonroot_max_speed_across_seam": 1.4457850104606937,
+      "nonroot_max_joint_across_seam": "BackFoot.L",
+      "nonroot_max_displacement_across_seam": 0.04819283368202312,
+      "contact_slide_max_across_seam": 0.6555045247077942,
+      "window_root_horizontal_speed_max": 0.9609745400909474,
+      "window_root_horizontal_speed_mean": 0.6020766874460322,
+      "window_limb_max_speed_max": 1.7786121713390675,
+      "window_nonroot_max_speed_max": 1.7786121713390675,
+      "window_abs_yaw_step_max_deg": 0.2100158825741345,
+      "window_contact_slide_max": 1.7786134481430054,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.24570199616347016,
+      "nominal_nonroot_max_speed_p95": 2.500778094447845,
+      "seam_nonroot_speed_over_nominal_p95": 0.5781340670212138,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    },
+    {
+      "first_new_frame": 260,
+      "window_inclusive": [
+        255,
+        265
+      ],
+      "previous_frame": 259,
+      "new_segment_local_frame": 10,
+      "root_at_previous": [
+        -0.07069159027807807,
+        0.030821800231933594,
+        6.249517788773968
+      ],
+      "root_at_first_new": [
+        -0.06958393015668493,
+        0.02908158302307129,
+        6.2774294381723905
+      ],
+      "root_displacement_across_seam": [
+        0.001107660121393142,
+        -0.0017402172088623047,
+        0.02791164939842261
+      ],
+      "root_horizontal_displacement_across_seam": 0.027933619226390805,
+      "root_horizontal_speed_across_seam": 0.8380085767917241,
+      "root_horizontal_speed_to_previous": 1.035323648499569,
+      "root_horizontal_speed_to_next": 0.9851044572694858,
+      "yaw_at_previous": 3.55103646263769,
+      "yaw_at_first_new": 3.606901516708071,
+      "yaw_step_across_seam_deg": 0.05586505407038134,
+      "limb_mean_speed_across_seam": 0.9330565498965472,
+      "limb_max_speed_across_seam": 1.130804632116212,
+      "limb_max_joint_across_seam": "Head",
+      "nonroot_mean_speed_across_seam": 0.9371184350740335,
+      "nonroot_max_speed_across_seam": 1.130804632116212,
+      "nonroot_max_joint_across_seam": "Head",
+      "nonroot_max_displacement_across_seam": 0.037693487737207064,
+      "contact_slide_max_across_seam": 0.4048328399658203,
+      "window_root_horizontal_speed_max": 1.0686699465448217,
+      "window_root_horizontal_speed_mean": 0.9971533357406944,
+      "window_limb_max_speed_max": 3.661985900613271,
+      "window_nonroot_max_speed_max": 3.661985900613271,
+      "window_abs_yaw_step_max_deg": 0.3147782125540526,
+      "window_contact_slide_max": 2.076476573944092,
+      "nominal_root_horizontal_speed_p95": 1.0786798117401943,
+      "seam_root_speed_over_nominal_p95": 0.7768835271328531,
+      "nominal_nonroot_max_speed_p95": 2.500778094447845,
+      "seam_nonroot_speed_over_nominal_p95": 0.4521811169998616,
+      "nominal_contact_slide_p95": 1.6443623304367065,
+      "large_instantaneous_root_displacement_flag": false,
+      "large_instantaneous_limb_displacement_flag": false,
+      "large_yaw_step_flag": false,
+      "contact_slide_above_3x_nominal_p95_flag": false
+    }
+  ],
+  "C_semantic_measurements": null
+}

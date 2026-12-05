@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "model_motion_runs": 8,
+  "text_control_runs": 1,
+  "counterfactual_runs": 2,
+  "linear_controls": 2,
+  "exported_and_skinned_glbs": 8,
+  "comparison_mp4s_fully_decoded": 2
+}

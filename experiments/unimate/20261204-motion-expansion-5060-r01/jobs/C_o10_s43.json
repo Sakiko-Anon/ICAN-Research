@@ -1,0 +1,72 @@
+{
+  "tag": "C_o10_s43",
+  "case": "C",
+  "seed": 43,
+  "overlap": 10,
+  "expected_frames": 210,
+  "fps": 30,
+  "asset_name": "Sheep",
+  "asset_dir": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain",
+  "cond_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/cond.npy",
+  "canonical_glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/Sheep.glb",
+  "joint_names": [
+    "root",
+    "Body",
+    "Shoulders",
+    "FrontLeg.L",
+    "FrontLeg.R",
+    "BackLeg.L",
+    "BackLeg.R",
+    "Hips",
+    "Back",
+    "Neck",
+    "FrontUpLeg.L",
+    "FrontUpLeg.R",
+    "BackUpLeg.L",
+    "BackUpLeg.R",
+    "Torso",
+    "Head",
+    "FrontLowLeg.L",
+    "FrontLowLeg.R",
+    "BackLowLeg.L",
+    "BackLowLeg.R",
+    "FrontFoot.L",
+    "FrontFoot.R",
+    "BackFoot.L",
+    "BackFoot.R"
+  ],
+  "feet": [
+    "FrontFoot.L",
+    "FrontFoot.R",
+    "BackFoot.L",
+    "BackFoot.R"
+  ],
+  "prompts": [
+    "An object walks forward.",
+    "An object turns to the left in place.",
+    "An object walks forward.",
+    "An object stands still."
+  ],
+  "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/outputs/C_o10_s43/motion_expand/motions/Sheep-C_walk_left_walk_stand-rep_0-0.npy",
+  "motion_sha256": "3bbde77b273ad02d05b1103c612b66fb5cfff564d18c89d88dca4451c3a5f6a4",
+  "motion_shape": [
+    210,
+    24,
+    12
+  ],
+  "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/outputs/C_o10_s43/motion_expand/manifest.json",
+  "sample_output_dir": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/outputs/C_o10_s43/motion_expand",
+  "export_dir": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/exports/C_o10_s43",
+  "roundtrip_dir": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/roundtrip/C_o10_s43",
+  "segment_starts": [
+    0,
+    60,
+    110,
+    160
+  ],
+  "first_new_frames": [
+    60,
+    110,
+    160
+  ]
+}

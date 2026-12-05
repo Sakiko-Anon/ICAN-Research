@@ -1,0 +1,53 @@
+{
+  "reference": {
+    "root_position_max_abs_difference": 0.0,
+    "root_facing_max_abs_difference": 0.0,
+    "frame_count_original": 61,
+    "frame_count_chain": 61
+  },
+  "per_seed": {
+    "42": {
+      "motion_shape_original": [
+        60,
+        24,
+        12
+      ],
+      "motion_shape_chain": [
+        60,
+        24,
+        12
+      ],
+      "root_feature_3_to_8_max_abs_difference": 0.0,
+      "root_feature_9_and_11_max_abs_difference": 0.0,
+      "all_root_channels_max_abs_difference": 0.0,
+      "blender_root_position_max_abs_difference": 2.9802322387695312e-08,
+      "prompt_original": "A sheep jumps up.",
+      "prompt_chain": "A sheep jumps up.",
+      "checkpoint_equal": true,
+      "asset_original": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/Sheep/cond.npy",
+      "asset_chain": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy"
+    },
+    "43": {
+      "motion_shape_original": [
+        60,
+        24,
+        12
+      ],
+      "motion_shape_chain": [
+        60,
+        24,
+        12
+      ],
+      "root_feature_3_to_8_max_abs_difference": 0.0,
+      "root_feature_9_and_11_max_abs_difference": 0.0,
+      "all_root_channels_max_abs_difference": 0.0,
+      "blender_root_position_max_abs_difference": 2.9802322387695312e-08,
+      "prompt_original": "A sheep jumps up.",
+      "prompt_chain": "A sheep jumps up.",
+      "checkpoint_equal": true,
+      "asset_original": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/Sheep/cond.npy",
+      "asset_chain": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy"
+    }
+  }
+}
+WROTE /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/sheep_matrix.json /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/cow_pig_status.json /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/control_checks.json

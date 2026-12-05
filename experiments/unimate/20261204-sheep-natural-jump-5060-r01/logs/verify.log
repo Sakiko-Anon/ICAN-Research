@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "Technical chain, observations, artifacts and hashes only; not a claim that UniMate motion quality passed.",
+  "primary_model_motion_runs": 6,
+  "counterfactual_runs": 3,
+  "exported_and_skinned_glbs": 11,
+  "per_frame_skin_rows": 660,
+  "comparison_mp4s_fully_decoded": 6,
+  "unimate_natural_samples_passed": 0,
+  "best_natural_deterministic_baseline": "d_smooth"
+}

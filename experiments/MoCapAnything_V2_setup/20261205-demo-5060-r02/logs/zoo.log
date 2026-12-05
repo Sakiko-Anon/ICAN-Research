@@ -1,0 +1,375 @@
+2026-12-05T15:03:13+08:00
+c99fb22c2f6001958c73c197065322b98ca0b93b
+Command: /home/felix/miniconda3/envs/mocapanything_v2/bin/python inference/video2pose2rot.py --config /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/config.yaml
+12/05/2026 15:03:18 - INFO - matplotlib.font_manager - generated new fontManager
+12/05/2026 15:03:22 - INFO - utils.logger - Using device: cuda
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+12/05/2026 15:03:37 - INFO - utils.logger - Loaded checkpoint: ./checkpoints/video2pos2rot_epoch60.pt
+12/05/2026 15:03:37 - INFO - utils.logger - [nbg_zoo] found 5 videos (shard 0/1)
+12/05/2026 15:03:39 - INFO - utils.logger - [nbg_zoo] Dog-2#DOG-SwimIdle_y30: 61 frames -> 推理
+/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (61, 257, 1024)
+12/05/2026 15:03:51 - INFO - utils.logger - [EVALMETRIC] Dog-2#DOG-SwimIdle_y30 pose_mpjpe=0.051089 pose_mpjve=0.020408 rot_l1=0.023701 rot_l2=0.001756 angle_l1=3.8652 fk_l1=0.791838
+12/05/2026 15:03:51 - INFO - utils.logger - [Inference] Completed inference for Dog-2#DOG-SwimIdle_y30
+12/05/2026 15:03:51 - INFO - utils.logger - [Complete] Saved pose predictions to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30
+[INFO] Using skeleton structure: ./demo/data/zoo1030/bvh/Dog-2#DOG-ArmBite/y0.bvh, valid joints=150, valid chains=11
+12/05/2026 15:03:52 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:03:52 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_camera.mp4'
+[DONE] Saved camera view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_camera.mp4
+12/05/2026 15:03:54 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:03:54 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_side.mp4'
+[DONE] Saved side view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_side.mp4
+12/05/2026 15:03:56 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:03:56 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_image.mp4'
+[DONE] Saved image view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_image.mp4
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:04.07, start: 0.000000, bitrate: 525 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 522 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:04.07, start: 0.000000, bitrate: 836 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 833 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+[in#2 @ 0x5e0bbfd34080] Error opening input: No such file or directory
+Error opening input file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2', '-y', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_image.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_camera.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_front.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (NORMAL mode)
+Detected species: Dog-2
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Dog-2/Dog-2_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Dog-2/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Dog-2/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_rot6d_pred.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_rot6d_pred.bvh
+Detected species: Dog-2
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Dog-2/Dog-2_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Dog-2/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Dog-2/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_rot6d_gt.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_rot6d_gt.bvh
+exporting mesh:   0%|          | 0/61 [00:00<?, ?it/s]exporting mesh:   3%|▎         | 2/61 [00:00<00:04, 12.07it/s]exporting mesh:   7%|▋         | 4/61 [00:00<00:04, 13.41it/s]exporting mesh:  10%|▉         | 6/61 [00:00<00:03, 13.85it/s]exporting mesh:  13%|█▎        | 8/61 [00:00<00:03, 13.67it/s]exporting mesh:  16%|█▋        | 10/61 [00:00<00:03, 13.75it/s]exporting mesh:  20%|█▉        | 12/61 [00:00<00:03, 13.68it/s]exporting mesh:  23%|██▎       | 14/61 [00:01<00:03, 13.86it/s]exporting mesh:  26%|██▌       | 16/61 [00:01<00:02, 15.29it/s]exporting mesh:  30%|██▉       | 18/61 [00:01<00:02, 15.91it/s]exporting mesh:  34%|███▍      | 21/61 [00:01<00:02, 17.67it/s]exporting mesh:  38%|███▊      | 23/61 [00:01<00:02, 17.38it/s]exporting mesh:  41%|████      | 25/61 [00:01<00:02, 16.46it/s]exporting mesh:  44%|████▍     | 27/61 [00:01<00:02, 15.97it/s]exporting mesh:  48%|████▊     | 29/61 [00:01<00:01, 16.27it/s]exporting mesh:  51%|█████     | 31/61 [00:02<00:01, 16.60it/s]exporting mesh:  56%|█████▌    | 34/61 [00:02<00:01, 17.19it/s]exporting mesh:  59%|█████▉    | 36/61 [00:02<00:01, 17.51it/s]exporting mesh:  64%|██████▍   | 39/61 [00:02<00:01, 18.55it/s]exporting mesh:  67%|██████▋   | 41/61 [00:02<00:01, 17.87it/s]exporting mesh:  70%|███████   | 43/61 [00:02<00:01, 17.44it/s]exporting mesh:  75%|███████▌  | 46/61 [00:02<00:00, 19.08it/s]exporting mesh:  79%|███████▊  | 48/61 [00:02<00:00, 17.95it/s]exporting mesh:  82%|████████▏ | 50/61 [00:03<00:00, 16.03it/s]exporting mesh:  85%|████████▌ | 52/61 [00:03<00:00, 15.73it/s]exporting mesh:  89%|████████▊ | 54/61 [00:03<00:00, 15.34it/s]exporting mesh:  92%|█████████▏| 56/61 [00:03<00:00, 14.92it/s]exporting mesh:  95%|█████████▌| 58/61 [00:03<00:00, 14.88it/s]exporting mesh:  98%|█████████▊| 60/61 [00:03<00:00, 14.71it/s]exporting mesh: 100%|██████████| 61/61 [00:03<00:00, 15.84it/s]
+12/05/2026 15:04:09 - WARNING - utils.logger - [render skip] Dog-2: Blender render failed (No image files found in: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/images); pose/BVH outputs are already saved — check BLENDER_BIN if you want the mesh render.
+12/05/2026 15:04:09 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.035534
+12/05/2026 15:04:09 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.026380
+12/05/2026 15:04:11 - INFO - utils.logger - [nbg_zoo] Eagle#Eagle-Landing_y15: 91 frames -> 推理
+/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (91, 257, 1024)
+12/05/2026 15:04:28 - INFO - utils.logger - [EVALMETRIC] Eagle#Eagle-Landing_y15 pose_mpjpe=0.082821 pose_mpjve=0.018603 rot_l1=0.137159 rot_l2=0.046576 angle_l1=23.8056 fk_l1=4.806451
+12/05/2026 15:04:28 - INFO - utils.logger - [Inference] Completed inference for Eagle#Eagle-Landing_y15
+12/05/2026 15:04:28 - INFO - utils.logger - [Complete] Saved pose predictions to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15
+[INFO] Using skeleton structure: ./demo/data/zoo1030/bvh/Eagle#Eagle-EggSteal/y0.bvh, valid joints=150, valid chains=15
+12/05/2026 15:04:28 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:04:28 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_camera.mp4'
+[DONE] Saved camera view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_camera.mp4
+12/05/2026 15:04:31 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:04:31 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_side.mp4'
+[DONE] Saved side view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_side.mp4
+12/05/2026 15:04:34 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:04:34 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_image.mp4'
+[DONE] Saved image view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_image.mp4
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:06.07, start: 0.000000, bitrate: 428 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 425 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:06.07, start: 0.000000, bitrate: 558 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 556 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+[in#2 @ 0x5a9665404140] Error opening input: No such file or directory
+Error opening input file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2', '-y', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_image.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_camera.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_front.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (NORMAL mode)
+Detected species: Eagle
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Eagle/Eagle_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Eagle/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Eagle/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_rot6d_pred.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_rot6d_pred.bvh
+Detected species: Eagle
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Eagle/Eagle_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Eagle/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Eagle/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_rot6d_gt.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_rot6d_gt.bvh
+exporting mesh:   0%|          | 0/91 [00:00<?, ?it/s]exporting mesh:   3%|▎         | 3/91 [00:00<00:03, 22.82it/s]exporting mesh:   7%|▋         | 6/91 [00:00<00:03, 21.84it/s]exporting mesh:  10%|▉         | 9/91 [00:00<00:03, 20.84it/s]exporting mesh:  13%|█▎        | 12/91 [00:00<00:03, 19.91it/s]exporting mesh:  16%|█▋        | 15/91 [00:00<00:03, 19.35it/s]exporting mesh:  19%|█▊        | 17/91 [00:00<00:03, 19.35it/s]exporting mesh:  21%|██        | 19/91 [00:00<00:03, 19.43it/s]exporting mesh:  23%|██▎       | 21/91 [00:01<00:03, 18.85it/s]exporting mesh:  25%|██▌       | 23/91 [00:01<00:03, 17.49it/s]exporting mesh:  27%|██▋       | 25/91 [00:01<00:04, 15.75it/s]exporting mesh:  30%|██▉       | 27/91 [00:01<00:03, 16.21it/s]exporting mesh:  32%|███▏      | 29/91 [00:01<00:03, 16.86it/s]exporting mesh:  34%|███▍      | 31/91 [00:01<00:03, 17.29it/s]exporting mesh:  36%|███▋      | 33/91 [00:01<00:03, 17.76it/s]exporting mesh:  38%|███▊      | 35/91 [00:01<00:03, 17.40it/s]exporting mesh:  41%|████      | 37/91 [00:02<00:03, 17.38it/s]exporting mesh:  43%|████▎     | 39/91 [00:02<00:02, 17.50it/s]exporting mesh:  45%|████▌     | 41/91 [00:02<00:02, 17.75it/s]exporting mesh:  48%|████▊     | 44/91 [00:02<00:02, 18.92it/s]exporting mesh:  51%|█████     | 46/91 [00:02<00:02, 18.68it/s]exporting mesh:  54%|█████▍    | 49/91 [00:02<00:02, 19.47it/s]exporting mesh:  57%|█████▋    | 52/91 [00:02<00:01, 19.80it/s]exporting mesh:  60%|██████    | 55/91 [00:02<00:01, 20.07it/s]exporting mesh:  63%|██████▎   | 57/91 [00:03<00:01, 19.91it/s]exporting mesh:  66%|██████▌   | 60/91 [00:03<00:01, 20.47it/s]exporting mesh:  69%|██████▉   | 63/91 [00:03<00:01, 20.11it/s]exporting mesh:  73%|███████▎  | 66/91 [00:03<00:01, 19.40it/s]exporting mesh:  75%|███████▍  | 68/91 [00:03<00:01, 18.67it/s]exporting mesh:  77%|███████▋  | 70/91 [00:03<00:01, 18.89it/s]exporting mesh:  79%|███████▉  | 72/91 [00:03<00:01, 18.68it/s]exporting mesh:  81%|████████▏ | 74/91 [00:03<00:01, 16.60it/s]exporting mesh:  84%|████████▎ | 76/91 [00:04<00:00, 15.84it/s]exporting mesh:  86%|████████▌ | 78/91 [00:04<00:00, 16.18it/s]exporting mesh:  88%|████████▊ | 80/91 [00:04<00:00, 16.85it/s]exporting mesh:  90%|█████████ | 82/91 [00:04<00:00, 17.41it/s]exporting mesh:  93%|█████████▎| 85/91 [00:04<00:00, 18.40it/s]exporting mesh:  96%|█████████▌| 87/91 [00:04<00:00, 18.49it/s]exporting mesh:  99%|█████████▉| 90/91 [00:04<00:00, 20.02it/s]exporting mesh: 100%|██████████| 91/91 [00:04<00:00, 18.60it/s]
+12/05/2026 15:04:47 - WARNING - utils.logger - [render skip] Eagle: Blender render failed (No image files found in: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/images); pose/BVH outputs are already saved — check BLENDER_BIN if you want the mesh render.
+12/05/2026 15:04:47 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.044877
+12/05/2026 15:04:47 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.146999
+12/05/2026 15:04:51 - INFO - utils.logger - [nbg_zoo] Hamster#Hamster-RollAttack_y60: 109 frames -> 推理
+/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (109, 257, 1024)
+12/05/2026 15:05:18 - INFO - utils.logger - [EVALMETRIC] Hamster#Hamster-RollAttack_y60 pose_mpjpe=0.117309 pose_mpjve=0.036417 rot_l1=0.141720 rot_l2=0.056959 angle_l1=25.8831 fk_l1=2.888249
+12/05/2026 15:05:18 - INFO - utils.logger - [Inference] Completed inference for Hamster#Hamster-RollAttack_y60
+12/05/2026 15:05:18 - INFO - utils.logger - [Complete] Saved pose predictions to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60
+[INFO] Using skeleton structure: ./demo/data/zoo1030/bvh/Hamster#Hamster-Idle/y0.bvh, valid joints=150, valid chains=14
+12/05/2026 15:05:18 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:05:18 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_camera.mp4'
+[DONE] Saved camera view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_camera.mp4
+12/05/2026 15:05:23 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:05:23 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_side.mp4'
+[DONE] Saved side view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_side.mp4
+12/05/2026 15:05:26 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:05:26 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_image.mp4'
+[DONE] Saved image view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_image.mp4
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:07.27, start: 0.000000, bitrate: 1083 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 1081 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:07.27, start: 0.000000, bitrate: 857 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 855 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+[in#2 @ 0x652dbce65e40] Error opening input: No such file or directory
+Error opening input file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2', '-y', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_image.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_camera.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_front.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (NORMAL mode)
+Detected species: Hamster
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Hamster/Hamster_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Hamster/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Hamster/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_rot6d_pred.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_rot6d_pred.bvh
+Detected species: Hamster
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Hamster/Hamster_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Hamster/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Hamster/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_rot6d_gt.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_rot6d_gt.bvh
+exporting mesh:   0%|          | 0/109 [00:00<?, ?it/s]exporting mesh:   3%|▎         | 3/109 [00:00<00:04, 22.68it/s]exporting mesh:   6%|▌         | 6/109 [00:00<00:04, 23.02it/s]exporting mesh:   8%|▊         | 9/109 [00:00<00:04, 22.47it/s]exporting mesh:  11%|█         | 12/109 [00:00<00:04, 23.04it/s]exporting mesh:  14%|█▍        | 15/109 [00:00<00:03, 23.99it/s]exporting mesh:  17%|█▋        | 18/109 [00:00<00:03, 24.59it/s]exporting mesh:  19%|█▉        | 21/109 [00:00<00:03, 24.99it/s]exporting mesh:  22%|██▏       | 24/109 [00:00<00:03, 25.28it/s]exporting mesh:  25%|██▍       | 27/109 [00:01<00:03, 24.98it/s]exporting mesh:  28%|██▊       | 30/109 [00:01<00:03, 26.07it/s]exporting mesh:  31%|███       | 34/109 [00:01<00:02, 27.60it/s]exporting mesh:  34%|███▍      | 37/109 [00:01<00:02, 27.75it/s]exporting mesh:  37%|███▋      | 40/109 [00:01<00:02, 24.90it/s]exporting mesh:  39%|███▉      | 43/109 [00:01<00:02, 24.87it/s]exporting mesh:  42%|████▏     | 46/109 [00:01<00:02, 23.95it/s]exporting mesh:  45%|████▍     | 49/109 [00:01<00:02, 24.66it/s]exporting mesh:  48%|████▊     | 52/109 [00:02<00:02, 24.90it/s]exporting mesh:  50%|█████     | 55/109 [00:02<00:02, 24.90it/s]exporting mesh:  53%|█████▎    | 58/109 [00:02<00:02, 24.97it/s]exporting mesh:  56%|█████▌    | 61/109 [00:02<00:01, 24.88it/s]exporting mesh:  59%|█████▊    | 64/109 [00:02<00:01, 25.35it/s]exporting mesh:  61%|██████▏   | 67/109 [00:02<00:01, 25.91it/s]exporting mesh:  64%|██████▍   | 70/109 [00:02<00:01, 26.50it/s]exporting mesh:  67%|██████▋   | 73/109 [00:02<00:01, 25.94it/s]exporting mesh:  70%|██████▉   | 76/109 [00:03<00:01, 27.03it/s]exporting mesh:  72%|███████▏  | 79/109 [00:03<00:01, 27.02it/s]exporting mesh:  75%|███████▌  | 82/109 [00:03<00:01, 26.49it/s]exporting mesh:  79%|███████▉  | 86/109 [00:03<00:00, 27.79it/s]exporting mesh:  82%|████████▏ | 89/109 [00:03<00:00, 27.63it/s]exporting mesh:  84%|████████▍ | 92/109 [00:03<00:00, 27.47it/s]exporting mesh:  87%|████████▋ | 95/109 [00:03<00:00, 27.54it/s]exporting mesh:  90%|████████▉ | 98/109 [00:03<00:00, 27.28it/s]exporting mesh:  93%|█████████▎| 101/109 [00:03<00:00, 27.63it/s]exporting mesh:  95%|█████████▌| 104/109 [00:04<00:00, 25.72it/s]exporting mesh:  98%|█████████▊| 107/109 [00:04<00:00, 25.86it/s]exporting mesh: 100%|██████████| 109/109 [00:04<00:00, 25.74it/s]
+12/05/2026 15:05:40 - WARNING - utils.logger - [render skip] Hamster: Blender render failed (No image files found in: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/images); pose/BVH outputs are already saved — check BLENDER_BIN if you want the mesh render.
+12/05/2026 15:05:40 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.048135
+12/05/2026 15:05:40 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.115104
+12/05/2026 15:05:44 - INFO - utils.logger - [nbg_zoo] Horse#HorseALL-FeetUp_y30: 139 frames -> 推理
+/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (139, 257, 1024)
+12/05/2026 15:06:25 - INFO - utils.logger - [EVALMETRIC] Horse#HorseALL-FeetUp_y30 pose_mpjpe=0.033994 pose_mpjve=0.007108 rot_l1=0.052073 rot_l2=0.010120 angle_l1=9.2010 fk_l1=1.030856
+12/05/2026 15:06:25 - INFO - utils.logger - [Inference] Completed inference for Horse#HorseALL-FeetUp_y30
+12/05/2026 15:06:25 - INFO - utils.logger - [Complete] Saved pose predictions to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30
+[INFO] Using skeleton structure: ./demo/data/zoo1030/bvh/Horse#HorseALL-Attack/y0.bvh, valid joints=150, valid chains=20
+12/05/2026 15:06:25 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:06:25 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_camera.mp4'
+[DONE] Saved camera view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_camera.mp4
+12/05/2026 15:06:30 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:06:30 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_side.mp4'
+[DONE] Saved side view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_side.mp4
+12/05/2026 15:06:35 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:06:35 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_image.mp4'
+[DONE] Saved image view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_image.mp4
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:09.27, start: 0.000000, bitrate: 490 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 488 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:09.27, start: 0.000000, bitrate: 808 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 806 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+[in#2 @ 0x5e01938c1000] Error opening input: No such file or directory
+Error opening input file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2', '-y', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_image.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_camera.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_front.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (NORMAL mode)
+Detected species: Horse
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Horse/Horse_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Horse/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Horse/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_rot6d_pred.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_rot6d_pred.bvh
+Detected species: Horse
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Horse/Horse_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Horse/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Horse/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_rot6d_gt.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_rot6d_gt.bvh
+exporting mesh:   0%|          | 0/139 [00:00<?, ?it/s]exporting mesh:   1%|▏         | 2/139 [00:00<00:14,  9.50it/s]exporting mesh:   2%|▏         | 3/139 [00:00<00:14,  9.29it/s]exporting mesh:   3%|▎         | 4/139 [00:00<00:15,  8.85it/s]exporting mesh:   4%|▎         | 5/139 [00:00<00:14,  9.08it/s]exporting mesh:   4%|▍         | 6/139 [00:00<00:14,  9.22it/s]exporting mesh:   5%|▌         | 7/139 [00:00<00:14,  9.19it/s]exporting mesh:   6%|▌         | 8/139 [00:00<00:16,  7.89it/s]exporting mesh:   6%|▋         | 9/139 [00:01<00:16,  7.96it/s]exporting mesh:   7%|▋         | 10/139 [00:01<00:15,  8.31it/s]exporting mesh:   8%|▊         | 11/139 [00:01<00:15,  8.47it/s]exporting mesh:   9%|▊         | 12/139 [00:01<00:14,  8.54it/s]exporting mesh:   9%|▉         | 13/139 [00:01<00:14,  8.70it/s]exporting mesh:  10%|█         | 14/139 [00:01<00:14,  8.81it/s]exporting mesh:  11%|█         | 15/139 [00:01<00:14,  8.60it/s]exporting mesh:  12%|█▏        | 16/139 [00:01<00:13,  8.89it/s]exporting mesh:  12%|█▏        | 17/139 [00:01<00:13,  8.92it/s]exporting mesh:  13%|█▎        | 18/139 [00:02<00:13,  8.97it/s]exporting mesh:  14%|█▎        | 19/139 [00:02<00:13,  9.06it/s]exporting mesh:  14%|█▍        | 20/139 [00:02<00:13,  8.62it/s]exporting mesh:  15%|█▌        | 21/139 [00:02<00:13,  8.97it/s]exporting mesh:  16%|█▌        | 22/139 [00:02<00:13,  8.81it/s]exporting mesh:  17%|█▋        | 23/139 [00:02<00:13,  8.89it/s]exporting mesh:  17%|█▋        | 24/139 [00:02<00:12,  8.89it/s]exporting mesh:  18%|█▊        | 25/139 [00:02<00:12,  8.91it/s]exporting mesh:  19%|█▊        | 26/139 [00:02<00:12,  8.95it/s]exporting mesh:  19%|█▉        | 27/139 [00:03<00:12,  8.78it/s]exporting mesh:  20%|██        | 28/139 [00:03<00:12,  8.85it/s]exporting mesh:  21%|██        | 29/139 [00:03<00:12,  8.94it/s]exporting mesh:  22%|██▏       | 30/139 [00:03<00:12,  9.01it/s]exporting mesh:  22%|██▏       | 31/139 [00:03<00:12,  8.86it/s]exporting mesh:  23%|██▎       | 32/139 [00:03<00:13,  8.07it/s]exporting mesh:  24%|██▎       | 33/139 [00:03<00:13,  7.82it/s]exporting mesh:  24%|██▍       | 34/139 [00:03<00:13,  7.62it/s]exporting mesh:  25%|██▌       | 35/139 [00:04<00:14,  7.37it/s]exporting mesh:  26%|██▌       | 36/139 [00:04<00:15,  6.46it/s]exporting mesh:  27%|██▋       | 37/139 [00:04<00:15,  6.46it/s]exporting mesh:  27%|██▋       | 38/139 [00:04<00:15,  6.53it/s]exporting mesh:  28%|██▊       | 39/139 [00:04<00:14,  6.89it/s]exporting mesh:  29%|██▉       | 40/139 [00:04<00:13,  7.36it/s]exporting mesh:  29%|██▉       | 41/139 [00:04<00:13,  7.39it/s]exporting mesh:  30%|███       | 42/139 [00:05<00:14,  6.89it/s]exporting mesh:  31%|███       | 43/139 [00:05<00:13,  7.36it/s]exporting mesh:  32%|███▏      | 44/139 [00:05<00:12,  7.63it/s]exporting mesh:  32%|███▏      | 45/139 [00:05<00:12,  7.80it/s]exporting mesh:  33%|███▎      | 46/139 [00:05<00:11,  7.76it/s]exporting mesh:  34%|███▍      | 47/139 [00:05<00:11,  7.80it/s]exporting mesh:  35%|███▍      | 48/139 [00:05<00:11,  7.79it/s]exporting mesh:  35%|███▌      | 49/139 [00:06<00:11,  7.94it/s]exporting mesh:  36%|███▌      | 50/139 [00:06<00:11,  7.99it/s]exporting mesh:  37%|███▋      | 51/139 [00:06<00:10,  8.12it/s]exporting mesh:  37%|███▋      | 52/139 [00:06<00:11,  7.67it/s]exporting mesh:  38%|███▊      | 53/139 [00:06<00:11,  7.79it/s]exporting mesh:  39%|███▉      | 54/139 [00:06<00:11,  7.68it/s]exporting mesh:  40%|███▉      | 55/139 [00:06<00:11,  7.28it/s]exporting mesh:  40%|████      | 56/139 [00:06<00:12,  6.66it/s]exporting mesh:  41%|████      | 57/139 [00:07<00:12,  6.70it/s]exporting mesh:  42%|████▏     | 58/139 [00:07<00:11,  6.85it/s]exporting mesh:  42%|████▏     | 59/139 [00:07<00:11,  6.92it/s]exporting mesh:  43%|████▎     | 60/139 [00:07<00:11,  7.11it/s]exporting mesh:  44%|████▍     | 61/139 [00:07<00:10,  7.40it/s]exporting mesh:  45%|████▍     | 62/139 [00:07<00:11,  6.85it/s]exporting mesh:  45%|████▌     | 63/139 [00:07<00:10,  7.39it/s]exporting mesh:  46%|████▌     | 64/139 [00:08<00:09,  7.72it/s]exporting mesh:  47%|████▋     | 65/139 [00:08<00:09,  7.91it/s]exporting mesh:  47%|████▋     | 66/139 [00:08<00:08,  8.33it/s]exporting mesh:  49%|████▉     | 68/139 [00:08<00:08,  8.76it/s]exporting mesh:  50%|████▉     | 69/139 [00:08<00:07,  8.77it/s]exporting mesh:  50%|█████     | 70/139 [00:08<00:07,  8.70it/s]exporting mesh:  51%|█████     | 71/139 [00:08<00:07,  8.81it/s]exporting mesh:  52%|█████▏    | 72/139 [00:08<00:07,  9.01it/s]exporting mesh:  53%|█████▎    | 73/139 [00:09<00:07,  9.05it/s]exporting mesh:  53%|█████▎    | 74/139 [00:09<00:07,  8.77it/s]exporting mesh:  55%|█████▍    | 76/139 [00:09<00:06,  9.19it/s]exporting mesh:  55%|█████▌    | 77/139 [00:09<00:06,  8.89it/s]exporting mesh:  56%|█████▌    | 78/139 [00:09<00:07,  8.63it/s]exporting mesh:  57%|█████▋    | 79/139 [00:09<00:07,  8.21it/s]exporting mesh:  58%|█████▊    | 80/139 [00:09<00:07,  7.43it/s]exporting mesh:  58%|█████▊    | 81/139 [00:10<00:08,  6.94it/s]exporting mesh:  59%|█████▉    | 82/139 [00:10<00:08,  7.05it/s]exporting mesh:  60%|█████▉    | 83/139 [00:10<00:07,  7.35it/s]exporting mesh:  60%|██████    | 84/139 [00:10<00:07,  7.54it/s]exporting mesh:  61%|██████    | 85/139 [00:10<00:06,  7.94it/s]exporting mesh:  62%|██████▏   | 86/139 [00:10<00:06,  8.25it/s]exporting mesh:  63%|██████▎   | 87/139 [00:10<00:06,  8.19it/s]exporting mesh:  63%|██████▎   | 88/139 [00:10<00:06,  8.24it/s]exporting mesh:  64%|██████▍   | 89/139 [00:11<00:06,  8.15it/s]exporting mesh:  65%|██████▍   | 90/139 [00:11<00:06,  8.14it/s]exporting mesh:  65%|██████▌   | 91/139 [00:11<00:05,  8.41it/s]exporting mesh:  66%|██████▌   | 92/139 [00:11<00:05,  8.38it/s]exporting mesh:  67%|██████▋   | 93/139 [00:11<00:05,  8.50it/s]exporting mesh:  68%|██████▊   | 94/139 [00:11<00:05,  8.54it/s]exporting mesh:  68%|██████▊   | 95/139 [00:11<00:05,  7.74it/s]exporting mesh:  69%|██████▉   | 96/139 [00:11<00:05,  8.02it/s]exporting mesh:  70%|██████▉   | 97/139 [00:12<00:05,  8.39it/s]exporting mesh:  71%|███████   | 98/139 [00:12<00:04,  8.62it/s]exporting mesh:  71%|███████   | 99/139 [00:12<00:04,  8.96it/s]exporting mesh:  72%|███████▏  | 100/139 [00:12<00:04,  9.04it/s]exporting mesh:  73%|███████▎  | 102/139 [00:12<00:03,  9.68it/s]exporting mesh:  74%|███████▍  | 103/139 [00:12<00:03,  9.62it/s]exporting mesh:  75%|███████▍  | 104/139 [00:12<00:03,  9.40it/s]exporting mesh:  76%|███████▌  | 105/139 [00:12<00:03,  9.26it/s]exporting mesh:  76%|███████▋  | 106/139 [00:12<00:03,  9.27it/s]exporting mesh:  77%|███████▋  | 107/139 [00:13<00:03,  8.97it/s]exporting mesh:  78%|███████▊  | 108/139 [00:13<00:03,  8.40it/s]exporting mesh:  78%|███████▊  | 109/139 [00:13<00:03,  8.29it/s]exporting mesh:  79%|███████▉  | 110/139 [00:13<00:03,  8.47it/s]exporting mesh:  80%|███████▉  | 111/139 [00:13<00:03,  8.35it/s]exporting mesh:  81%|████████  | 112/139 [00:13<00:03,  8.35it/s]exporting mesh:  81%|████████▏ | 113/139 [00:13<00:03,  8.26it/s]exporting mesh:  82%|████████▏ | 114/139 [00:13<00:03,  8.27it/s]exporting mesh:  83%|████████▎ | 115/139 [00:14<00:02,  8.50it/s]exporting mesh:  83%|████████▎ | 116/139 [00:14<00:02,  8.41it/s]exporting mesh:  84%|████████▍ | 117/139 [00:14<00:02,  8.41it/s]exporting mesh:  85%|████████▍ | 118/139 [00:14<00:02,  8.17it/s]exporting mesh:  86%|████████▌ | 119/139 [00:14<00:02,  7.64it/s]exporting mesh:  86%|████████▋ | 120/139 [00:14<00:02,  7.95it/s]exporting mesh:  87%|████████▋ | 121/139 [00:14<00:02,  7.84it/s]exporting mesh:  88%|████████▊ | 122/139 [00:14<00:02,  7.94it/s]exporting mesh:  88%|████████▊ | 123/139 [00:15<00:02,  7.95it/s]exporting mesh:  89%|████████▉ | 124/139 [00:15<00:02,  7.45it/s]exporting mesh:  90%|████████▉ | 125/139 [00:15<00:01,  7.69it/s]exporting mesh:  91%|█████████ | 126/139 [00:15<00:01,  7.50it/s]exporting mesh:  91%|█████████▏| 127/139 [00:15<00:01,  7.09it/s]exporting mesh:  92%|█████████▏| 128/139 [00:15<00:01,  7.07it/s]exporting mesh:  93%|█████████▎| 129/139 [00:15<00:01,  6.65it/s]exporting mesh:  94%|█████████▎| 130/139 [00:16<00:01,  6.99it/s]exporting mesh:  94%|█████████▍| 131/139 [00:16<00:01,  7.15it/s]exporting mesh:  95%|█████████▍| 132/139 [00:16<00:00,  7.31it/s]exporting mesh:  96%|█████████▌| 133/139 [00:16<00:00,  7.43it/s]exporting mesh:  96%|█████████▋| 134/139 [00:16<00:00,  7.35it/s]exporting mesh:  97%|█████████▋| 135/139 [00:16<00:00,  7.52it/s]exporting mesh:  98%|█████████▊| 136/139 [00:16<00:00,  7.62it/s]exporting mesh:  99%|█████████▊| 137/139 [00:17<00:00,  7.74it/s]exporting mesh:  99%|█████████▉| 138/139 [00:17<00:00,  7.82it/s]exporting mesh: 100%|██████████| 139/139 [00:17<00:00,  7.63it/s]exporting mesh: 100%|██████████| 139/139 [00:17<00:00,  8.04it/s]
+12/05/2026 15:07:01 - WARNING - utils.logger - [render skip] Horse: Blender render failed (No image files found in: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/images); pose/BVH outputs are already saved — check BLENDER_BIN if you want the mesh render.
+12/05/2026 15:07:02 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.029810
+12/05/2026 15:07:02 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.072002
+12/05/2026 15:07:03 - INFO - utils.logger - [nbg_zoo] Jaguar#Jaguar-Run_y60: 34 frames -> 推理
+/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (34, 257, 1024)
+12/05/2026 15:07:10 - INFO - utils.logger - [EVALMETRIC] Jaguar#Jaguar-Run_y60 pose_mpjpe=0.059086 pose_mpjve=0.016057 rot_l1=0.062807 rot_l2=0.012351 angle_l1=11.4907 fk_l1=6.676601
+12/05/2026 15:07:10 - INFO - utils.logger - [Inference] Completed inference for Jaguar#Jaguar-Run_y60
+12/05/2026 15:07:10 - INFO - utils.logger - [Complete] Saved pose predictions to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60
+[INFO] Using skeleton structure: ./demo/data/zoo1030/bvh/Jaguar#Jaguar-Attack/y0.bvh, valid joints=150, valid chains=12
+12/05/2026 15:07:11 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:07:11 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4'
+[DONE] Saved camera view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4
+12/05/2026 15:07:12 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:07:12 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4'
+[DONE] Saved side view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4
+12/05/2026 15:07:14 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:07:14 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4'
+[DONE] Saved image view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:02.27, start: 0.000000, bitrate: 638 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 634 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:02.27, start: 0.000000, bitrate: 772 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 768 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+[in#2 @ 0x620bfe89eb40] Error opening input: No such file or directory
+Error opening input file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2', '-y', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_front.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (NORMAL mode)
+Detected species: Jaguar
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/Jaguar_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh
+Detected species: Jaguar
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/Jaguar_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh
+exporting mesh:   0%|          | 0/34 [00:00<?, ?it/s]exporting mesh:   6%|▌         | 2/34 [00:00<00:01, 16.63it/s]exporting mesh:  12%|█▏        | 4/34 [00:00<00:01, 15.17it/s]exporting mesh:  18%|█▊        | 6/34 [00:00<00:01, 14.47it/s]exporting mesh:  24%|██▎       | 8/34 [00:00<00:01, 13.60it/s]exporting mesh:  29%|██▉       | 10/34 [00:00<00:01, 14.32it/s]exporting mesh:  35%|███▌      | 12/34 [00:00<00:01, 14.54it/s]exporting mesh:  41%|████      | 14/34 [00:00<00:01, 14.88it/s]exporting mesh:  47%|████▋     | 16/34 [00:01<00:01, 15.02it/s]exporting mesh:  53%|█████▎    | 18/34 [00:01<00:01, 12.27it/s]exporting mesh:  59%|█████▉    | 20/34 [00:01<00:01, 12.36it/s]exporting mesh:  65%|██████▍   | 22/34 [00:01<00:00, 12.96it/s]exporting mesh:  71%|███████   | 24/34 [00:01<00:00, 13.41it/s]exporting mesh:  76%|███████▋  | 26/34 [00:01<00:00, 13.96it/s]exporting mesh:  82%|████████▏ | 28/34 [00:02<00:00, 14.24it/s]exporting mesh:  88%|████████▊ | 30/34 [00:02<00:00, 14.48it/s]exporting mesh:  94%|█████████▍| 32/34 [00:02<00:00, 14.74it/s]exporting mesh: 100%|██████████| 34/34 [00:02<00:00, 14.79it/s]exporting mesh: 100%|██████████| 34/34 [00:02<00:00, 14.12it/s]
+12/05/2026 15:07:22 - WARNING - utils.logger - [render skip] Jaguar: Blender render failed (No image files found in: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images); pose/BVH outputs are already saved — check BLENDER_BIN if you want the mesh render.
+12/05/2026 15:07:23 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.034970
+12/05/2026 15:07:23 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.055438
+12/05/2026 15:07:23 - INFO - utils.logger - [DONE] 成功 5 / 失败 0
+2026-12-05T15:07:30+08:00

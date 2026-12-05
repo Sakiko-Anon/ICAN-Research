@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "model_results": [
+    "a_42",
+    "a_43",
+    "b_42",
+    "b_43",
+    "d_42",
+    "d_43"
+  ],
+  "counterfactuals": {
+    "a": {
+      "seed": 42,
+      "hidden_loader_input_max_abs_position_difference": 0.31000000000000005,
+      "bitwise_identical_output": true,
+      "max_abs_output_difference": 0.0,
+      "same_observed_tensor": true,
+      "original_sha256": "6aba0a8141fd53e161909dcb711968a98a1e573bcc467c9f15e6dc8066746e99",
+      "changed_hidden_loader_sha256": "6aba0a8141fd53e161909dcb711968a98a1e573bcc467c9f15e6dc8066746e99"
+    },
+    "b": {
+      "seed": 42,
+      "hidden_loader_input_max_abs_position_difference": 0.31000000000000005,
+      "bitwise_identical_output": true,
+      "max_abs_output_difference": 0.0,
+      "same_observed_tensor": true,
+      "original_sha256": "e9e00d0de99790674879e9182b7ac4748cfd9d6581d326993b1210d2d4cc3cf5",
+      "changed_hidden_loader_sha256": "e9e00d0de99790674879e9182b7ac4748cfd9d6581d326993b1210d2d4cc3cf5"
+    },
+    "d": {
+      "seed": 42,
+      "hidden_loader_input_max_abs_position_difference": 0.31000000000000005,
+      "bitwise_identical_output": true,
+      "max_abs_output_difference": 0.0,
+      "same_observed_tensor": true,
+      "original_sha256": "ba73673f67325ce472a560d98b7e1e869788dbd7e171767d8785d9358c3c1570",
+      "changed_hidden_loader_sha256": "ba73673f67325ce472a560d98b7e1e869788dbd7e171767d8785d9358c3c1570"
+    }
+  }
+}

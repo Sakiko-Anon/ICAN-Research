@@ -1,0 +1,2041 @@
+{
+  "reference": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/reference/Sheep-reference-rep_0-0.glb",
+    "glb_sha256": "be3b6c60572e1603f6c15fe974302b215769565c2631da91de484594af176f79",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "root_peak_z_blender": 0.3969351649284363,
+    "root_peak_frame": 28,
+    "root_peak_above_endpoint_mean": 0.39410245418548584,
+    "root_height_range_descriptive_only": 0.39410245418548584,
+    "root_z_all_frames": [
+      0.0028327452018857002,
+      0.003901277668774128,
+      0.004738722462207079,
+      0.005482707638293505,
+      0.007067475933581591,
+      0.006761584896594286,
+      0.008395287208259106,
+      0.00885519664734602,
+      0.010047468356788158,
+      0.010548803023993969,
+      0.010579678229987621,
+      0.011225017718970776,
+      0.010771128349006176,
+      0.011670979671180248,
+      0.011251005344092846,
+      0.01041701715439558,
+      0.01080289762467146,
+      0.012007328681647778,
+      0.013186844997107983,
+      0.0175648033618927,
+      0.09313924610614777,
+      0.16401977837085724,
+      0.225910946726799,
+      0.27984198927879333,
+      0.3216419816017151,
+      0.35601386427879333,
+      0.37926143407821655,
+      0.391203373670578,
+      0.3969351649284363,
+      0.3942355215549469,
+      0.3969351351261139,
+      0.3912033438682556,
+      0.37926140427589417,
+      0.35601383447647095,
+      0.3216419517993927,
+      0.27984195947647095,
+      0.22591091692447662,
+      0.16401974856853485,
+      0.09313920140266418,
+      0.017564762383699417,
+      0.013186803087592125,
+      0.01200728677213192,
+      0.010802855715155602,
+      0.010416975244879723,
+      0.011250963434576988,
+      0.01167093776166439,
+      0.010771086439490318,
+      0.011224975809454918,
+      0.010579636320471764,
+      0.00944756530225277,
+      0.009765317663550377,
+      0.009501507505774498,
+      0.008395245298743248,
+      0.0076739126816391945,
+      0.007032387889921665,
+      0.006691628135740757,
+      0.005357437767088413,
+      0.004738681949675083,
+      0.003901237156242132,
+      0.0028327046893537045
+    ],
+    "max_adjacent_root_displacement": 0.07573966392630765,
+    "max_adjacent_root_displacement_to_frame": 20,
+    "max_adjacent_root_height_change": 0.07557444274425507,
+    "max_adjacent_root_height_change_to_frame": 20,
+    "max_adjacent_vertex_displacement": 0.114182668625837,
+    "max_adjacent_vertex_displacement_to_frame": 39,
+    "takeoff_root_step": {
+      "value": 0.07573966392630765,
+      "to_frame": 20
+    },
+    "takeoff_vertex_step": {
+      "value": 0.08090195607300861,
+      "to_frame": 20
+    },
+    "landing_root_step": {
+      "value": 0.07573965548390256,
+      "to_frame": 39
+    },
+    "landing_vertex_step": {
+      "value": 0.114182668625837,
+      "to_frame": 39
+    },
+    "all_four_skin_airborne_intervals": [
+      [
+        20,
+        38
+      ]
+    ],
+    "main_valid_airborne_interval": [
+      20,
+      38
+    ],
+    "main_airborne_frames": 19,
+    "main_airborne_seconds": 0.6333333333333333,
+    "initial_frame_airborne": false,
+    "post_main_airborne_rebound_intervals": [],
+    "last3_foot_min_z": [
+      [
+        0.001905994606204331,
+        0.0019057566532865167,
+        0.0019063350046053529,
+        0.0019063245272263885
+      ],
+      [
+        0.0010685493471100926,
+        0.0010683113941922784,
+        0.0010688892798498273,
+        0.0010688795009627938
+      ],
+      [
+        1.708259844690474e-08,
+        -2.1900767421811906e-07,
+        3.554424381491117e-07,
+        3.456634658505209e-07
+      ]
+    ],
+    "last3_foot_mean_z": [
+      [
+        0.027080584317445755,
+        0.027925962582230568,
+        0.022214744240045547,
+        0.022517316043376923
+      ],
+      [
+        0.026243139058351517,
+        0.02708851732313633,
+        0.02137729898095131,
+        0.021679870784282684
+      ],
+      [
+        0.02517460472881794,
+        0.026019984856247902,
+        0.02030876651406288,
+        0.020611338317394257
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      0.0019057566532865167,
+      0.0010683113941922784,
+      -2.1900767421811906e-07
+    ],
+    "last5_root_z": [
+      0.006691628135740757,
+      0.005357437767088413,
+      0.004738681949675083,
+      0.003901237156242132,
+      0.0028327046893537045
+    ],
+    "last5_max_adjacent_root_height_change": 0.0013341903686523438,
+    "terminal_root_height_abs_difference": 4.0512531995773315e-08,
+    "last3_all_feet_within_landing_threshold": true,
+    "max_ground_penetration": 0.00867996271699667,
+    "max_ground_penetration_frame": 12,
+    "worst_frame_p99_edge_stretch": 1.4270214288938332,
+    "worst_frame_p99_edge_stretch_frame": 37,
+    "max_edge_stretch": 1.7083858735345803,
+    "max_edge_stretch_frame": 39,
+    "criteria": {
+      "valid_flight_at_least_6_frames": true,
+      "interior_root_peak_at_least_005H": true,
+      "last3_landing": true,
+      "terminal_root_close": true,
+      "no_post_main_airborne_rebound": true,
+      "numeric_identifiable_jump": true,
+      "adjacent_root_discontinuity_flag": false,
+      "adjacent_vertex_discontinuity_flag": false,
+      "skin_deformation_flag": false,
+      "visual_naturalness_requires_separate_review": true
+    },
+    "ground_penetration_note": "Recorded descriptively; light penetration alone is not a veto."
+  },
+  "c_slerp": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/c_slerp/Sheep-c_slerp-rep_0-0.glb",
+    "glb_sha256": "b85dc4be671154384b084444473433abcbaec01bdd75e5f804a06b73e7eb6d91",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "root_peak_z_blender": 0.3969351649284363,
+    "root_peak_frame": 28,
+    "root_peak_above_endpoint_mean": 0.39410245418548584,
+    "root_height_range_descriptive_only": 0.39410245418548584,
+    "root_z_all_frames": [
+      0.0028327452018857002,
+      0.01690782979130745,
+      0.030982917174696922,
+      0.045058004558086395,
+      0.05913309007883072,
+      0.07320816814899445,
+      0.08728326112031937,
+      0.10135835409164429,
+      0.11543343216180801,
+      0.12950851023197174,
+      0.14358359575271606,
+      0.1576586812734604,
+      0.1717337816953659,
+      0.18580886721611023,
+      0.19988395273685455,
+      0.21395903825759888,
+      0.2280341237783432,
+      0.24210920929908752,
+      0.25618427991867065,
+      0.2702593505382538,
+      0.2843344509601593,
+      0.2984095513820648,
+      0.31248462200164795,
+      0.32655972242355347,
+      0.3406347930431366,
+      0.3547098934650421,
+      0.36878499388694763,
+      0.38286006450653076,
+      0.3969351649284363,
+      0.3842221796512604,
+      0.3715091943740845,
+      0.3587961792945862,
+      0.3460831940174103,
+      0.3333702087402344,
+      0.32065722346305847,
+      0.30794423818588257,
+      0.29523125290870667,
+      0.28251826763153076,
+      0.26980528235435486,
+      0.25709229707717896,
+      0.24437938630580902,
+      0.23166640102863312,
+      0.21895341575145721,
+      0.2062404304742813,
+      0.1935274451971054,
+      0.1808144450187683,
+      0.1681014597415924,
+      0.1553884744644165,
+      0.1426755040884018,
+      0.1299625188112259,
+      0.11724954098463058,
+      0.10453656315803528,
+      0.09182357043027878,
+      0.07911058515310287,
+      0.06639759987592697,
+      0.05368463322520256,
+      0.040971651673316956,
+      0.0282586682587862,
+      0.015545688569545746,
+      0.0028327046893537045
+    ],
+    "max_adjacent_root_displacement": 0.014166558597380401,
+    "max_adjacent_root_displacement_to_frame": 12,
+    "max_adjacent_root_height_change": 0.014075100421905518,
+    "max_adjacent_root_height_change_to_frame": 12,
+    "max_adjacent_vertex_displacement": 0.02184486878154812,
+    "max_adjacent_vertex_displacement_to_frame": 1,
+    "takeoff_root_step": {
+      "value": 0.014166551194900186,
+      "to_frame": 7
+    },
+    "takeoff_vertex_step": {
+      "value": 0.021795313470877757,
+      "to_frame": 4
+    },
+    "landing_root_step": {
+      "value": 0.012836197539646406,
+      "to_frame": 52
+    },
+    "landing_vertex_step": {
+      "value": 0.019840528675127353,
+      "to_frame": 54
+    },
+    "all_four_skin_airborne_intervals": [
+      [
+        5,
+        53
+      ]
+    ],
+    "main_valid_airborne_interval": [
+      5,
+      53
+    ],
+    "main_airborne_frames": 49,
+    "main_airborne_seconds": 1.6333333333333333,
+    "initial_frame_airborne": false,
+    "post_main_airborne_rebound_intervals": [],
+    "last3_foot_min_z": [
+      [
+        0.021442823112010956,
+        0.021457316353917122,
+        0.024202734231948853,
+        0.025379758328199387
+      ],
+      [
+        0.010624912567436695,
+        0.010649274103343487,
+        0.012093177996575832,
+        0.012689988128840923
+      ],
+      [
+        1.708259844690474e-08,
+        -2.1900767421811906e-07,
+        3.554424381491117e-07,
+        3.456634658505209e-07
+      ]
+    ],
+    "last3_foot_mean_z": [
+      [
+        0.04869816079735756,
+        0.0492403618991375,
+        0.04493844136595726,
+        0.046007849276065826
+      ],
+      [
+        0.03684417903423309,
+        0.03755340725183487,
+        0.032615650445222855,
+        0.033309511840343475
+      ],
+      [
+        0.02517460472881794,
+        0.026019984856247902,
+        0.02030876651406288,
+        0.020611338317394257
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      0.021442823112010956,
+      0.010624912567436695,
+      -2.1900767421811906e-07
+    ],
+    "last5_root_z": [
+      0.05368463322520256,
+      0.040971651673316956,
+      0.0282586682587862,
+      0.015545688569545746,
+      0.0028327046893537045
+    ],
+    "last5_max_adjacent_root_height_change": 0.012712983880192041,
+    "terminal_root_height_abs_difference": 4.0512531995773315e-08,
+    "last3_all_feet_within_landing_threshold": true,
+    "max_ground_penetration": 2.1900767421811906e-07,
+    "max_ground_penetration_frame": 59,
+    "worst_frame_p99_edge_stretch": 1.2922812034384559,
+    "worst_frame_p99_edge_stretch_frame": 28,
+    "max_edge_stretch": 1.5454652182135735,
+    "max_edge_stretch_frame": 28,
+    "criteria": {
+      "valid_flight_at_least_6_frames": true,
+      "interior_root_peak_at_least_005H": true,
+      "last3_landing": true,
+      "terminal_root_close": true,
+      "no_post_main_airborne_rebound": true,
+      "numeric_identifiable_jump": true,
+      "adjacent_root_discontinuity_flag": false,
+      "adjacent_vertex_discontinuity_flag": false,
+      "skin_deformation_flag": false,
+      "visual_naturalness_requires_separate_review": true
+    },
+    "ground_penetration_note": "Recorded descriptively; light penetration alone is not a veto."
+  },
+  "c_smooth": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/c_smooth/Sheep-c_smooth-rep_0-0.glb",
+    "glb_sha256": "a85a8b3051de84901272487d95986bd8c446b98421405e34c65384382f71193e",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "root_peak_z_blender": 0.3969351649284363,
+    "root_peak_frame": 28,
+    "root_peak_above_endpoint_mean": 0.39410245418548584,
+    "root_height_range_descriptive_only": 0.39410245418548584,
+    "root_z_all_frames": [
+      0.0028327452018857002,
+      0.004304884001612663,
+      0.008577677421271801,
+      0.015435692854225636,
+      0.024663491174578667,
+      0.03604563698172569,
+      0.04936670511960983,
+      0.0644112378358841,
+      0.08096383512020111,
+      0.09880903363227844,
+      0.11773140728473663,
+      0.13751551508903503,
+      0.1579459309577942,
+      0.17880722880363464,
+      0.19988395273685455,
+      0.22096066176891327,
+      0.24182195961475372,
+      0.2622523605823517,
+      0.2820364832878113,
+      0.3009588420391083,
+      0.3188040554523468,
+      0.3353566527366638,
+      0.3504011929035187,
+      0.3637222647666931,
+      0.3751044273376465,
+      0.38433220982551575,
+      0.39119023084640503,
+      0.3954630196094513,
+      0.3969351649284363,
+      0.3957313299179077,
+      0.3922256827354431,
+      0.38657692074775696,
+      0.3789438307285309,
+      0.36948516964912415,
+      0.3583596348762512,
+      0.34572601318359375,
+      0.331743061542511,
+      0.3165695071220398,
+      0.30036407709121704,
+      0.28328555822372437,
+      0.26549267768859863,
+      0.24714422225952148,
+      0.228398859500885,
+      0.20941537618637085,
+      0.19035249948501587,
+      0.17136900126934052,
+      0.15262363851070404,
+      0.1342751383781433,
+      0.11648226529359818,
+      0.0994037315249443,
+      0.08319831639528275,
+      0.06802475452423096,
+      0.05404181405901909,
+      0.04140820354223251,
+      0.03028269112110138,
+      0.020824018865823746,
+      0.013190941885113716,
+      0.007542196661233902,
+      0.004036535043269396,
+      0.0028327046893537045
+    ],
+    "max_adjacent_root_displacement": 0.021213678040807274,
+    "max_adjacent_root_displacement_to_frame": 14,
+    "max_adjacent_root_height_change": 0.02107672393321991,
+    "max_adjacent_root_height_change_to_frame": 14,
+    "max_adjacent_vertex_displacement": 0.03228030766529946,
+    "max_adjacent_vertex_displacement_to_frame": 14,
+    "takeoff_root_step": {
+      "value": 0.019912662759757706,
+      "to_frame": 11
+    },
+    "takeoff_vertex_step": {
+      "value": 0.03047250023956021,
+      "to_frame": 11
+    },
+    "landing_root_step": {
+      "value": 0.016362463728423118,
+      "to_frame": 50
+    },
+    "landing_vertex_step": {
+      "value": 0.025289201042630015,
+      "to_frame": 50
+    },
+    "all_four_skin_airborne_intervals": [
+      [
+        8,
+        51
+      ]
+    ],
+    "main_valid_airborne_interval": [
+      8,
+      51
+    ],
+    "main_airborne_frames": 44,
+    "main_airborne_seconds": 1.4666666666666666,
+    "initial_frame_airborne": false,
+    "post_main_airborne_rebound_intervals": [],
+    "last3_foot_min_z": [
+      [
+        0.0039135729894042015,
+        0.003926584031432867,
+        0.004478242248296738,
+        0.004701163154095411
+      ],
+      [
+        0.0009977995650842786,
+        0.001001502969302237,
+        0.0011448028963059187,
+        0.0012020508293062449
+      ],
+      [
+        1.708259844690474e-08,
+        -2.1900767421811906e-07,
+        3.554424381491117e-07,
+        3.456634658505209e-07
+      ]
+    ],
+    "last3_foot_mean_z": [
+      [
+        0.029476134106516838,
+        0.030274799093604088,
+        0.024866055697202682,
+        0.025315292179584503
+      ],
+      [
+        0.026271633803844452,
+        0.027105586603283882,
+        0.021473532542586327,
+        0.021813800558447838
+      ],
+      [
+        0.02517460472881794,
+        0.026019984856247902,
+        0.02030876651406288,
+        0.020611338317394257
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      0.0039135729894042015,
+      0.0009977995650842786,
+      -2.1900767421811906e-07
+    ],
+    "last5_root_z": [
+      0.020824018865823746,
+      0.013190941885113716,
+      0.007542196661233902,
+      0.004036535043269396,
+      0.0028327046893537045
+    ],
+    "last5_max_adjacent_root_height_change": 0.00763307698071003,
+    "terminal_root_height_abs_difference": 4.0512531995773315e-08,
+    "last3_all_feet_within_landing_threshold": true,
+    "max_ground_penetration": 2.1900767421811906e-07,
+    "max_ground_penetration_frame": 59,
+    "worst_frame_p99_edge_stretch": 1.2922812034384559,
+    "worst_frame_p99_edge_stretch_frame": 28,
+    "max_edge_stretch": 1.5454652182135735,
+    "max_edge_stretch_frame": 28,
+    "criteria": {
+      "valid_flight_at_least_6_frames": true,
+      "interior_root_peak_at_least_005H": true,
+      "last3_landing": true,
+      "terminal_root_close": true,
+      "no_post_main_airborne_rebound": true,
+      "numeric_identifiable_jump": true,
+      "adjacent_root_discontinuity_flag": false,
+      "adjacent_vertex_discontinuity_flag": false,
+      "skin_deformation_flag": false,
+      "visual_naturalness_requires_separate_review": true
+    },
+    "ground_penetration_note": "Recorded descriptively; light penetration alone is not a veto."
+  },
+  "d_slerp": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_slerp/Sheep-d_slerp-rep_0-0.glb",
+    "glb_sha256": "4a7d2ca7c2c7661272550ac590c7f687cf5d61593d1e63601c12be11f03cce06",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "root_peak_z_blender": 0.3969351649284363,
+    "root_peak_frame": 28,
+    "root_peak_above_endpoint_mean": 0.39410245418548584,
+    "root_height_range_descriptive_only": 0.39410245418548584,
+    "root_z_all_frames": [
+      0.0028327452018857002,
+      0.0036081168800592422,
+      0.004383488092571497,
+      0.005158859770745039,
+      0.005934231448918581,
+      0.006709603127092123,
+      0.007484974805265665,
+      0.008260345086455345,
+      0.009035716764628887,
+      0.00981108844280243,
+      0.010586460120975971,
+      0.011361831799149513,
+      0.01213720440864563,
+      0.012912576086819172,
+      0.013687947764992714,
+      0.014463319443166256,
+      0.015238691121339798,
+      0.016014060005545616,
+      0.016789430752396584,
+      0.0175648033618927,
+      0.05971707031130791,
+      0.10186932981014252,
+      0.14402158558368683,
+      0.18617385625839233,
+      0.22832611203193665,
+      0.27047833800315857,
+      0.31263062357902527,
+      0.3547828793525696,
+      0.3969351649284363,
+      0.3624469041824341,
+      0.32795870304107666,
+      0.29347047209739685,
+      0.25898224115371704,
+      0.2244940847158432,
+      0.1900058388710022,
+      0.15551762282848358,
+      0.12102941423654556,
+      0.08654118329286575,
+      0.05205298215150833,
+      0.017564762383699417,
+      0.016828158870339394,
+      0.01609155535697937,
+      0.01535495463758707,
+      0.014618352055549622,
+      0.013881748542189598,
+      0.013145145028829575,
+      0.012408542446792126,
+      0.011671938933432102,
+      0.010935335420072079,
+      0.01019873283803463,
+      0.009462129324674606,
+      0.008725526742637157,
+      0.007988923229277134,
+      0.007252322975546122,
+      0.006515719927847385,
+      0.005779116414487362,
+      0.005042513366788626,
+      0.0043059103190898895,
+      0.0035693077370524406,
+      0.0028327046893537045
+    ],
+    "max_adjacent_root_displacement": 0.04244779476718927,
+    "max_adjacent_root_displacement_to_frame": 28,
+    "max_adjacent_root_height_change": 0.0421522855758667,
+    "max_adjacent_root_height_change_to_frame": 26,
+    "max_adjacent_vertex_displacement": 0.04381572567473846,
+    "max_adjacent_vertex_displacement_to_frame": 28,
+    "takeoff_root_step": {
+      "value": 0.042447780408575324,
+      "to_frame": 23
+    },
+    "takeoff_vertex_step": {
+      "value": 0.043731748773728554,
+      "to_frame": 23
+    },
+    "landing_root_step": {
+      "value": 0.03484878801251059,
+      "to_frame": 37
+    },
+    "landing_vertex_step": {
+      "value": 0.03829555202909214,
+      "to_frame": 39
+    },
+    "all_four_skin_airborne_intervals": [
+      [
+        20,
+        38
+      ]
+    ],
+    "main_valid_airborne_interval": [
+      20,
+      38
+    ],
+    "main_airborne_frames": 19,
+    "main_airborne_seconds": 0.6333333333333333,
+    "initial_frame_airborne": false,
+    "post_main_airborne_rebound_intervals": [],
+    "last3_foot_min_z": [
+      [
+        -0.008017580024898052,
+        -0.007341722957789898,
+        0.006372473668307066,
+        0.004227137193083763
+      ],
+      [
+        -0.004749664105474949,
+        -0.004177553113549948,
+        0.003169653005897999,
+        0.002097252057865262
+      ],
+      [
+        1.708259844690474e-08,
+        -2.1900767421811906e-07,
+        3.554424381491117e-07,
+        3.456634658505209e-07
+      ]
+    ],
+    "last3_foot_mean_z": [
+      [
+        0.02350735478103161,
+        0.02356026880443096,
+        0.026981443166732788,
+        0.025797691196203232
+      ],
+      [
+        0.023641766980290413,
+        0.024305066093802452,
+        0.023628460243344307,
+        0.023188738152384758
+      ],
+      [
+        0.02517460472881794,
+        0.026019984856247902,
+        0.02030876651406288,
+        0.020611338317394257
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      -0.008017580024898052,
+      -0.004749664105474949,
+      -2.1900767421811906e-07
+    ],
+    "last5_root_z": [
+      0.005779116414487362,
+      0.005042513366788626,
+      0.0043059103190898895,
+      0.0035693077370524406,
+      0.0028327046893537045
+    ],
+    "last5_max_adjacent_root_height_change": 0.0007366030476987362,
+    "terminal_root_height_abs_difference": 4.0512531995773315e-08,
+    "last3_all_feet_within_landing_threshold": true,
+    "max_ground_penetration": 0.01070272084325552,
+    "max_ground_penetration_frame": 54,
+    "worst_frame_p99_edge_stretch": 1.4186679099106605,
+    "worst_frame_p99_edge_stretch_frame": 19,
+    "max_edge_stretch": 1.7083858735345803,
+    "max_edge_stretch_frame": 39,
+    "criteria": {
+      "valid_flight_at_least_6_frames": true,
+      "interior_root_peak_at_least_005H": true,
+      "last3_landing": true,
+      "terminal_root_close": true,
+      "no_post_main_airborne_rebound": true,
+      "numeric_identifiable_jump": true,
+      "adjacent_root_discontinuity_flag": false,
+      "adjacent_vertex_discontinuity_flag": false,
+      "skin_deformation_flag": false,
+      "visual_naturalness_requires_separate_review": true
+    },
+    "ground_penetration_note": "Recorded descriptively; light penetration alone is not a veto."
+  },
+  "d_smooth": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_smooth/Sheep-d_smooth-rep_0-0.glb",
+    "glb_sha256": "f660c50560ae52c9bca83b9269ca09cf6918ddcef6279c7b8d235b7764a8b637",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "root_peak_z_blender": 0.3969351649284363,
+    "root_peak_frame": 28,
+    "root_peak_above_endpoint_mean": 0.39410245418548584,
+    "root_height_range_descriptive_only": 0.39410245418548584,
+    "root_z_all_frames": [
+      0.0028327452018857002,
+      0.0029508767183870077,
+      0.003288088133558631,
+      0.003818605560809374,
+      0.004516654182225466,
+      0.005356461275368929,
+      0.006312252022325993,
+      0.007358252070844173,
+      0.0084686866030097,
+      0.00961778312921524,
+      0.010779766365885735,
+      0.011928862892091274,
+      0.013039298355579376,
+      0.014085298404097557,
+      0.015041089616715908,
+      0.015880893915891647,
+      0.01657894253730774,
+      0.0171094611287117,
+      0.017446672543883324,
+      0.0175648033618927,
+      0.03057476319372654,
+      0.06544144451618195,
+      0.11592008918523788,
+      0.17576588690280914,
+      0.23873408138751984,
+      0.2985798716545105,
+      0.34905850887298584,
+      0.383925199508667,
+      0.3969351649284363,
+      0.38809934258461,
+      0.36387205123901367,
+      0.32767367362976074,
+      0.28292447328567505,
+      0.23304487764835358,
+      0.18145504593849182,
+      0.13157539069652557,
+      0.08682621270418167,
+      0.050627849996089935,
+      0.02640058845281601,
+      0.017564762383699417,
+      0.017457954585552216,
+      0.017152264714241028,
+      0.01666978932917118,
+      0.0160326287150383,
+      0.015262879431247711,
+      0.014382638968527317,
+      0.013414005748927593,
+      0.012379078194499016,
+      0.01129995472729206,
+      0.01019873283803463,
+      0.009097510948777199,
+      0.008018387481570244,
+      0.00698346272110939,
+      0.0060148295015096664,
+      0.005134589038789272,
+      0.004364838358014822,
+      0.003727677511051297,
+      0.0032452023588120937,
+      0.0029395122546702623,
+      0.0028327046893537045
+    ],
+    "max_adjacent_root_displacement": 0.0634096357251744,
+    "max_adjacent_root_displacement_to_frame": 24,
+    "max_adjacent_root_height_change": 0.0629681944847107,
+    "max_adjacent_root_height_change_to_frame": 24,
+    "max_adjacent_vertex_displacement": 0.06535708263341496,
+    "max_adjacent_vertex_displacement_to_frame": 24,
+    "takeoff_root_step": {
+      "value": 0.06026534920133968,
+      "to_frame": 23
+    },
+    "takeoff_vertex_step": {
+      "value": 0.06207418773220097,
+      "to_frame": 23
+    },
+    "landing_root_step": {
+      "value": 0.045217008871745616,
+      "to_frame": 36
+    },
+    "landing_vertex_step": {
+      "value": 0.049676757273614106,
+      "to_frame": 36
+    },
+    "all_four_skin_airborne_intervals": [
+      [
+        20,
+        37
+      ]
+    ],
+    "main_valid_airborne_interval": [
+      20,
+      37
+    ],
+    "main_airborne_frames": 18,
+    "main_airborne_seconds": 0.6,
+    "initial_frame_airborne": false,
+    "post_main_airborne_rebound_intervals": [],
+    "last3_foot_min_z": [
+      [
+        -0.002841685200110078,
+        -0.0024639226030558348,
+        0.001770920236594975,
+        0.0011703602503985167
+      ],
+      [
+        -0.0007801461615599692,
+        -0.0006683183019049466,
+        0.00045781972585245967,
+        0.000302455184282735
+      ],
+      [
+        1.708259844690474e-08,
+        -2.1900767421811906e-07,
+        3.554424381491117e-07,
+        3.456634658505209e-07
+      ]
+    ],
+    "last3_foot_mean_z": [
+      [
+        0.024144085124135017,
+        0.024940280243754387,
+        0.022163568064570427,
+        0.02205059863626957
+      ],
+      [
+        0.024865683168172836,
+        0.025711413472890854,
+        0.02078801952302456,
+        0.02098316326737404
+      ],
+      [
+        0.02517460472881794,
+        0.026019984856247902,
+        0.02030876651406288,
+        0.020611338317394257
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      -0.002841685200110078,
+      -0.0007801461615599692,
+      -2.1900767421811906e-07
+    ],
+    "last5_root_z": [
+      0.004364838358014822,
+      0.003727677511051297,
+      0.0032452023588120937,
+      0.0029395122546702623,
+      0.0028327046893537045
+    ],
+    "last5_max_adjacent_root_height_change": 0.0006371608469635248,
+    "terminal_root_height_abs_difference": 4.0512531995773315e-08,
+    "last3_all_feet_within_landing_threshold": true,
+    "max_ground_penetration": 0.01074965950101614,
+    "max_ground_penetration_frame": 53,
+    "worst_frame_p99_edge_stretch": 1.4186679099106605,
+    "worst_frame_p99_edge_stretch_frame": 19,
+    "max_edge_stretch": 1.7083858735345803,
+    "max_edge_stretch_frame": 39,
+    "criteria": {
+      "valid_flight_at_least_6_frames": true,
+      "interior_root_peak_at_least_005H": true,
+      "last3_landing": true,
+      "terminal_root_close": true,
+      "no_post_main_airborne_rebound": true,
+      "numeric_identifiable_jump": true,
+      "adjacent_root_discontinuity_flag": false,
+      "adjacent_vertex_discontinuity_flag": false,
+      "skin_deformation_flag": false,
+      "visual_naturalness_requires_separate_review": true
+    },
+    "ground_penetration_note": "Recorded descriptively; light penetration alone is not a veto."
+  },
+  "a_42": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/a_42/Sheep-a_42-rep_0-0.glb",
+    "glb_sha256": "91e0a3b9f36b8ea0607f47f61b0e55608053767b64f530e2915428a2b204e325",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "root_peak_z_blender": 0.015637768432497978,
+    "root_peak_frame": 58,
+    "root_peak_above_endpoint_mean": 0.012805018573999405,
+    "root_height_range_descriptive_only": 0.06632334738969803,
+    "root_z_all_frames": [
+      0.002832769649103284,
+      -0.028527194634079933,
+      -0.031133407726883888,
+      -0.035478223115205765,
+      -0.03641032055020332,
+      -0.04006313532590866,
+      -0.03942405432462692,
+      -0.04174482077360153,
+      -0.04168020933866501,
+      -0.04127364605665207,
+      -0.0426674410700798,
+      -0.043005459010601044,
+      -0.0443606898188591,
+      -0.04352455586194992,
+      -0.04583429545164108,
+      -0.045316748321056366,
+      -0.048050519078969955,
+      -0.04761522635817528,
+      -0.04955654963850975,
+      -0.04895495995879173,
+      -0.0506855808198452,
+      -0.05053245648741722,
+      -0.05065327510237694,
+      -0.04996263608336449,
+      -0.049574609845876694,
+      -0.04931241273880005,
+      -0.04837912321090698,
+      -0.04735368490219116,
+      -0.04642743617296219,
+      -0.046866364777088165,
+      -0.04587400704622269,
+      -0.04543156549334526,
+      -0.04619784280657768,
+      -0.04548145458102226,
+      -0.04446448013186455,
+      -0.04432864114642143,
+      -0.04395277425646782,
+      -0.04366452991962433,
+      -0.04269303381443024,
+      -0.04277069866657257,
+      -0.042456164956092834,
+      -0.03924335539340973,
+      -0.03685905039310455,
+      -0.03454514220356941,
+      -0.03282614424824715,
+      -0.030737364664673805,
+      -0.026522541418671608,
+      -0.023045683279633522,
+      -0.019985463470220566,
+      -0.01679423078894615,
+      -0.01428505964577198,
+      -0.011066289618611336,
+      -0.005156729836016893,
+      -0.0016811250243335962,
+      0.0020957214292138815,
+      0.006118974182754755,
+      0.009252745658159256,
+      0.012997705489397049,
+      0.015637768432497978,
+      0.002832729136571288
+    ],
+    "max_adjacent_root_displacement": 0.03135996428318581,
+    "max_adjacent_root_displacement_to_frame": 1,
+    "max_adjacent_root_height_change": 0.03135996428318322,
+    "max_adjacent_root_height_change_to_frame": 1,
+    "max_adjacent_vertex_displacement": 0.15852036318807686,
+    "max_adjacent_vertex_displacement_to_frame": 1,
+    "takeoff_root_step": {
+      "value": 0.003921545076921889,
+      "to_frame": 5
+    },
+    "takeoff_vertex_step": {
+      "value": 0.044623028755919614,
+      "to_frame": 4
+    },
+    "landing_root_step": {
+      "value": 0.0027361046939949492,
+      "to_frame": 7
+    },
+    "landing_vertex_step": {
+      "value": 0.02930729316941991,
+      "to_frame": 6
+    },
+    "all_four_skin_airborne_intervals": [
+      [
+        5,
+        7
+      ]
+    ],
+    "main_valid_airborne_interval": [
+      5,
+      7
+    ],
+    "main_airborne_frames": 3,
+    "main_airborne_seconds": 0.1,
+    "initial_frame_airborne": false,
+    "post_main_airborne_rebound_intervals": [],
+    "last3_foot_min_z": [
+      [
+        0.024434980005025864,
+        0.014649896882474422,
+        0.00644533010199666,
+        0.0018915444379672408
+      ],
+      [
+        0.01060373242944479,
+        0.003575533162802458,
+        0.008925262838602066,
+        0.005354549270123243
+      ],
+      [
+        7.668724322229536e-08,
+        -1.5963587429723702e-07,
+        4.150470829245023e-07,
+        4.052681106259115e-07
+      ]
+    ],
+    "last3_foot_mean_z": [
+      [
+        0.07490154355764389,
+        0.06517631560564041,
+        0.028932446613907814,
+        0.024360312148928642
+      ],
+      [
+        0.056037284433841705,
+        0.04797883704304695,
+        0.03149941936135292,
+        0.027846138924360275
+      ],
+      [
+        0.025174664333462715,
+        0.026020044460892677,
+        0.020308826118707657,
+        0.020611397922039032
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      0.0018915444379672408,
+      0.003575533162802458,
+      -1.5963587429723702e-07
+    ],
+    "last5_root_z": [
+      0.006118974182754755,
+      0.009252745658159256,
+      0.012997705489397049,
+      0.015637768432497978,
+      0.002832729136571288
+    ],
+    "last5_max_adjacent_root_height_change": 0.01280503929592669,
+    "terminal_root_height_abs_difference": 4.0512531995773315e-08,
+    "last3_all_feet_within_landing_threshold": true,
+    "max_ground_penetration": 0.02783050946891308,
+    "max_ground_penetration_frame": 40,
+    "worst_frame_p99_edge_stretch": 1.470897891662565,
+    "worst_frame_p99_edge_stretch_frame": 7,
+    "max_edge_stretch": 1.7021741690146326,
+    "max_edge_stretch_frame": 5,
+    "criteria": {
+      "valid_flight_at_least_6_frames": false,
+      "interior_root_peak_at_least_005H": false,
+      "last3_landing": true,
+      "terminal_root_close": true,
+      "no_post_main_airborne_rebound": true,
+      "numeric_identifiable_jump": false,
+      "adjacent_root_discontinuity_flag": false,
+      "adjacent_vertex_discontinuity_flag": false,
+      "skin_deformation_flag": false,
+      "visual_naturalness_requires_separate_review": true
+    },
+    "ground_penetration_note": "Recorded descriptively; light penetration alone is not a veto."
+  },
+  "a_43": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/a_43/Sheep-a_43-rep_0-0.glb",
+    "glb_sha256": "975c332991cfe442303a9c5112055b4f6cb6dec842c3ae8c93a83b0ed9d9f5d2",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "root_peak_z_blender": 0.9511488080024719,
+    "root_peak_frame": 58,
+    "root_peak_above_endpoint_mean": 0.9483160376548767,
+    "root_height_range_descriptive_only": 1.0439146757125854,
+    "root_z_all_frames": [
+      0.002832769649103284,
+      0.002715765731409192,
+      0.0010810502571985126,
+      -0.0037445989437401295,
+      -0.010293892584741116,
+      -0.01745401695370674,
+      -0.021152839064598083,
+      -0.02624092809855938,
+      -0.03276215121150017,
+      -0.038810111582279205,
+      -0.04549631476402283,
+      -0.05611952766776085,
+      -0.06436683982610703,
+      -0.06867172569036484,
+      -0.07810493558645248,
+      -0.08452607691287994,
+      -0.09276588261127472,
+      -0.07853150367736816,
+      -0.061696071177721024,
+      -0.04368944838643074,
+      -0.02839418686926365,
+      -0.017718160524964333,
+      -0.008431044407188892,
+      0.0006633104640059173,
+      0.007813540287315845,
+      0.009875264950096607,
+      0.01568474806845188,
+      0.01788564957678318,
+      0.019573714584112167,
+      0.0216766856610775,
+      0.020423676818609238,
+      0.019925083965063095,
+      0.01923009380698204,
+      0.018432285636663437,
+      0.019872156903147697,
+      0.01796194724738598,
+      0.011957797221839428,
+      0.007560347206890583,
+      0.003001964185386896,
+      -9.509147639619187e-05,
+      -0.006248196586966515,
+      -0.01559879258275032,
+      -0.024547411128878593,
+      -0.035021912306547165,
+      -0.04290814325213432,
+      -0.046514399349689484,
+      -0.05324232578277588,
+      -0.05484485626220703,
+      -0.05232173204421997,
+      -0.015801260247826576,
+      0.0968727096915245,
+      0.2428601235151291,
+      0.3893311023712158,
+      0.5117130875587463,
+      0.6353517770767212,
+      0.7596046924591064,
+      0.8338974118232727,
+      0.9191470742225647,
+      0.9511488080024719,
+      0.002832729136571288
+    ],
+    "max_adjacent_root_displacement": 0.9485985322852005,
+    "max_adjacent_root_displacement_to_frame": 59,
+    "max_adjacent_root_height_change": 0.9483160788659006,
+    "max_adjacent_root_height_change_to_frame": 59,
+    "max_adjacent_vertex_displacement": 1.251280840299714,
+    "max_adjacent_vertex_displacement_to_frame": 59,
+    "takeoff_root_step": {
+      "value": 0.1477857784073369,
+      "to_frame": 52
+    },
+    "takeoff_vertex_step": {
+      "value": 0.2011097492233728,
+      "to_frame": 52
+    },
+    "landing_root_step": {
+      "value": 0.9485985322852005,
+      "to_frame": 59
+    },
+    "landing_vertex_step": {
+      "value": 1.251280840299714,
+      "to_frame": 59
+    },
+    "all_four_skin_airborne_intervals": [
+      [
+        50,
+        58
+      ]
+    ],
+    "main_valid_airborne_interval": [
+      50,
+      58
+    ],
+    "main_airborne_frames": 9,
+    "main_airborne_seconds": 0.3,
+    "initial_frame_airborne": false,
+    "post_main_airborne_rebound_intervals": [],
+    "last3_foot_min_z": [
+      [
+        1.1871263980865479,
+        1.086496114730835,
+        0.8142527937889099,
+        0.7714424729347229
+      ],
+      [
+        1.143828272819519,
+        1.1013206243515015,
+        0.8592264652252197,
+        0.8172083497047424
+      ],
+      [
+        7.668724322229536e-08,
+        -1.5963587429723702e-07,
+        4.150470829245023e-07,
+        4.052681106259115e-07
+      ]
+    ],
+    "last3_foot_mean_z": [
+      [
+        1.2529106140136719,
+        1.1519263982772827,
+        0.8390799164772034,
+        0.7925503253936768
+      ],
+      [
+        1.207237720489502,
+        1.163851261138916,
+        0.8807643055915833,
+        0.8415137529373169
+      ],
+      [
+        0.025174664333462715,
+        0.026020044460892677,
+        0.020308826118707657,
+        0.020611397922039032
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      0.7714424729347229,
+      0.8172083497047424,
+      -1.5963587429723702e-07
+    ],
+    "last5_root_z": [
+      0.7596046924591064,
+      0.8338974118232727,
+      0.9191470742225647,
+      0.9511488080024719,
+      0.002832729136571288
+    ],
+    "last5_max_adjacent_root_height_change": 0.9483160788659006,
+    "terminal_root_height_abs_difference": 4.0512531995773315e-08,
+    "last3_all_feet_within_landing_threshold": false,
+    "max_ground_penetration": 0.030297037214040756,
+    "max_ground_penetration_frame": 48,
+    "worst_frame_p99_edge_stretch": 1.433447610965931,
+    "worst_frame_p99_edge_stretch_frame": 16,
+    "max_edge_stretch": 1.7225800033350793,
+    "max_edge_stretch_frame": 10,
+    "criteria": {
+      "valid_flight_at_least_6_frames": true,
+      "interior_root_peak_at_least_005H": false,
+      "last3_landing": false,
+      "terminal_root_close": true,
+      "no_post_main_airborne_rebound": true,
+      "numeric_identifiable_jump": false,
+      "adjacent_root_discontinuity_flag": true,
+      "adjacent_vertex_discontinuity_flag": true,
+      "skin_deformation_flag": false,
+      "visual_naturalness_requires_separate_review": true
+    },
+    "ground_penetration_note": "Recorded descriptively; light penetration alone is not a veto."
+  },
+  "b_42": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/b_42/Sheep-b_42-rep_0-0.glb",
+    "glb_sha256": "540f97cd8ef19fdc560f2479592644ae36f45b6223e1efb1347b8b5a0264e0a2",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "root_peak_z_blender": 0.3969351649284363,
+    "root_peak_frame": 28,
+    "root_peak_above_endpoint_mean": 0.39410242438316345,
+    "root_height_range_descriptive_only": 0.4323740005493164,
+    "root_z_all_frames": [
+      0.002832769649103284,
+      -0.025297338142991066,
+      -0.027296120300889015,
+      -0.031321991235017776,
+      -0.03143911436200142,
+      -0.03493046015501022,
+      -0.033328764140605927,
+      -0.03543882817029953,
+      -0.03452592343091965,
+      -0.03302519768476486,
+      -0.03334730118513107,
+      -0.03239315003156662,
+      -0.03232716768980026,
+      -0.030270814895629883,
+      -0.03172533959150314,
+      -0.029638711363077164,
+      -0.03088844195008278,
+      -0.028518324717879295,
+      -0.028955763205885887,
+      -0.026692336425185204,
+      -0.027274077758193016,
+      -0.024485712870955467,
+      -0.02137095481157303,
+      -0.016996867954730988,
+      -0.01250536274164915,
+      -0.010078918188810349,
+      -0.007820081897079945,
+      -0.006116165313869715,
+      0.3969351649284363,
+      -0.007194056641310453,
+      -0.008137418888509274,
+      -0.009248091839253902,
+      -0.014268951490521431,
+      -0.01758749596774578,
+      -0.019431842491030693,
+      -0.021771088242530823,
+      -0.02346302568912506,
+      -0.025227148085832596,
+      -0.026149529963731766,
+      -0.0284589733928442,
+      -0.029722293838858604,
+      -0.027263006195425987,
+      -0.02564629167318344,
+      -0.024421297013759613,
+      -0.024173341691493988,
+      -0.02353140152990818,
+      -0.02017846144735813,
+      -0.017333412542939186,
+      -0.015146760269999504,
+      -0.012483506463468075,
+      -0.010750086978077888,
+      -0.008696349337697029,
+      -0.0029955252539366484,
+      -0.00012127164518460631,
+      0.0034269914031028748,
+      0.007555326912552118,
+      0.010643143206834793,
+      0.014366764575242996,
+      0.016655636951327324,
+      0.002832729136571288
+    ],
+    "max_adjacent_root_displacement": 0.40412922156977876,
+    "max_adjacent_root_displacement_to_frame": 29,
+    "max_adjacent_root_height_change": 0.40412922156974673,
+    "max_adjacent_root_height_change_to_frame": 29,
+    "max_adjacent_vertex_displacement": 0.4134811102390643,
+    "max_adjacent_vertex_displacement_to_frame": 28,
+    "takeoff_root_step": {
+      "value": 0.0038205803080635357,
+      "to_frame": 5
+    },
+    "takeoff_vertex_step": {
+      "value": 0.04135689796847274,
+      "to_frame": 4
+    },
+    "landing_root_step": {
+      "value": 0.0019712165176228023,
+      "to_frame": 9
+    },
+    "landing_vertex_step": {
+      "value": 0.022468457200761596,
+      "to_frame": 9
+    },
+    "all_four_skin_airborne_intervals": [
+      [
+        5,
+        9
+      ],
+      [
+        28,
+        28
+      ]
+    ],
+    "main_valid_airborne_interval": [
+      5,
+      9
+    ],
+    "main_airborne_frames": 5,
+    "main_airborne_seconds": 0.16666666666666666,
+    "initial_frame_airborne": false,
+    "post_main_airborne_rebound_intervals": [
+      [
+        28,
+        28
+      ]
+    ],
+    "last3_foot_min_z": [
+      [
+        0.024336550384759903,
+        0.015049041248857975,
+        0.008993744850158691,
+        0.003867308609187603
+      ],
+      [
+        0.010917370207607746,
+        0.004130340181291103,
+        0.011229555122554302,
+        0.007004438433796167
+      ],
+      [
+        7.668724322229536e-08,
+        -1.596358458755276e-07,
+        4.150470829245023e-07,
+        4.0526813904762093e-07
+      ]
+    ],
+    "last3_foot_mean_z": [
+      [
+        0.07438614219427109,
+        0.06488099694252014,
+        0.031148092821240425,
+        0.026166705414652824
+      ],
+      [
+        0.055938780307769775,
+        0.04787155240774155,
+        0.03353838622570038,
+        0.029338035732507706
+      ],
+      [
+        0.025174664333462715,
+        0.026020044460892677,
+        0.020308826118707657,
+        0.020611397922039032
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      0.003867308609187603,
+      0.004130340181291103,
+      -1.596358458755276e-07
+    ],
+    "last5_root_z": [
+      0.007555326912552118,
+      0.010643143206834793,
+      0.014366764575242996,
+      0.016655636951327324,
+      0.002832729136571288
+    ],
+    "last5_max_adjacent_root_height_change": 0.013822907814756036,
+    "terminal_root_height_abs_difference": 4.0512531995773315e-08,
+    "last3_all_feet_within_landing_threshold": true,
+    "max_ground_penetration": 0.02120460756123066,
+    "max_ground_penetration_frame": 1,
+    "worst_frame_p99_edge_stretch": 1.4715816750146478,
+    "worst_frame_p99_edge_stretch_frame": 6,
+    "max_edge_stretch": 1.7027517318703995,
+    "max_edge_stretch_frame": 5,
+    "criteria": {
+      "valid_flight_at_least_6_frames": false,
+      "interior_root_peak_at_least_005H": true,
+      "last3_landing": true,
+      "terminal_root_close": true,
+      "no_post_main_airborne_rebound": false,
+      "numeric_identifiable_jump": false,
+      "adjacent_root_discontinuity_flag": true,
+      "adjacent_vertex_discontinuity_flag": true,
+      "skin_deformation_flag": false,
+      "visual_naturalness_requires_separate_review": true
+    },
+    "ground_penetration_note": "Recorded descriptively; light penetration alone is not a veto."
+  },
+  "b_43": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/b_43/Sheep-b_43-rep_0-0.glb",
+    "glb_sha256": "6fab5c8a7e4f98aaf486b96d11d7140682a84b4d50c241175dd3a797f3b54e92",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "root_peak_z_blender": 0.9384476542472839,
+    "root_peak_frame": 58,
+    "root_peak_above_endpoint_mean": 0.9356148838996887,
+    "root_height_range_descriptive_only": 1.0031781196594238,
+    "root_z_all_frames": [
+      0.002832769649103284,
+      0.005129812750965357,
+      0.004427074454724789,
+      1.2995359611522872e-05,
+      -0.0058815437369048595,
+      -0.012485736981034279,
+      -0.014986923895776272,
+      -0.019070971757173538,
+      -0.024332985281944275,
+      -0.02871672622859478,
+      -0.03336678072810173,
+      -0.04273812100291252,
+      -0.04938141256570816,
+      -0.05157444626092911,
+      -0.058376461267471313,
+      -0.06195363402366638,
+      -0.06473042815923691,
+      -0.04894402250647545,
+      -0.03332480415701866,
+      -0.01667574606835842,
+      -0.0030713463202118874,
+      0.005894264206290245,
+      0.015630383044481277,
+      0.026646871119737625,
+      0.03491927683353424,
+      0.03606767952442169,
+      0.04253871738910675,
+      0.04390330612659454,
+      0.39693519473075867,
+      0.04376114904880524,
+      0.040299370884895325,
+      0.03737844526767731,
+      0.033575791865587234,
+      0.029541395604610443,
+      0.029599690809845924,
+      0.025886500254273415,
+      0.017636144533753395,
+      0.011671451851725578,
+      0.006255120970308781,
+      0.003137381747364998,
+      -0.003258432960137725,
+      -0.012820564210414886,
+      -0.021402975544333458,
+      -0.03176005184650421,
+      -0.039551034569740295,
+      -0.043171122670173645,
+      -0.04968763887882233,
+      -0.05327393114566803,
+      -0.052163492888212204,
+      -0.01814068853855133,
+      0.09331460297107697,
+      0.23766851425170898,
+      0.3813304901123047,
+      0.5006815195083618,
+      0.6212568283081055,
+      0.7429429888725281,
+      0.816582202911377,
+      0.9032123684883118,
+      0.9384476542472839,
+      0.002832729136571288
+    ],
+    "max_adjacent_root_displacement": 0.9358637104262985,
+    "max_adjacent_root_displacement_to_frame": 59,
+    "max_adjacent_root_height_change": 0.9356149251107126,
+    "max_adjacent_root_height_change_to_frame": 59,
+    "max_adjacent_vertex_displacement": 1.247441974559402,
+    "max_adjacent_vertex_displacement_to_frame": 59,
+    "takeoff_root_step": {
+      "value": 0.14530612412548366,
+      "to_frame": 51
+    },
+    "takeoff_vertex_step": {
+      "value": 0.20341252368277227,
+      "to_frame": 52
+    },
+    "landing_root_step": {
+      "value": 0.9358637104262985,
+      "to_frame": 59
+    },
+    "landing_vertex_step": {
+      "value": 1.247441974559402,
+      "to_frame": 59
+    },
+    "all_four_skin_airborne_intervals": [
+      [
+        28,
+        28
+      ],
+      [
+        50,
+        58
+      ]
+    ],
+    "main_valid_airborne_interval": [
+      50,
+      58
+    ],
+    "main_airborne_frames": 9,
+    "main_airborne_seconds": 0.3,
+    "initial_frame_airborne": false,
+    "post_main_airborne_rebound_intervals": [],
+    "last3_foot_min_z": [
+      [
+        1.1704274415969849,
+        1.0687153339385986,
+        0.7870915532112122,
+        0.7425903677940369
+      ],
+      [
+        1.132914423942566,
+        1.0899854898452759,
+        0.8369656801223755,
+        0.7940656542778015
+      ],
+      [
+        7.668724322229536e-08,
+        -1.596358458755276e-07,
+        4.150470829245023e-07,
+        4.0526813904762093e-07
+      ]
+    ],
+    "last3_foot_mean_z": [
+      [
+        1.2361842393875122,
+        1.133974552154541,
+        0.8116322159767151,
+        0.7639251947402954
+      ],
+      [
+        1.1957494020462036,
+        1.1520997285842896,
+        0.8581703305244446,
+        0.8181363344192505
+      ],
+      [
+        0.025174664333462715,
+        0.026020044460892677,
+        0.020308826118707657,
+        0.020611397922039032
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      0.7425903677940369,
+      0.7940656542778015,
+      -1.596358458755276e-07
+    ],
+    "last5_root_z": [
+      0.7429429888725281,
+      0.816582202911377,
+      0.9032123684883118,
+      0.9384476542472839,
+      0.002832729136571288
+    ],
+    "last5_max_adjacent_root_height_change": 0.9356149251107126,
+    "terminal_root_height_abs_difference": 4.0512531995773315e-08,
+    "last3_all_feet_within_landing_threshold": false,
+    "max_ground_penetration": 0.03478359058499336,
+    "max_ground_penetration_frame": 48,
+    "worst_frame_p99_edge_stretch": 1.432223855284339,
+    "worst_frame_p99_edge_stretch_frame": 15,
+    "max_edge_stretch": 1.716212072821631,
+    "max_edge_stretch_frame": 17,
+    "criteria": {
+      "valid_flight_at_least_6_frames": true,
+      "interior_root_peak_at_least_005H": false,
+      "last3_landing": false,
+      "terminal_root_close": true,
+      "no_post_main_airborne_rebound": true,
+      "numeric_identifiable_jump": false,
+      "adjacent_root_discontinuity_flag": true,
+      "adjacent_vertex_discontinuity_flag": true,
+      "skin_deformation_flag": false,
+      "visual_naturalness_requires_separate_review": true
+    },
+    "ground_penetration_note": "Recorded descriptively; light penetration alone is not a veto."
+  },
+  "d_42": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_42/Sheep-d_42-rep_0-0.glb",
+    "glb_sha256": "b5c21320d0a06ea8833170cd8ae20d1291e75f947931a0759d28eb922e3333d4",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "root_peak_z_blender": 0.3969351649284363,
+    "root_peak_frame": 28,
+    "root_peak_above_endpoint_mean": 0.39410242438316345,
+    "root_height_range_descriptive_only": 0.4277645945549011,
+    "root_z_all_frames": [
+      0.002832769649103284,
+      -0.022277707234025,
+      -0.02381020225584507,
+      -0.027465399354696274,
+      -0.027235087007284164,
+      -0.030701275914907455,
+      -0.028791900724172592,
+      -0.030829427763819695,
+      -0.029657064005732536,
+      -0.027970192953944206,
+      -0.028118787333369255,
+      -0.02695840410888195,
+      -0.026442289352416992,
+      -0.023844361305236816,
+      -0.025083307176828384,
+      -0.022691313177347183,
+      -0.0242428220808506,
+      -0.021702712401747704,
+      -0.022437816485762596,
+      0.017564816400408745,
+      -0.021938687190413475,
+      -0.019734149798750877,
+      -0.017181461676955223,
+      -0.013480672612786293,
+      -0.009648988954722881,
+      -0.007748437114059925,
+      -0.005585265811532736,
+      -0.004094554111361504,
+      0.3969351649284363,
+      -0.006093873642385006,
+      -0.007207765709608793,
+      -0.008021368645131588,
+      -0.012732163071632385,
+      -0.015173869207501411,
+      -0.016185356304049492,
+      -0.017950667068362236,
+      -0.01924540102481842,
+      -0.020608026534318924,
+      -0.02097727730870247,
+      0.01756480149924755,
+      -0.02444537542760372,
+      -0.021766087040305138,
+      -0.019957205280661583,
+      -0.01892169564962387,
+      -0.018965326249599457,
+      -0.018586181104183197,
+      -0.015322115272283554,
+      -0.012587395496666431,
+      -0.010810701176524162,
+      -0.008501379750669003,
+      -0.00707748718559742,
+      -0.005325170699506998,
+      0.0003797659883275628,
+      0.003010892542079091,
+      0.006288907956331968,
+      0.010124524123966694,
+      0.012971419841051102,
+      0.01648242585361004,
+      0.01862264983355999,
+      0.002832729136571288
+    ],
+    "max_adjacent_root_displacement": 0.40302903857085187,
+    "max_adjacent_root_displacement_to_frame": 29,
+    "max_adjacent_root_height_change": 0.4030290385708213,
+    "max_adjacent_root_height_change_to_frame": 29,
+    "max_adjacent_vertex_displacement": 0.4126124324275377,
+    "max_adjacent_vertex_displacement_to_frame": 29,
+    "takeoff_root_step": {
+      "value": 0.004084499451482863,
+      "to_frame": 3
+    },
+    "takeoff_vertex_step": {
+      "value": 0.04927783694800957,
+      "to_frame": 4
+    },
+    "landing_root_step": {
+      "value": 0.0028025524657705834,
+      "to_frame": 13
+    },
+    "landing_vertex_step": {
+      "value": 0.023141975962681013,
+      "to_frame": 9
+    },
+    "all_four_skin_airborne_intervals": [
+      [
+        4,
+        10
+      ],
+      [
+        28,
+        28
+      ]
+    ],
+    "main_valid_airborne_interval": [
+      4,
+      10
+    ],
+    "main_airborne_frames": 7,
+    "main_airborne_seconds": 0.23333333333333334,
+    "initial_frame_airborne": false,
+    "post_main_airborne_rebound_intervals": [
+      [
+        28,
+        28
+      ]
+    ],
+    "last3_foot_min_z": [
+      [
+        0.028954902663826942,
+        0.01964857243001461,
+        0.009993253275752068,
+        0.004999363794922829
+      ],
+      [
+        0.013795175589621067,
+        0.006801335606724024,
+        0.012235762551426888,
+        0.008154978044331074
+      ],
+      [
+        7.668724322229536e-08,
+        -1.5963587429723702e-07,
+        4.150470829245023e-07,
+        4.052681106259115e-07
+      ]
+    ],
+    "last3_foot_mean_z": [
+      [
+        0.07954291999340057,
+        0.07044469565153122,
+        0.03234856203198433,
+        0.027488837018609047
+      ],
+      [
+        0.05928327143192291,
+        0.0513153076171875,
+        0.034716978669166565,
+        0.030669210478663445
+      ],
+      [
+        0.025174664333462715,
+        0.026020044460892677,
+        0.020308826118707657,
+        0.020611397922039032
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      0.004999363794922829,
+      0.006801335606724024,
+      -1.5963587429723702e-07
+    ],
+    "last5_root_z": [
+      0.010124524123966694,
+      0.012971419841051102,
+      0.01648242585361004,
+      0.01862264983355999,
+      0.002832729136571288
+    ],
+    "last5_max_adjacent_root_height_change": 0.015789920696988702,
+    "terminal_root_height_abs_difference": 4.0512531995773315e-08,
+    "last3_all_feet_within_landing_threshold": true,
+    "max_ground_penetration": 0.019184881821274757,
+    "max_ground_penetration_frame": 1,
+    "worst_frame_p99_edge_stretch": 1.476646589304431,
+    "worst_frame_p99_edge_stretch_frame": 6,
+    "max_edge_stretch": 1.7083855767190435,
+    "max_edge_stretch_frame": 39,
+    "criteria": {
+      "valid_flight_at_least_6_frames": true,
+      "interior_root_peak_at_least_005H": true,
+      "last3_landing": true,
+      "terminal_root_close": true,
+      "no_post_main_airborne_rebound": false,
+      "numeric_identifiable_jump": false,
+      "adjacent_root_discontinuity_flag": true,
+      "adjacent_vertex_discontinuity_flag": true,
+      "skin_deformation_flag": false,
+      "visual_naturalness_requires_separate_review": true
+    },
+    "ground_penetration_note": "Recorded descriptively; light penetration alone is not a veto."
+  },
+  "d_43": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_43/Sheep-d_43-rep_0-0.glb",
+    "glb_sha256": "4d6276e03d39703325e980fa6472aab0c97acb2fdb5ed52c4f24d12d9aa45ee8",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "root_peak_z_blender": 0.8565341830253601,
+    "root_peak_frame": 58,
+    "root_peak_above_endpoint_mean": 0.8537014126777649,
+    "root_height_range_descriptive_only": 0.8992168307304382,
+    "root_z_all_frames": [
+      0.002832769649103284,
+      0.010109898634254932,
+      0.014510569162666798,
+      0.012636062689125538,
+      0.00891798548400402,
+      0.005346595775336027,
+      0.008175014518201351,
+      0.008336066268384457,
+      0.007082762662321329,
+      0.008215786889195442,
+      0.01001692097634077,
+      0.003438775660470128,
+      0.0017666881904006004,
+      0.008658294565975666,
+      0.00877196155488491,
+      0.01139736920595169,
+      0.009171496145427227,
+      0.017257342115044594,
+      0.01646394468843937,
+      0.017564844340085983,
+      0.022032152861356735,
+      0.019433390349149704,
+      0.024366213008761406,
+      0.033459972590208054,
+      0.03809858486056328,
+      0.033448945730924606,
+      0.04020585119724274,
+      0.039946869015693665,
+      0.39693519473075867,
+      0.036798253655433655,
+      0.03185780346393585,
+      0.02869679592549801,
+      0.025855502113699913,
+      0.02179243229329586,
+      0.025058351457118988,
+      0.021332047879695892,
+      0.010159576311707497,
+      0.0034423144534230232,
+      -0.00036159364390186965,
+      0.01756485551595688,
+      -0.005806297063827515,
+      -0.015929725021123886,
+      -0.022882726043462753,
+      -0.031450290232896805,
+      -0.03732242062687874,
+      -0.037644583731889725,
+      -0.04268266633152962,
+      -0.04021628573536873,
+      -0.021289492025971413,
+      0.039772409945726395,
+      0.1468086540699005,
+      0.27326738834381104,
+      0.3939730226993561,
+      0.49020877480506897,
+      0.5891638398170471,
+      0.6899011135101318,
+      0.7481881976127625,
+      0.8241525292396545,
+      0.8565341830253601,
+      0.002832729136571288
+    ],
+    "max_adjacent_root_displacement": 0.8538960628340643,
+    "max_adjacent_root_displacement_to_frame": 59,
+    "max_adjacent_root_height_change": 0.8537014538887888,
+    "max_adjacent_root_height_change_to_frame": 59,
+    "max_adjacent_vertex_displacement": 1.3187527745462078,
+    "max_adjacent_vertex_displacement_to_frame": 59,
+    "takeoff_root_step": {
+      "value": 0.12740402100477535,
+      "to_frame": 51
+    },
+    "takeoff_vertex_step": {
+      "value": 0.18768138749336216,
+      "to_frame": 51
+    },
+    "landing_root_step": {
+      "value": 0.8538960628340643,
+      "to_frame": 59
+    },
+    "landing_vertex_step": {
+      "value": 1.3187527745462078,
+      "to_frame": 59
+    },
+    "all_four_skin_airborne_intervals": [
+      [
+        28,
+        28
+      ],
+      [
+        50,
+        58
+      ]
+    ],
+    "main_valid_airborne_interval": [
+      50,
+      58
+    ],
+    "main_airborne_frames": 9,
+    "main_airborne_seconds": 0.3,
+    "initial_frame_airborne": false,
+    "post_main_airborne_rebound_intervals": [],
+    "last3_foot_min_z": [
+      [
+        0.9628129601478577,
+        0.9363700747489929,
+        0.7388656139373779,
+        0.6807807087898254
+      ],
+      [
+        0.9608287215232849,
+        0.9611133933067322,
+        0.7784514427185059,
+        0.7292616367340088
+      ],
+      [
+        7.668724322229536e-08,
+        -1.5963587429723702e-07,
+        4.150470829245023e-07,
+        4.052681106259115e-07
+      ]
+    ],
+    "last3_foot_mean_z": [
+      [
+        1.0236718654632568,
+        0.9960680603981018,
+        0.7656779289245605,
+        0.70285564661026
+      ],
+      [
+        1.015429973602295,
+        1.0172154903411865,
+        0.8021630048751831,
+        0.7513437867164612
+      ],
+      [
+        0.025174664333462715,
+        0.026020044460892677,
+        0.020308826118707657,
+        0.020611397922039032
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      0.6807807087898254,
+      0.7292616367340088,
+      -1.5963587429723702e-07
+    ],
+    "last5_root_z": [
+      0.6899011135101318,
+      0.7481881976127625,
+      0.8241525292396545,
+      0.8565341830253601,
+      0.002832729136571288
+    ],
+    "last5_max_adjacent_root_height_change": 0.8537014538887888,
+    "terminal_root_height_abs_difference": 4.0512531995773315e-08,
+    "last3_all_feet_within_landing_threshold": false,
+    "max_ground_penetration": 0.10516800731420517,
+    "max_ground_penetration_frame": 12,
+    "worst_frame_p99_edge_stretch": 1.703904470603607,
+    "worst_frame_p99_edge_stretch_frame": 14,
+    "max_edge_stretch": 1.9146231505060485,
+    "max_edge_stretch_frame": 14,
+    "criteria": {
+      "valid_flight_at_least_6_frames": true,
+      "interior_root_peak_at_least_005H": false,
+      "last3_landing": false,
+      "terminal_root_close": true,
+      "no_post_main_airborne_rebound": true,
+      "numeric_identifiable_jump": false,
+      "adjacent_root_discontinuity_flag": true,
+      "adjacent_vertex_discontinuity_flag": true,
+      "skin_deformation_flag": true,
+      "visual_naturalness_requires_separate_review": true
+    },
+    "ground_penetration_note": "Recorded descriptively; light penetration alone is not a veto."
+  }
+}

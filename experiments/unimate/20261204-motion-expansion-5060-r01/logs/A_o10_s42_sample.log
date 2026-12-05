@@ -1,0 +1,95 @@
+TAG=A_o10_s42 CASE=A SEED=42 OVERLAP=10
+START_UTC=2026-12-04T08:40:49Z
+NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 3447 MiB, 5 %
+[12/04/26 16:41:04] INFO     Using config:                                      
+                             [/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/Uni
+                             Mate/outputs/unimate_uniml3d_f60_v3/config.json]   
+                             (sample.py)                                        
+                    INFO     Using checkpoint:                                  
+                             [/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/Uni
+                             Mate/outputs/unimate_uniml3d_f60_v3/checkpoints/che
+                             ckpoint_step_150000.pt] (sample.py)                
+                    INFO     Set random seed to [42] (sample.py)                
+[12/04/26 16:41:04] INFO     Skipping captions pre-encoding (inference mode).   
+                             (dataset.py)                                       
+                    INFO     Empty train split at inference; sampling will use  
+                             eval map. (dataset.py)                             
+                    INFO     Clip split: 0 train / 0 eval (ratio=0.000, seed=42)
+                             (dataset.py)                                       
+                    INFO     Using prebuilt max_joints=71 | max_depth=20        
+                             (skipping data scan). (dataset.py)                 
+                    INFO     MotionDataset loaded 0 train + 0 eval clips from 0 
+                             object types | max_joints=71 | max_depth=20        
+                             (dataset.py)                                       
+                    INFO     Loading saved dataset stats from                   
+                             /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniM
+                             ate/outputs/unimate_uniml3d_f60_v3/dataset_stats.np
+                             y (dataset.py)                                     
+[12/04/26 16:41:04] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/04/26 16:41:04] INFO     T5 autocast dtype: float32 (t5.py)                 
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights:  11%|█         | 12/111 [00:00<00:01, 84.84it/s]Loading weights:  20%|█▉        | 22/111 [00:00<00:01, 88.49it/s]Loading weights:  29%|██▉       | 32/111 [00:00<00:00, 92.42it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 252.83it/s]
+[12/04/26 16:41:06] INFO     Pre-encoding unitree_go2 joint names: 18 unique /  
+                             18 total (0 cached, 18 to encode, chunk_size=256)  
+                             (dataset.py)                                       
+Encoding unitree_go2 joint names:   0%|          | 0/1 [00:00<?, ?it/s]Encoding unitree_go2 joint names: 100%|██████████| 1/1 [00:01<00:00,  1.74s/it]Encoding unitree_go2 joint names: 100%|██████████| 1/1 [00:01<00:00,  1.75s/it]
+[12/04/26 16:41:08] INFO     Registered 'unitree_go2' from its cond entry (18   
+                             joints, 'general' -> stats 'objaverse').           
+                             (dataset.py)                                       
+[12/04/26 16:41:08] INFO     Prepared 1 test case(s) on 1 asset(s). (sample.py) 
+[12/04/26 16:41:09] INFO     Creating model and diffusion... (sample.py)        
+[12/04/26 16:41:10] INFO     Loading checkpoints from                           
+                             [/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/Uni
+                             Mate/outputs/unimate_uniml3d_f60_v3/checkpoints/che
+                             ckpoint_step_150000.pt]... (sample.py)             
+[12/04/26 16:41:25] INFO     Loading EMA weights into model parameters.         
+                             (sample.py)                                        
+                    INFO     Using cfg_scale=3.0 (sample.py)                    
+                    INFO     Starting motion-expand sampling: 1 case(s) × 1     
+                             rep(s); overlap=10, max_T=60. (sample.py)          
+                    INFO     --- rep #0 --- (sample.py)                         
+[12/04/26 16:41:50] INFO     motion_expansion: segment 1/3 done (T=60).         
+                             (motion_expansion.py)                              
+[12/04/26 16:42:02] INFO     motion_expansion: segment 2/3 done (T=60).         
+                             (motion_expansion.py)                              
+[12/04/26 16:42:12] INFO     motion_expansion: segment 3/3 done (T=60).         
+                             (motion_expansion.py)                              
+                    INFO     motion_expand: chained 3 segments → total T=160.   
+                             (motion_expansion.py)                              
+[12/04/26 16:42:12] INFO     rep#0 case[0] 'unitree_go2-A_go2_trot_x3': 3       
+                             segments → T_total=160 (46.28s). (sample.py)       
+[12/04/26 16:42:12] INFO     Saved motion features at                           
+                             [/mnt/d/Projects/SSH/ican/experiments/unimate/20261
+                             204-motion-expansion-5060-r01/outputs/A_o10_s42/mot
+                             ion_expand/motions/unitree_go2-A_go2_trot_x3-rep_0-
+                             0.npy] (visualization.py)                          
+[12/04/26 16:42:13] INFO     Samples and manifest.json in                       
+                             /mnt/d/Projects/SSH/ican/experiments/unimate/202612
+                             04-motion-expansion-5060-r01/outputs/A_o10_s42/moti
+                             on_expand (sample.py)                              
+	Command being timed: "/home/felix/miniconda3/envs/unimate/bin/python -m unimate.inference.sample --exp_dir /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3 --model_path /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt --output_dir /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/outputs/A_o10_s42 --num_repetitions 1 --batch_size 1 --cfg_scale 3.0 --seed 42 --motion_expand --expand_overlap 10 --test_cases_json /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/cases/A.json --only_save_motion"
+	User time (seconds): 64.71
+	System time (seconds): 12.93
+	Percent of CPU this job got: 90%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:25.90
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3372556
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2687
+	Minor (reclaiming a frame) page faults: 790392
+	Voluntary context switches: 43831
+	Involuntary context switches: 284
+	Swaps: 0
+	File system inputs: 7031344
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+END_UTC=2026-12-04T08:42:16Z
+EXIT=0
+NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 3496 MiB, 10 %

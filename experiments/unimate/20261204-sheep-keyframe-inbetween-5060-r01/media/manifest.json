@@ -1,0 +1,126 @@
+{
+  "method": "Orthographic software rendering of freshly reimported Blender-evaluated skinned vertices",
+  "fps": 30,
+  "keyframes_clip_indices": [
+    0,
+    15,
+    29,
+    44,
+    59
+  ],
+  "canvas_per_panel": [
+    480,
+    370
+  ],
+  "comparison_canvas": [
+    1440,
+    370
+  ],
+  "camera_shared_across_all_panels": true,
+  "camera": {
+    "direction_toward_camera": [
+      0.8774330708611853,
+      -0.38022099737318027,
+      0.2924776902870617
+    ],
+    "right": [
+      0.39760743763430045,
+      0.9175556253099241,
+      -0.0
+    ],
+    "up": [
+      -0.2683645500005472,
+      0.11629130500023714,
+      0.95627234650195
+    ],
+    "pixels_per_world_unit": 163.4144166006466,
+    "projected_center": [
+      -0.15109662103657412,
+      0.7005259795891504
+    ]
+  },
+  "sources": {
+    "jump_reference": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/jump_reference/Sheep-jump_reference-rep_0-0.glb",
+      "glb_sha256": "be3b6c60572e1603f6c15fe974302b215769565c2631da91de484594af176f79",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/geometry/jump_reference.npz",
+      "geometry_sha256": "7470274e4962669148ab4d85b1e5a7709ccceb6fcbdd20c3405701568121809e"
+    },
+    "jump_linear": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/jump_linear/Sheep-jump_linear-rep_0-0.glb",
+      "glb_sha256": "311129bb0c6ff0a21c73d4ca180dd792565aa3bae551f220c3f6dbda72adabb9",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/geometry/jump_linear.npz",
+      "geometry_sha256": "1f237200ed9c80d9d45f9b0db7d00148358acbfc398d230103087abdc87f49de"
+    },
+    "jump_aligned_42": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/jump_aligned_42/Sheep-jump_aligned_42-rep_0-0.glb",
+      "glb_sha256": "91e0a3b9f36b8ea0607f47f61b0e55608053767b64f530e2915428a2b204e325",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/geometry/jump_aligned_42.npz",
+      "geometry_sha256": "48664b98f2a8ce35481a8c41678092830b9aa38767e5523c3469bafd6e313e71"
+    },
+    "bow_reference": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/bow_reference/Sheep-bow_reference-rep_0-0.glb",
+      "glb_sha256": "89cb518deb68895a19641767b16e409ece70c17ca4d36b036c0cc1c361a043c3",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/geometry/bow_reference.npz",
+      "geometry_sha256": "dcaf1329bc5d91219b9d199fec0d246fde52a49bf6353dca9296ff998fcfea3d"
+    },
+    "bow_linear": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/bow_linear/Sheep-bow_linear-rep_0-0.glb",
+      "glb_sha256": "c04cbca5ed10f2a8784dcfa97e7b07727a17fdb1c262689feb6e25c1de172fcc",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/geometry/bow_linear.npz",
+      "geometry_sha256": "df237c3cf00b0b3e44bf59135d1bf1506f88a9928eff97e890557bc00fbdcd14"
+    },
+    "bow_aligned_42": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/bow_aligned_42/Sheep-bow_aligned_42-rep_0-0.glb",
+      "glb_sha256": "9a2b8a111225faef33c573eee67bece9b8abd24a3339a0d773a49673c3e3765d",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/geometry/bow_aligned_42.npz",
+      "geometry_sha256": "d0db65b395c82e9e24ae9f47d0d0ca43f5e110c4a9e9ffe803807bd5c370c2da"
+    }
+  },
+  "outputs": {
+    "jump_reference_linear_unimate.mp4": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/media/jump_reference_linear_unimate.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/media/jump_reference_linear_unimate.mp4",
+      "sha256": "c0cc7cb6fe78f5292735452e56e857427ef9e0696d9213c1ccbd345d295a555f",
+      "bytes": 274407,
+      "source_tags": [
+        "jump_reference",
+        "jump_linear",
+        "jump_aligned_42"
+      ]
+    },
+    "jump_reference_linear_unimate_keyframes.jpg": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/media/jump_reference_linear_unimate_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/media/jump_reference_linear_unimate_keyframes.jpg",
+      "sha256": "e9193fcef17fc157b63e05021f4739828f4e7a2fea37ec83c3f31e64285a88b8",
+      "bytes": 678076,
+      "source_tags": [
+        "jump_reference",
+        "jump_linear",
+        "jump_aligned_42"
+      ]
+    },
+    "bow_reference_linear_unimate.mp4": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/media/bow_reference_linear_unimate.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/media/bow_reference_linear_unimate.mp4",
+      "sha256": "801655d7c3f09c67d62eff6f78080c011d960cd8f627bd3c5c40b9a76e908ff0",
+      "bytes": 220745,
+      "source_tags": [
+        "bow_reference",
+        "bow_linear",
+        "bow_aligned_42"
+      ]
+    },
+    "bow_reference_linear_unimate_keyframes.jpg": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/media/bow_reference_linear_unimate_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/media/bow_reference_linear_unimate_keyframes.jpg",
+      "sha256": "630c4a6d6a515b76bce8b4b89ea799b006af3cb85d23dc8ee8e5463462563d11",
+      "bytes": 674477,
+      "source_tags": [
+        "bow_reference",
+        "bow_linear",
+        "bow_aligned_42"
+      ]
+    }
+  }
+}

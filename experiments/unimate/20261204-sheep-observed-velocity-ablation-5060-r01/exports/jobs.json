@@ -1,0 +1,47 @@
+[
+  {
+    "tag": "reference",
+    "variant": "synthetic_reference",
+    "seed": null,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/references/finish42_evaluation_only.npy",
+    "source_motion_sha256": "4e4293c43547d7b1cfa828785a0ac3a8e7b129cf82da1aef781001740ce6c111",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/manifests/reference",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/glb/reference"
+  },
+  {
+    "tag": "z_42",
+    "variant": "unimate_zero_observed_velocity",
+    "seed": 42,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/outputs/z_42/samples/inbetween/motions/Sheep-z-rep_0-0.npy",
+    "source_motion_sha256": "ba73673f67325ce472a560d98b7e1e869788dbd7e171767d8785d9358c3c1570",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/manifests/z_42",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/glb/z_42"
+  },
+  {
+    "tag": "z_43",
+    "variant": "unimate_zero_observed_velocity",
+    "seed": 43,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/outputs/z_43/samples/inbetween/motions/Sheep-z-rep_0-0.npy",
+    "source_motion_sha256": "50c5c3aeb9817f3ed550bad81f3dca5b63de45b2173c91b72ffdcd4949657cce",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/manifests/z_43",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/glb/z_43"
+  },
+  {
+    "tag": "e_42",
+    "variant": "unimate_pchip_observed_velocity",
+    "seed": 42,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/outputs/e_42/samples/inbetween/motions/Sheep-e-rep_0-0.npy",
+    "source_motion_sha256": "2682372f26460e608a55cf50f9d7f7643429eebb278eb1be94804b5d0274c303",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/manifests/e_42",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/glb/e_42"
+  },
+  {
+    "tag": "e_43",
+    "variant": "unimate_pchip_observed_velocity",
+    "seed": 43,
+    "source_motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/outputs/e_43/samples/inbetween/motions/Sheep-e-rep_0-0.npy",
+    "source_motion_sha256": "81630c1698450ee4a0d2d2f6948327b3f08e8253d79cf5d0dfa6bf65ec740a26",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/manifests/e_43",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/glb/e_43"
+  }
+]

@@ -1,0 +1,100 @@
+RUN_START 2026-12-04T23:09:23+08:00 m4_inference.py
+[12/04/26 23:09:32] INFO     Skipping captions pre-encoding (inference mode).   
+                             (dataset.py)                                       
+                    INFO     Empty train split at inference; sampling will use  
+                             eval map. (dataset.py)                             
+                    INFO     Clip split: 0 train / 0 eval (ratio=0.000, seed=42)
+                             (dataset.py)                                       
+                    INFO     Using prebuilt max_joints=71 | max_depth=20        
+                             (skipping data scan). (dataset.py)                 
+                    INFO     MotionDataset loaded 0 train + 0 eval clips from 0 
+                             object types | max_joints=71 | max_depth=20        
+                             (dataset.py)                                       
+                    INFO     Loading saved dataset stats from                   
+                             /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniM
+                             ate/outputs/unimate_uniml3d_f60_v3/dataset_stats.np
+                             y (dataset.py)                                     
+                    INFO     Pre-encoding Art_TohsakaRin_00_simplified joint    
+                             names: 21 unique / 22 total (0 cached, 21 to       
+                             encode, chunk_size=256) (dataset.py)               
+                    INFO     Text cache incomplete; loading t5 encoder          
+                             (dataset.py)                                       
+[12/04/26 23:09:32] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/04/26 23:09:32] INFO     T5 autocast dtype: float32 (t5.py)                 
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 21/111 [00:00<00:00, 206.27it/s]Loading weights:  38%|███▊      | 42/111 [00:00<00:00, 147.77it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 353.12it/s]
+Encoding Art_TohsakaRin_00_simplified joint names:   0%|          | 0/1 [00:00<?, ?it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.10it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.10it/s]
+[12/04/26 23:09:34] INFO     Registered 'Art_TohsakaRin_00_simplified' from its 
+                             cond entry (22 joints, 'objaverse' -> stats        
+                             'objaverse'). (dataset.py)                         
+[12/04/26 23:09:34] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/04/26 23:09:34] INFO     T5 autocast dtype: float32 (t5.py)                 
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 3376.59it/s]
+[12/04/26 23:09:47] INFO     Loading EMA weights into model parameters.         
+                             (sample.py)                                        
+RUN_START 2026-12-04T23:09:47.595+08:00 dense seed=42 window=01
+RUN_END 2026-12-04T23:09:58.253+08:00 dense seed=42 window=01 status=PASS elapsed_s=10.656 kept_abs_max=0.0
+RUN_START 2026-12-04T23:09:58.274+08:00 dense seed=42 window=02
+RUN_END 2026-12-04T23:10:08.620+08:00 dense seed=42 window=02 status=PASS elapsed_s=10.346 kept_abs_max=0.0
+RUN_START 2026-12-04T23:10:08.633+08:00 dense seed=42 window=03
+RUN_END 2026-12-04T23:10:20.990+08:00 dense seed=42 window=03 status=PASS elapsed_s=10.322 kept_abs_max=0.0
+RUN_START 2026-12-04T23:10:21.036+08:00 dense seed=42 window=04
+RUN_END 2026-12-04T23:10:31.426+08:00 dense seed=42 window=04 status=PASS elapsed_s=10.388 kept_abs_max=0.0
+RUN_START 2026-12-04T23:10:31.451+08:00 dense seed=42 window=05
+RUN_END 2026-12-04T23:10:41.886+08:00 dense seed=42 window=05 status=PASS elapsed_s=10.434 kept_abs_max=0.0
+RUN_START 2026-12-04T23:10:41.900+08:00 dense seed=42 window=06
+RUN_END 2026-12-04T23:10:54.310+08:00 dense seed=42 window=06 status=PASS elapsed_s=10.409 kept_abs_max=0.0
+RUN_START 2026-12-04T23:10:54.323+08:00 dense seed=42 window=07
+RUN_END 2026-12-04T23:11:04.718+08:00 dense seed=42 window=07 status=PASS elapsed_s=10.394 kept_abs_max=0.0
+RUN_START 2026-12-04T23:11:04.730+08:00 dense seed=42 window=08
+RUN_END 2026-12-04T23:11:15.182+08:00 dense seed=42 window=08 status=PASS elapsed_s=10.451 kept_abs_max=0.0
+RUN_START 2026-12-04T23:11:15.198+08:00 dense seed=43 window=01
+RUN_END 2026-12-04T23:11:25.444+08:00 dense seed=43 window=01 status=PASS elapsed_s=10.245 kept_abs_max=0.0
+RUN_START 2026-12-04T23:11:25.468+08:00 dense seed=43 window=02
+RUN_END 2026-12-04T23:11:38.267+08:00 dense seed=43 window=02 status=PASS elapsed_s=10.158 kept_abs_max=0.0
+RUN_START 2026-12-04T23:11:38.280+08:00 dense seed=43 window=03
+RUN_END 2026-12-04T23:11:48.001+08:00 dense seed=43 window=03 status=PASS elapsed_s=9.720 kept_abs_max=0.0
+RUN_START 2026-12-04T23:11:48.016+08:00 dense seed=43 window=04
+RUN_END 2026-12-04T23:11:57.922+08:00 dense seed=43 window=04 status=PASS elapsed_s=9.905 kept_abs_max=0.0
+RUN_START 2026-12-04T23:11:57.936+08:00 dense seed=43 window=05
+RUN_END 2026-12-04T23:12:08.225+08:00 dense seed=43 window=05 status=PASS elapsed_s=10.288 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:08.243+08:00 dense seed=43 window=06
+RUN_END 2026-12-04T23:12:20.417+08:00 dense seed=43 window=06 status=PASS elapsed_s=10.230 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:20.431+08:00 dense seed=43 window=07
+RUN_END 2026-12-04T23:12:30.492+08:00 dense seed=43 window=07 status=PASS elapsed_s=10.060 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:30.509+08:00 dense seed=43 window=08
+RUN_END 2026-12-04T23:12:40.823+08:00 dense seed=43 window=08 status=PASS elapsed_s=10.313 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:40.858+08:00 sparse seed=42 window=01
+RUN_END 2026-12-04T23:12:53.411+08:00 sparse seed=42 window=01 status=PASS elapsed_s=10.727 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:53.427+08:00 sparse seed=42 window=02
+RUN_END 2026-12-04T23:13:03.521+08:00 sparse seed=42 window=02 status=PASS elapsed_s=10.094 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:03.539+08:00 sparse seed=42 window=03
+RUN_END 2026-12-04T23:13:13.778+08:00 sparse seed=42 window=03 status=PASS elapsed_s=10.237 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:13.789+08:00 sparse seed=42 window=04
+RUN_END 2026-12-04T23:13:26.362+08:00 sparse seed=42 window=04 status=PASS elapsed_s=10.796 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:26.379+08:00 sparse seed=42 window=05
+RUN_END 2026-12-04T23:13:36.495+08:00 sparse seed=42 window=05 status=PASS elapsed_s=10.115 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:36.514+08:00 sparse seed=42 window=06
+RUN_END 2026-12-04T23:13:46.611+08:00 sparse seed=42 window=06 status=PASS elapsed_s=10.096 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:46.625+08:00 sparse seed=42 window=07
+RUN_END 2026-12-04T23:13:57.312+08:00 sparse seed=42 window=07 status=PASS elapsed_s=10.686 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:57.335+08:00 sparse seed=42 window=08
+RUN_END 2026-12-04T23:14:10.722+08:00 sparse seed=42 window=08 status=PASS elapsed_s=10.799 kept_abs_max=0.0
+RUN_START 2026-12-04T23:14:10.744+08:00 sparse seed=43 window=01
+RUN_END 2026-12-04T23:14:21.319+08:00 sparse seed=43 window=01 status=PASS elapsed_s=10.575 kept_abs_max=0.0
+RUN_START 2026-12-04T23:14:21.350+08:00 sparse seed=43 window=02
+RUN_END 2026-12-04T23:14:31.590+08:00 sparse seed=43 window=02 status=PASS elapsed_s=10.238 kept_abs_max=0.0
+RUN_START 2026-12-04T23:14:31.615+08:00 sparse seed=43 window=03
+RUN_END 2026-12-04T23:14:42.151+08:00 sparse seed=43 window=03 status=PASS elapsed_s=10.534 kept_abs_max=0.0
+RUN_START 2026-12-04T23:14:42.168+08:00 sparse seed=43 window=04
+RUN_END 2026-12-04T23:14:54.944+08:00 sparse seed=43 window=04 status=PASS elapsed_s=10.669 kept_abs_max=0.0
+RUN_START 2026-12-04T23:14:54.957+08:00 sparse seed=43 window=05
+RUN_END 2026-12-04T23:15:05.269+08:00 sparse seed=43 window=05 status=PASS elapsed_s=10.312 kept_abs_max=0.0
+RUN_START 2026-12-04T23:15:05.284+08:00 sparse seed=43 window=06
+RUN_END 2026-12-04T23:15:15.839+08:00 sparse seed=43 window=06 status=PASS elapsed_s=10.555 kept_abs_max=0.0
+RUN_START 2026-12-04T23:15:15.858+08:00 sparse seed=43 window=07
+RUN_END 2026-12-04T23:15:26.646+08:00 sparse seed=43 window=07 status=PASS elapsed_s=10.787 kept_abs_max=0.0
+RUN_START 2026-12-04T23:15:26.663+08:00 sparse seed=43 window=08
+RUN_END 2026-12-04T23:15:40.574+08:00 sparse seed=43 window=08 status=PASS elapsed_s=11.374 kept_abs_max=0.0
+RUN_END 2026-12-04T23:15:42+08:00 m4_inference.py exit=0

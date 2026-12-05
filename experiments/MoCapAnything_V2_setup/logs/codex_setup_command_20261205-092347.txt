@@ -1,0 +1,1 @@
+codex exec -s danger-full-access -C /mnt/d/Projects/SSH/ican/MoCapAnything_V2 --color never -o /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/logs/codex_setup_last_message_20261205-092347.txt <prompt file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/prompts/codex_setup_prompt_20261205-092347.txt>

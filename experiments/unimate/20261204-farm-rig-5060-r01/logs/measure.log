@@ -1,0 +1,19 @@
+Cow_walk_forward_base_42 yaw -0.07/-0.14 root [ 0.003 -0.003  0.042] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 0.0231 flight/end 0 -0.003 FK error 8.388830328738318e-07
+Cow_walk_forward_base_43 yaw -0.42/8.92 root [-0.021  0.003  0.111] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 0.0624 flight/end 0 0.001 FK error 7.878876058316772e-07
+Cow_walk_forward_chain_42 yaw 0.36/0.12 root [-0.001  0.005  0.065] shin [0.5 0.5 2.8 2.4] stride [0.007 0.01  0.014 0.012] slip 0.0553 flight/end 0 0.003 FK error 7.94702634253751e-07
+Cow_walk_forward_chain_43 yaw 0.27/1.75 root [-0.077  0.011  1.88 ] shin [59.2 58.3 28.  40.5] stride [0.417 0.439 0.239 0.4  ] slip 0.808 flight/end 0 0.001 FK error 1.385343625119255e-06
+Cow_walk_forward_old_42 yaw -0.07/-0.14 root [ 0.003 -0.003  0.042] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 0.0231 flight/end 0 -0.003 FK error 8.388830328738318e-07
+Horse_walk_forward_old_42 yaw -0.10/-0.22 root [0.004 0.003 0.054] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 0.0293 flight/end 0 0.003 FK error 9.813403630807157e-07
+Pig_turn_around_base_43 yaw 95.94/95.46 root [0.057 0.03  0.013] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 0.4153 flight/end 0 0.009 FK error 7.287448547840299e-07
+Pig_turn_around_old_42 yaw -0.12/-0.31 root [ 0.015 -0.003  0.037] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 0.024 flight/end 0 -0.004 FK error 6.930128756318559e-07
+Pig_turn_around_prompt_42 yaw -0.15/-0.38 root [ 0.011 -0.003  0.033] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 0.022 flight/end 0 -0.003 FK error 7.31881794128971e-07
+Pig_turn_around_prompt_43 yaw 91.24/90.80 root [0.04  0.022 0.053] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 0.4499 flight/end 0 0.008 FK error 6.93373024719395e-07
+Sheep_jump_up_base_43 yaw -165.20/184.40 root [0.061 2.249 1.326] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 1.4245 flight/end 43 2.349 FK error 2.054855528179033e-06
+Sheep_jump_up_chaintrack_42 yaw -0.08/-0.20 root [0.  0.  0.1] shin [55.7 54.6 35.9 51.5] stride [0.123 0.15  0.164 0.38 ] slip 0.1521 flight/end 17 -0.118 FK error 1.1425471226832002e-06
+Sheep_jump_up_chaintrack_43 yaw 0.83/2.75 root [0.  0.  0.1] shin [46.3 53.1 31.6 36. ] stride [0.297 0.388 0.741 0.739] slip 0.9416 flight/end 19 -0.279 FK error 1.1337040823877103e-06
+Sheep_jump_up_guided_42 yaw 0.00/0.00 root [0.028 0.    0.23 ] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 0.0794 flight/end 12 -0.0 FK error 1.4285136901698452e-06
+Sheep_jump_up_guided_43 yaw 0.00/-0.00 root [0.075 0.    0.747] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 2.7903 flight/end 17 -0.0 FK error 1.5524099662327038e-06
+Sheep_jump_up_old_42 yaw -0.58/-0.85 root [0.033 1.943 0.368] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 0.0271 flight/end 19 1.964 FK error 1.6688696987764245e-06
+Sheep_jump_up_prompt_42 yaw 0.08/0.98 root [ 0.01  -0.013  0.016] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 0.042 flight/end 0 0.005 FK error 1.0021177873616237e-06
+Sheep_jump_up_roottrack_42 yaw -0.83/-1.16 root [0.  0.  0.1] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 0.0696 flight/end 19 0.019 FK error 1.1241231453081984e-06
+Sheep_jump_up_roottrack_43 yaw -169.41/186.76 root [0.  0.  0.1] shin [0. 0. 0. 0.] stride [0. 0. 0. 0.] slip 0.7543 flight/end 15 0.006 FK error 1.0071316750577364e-06

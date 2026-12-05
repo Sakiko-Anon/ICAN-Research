@@ -1,0 +1,178 @@
+2026-12-05T15:09:45+08:00
+c99fb22c2f6001958c73c197065322b98ca0b93b
+Command: /home/felix/miniconda3/envs/mocapanything_v2/bin/python inference/video2pose2rot.py --config /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/config.yaml
+12/05/2026 15:09:54 - INFO - utils.logger - Using device: cuda
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+12/05/2026 15:10:13 - INFO - utils.logger - Loaded checkpoint: ./checkpoints/video2pos2rot_epoch60.pt
+12/05/2026 15:10:13 - INFO - utils.logger - [nbg_obj] found 1 videos (shard 0/1)
+12/05/2026 15:10:14 - INFO - utils.logger - [nbg_obj] 97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30: 52 frames -> 推理
+/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (52, 257, 1024)
+12/05/2026 15:10:28 - INFO - utils.logger - [EVALMETRIC] 97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30 pose_mpjpe=0.156541 pose_mpjve=0.050756 rot_l1=0.109875 rot_l2=0.028003 angle_l1=17.3384 fk_l1=17.698395
+12/05/2026 15:10:28 - INFO - utils.logger - [Inference] Completed inference for 97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30
+12/05/2026 15:10:28 - INFO - utils.logger - [Complete] Saved pose predictions to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30
+[INFO] Using skeleton structure: ./demo/data/obj1k/bvh/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126/y0.bvh, valid joints=150, valid chains=13
+12/05/2026 15:10:29 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:10:29 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_camera.mp4'
+[DONE] Saved camera view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_camera.mp4
+12/05/2026 15:10:31 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:10:31 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_side.mp4'
+[DONE] Saved side view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_side.mp4
+12/05/2026 15:10:33 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:10:33 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_image.mp4'
+[DONE] Saved image view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_image.mp4
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:03.47, start: 0.000000, bitrate: 568 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 565 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:03.47, start: 0.000000, bitrate: 825 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 822 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+[in#2 @ 0x5e1fa0012040] Error opening input: No such file or directory
+Error opening input file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2', '-y', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_image.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_camera.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_front.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (NORMAL mode)
+Detected species: 97e2fc5c-50e4-5199-8632-99fa7160b126
+--- Paths configured ---
+Template BVH path:   ./demo/data/obj1k/characters/97e2fc5c-50e4-5199-8632-99fa7160b126/97e2fc5c-50e4-5199-8632-99fa7160b126_ffs.bvh
+Base mesh path:      ./demo/data/obj1k/characters/97e2fc5c-50e4-5199-8632-99fa7160b126/base_mesh.obj
+Skin weight path:    ./demo/data/obj1k/characters/97e2fc5c-50e4-5199-8632-99fa7160b126/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_rot6d_pred.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_rot6d_pred.bvh
+Detected species: 97e2fc5c-50e4-5199-8632-99fa7160b126
+--- Paths configured ---
+Template BVH path:   ./demo/data/obj1k/characters/97e2fc5c-50e4-5199-8632-99fa7160b126/97e2fc5c-50e4-5199-8632-99fa7160b126_ffs.bvh
+Base mesh path:      ./demo/data/obj1k/characters/97e2fc5c-50e4-5199-8632-99fa7160b126/base_mesh.obj
+Skin weight path:    ./demo/data/obj1k/characters/97e2fc5c-50e4-5199-8632-99fa7160b126/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_rot6d_gt.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_rot6d_gt.bvh
+exporting mesh:   0%|          | 0/52 [00:00<?, ?it/s]exporting mesh:   2%|▏         | 1/52 [00:00<00:06,  8.07it/s]exporting mesh:   4%|▍         | 2/52 [00:00<00:05,  8.65it/s]exporting mesh:   6%|▌         | 3/52 [00:00<00:05,  8.63it/s]exporting mesh:   8%|▊         | 4/52 [00:00<00:05,  8.76it/s]exporting mesh:  10%|▉         | 5/52 [00:00<00:05,  8.98it/s]exporting mesh:  12%|█▏        | 6/52 [00:00<00:05,  8.91it/s]exporting mesh:  15%|█▌        | 8/52 [00:00<00:04,  9.50it/s]exporting mesh:  17%|█▋        | 9/52 [00:01<00:04,  8.91it/s]exporting mesh:  19%|█▉        | 10/52 [00:01<00:05,  8.38it/s]exporting mesh:  21%|██        | 11/52 [00:01<00:04,  8.38it/s]exporting mesh:  23%|██▎       | 12/52 [00:01<00:04,  8.22it/s]exporting mesh:  25%|██▌       | 13/52 [00:01<00:04,  8.37it/s]exporting mesh:  27%|██▋       | 14/52 [00:01<00:04,  8.50it/s]exporting mesh:  31%|███       | 16/52 [00:01<00:03,  9.51it/s]exporting mesh:  33%|███▎      | 17/52 [00:01<00:03,  9.20it/s]exporting mesh:  37%|███▋      | 19/52 [00:02<00:03,  9.16it/s]exporting mesh:  38%|███▊      | 20/52 [00:02<00:03,  9.12it/s]exporting mesh:  40%|████      | 21/52 [00:02<00:03,  8.73it/s]exporting mesh:  42%|████▏     | 22/52 [00:02<00:03,  8.94it/s]exporting mesh:  44%|████▍     | 23/52 [00:02<00:03,  8.89it/s]exporting mesh:  46%|████▌     | 24/52 [00:02<00:03,  8.94it/s]exporting mesh:  48%|████▊     | 25/52 [00:02<00:03,  8.81it/s]exporting mesh:  50%|█████     | 26/52 [00:02<00:02,  8.93it/s]exporting mesh:  52%|█████▏    | 27/52 [00:03<00:02,  9.10it/s]exporting mesh:  54%|█████▍    | 28/52 [00:03<00:02,  8.70it/s]exporting mesh:  56%|█████▌    | 29/52 [00:03<00:02,  8.53it/s]exporting mesh:  58%|█████▊    | 30/52 [00:03<00:02,  8.91it/s]exporting mesh:  60%|█████▉    | 31/52 [00:03<00:02,  8.71it/s]exporting mesh:  62%|██████▏   | 32/52 [00:03<00:02,  8.59it/s]exporting mesh:  63%|██████▎   | 33/52 [00:03<00:02,  8.47it/s]exporting mesh:  65%|██████▌   | 34/52 [00:03<00:02,  8.76it/s]exporting mesh:  67%|██████▋   | 35/52 [00:03<00:01,  8.74it/s]exporting mesh:  69%|██████▉   | 36/52 [00:04<00:01,  8.46it/s]exporting mesh:  71%|███████   | 37/52 [00:04<00:01,  8.73it/s]exporting mesh:  73%|███████▎  | 38/52 [00:04<00:01,  8.50it/s]exporting mesh:  75%|███████▌  | 39/52 [00:04<00:01,  8.52it/s]exporting mesh:  77%|███████▋  | 40/52 [00:04<00:01,  8.66it/s]exporting mesh:  79%|███████▉  | 41/52 [00:04<00:01,  8.92it/s]exporting mesh:  81%|████████  | 42/52 [00:04<00:01,  8.76it/s]exporting mesh:  83%|████████▎ | 43/52 [00:04<00:01,  8.66it/s]exporting mesh:  85%|████████▍ | 44/52 [00:05<00:00,  8.86it/s]exporting mesh:  87%|████████▋ | 45/52 [00:05<00:00,  8.38it/s]exporting mesh:  88%|████████▊ | 46/52 [00:05<00:00,  8.59it/s]exporting mesh:  90%|█████████ | 47/52 [00:05<00:00,  8.39it/s]exporting mesh:  92%|█████████▏| 48/52 [00:05<00:00,  8.51it/s]exporting mesh:  94%|█████████▍| 49/52 [00:05<00:00,  8.47it/s]exporting mesh:  96%|█████████▌| 50/52 [00:05<00:00,  8.40it/s]exporting mesh:  98%|█████████▊| 51/52 [00:05<00:00,  8.13it/s]exporting mesh: 100%|██████████| 52/52 [00:05<00:00,  8.33it/s]exporting mesh: 100%|██████████| 52/52 [00:05<00:00,  8.70it/s]
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, image2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/*.png':
+  Duration: 00:00:03.47, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 480x480, 15 fps, 15 tbr, 15 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0x5e668143f000] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x5e668143f000] profile High, level 2.2, 4:2:0, 8-bit
+[libx264 @ 0x5e668143f000] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=5 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=8 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=2 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=15 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=3 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=15 scenecut=40 intra_refresh=0 rc_lookahead=50 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_rot6d_pred.mp4':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 480x480, q=2-31, 15 fps, 15360 tbn
+    Metadata:
+      encoder         : Lavc63.1.102 libx264
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+[out#0/mp4 @ 0x5e66814b3dc0] video:59KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.448871%
+frame=   52 fps=0.0 q=-1.0 Lsize=      60KiB time=00:00:03.33 bitrate= 148.0kbits/s speed=16.8x elapsed=0:00:00.19    
+[libx264 @ 0x5e668143f000] frame I:1     Avg QP: 2.83  size:  3584
+[libx264 @ 0x5e668143f000] frame P:14    Avg QP:12.97  size:  1784
+[libx264 @ 0x5e668143f000] frame B:37    Avg QP:16.26  size:   836
+[libx264 @ 0x5e668143f000] consecutive B-frames:  1.9%  7.7%  5.8% 84.6%
+[libx264 @ 0x5e668143f000] mb I  I16..4: 94.2%  0.9%  4.9%
+[libx264 @ 0x5e668143f000] mb P  I16..4:  0.3%  0.6%  0.9%  P16..4:  1.8%  1.9%  1.5%  0.0%  0.0%    skip:92.9%
+[libx264 @ 0x5e668143f000] mb B  I16..4:  0.0%  0.1%  0.1%  B16..8:  2.6%  1.9%  0.9%  direct: 0.4%  skip:94.0%  L0:38.3% L1:30.7% BI:31.0%
+[libx264 @ 0x5e668143f000] 8x8 transform intra:9.6% inter:25.9%
+[libx264 @ 0x5e668143f000] direct mvs  spatial:81.1% temporal:18.9%
+[libx264 @ 0x5e668143f000] coded y,uvDC,uvAC intra: 18.7% 21.9% 21.1% inter: 2.2% 2.5% 1.9%
+[libx264 @ 0x5e668143f000] i16 v,h,dc,p: 95%  1%  3%  0%
+[libx264 @ 0x5e668143f000] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 18%  6% 42%  2%  6%  9%  5%  7%  5%
+[libx264 @ 0x5e668143f000] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 16%  9% 17%  6% 13% 13%  8% 10%  8%
+[libx264 @ 0x5e668143f000] i8c dc,h,v,p: 85%  5%  8%  2%
+[libx264 @ 0x5e668143f000] Weighted P-Frames: Y:14.3% UV:7.1%
+[libx264 @ 0x5e668143f000] ref P L0: 59.4% 10.0% 11.6%  7.9%  9.5%  1.7%
+[libx264 @ 0x5e668143f000] ref B L0: 87.0%  7.2%  3.8%  2.0%
+[libx264 @ 0x5e668143f000] ref B L1: 97.2%  2.8%
+[libx264 @ 0x5e668143f000] kb/s:137.34
+exporting mesh:   0%|          | 0/52 [00:00<?, ?it/s]exporting mesh:   4%|▍         | 2/52 [00:00<00:04, 11.51it/s]exporting mesh:   8%|▊         | 4/52 [00:00<00:04, 11.24it/s]exporting mesh:  12%|█▏        | 6/52 [00:00<00:04, 10.99it/s]exporting mesh:  15%|█▌        | 8/52 [00:00<00:03, 12.26it/s]exporting mesh:  19%|█▉        | 10/52 [00:00<00:03, 11.57it/s]exporting mesh:  23%|██▎       | 12/52 [00:01<00:03, 10.26it/s]exporting mesh:  27%|██▋       | 14/52 [00:01<00:03, 10.27it/s]exporting mesh:  31%|███       | 16/52 [00:01<00:03, 10.40it/s]exporting mesh:  35%|███▍      | 18/52 [00:01<00:03, 10.78it/s]exporting mesh:  38%|███▊      | 20/52 [00:01<00:03, 10.45it/s]exporting mesh:  42%|████▏     | 22/52 [00:02<00:02, 10.83it/s]exporting mesh:  46%|████▌     | 24/52 [00:02<00:02, 10.45it/s]exporting mesh:  50%|█████     | 26/52 [00:02<00:02, 11.09it/s]exporting mesh:  54%|█████▍    | 28/52 [00:02<00:02, 11.03it/s]exporting mesh:  58%|█████▊    | 30/52 [00:02<00:02, 10.32it/s]exporting mesh:  62%|██████▏   | 32/52 [00:03<00:02,  9.84it/s]exporting mesh:  65%|██████▌   | 34/52 [00:03<00:01, 10.13it/s]exporting mesh:  69%|██████▉   | 36/52 [00:03<00:01, 10.17it/s]exporting mesh:  73%|███████▎  | 38/52 [00:03<00:01, 10.32it/s]exporting mesh:  77%|███████▋  | 40/52 [00:03<00:01, 10.66it/s]exporting mesh:  81%|████████  | 42/52 [00:03<00:00, 10.70it/s]exporting mesh:  85%|████████▍ | 44/52 [00:04<00:00, 10.46it/s]exporting mesh:  88%|████████▊ | 46/52 [00:04<00:00, 10.32it/s]exporting mesh:  92%|█████████▏| 48/52 [00:04<00:00, 10.79it/s]exporting mesh:  96%|█████████▌| 50/52 [00:04<00:00, 11.45it/s]exporting mesh: 100%|██████████| 52/52 [00:04<00:00, 11.85it/s]exporting mesh: 100%|██████████| 52/52 [00:04<00:00, 10.79it/s]
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, image2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/*.png':
+  Duration: 00:00:03.47, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 480x480, 15 fps, 15 tbr, 15 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0x5cb303f74000] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x5cb303f74000] profile High, level 2.2, 4:2:0, 8-bit
+[libx264 @ 0x5cb303f74000] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=5 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=8 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=2 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=15 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=3 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=15 scenecut=40 intra_refresh=0 rc_lookahead=50 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_rot6d_pred.mp4':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 480x480, q=2-31, 15 fps, 15360 tbn
+    Metadata:
+      encoder         : Lavc63.1.102 libx264
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+[out#0/mp4 @ 0x5cb303f77280] video:59KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.426617%
+frame=   52 fps=0.0 q=-1.0 Lsize=      61KiB time=00:00:03.33 bitrate= 149.3kbits/s speed=22.8x elapsed=0:00:00.14    
+[libx264 @ 0x5cb303f74000] frame I:1     Avg QP: 3.10  size:  3620
+[libx264 @ 0x5cb303f74000] frame P:13    Avg QP:13.12  size:  1845
+[libx264 @ 0x5cb303f74000] frame B:38    Avg QP:16.98  size:   854
+[libx264 @ 0x5cb303f74000] consecutive B-frames:  1.9%  0.0%  5.8% 92.3%
+[libx264 @ 0x5cb303f74000] mb I  I16..4: 93.8%  0.9%  5.3%
+[libx264 @ 0x5cb303f74000] mb P  I16..4:  0.5%  0.7%  0.8%  P16..4:  2.1%  1.9%  1.6%  0.0%  0.0%    skip:92.3%
+[libx264 @ 0x5cb303f74000] mb B  I16..4:  0.0%  0.1%  0.1%  B16..8:  2.7%  2.0%  0.9%  direct: 0.4%  skip:93.6%  L0:38.5% L1:31.6% BI:29.9%
+[libx264 @ 0x5cb303f74000] 8x8 transform intra:11.0% inter:25.0%
+[libx264 @ 0x5cb303f74000] direct mvs  spatial:78.9% temporal:21.1%
+[libx264 @ 0x5cb303f74000] coded y,uvDC,uvAC intra: 18.7% 21.8% 20.4% inter: 2.3% 2.7% 2.1%
+[libx264 @ 0x5cb303f74000] i16 v,h,dc,p: 95%  2%  3%  0%
+[libx264 @ 0x5cb303f74000] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 19%  4% 41%  3%  5% 13%  4%  8%  3%
+[libx264 @ 0x5cb303f74000] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 17%  9% 20%  6% 10% 14%  7%  9%  9%
+[libx264 @ 0x5cb303f74000] i8c dc,h,v,p: 83%  5% 10%  3%
+[libx264 @ 0x5cb303f74000] Weighted P-Frames: Y:7.7% UV:7.7%
+[libx264 @ 0x5cb303f74000] ref P L0: 60.8% 10.1%  9.3%  8.1% 11.1%  0.5%
+[libx264 @ 0x5cb303f74000] ref B L0: 86.2%  8.1%  3.9%  1.8%
+[libx264 @ 0x5cb303f74000] ref B L1: 97.8%  2.2%
+[libx264 @ 0x5cb303f74000] kb/s:138.62
+12/05/2026 15:12:39 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.082409
+12/05/2026 15:12:39 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.087696
+12/05/2026 15:12:40 - INFO - utils.logger - [DONE] 成功 1 / 失败 0
+2026-12-05T15:12:42+08:00

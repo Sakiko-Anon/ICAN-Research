@@ -1,0 +1,33 @@
+{
+  "tag": "A_o10_s42",
+  "method": "Actual GLB reimported in Blender; every frame uses ARMATURE-modifier evaluated mesh vertices. Software orthographic shading only; no motion edits, smoothing, retiming or aesthetic replacement.",
+  "camera": "Fixed world orientation, root-following center; blue ground trail retains world displacement.",
+  "fps": 30,
+  "frames": 160,
+  "duration_seconds": 5.333333333333333,
+  "source_glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/exports/A_o10_s42/unitree_go2-A_go2_trot_x3-rep_0-0.glb",
+  "source_glb_sha256": "4fdd271f410ca49df339c7fb91b0e75d89e04639c98937ac8830650a43e5433d",
+  "video": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/media/A_o10_s42.mp4",
+  "video_sha256": "0713f5c1998f7c4716d6dd05733f6e2d0f170b623ec7e20dc3c2ba34e9f7efbb",
+  "video_bytes": 1147519,
+  "keyframes": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/media/A_o10_s42_keyframes.jpg",
+  "keyframe_indices": [
+    0,
+    55,
+    59,
+    60,
+    61,
+    65,
+    105,
+    109,
+    110,
+    111,
+    115,
+    159
+  ],
+  "keyframes_sha256": "b6fa4c697d98b2bb75b63f0c1eb7d639da9aaf11995e76eb18701ef9b1644fc2",
+  "canvas": [
+    512,
+    420
+  ]
+}

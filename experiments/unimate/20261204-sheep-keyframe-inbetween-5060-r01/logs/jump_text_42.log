@@ -1,0 +1,58 @@
+[12/04/26 12:32:33] INFO     Using config:                                      
+                             [/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/Uni
+                             Mate/outputs/unimate_uniml3d_f60_v3/config.json]   
+                             (sample.py)                                        
+                    INFO     Using checkpoint:                                  
+                             [/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/Uni
+                             Mate/outputs/unimate_uniml3d_f60_v3/checkpoints/che
+                             ckpoint_step_150000.pt] (sample.py)                
+[12/04/26 12:32:34] INFO     Set random seed to [42] (sample.py)                
+[12/04/26 12:32:34] INFO     Skipping captions pre-encoding (inference mode).   
+                             (dataset.py)                                       
+                    INFO     Empty train split at inference; sampling will use  
+                             eval map. (dataset.py)                             
+                    INFO     Clip split: 0 train / 0 eval (ratio=0.000, seed=42)
+                             (dataset.py)                                       
+                    INFO     Using prebuilt max_joints=71 | max_depth=20        
+                             (skipping data scan). (dataset.py)                 
+                    INFO     MotionDataset loaded 0 train + 0 eval clips from 0 
+                             object types | max_joints=71 | max_depth=20        
+                             (dataset.py)                                       
+                    INFO     Loading saved dataset stats from                   
+                             /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniM
+                             ate/outputs/unimate_uniml3d_f60_v3/dataset_stats.np
+                             y (dataset.py)                                     
+[12/04/26 12:32:34] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/04/26 12:32:34] INFO     T5 autocast dtype: float32 (t5.py)                 
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 4957.23it/s]
+                    INFO     Pre-encoding Sheep joint names: 22 unique / 24     
+                             total (0 cached, 22 to encode, chunk_size=256)     
+                             (dataset.py)                                       
+Encoding Sheep joint names:   0%|          | 0/1 [00:00<?, ?it/s]Encoding Sheep joint names: 100%|██████████| 1/1 [00:00<00:00,  1.36it/s]Encoding Sheep joint names: 100%|██████████| 1/1 [00:00<00:00,  1.36it/s]
+[12/04/26 12:32:35] INFO     Registered 'Sheep' from its cond entry (24 joints, 
+                             'general' -> stats 'objaverse'). (dataset.py)      
+[12/04/26 12:32:35] INFO     Prepared 1 test case(s) on 1 asset(s). (sample.py) 
+                    INFO     Creating model and diffusion... (sample.py)        
+[12/04/26 12:32:36] INFO     Loading checkpoints from                           
+                             [/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/Uni
+                             Mate/outputs/unimate_uniml3d_f60_v3/checkpoints/che
+                             ckpoint_step_150000.pt]... (sample.py)             
+[12/04/26 12:32:49] INFO     Loading EMA weights into model parameters.         
+                             (sample.py)                                        
+                    INFO     Using cfg_scale=3.0 (sample.py)                    
+                    INFO     Starting sampling: 1 test cases × 1 reps in chunks 
+                             of 1. (sample.py)                                  
+                    INFO     --- rep #0 --- (sample.py)                         
+[12/04/26 12:33:18] INFO     rep#0 chunk[0:1] 28.00s for batch=1                
+                             (27.998s/motion). (sample.py)                      
+[12/04/26 12:33:18] INFO     Saved motion features at                           
+                             [/mnt/d/Projects/SSH/ican/experiments/unimate/20261
+                             204-sheep-keyframe-inbetween-5060-r01/outputs/jump_
+                             text_42/samples/motions/Sheep-text_jump-rep_0-0.npy
+                             ] (visualization.py)                               
+                    INFO     Samples and manifest.json in                       
+                             /mnt/d/Projects/SSH/ican/experiments/unimate/202612
+                             04-sheep-keyframe-inbetween-5060-r01/outputs/jump_t
+                             ext_42/samples (sample.py)                         
+PERFORMANCE {"keyframe_mode": "text", "keyframe_case": "jump", "torch_version": "2.8.0+cu128", "cuda_available": true, "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU", "started_unix": 1796358753.9658403, "status": "completed", "elapsed_seconds": 43.49406078200002, "torch_max_memory_allocated_bytes": 462633984, "torch_max_memory_reserved_bytes": 541065216, "torch_max_memory_allocated_mib": 441.2021484375, "torch_max_memory_reserved_mib": 516.0, "finished_unix": 1796358798.6022267}

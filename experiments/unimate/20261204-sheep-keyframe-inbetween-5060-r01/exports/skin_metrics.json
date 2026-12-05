@@ -1,0 +1,214 @@
+{
+  "jump_reference": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/jump_reference/Sheep-jump_reference-rep_0-0.glb",
+    "glb_sha256": "be3b6c60572e1603f6c15fe974302b215769565c2631da91de484594af176f79",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "whole_mesh_initial_min_z": -1.2934124526964297e-07,
+    "whole_mesh_final_min_z": -2.1900767421811906e-07,
+    "max_ground_penetration": 0.00867996271699667,
+    "max_ground_penetration_frame": 12,
+    "max_adjacent_vertex_displacement": 0.114182668625837,
+    "max_adjacent_vertex_displacement_to_frame": 39,
+    "worst_frame_p99_edge_stretch": 1.4270214288938332,
+    "max_edge_stretch": 1.7083858735345803,
+    "all_four_skin_airborne_frames": 19,
+    "all_four_skin_airborne_intervals": [
+      [
+        20,
+        38
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      0.0019057566532865167,
+      0.0010683113941922784,
+      -2.1900767421811906e-07
+    ],
+    "root_height_range": 0.39410245418548584,
+    "ground_penetration_note": "Recorded descriptively; light penetration is not a pass/fail veto in this experiment."
+  },
+  "jump_linear": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/jump_linear/Sheep-jump_linear-rep_0-0.glb",
+    "glb_sha256": "311129bb0c6ff0a21c73d4ca180dd792565aa3bae551f220c3f6dbda72adabb9",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "whole_mesh_initial_min_z": -1.2934124526964297e-07,
+    "whole_mesh_final_min_z": -2.1900767421811906e-07,
+    "max_ground_penetration": 2.1900767421811906e-07,
+    "max_ground_penetration_frame": 59,
+    "max_adjacent_vertex_displacement": 0.0016949772834788067,
+    "max_adjacent_vertex_displacement_to_frame": 13,
+    "worst_frame_p99_edge_stretch": 1.0000019649636596,
+    "max_edge_stretch": 1.0000056448566834,
+    "all_four_skin_airborne_frames": 0,
+    "all_four_skin_airborne_intervals": [],
+    "last3_whole_mesh_min_z": [
+      -2.17980726802125e-07,
+      -2.1849419340469467e-07,
+      -2.1900767421811906e-07
+    ],
+    "root_height_range": 4.0512531995773315e-08,
+    "ground_penetration_note": "Recorded descriptively; light penetration is not a pass/fail veto in this experiment."
+  },
+  "jump_aligned_42": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/jump_aligned_42/Sheep-jump_aligned_42-rep_0-0.glb",
+    "glb_sha256": "91e0a3b9f36b8ea0607f47f61b0e55608053767b64f530e2915428a2b204e325",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "whole_mesh_initial_min_z": -1.2934124526964297e-07,
+    "whole_mesh_final_min_z": -1.5963587429723702e-07,
+    "max_ground_penetration": 0.02783050946891308,
+    "max_ground_penetration_frame": 40,
+    "max_adjacent_vertex_displacement": 0.15852036318807686,
+    "max_adjacent_vertex_displacement_to_frame": 1,
+    "worst_frame_p99_edge_stretch": 1.470897891662565,
+    "max_edge_stretch": 1.7021741690146326,
+    "all_four_skin_airborne_frames": 3,
+    "all_four_skin_airborne_intervals": [
+      [
+        5,
+        7
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      0.0018915444379672408,
+      0.003575533162802458,
+      -1.5963587429723702e-07
+    ],
+    "root_height_range": 0.06632334738969803,
+    "ground_penetration_note": "Recorded descriptively; light penetration is not a pass/fail veto in this experiment."
+  },
+  "jump_aligned_43": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/jump_aligned_43/Sheep-jump_aligned_43-rep_0-0.glb",
+    "glb_sha256": "975c332991cfe442303a9c5112055b4f6cb6dec842c3ae8c93a83b0ed9d9f5d2",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "whole_mesh_initial_min_z": -1.2934124526964297e-07,
+    "whole_mesh_final_min_z": -1.5963587429723702e-07,
+    "max_ground_penetration": 0.030297037214040756,
+    "max_ground_penetration_frame": 48,
+    "max_adjacent_vertex_displacement": 1.251280840299714,
+    "max_adjacent_vertex_displacement_to_frame": 59,
+    "worst_frame_p99_edge_stretch": 1.433447610965931,
+    "max_edge_stretch": 1.7225800033350793,
+    "all_four_skin_airborne_frames": 9,
+    "all_four_skin_airborne_intervals": [
+      [
+        50,
+        58
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      0.7714424729347229,
+      0.8172083497047424,
+      -1.5963587429723702e-07
+    ],
+    "root_height_range": 1.0439146757125854,
+    "ground_penetration_note": "Recorded descriptively; light penetration is not a pass/fail veto in this experiment."
+  },
+  "bow_reference": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/bow_reference/Sheep-bow_reference-rep_0-0.glb",
+    "glb_sha256": "89cb518deb68895a19641767b16e409ece70c17ca4d36b036c0cc1c361a043c3",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "whole_mesh_initial_min_z": 0.001952821621671319,
+    "whole_mesh_final_min_z": -0.014879579655826092,
+    "max_ground_penetration": 0.01773909106850624,
+    "max_ground_penetration_frame": 53,
+    "max_adjacent_vertex_displacement": 0.014763924545275779,
+    "max_adjacent_vertex_displacement_to_frame": 23,
+    "worst_frame_p99_edge_stretch": 1.3527904377052147,
+    "max_edge_stretch": 1.4695460891741519,
+    "all_four_skin_airborne_frames": 0,
+    "all_four_skin_airborne_intervals": [],
+    "last3_whole_mesh_min_z": [
+      -0.014923754148185253,
+      -0.014771336689591408,
+      -0.014879579655826092
+    ],
+    "root_height_range": 0.007311732973903418,
+    "ground_penetration_note": "Recorded descriptively; light penetration is not a pass/fail veto in this experiment."
+  },
+  "bow_linear": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/bow_linear/Sheep-bow_linear-rep_0-0.glb",
+    "glb_sha256": "c04cbca5ed10f2a8784dcfa97e7b07727a17fdb1c262689feb6e25c1de172fcc",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "whole_mesh_initial_min_z": 0.001952821621671319,
+    "whole_mesh_final_min_z": -0.014879579655826092,
+    "max_ground_penetration": 0.015883687883615494,
+    "max_ground_penetration_frame": 51,
+    "max_adjacent_vertex_displacement": 0.004909497344171464,
+    "max_adjacent_vertex_displacement_to_frame": 59,
+    "worst_frame_p99_edge_stretch": 1.3527904377052147,
+    "max_edge_stretch": 1.4695460891741519,
+    "all_four_skin_airborne_frames": 0,
+    "all_four_skin_airborne_intervals": [],
+    "last3_whole_mesh_min_z": [
+      -0.015337579883635044,
+      -0.015125757083296776,
+      -0.014879579655826092
+    ],
+    "root_height_range": 0.000915827346034348,
+    "ground_penetration_note": "Recorded descriptively; light penetration is not a pass/fail veto in this experiment."
+  },
+  "bow_aligned_42": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/bow_aligned_42/Sheep-bow_aligned_42-rep_0-0.glb",
+    "glb_sha256": "9a2b8a111225faef33c573eee67bece9b8abd24a3339a0d773a49673c3e3765d",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "whole_mesh_initial_min_z": 0.001952821621671319,
+    "whole_mesh_final_min_z": -0.014879579655826092,
+    "max_ground_penetration": 0.021305374801158905,
+    "max_ground_penetration_frame": 1,
+    "max_adjacent_vertex_displacement": 0.2315773359349933,
+    "max_adjacent_vertex_displacement_to_frame": 1,
+    "worst_frame_p99_edge_stretch": 1.4529409765140453,
+    "max_edge_stretch": 1.6931434637745253,
+    "all_four_skin_airborne_frames": 0,
+    "all_four_skin_airborne_intervals": [],
+    "last3_whole_mesh_min_z": [
+      -0.002030377509072423,
+      -0.0066374242305755615,
+      -0.014879579655826092
+    ],
+    "root_height_range": 0.06624338775873184,
+    "ground_penetration_note": "Recorded descriptively; light penetration is not a pass/fail veto in this experiment."
+  },
+  "bow_aligned_43": {
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/bow_aligned_43/Sheep-bow_aligned_43-rep_0-0.glb",
+    "glb_sha256": "a6766ba765ff2eb4bb0f0035e2d60cb687b079398509683057821f116c2947a5",
+    "frames": 60,
+    "fps": 30,
+    "vertices_per_frame": 1258,
+    "whole_mesh_initial_min_z": 0.001952821621671319,
+    "whole_mesh_final_min_z": -0.014879579655826092,
+    "max_ground_penetration": 0.022094691172242165,
+    "max_ground_penetration_frame": 49,
+    "max_adjacent_vertex_displacement": 0.2362125539590985,
+    "max_adjacent_vertex_displacement_to_frame": 1,
+    "worst_frame_p99_edge_stretch": 1.533023965321612,
+    "max_edge_stretch": 1.70192196928413,
+    "all_four_skin_airborne_frames": 10,
+    "all_four_skin_airborne_intervals": [
+      [
+        8,
+        17
+      ]
+    ],
+    "last3_whole_mesh_min_z": [
+      -0.009579242207109928,
+      -0.017315315082669258,
+      -0.014879579655826092
+    ],
+    "root_height_range": 0.06899247318506241,
+    "ground_penetration_note": "Recorded descriptively; light penetration is not a pass/fail veto in this experiment."
+  }
+}

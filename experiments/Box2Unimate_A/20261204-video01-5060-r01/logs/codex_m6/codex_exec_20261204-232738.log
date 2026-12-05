@@ -1,0 +1,2708 @@
+RUN_START 2026-12-04 23:27:38 CST
+codex=/home/felix/.local/bin/codex
+codex_version=codex-cli 0.174.0
+cwd_will_be=/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+prompt=/mnt/c/Users/felix/AppData/Local/Temp/codex_m6_prompt.md
+sandbox_mode=danger-full-access
+forbidden_flags=none (no --dangerously-bypass-approvals-and-sandbox / --yolo / --auto)
+ARCHIVE_PRESENT /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/pre_fullaccess_blocked_20261204-224912
+ARCHIVE_PRESENT /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m3/pre_codex_first_m3_run
+WROTE_BEFORE /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m6/snapshot_before_20261204-232738.txt
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a241ab-35c5-7671-b414-5d9d3ecbde04
+--------
+user
+You are the implementer for Box2Unimate_A M6 animation export on the same r01 run, after independently verified M5 PASS with documented residuals. Follow this prompt exactly.
+
+# Working root (the only place you may write)
+
+/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/
+
+This session uses official Codex full access (`-s danger-full-access`). Write only inside this experiment directory. Do not modify original DancingBox or UniMate workspaces, weights, or existing results. Read official sources only. Do not use --add-dir.
+
+Do not delete or redo M0–M5 or overwrite:
+- logs/codex_m3/pre_codex_first_m3_run/
+- logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/
+- intermediate/m2/attempt1_s1p06/ and attempt2_s0497_2CS/
+- intermediate/m4/ official 32-run tensors and intermediate/m5/ stitched npz/mp4/csv (read-only except you may add M6 outputs elsewhere, e.g. outputs/animated/ and intermediate/m6/)
+
+# Already done (not end-to-end success)
+
+M5 stitched five sequences under intermediate/m5/{dense_seed_42,dense_seed_43,sparse_seed_42,sparse_seed_43,linear_baseline}/, each with stitched_motion.npz (371 poses), stitched_preview.mp4, window_seam_metrics.csv.
+
+M5 residuals that MUST stay visible and must influence export choices:
+- Two position tracks in each NPZ: `weighted_global_positions` (kept wrist proxy very close, 8.94e-12, but bone-length deviation up to 0.24615) and official fixed-bone FK `global_positions` (bone length ~1e-16, FK wrist proxy error up to 0.57240 on sparse_seed_43).
+- Seam steps: Linear overlap rotation up to 29.79°, junction rotation up to 12.64°; weighted position junction up to 0.05471.
+- M2 residuals: wrist is Clean-arm-center proxy, elbow is two-bone IK, s=0.496558 estimate, 82/371 slight clamps (max reach error ~0.0514), legs/right arm at T-pose.
+- Linear 37 clamped window slots including overlap are estimates, not new MoCap.
+
+# THIS TASK SCOPE (hard stop after M6)
+
+Implement and run M6 only: official animation export + re-import checks + comparison video.
+
+Do NOT start M7 metrics pack or M8 final report in this task, even if M6 passes.
+
+# GPU
+
+If export or video would use the GPU, first re-check nvidia-smi and torch CUDA, save logs/nvidia_smi_pre_m6.txt. If another compute job is using the GPU, do not kill it; stop and report BLOCKED. If work is CPU-only, say so.
+
+# Required export method
+
+Prefer official UniMate animation recovery and Blender export. Do not invent a second FK inconsistent with official recovery. Do not train, edit weights, download models, or install new dependencies (including Blender). If the official path needs a Blender executable or a bpy feature that is missing, STOP, status BLOCKED or FAIL as appropriate, record the exact missing tool, and do not work around with an unofficial exporter. This machine previously had a bpy 4.0 module in some environments and no `blender` executable on PATH — measure the current environment; do not assume.
+
+Document clearly which M5 track is exported (official FK `global_positions` vs weighted positions vs official local_rotations+offsets) and why, given the bone-length vs wrist-error tradeoff. Skinned export should not use a track that you have measured will explode the mesh, unless you also report that failure honestly.
+
+# Required outputs
+
+```text
+outputs/animated/
+    Box2Unimate_A_dense_seed42.glb
+    Box2Unimate_A_dense_seed43.glb
+    Box2Unimate_A_sparse_seed42.glb
+    Box2Unimate_A_sparse_seed43.glb
+    Box2Unimate_A_dense_seed42.fbx
+    Box2Unimate_A_sparse_seed42.fbx
+    Box2Unimate_A_comparison.mp4
+```
+
+Re-import GLB/FBX and verify, from files: joint count, parent hierarchy, animation action, FCurve count, frame range, FPS, skin vertex movement, whether the mesh explodes, NaN, whether the animation plays.
+
+Comparison video: at least four synchronized panels — (1) original puppet video, (2) BBox + IK skeleton, (3) Linear baseline, (4) UniMate result — 30 FPS H.264 MP4. Environment may have imageio/imageio_ffmpeg and no cv2 / no ffmpeg on PATH; use already-installed tools only.
+
+# Deliverables also
+
+- reports/M6_REPORT.md (Chinese is fine): environment (blender/bpy), export path, which track was exported, re-import measurements, comparison-video status, M5/M2 residuals, PASS/FAIL/BLOCKED, M7+ not started.
+- reports/CODEX_M6_NOTE.md with commands and exit codes.
+- logs/m6_status.json and logs/m6_runner.log with Beijing timestamps and process exit codes.
+- Re-import/check logs or JSON under intermediate/m6/ or logs/.
+
+Never mark a failed or blocked stage as PASS. Do not hide a mesh explosion, missing file, or failed encode.
+
+# Last message
+
+State M6 PASS/FAIL/BLOCKED; which files exist; re-import results; whether comparison video was written; blender/bpy findings; exit codes; whether M7+ was correctly not started.
+
+Do not self-declare overall experiment acceptance.
+
+codex
+I’ll check the installed Blender tools and the official UniMate recovery path, then run M6 within the experiment directory.
+exec
+/bin/bash -lc "pwd; ls -la; ls reports logs; rg --files -g 'AGENTS.md' -g '*.py' -g '*.sh' | head -80; command -v blender; command -v ffmpeg; ls /home/felix" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 139ms:
+/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+total 0
+drwxrwxrwx 1 felix felix 512 Dec  4 22:49 .
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 ..
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 configs
+drwxrwxrwx 1 felix felix 512 Dec  4 23:01 intermediate
+drwxrwxrwx 1 felix felix 512 Dec  4 23:27 logs
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 outputs
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 references
+drwxrwxrwx 1 felix felix 512 Dec  4 23:24 reports
+drwxrwxrwx 1 felix felix 512 Dec  4 23:22 scripts
+drwxrwxrwx 1 felix felix 512 Dec  4 22:38 visualizations
+logs:
+codex_m3
+codex_m4
+codex_m5
+codex_m6
+codex_smoke
+created_at.txt
+gpu_precheck.json
+gpu_precheck_m4.json
+m0_audit.log
+m0_audit_runner.log
+m0_overlay_fix.log
+m0_overlay_fix_runner.log
+m0_status.json
+m1_geometry.log
+m1_geometry_runner.log
+m1_status.json
+m2_ik.log
+m2_ik_runner.log
+m2_status.json
+m3_features.log
+m3_features_codex_runner.log
+m3_features_runner.log
+m3_status.json
+m4_preservation_check.log
+m4_runner.log
+m4_status.json
+m4_verification.log
+m5_runner.log
+m5_status.json
+nvidia_smi_pre_m4.txt
+nvidia_smi_pre_smoke.txt
+smoke_runner.log
+smoke_status.json
+
+reports:
+AUDIT_REPORT.md
+CODEX_M3_NOTE.md
+CODEX_M4_NOTE.md
+CODEX_M5_NOTE.md
+CODEX_SMOKE_NOTE.md
+IK_REPORT.md
+M0_AUDIT_REPORT.md
+M1_REPORT.md
+M3_REPORT.md
+M4_REPORT.md
+M5_REPORT.md
+SMOKE_REPORT.md
+bbox_audit.csv
+source_manifest.json
+scripts/m4_inference.py
+scripts/m3_features.py
+scripts/m2_ik.py
+scripts/m1_geometry.py
+scripts/m0_audit.py
+scripts/fix_m0_overlays.py
+scripts/external_inference.py
+scripts/m5_stitch.py
+scripts/m4_report.py
+scripts/m4_linear.py
+scripts/run_m5.sh
+scripts/run_m4.sh
+scripts/run_smoke.sh
+references/src_snippets/pcds2bboxs.py
+/home/felix/bin/blender
+_cli-sandbox
+bin
+blender-4.0.2-linux-x64
+datasets
+downloads
+hf-cache
+miniconda.sh
+miniconda3
+miniforge3
+projects
+
+exec
+/bin/bash -lc "cat reports/source_manifest.json | head -100; cat scripts/run_m5.sh; ls -la logs/codex_m6 outputs/animated; ls configs; readlink -f /home/felix/bin/blender; ls -la /home/felix/bin/blender; rg -n 'unimate|video|python' configs scripts/m5_stitch.py | head -100; for p in . .. ../.. ../../.. ../../../..; do if test -f \""'$p/AGENTS.md"; then cat "$p/AGENTS.md"; fi; done' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+{
+  "experiment": "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01",
+  "created": "2026-12-04 22:05:10 Beijing time (Asia/Shanghai, UTC+8)",
+  "elapsed_seconds": 1250.2629961967468,
+  "inputs": {
+    "video01": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01",
+    "metadata": {
+      "video_id": "video_01",
+      "original_filename": "VID_20261203_183137.mp4",
+      "original_sha256": "e7b65892530d6c2871764dd9009730e1f3e0d09036c6b575bfcd30bac234f422",
+      "original_bytes": 25800976,
+      "codec": "hevc",
+      "stored_resolution": [
+        1920,
+        1080
+      ],
+      "display_resolution": [
+        1080,
+        1920
+      ],
+      "rotation_metadata_degrees": -90,
+      "fps": 30.0,
+      "frames": 371,
+      "duration_seconds": 12.366667,
+      "pixel_format": "yuv420p",
+      "processed_filename": "processed_h264.mp4",
+      "processed_bytes": 19323760,
+      "processed_sha256": "d7b88a64c07897921aabf212275d05bae4dec943e23531712b52ddbd6c5050ef",
+      "processed_codec": "h264",
+      "processing": "Decode display rotation, H.264 CRF 18, no resizing, no frame sampling, audio removed",
+      "frame_mapping": "identity: processed frame i = original frame i; timestamp_seconds = i / 30; i = 0..370",
+      "motion": "Wooden mannequin left arm raised and lowered; torso and legs mostly fixed on stand",
+      "quality": "Fixed camera, complete mannequin and table visible, strong hand occlusion during manipulation"
+    },
+    "hashes": {
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/metadata.json": {
+        "sha256": "be784710352446be687c7ca22b5b42a54c5a50d648decd5dea32d54ffcece498",
+        "bytes": 1039,
+        "mtime": 1796297624.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/clicks.json": {
+        "sha256": "9a084672649adf42ae1b57138887421c3d39e545c143d6e39c16fed8d6894f2e",
+        "bytes": 435,
+        "mtime": 1796297624.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/frame_mapping.csv": {
+        "sha256": "4b69aa82a4ef4da3eb46b75be46b4aff7273e3b031a511670506453fcb049a49",
+        "bytes": 7692,
+        "mtime": 1796297624.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/mocap_frame_mapping.csv": {
+        "sha256": "8c3d9df294b94c3271b92764a6a4eff902fd0f032413e1f8fcbd849c09f1dee4",
+        "bytes": 4341,
+        "mtime": 1796298363.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/bboxs.npy": {
+        "sha256": "be4bb0e306c3224093d86f5aef456ef7f70dc1efd0eb27f0293a709817fbba69",
+        "bytes": 71552,
+        "mtime": 1796298361.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/tracks.npy": {
+        "sha256": "1cafc5b38b7ca5189917b31c41dc1d893ab27e4f369b29ae830d044e032bb77c",
+        "bytes": 2281753,
+        "mtime": 1796298329.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/tracked_points.npy": {
+        "sha256": "195f27a5d2983ac5c42a1d3c6319ff12a3cb5fb9dc786692730cfcb6a8f17497",
+        "bytes": 3004737,
+        "mtime": 1796298325.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/video_segments.npy": {
+        "sha256": "400db5fed48297f294fe329b121927aba9abc7295e3f542f4e776ae6e7fe5e32",
+        "bytes": 141778670,
+        "mtime": 1796298269.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/diagnostics.json": {
+        "sha256": "74ea57cb5ce862ea94003a1ec146c9b0686b0232f456618ab994b55edb37bcdc",
+        "bytes": 1347,
+        "mtime": 1796298363.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/processed_h264.mp4": {
+        "sha256": "d7b88a64c07897921aabf212275d05bae4dec943e23531712b52ddbd6c5050ef",
+        "bytes": 19323760,
+        "mtime": 1796297623.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/VID_20261203_183137.mp4": {
+        "sha256": "e7b65892530d6c2871764dd9009730e1f3e0d09036c6b575bfcd30bac234f422",
+        "bytes": 25800976,
+        "mtime": 1796293910.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/first_frame.png": {
+        "sha256": "b2412869085516e208f06deca83344b673097b520de230797a37df4d41bb224b",
+        "bytes": 1550275,
+        "mtime": 1796297625.0
+      },
+      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/annotation_mask_0.png": {
+        "sha256": "da166477317be9575e22b77f2d5b052c81a3fffebb630ee92a1022c22ca2a434",
+        "bytes": 289016,
+        "mtime": 1796298553.1778615
+      },
+#!/usr/bin/env bash
+set -u
+cd -- "$(dirname -- "$0")/.." || exit 1
+export TZ=Asia/Shanghai PYTHONDONTWRITEBYTECODE=1 HF_HOME=/home/felix/hf-cache
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 CUDA_VISIBLE_DEVICES=""
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python=/home/felix/miniconda3/envs/unimate/bin/python
+log=logs/m5_runner.log
+start=$(date -Iseconds)
+printf 'RUN_START %s Beijing (Asia/Shanghai, UTC+8)\n' "$start" >> "$log"
+"$python" -B scripts/m5_stitch.py >> "$log" 2>&1
+code=$?
+end=$(date -Iseconds)
+printf 'RUN_END %s Beijing (Asia/Shanghai, UTC+8) exit=%s\n' "$end" "$code" >> "$log"
+"$python" -B - "$start" "$end" "$code" <<'PY'
+import json
+import sys
+from pathlib import Path
+start, end, code = sys.argv[1:]
+status = dict(stage="M5", status="PASS" if code == "0" else "FAIL",
+              RUN_START=start, RUN_END=end, timezone="Asia/Shanghai", exit=int(code),
+              device="CPU", validation="intermediate/m5/validation.json", m6_plus_started=False)
+Path("logs/m5_status.json").write_text(json.dumps(status, indent=2) + "\n")
+PY
+exit "$code"
+logs/codex_m6:
+total 128
+drwxrwxrwx 1 felix felix    512 Dec  4 23:27 .
+drwxrwxrwx 1 felix felix    512 Dec  4 23:27 ..
+-rwxrwxrwx 1 felix felix   8678 Dec  4 23:27 codex_exec_20261204-232738.log
+-rwxrwxrwx 1 felix felix      0 Dec  4 23:27 codex_last_message_20261204-232738.txt
+-rwxrwxrwx 1 felix felix 112275 Dec  4 23:27 snapshot_before_20261204-232738.txt
+
+outputs/animated:
+total 0
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 .
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 ..
+/home/felix/blender-4.0.2-linux-x64/blender
+lrwxrwxrwx 1 felix felix 43 Nov 21 23:01 /home/felix/bin/blender -> /home/felix/blender-4.0.2-linux-x64/blender
+scripts/m5_stitch.py:20:UNI = Path("/mnt/d/Projects/SSH/ican/unimate/UniMate_Local")
+scripts/m5_stitch.py:25:from unimate.utils.motion_utils import (
+scripts/m5_stitch.py:26:    compute_rots_from_tpos, compute_unimate_motion_feats,
+scripts/m5_stitch.py:27:    recover_unimate_anim_from_rot, recover_unimate_joint_pos_from_ric,
+scripts/m5_stitch.py:175:            p = recover_unimate_joint_pos_from_ric(raw)
+scripts/m5_stitch.py:177:            q = recover_unimate_anim_from_rot(raw, parents, offsets).rotations.qs
+scripts/m5_stitch.py:214:    raw = compute_unimate_motion_feats(positions, Quaternions(quats), parents, facing)
+scripts/m5_stitch.py:220:    terminal = compute_unimate_motion_feats(
+scripts/m5_stitch.py:224:    ric = recover_unimate_joint_pos_from_ric(recovery)
+scripts/m5_stitch.py:225:    anim = recover_unimate_anim_from_rot(recovery, parents, offsets)
+
+exec
+/bin/bash -lc "export PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' TZ=Asia/Shanghai
+blender -b -t 1 --factory-startup --python-expr \"import bpy; print(bpy.app.version_string); print(bpy.ops.export_scene.gltf.get_rna_type().identifier,bpy.ops.export_scene.fbx.get_rna_type().identifier,bpy.ops.import_scene.gltf.get_rna_type().identifier,bpy.ops.import_scene.fbx.get_rna_type().identifier)\"
+rg -n 'export_scene|blender|\\.fbx|\\.glb' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local --glob '*.py' --glob '*.md' | head -100
+sed -n '195,300p' scripts/m5_stitch.py
+find intermediate/m2 intermediate/m5 -maxdepth 2 -type f | head -65
+/home/felix/miniconda3/envs/unimate/bin/python -B -c \"import importlib.util as u; print({x:bool(u.find_spec(x)) for x in ['bpy','imageio','imageio_ffmpeg','PIL','cv2']})\"" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 1111ms:
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+4.0.2
+EXPORT_SCENE_OT_gltf EXPORT_SCENE_OT_fbx IMPORT_SCENE_OT_gltf IMPORT_SCENE_OT_fbx
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+
+Blender quit
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/README.md:33:│   └── TohsakaRin/Art_TohsakaRin_00.fbx 等 43 个文件
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/README.md:35:│   ├── Art_TohsakaRin_00_simplified.fbx   # 321→22 关节简化 FBX（非破坏，原文件在上级目录）
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/README.md:36:│   ├── tohsaka_rin/                       # canonical 资产（.glb / cond.npy / annotation.json）
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/README.md:75:# 动画导出（.npy → .glb/.fbx/mp4；上一步结束会提示具体命令）
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/README.md:90:所有 `.glb` / `.fbx` 动画可用 **Blender 4.0+** 直接打开（`File → Import`）。产物绝对路径清单见
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/BATCH_GENERATION_REPORT.md:38:- canonical 资产（`<key>/` 下 `.glb + cond.npy + annotation.json + summary.json + preview.png`）19/19 构建成功。
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/BATCH_GENERATION_REPORT.md:43:- 鸟 15 条（基础 5 + 中等 5 + 动态 5）→ bird.glb。
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/BATCH_GENERATION_REPORT.md:81:  - `animated\*.glb` + `*.fbx`（318+318 个蒙皮动画，Blender 4.0+ 可直接打开）
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md:30:环境：Miniconda3（`~/miniconda3`）+ conda env `unimate`（Python 3.10.22），依赖按 `requirements-5090.txt` 适配（torch 2.8.0+cu128 为首个稳定支持 sm_120 的版本线）。Blender 4.0.2 从服务器打包拉回，位于 WSL `~/blender-4.0.2-linux-x64/`（`~/bin/blender`）。
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md:41:`provided_models\TohsakaRin\Art_TohsakaRin_00.fbx`（12.3 MB + 32 个贴图 PNG），通过 Blender 4.0 检查：
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md:68:`assets\tohsaka_rin\Art_TohsakaRin_00_simplified.fbx`（3.9 MB）。**原始 FBX 未做任何修改**（`provided_models\` 目录保持原样）。
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md:72:`python -m data_process.rig_preprocess run --input ..._simplified.fbx --output_dir .../tohsaka_rin --annotate rule`，22 关节 0 flagged，rule 自动标注 + preview.png 骨架图审核后，**人工修正 5 处**（该 rig 特殊命名所致）：
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md:82:修正后标注存档：`assets\tohsaka_rin\tohsaka_rin\annotation_reviewed.json`，canonical 资产（`Art_TohsakaRin_00_simplified.glb` 24 MB、`cond.npy`、`summary.json`）于服务器重建成功（22 关节，`dropped_translation` 全 0）。
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md:106:### 动画导出（.npy → .glb + .fbx，Blender FK 重定向）
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md:160:- `D:\Projects\SSH\ican\unimate\UniMate_Local\provided_models\TohsakaRin\Art_TohsakaRin_00.fbx`（原始，未修改）
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md:161:- `D:\Projects\SSH\ican\unimate\UniMate_Local\assets\tohsaka_rin\Art_TohsakaRin_00_simplified.fbx`
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md:162:- `D:\Projects\SSH\ican\unimate\UniMate_Local\assets\tohsaka_rin\tohsaka_rin\Art_TohsakaRin_00_simplified.glb`（canonical，含 T-pose 蒙皮）
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md:168:- 蒙皮动画：`samples\animated\*.glb`（9 个）+ `samples\animated\*.fbx`（9 个）
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md:174:- 蒙皮动画：`samples_local\animated\*.glb`（9 个）+ `samples_local\animated\*.fbx`（9 个）
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md:181:> GLB/FBX 打开方式：Blender 4.0+ → File → Import → glTF 2.0 (.glb) / FBX (.fbx)，时间轴已有 60 帧动作。
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/03_EXPERIMENTS.md:57:4. `animated/*.glb` 含非空 `animations`，`*.fbx` 非空可被 Blender 重新加载；
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/03_EXPERIMENTS.md:83:python -m data_process.rig_preprocess run --input <asset>.glb \
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/03_EXPERIMENTS.md:86:python -m data_process.rig_preprocess run --input <asset>.glb \
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/03_EXPERIMENTS.md:95:阻碍：尚缺一个**合法的独立第三方 rigged GLB**。若不补充资产，可用 `assets/examples/shark/shark.glb` 走通流程并明确标注「不等同于未见骨架测试」。
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/03_EXPERIMENTS.md:152:3. **带 Mesh 动画导出成功**：`animated/*.glb` glTF 2.0 头合法、animations 非空（102 channels）、含 mesh+skin；FBX 非空。
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/scripts/verify_outputs.py:9:  4. --require-animated 时：animated/ 下每个 motion 都有非空 .glb/.fbx，
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/scripts/verify_outputs.py:145:            for ext in (".glb", ".fbx"):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/scripts/verify_outputs.py:151:                elif ext == ".glb":
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/scripts/verify_outputs.py:153:                    results.append(("OK" if ok3 else "FAIL", f"animated/{stem}.glb", msg3))
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/scripts/verify_outputs.py:155:                    results.append(("OK", f"animated/{stem}.fbx", f"{os.path.getsize(p)} bytes"))
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/05_REPRODUCTION.md:52:预期产物：`artifacts/eagle/{motions/*.npy, animations/*_fk.mp4, manifest.json, animated/*.glb+fbx}`。
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/05_REPRODUCTION.md:81:3. **导出需要 Blender 二进制**（stage-5 脚本硬编码 `blender -b -P`，pip bpy 模块不被它使用）：
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/05_REPRODUCTION.md:82:   清华镜像下载 `blender-4.0.2-linux-x64.tar.xz` 解压后软链到 PATH，并
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/tools/batch_generate.py:102:    n = len([f for f in os.listdir(adir) if f.endswith(".glb")]) if os.path.isdir(adir) else 0
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/01_ENVIRONMENT.md:110:7. **导出依赖 Blender 二进制**：stage-5 包装脚本硬编码 `blender -b -P`（pip bpy 模块不被它使用），
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/01_ENVIRONMENT.md:111:   从清华镜像安装 `blender-4.0.2-linux-x64.tar.xz` + `apt install libsm6 libxrender1 libxkbcommon0 libgl1 libegl1` 等；
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/02_ARCHITECTURE.md:69:| 核心驱动 | `data_process/mesh_animation/animate_motion.py` | 读 cond + motion（npy 或 npz）→ 对齐骨骼（`sync_armature_bones`、`motion_axis_alignment`）→ 计算每骨骼 keyframe → 绑为 Blender Action → 导出 `.glb` + `.fbx` |
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/02_ARCHITECTURE.md:110:    CH["canonical GLB<br/>{object_type}.glb"] --> M
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/02_ARCHITECTURE.md:111:    M --> N["animated/*.glb + *.fbx<br/>带动画的最终资产"]
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/02_ARCHITECTURE.md:121:     ├─ AssetResolver 解析 --asset（rig_preprocess 目录 → cond.npy + *.glb）
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/02_ARCHITECTURE.md:130:             └─ data_process/mesh_animation/animate_motion.py → animated/*.glb/.fbx
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/scripts/collect_artifacts.py:9:  .glb          -> 解析 glTF 头，含非空 animations 为 OK，否则 STATIC/BAD
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/scripts/collect_artifacts.py:76:    if ext == ".glb":
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/scripts/collect_artifacts.py:113:                elif ext == ".glb":
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/04_INPUT_OUTPUT.md:15:| rig_preprocess 输出 | 任意目录 | `python -m data_process.rig_preprocess run --input x.glb --output_dir <dir>` 的产物，结构同上 |
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/04_INPUT_OUTPUT.md:64:├── <name>.glb          # canonical rest-pose 资产（关节顺序存于文件内）
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/reports/04_INPUT_OUTPUT.md:65:├── <name>.fbx          # --formats glb,fbx 时
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/scripts/simplify_rin_fbx.py:1:# Blender 4.0 headless: 将 Art_TohsakaRin_00.fbx（321 关节）简化为 22 个核心关节
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/scripts/simplify_rin_fbx.py:16:bpy.ops.import_scene.fbx(filepath="/root/autodl-tmp/rin/Art_TohsakaRin_00.fbx")
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/scripts/simplify_rin_fbx.py:71:bpy.ops.export_scene.fbx(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/scripts/simplify_rin_fbx.py:72:    filepath="/root/autodl-tmp/rin/Art_TohsakaRin_00_simplified.fbx",
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_truebones.py:4:clip, named ``{Species}-{Action}.fbx``, all in a single directory (the same
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_truebones.py:22:from data_process.utils.blender_export import (
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_truebones.py:26:from data_process.utils.blender_render import (
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_truebones.py:104:                        help="Flat directory of per-clip {Species}-{Action}.fbx files.")
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_truebones.py:145:                   if p.is_file() and p.suffix.lower() == ".fbx")
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/canonical_assets.py:5:``--glb_only``), write ``<assets_dir>/<object_type>.glb``: the asset rebuilt
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/canonical_assets.py:14:        --char_path dataset/canonical_assets/<ds>/<type>.glb \\
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/canonical_assets.py:31:character in the export's ``rigs/`` gets ``<assets_dir>/<character>.glb``.
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/canonical_assets.py:82:from data_process.utils.blender_export import (  # noqa: E402
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/canonical_assets.py:227:    """Write ``<assets_dir>/<object_type>.glb`` (module docstring; *assets_dir*
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/canonical_assets.py:228:    defaults to :func:`default_assets_dir`), plus ``<object_type>.fbx`` when
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/canonical_assets.py:248:                        for f in os.listdir(d) if f.endswith('.glb') and not f.startswith('.')})
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/canonical_assets.py:249:        jobs = [(c, os.path.join(src_dir, f'{c}.glb'), 'mixamo') for c in chars
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/canonical_assets.py:253:        jobs = [(t, os.path.join(src_dir, f'{t}.glb'), t) for t in types]
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/canonical_assets.py:261:        final = os.path.join(out_dir, f'{name}.glb')
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/canonical_assets.py:304:            os.replace(partial + '.glb', final)
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/canonical_assets.py:330:                f"'no_source' = no {export_dir}/{PROCESSED_GLB_DIR}/<asset>.glb)")
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_tpose.py:11:  - subdirectory: ``<data_dir>/<obj_type>/*.fbx``  -> one grid per object
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_tpose.py:26:from data_process.utils.blender_export import (
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_tpose.py:29:from data_process.utils.blender_render import (
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_tpose.py:75:                              if f.suffix.lower() == ".fbx")
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_tpose.py:137:                        help="Group {Species}-{Action}.fbx files by species "
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/extract_features.py:243:                        help="Afterwards bake <data_dir>/rigs/<asset>.glb (the export stage's "
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/feature_extraction/extract_features.py:245:                             "canonical frame: <canonical_assets_dir>/<object_type>.glb, driven "
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_objaverse.py:21:from data_process.utils.blender_export import (
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_objaverse.py:27:from data_process.utils.blender_render import (
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_mixamo.py:24:from data_process.utils.blender_export import discover_pose_actions
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_mixamo.py:25:from data_process.utils.blender_render import (
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_general.py:4:rigged asset per file in ``dataset/raw/general/animation/`` (``.glb``/``.gltf``,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_general.py:5:``.fbx`` also accepted; every animation of a file is a clip), exported by
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_general.py:10:  * every ``.glb``/``.gltf``/``.fbx`` file, minus ``excluded.csv``
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_general.py:11:    (``blender_export.list_asset_files``);
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_general.py:13:    (``blender_export.asset_name``);
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_general.py:15:    no pose action is found (``blender_export.discover_clip_actions``).
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_rendering/render_general.py:30:from data_process.utils.blender_export import discover_clip_actions, list_asset_files
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/vlm_caption/caption_motion.py:91:    stripping a file extension, so ``Jab_Cross.fbx`` matches the render dir
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_export/export_general.py:6:``.glb``/``.gltf``/``.fbx`` assets (mixed formats welcome). The importer is
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_export/export_general.py:14:``--save_glb`` also writes ``rigs/<asset>.glb`` per asset: the asset in its
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_export/export_general.py:25:whitespace replaced by ``_`` (``blender_export.asset_name``); two files that
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_export/export_general.py:40:      ``eve.glb``'s animation ``alert`` is the clip ``eve-alert``). Files whose action
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_export/export_general.py:43:      (``blender_export.discover_clip_actions``, shared with render_general).
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_export/export_general.py:48:    blender -b -P data_process/motion_export/export_general.py -- \
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_export/export_general.py:53:        --input assets/dragon.fbx --output_dir outputs/export
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_export/export_general.py:68:from data_process.utils.blender_export import (
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_export/export_general.py:80:GLTF_EXTS = {'.glb', '.gltf'}
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_export/export_general.py:81:FBX_EXTS = {'.fbx'}
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_export/export_general.py:279:                        help='A .glb/.gltf/.fbx file, or a directory of them.')
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_export/export_general.py:300:                        help="Also write rigs/<asset>.glb: the asset in its rest pose on the "
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/motion_export/export_general.py:304:                        help="Only add missing rigs/<asset>.glb to an existing export, for the "
+    quats[tail] = slerp(quats[tail], rest_q[tail], ease)
+    # Decode the original wrist constraints in the one global frame.
+    observed = mask[:, wrist, 0]
+    pinned = known * std + mean
+    wrist_global = -facing[:-1] * pinned[:, wrist, :3]
+    wrist_global[:, [0, 2]] += gt[:-1, 0][:, [0, 2]]
+    if not linear and not observed.all():
+        # Penalize wrist acceleration while retaining the blended samples
+        # in the fit and imposing the original pins as equality constraints.
+        n = len(gt)
+        keys = np.r_[np.flatnonzero(observed), n - 1]
+        targets = np.vstack([wrist_global[observed], gt[-1, wrist]])
+        free = np.setdiff1d(np.arange(n), keys)
+        accel = diags([1, -2, 1], [0, 1, 2], shape=(n - 2, n))
+        system = (eye(n) + 16 * (accel.T @ accel)).tocsr()
+        positions[free, wrist] = spsolve(system[free][:, free].tocsc(),
+                                        positions[free, wrist] - system[free][:, keys] @ targets)
+    positions[:-1][observed, wrist] = wrist_global[observed]
+    positions[:-1, 0, 1] = pinned[:, 0, 1]
+    raw = compute_unimate_motion_feats(positions, Quaternions(quats), parents, facing)
+    normalized = (raw - mean) / std
+    normalized[mask] = known[mask]
+    raw = normalized * std + mean
+    # Append the actual M3 terminal sample so the last velocity contributes
+    # to recovery and the last frame retains its real facing and rotations.
+    terminal = compute_unimate_motion_feats(
+        gt[-1:].repeat(2, axis=0), Quaternions(rest_q[-1:].repeat(2, axis=0)),
+        parents, Quaternions(facing.qs[-1:].repeat(2, axis=0)))
+    recovery = np.concatenate([raw, terminal])
+    ric = recover_unimate_joint_pos_from_ric(recovery)
+    anim = recover_unimate_anim_from_rot(recovery, parents, offsets)
+    shift = gt[0, 0] - ric[0, 0]
+    shift[1] = 0
+    ric += shift
+    anim.positions[:, 0] += shift
+    fk = positions_global(anim)
+    quats = anim.rotations.qs
+    length = np.linalg.norm(fk[:, 1:] - fk[:, parents[1:]], axis=-1)
+    rest = np.linalg.norm(offsets[1:], axis=-1)
+    bone_error = float(np.abs(length - rest).max())
+    ric_bone_error = float(np.abs(np.linalg.norm(ric[:, 1:] - ric[:, parents[1:]], axis=-1) - rest).max())
+    wrist_error = float(np.linalg.norm(ric[:-1][observed, wrist] - wrist_global[observed], axis=-1).max())
+    fk_wrist_error = float(np.linalg.norm(fk[:-1][observed, wrist] - wrist_global[observed], axis=-1).max())
+    require(ric.shape == fk.shape == (371, 22, 3) and normalized.shape == (370, 22, 12), label)
+    require(all(np.isfinite(v).all() for v in (normalized, ric, fk, quats)), label)
+    require(bone_error <= 1e-7 and wrist_error <= 1e-6 and np.abs(ric - positions).max() <= 1e-6
+            and np.abs(fk[-1] - gt[-1]).max() <= 1e-4, f"{label} recovery validation")
+    folder = OUT / label
+    folder.mkdir(exist_ok=True)
+    np.savez_compressed(folder / "stitched_motion.npz", global_positions=fk,
+                        weighted_global_positions=ric, local_rotations=quats,
+                        root_facing_quat=anim.orients.qs, parents=parents, tpos_offsets=offsets,
+                        fps=canonical["fps"], joint_names=names, quaternion_order="WXYZ",
+                        normalized_features=normalized, features=raw, keep_mask=mask,
+                        known_normalized_features=known, coverage=coverage,
+                        frame_ranges=ranges, stats_key="objaverse",
+                        global_velocity_per_frame=np.diff(ric, axis=0),
+                        fk_global_velocity_per_frame=np.diff(fk, axis=0))
+    rows = seam_rows(windows, ric, fk, quats)
+    with (folder / "window_seam_metrics.csv").open("w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    with np.load(folder / "stitched_motion.npz") as saved:
+        keep_error = float(np.abs(saved["normalized_features"][mask] - known[mask]).max())
+        require(keep_error == 0 and np.array_equal(saved["global_positions"], fk), label)
+        require(rows == seam_rows(windows, saved["weighted_global_positions"],
+                                  saved["global_positions"], saved["local_rotations"]), label)
+    preview_error = None
+    try:
+        preview(folder / "stitched_preview.mp4", ric, fk, parents, float(canonical["fps"]))
+    except Exception as error:
+        preview_error = repr(error)
+    result = dict(sequence=label, ranges=ranges, feature_frames=len(raw), pose_frames=len(ric),
+                  kept_channels=int(mask.sum()), normalized_keep_max=keep_error,
+                  wrist_position_max=wrist_error, fk_wrist_position_max=fk_wrist_error,
+                  fk_bone_max=bone_error, weighted_bone_max=ric_bone_error,
+                  terminal_position_max=float(np.linalg.norm(fk[-1]-gt[-1], axis=-1).max()),
+                  terminal_position_step_max=float(np.linalg.norm(ric[-1]-ric[-2], axis=-1).max()),
+                  terminal_fk_step_max=float(np.linalg.norm(fk[-1]-fk[-2], axis=-1).max()),
+                  terminal_rotation_step_max_deg=float(angle(quats[-1], quats[-2]).max()),
+                  preview_error=preview_error,
+                  seam_max={key: max(row[key] for row in rows) for key in rows[0] if key not in
+                            ("seam", "overlap_start", "overlap_end")})
+    print(json.dumps(result), flush=True)
+    return result
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    canonical = np.load(M3 / "canonical_motion.npz")
+    stats = np.load(M3 / "normalization_arrays.npz")
+    names = list(canonical["joint_names"])
+    parents = canonical["parents"]
+    offsets = canonical["feature_fk_tpos_offsets"]
+    cond = np.load(UNI / "assets/tohsaka_rin/tohsaka_rin/cond.npy", allow_pickle=True).item()
+    cond = cond["Art_TohsakaRin_00_simplified"]
+    require(len(names) == 22 and names == list(cond["joint_names"]) and
+            canonical["stats_key"] == "objaverse", "Joint order or stats")
+    np.testing.assert_allclose(offsets, cond["tpos_offsets"], atol=1e-7, rtol=0)
+    reference = np.load(M3 / "motion_features_normalized.npy")
+    rest_q = rebase(canonical, parents)
+    results, errors = [], {}
+    runs = [(f"{m}_seed_{s}", M4 / m / f"seed_{s}") for m in ("dense", "sparse") for s in (42, 43)]
+    runs.append(("linear_baseline", M4 / "sparse/seed_42"))
+    for label, source in runs:
+intermediate/m2/attempt1_s1p06/ik_flags.json
+intermediate/m2/attempt1_s1p06/ik_motion.npz
+intermediate/m2/attempt1_s1p06/IK_REPORT_attempt1.md
+intermediate/m2/attempt1_s1p06/m2_ik_runner_attempt1.log
+intermediate/m2/attempt1_s1p06/m2_status.json
+intermediate/m2/attempt1_s1p06/skeleton_mapping.json
+intermediate/m2/attempt2_s0497_2CS/ik_flags.json
+intermediate/m2/attempt2_s0497_2CS/ik_motion.npz
+intermediate/m2/attempt2_s0497_2CS/IK_REPORT_attempt2.md
+intermediate/m2/attempt2_s0497_2CS/m2_status.json
+intermediate/m2/attempt2_s0497_2CS/skeleton_mapping.json
+intermediate/m2/ik_flags.json
+intermediate/m2/ik_motion.npz
+intermediate/m2/skeleton_mapping.json
+intermediate/m5/dense_seed_42/stitched_motion.npz
+intermediate/m5/dense_seed_42/stitched_preview.mp4
+intermediate/m5/dense_seed_42/window_seam_metrics.csv
+intermediate/m5/dense_seed_43/stitched_motion.npz
+intermediate/m5/dense_seed_43/stitched_preview.mp4
+intermediate/m5/dense_seed_43/window_seam_metrics.csv
+intermediate/m5/linear_baseline/stitched_motion.npz
+intermediate/m5/linear_baseline/stitched_preview.mp4
+intermediate/m5/linear_baseline/window_seam_metrics.csv
+intermediate/m5/sparse_seed_42/stitched_motion.npz
+intermediate/m5/sparse_seed_42/stitched_preview.mp4
+intermediate/m5/sparse_seed_42/window_seam_metrics.csv
+intermediate/m5/sparse_seed_43/stitched_motion.npz
+intermediate/m5/sparse_seed_43/stitched_preview.mp4
+intermediate/m5/sparse_seed_43/window_seam_metrics.csv
+intermediate/m5/validation.json
+{'bpy': True, 'imageio': True, 'imageio_ffmpeg': True, 'PIL': True, 'cv2': False}
+
+exec
+/bin/bash -lc "U=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+rg -n '"'^def |add_argument|export_scene|fps'"' \""'$U/data_process/mesh_animation/animate_motion.py"
+rg -n '"'overlay|savez|global_positions' scripts/m2_ik.py scripts/m1_geometry.py
+ls /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/assets/tohsaka_rin/tohsaka_rin
+ls -R visualizations | head -80
+cat logs/m5_status.json
+sed -n '105,135p' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/LOCAL_FBX_TEST_REPORT.md" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+92:def build_anim_from_npz(anim_path, cond_data, scale_factor=None):
+131:def build_anim_from_npy(anim_path, cond_data, anim_mode, scale_factor=None):
+195:def load_animation(anim_path, cond_data, anim_mode, scale_factor=None):
+208:def resolve_object_type(anim_path, dataset_type):
+225:def resolve_char_path(anim_path, dataset_type, character=None, asset='canonical',
+311:def load_cond_data(cond_path, anim_path, dataset_type):
+339:def animate_character(char_path, anim_path, cond_path, output_dir,
+376:        fps=npz_scalar(anim_data, 'fps', 30),
+384:def parse_args():
+387:    parser.add_argument("--dataset_type", type=str, required=True,
+391:    parser.add_argument("--anim_path", type=str, required=True,
+393:    parser.add_argument("--char_path", type=str, default=None,
+396:    parser.add_argument("--asset", type=str, default='canonical', choices=list(ASSET_KINDS),
+405:    parser.add_argument("--character", type=str, default=None,
+408:    parser.add_argument("--canonical", action="store_true",
+411:    parser.add_argument("--cond_path", type=str, default=None,
+413:    parser.add_argument("--output_dir", type=str, default='outputs/animated')
+414:    parser.add_argument("--anim_mode", type=str, default='fk', choices=['fk', 'ik'],
+416:    parser.add_argument("--extra_bones_strategy", type=str, default='merge',
+scripts/m1_geometry.py:807:    np.savez_compressed(
+scripts/m1_geometry.py:817:    np.savez_compressed(
+scripts/m1_geometry.py:827:    np.savez_compressed(
+scripts/m1_geometry.py:835:    np.savez_compressed(
+scripts/m1_geometry.py:845:    np.savez_compressed(
+scripts/m2_ik.py:660:    np.savez_compressed(
+scripts/m2_ik.py:662:        global_positions=pos,
+scripts/m2_ik.py:972:    add("- `intermediate/m2/ik_motion.npz`（global_positions, local_rotations WXYZ 且**未经** `compute_rots_from_tpos` rebase，M3 再按官方流程处理）")
+Art_TohsakaRin_00_simplified.glb
+annotation.json
+annotation_reviewed.json
+cond.npy
+preview.png
+summary.json
+visualizations:
+bbox_3d_preview.mp4
+bbox_center_extent_steps.png
+bbox_center_trajectories.png
+bbox_overlay.mp4
+jump_bbox0_m173.png
+jump_bbox1_m147.png
+m1_30fps_centers.png
+m1_30fps_target_paths.png
+m1_raw_clean_centers.png
+m1_raw_clean_steps.png
+m1_visibility_disagree_conf.png
+m2_ik_arm_xy.png
+m2_ik_arm_xz.png
+m2_ik_frame_0000.png
+m2_ik_frame_0090.png
+m2_ik_frame_0180.png
+m2_ik_frame_0294.png
+m2_ik_frame_0334.png
+m2_ik_frame_0370.png
+m2_ik_keyframes.png
+m2_ik_skeleton.mp4
+m2_wrist_error.png
+m2_wrist_timeseries.png
+m3_roundtrip_error.png
+m3_roundtrip_per_joint.png
+m3_roundtrip_trajectories.png
+mask_track_overlay.mp4
+{
+  "stage": "M5",
+  "status": "PASS",
+  "RUN_START": "2026-12-04T23:24:02+08:00",
+  "RUN_END": "2026-12-04T23:24:13+08:00",
+  "timezone": "Asia/Shanghai",
+  "exit": 0,
+  "device": "CPU",
+  "validation": "intermediate/m5/validation.json",
+  "m6_plus_started": false
+}
+
+### 动画导出（.npy → .glb + .fbx，Blender FK 重定向）
+
+| 环境 | 每条 | 9 条批量 |
+|---|---|---|
+| 远程 5090 | 122 – 139 s（服务器运行环境记录值） | 约 20 min |
+| 本机 5060（WSL2） | 3.0 – 4.0 s | **75 s** |
+
+注：两侧 GLB/FBX 体积一致（约 23.9 MB / 15.9 MB 每条），产物有效。远程单条耗时偏高疑与 AutoDL 实例 I/O 及该轮运行状态有关，本机数值更符合 Blender 4.0 FK+导出任务的正常水平。
+
+### 一致性验证
+
+同一 seed 下远程/本机 9 对 motion `.npy` 形状均为 (60, 22, 12)，max abs diff ≤ 0.0051——差异在 GPU 浮点非确定性量级，**本机复现忠实**。
+
+## 7. 生成质量评估
+
+方法：骨架 stick 图（`samples*/animations/*_fk.mp4`）+ Blender Cycles 渲染蒙皮网格关键帧
+（`assets\tohsaka_rin\review_frames\`，帧 1/23/47）。本机与远程产物视觉一致。
+
+| Prompt | Prompt 遵循 | 动作合理性/连续性 | 骨骼变形/穿模 |
+|---|---|---|---|
+| walks forward | ✅ 双腿交替迈步，原地行走循环 | 步态自然、周期连续，3 个 rep 均稳定 | 无网格爆裂；裙摆随髋刚性摆动（预期） |
+| waves goodbye | ✅ 单臂抬至胸前/面前挥动 | 挥手动作为周期性小幅运动，合理 | 无穿模；袖口刚随前臂 |
+| turns around and jumps | ✅ 身体转向（帧 23 已背对镜头）+ 腾空收腿 | 转身+屈膝腾空的组合动作连贯 | 空中姿态无变形异常 |
+
+**发现的问题（均为简化策略的固有代价，非模型缺陷）**：
+1. **武器（短剑）脱离手部**：Weapon mesh 原挂武器骨骼被裁剪，权重就近合并到腿部区域骨骼，导出动画中短剑位于脚边/地面并随腿移动。建议：简化时把 Weapon 整体合并到 `Wrist_R`（或直接隐藏该 mesh）。
+2. **裙/发/外套刚性化**：约 90 裙骨 + 60 发骨被合并后，裙摆、长发随躯干/头整体运动，无独立物理摆动。渲染帧中外观仍可接受，但大幅动作时会出现"铁板裙"观感。建议：推理后对裙/发骨骼做程序化次级摆动（jiggle bone）补偿。
+3. **面部细节丢失**：约 70 表情骨被合并，Face/Face_Mask 随头骨整体运动，无表情。对动作生成场景通常可接受。
+4. 行走为原地循环（canonical frame 内位移受限），属于 canonical 资产处理的正常表现。
+
+
+exec
+/bin/bash -lc "U=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+sed -n '40,210p;311,383p;420,490p' \""'$U/data_process/mesh_animation/animate_motion.py"
+rg -n '"'def .*|export_scene|frame_start|frame_end|keyframe|bpy.ops.wm' \""'$U/data_process/mesh_animation" -g '"'*.py' | tail -100
+sed -n '650,684p' scripts/m2_ik.py
+find intermediate/m1 -maxdepth 2 -type f" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+
+A canonical character is detected from its ``canonical_joint_order``
+property, and the motion then stays in the canonical frame and scale (any
+other character gets it divided by the cond's ``scale_factor``, back to the
+export's units).
+"""
+
+import argparse
+import os
+import sys
+
+import numpy as np
+from loguru import logger
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
+
+from Animation import Animation, Quaternions  # noqa: E402
+
+from data_process.mesh_animation.common import (  # noqa: E402
+    DEFAULT_MIXAMO_CHARACTER,
+    check_canonical_order,
+    drive_and_export,
+    find_processed_asset,
+    is_canonical_asset,
+    load_character,
+    npz_scalar,
+    parse_blender_argv,
+    processed_asset_path,
+    resolve_processed_asset,
+)
+from data_process.utils.blender_export import asset_name, list_asset_files  # noqa: E402
+from data_process.utils.blender_rig import EXTRA_BONES_STRATEGIES  # noqa: E402
+from data_process.utils.skeleton import scale_anim  # noqa: E402
+
+
+MIXAMO_OBJECT_TYPE = 'mixamo'
+
+# Default raw-asset locations used for --char_path auto-resolution.
+TRUEBONES_RAW_DIR = 'dataset/raw/truebones/Truebone_Z-OO'
+OBJAVERSE_RAW_DIR = 'dataset/raw/objaverse/glb'
+GENERAL_RAW_DIR = 'dataset/raw/general/animation'
+# Mixamo's clips carry no mesh; the character they were made on.
+MIXAMO_RAW_DEFAULT = 'dataset/raw/mixamo/character_refined/Y_Bot.fbx'
+
+# Default cond.npy location per dataset (written by the feature-extraction stage).
+COND_PATH_TEMPLATE = 'dataset/features/{dataset_type}/cond.npy'
+
+
+# ---------------------------------------------------------------------------
+# Animation loading
+# ---------------------------------------------------------------------------
+
+def build_anim_from_npz(anim_path, cond_data, scale_factor=None):
+    """Build ``(anim, rest_anim, tpos_global_rot, raw_anim_data)`` from a
+    feature-format NPZ (``global_positions`` + ``local_rotations``).
+
+    Positions are divided by *scale_factor* (default: the cond's, back to the
+    export's units; 1.0 keeps the canonical scale, for a canonical asset)."""
+    parents = cond_data['parents']
+    if scale_factor is None:
+        scale_factor = npz_scalar(cond_data, 'scale_factor', 1.0)
+
+    offsets_scaled = cond_data['offsets'] / scale_factor
+    tpos_local_rot = cond_data['tpos_local_rotations']
+    tpos_positions = cond_data['tpos_first_frame'] / scale_factor
+    tpos_positions[1:] = offsets_scaled[1:]
+
+    anim_data = np.load(anim_path, allow_pickle=True)
+    motion_local_rot = anim_data['local_rotations']  # (nframes, nbones, 4)
+    nbones = motion_local_rot.shape[1]
+
+    anim_positions = anim_data['global_positions'] / scale_factor
+    anim_positions[:, 1:] = offsets_scaled[1:][None]
+
+    anim = Animation(
+        rotations=Quaternions(motion_local_rot),
+        positions=anim_positions,
+        orients=Quaternions.id(nbones),
+        offsets=offsets_scaled,
+        parents=parents,
+    )
+    rest_anim = Animation(
+        rotations=Quaternions(tpos_local_rot[None]),
+        positions=tpos_positions[None],
+        orients=Quaternions.id(nbones),
+        offsets=offsets_scaled,
+        parents=parents,
+    )
+    return anim, rest_anim, None, anim_data
+
+
+def build_anim_from_npy(anim_path, cond_data, anim_mode, scale_factor=None):
+    """Build ``(anim, rest_anim, tpos_global_rot, raw_anim_data)`` from a
+    ``.npy`` of model motion features (the format ``unimate.inference.sample`` saves).
+    *scale_factor* as in :func:`build_anim_from_npz`.
+
+    Decoding model features back into an ``Animation`` requires the
+    training/inference package (``unimate.utils.motion_utils``), which is
+    imported lazily here so the NPZ path stays usable without it.
+    """
+    try:
+        from unimate.utils.motion_utils import (
+            recover_unimate_anim_from_rot,
+            recover_unimate_joint_pos_from_ric,
+        )
+    except ImportError as exc:  # pragma: no cover — depends on the model package
+        raise RuntimeError(
+            ".npy model motion features need the training/inference package "
+            "(unimate.utils.motion_utils); pass a feature-format .npz instead."
+        ) from exc
+
+    parents = cond_data['parents']
+    if scale_factor is None:
+        scale_factor = npz_scalar(cond_data, 'scale_factor', 1.0)
+    tpos_global_rot = cond_data['tpos_global_rotations']
+
+    offsets = cond_data['tpos_offsets']
+    offsets_scaled = offsets / scale_factor
+
+    anim_data = np.load(anim_path)
+    nbones = anim_data.shape[1]
+
+    if anim_mode == 'fk':
+        logger.info("Recovering animation using FK mode")
+        anim = recover_unimate_anim_from_rot(anim_data, parents, offsets)
+        anim = scale_anim(anim, 1. / scale_factor)
+    elif anim_mode == 'ik':
+        logger.info("Recovering animation using IK mode")
+        from InverseKinematics import animation_from_positions
+        recover_pos_ric = recover_unimate_joint_pos_from_ric(anim_data)
+        ik_anim, ik_order, _ = animation_from_positions(
+            recover_pos_ric, parents, offsets, iterations=150,
+        )
+        inverse_order = np.argsort(ik_order)
+        ik_anim_reordered = Animation(
+            rotations=ik_anim.rotations[:, inverse_order],
+            positions=ik_anim.positions[:, inverse_order],
+            orients=ik_anim.orients[:, inverse_order],
+            offsets=offsets,
+            parents=parents,
+        )
+        anim = scale_anim(ik_anim_reordered, 1. / scale_factor)
+    else:
+        raise RuntimeError(f"Unsupported anim_mode: {anim_mode}")
+
+    rest_anim = Animation(
+        rotations=Quaternions.id((1, nbones)),
+        positions=offsets_scaled[None],
+        orients=Quaternions.id(nbones),
+        offsets=offsets_scaled,
+        parents=parents,
+    )
+    return anim, rest_anim, tpos_global_rot, anim_data
+
+
+def load_animation(anim_path, cond_data, anim_mode, scale_factor=None):
+    """Dispatch to the NPZ or NPY loader based on file extension."""
+    if anim_path.endswith('.npz'):
+        return build_anim_from_npz(anim_path, cond_data, scale_factor)
+    if anim_path.endswith('.npy'):
+        return build_anim_from_npy(anim_path, cond_data, anim_mode, scale_factor)
+    raise RuntimeError(f"Unsupported animation file format: {anim_path}")
+
+
+# ---------------------------------------------------------------------------
+# Path resolution
+# ---------------------------------------------------------------------------
+
+def resolve_object_type(anim_path, dataset_type):
+    """Map an animation filename to its cond-dict key.
+
+def load_cond_data(cond_path, anim_path, dataset_type):
+    """Pick the clip's cond entry out of ``cond_path``.
+
+    The key is the object type resolved from the filename (or ``'mixamo'``).
+    A cond file holding exactly one entry (``rig_preprocess`` output, or
+    a custom single-asset export) is accepted whatever the clip is called,
+    since there is nothing to disambiguate.
+    """
+    object_type = resolve_object_type(anim_path, dataset_type)
+    cond_dict = np.load(cond_path, allow_pickle=True).item()
+    if object_type not in cond_dict:
+        if len(cond_dict) == 1:
+            (only_key,) = cond_dict.keys()
+            logger.warning(
+                f"object_type '{object_type}' not in {cond_path}; using its single "
+                f"entry '{only_key}'")
+            return cond_dict[only_key]
+        raise KeyError(
+            f"object_type '{object_type}' (resolved from '{anim_path}' under "
+            f"dataset_type='{dataset_type}') not found in cond file {cond_path}; "
+            f"available keys: {sorted(cond_dict.keys())}")
+    return cond_dict[object_type]
+
+
+# ---------------------------------------------------------------------------
+# Main pipeline
+# ---------------------------------------------------------------------------
+
+def animate_character(char_path, anim_path, cond_path, output_dir,
+                      dataset_type, anim_mode='fk',
+                      extra_bones_strategy='merge'):
+    """Drive a character mesh with a motion clip and export GLB + FBX.
+
+    Args:
+        char_path: Character FBX/GLB (provides mesh + armature).
+        anim_path: Feature-format motion NPZ, or a ``.npy`` of model motion features.
+        cond_path: ``cond.npy`` for the dataset.
+        output_dir: Destination directory (created if missing).
+        dataset_type: ``'truebones'`` | ``'objaverse'`` | ``'mixamo'`` | ``'general'``;
+            controls how the cond-dict key is derived from ``anim_path``.
+        anim_mode: Recovery mode for ``.npy`` model-feature input, ``'fk'`` or ``'ik'``.
+        extra_bones_strategy: How to handle armature bones not present in
+            the animation (see :func:`sync_armature_bones`).
+    """
+    assert os.path.exists(anim_path), f"Animation file not found: {anim_path}"
+    assert os.path.exists(cond_path), f"Condition file not found: {cond_path}"
+
+    os.makedirs(output_dir, exist_ok=True)
+    anim_base = os.path.splitext(os.path.basename(anim_path))[0]
+
+    char_armature = load_character(char_path)
+    # A canonical asset already is at the cond's canonical scale: keep the
+    # motion there instead of dividing it back to the export's units.
+    canonical = is_canonical_asset(char_armature)
+    if canonical:
+        logger.info("Canonical asset: motion kept in the canonical frame and scale")
+
+    cond_data = load_cond_data(cond_path, anim_path, dataset_type)
+    if canonical:
+        check_canonical_order(char_armature, cond_data['joint_names'], cond_path)
+    anim, rest_anim, tpos_global_rot, anim_data = load_animation(
+        anim_path, cond_data, anim_mode, scale_factor=1.0 if canonical else None)
+
+    drive_and_export(
+        char_armature, anim, rest_anim, cond_data['joint_names'],
+        fps=npz_scalar(anim_data, 'fps', 30),
+        output_path_no_ext=os.path.join(output_dir, anim_base),
+        formats=('glb', 'fbx'),
+        extra_bones_strategy=extra_bones_strategy,
+        tpos_global_rot=tpos_global_rot,
+    )
+
+
+                             "the nearest kept ancestor, then remove the bones. "
+                             "'remove': delete bones AND mesh vertices dominantly "
+                             "weighted to them. 'keep': leave in place, no keyframes.")
+    return parse_blender_argv(parser)
+
+
+if __name__ == "__main__":
+    args = parse_args()
+    if args.canonical and args.asset != 'canonical':
+        raise SystemExit("--canonical contradicts --asset export")
+    char_path = args.char_path or resolve_char_path(
+        args.anim_path, args.dataset_type, character=args.character,
+        asset=args.asset, strict=args.canonical)
+    cond_path = args.cond_path or COND_PATH_TEMPLATE.format(dataset_type=args.dataset_type)
+    logger.info(f"Using character mesh: {char_path}")
+    logger.info(f"Using cond file: {cond_path}")
+    animate_character(
+        char_path=char_path,
+        anim_path=args.anim_path,
+        cond_path=cond_path,
+        output_dir=args.output_dir,
+        dataset_type=args.dataset_type,
+        anim_mode=args.anim_mode,
+        extra_bones_strategy=args.extra_bones_strategy,
+    )
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/sample_manifest.py:54:def manifest_path(path):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/sample_manifest.py:70:def load_manifest(path):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/sample_manifest.py:79:def build_jobs(path, include_gt=False, char_path=None, character=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/sample_manifest.py:95:    def asset_glb(info):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/sample_manifest.py:104:    def load_cond(path):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/sample_manifest.py:109:    def check_asset(name):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/sample_manifest.py:184:def main(argv=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:42:    exported through the same keyframe path as :mod:`animate_npz` (the
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:81:    compute_bone_keyframes,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:95:def extract_skin(char_armature):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:182:def load_motion_local_mats(anim_path, dataset_type=None, cond_path=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:224:def motion_from_canonical_char(data, skin):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:269:def lbs_deform(skin, anim_local, motion_rest_local, motion_bone_names, conj=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:282:    Action built by the keyframe path, so the two pipelines are
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:337:def save_obj_sequence(dirpath, vertices, faces):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:347:def resolve_lbs_char(anim_path, dataset_type, character=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:356:def animate_lbs(char_path, anim_path, output_dir, dataset_type=None,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:404:        # Rigged export via the same keyframe path animate_npz uses: the
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:405:        # relative keyframes inv(rest) @ anim land on the asset's own rest,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:407:        # keep their rest local transform (no keyframes = follow parent),
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:410:        keyframes = compute_bone_keyframes(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:413:        rebuild_action_from_data(char_armature, keyframes)
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:424:def parse_args():
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_lbs.py:447:                             "asset via the animate_npz keyframe path; default), "
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_fbx.py:49:def _action_bone_names(action):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_fbx.py:59:def _adopt_action(char_armature, action):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_fbx.py:87:def animate_character_fbx(char_path, anim_path, output_dir, char_anim_type='glb',
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_fbx.py:124:    frame_start, frame_end = action.frame_range
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_fbx.py:127:    scene.frame_start = int(round(frame_start))
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_fbx.py:128:    scene.frame_end = int(round(frame_end))
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_fbx.py:136:def parse_args():
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/__init__.py:13:Shared plumbing lives in :mod:`.common` (processed-asset lookup, keyframe-and-
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_npz.py:47:def build_anims_from_export_npz(anim_data):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_npz.py:75:def animate_character(char_path, anim_path, output_dir, char_anim_type='glb',
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_npz.py:110:def parse_args():
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/canonical_rig.py:43:def transform_mesh_points(mesh, T):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/canonical_rig.py:48:    def moved(points):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/canonical_rig.py:61:def bake_canonical_asset(char_path, cond, out_base, formats=('glb',), extra_props=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_mixamo.py:30:def parse_args():
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:17:keyframe-and-export core (with the bone-axis alignment of
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:19:error-logged batch loop. Rig primitives (keyframe math, armature
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:41:    compute_bone_keyframes,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:79:def parse_blender_argv(parser):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:90:def npz_scalar(data, key, default):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:101:def motion_asset_name(anim_path, dataset_type, character=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:112:def processed_asset_path(anim_path, dataset_type, kind='export', character=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:119:def find_processed_asset(anim_path, dataset_type, kind='export', character=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:125:def resolve_processed_asset(anim_path, dataset_type, kind='export', character=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:138:def canonical_joint_order(armature):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:149:def is_canonical_asset(armature):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:156:def check_canonical_order(armature, joint_names, source):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:171:def is_feature_motion(anim_path):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:180:def clip_output_path(anim_path, output_dir, ext=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:186:def rotations_to_quats(rotations):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:193:def quat_pos_to_mats(q, pos):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:216:def load_character(char_path, pack_textures=True):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:236:def drive_and_export(char_armature, anim, rest_anim, bone_names, fps,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:254:            conjugate keyframes by (``.npy`` model-feature path in animate_motion).
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:283:    keyframes = compute_bone_keyframes(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:285:    rebuild_action_from_data(char_armature, keyframes)
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:295:def run_clip_batch(clips, process_one, output_dir, desc):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_motion.py:15:  3. Compute per-bone keyframes, re-expressed in the rig's bone axes when they
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_motion.py:92:def build_anim_from_npz(anim_path, cond_data, scale_factor=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_motion.py:131:def build_anim_from_npy(anim_path, cond_data, anim_mode, scale_factor=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_motion.py:195:def load_animation(anim_path, cond_data, anim_mode, scale_factor=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_motion.py:208:def resolve_object_type(anim_path, dataset_type):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_motion.py:225:def resolve_char_path(anim_path, dataset_type, character=None, asset='canonical',
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_motion.py:311:def load_cond_data(cond_path, anim_path, dataset_type):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_motion.py:339:def animate_character(char_path, anim_path, cond_path, output_dir,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_motion.py:384:def parse_args():
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/animate_motion.py:422:                             "weighted to them. 'keep': leave in place, no keyframes.")
+        flip_stats[n] = {"max_deg": float(np.max(angs)), "n_gt_30": int(np.sum(np.array(angs)>30)),
+                         "n_gt_60": int(np.sum(np.array(angs)>60)),
+                         "frames_gt_60": [int(t+1) for t,a in enumerate(angs) if a>60][:20]}
+        log(f"local rot steps {n}: {flip_stats[n]}")
+
+    # source bboxs unchanged check (should be untouched)
+    src_bbox = video01 / "mocap" / "bboxs.npy"
+    # we never wrote it; still record a load-only check
+    _ = np.load(src_bbox)
+
+    np.savez_compressed(
+        out_int / "ik_motion.npz",
+        global_positions=pos,
+        local_rotations=local,  # WXYZ, parent-relative, RAW tpos space (not rebased)
+        parents=parents,
+        joint_names=np.array(names),
+        clean_joint_names=np.array(clean_names),
+        confidence=confidence,
+        observed_mask=observed_mask,
+        inferred_mask=inferred_mask,
+        prior_mask=prior_mask,
+        root_positions=root_pos,
+        offsets=offsets,
+        tpos_local_rotations=tpos_lr,
+        wrist_target=wrist_tgt,
+        wrist_used=wrist_used,
+        elbow_ik=elbow_pos,
+        wrist_source=np.array(wrist_src),
+        wrist_conf=wrist_conf,
+        unreachable=unreachable,
+        reach_error=reach_err,
+        scale=np.array(s),
+        tvec=tvec,
+        fps=np.array(30.0),
+        quaternion_order=np.array("WXYZ"),
+intermediate/m1/bbox_motion_30fps.npz
+intermediate/m1/bbox_motion_clean_186.npz
+intermediate/m1/bbox_motion_raw_186.npz
+intermediate/m1/bbox_motion_raw_30fps.npz
+intermediate/m1/clean_flags.json
+intermediate/m1/m1_manifest.json
+intermediate/m1/T_world_to_target.json
+intermediate/m1/T_world_to_target.npz
+
+exec
+/bin/bash -lc "U=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+sed -n '236,294p' \""'$U/data_process/mesh_animation/common.py"
+rg -n '"'def export|export_scene|frame_start|frame_end' \""'$U/data_process/utils/blender_export.py"
+rg -n '"'def recover_unimate_anim_from_rot' \""'$U/unimate/utils/motion_utils.py" -A48
+sed -n '"'12,35p' scripts/m5_stitch.py
+PYTHONDONTWRITEBYTECODE=1 /home/felix/miniconda3/envs/unimate/bin/python -B -c 'import bpy,imageio_ffmpeg; print(bpy.app.version_string,imageio_ffmpeg.get_ffmpeg_exe())'
+blender -b -noaudio -t 1 --factory-startup --python-exit-code 1 --python-expr \"import loguru,numpy\"
+sed -n '800,826p' scripts/m1_geometry.py" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 1540ms:
+def drive_and_export(char_armature, anim, rest_anim, bone_names, fps,
+                     output_path_no_ext, formats=('glb',),
+                     extra_bones_strategy='merge', tpos_global_rot=None):
+    """Bind an ``(anim, rest_anim)`` pair onto the armature and export.
+
+    Args:
+        char_armature: The character's ARMATURE object (see
+            :func:`load_character`).
+        anim: ``Animation`` with the animated local transforms.
+        rest_anim: Single-frame ``Animation`` with the rest pose the
+            character's bind pose corresponds to.
+        bone_names: Bone names, index-aligned with the animations.
+        fps: Scene frame rate for the export.
+        output_path_no_ext: Output path without extension.
+        formats: Iterable of export formats (``'glb'`` / ``'fbx'``).
+        extra_bones_strategy: How to treat armature bones absent from
+            *bone_names* (see :func:`sync_armature_bones`).
+        tpos_global_rot: Optional ``(nbones, 4)`` T-pose global rotations to
+            conjugate keyframes by (``.npy`` model-feature path in animate_motion).
+            When the rig's bone axes differ from the motion's
+            (:func:`motion_axis_alignment`), the conjugation also re-expresses
+            the keys in the rig's axes.
+    """
+    anim_local_mat = transforms_local(anim)          # (nframes, nbones, 4, 4)
+    rest_local_mat = transforms_local(rest_anim)[0]  # (nbones, 4, 4)
+
+    sync_armature_bones(char_armature, bone_names,
+                        extra_bones_strategy=extra_bones_strategy)
+    present = {b.name for b in char_armature.data.bones}
+    matched = sum(str(n) in present for n in bone_names)
+    if matched < MIN_JOINT_MATCH * len(bone_names):
+        raise ValueError(
+            f"the character has only {matched} of the motion's {len(bone_names)} joints; "
+            f"it is not the character this motion was made for")
+    set_scene_timing(anim_local_mat.shape[0], fps)
+
+    # The rig's bone axes may differ from the motion's (motion_axis_alignment).
+    bones = char_armature.data.bones
+    tpos_rot = None if tpos_global_rot is None else \
+        Quaternions(np.asarray(tpos_global_rot)).transforms()
+    conj = motion_axis_alignment(
+        transforms_global(rest_anim)[0], bone_names,
+        np.stack([np.array(b.matrix_local) for b in bones]), [b.name for b in bones],
+        conj_rot=tpos_rot)
+    if conj is not None:
+        tpos_global_rot = rotations_to_quats(conj)
+
+    keyframes = compute_bone_keyframes(
+        rest_local_mat, anim_local_mat, bone_names, tpos_global_rot)
+    rebuild_action_from_data(char_armature, keyframes)
+    update_scene()
+
+    export_animated_character(output_path_no_ext, formats=formats)
+
+
+# ---------------------------------------------------------------------------
+# Batch driver (shared by animate_fbx / animate_mixamo)
+# ---------------------------------------------------------------------------
+
+391:def recover_unimate_anim_from_rot(data, parents, offsets):
+392-    """Recover an Animation object from 12-dim rotation channels.
+393-
+394-    Similar to ``recover_unimate_joint_pos_from_rot`` but returns the decoded
+395-    ``Animation`` (BVH-ordered local rotations, integrated root trajectory,
+396-    facing quaternions as orients) instead of running FK to positions — used
+397-    to re-apply generated motion to rigged characters.
+398-
+399-    Args:
+400-        data: 12-dim features (T, J, 12).
+401-        parents: Parent indices (J,).
+402-        offsets: Rest-pose bone offsets (J, 3).
+403-
+404-    Returns:
+405-        The recovered ``Animation`` object.
+406-    """
+407-    nframes, njoints = data.shape[:2]
+408-    r_rot_quat, r_pos = recover_unimate_root_quat_and_pos(data[:, 0])
+409-    bvh_rots = hml_rotations_to_bvh_quaternions(data[:, :, 3:9], parents)
+410-
+411-    anim_positions = offsets[None].repeat(nframes, axis=0)  # (T, J, 3)
+412-    anim_positions[:, 0] = r_pos
+413-
+414-    from Animation import Animation
+415-    anim = Animation(
+416-        rotations=bvh_rots,
+417-        positions=anim_positions,
+418-        offsets=offsets,
+419-        parents=parents,
+420-        orients=r_rot_quat,
+421-    )
+422-    return anim
+from scipy.spatial.transform import Rotation, Slerp
+
+from m2_ik import rot_from_to
+
+ROOT = Path(__file__).resolve().parents[1]
+M3 = ROOT / "intermediate/m3"
+M4 = ROOT / "intermediate/m4"
+OUT = ROOT / "intermediate/m5"
+UNI = Path("/mnt/d/Projects/SSH/ican/unimate/UniMate_Local")
+sys.path.insert(0, str(UNI / "UniMate"))
+
+from Animation import positions_global
+from Quaternions import Quaternions
+from unimate.utils.motion_utils import (
+    compute_rots_from_tpos, compute_unimate_motion_feats,
+    recover_unimate_anim_from_rot, recover_unimate_joint_pos_from_ric,
+)
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def rebase(canonical, parents):
+4.0.0 /home/felix/miniconda3/envs/unimate/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'loguru'
+
+Error: script failed, expr: 'import loguru,numpy', exiting.
+
+Blender quit
+            "n_gt_30deg": int(np.nansum(arr > 30)),
+            "n_gt_60deg": int(np.nansum(arr > 60)),
+            "frames_gt_60": [int(i + 1) for i, a in enumerate(arr) if a > 60],
+        }
+        log(f"clean 30fps angular steps part {p}: {flip30[p]}")
+
+    # Save arrays
+    np.savez_compressed(
+        out_int / "bbox_motion_raw_186.npz",
+        centers=centers, rotations=rots, quats_wxyz=quats, extents=extents, valid=valid,
+        confidence=visibility, visibility=visibility, steps=steps, ang_steps_deg=ang_steps,
+        bbox_to_label=np.array([bbox_to_label[p] for p in range(n_parts)]),
+        frame="official_bbox_desk_Yup",
+        tpc_rotated_desk=tpc_rot, tpc_raw_disk=tpc_raw, disagree_center_vs_tpc=disagree,
+        mocap_processed_frame=np.array([pf for mf, pf, _ in mocap_rows]),
+        mocap_timestamp=np.array([ts for mf, pf, ts in mocap_rows]),
+    )
+    np.savez_compressed(
+        out_int / "bbox_motion_clean_186.npz",
+        centers=clean_centers, rotations=clean_rots, quats_wxyz=clean_quats, extents=clean_extents,
+        valid=clean_valid, confidence=confidence, visibility=visibility, steps=clean_steps,
+        ang_steps_deg=clean_ang, bbox_to_label=np.array([bbox_to_label[p] for p in range(n_parts)]),
+        frame="official_bbox_desk_Yup",
+        hampel=hampel,
+        center_source=np.array([["tpc" if t in flags[p]["center_from_tpc"] else ("interp" if t in flags[p]["center_interp"] else "official")
+                                 for p in range(n_parts)] for t in range(n_mocap)], dtype=object),
+    )
+
+exec
+/bin/bash -lc "U=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+rg -n 'def (export_animated_character|set_scene_timing|load_character)|export_scene' \""'$U/data_process/utils" "$U/data_process/mesh_animation/common.py"
+sed -n '"'185,236p' \""'$U/data_process/mesh_animation/common.py"
+sed -n '"'150,196p' scripts/m5_stitch.py
+rg -n 'def preview|def draw' scripts/m5_stitch.py
+sed -n '827,844p' scripts/m1_geometry.py
+rg -n 'tvec|scale|target' scripts/m2_ik.py | grep -E 'centers|tvec|scale' | head -30
+PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' /home/felix/miniconda3/envs/unimate/bin/python -B -c 'import bpy,loguru; print(bpy.ops.export_scene.fbx.get_rna_type()); import sys; sys.path.insert(0,\"/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate\"); from data_process.mesh_animation import animate_motion; from unimate.utils.motion_utils import recover_unimate_anim_from_rot'" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 4638ms:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/mesh_animation/common.py:216:def load_character(char_path, pack_textures=True):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/blender_rig.py:302:def set_scene_timing(nframes, fps):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/blender_rig.py:779:def export_animated_character(output_path_no_ext, formats=('glb',)):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/blender_rig.py:814:        bpy.ops.export_scene.gltf(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/blender_rig.py:833:        bpy.ops.export_scene.fbx(
+
+def rotations_to_quats(rotations):
+    """``(J, 3, 3)`` rotation matrices -> ``(J, 4)`` wxyz quaternions, through
+    mathutils (``Quaternions.from_transforms`` returns the inverse when two
+    components tie, e.g. for an exact -90 deg turn)."""
+    return np.array([tuple(Matrix(r.tolist()).to_quaternion()) for r in rotations])
+
+
+def quat_pos_to_mats(q, pos):
+    """Batch (…, 4) wxyz quaternions + (…, 3) translations -> (…, 4, 4)."""
+    q = q / np.linalg.norm(q, axis=-1, keepdims=True)
+    w, x, y, z = q[..., 0], q[..., 1], q[..., 2], q[..., 3]
+    m = np.zeros(q.shape[:-1] + (4, 4))
+    m[..., 0, 0] = 1 - 2 * (y * y + z * z)
+    m[..., 0, 1] = 2 * (x * y - w * z)
+    m[..., 0, 2] = 2 * (x * z + w * y)
+    m[..., 1, 0] = 2 * (x * y + w * z)
+    m[..., 1, 1] = 1 - 2 * (x * x + z * z)
+    m[..., 1, 2] = 2 * (y * z - w * x)
+    m[..., 2, 0] = 2 * (x * z - w * y)
+    m[..., 2, 1] = 2 * (y * z + w * x)
+    m[..., 2, 2] = 1 - 2 * (x * x + y * y)
+    m[..., :3, 3] = pos
+    m[..., 3, 3] = 1.0
+    return m
+
+
+# ---------------------------------------------------------------------------
+# Character loading
+# ---------------------------------------------------------------------------
+
+def load_character(char_path, pack_textures=True):
+    """Reset the scene, import the character file and return its armature.
+
+    ``pack_textures`` re-links missing texture files found next to the
+    character and packs images into memory so the exporters don't silently
+    drop them (see :func:`repair_and_pack_textures`).
+    """
+    assert os.path.exists(char_path), f"Character file not found: {char_path}"
+    reset_scene()
+    armature = get_armature_obj(load_file(char_path))
+    assert armature is not None, f"No armature found in character file: {char_path}"
+    if pack_textures:
+        repair_and_pack_textures(char_path)
+    return armature
+
+
+# ---------------------------------------------------------------------------
+# Keyframe-and-export core (shared by animate_motion / animate_npz)
+# ---------------------------------------------------------------------------
+
+def drive_and_export(char_armature, anim, rest_anim, bone_names, fps,
+    for i in range(1, 9):
+        start, stop, values, target, keep = read_window(source / f"window_{i:02d}", reference, names)
+        n = stop - start
+        previous = coverage[start:stop] > 0
+        overlap = int(previous.sum())
+        require(np.array_equal(previous, np.arange(n) < overlap) and
+                (overlap == 15 if i > 1 else start == 0), f"{label} window {i}")
+        require(np.array_equal(known[start:stop][mask[start:stop] & keep],
+                               target[mask[start:stop] & keep]), f"Conflicting keep values {label}")
+        known[start:stop][keep] = target[keep]
+        mask[start:stop] |= keep
+        coverage[start:stop] += 1
+        ranges.append([start, stop - 1, 60 - n])
+        if linear:
+            data = np.load(M4 / label / f"window_{i:02d}/positions.npz")
+            require(np.array_equal(data["feature_frames"], np.arange(start, stop)) and
+                    list(data["joint_names"]) == names and
+                    np.array_equal(data["keyframes"], start + np.flatnonzero(keep[:, wrist, 0])), str(i))
+            p = data["global_positions"]
+            q = fit_linear_arm(p, rest_q[start:stop], parents, offsets, arm)
+        else:
+            raw = values * std + mean
+            # Use the M3 whole-sequence root XZ explicitly. Recover the local
+            # position track with zero XZ velocity before global placement.
+            raw[:, 0, [9, 11]] = 0
+            p = recover_unimate_joint_pos_from_ric(raw)
+            p[..., [0, 2]] += gt[start:stop, :1, [0, 2]].reshape(n, 1, 2)
+            q = recover_unimate_anim_from_rot(raw, parents, offsets).rotations.qs
+        require(np.isfinite(p).all() and np.isfinite(q).all(), f"Decoded {label} window {i}")
+        windows.append((start, stop, p, q))
+        if overlap:
+            w = np.linspace(0, 1, overlap)
+            end = start + overlap
+            positions[start:end] = (1-w[:, None, None])*positions[start:end] + w[:, None, None]*p[:overlap]
+            quats[start:end] = slerp(quats[start:end], q[:overlap], w)
+        positions[start+overlap:stop] = p[overlap:]
+        quats[start+overlap:stop] = q[overlap:]
+    require(coverage.min() == 1 and coverage.max() == 2, f"Coverage {label}")
+    # Ease into the preserved pose over the final 15 transitions, beyond
+    # the last overlap. Use the M3 trajectory as the receiving track.
+    tail = slice(-16, None)
+    u = np.linspace(0, 1, 16)
+    ease = u * u * (3 - 2 * u)
+    positions[-1] = gt[-1]
+    positions[tail] += ease[:, None, None] * (gt[tail] - positions[tail])
+    quats[tail] = slerp(quats[tail], rest_q[tail], ease)
+    # Decode the original wrist constraints in the one global frame.
+94:def preview(path, ric, fk, parents, fps):
+    np.savez_compressed(
+        out_int / "T_world_to_target.npz", R=R_wt, t=t_wt,
+        origin_src=origin_src, y_ground=np.array(y_ground),
+    )
+    write_json(out_int / "T_world_to_target.json", T_info)
+    write_json(out_int / "clean_flags.json", {str(k): v for k, v in flags.items()})
+
+    # 30fps in TARGET coordinates (downstream)
+    np.savez_compressed(
+        out_int / "bbox_motion_30fps.npz",
+        centers=cln30_c, quats_wxyz=cln30_q, extents=cln30_e, valid=cln30_ok,
+        confidence=cln30_conf, is_original_mocap_sample=cln30_obs,
+        fps=np.array(30.0), n_frames=np.array(n_video),
+        frame="target_+X_left_+Y_up_+Z_forward",
+        bbox_to_label=np.array([bbox_to_label[p] for p in range(n_parts)]),
+        processed_timestamp=np.array([float(r["timestamp_seconds"]) for r in frame_map]),
+        source="clean_186_resampled_interval2_slerp_lerp",
+    )
+103:        return Rotation.from_rotvec(axis * math.pi).as_matrix()
+235:    log(f"cond.scale_factor={entry.get('scale_factor')} (already in this cond; not re-applied)")
+253:    centers = np.asarray(m1["centers"], dtype=np.float64)  # (T,2,3) target
+292:    # ----- scale estimation (measured; do not use brief tables) -----
+307:        "torso_Y_span_target": float(centers[:, p_torso, 1].max() - centers[:, p_torso, 1].min()),
+308:        "arm_center_span_target": (centers[:, p_arm].max(0) - centers[:, p_arm].min(0)).tolist(),
+314:    log(f"scale candidates: {cand}")
+348:    # PRIMARY scale: arm-reach compatible. Height scale (~2.2) is recorded but
+359:    #     so "points_distal" was not a reliable wrist. Height scale ~2.21 is worse.
+379:    # p_skel = s * p_target + tvec, tvec = mid_torso_skel - s * c0_t
+380:    tvec = mid_torso_skel - s * c0_t
+381:    # Keep XZ of tvec but if it shifts feet oddly, we still record it.
+382:    cand["tvec"] = tvec.tolist()
+383:    log(f"USING scale s={s:.6f} source={s_primary_source} tvec={tvec}")
+386:        return s * np.asarray(P, dtype=np.float64) + tvec
+389:    # check reach at t0 using tpose shoulder vs scaled arm bbox ends
+393:    log(f"t0 |scaled arm center - tpose shoulder|={d0:.4f} reach={reach:.4f}")
+399:                           "role": "anchors standing root XZ (scaled) and mid-torso correspondence; local spine joints stay at T-pose (prior)."},
+408:        "scale": cand,
+438:    # root XZ follows scaled torso center XZ, Y planted at official hip height
+681:        scale=np.array(s),
+682:        tvec=tvec,
+697:        "scale": cand,
+704:        Tlen=Tlen, idx=idx, centers_s=centers_s, extents=extents, s=s, tvec=tvec,
+895:        "scale": g["s"], "n_frames": Tlen,
+942:    add("修订后采用 **s = {:.6f}**（来源：{}），平移 tvec 使初始躯干中心对准 T-pose 中躯干中点。第二轮曾把腕设为 2C-S（中点模型），因 t0 的 |C-S| 已大于半臂长，357/371 帧仍然不可达，该次保留在 attempt2。第三轮改用 Clean 臂中心作为粗糙的腕/远端代理（估计，不是关节观测）。高抬或残差跳变仍可能超出 Lu+Lf，夹紧帧会计数，不丢弃。备选候选全部写入 skeleton_mapping.json。".format(g["s"], g["cand"].get("s_used_source")))
+<bpy_struct, Struct("EXPORT_SCENE_OT_fbx") at 0x5f5986d94c68>
+
+exec
+/bin/bash -lc "U=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+sed -n '302,318p;779,853p' \""'$U/data_process/utils/blender_rig.py"
+sed -n '"'31,48p;130,151p' scripts/m5_stitch.py
+rg -n 'def transforms_local|def positions_global' \""'$U/Animation.py" -A26
+cat logs/m2_status.json | head -45' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+def set_scene_timing(nframes, fps):
+    """Set the scene frame rate and frame range ``[0, nframes - 1]``."""
+    bpy.context.scene.render.fps = int(fps)
+    bpy.context.scene.frame_start = 0
+    bpy.context.scene.frame_end = nframes - 1
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 2. Keyframe computation
+# ─────────────────────────────────────────────────────────────────────────────
+
+def compute_bone_keyframes(rest_local_mat, anim_local_mat, bone_names,
+                           tpos_global_rot=None):
+    """Compute per-bone location/rotation keyframes from local 4x4 transforms.
+
+    The relative transform ``rest_inv @ anim`` is computed in NumPy for all
+    frames at once; per-keyframe loc/rot are then extracted via ``mathutils``
+def export_animated_character(output_path_no_ext, formats=('glb',)):
+    """Export every MESH + ARMATURE object to ``<output_path_no_ext>.<fmt>``.
+
+    Stale actions other than the reconstructed one are removed first so the
+    exporters only bake the driving animation.
+    """
+    export_objs = [obj for obj in bpy.context.scene.objects
+                   if obj.type in ('MESH', 'ARMATURE')]
+    select_objs(export_objs, deselect_first=True)
+
+    for action in list(bpy.data.actions):
+        if action.name != RECONSTRUCTED_ACTION_NAME:
+            bpy.data.actions.remove(action)
+    # Imported characters can carry object-level animation data (static
+    # transform keys); the glTF exporter samples it into a stray extra
+    # animation, so drop everything but the reconstructed armature action.
+    for obj in export_objs:
+        anim_data = obj.animation_data
+        if anim_data is not None and (
+                anim_data.action is None
+                or anim_data.action.name != RECONSTRUCTED_ACTION_NAME):
+            obj.animation_data_clear()
+
+    for fmt in formats:
+        export_selected_to_file(f"{output_path_no_ext}.{fmt}", fmt)
+
+
+def export_selected_to_file(filepath, char_anim_type='glb', custom_props=False):
+    """Export currently-selected scene objects to GLB or FBX.
+
+    ``custom_props`` also exports object-level custom properties (glTF
+    extras / FBX user properties) — used by the canonical bake to carry
+    the canonical joint order inside the asset.
+    """
+    if char_anim_type == 'glb':
+        bpy.ops.export_scene.gltf(
+            filepath=filepath,
+            check_existing=False,
+            use_selection=True,
+            export_format='GLB',
+            export_extras=custom_props,
+            # Export the action's own F-curves rather than resampling every
+            # object: sampling also bakes the armature *object's* static
+            # transform into a stray second glTF animation.
+            export_force_sampling=False,
+        )
+    elif char_anim_type == 'fbx':
+        # The FBX exporter drops textures that aren't wired directly into a
+        # Principled BSDF (Mix nodes, unlit materials); flatten those first.
+        simplify_materials_for_fbx(bpy.context.selected_objects)
+        # Sidecar copies for FBX consumers that ignore embedded media;
+        # embedding itself reads packed data or these files.
+        write_packed_images_to_dir(
+            os.path.join(os.path.dirname(os.path.abspath(filepath)), 'textures'))
+        bpy.ops.export_scene.fbx(
+            filepath=filepath,
+            check_existing=False,
+            use_selection=True,
+            use_triangles=True,
+            add_leaf_bones=False,
+            bake_anim=True,
+            path_mode="COPY",
+            embed_textures=True,
+            use_custom_props=custom_props,
+        )
+    else:
+        raise RuntimeError(f"Invalid char_anim_type: {char_anim_type}")
+    logger.info(f"Saved animated character: {filepath}")
+    if not condition:
+        raise ValueError(message)
+
+
+def rebase(canonical, parents):
+    local = canonical["local_rotations"]
+    rest = np.broadcast_to(canonical["tpos_local_rotations"], local.shape).copy()
+    return compute_rots_from_tpos(Quaternions(rest), Quaternions(local), parents).qs
+
+
+def rotation(q):
+    return Rotation.from_quat(np.roll(q, -1, axis=-1))
+
+
+def angle(a, b):
+    shape = a.shape[:-1]
+    delta = rotation(a.reshape(-1, 4)).inv() * rotation(b.reshape(-1, 4))
+    return np.rad2deg(delta.magnitude()).reshape(shape)
+            jump = (angle(values[c-1:b], values[c:b+1]) if label == "rotation_deg"
+                    else np.linalg.norm(np.diff(values[c-1:b+1], axis=0), axis=-1))
+            row[f"{label}_entry_step_max"] = float(jump[0].max())
+            row[f"{label}_overlap_step_max"] = float(jump[1:-1].max())
+            row[f"{label}_exit_step_max"] = float(jump[-1].max())
+    return rows
+
+
+def stitch(label, source, canonical, reference, mean, std, rest_q, names, parents, offsets):
+    gt = canonical["global_positions"]
+    facing = Quaternions(canonical["root_facing_quat"])
+    arm = [names.index(j) for j in ("Shoulder_L", "Elbow_L", "Wrist_L")]
+    wrist = arm[-1]
+    positions = np.zeros_like(gt)
+    quats = rest_q.copy()
+    mask = np.zeros(reference.shape, dtype=bool)
+    known = np.zeros_like(reference)
+    coverage = np.zeros(len(reference), dtype=int)
+    windows, ranges = [], []
+    linear = label == "linear_baseline"
+    for i in range(1, 9):
+        start, stop, values, target, keep = read_window(source / f"window_{i:02d}", reference, names)
+rg: /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/Animation.py: IO error for operation on /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/Animation.py: No such file or directory (os error 2)
+{
+  "stage": "M2",
+  "status": "PASS",
+  "time": "2026-12-04 22:31:48 Beijing time (Asia/Shanghai, UTC+8)",
+  "bone_length_ok": true,
+  "no_60deg_flip_operated_arm": true,
+  "wrist_median_err": 0.0031170860026793167,
+  "wrist_consistency_ok": true,
+  "unreachable_fraction": 0.2210242587601078,
+  "fk_tpose_maxerr": 0.0,
+  "scale": 0.496558285189238,
+  "n_frames": 371
+}
+
+codex
+Blender 4.0.2 is on PATH, and the UniMate environment has bpy 4.0.0. The official export code can run through the installed bpy module with CPU-only processing. I’ll use M5’s fixed-bone rotations and offsets for skinning and retain the wrist-proxy error in the report.
+exec
+/bin/bash -lc "mkdir -p intermediate/m6/tmp
+cat > scripts/m6_animation.py <<'PY'
+\"\"\"Export the official recovered M5 animation and verify the serialized assets.\"\"\"
+import json
+import struct
+import sys
+from pathlib import Path
+
+import bpy
+import numpy as np
+
+UNI = Path(\"/mnt/d/Projects/SSH/ican/unimate/UniMate_Local\")
+sys.path.insert(0, str(UNI / \"UniMate\"))
+from unimate.utils.motion_utils import compute_rots_from_tpos, compute_unimate_motion_feats
+from Animation import positions_global, Quaternions
+from data_process.mesh_animation.animate_motion import build_anim_from_npy
+from data_process.mesh_animation.common import check_canonical_order, drive_and_export, load_character
+
+WORK = Path(\"intermediate/m6\")
+OUT = Path(\"outputs/animated\")
+ASSET = UNI / \"assets/tohsaka_rin/tohsaka_rin\"
+STEM = \"Art_TohsakaRin_00_simplified\"
+
+
+def export(label, name):
+    with np.load(\"intermediate/m3/canonical_motion.npz\") as canonical, np.load(
+        f\"intermediate/m5/{label}/stitched_motion.npz\"
+    ) as motion:
+        parents = motion[\"parents\"]
+        rotations = canonical[\"local_rotations\"][-1:].repeat(2, axis=0)
+        rest = np.broadcast_to(canonical[\"tpos_local_rotations\"], rotations.shape).copy()
+        rebased = compute_rots_from_tpos(Quaternions(rest), Quaternions(rotations), parents)
+        facing = Quaternions(canonical[\"root_facing_quat\"][-1:].repeat(2, axis=0))
+        terminal = compute_unimate_motion_feats(
+            canonical[\"global_positions\"][-1:].repeat(2, axis=0), rebased, parents, facing)
+        features = WORK / f\"{name}_recovery.npy\"
+        np.save(features, np.concatenate([motion[\"features\"], terminal]))
+        cond = np.load(ASSET / \"cond.npy\", allow_pickle=True).item()[STEM]
+        for key in (\"parents\", \"joint_names\", \"tpos_offsets\"):
+            np.testing.assert_array_equal(motion[key], cond[key])
+        anim, rest_anim, axes, _ = build_anim_from_npy(str(features), cond, \"fk\", scale_factor=1.0)
+        target = motion[\"global_positions\"]
+        shift = target[0, 0] - anim.positions[0, 0]
+        anim.positions[:, 0] += shift
+        error = float(np.abs(positions_global(anim) - target).max())
+        np.testing.assert_allclose(positions_global(anim), target, atol=1e-7, rtol=0)
+        np.testing.assert_allclose(anim.rotations.qs, motion[\"local_rotations\"], atol=1e-7, rtol=0)
+        armature = load_character(str(ASSET / f\"{STEM}.glb\"))
+        check_canonical_order(armature, cond[\"joint_names\"], ASSET / \"cond.npy\")
+        formats = (\"glb\", \"fbx\") if name.endswith(\"42\") else (\"glb\",)
+        drive_and_export(armature, anim, rest_anim, cond[\"joint_names\"], float(motion[\"fps\"]),
+                         str(OUT / name), formats=formats, tpos_global_rot=axes)
+        print(f\"{name}: recovered FK max coordinate error vs M5 = {error:.9g}\", flush=True)
+
+
+def coordinates(mesh, matrix):
+    vertices = np.empty(len(mesh.vertices) * 3, dtype=np.float32)
+    mesh.vertices.foreach_get(\"co\", vertices)
+    transform = np.asarray(matrix)
+    return vertices.reshape(-1, 3) @ transform[:3, :3].T + transform[:3, 3]
+
+
+def import_file(path):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    # glTF time is in seconds. Seed the importer at the intended playback rate.
+    # FBX sets the scene rate from file metadata.
+    scene.render.fps = 30 if path.suffix == \".glb\" else 24
+    scene.render.fps_base = 1
+    if path.suffix == \".glb\":
+        with path.open(\"rb\") as file:
+            magic, version, _, size, chunk = struct.unpack(\"<4sIII4s\", file.read(20))
+            assert (magic, version, chunk) == (b\"glTF\", 2, b\"JSON\")
+            document = json.loads(file.read(size))
+        times = [document[\"accessors\"][sampler[\"input\"]]
+                 for action in document[\"animations\"] for sampler in action[\"samplers\"]]
+        timing = dict(seconds=[min(x[\"min\"][0] for x in times), max(x[\"max\"][0] for x in times)],
+                      skin_joint_counts=[len(skin[\"joints\"]) for skin in document[\"skins\"]])
+        assert np.allclose(timing[\"seconds\"], [0, 370 / 30], atol=1e-5)
+        assert timing[\"skin_joint_counts\"] and set(timing[\"skin_joint_counts\"]) == {22}
+        result = bpy.ops.import_scene.gltf(filepath=str(path.resolve()))
+    else:
+        timing = None
+        result = bpy.ops.import_scene.fbx(filepath=str(path.resolve()))
+    assert result == {\"FINISHED\"}, result
+    return scene, timing
+
+
+def verify(label, filename):
+    path = OUT / filename
+    scene, timing = import_file(path)
+    with np.load(f\"intermediate/m5/{label}/stitched_motion.npz\") as motion:
+        names = list(motion[\"joint_names\"])
+        expected = {name: names[parent] if parent >= 0 else None
+                    for name, parent in zip(names, motion[\"parents\"])}
+    armature, = [obj for obj in scene.objects if obj.type == \"ARMATURE\"]
+    hierarchy = {bone.name: bone.parent.name if bone.parent else None
+                 for bone in armature.data.bones}
+    action = armature.animation_data.action
+    start, end = map(float, action.frame_range)
+    fps = scene.render.fps / scene.render.fps_base
+    meshes = [obj for obj in scene.objects if obj.type == \"MESH\" and
+              any(mod.type == \"ARMATURE\" and mod.object == armature for mod in obj.modifiers)]
+    assert meshes
+    rest = [coordinates(obj.data, obj.matrix_world) for obj in meshes]
+    rest_diagonal = np.linalg.norm(np.ptp(np.concatenate(rest), axis=0))
+    edges = [np.array([edge.vertices[:] for edge in obj.data.edges], dtype=int) for obj in meshes]
+    rest_lengths = [np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1) for v, e in zip(rest, edges)]
+    max_diagonal = max_edge_delta = max_move = max_step = 0.0
+    finite = all(np.isfinite(np.array(point.co)).all() and
+                 np.isfinite(np.array(point.handle_left)).all() and
+                 np.isfinite(np.array(point.handle_right)).all()
+                 for curve in action.fcurves for point in curve.keyframe_points)
+    first = previous = None
+    for index in range(371):
+        frame = round(start) + index
+        scene.frame_set(frame)
+        graph = bpy.context.evaluated_depsgraph_get()
+        finite &= all(np.isfinite(np.asarray(bone.matrix)).all() for bone in armature.pose.bones)
+        vertices = []
+        for obj in meshes:
+            evaluated = obj.evaluated_get(graph)
+            mesh = evaluated.to_mesh()
+            try:
+                vertices.append(coordinates(mesh, evaluated.matrix_world))
+            finally:
+                evaluated.to_mesh_clear()
+        points = np.concatenate(vertices)
+        finite &= np.isfinite(points).all()
+        if first is None:
+            first = points
+        if previous is not None:
+            max_step = max(max_step, float(np.linalg.norm(points - previous, axis=1).max()))
+        previous = points
+        max_move = max(max_move, float(np.linalg.norm(points - first, axis=1).max()))
+        max_diagonal = max(max_diagonal, float(np.linalg.norm(np.ptp(points, axis=0))))
+        for v, e, lengths in zip(vertices, edges, rest_lengths):
+            posed = np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1)
+            max_edge_delta = max(max_edge_delta, float((posed - lengths).max()))
+    # Unit-independent gross blow-up screens. Edge increase is absolute relative
+    # to character size so tiny or coincident rest edges do not dominate.
+    explosion = bool(max_diagonal > 2 * rest_diagonal or max_edge_delta > 0.25 * rest_diagonal)
+    plays = bool(len(action.fcurves) and max_move > 1e-5 and abs(end - start - 370) < 1e-3)
+    passed = bool(hierarchy == expected and plays and finite and not explosion and abs(fps - 30) < 1e-5)
+    result = dict(file=filename, status=\"PASS\" if passed else \"FAIL\", bytes=path.stat().st_size,
+                  joints=len(hierarchy), parent_hierarchy=hierarchy, hierarchy_matches=hierarchy == expected,
+                  action=action.name, fcurves=len(action.fcurves), frame_range=[start, end], fps=fps,
+                  gltf_file_timing=timing, evaluated_frames=371, skinned_meshes=len(meshes),
+                  skinned_vertices=sum(map(len, rest)), all_finite=bool(finite), plays=plays,
+                  rest_diagonal=float(rest_diagonal), max_animated_diagonal=max_diagonal,
+                  max_edge_length_increase=max_edge_delta, max_vertex_displacement=max_move,
+                  max_consecutive_vertex_step=max_step, gross_mesh_explosion=explosion)
+    (WORK / f\"{filename}.json\").write_text(json.dumps(result, indent=2) + \"\\n\")
+    (WORK / f\"{filename}.json\").touch()
+    print(json.dumps(result), flush=True)
+    if not passed:
+        raise ValueError(f\"Re-import validation failed for {filename}\")
+
+
+if __name__ == \"__main__\":
+    operation, label, name = sys.argv[1:]
+    {\"export\": export, \"verify\": verify}[operation](label, name)
+PY
+sed -i '/\\.touch()/d' scripts/m6_animation.py
+export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TMPDIR=\""'$PWD/intermediate/m6/tmp" TZ=Asia/Shanghai
+p=/home/felix/miniconda3/envs/unimate/bin/python
+date -Iseconds >> logs/m6_runner.log
+"$p" -B scripts/m6_animation.py export dense_seed_42 Box2Unimate_A_dense_seed42 >> logs/m6_runner.log 2>&1
+code=$?
+printf '"'%s pilot export exit=%s\\n' \""'$(date -Iseconds)" "$code" >> logs/m6_runner.log
+tail -40 logs/m6_runner.log' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 9013ms:
+2026-12-04 23:29:40.728 | INFO     | data_process.utils.blender_rig:simplify_materials_for_fbx:268 - Material 'TohsakaRin_00_Mat_EyeSpecular': rewired image 'Avatar_TohsakaRin_00_EyeSpecular_Color' directly to Base Color for FBX
+2026-12-04 23:29:40.729 | INFO     | data_process.utils.blender_rig:simplify_materials_for_fbx:268 - Material 'TohsakaRin_00_Mat_Face': rewired image 'Avatar_TohsakaRin_00_Face_Color' directly to Base Color for FBX
+2026-12-04 23:29:40.825 | INFO     | data_process.utils.blender_rig:write_packed_images_to_dir:214 - Put 7 packed image(s) in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/outputs/animated/textures for FBX embedding
+2026-12-04 23:29:43.731 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: outputs/animated/Box2Unimate_A_dense_seed42.fbx
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.29s
+15:29:38 | ERROR: Draco mesh compression is not available because library could not be found at /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+15:29:38 | INFO: Starting glTF 2.0 export
+15:29:38 | INFO: Extracting primitive: Body
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:39 | INFO: Primitives created: 5
+15:29:39 | INFO: Extracting primitive: Face
+15:29:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:39 | INFO: Primitives created: 3
+15:29:40 | INFO: Extracting primitive: Face_Mask
+15:29:40 | INFO: Primitives created: 1
+15:29:40 | INFO: Extracting primitive: Hair
+15:29:40 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:40 | INFO: Primitives created: 1
+15:29:40 | INFO: Extracting primitive: Weapon
+15:29:40 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:40 | INFO: Primitives created: 1
+15:29:40 | INFO: Finished glTF 2.0 export in 2.0899617671966553 s
+
+
+FBX export starting... 'outputs/animated/Box2Unimate_A_dense_seed42.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 15.5571 sec.
+Box2Unimate_A_dense_seed42: recovered FK max coordinate error vs M5 = 0
+Error: Not freed memory blocks: 103284, total unfreed memory 177.051167 MB
+2026-12-04T23:29:44+08:00 pilot export exit=0
+
+exec
+/bin/bash -lc "tail -30 logs/m6_runner.log
+rg -n 'global_positions|recenter' scripts/m3_features.py | head -35
+rg -n 'processed_h264' reports/source_manifest.json | head
+ls -lh outputs/animated
+cat > scripts/m6_comparison.py <<'PY'
+\"\"\"Encode and decode-check a frame-aligned, CPU-only M6 comparison.\"\"\"
+import json
+from itertools import product
+from pathlib import Path
+
+import imageio_ffmpeg as ffmpeg
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from scipy.spatial.transform import Rotation
+
+WORK = Path(\"intermediate/m6\")
+OUT = Path(\"outputs/animated/Box2Unimate_A_comparison.mp4\")
+W, H = 640, 480
+FPS, FRAMES = 30, 371
+FONT = \"/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf\"
+TITLE = ImageFont.truetype(FONT, 23)
+SMALL = ImageFont.truetype(FONT, 15)
+CORNERS = np.array(list(product((-0.5, 0.5), repeat=3)))
+BOX_EDGES = [(i, j) for i in range(8) for j in range(i + 1, 8) if (i "'^ j) in (1, 2, 4)]
+
+
+def stitched(label):
+    with np.load(f"intermediate/m5/{label}/stitched_motion.npz") as motion:
+        assert float(motion["fps"]) == FPS
+        return motion["global_positions"], motion["parents"]
+
+
+def main():
+    manifest = json.loads(Path("reports/source_manifest.json").read_text())
+    source = Path(manifest["inputs"]["video01"]) / "input/processed_h264.mp4"
+    with np.load("intermediate/m2/ik_motion.npz") as ik, np.load(
+        "intermediate/m1/bbox_motion_30fps.npz"
+    ) as bbox:
+        points = ik["global_positions"]
+        wrist = ik["wrist_target"]
+        valid = bbox["valid"]
+        frames, parts = valid.shape
+        rotations = Rotation.from_quat(
+            np.roll(bbox["quats_wxyz"], -1, axis=-1).reshape(-1, 4)).as_matrix()
+        offsets = bbox["extents"][:, :, None, :] * CORNERS
+        boxes = (offsets @ rotations.reshape(frames, parts, 3, 3).swapaxes(-1, -2)
+                 + bbox["centers"][:, :, None, :]) * float(ik["scale"]) + ik["tvec"]
+        assert float(ik["fps"]) == float(bbox["fps"]) == FPS
+        np.testing.assert_allclose(bbox["processed_timestamp"], np.arange(FRAMES) / FPS, atol=1e-6)
+        parents = ik["parents"]
+        arm = [list(ik["joint_names"]).index(name) for name in ("Shoulder_L", "Elbow_L", "Wrist_L")]
+    linear, linear_parents = stitched("linear_baseline")
+    dense, dense_parents = stitched("dense_seed_42")
+    np.testing.assert_array_equal(parents, linear_parents)
+    np.testing.assert_array_equal(parents, dense_parents)
+    assert points.shape == linear.shape == dense.shape == (FRAMES, 22, 3)
+    # A fixed oblique orthographic view leaves depth motion visible.
+    camera = np.array([[np.cos(0.38), 0, np.sin(0.38)], [0, -1, 0]])
+    cloud = np.concatenate([v.reshape(-1, 3) for v in (points, linear, dense, wrist, boxes[valid])])
+    projected = cloud @ camera.T
+    lower, upper = projected.min(0), projected.max(0)
+    center = (lower + upper) / 2
+    scale = min(np.array([W-76, H-144]) / (upper-lower))
+
+    def project(values):
+        return (values @ camera.T - center) * scale + [W/2, H/2+8]
+
+    def skeleton(canvas, values, origin, accent):
+        xy = project(values) + origin
+        for child, parent in enumerate(parents):
+            if parent >= 0:
+                color = accent if child in arm else "#91a7bb"
+                canvas.line([tuple(xy[parent]), tuple(xy[child])], fill=color, width=4)
+        for x, y in xy:
+            canvas.ellipse((x-3, y-3, x+3, y+3), fill="#e4edf5")
+
+    source_frames = ffmpeg.read_frames(str(source), output_params=[
+        "-vf", "scale=-2:366", "-threads", "1", "-filter_threads", "1"])
+    meta = next(source_frames)
+    assert abs(meta["fps"] - FPS) < 1e-6
+    partial = WORK / OUT.name
+    writer = ffmpeg.write_frames(str(partial), (2*W, 2*H), fps=FPS, codec="libx264",
+                                 quality=8, output_params=["-threads", "2", "-movflags", "+faststart"])
+    writer.send(None)
+    count = 0
+    try:
+        for index, raw in enumerate(source_frames):
+            assert index < FRAMES
+            panel = Image.new("RGB", (2*W, 2*H), "#152130")
+            draw = ImageDraw.Draw(panel)
+            original = Image.frombytes("RGB", meta["size"], raw)
+            panel.paste(original, ((W-original.width)//2, 62))
+            for x, y, title, detail in (
+                (0, 0, "Original puppet", "Display-oriented camera frames"),
+                (W, 0, "BBox + IK skeleton", "Clean boxes and estimated left-arm pose"),
+                (0, H, "Linear baseline", "Fixed-bone FK from estimated wrist positions"),
+                (W, H, "UniMate dense seed 42", "M5 fixed-bone FK used for skinning"),
+            ):
+                draw.text((x+22, y+10), title, font=TITLE, fill="#f4f7fa")
+                draw.text((x+22, y+39), detail, font=SMALL, fill="#b1c3d4")
+            for box in boxes[index, valid[index]]:
+                xy = project(box) + [W, 0]
+                for a, b in BOX_EDGES:
+                    draw.line([tuple(xy[a]), tuple(xy[b])], fill="#6999b2", width=2)
+            x, y = project(wrist[index]) + [W, 0]
+            draw.ellipse((x-6, y-6, x+6, y+6), outline="#ffcf6e", width=2)
+            skeleton(draw, points[index], [W, 0], "#ffcf6e")
+            skeleton(draw, linear[index], [0, H], "#72e4bb")
+            skeleton(draw, dense[index], [W, H], "#72c6ff")
+            draw.line([(W, 0), (W, 2*H)], fill="#41546a", width=2)
+            draw.line([(0, H), (2*W, H)], fill="#41546a", width=2)
+            draw.text((22, 2*H-28), f"Frame {index:03d} / 370     {index/FPS:05.2f} s",
+                      font=SMALL, fill="#b1c3d4")
+            writer.send(panel.tobytes())
+            count += 1
+    finally:
+        source_frames.close()
+        writer.close()
+    decoded = ffmpeg.read_frames(str(partial), output_params=[
+        "-vf", "scale=160:120", "-threads", "1", "-filter_threads", "1"])
+    try:
+        metadata = next(decoded)
+        verified_count = sum(1 for _ in decoded)
+    finally:
+        decoded.close()
+    assert count == verified_count == FRAMES and metadata["size"] == (160, 120)
+    assert tuple(metadata["source_size"]) == (2*W, 2*H)
+    assert abs(metadata["fps"] - FPS) < 1e-6 and metadata["codec"] == "h264", metadata
+    partial.replace(OUT)
+    result = dict(file=str(OUT), source=str(source), decoded_frames=verified_count,
+                  synchronization="source and all skeleton panels use pose index i at i/30",
+                  encoder=ffmpeg.get_ffmpeg_exe(), source_metadata=meta, encoded_metadata=metadata,
+                  unimate_panel="dense_seed_42 M5 fixed-bone FK skeleton", bytes=OUT.stat().st_size)
+    (WORK / "comparison.json").write_text(json.dumps(result, indent=2) + "'"\\n\")
+    print(json.dumps(result), flush=True)
+
+
+if __name__ == \"__main__\":
+    main()
+PY" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:39 | INFO: Primitives created: 5
+15:29:39 | INFO: Extracting primitive: Face
+15:29:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:39 | INFO: Primitives created: 3
+15:29:40 | INFO: Extracting primitive: Face_Mask
+15:29:40 | INFO: Primitives created: 1
+15:29:40 | INFO: Extracting primitive: Hair
+15:29:40 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:40 | INFO: Primitives created: 1
+15:29:40 | INFO: Extracting primitive: Weapon
+15:29:40 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:40 | INFO: Primitives created: 1
+15:29:40 | INFO: Finished glTF 2.0 export in 2.0899617671966553 s
+
+
+FBX export starting... 'outputs/animated/Box2Unimate_A_dense_seed42.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 15.5571 sec.
+Box2Unimate_A_dense_seed42: recovered FK max coordinate error vs M5 = 0
+Error: Not freed memory blocks: 103284, total unfreed memory 177.051167 MB
+2026-12-04T23:29:44+08:00 pilot export exit=0
+107:    pos_in = np.asarray(ik["global_positions"], dtype=np.float64)
+170:    log(f"FK(M2 locals, offsets) vs stored global_positions maxerr={fk_err:.3e}")
+270:        global_positions=pos_c,
+299:        gt_global_positions=pos_c, recovery_tol=recovery_tol,
+26:      "processed_filename": "processed_h264.mp4",
+81:      "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/processed_h264.mp4": {
+143:      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/processed_h264.mp4",
+total 39M
+-rwxrwxrwx 1 felix felix 16M Dec  4 23:29 Box2Unimate_A_dense_seed42.fbx
+-rwxrwxrwx 1 felix felix 24M Dec  4 23:29 Box2Unimate_A_dense_seed42.glb
+drwxrwxrwx 1 felix felix 512 Dec  4 23:29 textures
+
+exec
+/bin/bash -lc "cat > scripts/run_m6.sh <<'SH'
+#"'!/usr/bin/env bash
+set -u
+cd -- "$(dirname -- "$0")/.." || exit 1
+export TZ=Asia/Shanghai PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='"''
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export TMPDIR=\""'$PWD/intermediate/m6/tmp"
+python=/home/felix/miniconda3/envs/unimate/bin/python
+log=logs/m6_runner.log
+mkdir -p "$TMPDIR" outputs/animated
+run() {
+    local name=$1 code
+    shift
+    printf '"'%s START %s command=' \""'$(date -Iseconds)" "$name" >> "$log"
+    printf '"'%q ' \""'$@" >> "$log"
+    printf '"'\\n' >> \""'$log"
+    "$@" > "intermediate/m6/$name.log" 2>&1
+    code=$?
+    printf '"'%s END %s exit=%s log=intermediate/m6/%s.log\\n' \""'$(date -Iseconds)" "$name" "$code" "$name" >> "$log"
+    return "$code"
+}
+case "$1" in
+    verify)
+        run "verify_$3" "$python" -B scripts/m6_animation.py verify "$2" "$3"
+        ;;
+    export)
+        run "export_$3" "$python" -B scripts/m6_animation.py export "$2" "$3"
+        ;;
+    comparison)
+        run comparison "$python" -B scripts/m6_comparison.py
+        ;;
+    environment)
+        run blender_cli blender -b -noaudio -t 1 --factory-startup --python-exit-code 1 '"\\
+            --python-expr 'import bpy; print(bpy.app.version_string); print([(op.get_rna_type().identifier) for op in [bpy.ops.export_scene.gltf,bpy.ops.export_scene.fbx,bpy.ops.import_scene.gltf,bpy.ops.import_scene.fbx]])'
+        run cli_loguru blender -b -noaudio -t 1 --factory-startup --python-exit-code 1 --python-expr 'import loguru'
+        run conda_bpy \""'$python" -B -c '"'import bpy,loguru,imageio_ffmpeg; print(bpy.app.version_string); print([(op.get_rna_type().identifier) for op in [bpy.ops.export_scene.gltf,bpy.ops.export_scene.fbx,bpy.ops.import_scene.gltf,bpy.ops.import_scene.fbx]]); print(imageio_ffmpeg.get_ffmpeg_exe())'
+        ;;
+esac
+SH
+bash scripts/run_m6.sh environment &
+bash scripts/run_m6.sh comparison &
+bash scripts/run_m6.sh verify dense_seed_42 Box2Unimate_A_dense_seed42.glb &
+bash scripts/run_m6.sh verify dense_seed_42 Box2Unimate_A_dense_seed42.fbx &
+bash scripts/run_m6.sh export dense_seed_43 Box2Unimate_A_dense_seed43 &
+bash scripts/run_m6.sh export sparse_seed_42 Box2Unimate_A_sparse_seed42 &
+bash scripts/run_m6.sh export sparse_seed_43 Box2Unimate_A_sparse_seed43 &
+wait" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+exec
+/bin/bash -lc 'tail -30 logs/m6_runner.log
+for f in intermediate/m6/verify*.log intermediate/m6/comparison.log; do echo "$f"; tail -12 "$f"; done
+sed -n '"'158,211p' scripts/m3_features.py
+du -sh outputs/animated/*" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+15:29:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:39 | INFO: Primitives created: 3
+15:29:40 | INFO: Extracting primitive: Face_Mask
+15:29:40 | INFO: Primitives created: 1
+15:29:40 | INFO: Extracting primitive: Hair
+15:29:40 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:40 | INFO: Primitives created: 1
+15:29:40 | INFO: Extracting primitive: Weapon
+15:29:40 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:40 | INFO: Primitives created: 1
+15:29:40 | INFO: Finished glTF 2.0 export in 2.0899617671966553 s
+
+
+FBX export starting... 'outputs/animated/Box2Unimate_A_dense_seed42.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 15.5571 sec.
+Box2Unimate_A_dense_seed42: recovered FK max coordinate error vs M5 = 0
+Error: Not freed memory blocks: 103284, total unfreed memory 177.051167 MB
+2026-12-04T23:29:44+08:00 pilot export exit=0
+2026-12-04T23:30:37+08:00 START export_Box2Unimate_A_sparse_seed42 command=nd=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py export dense_seed_43 Box2Unimate_A_dense_seed43 2 x \ print\(\[\(op.get_rna_type\(\).identifier\)\ for\ op\ in\ \[bpy.ops.export_scene.gltf\,bpy.ops.export_scene.fbx\,bpy.ops.import_scene.gltf\,bpy.ops.import_scene.fbx\]\]\) 
+home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py export sparse_seed_43 Box2Unimate_A_sparse_seed43 
+2026-12-04T23:30:38+08:00 END blender_cli exit=0 log=intermediate/m6/blender_cli.log
+2026-12-04T23:30:38+08:00 START cli_loguru command=blender -b -noaudio -t 1 --factory-startup --python-exit-code 1 --python-expr import\ loguru 
+2026-12-04T23:30:38+08:00 END cli_loguru exit=1 log=intermediate/m6/cli_loguru.log
+2026-12-04T23:30:38+08:00 START conda_bpy command=/home/felix/miniconda3/envs/unimate/bin/python -B -c import\ bpy\,loguru\,imageio_ffmpeg\;\ print\(bpy.app.version_string\)\;\ print\(\[\(op.get_rna_type\(\).identifier\)\ for\ op\ in\ \[bpy.ops.export_scene.gltf\,bpy.ops.export_scene.fbx\,bpy.ops.import_scene.gltf\,bpy.ops.import_scene.fbx\]\]\)\;\ print\(imageio_ffmpeg.get_ffmpeg_exe\(\)\) 
+2026-12-04T23:30:39+08:00 END conda_bpy exit=0 log=intermediate/m6/conda_bpy.log
+intermediate/m6/verify_Box2Unimate_A_dense_seed42.fbx.log
+intermediate/m6/verify_Box2Unimate_A_dense_seed42.glb.log
+intermediate/m6/comparison.log
+The frame size for reading (206, 366) is different from the source frame size (1080, 1920).
+    anim_positions = np.repeat(offsets[None, :, :], Tpose, axis=0)
+    anim_positions[:, 0] = root_in
+    anim = Animation(
+        rotations=Quaternions(local_in),
+        positions=anim_positions,
+        offsets=offsets,
+        parents=parents,
+        orients=Quaternions.id(0),
+    )
+    # Sanity: FK matches stored global positions before canonicalize
+    fk_in = positions_global(anim)
+    fk_err = float(np.max(np.abs(fk_in - pos_in)))
+    log(f"FK(M2 locals, offsets) vs stored global_positions maxerr={fk_err:.3e}")
+
+    # ----- one-sequence canonicalization (official steps, once on all 371 frames) -----
+    # Use official helpers, but scale_factor=1.0: M2 already lives in cond offset /
+    # tpos units. Re-running diameter→2.0 or cond.scale_factor=0.956 again would
+    # change official bone lengths the model expects.
+    rotated = align_initial_facing(anim, face_idxs, body_axis=body_axis)
+    centered, root_pose_init_xz = align_root_xz_to_origin(rotated, root_pose_init_xz=None)
+    # skip scale (identity)
+    grounded, ground_height = align_root_to_ground(centered, ground_height=None)
+    # Also record what canonicalize_anim would have done if scale_factor=1.0
+    # (facing, xz, *1.0, ground) — should match grounded.
+    canon_official, xz2, gh2, sf2 = canonicalize_anim(
+        anim, face_idxs, body_axis=body_axis,
+        root_pose_init_xz=None, ground_height=None,
+        scale_method="diameter", scale_factor=1.0,
+    )
+    pos_c = positions_global(grounded)
+    pos_c2 = positions_global(canon_official)
+    log(f"canonicalize scale_factor passed=1.0 returned={sf2}")
+    log(f"root_pose_init_xz={np.asarray(root_pose_init_xz)} ground_height={ground_height}")
+    log(f"|manual official steps - canonicalize_anim(scale=1)| max={np.max(np.abs(pos_c-pos_c2)):.3e}")
+    # use canonicalize_anim result as the canonical sequence
+    anim_c = canon_official
+    pos_c = pos_c2
+    local_c = np.asarray(anim_c.rotations.qs, dtype=np.float64)  # WXYZ
+    offsets_c = np.asarray(anim_c.offsets, dtype=np.float64)
+    # offsets[0] may have been rotated by align_initial_facing; non-root offsets should match
+    off_nr = float(np.max(np.abs(offsets_c[1:] - offsets[1:])))
+    log(f"non-root offset change after canonicalize max={off_nr:.3e} (expect ~0 if scale=1)")
+    log(f"root offset {offsets_c[0]} was {offsets[0]}")
+    log(f"canon pos root t0={pos_c[0,0]} Ymin={pos_c[:,:,1].min():.6f} joint={names[int(np.argmin(pos_c[:,:,1].reshape(-1)) % J) if False else int(np.unravel_index(np.argmin(pos_c[:,:,1]), pos_c[:,:,1].shape)[1])]}")
+
+    # per-frame facing on the already-canonical sequence (official extract_clip_feats)
+    facing = get_root_facing_quat(pos_c, face_idxs, body_axis=body_axis)
+    facing_qs = np.asarray(facing.qs, dtype=np.float64)
+    # After align_initial_facing, frame 0 should face +Z ≈ identity facing quat
+    q0 = facing_qs[0]
+    # identity is [1,0,0,0] or [-1,0,0,0]
+    ident_dot = abs(float(q0[0]))  # |w| if almost identity
+    log(f"frame0 facing quat={q0} |w|={ident_dot:.6f} (identity => face +Z)")
+
+16M	outputs/animated/Box2Unimate_A_dense_seed42.fbx
+24M	outputs/animated/Box2Unimate_A_dense_seed42.glb
+11M	outputs/animated/textures
+
+exec
+/bin/bash -lc "sed -n '265,302p' scripts/m3_features.py
+tail -20 intermediate/m6/comparison.log
+for f in intermediate/m6/verify*.log; do tail -6 \""'$f"; done
+ls -lh outputs/animated
+tail -12 logs/m6_runner.log' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+    np.save(out_int / "motion_features.npy", feats)
+    np.save(out_int / "motion_features_normalized.npy", feats_norm)
+    # also save canonical pose for later stages
+    np.savez_compressed(
+        out_int / "canonical_motion.npz",
+        global_positions=pos_c,
+        local_rotations=local_c,
+        parents=parents,
+        offsets=offsets_c,
+        offsets_original=offsets,
+        feature_fk_tpos_offsets=offsets_fk,
+        joint_names=np.array(names),
+        root_facing_quat=facing_qs,
+        tpos_local_rotations=tpos_lr,
+        root_pose_init_xz=np.asarray(root_pose_init_xz),
+        ground_height=np.array(ground_height, dtype=np.float64),
+        canonicalize_scale_factor=np.array(1.0),
+        quaternion_order=np.array("WXYZ"),
+        fps=np.array(30.0),
+        n_pose_frames=np.array(Tpose),
+        n_feature_frames=np.array(feats.shape[0]),
+        face_joint_idxs=np.array(face_idxs),
+        body_axis=np.array(body_axis),
+        stats_key=np.array(stats_key),
+        local_rotation_space=np.array("canonical_world_after_align_initial_facing_not_tpos_rebased"),
+        feature_local_rotation_space=np.array("tpos_rebased_via_compute_rots_from_tpos"),
+    )
+    np.savez_compressed(out_int / "normalization_arrays.npz", mean=mean, std=std)
+    log("saved motion_features.npy, motion_features_normalized.npy, canonical_motion.npz")
+
+    # ----- Feature Round-trip (official recover + official _validate_motion) -----
+    recovery_tol = 1e-4  # official default in _validate_motion
+    valid, reason = _validate_motion(
+        feats, parents=parents, offsets=offsets_fk,
+        gt_global_positions=pos_c, recovery_tol=recovery_tol,
+    )
+    log(f"official _validate_motion valid={valid} reason={reason!r} tol={recovery_tol}")
+
+The frame size for reading (206, 366) is different from the source frame size (1080, 1920).
+The frame size for reading (160, 120) is different from the source frame size (1280, 960).
+{"file": "outputs/animated/Box2Unimate_A_comparison.mp4", "source": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/processed_h264.mp4", "decoded_frames": 371, "synchronization": "source and all skeleton panels use pose index i at i/30", "encoder": "/home/felix/miniconda3/envs/unimate/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2", "source_metadata": {"ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)", "codec": "h264", "pix_fmt": "yuv420p(tv, bt709, progressive)", "fps": 30.0, "source_size": [1080, 1920], "size": [206, 366], "rotate": 0, "duration": 12.37}, "encoded_metadata": {"ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)", "codec": "h264", "pix_fmt": "yuv420p(progressive)", "fps": 30.0, "source_size": [1280, 960], "size": [160, 120], "rotate": 0, "duration": 12.37}, "unimate_panel": "dense_seed_42 M5 fixed-bone FK skeleton", "bytes": 2485684}
+total 110M
+-rwxrwxrwx 1 felix felix 2.4M Dec  4 23:30 Box2Unimate_A_comparison.mp4
+-rwxrwxrwx 1 felix felix  16M Dec  4 23:29 Box2Unimate_A_dense_seed42.fbx
+-rwxrwxrwx 1 felix felix  24M Dec  4 23:29 Box2Unimate_A_dense_seed42.glb
+-rwxrwxrwx 1 felix felix  24M Dec  4 23:30 Box2Unimate_A_dense_seed43.glb
+-rwxrwxrwx 1 felix felix  24M Dec  4 23:30 Box2Unimate_A_sparse_seed42.glb
+-rwxrwxrwx 1 felix felix  24M Dec  4  2026 Box2Unimate_A_sparse_seed43.glb
+drwxrwxrwx 1 felix felix  512 Dec  4 23:29 textures
+export finished in 15.5571 sec.
+Box2Unimate_A_dense_seed42: recovered FK max coordinate error vs M5 = 0
+Error: Not freed memory blocks: 103284, total unfreed memory 177.051167 MB
+2026-12-04T23:29:44+08:00 pilot export exit=0
+2026-12-04T23:30:37+08:00 START export_Box2Unimate_A_sparse_seed42 command=nd=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py export dense_seed_43 Box2Unimate_A_dense_seed43 2 x \ print\(\[\(op.get_rna_type\(\).identifier\)\ for\ op\ in\ \[bpy.ops.export_scene.gltf\,bpy.ops.export_scene.fbx\,bpy.ops.import_scene.gltf\,bpy.ops.import_scene.fbx\]\]\) 
+home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py export sparse_seed_43 Box2Unimate_A_sparse_seed43 
+2026-12-04T23:30:38+08:00 END blender_cli exit=0 log=intermediate/m6/blender_cli.log
+2026-12-04T23:30:38+08:00 START cli_loguru command=blender -b -noaudio -t 1 --factory-startup --python-exit-code 1 --python-expr import\ loguru 
+2026-12-04T23:30:38+08:00 END cli_loguru exit=1 log=intermediate/m6/cli_loguru.log
+2026-12-04T23:30:38+08:00 START conda_bpy command=/home/felix/miniconda3/envs/unimate/bin/python -B -c import\ bpy\,loguru\,imageio_ffmpeg\;\ print\(bpy.app.version_string\)\;\ print\(\[\(op.get_rna_type\(\).identifier\)\ for\ op\ in\ \[bpy.ops.export_scene.gltf\,bpy.ops.export_scene.fbx\,bpy.ops.import_scene.gltf\,bpy.ops.import_scene.fbx\]\]\)\;\ print\(imageio_ffmpeg.get_ffmpeg_exe\(\)\) 
+2026-12-04T23:30:39+08:00 END conda_bpy exit=0 log=intermediate/m6/conda_bpy.log
+2026-12-04T23:30:44+08:00 END comparison exit=0 log=intermediate/m6/comparison.log
+
+ succeeded in 12872ms:
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+from pathlib import Path
+p=Path(\"scripts/m6_comparison.py\")
+s=p.read_text().replace('        parents = ik[\"parents\"]','''        with np.load(\"intermediate/m3/canonical_motion.npz\") as canonical:
+            reference = canonical[\"global_positions\"]
+            raw_root = Rotation.from_quat(np.roll(ik[\"local_rotations\"][0, 0], -1))
+            canonical_root = Rotation.from_quat(np.roll(canonical[\"local_rotations\"][0, 0], -1))
+            alignment = (canonical_root * raw_root.inv()).as_matrix()
+        translation = reference[0, 0] - points[0, 0] @ alignment.T
+        points = points @ alignment.T + translation
+        np.testing.assert_allclose(points, reference, atol=1e-7, rtol=0)
+        wrist = wrist @ alignment.T + translation
+        boxes = boxes @ alignment.T + translation
+        parents = ik[\"parents\"]''').replace('output_params=[\"-threads\", \"2\", \"-movflags\", \"+faststart\"])','output_params=[\"-threads\", \"2\", \"-movflags\", \"+faststart\"],\\n                                 pix_fmt_out=\"yuv420p\")')
+p.write_text(s)
+p=Path(\"scripts/run_m6.sh\")
+s=p.read_text().replace('    local name="'$1 code'"','    local name="'$1 code command_line'"').replace('    printf \\'%s START %s command=\\' \""'$(date -Iseconds)" "$name" >> "$log"'"\\n    printf \\'%q \\' \""'$@" >> "$log"'"\\n    printf \\'\\\\n\\' >> \""'$log"'"', '    printf -v command_line \\'%q \\' \""'$@"'"\\n    printf \\'%s START %s command=%s\\\\n\\' \""'$(date -Iseconds)" "$name" "$command_line" >> "$log"'"')
+p.write_text(s)
+PY
+bash scripts/run_m6.sh comparison
+" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+exec
+/bin/bash -lc 'tail -18 logs/m6_runner.log
+for f in intermediate/m6/verify*.log; do tail -7 "$f"; done
+ls -lh outputs/animated' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+export finished in 15.5571 sec.
+Box2Unimate_A_dense_seed42: recovered FK max coordinate error vs M5 = 0
+Error: Not freed memory blocks: 103284, total unfreed memory 177.051167 MB
+2026-12-04T23:29:44+08:00 pilot export exit=0
+2026-12-04T23:30:37+08:00 START export_Box2Unimate_A_sparse_seed42 command=nd=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py export dense_seed_43 Box2Unimate_A_dense_seed43 2 x \ print\(\[\(op.get_rna_type\(\).identifier\)\ for\ op\ in\ \[bpy.ops.export_scene.gltf\,bpy.ops.export_scene.fbx\,bpy.ops.import_scene.gltf\,bpy.ops.import_scene.fbx\]\]\) 
+home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py export sparse_seed_43 Box2Unimate_A_sparse_seed43 
+2026-12-04T23:30:38+08:00 END blender_cli exit=0 log=intermediate/m6/blender_cli.log
+2026-12-04T23:30:38+08:00 START cli_loguru command=blender -b -noaudio -t 1 --factory-startup --python-exit-code 1 --python-expr import\ loguru 
+2026-12-04T23:30:38+08:00 END cli_loguru exit=1 log=intermediate/m6/cli_loguru.log
+2026-12-04T23:30:38+08:00 START conda_bpy command=/home/felix/miniconda3/envs/unimate/bin/python -B -c import\ bpy\,loguru\,imageio_ffmpeg\;\ print\(bpy.app.version_string\)\;\ print\(\[\(op.get_rna_type\(\).identifier\)\ for\ op\ in\ \[bpy.ops.export_scene.gltf\,bpy.ops.export_scene.fbx\,bpy.ops.import_scene.gltf\,bpy.ops.import_scene.fbx\]\]\)\;\ print\(imageio_ffmpeg.get_ffmpeg_exe\(\)\) 
+2026-12-04T23:30:39+08:00 END conda_bpy exit=0 log=intermediate/m6/conda_bpy.log
+2026-12-04T23:30:44+08:00 END comparison exit=0 log=intermediate/m6/comparison.log
+2026-12-04T23:30:47+08:00 END export_Box2Unimate_A_dense_seed43 exit=0 log=intermediate/m6/export_Box2Unimate_A_dense_seed43.log
+2026-12-04T23:30:47+08:00 END export_Box2Unimate_A_sparse_seed43 exit=0 log=intermediate/m6/export_Box2Unimate_A_sparse_seed43.log
+2026-12-04T23:30:48+08:00 END verify_Box2Unimate_A_dense_seed42.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.glb.log
+2026-12-04T23:30:50+08:00 END verify_Box2Unimate_A_dense_seed42.fbx exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.fbx.log
+2026-12-04T23:30:50+08:00 END export_Box2Unimate_A_sparse_seed42 exit=0 log=intermediate/m6/export_Box2Unimate_A_sparse_seed42.log
+2026-12-04T23:30:59+08:00 START comparison command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_comparison.py 
+FBX version: 7400
+{"file": "Box2Unimate_A_dense_seed42.fbx", "status": "PASS", "bytes": 15999740, "joints": 22, "parent_hierarchy": {"Root_M": null, "Spine1_M": "Root_M", "Spine2_M": "Spine1_M", "Chest_M": "Spine2_M", "Scapula_R": "Chest_M", "Shoulder_R": "Scapula_R", "Elbow_R": "Shoulder_R", "Wrist_R": "Elbow_R", "Scapula_L": "Chest_M", "Shoulder_L": "Scapula_L", "Elbow_L": "Shoulder_L", "Wrist_L": "Elbow_L", "Neck_M": "Chest_M", "Head_M": "Neck_M", "Hip_L": "Root_M", "Knee_L": "Hip_L", "Ankle_L": "Knee_L", "Toes_L": "Ankle_L", "Hip_R": "Root_M", "Knee_R": "Hip_R", "Ankle_R": "Knee_R", "Toes_R": "Ankle_R"}, "hierarchy_matches": true, "action": "Armature|Armature|Reconstructed_Action", "fcurves": 229, "frame_range": [1.0, 371.0], "fps": 30.0, "gltf_file_timing": null, "evaluated_frames": 371, "skinned_meshes": 5, "skinned_vertices": 33689, "all_finite": true, "plays": true, "rest_diagonal": 1.9196233161926273, "max_animated_diagonal": 1.8373109715081741, "max_edge_length_increase": 0.016117722237098987, "max_vertex_displacement": 0.7825070549775467, "max_consecutive_vertex_step": 0.10079256534928817, "gross_mesh_explosion": false}
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.53s
+{"file": "Box2Unimate_A_dense_seed42.glb", "status": "PASS", "bytes": 24125792, "joints": 22, "parent_hierarchy": {"Root_M": null, "Spine1_M": "Root_M", "Spine2_M": "Spine1_M", "Chest_M": "Spine2_M", "Scapula_R": "Chest_M", "Shoulder_R": "Scapula_R", "Elbow_R": "Shoulder_R", "Wrist_R": "Elbow_R", "Scapula_L": "Chest_M", "Shoulder_L": "Scapula_L", "Elbow_L": "Shoulder_L", "Wrist_L": "Elbow_L", "Neck_M": "Chest_M", "Head_M": "Neck_M", "Hip_L": "Root_M", "Knee_L": "Hip_L", "Ankle_L": "Knee_L", "Toes_L": "Ankle_L", "Hip_R": "Root_M", "Knee_R": "Hip_R", "Ankle_R": "Knee_R", "Toes_R": "Ankle_R"}, "hierarchy_matches": true, "action": "Reconstructed_Action_Armature", "fcurves": 154, "frame_range": [0.0, 370.0], "fps": 30.0, "gltf_file_timing": {"seconds": [0, 12.333333333333334], "skin_joint_counts": [22]}, "evaluated_frames": 371, "skinned_meshes": 5, "skinned_vertices": 33807, "all_finite": true, "plays": true, "rest_diagonal": 1.9196229667154796, "max_animated_diagonal": 1.8373104925206822, "max_edge_length_increase": 0.01611757030932913, "max_vertex_displacement": 0.7825068033231273, "max_consecutive_vertex_step": 0.10087329155526593, "gross_mesh_explosion": false}
+total 125M
+-rwxrwxrwx 1 felix felix 2.4M Dec  4 23:30 Box2Unimate_A_comparison.mp4
+-rwxrwxrwx 1 felix felix  16M Dec  4 23:29 Box2Unimate_A_dense_seed42.fbx
+-rwxrwxrwx 1 felix felix  24M Dec  4 23:29 Box2Unimate_A_dense_seed42.glb
+-rwxrwxrwx 1 felix felix  24M Dec  4 23:30 Box2Unimate_A_dense_seed43.glb
+-rwxrwxrwx 1 felix felix  16M Dec  4 23:30 Box2Unimate_A_sparse_seed42.fbx
+-rwxrwxrwx 1 felix felix  24M Dec  4 23:30 Box2Unimate_A_sparse_seed42.glb
+-rwxrwxrwx 1 felix felix  24M Dec  4 23:30 Box2Unimate_A_sparse_seed43.glb
+drwxrwxrwx 1 felix felix  512 Dec  4 23:29 textures
+
+ succeeded in 4504ms:
+exec
+/bin/bash -lc "for pair in 'dense_seed_43 dense_seed43.glb' 'sparse_seed_42 sparse_seed42.glb' 'sparse_seed_42 sparse_seed42.fbx' 'sparse_seed_43 sparse_seed43.glb'; do
+    read -r label name <<< \""'$pair"
+    bash scripts/run_m6.sh verify "$label" "Box2Unimate_A_$name" &
+done
+wait' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+exec
+/bin/bash -lc "tail -9 logs/m6_runner.log
+tail -8 intermediate/m6/comparison.log
+head -70 intermediate/m5/validation.json
+rg -n '37|0.0514|82/371' reports/M5_REPORT.md reports/IK_REPORT.md
+/home/felix/miniconda3/envs/unimate/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2 -hide_banner -loglevel error -ss 6 -i outputs/animated/Box2Unimate_A_comparison.mp4 -frames:v 1 -y intermediate/m6/comparison_frame_180.png" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 206ms:
+2026-12-04T23:30:44+08:00 END comparison exit=0 log=intermediate/m6/comparison.log
+2026-12-04T23:30:47+08:00 END export_Box2Unimate_A_dense_seed43 exit=0 log=intermediate/m6/export_Box2Unimate_A_dense_seed43.log
+2026-12-04T23:30:47+08:00 END export_Box2Unimate_A_sparse_seed43 exit=0 log=intermediate/m6/export_Box2Unimate_A_sparse_seed43.log
+2026-12-04T23:30:48+08:00 END verify_Box2Unimate_A_dense_seed42.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.glb.log
+2026-12-04T23:30:50+08:00 END verify_Box2Unimate_A_dense_seed42.fbx exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.fbx.log
+2026-12-04T23:30:50+08:00 END export_Box2Unimate_A_sparse_seed42 exit=0 log=intermediate/m6/export_Box2Unimate_A_sparse_seed42.log
+2026-12-04T23:30:59+08:00 START comparison command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_comparison.py 
+2026-12-04T23:31:04+08:00 END comparison exit=0 log=intermediate/m6/comparison.log
+2026-12-04T23:31:06+08:00 START verify_Box2Unimate_A_sparse_seed43.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify sparse_seed_43 Box2Unimate_A_sparse_seed43.glb 
+The frame size for reading (206, 366) is different from the source frame size (1080, 1920).
+The frame size for reading (160, 120) is different from the source frame size (1280, 960).
+{"file": "outputs/animated/Box2Unimate_A_comparison.mp4", "source": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/processed_h264.mp4", "decoded_frames": 371, "synchronization": "source and all skeleton panels use pose index i at i/30", "encoder": "/home/felix/miniconda3/envs/unimate/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2", "source_metadata": {"ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)", "codec": "h264", "pix_fmt": "yuv420p(tv, bt709, progressive)", "fps": 30.0, "source_size": [1080, 1920], "size": [206, 366], "rotate": 0, "duration": 12.37}, "encoded_metadata": {"ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)", "codec": "h264", "pix_fmt": "yuv420p(progressive)", "fps": 30.0, "source_size": [1280, 960], "size": [160, 120], "rotate": 0, "duration": 12.37}, "unimate_panel": "dense_seed_42 M5 fixed-bone FK skeleton", "bytes": 2485684}
+{
+  "results": [
+    {
+      "sequence": "dense_seed_42",
+      "ranges": [
+        [
+          0,
+          59,
+          0
+        ],
+        [
+          45,
+          104,
+          0
+        ],
+        [
+          90,
+          149,
+          0
+        ],
+        [
+          135,
+          194,
+          0
+        ],
+        [
+          180,
+          239,
+          0
+        ],
+        [
+          225,
+          284,
+          0
+        ],
+        [
+          270,
+          329,
+          0
+        ],
+        [
+          315,
+          369,
+          5
+        ]
+      ],
+      "feature_frames": 370,
+      "pose_frames": 371,
+      "kept_channels": 3700,
+      "normalized_keep_max": 0.0,
+      "wrist_position_max": 8.935000790568205e-12,
+      "fk_wrist_position_max": 0.2784538007821565,
+      "fk_bone_max": 2.220446049250313e-16,
+      "weighted_bone_max": 0.13265641441916143,
+      "terminal_position_max": 1.1866328732887592e-08,
+      "terminal_position_step_max": 0.01152509867394339,
+      "terminal_fk_step_max": 0.013965296725631677,
+      "terminal_rotation_step_max_deg": 3.98225971938012,
+      "preview_error": null,
+      "seam_max": {
+        "input_overlap_position_max": 0.041300303140393624,
+        "input_overlap_rotation_max_deg": 9.706692573682393,
+        "position_entry_step_max": 0.03951167356961215,
+        "position_overlap_step_max": 0.04867149683468827,
+        "position_exit_step_max": 0.0232535493071571,
+        "fk_position_entry_step_max": 0.003108472569399733,
+        "fk_position_overlap_step_max": 0.0031304967895128505,
+        "fk_position_exit_step_max": 0.002776766772129018,
+        "rotation_deg_entry_step_max": 0.5023231847819398,
+        "rotation_deg_overlap_step_max": 0.7119795566115378,
+reports/M5_REPORT.md:3:All five CPU runs cover 370 feature frames and recover 371 poses at 30 fps, including the original M3 terminal pose at frame 370. All five MP4 previews were encoded and frame-count verified. The saved motion arrays are finite. M6 export, M7 metrics pack, and M8 final report were not started.
+reports/M5_REPORT.md:38:| sparse_seed_43 | 0.48022 / 131.65 | 0.054714 / 0.016147 / 5.3709 | 0.07502 / 0.031469 / 10.891 | 0.018664 / 3.6306 |
+reports/M5_REPORT.md:45:| dense_seed_42 | 3700 | 0 | 8.94e-12 | 0.27845 | 0.13266 | 2.22e-16 |
+reports/M5_REPORT.md:46:| dense_seed_43 | 3700 | 0 | 8.94e-12 | 0.55195 | 0.19072 | 1.94e-16 |
+reports/M5_REPORT.md:47:| sparse_seed_42 | 2773 | 0 | 8.94e-12 | 0.27918 | 0.13796 | 2.22e-16 |
+reports/M5_REPORT.md:55:- M2 wrist is an estimated Clean-arm-center proxy, elbow is two-bone IK, and scale s=0.496558 is an estimate. M2 slightly clamped 82 of 371 poses with maximum reach error about 0.0514. M2 legs and right arm stay at T-pose.
+reports/M5_REPORT.md:56:- M4 Linear has 37 clamped window slots including overlap and a maximum wrist adjustment at Sparse anchors of 2.06e-05. Those are estimates and solver residuals. The M5 Linear weighted track reapplies the same Sparse proxy pins, while its SLERPed FK track has its own measured residual above.
+reports/IK_REPORT.md:34:  "Shoulder_R": 6.370719229931154e-10,
+reports/IK_REPORT.md:60:若干候选（全部实测）不一致：以躯干高度推出会得到约 2.2 的尺度，而以臂长 / 初始躯干-臂间距会得到约 0.5。高度尺度会把腕目标拉到远超 `Lu+Lf` 的范围；同时官方臂 BBox 长轴 0.806 已在 M0/M1 被说明是参考帧 PCA 刚体框，不能当成已核实的解剖臂长。躯干中心高度在 371 帧内几乎不变（span 约 0.007），锁定官方髋高**不会抹掉一段实测的躯干起伏**。
+reports/IK_REPORT.md:62:第一轮曾采用 s≈1.061（t0 点云跨度与躯干-臂间距的平均）。IK 后 **371/371 帧不可达**（腕目标相对肩的中位距离约 0.86，可达只有 0.40）。原因已核验：该尺度只看了 t0 静态尺寸，忽略了臂中心在目标系里约 0.75 的行程；并且经近似 R_desk 变换的 Pi3 点与官方 BBox 中心不一致（目标相对中心平均偏离 0.65），不宜作为主腕目标。该次结果保留在 `intermediate/m2/attempt1_s1p06/`，不算作被抹掉的失败。
+reports/IK_REPORT.md:64:修订后采用 **s = 0.496558**（来源：s_skel_arm_over_bbox_long_extent_and_t0_midarm_model），平移 tvec 使初始躯干中心对准 T-pose 中躯干中点。第二轮曾把腕设为 2C-S（中点模型），因 t0 的 |C-S| 已大于半臂长，357/371 帧仍然不可达，该次保留在 attempt2。第三轮改用 Clean 臂中心作为粗糙的腕/远端代理（估计，不是关节观测）。高抬或残差跳变仍可能超出 Lu+Lf，夹紧帧会计数，不丢弃。备选候选全部写入 skeleton_mapping.json。
+reports/IK_REPORT.md:77:    0.6111024476103756
+reports/IK_REPORT.md:84:  "s_attempt1_abandoned": 1.0613985494375917,
+reports/IK_REPORT.md:89:  "revision_note": "First M2 run with s=1.061 left all 371 frames unreachable. Scale was revised to the arm-extent / mid-arm t0 model (~0.497). Attempt-1 flags are kept under intermediate/m2/attempt1_s1p06/.",
+reports/IK_REPORT.md:92:    0.7755237212631239,
+reports/IK_REPORT.md:107:- 腕目标来源计数：{'clean_arm_center_proxy': 371}
+reports/IK_REPORT.md:108:- 不可达帧：82/371，最大 reach error 0.0514。
+
+ succeeded in 9616ms:
+exec
+/bin/bash -lc 'ls intermediate/m6; tail -17 logs/m6_runner.log
+for f in intermediate/m6/export*.log; do tail -4 "$f"; done
+ls -l outputs/animated/textures | head' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+Box2Unimate_A_dense_seed42.fbx.json
+Box2Unimate_A_dense_seed42.glb.json
+Box2Unimate_A_dense_seed42_recovery.npy
+Box2Unimate_A_dense_seed43.glb.json
+Box2Unimate_A_dense_seed43_recovery.npy
+Box2Unimate_A_sparse_seed42.fbx.json
+Box2Unimate_A_sparse_seed42.glb.json
+Box2Unimate_A_sparse_seed42_recovery.npy
+Box2Unimate_A_sparse_seed43.glb.json
+Box2Unimate_A_sparse_seed43_recovery.npy
+blender_cli.log
+cli_loguru.log
+comparison.json
+comparison.log
+comparison_frame_180.png
+conda_bpy.log
+export_Box2Unimate_A_dense_seed43.log
+export_Box2Unimate_A_sparse_seed42.log
+export_Box2Unimate_A_sparse_seed43.log
+tmp
+verify_Box2Unimate_A_dense_seed42.fbx.log
+verify_Box2Unimate_A_dense_seed42.glb.log
+verify_Box2Unimate_A_dense_seed43.glb.log
+verify_Box2Unimate_A_sparse_seed42.fbx.log
+verify_Box2Unimate_A_sparse_seed42.glb.log
+verify_Box2Unimate_A_sparse_seed43.glb.log
+2026-12-04T23:30:38+08:00 START cli_loguru command=blender -b -noaudio -t 1 --factory-startup --python-exit-code 1 --python-expr import\ loguru 
+2026-12-04T23:30:38+08:00 END cli_loguru exit=1 log=intermediate/m6/cli_loguru.log
+2026-12-04T23:30:38+08:00 START conda_bpy command=/home/felix/miniconda3/envs/unimate/bin/python -B -c import\ bpy\,loguru\,imageio_ffmpeg\;\ print\(bpy.app.version_string\)\;\ print\(\[\(op.get_rna_type\(\).identifier\)\ for\ op\ in\ \[bpy.ops.export_scene.gltf\,bpy.ops.export_scene.fbx\,bpy.ops.import_scene.gltf\,bpy.ops.import_scene.fbx\]\]\)\;\ print\(imageio_ffmpeg.get_ffmpeg_exe\(\)\) 
+2026-12-04T23:30:39+08:00 END conda_bpy exit=0 log=intermediate/m6/conda_bpy.log
+2026-12-04T23:30:44+08:00 END comparison exit=0 log=intermediate/m6/comparison.log
+2026-12-04T23:30:47+08:00 END export_Box2Unimate_A_dense_seed43 exit=0 log=intermediate/m6/export_Box2Unimate_A_dense_seed43.log
+2026-12-04T23:30:47+08:00 END export_Box2Unimate_A_sparse_seed43 exit=0 log=intermediate/m6/export_Box2Unimate_A_sparse_seed43.log
+2026-12-04T23:30:48+08:00 END verify_Box2Unimate_A_dense_seed42.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.glb.log
+2026-12-04T23:30:50+08:00 END verify_Box2Unimate_A_dense_seed42.fbx exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.fbx.log
+2026-12-04T23:30:50+08:00 END export_Box2Unimate_A_sparse_seed42 exit=0 log=intermediate/m6/export_Box2Unimate_A_sparse_seed42.log
+2026-12-04T23:30:59+08:00 START comparison command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_comparison.py 
+2026-12-04T23:31:04+08:00 END comparison exit=0 log=intermediate/m6/comparison.log
+2026-12-04T23:31:06+08:00 START verify_Box2Unimate_A_sparse_seed43.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify sparse_seed_43 Box2Unimate_A_sparse_seed43.glb 
+2026-12-04T23:31:15+08:00 END verify_Box2Unimate_A_sparse_seed42.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed42.glb.log
+2026-12-04T23:31:15+08:00 END verify_Box2Unimate_A_dense_seed43.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed43.glb.log
+g
+2026-12-04T23:31:16+08:00 END verify_Box2Unimate_A_sparse_seed42.fbx exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed42.fbx.log
+15:30:45 | INFO: Finished glTF 2.0 export in 4.11019492149353 s
+
+Box2Unimate_A_dense_seed43: recovered FK max coordinate error vs M5 = 0
+Error: Not freed memory blocks: 103279, total unfreed memory 177.049183 MB
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 20.1361 sec.
+Box2Unimate_A_sparse_seed42: recovered FK max coordinate error vs M5 = 0
+Error: Not freed memory blocks: 103284, total unfreed memory 177.051167 MB
+15:30:46 | INFO: Finished glTF 2.0 export in 4.380009889602661 s
+
+Box2Unimate_A_sparse_seed43: recovered FK max coordinate error vs M5 = 0
+Error: Not freed memory blocks: 103279, total unfreed memory 177.049183 MB
+total 11120
+-rwxrwxrwx 1 felix felix 4190735 Dec  4 23:29 Avatar_TohsakaRin_00_Body_Color_L.png
+-rwxrwxrwx 1 felix felix  995953 Dec  4 23:29 Avatar_TohsakaRin_00_Body_Normal_L.png
+-rwxrwxrwx 1 felix felix   13201 Dec  4 23:29 Avatar_TohsakaRin_00_EyeSpecular_Color.png
+-rwxrwxrwx 1 felix felix  323966 Dec  4 23:29 Avatar_TohsakaRin_00_Face_Color.png
+-rwxrwxrwx 1 felix felix 1355065 Dec  4 23:29 Avatar_TohsakaRin_00_Hair_Color.png
+-rwxrwxrwx 1 felix felix 2302493 Dec  4 23:29 Avatar_TohsakaRin_00_Weapon_Color.png
+-rwxrwxrwx 1 felix felix 2186636 Dec  4 23:29 Avatar_TohsakaRin_00_Weapon_Normal.png
+
+codex
+All six animation files and the comparison video are written. The first GLB and FBX checks found the expected 22-joint hierarchy, animated skin, and finite geometry across all 371 frames. I’m consolidating the file-by-file checks and their exit codes.
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+from pathlib import Path
+p=Path(\"scripts/run_m6.sh\")
+s=p.read_text().replace('run() {','record() {\\n    (\\n        flock -x 9 || exit 1\\n        printf \""'$@" >> "$log"'"\\n    ) 9>>intermediate/m6/runner.lock\\n}\\nrun() {').replace('printf \\'%s START %s command=%s\\\\n\\' \""'$(date -Iseconds)" "$name" "$command_line" >> "$log"'"','record \\'%s START %s command=%s\\\\n\\' \""'$(date -Iseconds)" "$name" "$command_line"'"').replace('printf \\'%s END %s exit=%s log=intermediate/m6/%s.log\\\\n\\' \""'$(date -Iseconds)" "$name" "$code" "$name" >> "$log"'"','record \\'%s END %s exit=%s log=intermediate/m6/%s.log\\\\n\\' \""'$(date -Iseconds)" "$name" "$code" "$name"'"').replace('    ;;\\nesac','    ;;\\n    *) exit 2 ;;\\nesac')
+p.write_text(s)
+PY
+for pair in 'dense_seed_42 dense_seed42.glb' 'dense_seed_42 dense_seed42.fbx' 'dense_seed_43 dense_seed43.glb' 'sparse_seed_42 sparse_seed42.glb' 'sparse_seed_42 sparse_seed42.fbx' 'sparse_seed_43 sparse_seed43.glb'; do
+    read -r label name <<< \""'$pair"
+    bash scripts/run_m6.sh verify "$label" "Box2Unimate_A_$name" &
+done
+wait
+' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+exec
+/bin/bash -lc "head -5 logs/codex_m6/snapshot_before*
+tail -12 logs/m6_runner.log
+python3 -B - <<'PY'
+import json
+from pathlib import Path
+for p in sorted(Path('intermediate/m6').glob('*.glb.json'))+sorted(Path('intermediate/m6').glob('*.fbx.json')):
+ d=json.loads(p.read_text())
+ print(p.name,d['status'],d['fcurves'],d['skinned_vertices'],*[round(d[k],6) for k in ('max_vertex_displacement','max_consecutive_vertex_step','rest_diagonal','max_animated_diagonal','max_edge_length_increase')])
+PY
+head -3 logs/m6_runner.log" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 56ms:
+SNAPSHOT_TIME 2026-12-04 23:27:38 CST
+=== experiment files (name size mtime sha256 for regular files under 50MB; size-only if larger) ===
+143908  2026-12-04 21:44:43.254171700 +0800  8a3ef6823a633bdb74818b7dbf506b1ada958b25d9301e075cf60e7654394765  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/bbox_audit.csv
+119605  2026-12-04 22:04:29.907519200 +0800  e7b2a1dd931774dd2ee85bc5e08022799350e20514253bd76cc19429532a66f5  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/bbox_geometry_raw.npz
+4064726  2026-12-03 19:42:34.000000000 +0800  4f7131e774c6e61c88de0c19237c7d1d26a7bb9fdcdd9277e2ad94149462d544  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps/00000.npy
+2026-12-04T23:31:04+08:00 END comparison exit=0 log=intermediate/m6/comparison.log
+2026-12-04T23:31:06+08:00 START verify_Box2Unimate_A_sparse_seed43.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify sparse_seed_43 Box2Unimate_A_sparse_seed43.glb 
+2026-12-04T23:31:15+08:00 END verify_Box2Unimate_A_sparse_seed42.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed42.glb.log
+2026-12-04T23:31:15+08:00 END verify_Box2Unimate_A_dense_seed43.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed43.glb.log
+g
+2026-12-04T23:31:16+08:00 END verify_Box2Unimate_A_sparse_seed42.fbx exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed42.fbx.log
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_sparse_seed43.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify sparse_seed_43 Box2Unimate_A_sparse_seed43.glb 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_dense_seed42.fbx command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify dense_seed_42 Box2Unimate_A_dense_seed42.fbx 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_sparse_seed42.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify sparse_seed_42 Box2Unimate_A_sparse_seed42.glb 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_dense_seed43.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify dense_seed_43 Box2Unimate_A_dense_seed43.glb 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_dense_seed42.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify dense_seed_42 Box2Unimate_A_dense_seed42.glb 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_sparse_seed42.fbx command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify sparse_seed_42 Box2Unimate_A_sparse_seed42.fbx 
+Box2Unimate_A_dense_seed42.glb.json PASS 154 33807 0.782507 0.100873 1.919623 1.83731 0.016118
+Box2Unimate_A_dense_seed43.glb.json PASS 154 33807 0.63652 0.122459 1.919623 1.889879 0.01992
+Box2Unimate_A_sparse_seed42.glb.json PASS 154 33807 0.773461 0.100592 1.919623 1.83731 0.01612
+Box2Unimate_A_sparse_seed43.glb.json PASS 154 33807 0.62214 0.121179 1.919623 1.88213 0.020364
+Box2Unimate_A_dense_seed42.fbx.json PASS 229 33689 0.782507 0.100793 1.919623 1.837311 0.016118
+Box2Unimate_A_sparse_seed42.fbx.json PASS 229 33689 0.773461 0.100479 1.919623 1.837311 0.016121
+2026-12-04T23:29:34+08:00
+2026-12-04 23:29:37.891 | INFO     | data_process.mesh_animation.animate_motion:build_anim_from_npy:163 - Recovering animation using FK mode
+2026-12-04 23:29:38.494 | INFO     | data_process.utils.blender_rig:load_file:79 - Imported: ['Armature', 'Body', 'Face', 'Face_Mask', 'Hair', 'Icosphere', 'Weapon']
+
+ succeeded in 14422ms:
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+import hashlib,json,re
+from pathlib import Path
+root=Path.cwd()
+prefixes=('intermediate/m0/','intermediate/m1/','intermediate/m2/','intermediate/m3/','intermediate/m4/','intermediate/m5/','logs/codex_m3/pre_codex_first_m3_run/','logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/')
+counts={'sha256':0,'size_only':0}
+failures=[]
+for line in next(Path('logs/codex_m6').glob('snapshot_before*')).read_text().splitlines():
+    pat=re.fullmatch(r'(\\d+)\\s+\\d{4}-\\d\\d-\\d\\d \\S+ \\+0800\\s+(\\S+)\\s+(.+)',line)
+    if not pat:
+        continue
+    size, sha, absolute=pat.groups()
+    if not absolute.startswith(str(root)+'/'):
+        continue
+    item=Path(absolute)
+    relative=str(item.relative_to(root))
+    if not relative.startswith(prefixes):
+        continue
+    can_hash=bool(re.fullmatch(r'[0-9a-f]{64}',sha))
+    counts['sha256' if can_hash else 'size_only']+=1
+    if not item.is_file() or item.stat().st_size"'!=int(size) or (
+            can_hash and hashlib.sha256(item.read_bytes()).hexdigest()!=sha):
+        failures.append(relative)
+result=dict(counts=counts,mismatches=failures)
+Path('"'intermediate/m6/preservation.json').write_text(json.dumps(result,indent=2)+'\\n')
+print(result)
+raise SystemExit(bool(failures))
+PY
+code="'$?
+TZ=Asia/Shanghai date '"'+%Y-%m-%dT%H:%M:%S%:z' | while read -r now; do printf '%s END preservation exit=%s\\n' \""'$now" "$code" >> logs/m6_runner.log; done
+tail -10 logs/m6_runner.log' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 5828ms:
+{'counts': {'sha256': 335, 'size_only': 0}, 'mismatches': []}
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_dense_seed43.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify dense_seed_43 Box2Unimate_A_dense_seed43.glb 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_dense_seed42.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify dense_seed_42 Box2Unimate_A_dense_seed42.glb 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_sparse_seed42.fbx command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify sparse_seed_42 Box2Unimate_A_sparse_seed42.fbx 
+2026-12-04T23:31:42+08:00 END verify_Box2Unimate_A_dense_seed43.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed43.glb.log
+2026-12-04T23:31:42+08:00 END verify_Box2Unimate_A_sparse_seed43.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed43.glb.log
+2026-12-04T23:31:42+08:00 END verify_Box2Unimate_A_dense_seed42.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.glb.log
+2026-12-04T23:31:42+08:00 END verify_Box2Unimate_A_sparse_seed42.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed42.glb.log
+2026-12-04T23:31:45+08:00 END verify_Box2Unimate_A_sparse_seed42.fbx exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed42.fbx.log
+2026-12-04T23:31:46+08:00 END verify_Box2Unimate_A_dense_seed42.fbx exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.fbx.log
+2026-12-04T23:31:55+08:00 END preservation exit=0
+
+exec
+/bin/bash -lc "cat > reports/CODEX_M6_NOTE.md <<'EOF'
+# Codex M6 run notes
+
+Commands ran from the r01 experiment root. The runner set Beijing time, disabled CUDA, limited numerical-library threads, disabled Python bytecode writes and used an experiment-local temporary directory. "'`logs/m6_runner.log` records process exits. Per-command output and per-file import measurements are under `intermediate/m6/`.
+
+| Command | Exit | Result |
+|---|---:|---|
+| `command -v blender` | 0 | `/home/felix/bin/blender` |
+| `command -v ffmpeg` | 1 | Bundled imageio-ffmpeg binary used |
+| `bash scripts/run_m6.sh environment` | 0 | Blender CLI operator probe 0, CLI bundled-Python `import loguru` probe 1, UniMate conda bpy/Loguru/operator probe 0 |
+| `/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py export dense_seed_42 Box2Unimate_A_dense_seed42` | 0 | Dense 42 GLB and FBX (initial pilot) |
+| `bash scripts/run_m6.sh export dense_seed_43 Box2Unimate_A_dense_seed43` | 0 | Dense 43 GLB |
+| `bash scripts/run_m6.sh export sparse_seed_42 Box2Unimate_A_sparse_seed42` | 0 | Sparse 42 GLB and FBX |
+| `bash scripts/run_m6.sh export sparse_seed_43 Box2Unimate_A_sparse_seed43` | 0 | Sparse 43 GLB |
+| `bash scripts/run_m6.sh verify dense_seed_42 Box2Unimate_A_dense_seed42.glb` | 0 | GLB re-import |
+| `bash scripts/run_m6.sh verify dense_seed_42 Box2Unimate_A_dense_seed42.fbx` | 0 | FBX re-import |
+| `bash scripts/run_m6.sh verify dense_seed_43 Box2Unimate_A_dense_seed43.glb` | 0 | GLB re-import |
+| `bash scripts/run_m6.sh verify sparse_seed_42 Box2Unimate_A_sparse_seed42.glb` | 0 | GLB re-import |
+| `bash scripts/run_m6.sh verify sparse_seed_42 Box2Unimate_A_sparse_seed42.fbx` | 0 | FBX re-import |
+| `bash scripts/run_m6.sh verify sparse_seed_43 Box2Unimate_A_sparse_seed43.glb` | 0 | GLB re-import |
+| `bash scripts/run_m6.sh comparison` | 0 | Encoded and decoded all 371 frames. Ran twice to bring the BBox/IK panel into M3 canonical coordinates |
+| Bundled FFmpeg `-hide_banner -loglevel error -ss 6 -i outputs/animated/Box2Unimate_A_comparison.mp4 -frames:v 1 -y intermediate/m6/comparison_frame_180.png` | 0 | Inspected the four-panel frame at 6 s |
+| `python3 -B -` snapshot comparison | 0 | Matched protected inputs against the pre-M6 inventory |
+
+The initial parallel batch interleaved some runner log entries. The runner now locks each append and all six re-imports were repeated to capture individual start times and exits. The Blender library printed memory-at-exit diagnostics and material-node warnings during export. The export processes returned 0 and the serialized assets were independently re-imported.
+
+M7 and M8 were not started.
+EOF
+tail -12 logs/m6_runner.log
+cat intermediate/m6/preservation.json' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_dense_seed42.fbx command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify dense_seed_42 Box2Unimate_A_dense_seed42.fbx 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_sparse_seed42.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify sparse_seed_42 Box2Unimate_A_sparse_seed42.glb 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_dense_seed43.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify dense_seed_43 Box2Unimate_A_dense_seed43.glb 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_dense_seed42.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify dense_seed_42 Box2Unimate_A_dense_seed42.glb 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_sparse_seed42.fbx command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify sparse_seed_42 Box2Unimate_A_sparse_seed42.fbx 
+2026-12-04T23:31:42+08:00 END verify_Box2Unimate_A_dense_seed43.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed43.glb.log
+2026-12-04T23:31:42+08:00 END verify_Box2Unimate_A_sparse_seed43.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed43.glb.log
+2026-12-04T23:31:42+08:00 END verify_Box2Unimate_A_dense_seed42.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.glb.log
+2026-12-04T23:31:42+08:00 END verify_Box2Unimate_A_sparse_seed42.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed42.glb.log
+2026-12-04T23:31:45+08:00 END verify_Box2Unimate_A_sparse_seed42.fbx exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed42.fbx.log
+2026-12-04T23:31:46+08:00 END verify_Box2Unimate_A_dense_seed42.fbx exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.fbx.log
+2026-12-04T23:31:55+08:00 END preservation exit=0
+{
+  "counts": {
+    "sha256": 335,
+    "size_only": 0
+  },
+  "mismatches": []
+}
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+import json, re
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+work = Path(\"intermediate/m6\")
+out = Path(\"outputs/animated\")
+files = [f\"Box2Unimate_A_{name}.{ext}\" for name, ext in [
+    (\"dense_seed42\", \"glb\"), (\"dense_seed43\", \"glb\"), (\"sparse_seed42\", \"glb\"),
+    (\"sparse_seed43\", \"glb\"), (\"dense_seed42\", \"fbx\"), (\"sparse_seed42\", \"fbx\")]]
+checks = [json.loads((work / (name + \".json\")).read_text()) for name in files]
+video = json.loads((work / \"comparison.json\").read_text())
+log = Path(\"logs/m6_runner.log\")
+raw = log.read_text()
+exits = {name: int(code) for name, code in re.findall(r\" END (\\S+) exit=(\\d+)\", raw)}
+exits[\"export_Box2Unimate_A_dense_seed42\"] = int(re.search(r\"pilot export exit=(\\d+)\", raw)[1])
+operations = [\"export_\" + name.removesuffix(\".glb\") for name in files if name.endswith(\".glb\")]
+operations += [\"verify_\" + name for name in files] + [\"comparison\", \"conda_bpy\", \"preservation\"]
+assert all(exits.get(name) == 0 for name in operations)
+assert all(c[\"status\"] == \"PASS\" and c[\"bytes\"] == (out / c[\"file\"]).stat().st_size for c in checks)
+assert video[\"decoded_frames\"] == 371 and video[\"bytes\"] == Path(video[\"file\"]).stat().st_size
+preservation = json.loads((work / \"preservation.json\").read_text())
+assert preservation[\"counts\"][\"sha256\"] > 0 and not preservation[\"mismatches\"]
+report = \"\"\"# Box2Unimate_A r01 M6 — PASS
+
+M6 exported four animated GLBs and two animated FBXs and re-imported every file. The four-panel comparison decoded all 371 frames. The run used CPU-only Blender operations and software H.264 encoding. M7 and M8 were not started.
+
+## Environment and export path
+
+The standalone Blender executable at "'`/home/felix/bin/blender` reported 4.0.2 and exposed the GLB/FBX import and export operators. Its bundled Python lacked Loguru. The existing UniMate conda environment provided Loguru, bpy 4.0.0 and all four Blender operators. Export and re-import ran in that environment. Imageio-ffmpeg supplied the installed FFmpeg 7.0.2 binary and libx264 encoder.
+
+The canonical 22-joint Tohsaka Rin GLB and its condition file came from the existing UniMate assets. The adapter used 370 M5 feature rows and the same M3 terminal feature construction as M5, then applied the official `build_anim_from_npy` FK recovery and restored M5'"'s world-root shift. Official "'`positions_global` reproduced M5'"'s "'`global_positions` with maximum coordinate difference 0 in all four clips. Official `drive_and_export` bound the recovered `local_rotations` and fixed `tpos_offsets` to the canonical rig and exported through Blender'"'s built-in operators. Blender's FBX path also wrote texture sidecars. GLB export logged texture-node warnings, and material appearance was outside the re-import checks.
+
+## Re-import from disk
+
+All six files had one armature with 22 joints, the exact M5 parent hierarchy, a bound animation action, five deforming meshes, and finite FCurve keys, bone matrices and evaluated vertex positions. All 371 integer frames advanced the action and moved skin vertices. The GLB action was "'`Reconstructed_Action_Armature` and the FBX action was `Armature|Armature|Reconstructed_Action`. Every clip played at 30 FPS. GLB stores time in seconds, with serialized bounds of 0 to 12.333333 seconds. Re-import at 30 FPS maps them to frames 0–370. FBX set the re-import scene to 30 FPS and mapped the corresponding action to frames 1–371.
+
+| File suffix under `outputs/animated/Box2Unimate_A_` | FCurves | Frames | Skinned vertices | Max displacement from first frame | Max consecutive vertex step | Max animated bounds diagonal | Max edge length increase |
+|---|---:|---|---:|---:|---:|---:|---:|
+"""
+for c in checks:
+    a,b = map(int,c["frame_range"])
+    values=[c[k] for k in ("max_vertex_displacement","max_consecutive_vertex_step","max_animated_diagonal","max_edge_length_increase")]
+    report += (f'"'| {c[\"file\"].removeprefix(\"Box2Unimate_A_\")} | {c[\"fcurves\"]} | {a}–{b} | '
+               f'{c[\"skinned_vertices\"]} | '+\" | \".join(f\"{v:.5f}\" for v in values)+\" |\\n\")
+report += \"\"\"
+No gross mesh explosion was detected in the all-frame geometry checks. Rest bounds diagonals were approximately 1.91962. The check flags an animated diagonal above twice the rest diagonal or any edge growing by more than one quarter of the rest diagonal. These are gross-deformation checks in canonical units. Full parent maps, NaN checks and measurements are in "'`intermediate/m6/Box2Unimate_A_*.json`.
+
+## Comparison video
+
+`outputs/animated/Box2Unimate_A_comparison.mp4` is H.264, 1280×960, 30 FPS, with 371 decoded frames. The four panels show the original puppet footage in display orientation, Clean BBoxes with the M2 IK skeleton and wrist proxy, M5 Linear baseline fixed-bone FK, and M5 UniMate dense seed 42 fixed-bone FK. The three skeleton views share a projection in M3 canonical space. Each panel uses frame index i at i/30 seconds. The UniMate panel displays the skeleton corresponding to the exported motion. The visual spot check is `intermediate/m6/comparison_frame_180.png`.
+
+## Carried residuals
+
+- M5 `weighted_global_positions` held the wrist proxy within 8.94e-12 but had bone-length deviations up to 0.24615. M6 used fixed-bone FK because geometric consistency is required for this rig'"'s skinning. FK bone-length error was near 1e-16 and wrist-proxy error reached 0.57240 on sparse seed 43.
+- Linear overlap rotation steps reached 29.79°, junction rotation steps reached 12.64°, and weighted-position junction steps reached 0.05471. Linear's 37 clamped window slots include overlap and are estimates rather than additional MoCap samples.
+- M2 used the Clean arm-center wrist proxy and two-bone elbow IK. Scale s=0.496558 is estimated. M2 slightly clamped 82 of 371 wrist targets, with maximum reach error about 0.0514. Its legs and right arm were T-pose priors.
+
+The pre-M6 inventory check matched all 335 listed protected files by SHA-256.
+\"\"\"
+Path(\"reports/M6_REPORT.md\").write_text(report)
+now = datetime.now(ZoneInfo(\"Asia/Shanghai\")).isoformat(timespec=\"seconds\")
+status = dict(stage=\"M6\",status=\"PASS\",RUN_START=raw.splitlines()[0],RUN_END=now,timezone=\"Asia/Shanghai\",
+              exit=0,device=\"CPU\",blender_cli=\"4.0.2\",conda_bpy=\"4.0.0\",process_exits=exits,
+              files=[str(out / name) for name in files]+[video[\"file\"]],comparison=\"intermediate/m6/comparison.json\",
+              reimport=[str(work / (name+\".json\")) for name in files],m7_plus_started=False)
+Path(\"logs/m6_status.json\").write_text(json.dumps(status,indent=2)+\"\\n\")
+with log.open(\"a\") as f:
+    f.write(f\"{now} RUN_END M6 status=PASS exit=0\\n\")
+PY
+ls -l reports/M6_REPORT.md reports/CODEX_M6_NOTE.md logs/m6_status.json
+tail -1 logs/m6_runner.log
+bash -n scripts/run_m6.sh" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+-rwxrwxrwx 1 felix felix 1699 Dec  4  2026 logs/m6_status.json
+-rwxrwxrwx 1 felix felix 2615 Dec  4 23:32 reports/CODEX_M6_NOTE.md
+-rwxrwxrwx 1 felix felix 4694 Dec  4  2026 reports/M6_REPORT.md
+2026-12-04T23:32:45+08:00 RUN_END M6 status=PASS exit=0
+
+codex
+**M6 PASS.** All seven required files exist in [outputs/animated](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/outputs/animated).
+
+- **GLB:** `Box2Unimate_A_dense_seed42.glb`, `Box2Unimate_A_dense_seed43.glb`, `Box2Unimate_A_sparse_seed42.glb`, `Box2Unimate_A_sparse_seed43.glb`
+- **FBX:** `Box2Unimate_A_dense_seed42.fbx`, `Box2Unimate_A_sparse_seed42.fbx`
+- **MP4:** `Box2Unimate_A_comparison.mp4`, with four synchronized panels and 371 decoded frames at 30 FPS, H.264, 1280×960. The UniMate panel shows the dense seed 42 skeleton.
+
+All six animation files re-imported with the expected 22-joint hierarchy and a bound action. The GLBs had 154 FCurves over frames 0–370, and the FBXs had 229 over frames 1–371. At 30 FPS, every clip showed skin movement. All evaluated frames were finite, and the geometry checks detected no gross mesh explosion.
+
+The export used official UniMate fixed-bone FK, with recovered local rotations and fixed offsets. It reproduced M5’s fixed-bone positions exactly before export and retained the documented wrist-proxy error of up to 0.57240 on sparse seed 43. The report records the M2 and M5 residuals.
+
+Standalone Blender 4.0.2 exposed all four import and export operators, but its bundled Python lacked Loguru. The installed UniMate environment provided bpy 4.0.0 and Loguru, and ran the official export on CPU. M6, all exports, all six re-imports, and the video encode and decode check exited **0**. The standalone Loguru probe exited **1**.
+
+[M6 report](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/M6_REPORT.md) · [Commands and exit codes](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/CODEX_M6_NOTE.md) · [Status JSON](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m6_status.json)
+
+**M7 and M8 were not started.**
+tokens used
+70,882
+**M6 PASS.** All seven required files exist in [outputs/animated](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/outputs/animated).
+
+- **GLB:** `Box2Unimate_A_dense_seed42.glb`, `Box2Unimate_A_dense_seed43.glb`, `Box2Unimate_A_sparse_seed42.glb`, `Box2Unimate_A_sparse_seed43.glb`
+- **FBX:** `Box2Unimate_A_dense_seed42.fbx`, `Box2Unimate_A_sparse_seed42.fbx`
+- **MP4:** `Box2Unimate_A_comparison.mp4`, with four synchronized panels and 371 decoded frames at 30 FPS, H.264, 1280×960. The UniMate panel shows the dense seed 42 skeleton.
+
+All six animation files re-imported with the expected 22-joint hierarchy and a bound action. The GLBs had 154 FCurves over frames 0–370, and the FBXs had 229 over frames 1–371. At 30 FPS, every clip showed skin movement. All evaluated frames were finite, and the geometry checks detected no gross mesh explosion.
+
+The export used official UniMate fixed-bone FK, with recovered local rotations and fixed offsets. It reproduced M5’s fixed-bone positions exactly before export and retained the documented wrist-proxy error of up to 0.57240 on sparse seed 43. The report records the M2 and M5 residuals.
+
+Standalone Blender 4.0.2 exposed all four import and export operators, but its bundled Python lacked Loguru. The installed UniMate environment provided bpy 4.0.0 and Loguru, and ran the official export on CPU. M6, all exports, all six re-imports, and the video encode and decode check exited **0**. The standalone Loguru probe exited **1**.
+
+[M6 report](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/M6_REPORT.md) · [Commands and exit codes](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/CODEX_M6_NOTE.md) · [Status JSON](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m6_status.json)
+
+**M7 and M8 were not started.**
+CODEX_PROCESS_EXIT=0
+RUN_END 2026-12-04 23:33:00 CST exit=0
+WROTE_AFTER /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m6/snapshot_after_20261204-232738.txt
+=== protected tree snapshot diff ===
+PROTECTED_TREES_UNCHANGED

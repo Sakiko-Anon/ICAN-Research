@@ -1,0 +1,3 @@
+4.0.0
+['EXPORT_SCENE_OT_gltf', 'EXPORT_SCENE_OT_fbx', 'IMPORT_SCENE_OT_gltf', 'IMPORT_SCENE_OT_fbx']
+/home/felix/miniconda3/envs/unimate/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2

@@ -1,0 +1,179 @@
+2026-12-05T15:07:30+08:00
+c99fb22c2f6001958c73c197065322b98ca0b93b
+Command: /home/felix/miniconda3/envs/mocapanything_v2/bin/python inference/video2pose2rot.py --config /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/config.yaml
+12/05/2026 15:07:37 - INFO - matplotlib.font_manager - generated new fontManager
+12/05/2026 15:07:41 - INFO - utils.logger - Using device: cuda
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+12/05/2026 15:07:58 - INFO - utils.logger - Loaded checkpoint: ./checkpoints/video2pos2rot_epoch60.pt
+12/05/2026 15:07:58 - INFO - utils.logger - [nbg_zoo] found 1 videos (shard 0/1)
+12/05/2026 15:07:59 - INFO - utils.logger - [nbg_zoo] Jaguar#Jaguar-Run_y60: 34 frames -> 推理
+/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (34, 257, 1024)
+12/05/2026 15:08:07 - INFO - utils.logger - [EVALMETRIC] Jaguar#Jaguar-Run_y60 pose_mpjpe=0.059086 pose_mpjve=0.016057 rot_l1=0.062807 rot_l2=0.012351 angle_l1=11.4907 fk_l1=6.676601
+12/05/2026 15:08:07 - INFO - utils.logger - [Inference] Completed inference for Jaguar#Jaguar-Run_y60
+12/05/2026 15:08:07 - INFO - utils.logger - [Complete] Saved pose predictions to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60
+[INFO] Using skeleton structure: ./demo/data/zoo1030/bvh/Jaguar#Jaguar-Attack/y0.bvh, valid joints=150, valid chains=12
+12/05/2026 15:08:08 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:08:08 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4'
+[DONE] Saved camera view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4
+12/05/2026 15:08:09 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:08:09 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4'
+[DONE] Saved side view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4
+12/05/2026 15:08:11 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:08:11 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4'
+[DONE] Saved image view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:02.27, start: 0.000000, bitrate: 638 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 634 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:02.27, start: 0.000000, bitrate: 772 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 768 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+[in#2 @ 0x5aedba9b2a40] Error opening input: No such file or directory
+Error opening input file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2', '-y', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_front.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (NORMAL mode)
+Detected species: Jaguar
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/Jaguar_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh
+Detected species: Jaguar
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/Jaguar_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Jaguar/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh
+exporting mesh:   0%|          | 0/34 [00:00<?, ?it/s]exporting mesh:   6%|▌         | 2/34 [00:00<00:01, 18.22it/s]exporting mesh:  12%|█▏        | 4/34 [00:00<00:01, 17.98it/s]exporting mesh:  18%|█▊        | 6/34 [00:00<00:01, 17.80it/s]exporting mesh:  24%|██▎       | 8/34 [00:00<00:01, 17.31it/s]exporting mesh:  29%|██▉       | 10/34 [00:00<00:01, 16.99it/s]exporting mesh:  35%|███▌      | 12/34 [00:00<00:01, 15.74it/s]exporting mesh:  41%|████      | 14/34 [00:00<00:01, 15.17it/s]exporting mesh:  47%|████▋     | 16/34 [00:01<00:01, 14.68it/s]exporting mesh:  53%|█████▎    | 18/34 [00:01<00:01, 14.80it/s]exporting mesh:  59%|█████▉    | 20/34 [00:01<00:01, 11.26it/s]exporting mesh:  65%|██████▍   | 22/34 [00:01<00:00, 12.28it/s]exporting mesh:  71%|███████   | 24/34 [00:01<00:00, 11.16it/s]exporting mesh:  76%|███████▋  | 26/34 [00:01<00:00, 12.15it/s]exporting mesh:  82%|████████▏ | 28/34 [00:02<00:00, 12.81it/s]exporting mesh:  88%|████████▊ | 30/34 [00:02<00:00, 13.51it/s]exporting mesh:  94%|█████████▍| 32/34 [00:02<00:00, 13.82it/s]exporting mesh: 100%|██████████| 34/34 [00:02<00:00, 14.32it/s]exporting mesh: 100%|██████████| 34/34 [00:02<00:00, 14.03it/s]
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, image2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/*.png':
+  Duration: 00:00:02.27, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 480x480, 15 fps, 15 tbr, 15 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0x5fa5c346b8c0] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x5fa5c346b8c0] profile High, level 2.2, 4:2:0, 8-bit
+[libx264 @ 0x5fa5c346b8c0] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=5 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=8 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=2 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=15 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=3 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=15 scenecut=40 intra_refresh=0 rc_lookahead=50 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/Jaguar_Jaguar_rot6d_pred.mp4':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 480x480, q=2-31, 15 fps, 15360 tbn
+    Metadata:
+      encoder         : Lavc63.1.102 libx264
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+[out#0/mp4 @ 0x5fa5c3437440] video:37KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 3.195788%
+frame=   34 fps=0.0 q=-1.0 Lsize=      39KiB time=00:00:02.13 bitrate= 148.5kbits/s speed=11.6x elapsed=0:00:00.18    
+[libx264 @ 0x5fa5c346b8c0] frame I:1     Avg QP: 4.35  size:  2838
+[libx264 @ 0x5fa5c346b8c0] frame P:12    Avg QP:10.25  size:  1529
+[libx264 @ 0x5fa5c346b8c0] frame B:21    Avg QP:15.95  size:   786
+[libx264 @ 0x5fa5c346b8c0] consecutive B-frames: 11.8%  5.9% 35.3% 47.1%
+[libx264 @ 0x5fa5c346b8c0] mb I  I16..4: 93.4%  1.4%  5.1%
+[libx264 @ 0x5fa5c346b8c0] mb P  I16..4:  0.6%  0.5%  0.5%  P16..4:  2.8%  2.3%  1.7%  0.0%  0.0%    skip:91.5%
+[libx264 @ 0x5fa5c346b8c0] mb B  I16..4:  0.0%  0.0%  0.1%  B16..8:  3.1%  2.3%  0.9%  direct: 0.4%  skip:93.1%  L0:37.6% L1:27.4% BI:35.0%
+[libx264 @ 0x5fa5c346b8c0] 8x8 transform intra:6.6% inter:26.6%
+[libx264 @ 0x5fa5c346b8c0] direct mvs  spatial:57.1% temporal:42.9%
+[libx264 @ 0x5fa5c346b8c0] coded y,uvDC,uvAC intra: 11.9% 15.1% 14.2% inter: 2.6% 2.1% 1.1%
+[libx264 @ 0x5fa5c346b8c0] i16 v,h,dc,p: 94%  3%  4%  0%
+[libx264 @ 0x5fa5c346b8c0] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  9%  9% 44%  2%  4%  9%  8%  8%  8%
+[libx264 @ 0x5fa5c346b8c0] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu:  8% 16% 23%  5%  9%  7% 12%  8% 12%
+[libx264 @ 0x5fa5c346b8c0] i8c dc,h,v,p: 87%  7%  3%  2%
+[libx264 @ 0x5fa5c346b8c0] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x5fa5c346b8c0] ref P L0: 71.9% 10.7%  6.6%  5.1%  5.4%  0.3%
+[libx264 @ 0x5fa5c346b8c0] ref B L0: 86.8%  7.5%  3.6%  2.0%
+[libx264 @ 0x5fa5c346b8c0] ref B L1: 99.3%  0.7%
+[libx264 @ 0x5fa5c346b8c0] kb/s:133.01
+exporting mesh:   0%|          | 0/34 [00:00<?, ?it/s]exporting mesh:   6%|▌         | 2/34 [00:00<00:02, 11.77it/s]exporting mesh:  12%|█▏        | 4/34 [00:00<00:02, 12.55it/s]exporting mesh:  18%|█▊        | 6/34 [00:00<00:02, 13.95it/s]exporting mesh:  24%|██▎       | 8/34 [00:00<00:01, 14.40it/s]exporting mesh:  29%|██▉       | 10/34 [00:00<00:01, 14.65it/s]exporting mesh:  35%|███▌      | 12/34 [00:00<00:01, 14.84it/s]exporting mesh:  41%|████      | 14/34 [00:00<00:01, 15.34it/s]exporting mesh:  47%|████▋     | 16/34 [00:01<00:01, 15.40it/s]exporting mesh:  53%|█████▎    | 18/34 [00:01<00:01, 15.78it/s]exporting mesh:  59%|█████▉    | 20/34 [00:01<00:00, 15.59it/s]exporting mesh:  65%|██████▍   | 22/34 [00:01<00:00, 15.59it/s]exporting mesh:  71%|███████   | 24/34 [00:01<00:00, 15.47it/s]exporting mesh:  76%|███████▋  | 26/34 [00:01<00:00, 15.39it/s]exporting mesh:  82%|████████▏ | 28/34 [00:01<00:00, 15.52it/s]exporting mesh:  88%|████████▊ | 30/34 [00:01<00:00, 15.74it/s]exporting mesh:  94%|█████████▍| 32/34 [00:02<00:00, 15.72it/s]exporting mesh: 100%|██████████| 34/34 [00:02<00:00, 15.47it/s]exporting mesh: 100%|██████████| 34/34 [00:02<00:00, 15.14it/s]
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, image2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/*.png':
+  Duration: 00:00:02.27, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 480x480, 15 fps, 15 tbr, 15 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0x5f7e4809d900] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x5f7e4809d900] profile High, level 2.2, 4:2:0, 8-bit
+[libx264 @ 0x5f7e4809d900] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=5 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=8 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=2 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=15 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=3 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=15 scenecut=40 intra_refresh=0 rc_lookahead=50 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/Jaguar_Jaguar_rot6d_pred.mp4':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 480x480, q=2-31, 15 fps, 15360 tbn
+    Metadata:
+      encoder         : Lavc63.1.102 libx264
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+[out#0/mp4 @ 0x5f7e480e2980] video:23KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 5.371936%
+frame=   34 fps=0.0 q=-1.0 Lsize=      24KiB time=00:00:02.13 bitrate=  92.5kbits/s speed=15.3x elapsed=0:00:00.13    
+[libx264 @ 0x5f7e4809d900] frame I:1     Avg QP: 2.79  size:  1800
+[libx264 @ 0x5f7e4809d900] frame P:11    Avg QP:12.27  size:   936
+[libx264 @ 0x5f7e4809d900] frame B:22    Avg QP:15.76  size:   484
+[libx264 @ 0x5f7e4809d900] consecutive B-frames:  8.8% 11.8%  8.8% 70.6%
+[libx264 @ 0x5f7e4809d900] mb I  I16..4: 96.8%  0.0%  3.2%
+[libx264 @ 0x5f7e4809d900] mb P  I16..4:  0.3%  0.1%  0.3%  P16..4:  1.4%  1.2%  0.8%  0.0%  0.0%    skip:95.9%
+[libx264 @ 0x5f7e4809d900] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  1.5%  1.1%  0.6%  direct: 0.2%  skip:96.5%  L0:37.5% L1:25.3% BI:37.2%
+[libx264 @ 0x5f7e4809d900] 8x8 transform intra:1.8% inter:25.6%
+[libx264 @ 0x5f7e4809d900] direct mvs  spatial:63.6% temporal:36.4%
+[libx264 @ 0x5f7e4809d900] coded y,uvDC,uvAC intra: 6.5% 7.6% 7.3% inter: 1.5% 1.2% 0.7%
+[libx264 @ 0x5f7e4809d900] i16 v,h,dc,p: 96%  1%  3%  0%
+[libx264 @ 0x5f7e4809d900] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  8%  6% 39%  8%  8% 11%  7%  7%  6%
+[libx264 @ 0x5f7e4809d900] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 23%  8% 20%  6%  8%  8%  9% 12%  7%
+[libx264 @ 0x5f7e4809d900] i8c dc,h,v,p: 94%  2%  4%  1%
+[libx264 @ 0x5f7e4809d900] Weighted P-Frames: Y:36.4% UV:0.0%
+[libx264 @ 0x5f7e4809d900] ref P L0: 68.1%  7.8% 11.8%  5.9%  3.8%  2.6%
+[libx264 @ 0x5f7e4809d900] ref B L0: 86.6%  9.6%  2.8%  1.1%
+[libx264 @ 0x5f7e4809d900] ref B L1: 99.3%  0.7%
+[libx264 @ 0x5f7e4809d900] kb/s:80.27
+12/05/2026 15:09:37 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.034970
+12/05/2026 15:09:37 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.055438
+12/05/2026 15:09:37 - INFO - utils.logger - [DONE] 成功 1 / 失败 0
+2026-12-05T15:09:42+08:00

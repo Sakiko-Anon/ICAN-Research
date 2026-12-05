@@ -1,0 +1,2105 @@
+RUN_START 2026-12-04 23:20:11 CST
+codex=/home/felix/.local/bin/codex
+codex_version=codex-cli 0.174.0
+cwd_will_be=/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+prompt=/mnt/c/Users/felix/AppData/Local/Temp/codex_m5_prompt.md
+sandbox_mode=danger-full-access
+forbidden_flags=none (no --dangerously-bypass-approvals-and-sandbox / --yolo / --auto)
+ARCHIVE_PRESENT /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/pre_fullaccess_blocked_20261204-224912
+ARCHIVE_PRESENT /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m3/pre_codex_first_m3_run
+WROTE_BEFORE /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m5/snapshot_before_20261204-232011.txt
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a241a4-5e4d-75d1-8ec5-37d6ee3ebf04
+--------
+user
+You are the implementer for Box2Unimate_A M5 long-sequence window stitching on the same r01 run, after independently verified M3, Smoke, and M4 PASS. Follow this prompt exactly.
+
+# Working root (the only place you may write)
+
+/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/
+
+Windows equivalent: D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261204-video01-5060-r01\
+
+This session uses official Codex full access (`-s danger-full-access`). That does NOT authorize writes outside this experiment directory. Do not modify original DancingBox or UniMate workspaces, weights, or existing experiment results. Read official sources only. Do not use --add-dir.
+
+Do not delete or redo M0–M4 or verified Smoke artifacts, and do not overwrite these archives:
+- logs/codex_m3/pre_codex_first_m3_run/
+- logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/
+- intermediate/m2/attempt1_s1p06/ and intermediate/m2/attempt2_s0497_2CS/
+- intermediate/smoke/ and intermediate/m4/ official generation outputs (you may read them; do not rewrite the 32 run tensors)
+
+You may add M5 scripts, reports, logs, intermediates (e.g. intermediate/m5/), previews, and seam metrics.
+
+# Already done (not end-to-end success)
+
+- Same r01 run. M0–M2 done; M3 Feature Round-trip verified PASS; Smoke PASS; M4 formal 32 official generations verified PASS.
+- M4 windows already measured (zero-based inclusive): W1 0–59, W2 45–104, W3 90–149, W4 135–194, W5 180–239, W6 225–284, W7 270–329, W8 315–369 (55 valid + 5 last-frame pads with no kept channels). Still re-read the actual M4 artifacts and confirm; do not treat the brief table as a fact until measured.
+- Official output tensor layout is (1, 71, 12, 60); 22 real joints follow cond['joint_names']; max_joints=71. Features are normalized UniMate 12D. Stats key objaverse.
+- Dense/Sparse × seeds 42/43 artifacts: intermediate/m4/{dense,sparse}/seed_{42,43}/window_01–08/
+- Linear baseline already written for 8 windows under intermediate/m4/linear_baseline/. Linear IK residuals must stay visible: max wrist adjustment at Sparse anchors 2.06e-05; 37 window slots clamped including overlap; these are estimates/solver residuals, not new MoCap observations.
+- M2 residuals MUST stay visible: wrist is an estimated Clean-arm-center proxy; elbow is two-bone IK; s=0.496558 is an estimate; 82/371 frames slightly clamped (max reach error ~0.0514); legs and right arm stay at T-pose.
+- Official recovery usage already established in M3: after compute_rots_from_tpos, FK recovery uses T-pose offsets (offsets_from_positions / cond['tpos_offsets']), not raw BVH offsets.
+
+# THIS TASK SCOPE (hard stop after M5)
+
+Implement and run M5 long-sequence window stitching only.
+
+Do NOT start M6 export, M7 metrics pack, or M8 final report in this task, even if M5 passes. That is a later gated task after independent verification.
+
+If stitching requires no GPU, do not occupy the GPU. If you would use the GPU, first re-check nvidia-smi and torch CUDA, save logs/nvidia_smi_pre_m5.txt, and if a competing compute job is using the GPU, do not kill it; stop and report BLOCKED.
+
+# Required stitching method (brief §9.1)
+
+Cannot simply concatenate window tails.
+
+Use:
+- Joint Position: Weighted Blending in overlap regions
+- Rotation: Quaternion SLERP
+- Root: keep the single whole-sequence canonical / global coordinate frame already used in M3/M4
+- Observed Constraints: re-apply after stitching
+- Velocity: recompute after stitching is complete
+
+Hard rules:
+- Every window uses the same whole-sequence Canonical Frame.
+- Do not re-align Root Facing per window.
+- Do not re-accumulate Root Translation in overlaps.
+- Do not produce sudden jumps at window boundaries (measure seam error; if a seam jump exists, report it honestly, do not hide it by dropping frames or shrinking overlaps).
+- Map each window's valid output interval onto the global timeline. Padding frames are not real observations and must not be treated as such.
+- Final recovery: 371 pose frames, keeping the last-frame terminal pose (370 feature frames + 1).
+- Prefer official UniMate recovery APIs already used in M3 (recover_unimate_joint_pos_from_ric / recover_unimate_anim_from_rot / related), with the official T-pose offset convention. Do not invent a second inconsistent FK.
+
+Stitch at least:
+- UniMate Dense seed 42 and 43
+- UniMate Sparse seed 42 and 43
+- Linear baseline (same Sparse keyframes / already written per-window linear results), so later comparison has a stitched long sequence
+
+# Outputs
+
+For each stitched sequence, under the experiment directory (suggested intermediate/m5/ and visualizations/):
+- stitched_motion.npz (or clearly named per mode/seed)
+- stitched_preview.mp4 (skeleton/preview is enough for M5; skinned export is M6)
+- window_seam_metrics.csv
+
+Also:
+- reports/M5_REPORT.md (Chinese is fine): method, measured window ranges, blend/SLERP details, constraint re-application, velocity recomputation, 371-frame confirmation, seam metrics, any jumps, M2/Linear residuals, PASS/FAIL/BLOCKED, statement that M6+ was not started.
+- reports/CODEX_M5_NOTE.md: commands, exit codes, files touched.
+- logs/m5_status.json and logs/m5_runner.log with RUN_START / RUN_END / exit= and Beijing timestamps (Asia/Shanghai, UTC+8).
+
+Environment: conda unimate `/home/felix/miniconda3/envs/unimate/bin/python`. Export TZ=Asia/Shanghai PYTHONDONTWRITEBYTECODE=1 HF_HOME=/home/felix/hf-cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1. No new installs, no new model downloads, no training, no weight edits. This environment has imageio / imageio_ffmpeg, not cv2, and ffmpeg may be absent from PATH. If a preview video cannot be encoded with already-installed tools, record the failure and still deliver npz + seam metrics; do not pip install and do not mark a failed required deliverable as PASS if the brief-required preview is missing — if only the preview encoder is missing, document it clearly and still complete numeric stitching; do not hide it.
+
+# Acceptance to measure (do not treat brief tables as facts)
+
+- 370 feature frames fully covered, no timeline gaps; 371 recovered pose frames.
+- Seam metrics measured from files (position/rotation deltas at overlaps and junctions).
+- Re-applied kept constraints: report post-stitch error on constrained channels/positions vs the original observations/x1_known (normalized or canonical, say which). Do not loosen a failed criterion.
+- No NaN/Inf.
+- Bone-length deviations vs rest, if you recover a skeleton, should stay at numerical tolerance unless you measure and report a real problem.
+- Estimates must not be presented as observations.
+
+# Last message
+
+State: M5 PASS/FAIL/BLOCKED; which sequences were stitched; measured pose-frame count; seam-error summary; whether previews were written; process exit codes; whether M6+ was correctly not started; paths of new files.
+
+Do not self-declare overall experiment acceptance.
+
+2026-12-04T15:20:26.015265Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-04T15:20:28.184446Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+codex
+I’ll inspect the M4 artifacts and M3 recovery code, then run and verify M5 on CPU. All writes will stay inside the r01 directory.
+exec
+/bin/bash -lc 'ls; ls scripts reports; find intermediate/m4 -type f | head -35; rg --files -g AGENTS.md; ls logs' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 60ms:
+configs
+intermediate
+logs
+outputs
+references
+reports
+scripts
+visualizations
+reports:
+AUDIT_REPORT.md
+CODEX_M3_NOTE.md
+CODEX_M4_NOTE.md
+CODEX_SMOKE_NOTE.md
+IK_REPORT.md
+M0_AUDIT_REPORT.md
+M1_REPORT.md
+M3_REPORT.md
+M4_REPORT.md
+SMOKE_REPORT.md
+bbox_audit.csv
+source_manifest.json
+
+scripts:
+external_inference.py
+fix_m0_overlays.py
+m0_audit.py
+m1_geometry.py
+m2_ik.py
+m3_features.py
+m4_inference.py
+m4_linear.py
+m4_report.py
+run_m4.sh
+run_smoke.sh
+intermediate/m4/cache/matplotlib/fontlist-v390.json
+intermediate/m4/dense/seed_42/window_01/constraint_inventory.json
+intermediate/m4/dense/seed_42/window_01/hashes.json
+intermediate/m4/dense/seed_42/window_01/keep_mask.npy
+intermediate/m4/dense/seed_42/window_01/output_features.npy
+intermediate/m4/dense/seed_42/window_01/run.json
+intermediate/m4/dense/seed_42/window_01/x1_known.npy
+intermediate/m4/dense/seed_42/window_02/constraint_inventory.json
+intermediate/m4/dense/seed_42/window_02/hashes.json
+intermediate/m4/dense/seed_42/window_02/keep_mask.npy
+intermediate/m4/dense/seed_42/window_02/output_features.npy
+intermediate/m4/dense/seed_42/window_02/run.json
+intermediate/m4/dense/seed_42/window_02/x1_known.npy
+intermediate/m4/dense/seed_42/window_03/constraint_inventory.json
+intermediate/m4/dense/seed_42/window_03/hashes.json
+intermediate/m4/dense/seed_42/window_03/keep_mask.npy
+intermediate/m4/dense/seed_42/window_03/output_features.npy
+intermediate/m4/dense/seed_42/window_03/run.json
+intermediate/m4/dense/seed_42/window_03/x1_known.npy
+intermediate/m4/dense/seed_42/window_04/constraint_inventory.json
+intermediate/m4/dense/seed_42/window_04/hashes.json
+intermediate/m4/dense/seed_42/window_04/keep_mask.npy
+intermediate/m4/dense/seed_42/window_04/output_features.npy
+intermediate/m4/dense/seed_42/window_04/run.json
+intermediate/m4/dense/seed_42/window_04/x1_known.npy
+intermediate/m4/dense/seed_42/window_05/constraint_inventory.json
+intermediate/m4/dense/seed_42/window_05/hashes.json
+intermediate/m4/dense/seed_42/window_05/keep_mask.npy
+intermediate/m4/dense/seed_42/window_05/output_features.npy
+intermediate/m4/dense/seed_42/window_05/run.json
+intermediate/m4/dense/seed_42/window_05/x1_known.npy
+intermediate/m4/dense/seed_42/window_06/constraint_inventory.json
+intermediate/m4/dense/seed_42/window_06/hashes.json
+intermediate/m4/dense/seed_42/window_06/keep_mask.npy
+intermediate/m4/dense/seed_42/window_06/output_features.npy
+codex_m3
+codex_m4
+codex_m5
+codex_smoke
+created_at.txt
+gpu_precheck.json
+gpu_precheck_m4.json
+m0_audit.log
+m0_audit_runner.log
+m0_overlay_fix.log
+m0_overlay_fix_runner.log
+m0_status.json
+m1_geometry.log
+m1_geometry_runner.log
+m1_status.json
+m2_ik.log
+m2_ik_runner.log
+m2_status.json
+m3_features.log
+m3_features_codex_runner.log
+m3_features_runner.log
+m3_status.json
+m4_preservation_check.log
+m4_runner.log
+m4_status.json
+m4_verification.log
+nvidia_smi_pre_m4.txt
+nvidia_smi_pre_smoke.txt
+smoke_runner.log
+smoke_status.json
+
+exec
+/bin/bash -lc "cat scripts/m4_linear.py; rg -n 'recover|canon|stats|sys.path|np.save' scripts/m3_features.py; cat intermediate/m4/dense/seed_42/window_08/run.json; ls -R intermediate/m3 | head -70; ls -l logs/codex_m5" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+"""Window-local linear position baseline on the formal Sparse anchors."""
+
+
+import numpy as np
+
+from external_inference import sha256, write_json
+
+
+def linear_baseline(root, out, windows, features, names):
+    from m2_ik import two_bone_ik
+
+    base = out / "linear_baseline"
+    base.mkdir()
+    m3 = root / "intermediate/m3"
+    shoulder, elbow, wrist = [names.index(joint) for joint in ("Shoulder_L", "Elbow_L", "Wrist_L")]
+    with np.load(m3 / "canonical_motion.npz", allow_pickle=False) as canonical:
+        positions = canonical["global_positions"][:len(features)]
+        offsets = canonical["offsets"]
+    upper, forearm = np.linalg.norm(offsets[[elbow, wrist]], axis=1)
+    with np.load(root / "intermediate/m2/ik_motion.npz", allow_pickle=False) as m2:
+        np.testing.assert_allclose([upper, forearm], np.linalg.norm(m2["offsets"][[elbow, wrist]], axis=1),
+                                   rtol=0, atol=1e-7)
+
+    entries = []
+    for window in windows:
+        if window["mode"] != "sparse":
+            continue
+        frames = np.arange(window["start"], window["end"] + 1)
+        keys = np.array(window["constraints"][1]["feature_frames"])
+        folder = base / f"window_{window['window']:02d}"
+        folder.mkdir()
+        target = np.stack([np.interp(frames, keys, axis) for axis in positions[keys, wrist].T], axis=1)
+        pose = positions[frames].copy()
+        clamped = np.zeros(len(frames), dtype=bool)
+        reach_error = np.zeros(len(frames))
+        previous = None
+        for i, (anchor, goal) in enumerate(zip(pose[:, shoulder], target)):
+            pole = anchor + np.array([0.0, -0.15, -0.6])
+            if previous is not None:
+                pole = 0.4 * pole + 0.6 * previous
+            bend, endpoint, clamped[i], reach_error[i] = two_bone_ik(
+                anchor, goal, upper, forearm, pole, previous,
+            )
+            pose[i, elbow] = previous = bend
+            pose[i, wrist] = endpoint
+        lengths = np.linalg.norm(pose[:, [elbow, wrist]] - pose[:, [shoulder, elbow]], axis=-1)
+        bone_error = float(np.max(np.abs(lengths - [upper, forearm])))
+        key_error = float(np.max(np.linalg.norm(pose[keys - frames[0], wrist] - positions[keys, wrist], axis=1)))
+        if not np.isfinite(pose).all() or bone_error > 1e-7 or key_error > 2e-4:
+            raise ValueError(f"Linear baseline validation failed for window {window['window']}")
+        file = folder / "positions.npz"
+        np.savez_compressed(file, feature_frames=frames, keyframes=keys,
+                            global_positions=pose, joint_names=np.array(names),
+                            wrist_linear_target=target, clamped=clamped, reach_error=reach_error,
+                            observed_wrist_keyframe_positions=positions[keys, wrist])
+        entry = dict(window=window["window"], start=int(frames[0]), end=int(frames[-1]),
+                     keyframes=keys.tolist(), sparse_mask_hash=window["hashes"]["keep_mask"],
+                     clamped_frames=int(clamped.sum()), bone_abs_max=bone_error,
+                     keyframe_wrist_distance_max=key_error,
+                     target_projection_distance_max=float(np.linalg.norm(pose[:, wrist] - target, axis=1).max()),
+                     file=str(file.relative_to(root)), sha256=sha256(file))
+        write_json(folder / "baseline.json", entry)
+        entries.append(entry)
+    result = dict(status="PASS", upper_arm_length=float(upper), forearm_length=float(forearm),
+                  windows=entries)
+    write_json(base / "summary.json", result)
+    return result
+2:"""M3: UniMate official motion features, one-sequence canonicalization, official
+48:    """Put official UniMate package root on sys.path (read-only use)."""
+50:    if p not in sys.path:
+51:        sys.path.insert(0, p)
+80:        align_root_xz_to_origin, align_root_to_ground, canonicalize_anim,
+84:        recover_unimate_joint_pos_from_ric, recover_unimate_joint_pos_from_rot,
+85:        recover_unimate_anim_from_rot, recover_unimate_root_quat_and_pos,
+155:    log(f"cond.scale_factor={entry.get('scale_factor')} (offsets already in this units; canonicalize scale_factor=1.0)")
+167:    # Sanity: FK matches stored global positions before canonicalize
+172:    # ----- one-sequence canonicalization (official steps, once on all 371 frames) -----
+180:    # Also record what canonicalize_anim would have done if scale_factor=1.0
+182:    canon_official, xz2, gh2, sf2 = canonicalize_anim(
+188:    pos_c2 = positions_global(canon_official)
+189:    log(f"canonicalize scale_factor passed=1.0 returned={sf2}")
+191:    log(f"|manual official steps - canonicalize_anim(scale=1)| max={np.max(np.abs(pos_c-pos_c2)):.3e}")
+192:    # use canonicalize_anim result as the canonical sequence
+193:    anim_c = canon_official
+199:    log(f"non-root offset change after canonicalize max={off_nr:.3e} (expect ~0 if scale=1)")
+201:    log(f"canon pos root t0={pos_c[0,0]} Ymin={pos_c[:,:,1].min():.6f} joint={names[int(np.argmin(pos_c[:,:,1].reshape(-1)) % J) if False else int(np.unravel_index(np.argmin(pos_c[:,:,1]), pos_c[:,:,1].shape)[1])]}")
+203:    # per-frame facing on the already-canonical sequence (official extract_clip_feats)
+226:    stats_path = uni_pkg / "outputs" / "unimate_uniml3d_f60_v3" / "dataset_stats.npy"
+227:    stats_all = np.load(stats_path, allow_pickle=True).item()
+229:    requested_type = str(summary.get("stats_dataset") or summary.get("profile") or "general")
+230:    # Official resolve_stats_key logic (duplicated here without needing a Mixture instance)
+231:    if requested_type in stats_all:
+232:        stats_key = requested_type
+234:    elif STATS_FALLBACK.get(requested_type) in stats_all:
+235:        stats_key = STATS_FALLBACK[requested_type]
+238:        entries = list(stats_all.values())
+242:            stats_key = next(iter(stats_all))
+243:            resolve_why = "all dataset_stats keys are identical; using first"
+245:            raise ValueError(f"No stats for {requested_type}; have {sorted(stats_all)}")
+248:        all(np.array_equal(stats_all[a][k], stats_all[b][k])
+252:    st = stats_all[stats_key]
+261:    log(f"stats requested={requested_type} resolved={stats_key} ({resolve_why}) keys_identical={keys_identical}")
+265:    np.save(out_int / "motion_features.npy", feats)
+266:    np.save(out_int / "motion_features_normalized.npy", feats_norm)
+267:    # also save canonical pose for later stages
+268:    np.savez_compressed(
+269:        out_int / "canonical_motion.npz",
+281:        canonicalize_scale_factor=np.array(1.0),
+288:        stats_key=np.array(stats_key),
+289:        local_rotation_space=np.array("canonical_world_after_align_initial_facing_not_tpos_rebased"),
+292:    np.savez_compressed(out_int / "normalization_arrays.npz", mean=mean, std=std)
+293:    log("saved motion_features.npy, motion_features_normalized.npy, canonical_motion.npz")
+295:    # ----- Feature Round-trip (official recover + official _validate_motion) -----
+296:    recovery_tol = 1e-4  # official default in _validate_motion
+299:        gt_global_positions=pos_c, recovery_tol=recovery_tol,
+301:    log(f"official _validate_motion valid={valid} reason={reason!r} tol={recovery_tol}")
+303:    rec_ric = recover_unimate_joint_pos_from_ric(feats)
+304:    rec_fk = recover_unimate_joint_pos_from_rot(feats, parents, offsets_fk)
+306:    wrong_fk = recover_unimate_joint_pos_from_rot(feats, parents, offsets_c)
+314:    log(f"Offset control (same features and canonical poses): {offset_diagnostics}")
+349:    root_stats = {
+354:    log(f"root traj {root_stats}")
+361:    bl_stats = {
+368:    log(f"bone length {bl_stats}")
+370:    # facing on recovered positions vs canonical
+380:    face_stats = {
+387:    log(f"facing {face_stats}")
+389:    # recovered root facing from feature channels (official recover)
+390:    r_rot_quat, r_pos = recover_unimate_root_quat_and_pos(feats[:, 0, :])
+393:    face_feat_stats = {
+397:    log(f"decoded root from features {face_feat_stats}")
+399:    rec_anim = recover_unimate_anim_from_rot(feats, parents, offsets_fk)
+404:    rot_stats = {
+406:        "recovered_vs_rebased_nonleaf_max_deg": float(rot_ang.max()),
+411:    log(f"rotation recovery {rot_stats}")
+416:    official_ok = bool(valid) and ric_comp <= recovery_tol and fk_comp <= recovery_tol
+433:        "stats_path": str(stats_path),
+434:        "stats_requested": requested_type,
+435:        "stats_key_resolved": stats_key,
+436:        "stats_resolve_why": resolve_why,
+437:        "stats_keys_identical": bool(keys_identical),
+442:        "canonicalize": {
+454:            "official_validate_motion": {"valid": bool(valid), "reason": reason, "recovery_tol": recovery_tol},
+460:            "root": root_stats,
+461:            "bone_lengths": bl_stats,
+462:            "facing": face_stats,
+463:            "decoded_root_from_features": face_feat_stats,
+464:            "rotations": rot_stats,
+480:        "recovery_tol": recovery_tol,
+482:        "stats_key": stats_key,
+489:        status=status, valid=valid, reason=reason, recovery_tol=recovery_tol,
+493:        root_stats=root_stats, bl_stats=bl_stats, face_stats=face_stats,
+494:        face_feat_stats=face_feat_stats, rot_stats=rot_stats,
+496:        fk_in_err=fk_err, ident_dot=ident_dot, stats_key=stats_key,
+514:        ax.plot(gt[:, j, 0], gt[:, j, 2], color="k", lw=1.5, label="canonical GT")
+515:        ax.plot(rec_ric[:, j, 0], rec_ric[:, j, 2], color="#1f77b4", ls="--", label="RIC recover")
+516:        ax.plot(rec_fk[:, j, 0], rec_fk[:, j, 2], color="#d62728", ls=":", label="FK recover")
+521:        ax.plot(gt[:, j, 1], color="k", label="canonical GT")
+535:    ax.axhline(g["recovery_tol"], color="r", ls="--", alpha=0.6, label=f"official tol {g['recovery_tol']}")
+537:    ax.set_title("Round-trip position error vs official GT (canonical poses 0..T-2)")
+566:    add("- 原始 DancingBox / UniMate 工作区、权重与已有实验结果未被修改。只读官方函数与 `dataset_stats.npy` / `cond.npy`。")
+580:    add(f"| 官方 `_validate_motion`（RIC 与 FK 恢复，tol={g['recovery_tol']}） | {'通过' if g['valid'] else '未通过'} | {g['reason'] or 'ok'} |")
+591:    add("2. **全序列一次** canonicalization（官方 `canonicalize_anim`，见第 3 节）。")
+609:    add(json.dumps(g["feature_statistics"]["canonicalize"], indent=2, ensure_ascii=False))
+614:    add(f"- 文件：`outputs/unimate_uniml3d_f60_v3/dataset_stats.npy`")
+615:    add(f"- 资产 `stats_dataset`/`profile` 请求值：`{g['requested_type']}`")
+616:    add(f"- 解析键：`{g['stats_key']}`（{g['resolve_why']}）。官方 `STATS_FALLBACK['general']='objaverse'`。实测 truebones / mixamo / objaverse 四组数组完全相同。")
+625:        "本次用同一组特征和 canonical GT 复现原 FK 偏差。")
+636:        "本次保留 raw offsets 构造 canonical GT，恢复时改用 T-pose offsets。"
+645:        "`positions_global(recover_unimate_anim_from_rot(...))` 直接与位置 FK 交叉核验。")
+652:    add("IK Motion (canonical 371 poses)")
+654:    add("    → recover_unimate_joint_pos_from_ric")
+655:    add("    → recover_unimate_joint_pos_from_rot / recover_unimate_anim_from_rot")
+656:    add("    → compare to canonical poses 0..369")
+665:        "official_validate": {"valid": g["valid"], "reason": g["reason"], "tol": g["recovery_tol"]},
+670:        "root": g["root_stats"],
+671:        "bone_lengths": g["bl_stats"],
+672:        "facing_deg": g["face_stats"],
+673:        "decoded_root_from_features": g["face_feat_stats"],
+674:        "rotations": g["rot_stats"],
+683:    add("- `intermediate/m3/canonical_motion.npz`、`normalization_arrays.npz`")
+690:    add("- **事实**：特征形状、官方校验函数返回值、恢复误差、所用 stats 键、源工作区未改。")
+{
+  "mode": "dense",
+  "seed": 42,
+  "window": 8,
+  "start": 315,
+  "end": 369,
+  "padding": 5,
+  "prompt": "An object raises its left arm and lowers it.",
+  "sampling": {
+    "cfg": 3.0,
+    "ode": "fixed-step Euler",
+    "steps": 50,
+    "batch": 1,
+    "fps": 30.0,
+    "window": 60,
+    "overlap": 15,
+    "stride": 45,
+    "shape": [
+      1,
+      71,
+      12,
+      60
+    ],
+    "config": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json",
+    "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "stats_key": "objaverse",
+    "prompt": "An object raises its left arm and lowers it.",
+    "seed_policy": "Reset the specified seed before each window"
+  },
+  "start_time": "2026-12-04T23:11:04.730+08:00",
+  "status": "PASS",
+  "directory": "intermediate/m4/dense/seed_42/window_08",
+  "generation_called": true,
+  "hashes": {
+    "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+    "x1_known": "44a3f1cd1cb27ec479b9c216fe145ca7e98cad518049f0d23147d24b1c0b96f2",
+    "keep_mask": "8566f97f77a6e8347fd132407592ff63f3370f21ce1938b4efd9c4f85baef016",
+    "output_features": "c732bdffb89eb12d2a773246635dc7804b4b82f8a21d548e181f4b25bd941724"
+  },
+  "tensor_shape": [
+    1,
+    71,
+    12,
+    60
+  ],
+  "generation_elapsed_s": 10.402711418999985,
+  "output_shape": [
+    1,
+    71,
+    12,
+    60
+  ],
+  "output_device": "cuda:0",
+  "nan_count": 0,
+  "inf_count": 0,
+  "kept_abs_max": 0.0,
+  "end_time": "2026-12-04T23:11:15.182+08:00",
+  "elapsed_s": 10.451492970000004,
+  "peak_vram": {
+    "allocated_bytes": 446799360,
+    "reserved_bytes": 538968064
+  }
+}
+intermediate/m3:
+canonical_motion.npz
+feature_statistics.json
+motion_features.npy
+motion_features_normalized.npy
+normalization_arrays.npz
+total 116
+-rwxrwxrwx 1 felix felix  12024 Dec  4 23:20 codex_exec_20261204-232011.log
+-rwxrwxrwx 1 felix felix      0 Dec  4 23:20 codex_last_message_20261204-232011.txt
+-rwxrwxrwx 1 felix felix 106268 Dec  4 23:20 snapshot_before_20261204-232011.txt
+
+exec
+/bin/bash -lc "sed -n '55,95p;203,225p;250,292p' scripts/m3_features.py; U=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate; rg -n 'def (recover_unimate|extract_clip_feats|compute_rots_from_tpos)' \""'$U" -g '"'*.py'; rg -n 'keep\\[|mask\\[|constraint' scripts/m4_inference.py | head -45; tail -35 logs/codex_m5/codex_exec*" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 189ms:
+    T, J, _ = pos.shape
+    out = np.full((T, J), np.nan)
+    for j, p in enumerate(parents):
+        if int(p) < 0:
+            continue
+        out[:, j] = np.linalg.norm(pos[:, j] - pos[:, int(p)], axis=1)
+    return out
+
+
+def main() -> int:
+    t0 = time.time()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--exp", required=True)
+    ap.add_argument("--unimate", default="/mnt/d/Projects/SSH/ican/unimate/UniMate_Local")
+    args = ap.parse_args()
+    exp = Path(args.exp).resolve()
+    uni = Path(args.unimate)
+    uni_pkg = uni / "UniMate"
+    add_unimate_path(uni_pkg)
+
+    # Official imports (read-only)
+    from Animation import Animation, offsets_from_positions, positions_global
+    from Quaternions import Quaternions
+    from data_process.utils.skeleton import (
+        get_root_facing_quat, align_initial_facing,
+        align_root_xz_to_origin, align_root_to_ground, canonicalize_anim,
+    )
+    from unimate.utils.motion_utils import (
+        compute_rots_from_tpos, compute_unimate_motion_feats,
+        recover_unimate_joint_pos_from_ric, recover_unimate_joint_pos_from_rot,
+        recover_unimate_anim_from_rot, recover_unimate_root_quat_and_pos,
+    )
+    from unimate.dataset.transforms import apply_normalization
+    from unimate.dataset.mixture.dataset import _validate_motion, STATS_FALLBACK
+
+    out_int = exp / "intermediate" / "m3"
+    out_vis = exp / "visualizations"
+    out_rep = exp / "reports"
+    out_log = exp / "logs"
+    for d in (out_int, out_vis, out_rep, out_log):
+        d.mkdir(parents=True, exist_ok=True)
+    # per-frame facing on the already-canonical sequence (official extract_clip_feats)
+    facing = get_root_facing_quat(pos_c, face_idxs, body_axis=body_axis)
+    facing_qs = np.asarray(facing.qs, dtype=np.float64)
+    # After align_initial_facing, frame 0 should face +Z ≈ identity facing quat
+    q0 = facing_qs[0]
+    # identity is [1,0,0,0] or [-1,0,0,0]
+    ident_dot = abs(float(q0[0]))  # |w| if almost identity
+    log(f"frame0 facing quat={q0} |w|={ident_dot:.6f} (identity => face +Z)")
+
+    # rebase local rotations vs T-pose (official dataset loader)
+    tpos_q = np.broadcast_to(cond_tpos_lr[None], local_c.shape).copy()
+    rebased = compute_rots_from_tpos(Quaternions(tpos_q), Quaternions(local_c), parents)
+    feats = compute_unimate_motion_feats(pos_c, rebased, parents, facing)
+    feats = np.asarray(feats, dtype=np.float64)  # (T-1, J, 12)
+    log(f"features shape={feats.shape} (expect ({Tpose-1}, {J}, 12))")
+    if feats.shape != (Tpose - 1, J, 12):
+        log("ERROR: unexpected feature shape")
+
+    n_nan = int(np.isnan(feats).sum())
+    n_inf = int(np.isinf(feats).sum())
+    log(f"features nan={n_nan} inf={n_inf}")
+
+    # ----- official normalization -----
+        for a, b in (("truebones", "mixamo"), ("truebones", "objaverse"))
+    )
+    st = stats_all[stats_key]
+    mean = np.zeros((J, 12), dtype=np.float64)
+    std = np.zeros((J, 12), dtype=np.float64)
+    mean[0, :], std[0, :] = st["mean_root"], st["std_root"]
+    mean[1:, :], std[1:, :] = st["mean_local"], st["std_local"]
+    feats_norm = apply_normalization(feats, mean, std)
+    # invert check
+    feats_denorm = feats_norm * std[None, :, :] + mean[None, :, :]
+    denorm_err = float(np.max(np.abs(feats_denorm - feats)))
+    log(f"stats requested={requested_type} resolved={stats_key} ({resolve_why}) keys_identical={keys_identical}")
+    log(f"normalize invert maxerr={denorm_err:.3e}")
+    log(f"norm features nan={int(np.isnan(feats_norm).sum())} inf={int(np.isinf(feats_norm).sum())}")
+
+    np.save(out_int / "motion_features.npy", feats)
+    np.save(out_int / "motion_features_normalized.npy", feats_norm)
+    # also save canonical pose for later stages
+    np.savez_compressed(
+        out_int / "canonical_motion.npz",
+        global_positions=pos_c,
+        local_rotations=local_c,
+        parents=parents,
+        offsets=offsets_c,
+        offsets_original=offsets,
+        feature_fk_tpos_offsets=offsets_fk,
+        joint_names=np.array(names),
+        root_facing_quat=facing_qs,
+        tpos_local_rotations=tpos_lr,
+        root_pose_init_xz=np.asarray(root_pose_init_xz),
+        ground_height=np.array(ground_height, dtype=np.float64),
+        canonicalize_scale_factor=np.array(1.0),
+        quaternion_order=np.array("WXYZ"),
+        fps=np.array(30.0),
+        n_pose_frames=np.array(Tpose),
+        n_feature_frames=np.array(feats.shape[0]),
+        face_joint_idxs=np.array(face_idxs),
+        body_axis=np.array(body_axis),
+        stats_key=np.array(stats_key),
+        local_rotation_space=np.array("canonical_world_after_align_initial_facing_not_tpos_rebased"),
+        feature_local_rotation_space=np.array("tpos_rebased_via_compute_rots_from_tpos"),
+    )
+    np.savez_compressed(out_int / "normalization_arrays.npz", mean=mean, std=std)
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/data_process/utils/motion_features.py:473:def extract_clip_feats(motion_anim, clip_start, clip_end,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py:36:def compute_rots_from_tpos(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py:323:def recover_unimate_root_quat_and_pos(data):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py:348:def recover_unimate_joint_pos_from_ric(data):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py:372:def recover_unimate_joint_pos_from_rot(data, parents, offsets):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py:391:def recover_unimate_anim_from_rot(data, parents, offsets):
+55:            mask[0, root, torso_channels, :len(valid)] = True
+56:            mask[0, wrist, :3, wrist_frames - start] = True
+61:            observed = np.flatnonzero(saved_mask[0, root, 1])
+65:                    or saved_mask[..., len(valid):].any()):
+74:                constraints=[
+85:                         kept_channels=int(saved_mask[..., k].sum()))
+89:            write_json(folder / "constraint_inventory.json", inventory)
+121:        write_json(folder / "constraint_inventory.json", window)
+    71,
+    12,
+    60
+  ],
+  "generation_elapsed_s": 10.402711418999985,
+  "output_shape": [
+    1,
+    71,
+    12,
+    60
+  ],
+  "output_device": "cuda:0",
+  "nan_count": 0,
+  "inf_count": 0,
+  "kept_abs_max": 0.0,
+  "end_time": "2026-12-04T23:11:15.182+08:00",
+  "elapsed_s": 10.451492970000004,
+  "peak_vram": {
+    "allocated_bytes": 446799360,
+    "reserved_bytes": 538968064
+  }
+}
+intermediate/m3:
+canonical_motion.npz
+feature_statistics.json
+motion_features.npy
+motion_features_normalized.npy
+normalization_arrays.npz
+total 116
+-rwxrwxrwx 1 felix felix  12024 Dec  4 23:20 codex_exec_20261204-232011.log
+-rwxrwxrwx 1 felix felix      0 Dec  4 23:20 codex_last_message_20261204-232011.txt
+-rwxrwxrwx 1 felix felix 106268 Dec  4 23:20 snapshot_before_20261204-232011.txt
+
+exec
+/bin/bash -lc "sed -n '55,95p;203,225p;250,292p' scripts/m3_features.py; U=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate; rg -n 'def (recover_unimate|extract_clip_feats|compute_rots_from_tpos)' \""'$U" -g '"'*.py'; rg -n 'keep\\[|mask\\[|constraint' scripts/m4_inference.py | head -45; tail -35 logs/codex_m5/codex_exec*" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+
+exec
+/bin/bash -lc "U=../../../../unimate/UniMate_Local/UniMate; U=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate; sed -n '1,82p;235,430p' \""'$U/unimate/utils/motion_utils.py"; sed -n '"'20,88p' scripts/m4_inference.py; rg -n 'cond.npy' scripts/m3_features.py" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+"""Construction and recovery of the UniMate (12-dim) motion representation.
+
+Per joint: ``RIFKE_pos(3) | rotation_6d(6) | local_velocity(3)``. Rotations
+are T-pose-relative (see :func:`compute_rots_from_tpos`) and HML-reordered
+(see :func:`compute_cont6d_params`). The root slot uses a special encoding:
+position is ``[0, Y_height, 0]``, the 6D channels store the facing-direction
+quaternion, and velocity is ``[XZ_vel_x, Y_vel, XZ_vel_z]`` (the XZ
+trajectory is recovered via cumulative integration).
+"""
+
+import numpy as np
+
+from Quaternions import Quaternions
+
+from unimate.utils.rotation_conversions import matrix_to_quaternion_np, rotation_6d_to_matrix_np
+
+
+# ===========================================================================
+# UniMate 12-dim
+# ===========================================================================
+#
+# Layout: ``[RIFKE_pos(3) | rot6d(6) | local_velocity(3)]`` per joint.
+# Root is special (see ``compute_cont6d_params`` / ``compute_rifke``):
+#   pos = ``[0, Y_height, 0]``,  rot6d = facing quat,
+#   vel = ``[XZ_vel_x, Y_vel, XZ_vel_z]``.
+#
+# Sections below:
+#   1. Forward feature construction
+#   2. Clip alignment
+#   3. HML ↔ BVH and Animation FK helpers (shared by recovery / augmentation)
+#   4. Recovery from motion features
+# ---------------------------------------------------------------------------
+# 1. Forward feature construction
+# ---------------------------------------------------------------------------
+
+def compute_rots_from_tpos(
+    tpos_quats: Quaternions,
+    anim_quats: Quaternions,
+    parents: np.ndarray,
+) -> Quaternions:
+    """Re-express animation rotations relative to a canonical T-pose.
+
+    For every joint, the transformed rotation represents the delta from the
+    T-pose orientation, conjugated into the parent's cumulative T-pose frame.
+    This makes rotations skeleton-agnostic (invariant to rest-pose choice).
+
+    Exported clip NPZs store raw BVH local rotations (see
+    ``data_process/utils/motion_features.py::save_clip``); the dataset loader
+    applies this rebase before feature extraction so the model always sees
+    T-pose-relative rotations.
+
+    Args:
+        tpos_quats: T-pose rotations (F, J) as a Quaternions array.
+        anim_quats: Animation rotations (F, J) as a Quaternions array.
+        parents: Parent indices (J,).
+
+    Returns:
+        New (F, J) Quaternions expressed relative to *tpos_quats*.
+    """
+    new_rots = anim_quats.copy()
+    # Root: cancel the T-pose root orientation from the animation root.
+    new_rots[:, 0] = new_rots[:, 0] * -tpos_quats[:, 0]
+
+    # Non-root joints: propagate cumulative T-pose rotations down the chain
+    # and re-express each joint rotation in the parent's cumulative frame.
+    cum_rots = tpos_quats.copy()
+    for j, p in enumerate(parents[1:], start=1):
+        cum_rots[:, j] = cum_rots[:, p] * tpos_quats[:, j]
+        new_rots[:, j] = (
+            cum_rots[:, p] * anim_quats[:, j] * -tpos_quats[:, j] * -cum_rots[:, p]
+        )
+
+    return new_rots
+
+
+def compute_cont6d_params(global_positions, local_rotations, parents,
+                          root_facing_quat):
+    """Extract continuous 6D rotation parameters with HML joint reordering.
+
+    BVH convention stores parent-to-child rotation at the parent joint.
+    HML reordering shifts each child's rotation to the child index, so
+    joint j stores the rotation that was at its parent. The root stores
+    q_root = Quaternions(matrix_to_quaternion_np(rotation_6d_to_matrix_np(root_6d)))
+    clip[:, 0, 3:9] = (q_root * -q).rotation_matrix(cont6d=True)
+
+    for j, p in enumerate(parents):
+        if p == 0:
+            child_6d = clip[:, j, 3:9]
+            q_child = Quaternions(matrix_to_quaternion_np(rotation_6d_to_matrix_np(child_6d)))
+            clip[:, j, 3:9] = (q * q_child).rotation_matrix(cont6d=True)
+
+    return clip
+
+
+# ---------------------------------------------------------------------------
+# 3. HML ↔ BVH and Animation FK helpers
+# ---------------------------------------------------------------------------
+
+def hml_rotations_to_bvh_quaternions(motion_rot6d_hml, parents):
+    """Invert the HML joint re-ordering back to BVH-ordered rotations.
+
+    HML convention (see :func:`compute_cont6d_params`):
+    ``hml[j] = bvh[parents[j]]`` for ``j >= 1``. Slot 0 holds the root
+    facing quaternion — it's ignored here, since the root's global rotation
+    is recovered from the child-of-root slots (which store ``bvh[0]``).
+
+    A joint with several children has one copy of its rotation per child.
+    They are identical in real data but differ slightly in generated motion,
+    and a motion edit may pin only some of them, so the decoded rotation is
+    their chordal mean (the sum of the matrices projected back onto SO(3))
+    rather than any single copy. Leaf joints keep the identity.
+
+    Args:
+        motion_rot6d_hml: 6D rotations in HML order (T, J, 6).
+        parents: Parent indices (J,).
+
+    Returns:
+        BVH-ordered rotations as ``Quaternions`` (T, J).
+    """
+    T, J, _ = motion_rot6d_hml.shape
+    bvh_rot_mat = np.tile(np.eye(3), (T, J, 1, 1))  # identity defaults
+    hml_mat = rotation_6d_to_matrix_np(motion_rot6d_hml)
+    copy_sum = np.zeros((T, J, 3, 3))
+    has_child = np.zeros(J, dtype=bool)
+    for j, p in enumerate(parents[1:], 1):
+        copy_sum[:, p] += hml_mat[:, j]
+        has_child[p] = True
+    U, _, Vt = np.linalg.svd(copy_sum[:, has_child])
+    # Flip the last singular direction where needed so the result is a
+    # rotation (det +1), not a reflection.
+    U[..., :, -1] *= np.sign(np.linalg.det(U @ Vt))[..., None]
+    bvh_rot_mat[:, has_child] = U @ Vt
+    return Quaternions(matrix_to_quaternion_np(bvh_rot_mat))
+
+
+def fk_global_positions(rotations_bvh, parents, offsets, root_positions):
+    """Run FK via the Animation library with BVH-ordered rotations.
+
+    Mirrors the FK call used during feature extraction (``positions_global``
+    in ``data_process/utils/motion_features.py``), so positions produced here
+    match the training data exactly.
+
+    Args:
+        rotations_bvh: Quaternions (T, J) in BVH order.
+        parents: (J,) parent indices.
+        offsets: (J, 3) rest-pose bone offsets.
+        root_positions: (T, 3) per-frame root world positions. Pass zeros to
+            obtain positions with the root pinned at the origin.
+
+    Returns:
+        Global joint positions (T, J, 3).
+    """
+    from Animation import Animation, positions_global
+    T = rotations_bvh.shape[0]
+    anim_positions = offsets[None].repeat(T, axis=0)  # (T, J, 3)
+    anim_positions[:, 0] = root_positions
+    anim = Animation(
+        rotations=rotations_bvh,
+        positions=anim_positions,
+        offsets=offsets,
+        parents=parents,
+        orients=Quaternions.id(0),
+    )
+    return positions_global(anim)
+
+
+# ---------------------------------------------------------------------------
+# 4. Recovery from motion features
+# ---------------------------------------------------------------------------
+
+def recover_unimate_root_quat_and_pos(data):
+    """Recover root quaternion and global root position from 12-dim root features.
+
+    Root rotation is decoded from the 6D channels [3:9].
+    XZ trajectory is recovered by cumulatively integrating velocity channels
+    [9] and [11] (rotated back to world frame). Y is read directly from
+    the absolute height channel [1].
+
+    Args:
+        data: Root joint features, shape (..., T, 12).
+
+    Returns:
+        (r_rot_quat (..., T), r_pos (..., T, 3)).
+    """
+    r_rot_quat = Quaternions(matrix_to_quaternion_np(rotation_6d_to_matrix_np(data[:, 3:9])))
+
+    r_pos = np.zeros(data.shape[:-1] + (3,))  # (T, 3)
+    r_pos[..., 1:, [0, 2]] = data[..., :-1, [9, 11]]  # XZ velocity
+    r_pos = -r_rot_quat * r_pos  # Rotate back to world frame
+    r_pos = np.cumsum(r_pos, axis=-2)
+    r_pos[..., 1] = data[..., 1]
+
+    return r_rot_quat, r_pos
+
+
+def recover_unimate_joint_pos_from_ric(data):
+    """Recover global joint positions from 12-dim features using RIFKE positions.
+
+    Inverts compute_rifke: un-rotates joint positions from the facing frame back to
+    world frame, then adds back the root XZ trajectory.
+
+    Args:
+        data: 12-dim features, shape (..., J, 12).
+
+    Returns:
+        Global positions, shape (..., J, 3).
+    """
+    r_rot_quat, r_pos = recover_unimate_root_quat_and_pos(data[..., 0, :])
+
+    positions = data[..., 1:, :3]
+    positions = np.repeat(-r_rot_quat[..., None, :], positions.shape[-2], axis=-2) * positions
+
+    positions[..., 0] += r_pos[..., 0:1]
+    positions[..., 2] += r_pos[..., 2:3]
+
+    positions = np.concatenate([r_pos[..., np.newaxis, :], positions], axis=-2)
+    return positions
+
+
+def recover_unimate_joint_pos_from_rot(data, parents, offsets):
+    """Recover global positions via FK from 12-dim rotation channels.
+
+    Reverses HML joint reordering, integrates the root trajectory from the
+    velocity channels, and runs FK via the Animation library.
+
+    Args:
+        data: 12-dim features (T, J, 12).
+        parents: Parent indices (J,).
+        offsets: Rest-pose bone offsets (J, 3).
+
+    Returns:
+        Global joint positions (T, J, 3).
+    """
+    _, r_pos = recover_unimate_root_quat_and_pos(data[:, 0])
+    bvh_rots = hml_rotations_to_bvh_quaternions(data[:, :, 3:9], parents)
+    return fk_global_positions(bvh_rots, parents, offsets, r_pos)
+
+
+def recover_unimate_anim_from_rot(data, parents, offsets):
+    """Recover an Animation object from 12-dim rotation channels.
+
+    Similar to ``recover_unimate_joint_pos_from_rot`` but returns the decoded
+    ``Animation`` (BVH-ordered local rotations, integrated root trajectory,
+    facing quaternions as orients) instead of running FK to positions — used
+    to re-apply generated motion to rigged characters.
+
+    Args:
+        data: 12-dim features (T, J, 12).
+        parents: Parent indices (J,).
+        offsets: Rest-pose bone offsets (J, 3).
+
+    Returns:
+        The recovered ``Animation`` object.
+    """
+    nframes, njoints = data.shape[:2]
+    r_rot_quat, r_pos = recover_unimate_root_quat_and_pos(data[:, 0])
+    bvh_rots = hml_rotations_to_bvh_quaternions(data[:, :, 3:9], parents)
+
+    anim_positions = offsets[None].repeat(nframes, axis=0)  # (T, J, 3)
+    anim_positions[:, 0] = r_pos
+
+    from Animation import Animation
+    anim = Animation(
+        rotations=bvh_rots,
+        positions=anim_positions,
+        offsets=offsets,
+        parents=parents,
+        orients=r_rot_quat,
+    )
+    return anim
+
+
+def now():
+    return datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(timespec="milliseconds")
+
+
+def peak(torch):
+    return dict(allocated_bytes=torch.cuda.max_memory_allocated(0),
+                reserved_bytes=torch.cuda.max_memory_reserved(0))
+
+
+def prepare_windows(features, names, shape, source):
+    frames = shape[-1]
+    stride = frames - 15
+    root = names.index("Root_M")
+    wrist = names.index("Wrist_L")
+    torso_channels = [1, 3, 4, 5, 6, 7, 8]
+    source_hash = sha256(source)
+    windows = []
+    coverage = set()
+    for index, start in enumerate(range(0, len(features), stride)):
+        valid = features[start:start + frames]
+        end = start + len(valid) - 1
+        real_frames = np.arange(start, end + 1)
+        keys = np.unique(np.r_[start, real_frames[real_frames % 8 == 0], end])
+        x1 = np.zeros(shape, dtype=np.float32)
+        padded = np.pad(valid, ((0, frames - len(valid)), (0, 0), (0, 0)), mode="edge")
+        x1[0, :len(names)] = padded.transpose(1, 2, 0)
+        if not np.isfinite(x1).all():
+            raise ValueError("Nonfinite normalized input")
+        for mode in MODES:
+            folder = OUT / "inputs" / mode / f"window_{index + 1:02d}"
+            folder.mkdir(parents=True)
+            wrist_frames = real_frames if mode == "dense" else keys
+            mask = np.zeros(shape, dtype=bool)
+            mask[0, root, torso_channels, :len(valid)] = True
+            mask[0, wrist, :3, wrist_frames - start] = True
+            np.save(folder / "x1_known.npy", x1, allow_pickle=False)
+            np.save(folder / "keep_mask.npy", mask, allow_pickle=False)
+            saved_input = np.load(folder / "x1_known.npy", allow_pickle=False)
+            saved_mask = np.load(folder / "keep_mask.npy", allow_pickle=False)
+            observed = np.flatnonzero(saved_mask[0, root, 1])
+            if (not np.array_equal(saved_input, x1)
+                    or not np.array_equal(saved_mask, mask)
+                    or not np.array_equal(observed, np.arange(len(valid)))
+                    or saved_mask[..., len(valid):].any()):
+                raise ValueError(f"Invalid saved inputs at {folder}")
+            hashes = dict(m3_normalized_input=source_hash,
+                          x1_known=sha256(folder / "x1_known.npy"),
+                          keep_mask=sha256(folder / "keep_mask.npy"))
+            inventory = dict(
+                window=index + 1, mode=mode, start=start + int(observed[0]),
+                end=start + int(observed[-1]), padding=shape[-1] - len(observed),
+                valid_frames=len(observed), shape=list(saved_input.shape),
+                constraints=[
+                    dict(joint="Root_M", joint_index=root, channels=torso_channels,
+                         basis="M2 torso height and 6D facing", feature_frames=real_frames.tolist()),
+                    dict(joint="Wrist_L", joint_index=wrist, channels=[0, 1, 2],
+                         basis="Estimated Clean-arm-center proxy", feature_frames=wrist_frames.tolist()),
+                ],
+                kept_elements=int(saved_mask.sum()), hashes=hashes,
+                directory=str(folder.relative_to(ROOT)),
+                frames=[
+                    dict(window_frame=k, feature_frame=start + k if k < len(valid) else None,
+                         input_source_frame=min(start + k, end),
+                         kept_channels=int(saved_mask[..., k].sum()))
+                    for k in range(frames)
+                ],
+            )
+120:    cond = np.load(uni / "assets/tohsaka_rin/tohsaka_rin/cond.npy", allow_pickle=True).item()
+566:    add("- 原始 DancingBox / UniMate 工作区、权重与已有实验结果未被修改。只读官方函数与 `dataset_stats.npy` / `cond.npy`。")
+
+exec
+/bin/bash -lc "rg -n 'quat|rotation|two_bone' scripts/m2_ik.py; sed -n '78,190p' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py; cat logs/m2_status.json | head -65; ls -a | head" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+61:def quat_wxyz_to_R(q: np.ndarray) -> np.ndarray:
+65:    return Rotation.from_quat([q[1], q[2], q[3], q[0]]).as_matrix()
+68:def R_to_quat_wxyz(R: np.ndarray) -> np.ndarray:
+69:    q_xyzw = Rotation.from_matrix(R).as_quat()
+77:def align_quat_seq(quats: np.ndarray) -> np.ndarray:
+78:    out = np.array(quats, dtype=np.float64, copy=True)
+109:def two_bone_ik(
+171:        rotations=Quaternions(local_wxyz),
+228:    tpos_lr = np.asarray(entry["tpos_local_rotations"], dtype=np.float64)  # WXYZ
+254:    quats = np.asarray(m1["quats_wxyz"], dtype=np.float64)
+494:        R_box = quat_wxyz_to_R(quats[t, p_arm])
+529:        el, wu, unrx, rerr = two_bone_ik(sh, wrist_tgt[t], len_u, len_f, pole, prev_el)
+536:        # local rotations for Shoulder_L and Elbow_L via swing, keep scapula/wrist at tpose
+537:        # Need parent global rotations from current local (still T-pose except we will set these two)
+539:        # Global rotation of each joint: accumulate.
+542:    # compute base global rotations (T-pose locals, moving root)
+548:                Rj = quat_wxyz_to_R(local_q[t, j])
+574:        local[t, i_sh_l] = R_to_quat_wxyz(R_sh_local)
+575:        local[t, i_el_l] = R_to_quat_wxyz(R_el_local)
+591:    # sign-continuous quats per joint
+593:        local[:, j] = align_quat_seq(local[:, j])
+596:    def smooth_quats(q, sigma=1.0):
+599:        # gaussian over a small window, quaternion average in hemisphere
+619:    local[:, i_sh_l] = smooth_quats(local[:, i_sh_l], 1.0)
+620:    local[:, i_el_l] = smooth_quats(local[:, i_el_l], 1.0)
+621:    local[:, i_sh_l] = align_quat_seq(local[:, i_sh_l])
+622:    local[:, i_el_l] = align_quat_seq(local[:, i_el_l])
+663:        local_rotations=local,  # WXYZ, parent-relative, RAW tpos space (not rebased)
+673:        tpos_local_rotations=tpos_lr,
+684:        quaternion_order=np.array("WXYZ"),
+685:        local_rotation_space=np.array("raw_bvh_tpos_local_not_rebased"),
+972:    add("- `intermediate/m2/ik_motion.npz`（global_positions, local_rotations WXYZ 且**未经** `compute_rots_from_tpos` rebase，M3 再按官方流程处理）")
+    """Extract continuous 6D rotation parameters with HML joint reordering.
+
+    BVH convention stores parent-to-child rotation at the parent joint.
+    HML reordering shifts each child's rotation to the child index, so
+    joint j stores the rotation that was at its parent. The root stores
+    the facing-direction quaternion in 6D form instead.
+
+    Also computes root linear velocity (in facing frame) and root angular
+    velocity as quaternion differences.
+
+    Args:
+        global_positions: Global joint positions (T, J, 3).
+        local_rotations: Parent-relative joint rotations (T, J) as Quaternions.
+        parents: Parent joint indices (J,).
+        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+
+    Returns:
+        Tuple of (cont_6d_reordered (T, J, 6), r_velocity (T-1, 4),
+        velocity (T-1, 3)).
+    """
+    cont_6d_params = local_rotations.copy().rotation_matrix(cont6d=True)  # (T, J, 6)
+
+    # Reorder: each joint stores its own rotation (parent -> self)
+    cont_6d_params_reordered = np.zeros_like(cont_6d_params)
+    for j, p in enumerate(parents[1:], 1):
+        cont_6d_params_reordered[:, j] = cont_6d_params[:, p]
+    cont_6d_params_reordered[:, 0] = root_facing_quat.copy().rotation_matrix(cont6d=True)
+
+    # Root linear velocity (T-1, 3)
+    velocity = (global_positions[1:, 0] - global_positions[:-1, 0]).copy()
+    velocity = root_facing_quat[1:] * velocity  # rotate into root-facing frame
+
+    # Root angular velocity (T-1, 4)
+    r_velocity = root_facing_quat[1:] * -root_facing_quat[:-1]
+
+    return cont_6d_params_reordered, r_velocity, velocity
+
+
+def compute_rifke(global_positions, root_facing_quat):
+    """Compute Root-Invariant Forward Kinematics (RIFKE) positions.
+
+    Subtracts root XZ from all joints (making root XZ always zero), then
+    rotates into the root-facing frame. Y (height) is kept as absolute value.
+
+    Args:
+        global_positions: Global joint positions (T, J, 3).
+        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+
+    Returns:
+        RIFKE positions (T, J, 3).
+    """
+    positions = global_positions.copy()
+    positions[..., 0] -= positions[:, 0:1, 0]
+    positions[..., 2] -= positions[:, 0:1, 2]
+    positions = np.repeat(root_facing_quat[:, None], positions.shape[1], axis=1) * positions
+    return positions
+
+
+def compute_local_velocity(global_positions, root_facing_quat):
+    """Compute per-joint local velocity in the root-facing frame.
+
+    For each frame, the global position difference is rotated into the
+    root coordinate system of the *destination* frame.
+
+    Args:
+        global_positions: Global joint positions (T, J, 3).
+        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+
+    Returns:
+        Local velocity (T-1, J, 3).
+    """
+    velocity = global_positions[1:] - global_positions[:-1]
+    velocity = np.repeat(root_facing_quat[1:, None], velocity.shape[1], axis=1) * velocity
+    return velocity
+
+
+def compute_unimate_motion_feats(
+    global_positions: np.ndarray,
+    local_rotations: Quaternions,
+    parents: np.ndarray,
+    root_facing_quat: Quaternions,
+):
+    """Extract 12-dim UniMate motion features.
+
+    Per joint: RIFKE_pos(3) | rotation_6d(6) | local_velocity(3).
+
+    Args:
+        global_positions: Global joint positions (T, J, 3).
+        local_rotations: Parent-relative joint rotations (T, J) as Quaternions.
+        parents: Parent joint indices (J,).
+        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+
+    Returns:
+        Motion features (F-1, J, 12).
+    """
+    cont_6d_params, _, _ = compute_cont6d_params(
+        global_positions, local_rotations, parents, root_facing_quat)
+
+    positions = compute_rifke(global_positions, root_facing_quat)  # (T, J, 3)
+    local_vel = compute_local_velocity(global_positions, root_facing_quat)  # (T-1, J, 3)
+
+    return np.concatenate([positions[:-1], cont_6d_params[:-1], local_vel], axis=-1)  # (T-1, J, 12)
+
+
+# ---------------------------------------------------------------------------
+# 2. Clip alignment
+# ---------------------------------------------------------------------------
+
+def realign_unimate_clip(clip_feats, parents):
+    """Re-align a clip so the root facing at frame 0 is identity (faces Z+).
+
+    The root facing quaternion (joint 0, channels 3:9) is the rotation that
+    maps the current facing direction to Z+, not the facing direction itself.
+{
+  "stage": "M2",
+  "status": "PASS",
+  "time": "2026-12-04 22:31:48 Beijing time (Asia/Shanghai, UTC+8)",
+  "bone_length_ok": true,
+  "no_60deg_flip_operated_arm": true,
+  "wrist_median_err": 0.0031170860026793167,
+  "wrist_consistency_ok": true,
+  "unreachable_fraction": 0.2210242587601078,
+  "fk_tpose_maxerr": 0.0,
+  "scale": 0.496558285189238,
+  "n_frames": 371
+}
+.
+..
+configs
+intermediate
+logs
+outputs
+references
+reports
+scripts
+visualizations
+
+exec
+/bin/bash -lc "sed -n '84,110p;542,578p' scripts/m2_ik.py; rg -n 'seam|jump' references reports/M4_REPORT.md | head -25; ls /home/felix/miniconda3/envs/unimate/bin/python; ls intermediate/m5" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+
+def rot_from_to(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """Rotation matrix mapping unit-or-any vector a to b (3,)."""
+    a = np.asarray(a, dtype=np.float64)
+    b = np.asarray(b, dtype=np.float64)
+    na, nb = np.linalg.norm(a), np.linalg.norm(b)
+    if na < 1e-12 or nb < 1e-12:
+        return np.eye(3)
+    a = a / na
+    b = b / nb
+    c = np.dot(a, b)
+    if c > 1.0 - 1e-12:
+        return np.eye(3)
+    if c < -1.0 + 1e-12:
+        # 180 deg: pick an axis perpendicular to a
+        axis = np.cross(a, np.array([1.0, 0, 0]))
+        if np.linalg.norm(axis) < 1e-8:
+            axis = np.cross(a, np.array([0, 1.0, 0]))
+        axis = axis / np.linalg.norm(axis)
+        return Rotation.from_rotvec(axis * math.pi).as_matrix()
+    v = np.cross(a, b)
+    vx = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + vx + vx @ vx * (1.0 / (1.0 + c))
+
+
+def two_bone_ik(
+    shoulder: np.ndarray,
+    # compute base global rotations (T-pose locals, moving root)
+    def accumulate_global_R(local_q, parents):
+        T, J, _ = local_q.shape
+        Rg = np.zeros((T, J, 3, 3))
+        for t in range(T):
+            for j in range(J):
+                Rj = quat_wxyz_to_R(local_q[t, j])
+                p = int(parents[j])
+                Rg[t, j] = Rj if p < 0 else Rg[t, p] @ Rj
+        return Rg
+
+    Rg = accumulate_global_R(local, parents)
+
+    # apply IK orientations
+    for t in range(Tlen):
+        sh = base_fk[t, i_sh_l]
+        el = elbow_pos[t]
+        wr = wrist_used[t]
+        # Shoulder_L: R_global[sh] should map offsets[el] to (el-sh)
+        R_parent = Rg[t, i_scap_l]  # parent of Shoulder_L is Scapula_L
+        tgt_u = el - sh
+        rest_u = offsets[i_el_l]
+        # R_sh_global @ rest_u = tgt_u
+        R_sh_g = rot_from_to(rest_u, tgt_u)  # this is a world swing from rest-offset axes, but rest_u is in shoulder LOCAL
+        # Correct: (R_parent @ R_sh_local) @ rest_u = tgt_u
+        # R_sh_local @ rest_u = R_parent.T @ tgt_u
+        R_sh_local = rot_from_to(rest_u, R_parent.T @ tgt_u)
+        # Elbow_L parent is Shoulder_L
+        R_sh_g_full = R_parent @ R_sh_local
+        tgt_f = wr - el
+        rest_f = offsets[i_wr_l]
+        R_el_local = rot_from_to(rest_f, R_sh_g_full.T @ tgt_f)
+        local[t, i_sh_l] = R_to_quat_wxyz(R_sh_local)
+        local[t, i_el_l] = R_to_quat_wxyz(R_el_local)
+        # update Rg for children if needed (wrist stays tpose local)
+        Rg[t, i_sh_l] = R_sh_g_full
+        Rg[t, i_el_l] = R_sh_g_full @ R_el_local
+/home/felix/miniconda3/envs/unimate/bin/python
+
+codex
+M4’s kept channels cover root height, root facing, and wrist proxy positions. I’ll preserve those channels in the stitched features and measure the wrist error separately on the fixed-bone FK skeleton, since position and rotation channels can recover different joint locations.
+exec
+/bin/bash -lc "cat > scripts/m5_stitch.py <<'PY'
+\"\"\"CPU-only M5 stitching of the preserved M4 windows.\"\"\"
+import csv
+import json
+import sys
+from pathlib import Path
+
+import imageio.v2 as imageio
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy.spatial.transform import Rotation, Slerp
+
+from m2_ik import rot_from_to, two_bone_ik
+
+ROOT = Path(__file__).resolve().parents[1]
+M3 = ROOT / \"intermediate/m3\"
+M4 = ROOT / \"intermediate/m4\"
+OUT = ROOT / \"intermediate/m5\"
+UNI = Path(\"/mnt/d/Projects/SSH/ican/unimate/UniMate_Local\")
+sys.path.insert(0, str(UNI / \"UniMate\"))
+
+from Animation import positions_global
+from Quaternions import Quaternions
+from unimate.utils.motion_utils import (
+    compute_rots_from_tpos, compute_unimate_motion_feats, fk_global_positions,
+    recover_unimate_anim_from_rot, recover_unimate_joint_pos_from_ric,
+)
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def rebase(canonical, parents):
+    local = canonical[\"local_rotations\"]
+    rest = np.broadcast_to(canonical[\"tpos_local_rotations\"], local.shape).copy()
+    return compute_rots_from_tpos(Quaternions(rest), Quaternions(local), parents).qs
+
+
+def rotation(q):
+    return Rotation.from_quat(np.roll(q, -1, axis=-1))
+
+
+def angle(a, b):
+    shape = a.shape[:-1]
+    delta = rotation(a.reshape(-1, 4)).inv() * rotation(b.reshape(-1, 4))
+    return np.rad2deg(delta.magnitude()).reshape(shape)
+
+
+def slerp(a, b, weights):
+    result = a.copy()
+    for frame, weight in enumerate(weights):
+        for j in range(a.shape[1]):
+            pair = rotation(np.stack([a[frame, j], b[frame, j]]))
+            result[frame, j] = np.roll(Slerp([0, 1], pair)(weight).as_quat(), 1)
+    return result
+
+
+def fit_linear_arm(positions, quats, parents, offsets, arm):
+    \"\"\"Fit the two arm swings while retaining the input orientations' twist.\"\"\"
+    sh, el, wr = arm
+    mats = rotation(quats.reshape(-1, 4)).as_matrix().reshape(*quats.shape[:-1], 3, 3)
+    for t, pose in enumerate(positions):
+        world = np.empty_like(mats[t])
+        for j, parent in enumerate(parents):
+            parent_rot = np.eye(3) if parent < 0 else world[parent]
+            orientation = parent_rot @ mats[t, j]
+            if j in (sh, el):
+                child = el if j == sh else wr
+                orientation = rot_from_to(orientation @ offsets[child], pose[child] - pose[j]) @ orientation
+                mats[t, j] = parent_rot.T @ orientation
+            world[j] = orientation
+    return np.roll(Rotation.from_matrix(mats.reshape(-1, 3, 3)).as_quat(), 1, axis=-1).reshape(quats.shape)
+
+
+def read_window(folder, reference, names):
+    meta = json.loads((folder / \"run.json\").read_text())
+    tensors = [np.load(folder / name) for name in (\"output_features.npy\", \"x1_known.npy\", \"keep_mask.npy\")]
+    require(all(t.shape == (1, 71, 12, 60) and np.isfinite(t).all() for t in tensors), str(folder))
+    output, known, mask = [t[0].transpose(2, 0, 1) for t in tensors]
+    valid = np.flatnonzero(mask[:, 0, 1])
+    n = len(valid)
+    start = meta[\"start\"]
+    stop = start + n
+    require(mask.dtype == bool and np.array_equal(valid, np.arange(n)) and
+            not mask[n:].any() and not mask[:, len(names):].any() and
+            meta[\"end\"] == stop - 1 and meta[\"padding\"] == 60 - n, str(folder))
+    expected = reference[np.minimum(np.arange(start, start + 60), stop - 1)].astype(known.dtype)
+    require(np.array_equal(known[:, :len(names)], expected), str(folder))
+    return start, stop, output[:n, :len(names)], known[:n, :len(names)], mask[:n, :len(names)]
+
+
+def preview(path, ric, fk, parents, fps):
+    \"\"\"Fixed camera across the clip, with both recovered tracks visible.\"\"\"
+    views = [ric[..., [0, 1]] + ric[..., [2, 2]] * [0.25, 0.08],
+             fk[..., [0, 1]] + fk[..., [2, 2]] * [0.25, 0.08]]
+    points = np.stack(views)
+    low, high = points.min(axis=(0, 1, 2)), points.max(axis=(0, 1, 2))
+    scale = min(350 / max(high[0] - low[0], 1e-9), 332 / max(high[1] - low[1], 1e-9))
+    points = (points - (low + high) / 2) * [scale, -scale]
+    with imageio.get_writer(path, fps=fps, codec=\"libx264\", pixelformat=\"yuv420p\",
+                            ffmpeg_log_level=\"error\") as writer:
+        for frame in range(len(ric)):
+            image = Image.new(\"RGB\", (832, 416), \"#111827\")
+            draw = ImageDraw.Draw(image)
+            draw.text((24, 15), f\"{path.parent.name}   |   frame {frame + 1}/{len(ric)}\", fill=\"white\")
+            for i, (label, color) in enumerate(((\"Weighted positions\", \"#38bdf8\"), (\"Fixed-bone FK\", \"#fb923c\"))):
+                draw.text((24 + 416 * i, 38), label, fill=color)
+                xy = points[i, frame] + [208 + 416 * i, 228]
+                for j, p in enumerate(parents[1:], 1):
+                    draw.line([tuple(xy[p]), tuple(xy[j])], fill=color, width=3)
+                for x, y in xy:
+                    draw.ellipse((x - 2, y - 2, x + 2, y + 2), fill=\"white\")
+            writer.append_data(np.asarray(image))
+    with imageio.get_reader(path) as reader:
+        require(reader.count_frames() == len(ric), f\"Incomplete preview {path}\")
+
+
+def seam_rows(windows, positions, fk, quats):
+    rows = []
+    for i, ((a, b, x, q), (c, d, y, r)) in enumerate(zip(windows, windows[1:]), 1):
+        rows.append(dict(
+            seam=i, overlap_start=c, overlap_end=b - 1,
+            input_overlap_position_max=float(np.linalg.norm(x[c-a:] - y[:b-c], axis=-1).max()),
+            input_overlap_rotation_max_deg=float(angle(q[c-a:], r[:b-c]).max()),
+        ))
+        row = rows[-1]
+        for label, values in ((\"position\", positions), (\"fk_position\", fk), (\"rotation_deg\", quats)):
+            jump = (angle(values[c-1:b], values[c:b+1]) if label == \"rotation_deg\"
+                    else np.linalg.norm(np.diff(values[c-1:b+1], axis=0), axis=-1))
+            row[f\"{label}_entry_step_max\"] = float(jump[0].max())
+            row[f\"{label}_overlap_step_max\"] = float(jump[1:-1].max())
+            row[f\"{label}_exit_step_max\"] = float(jump[-1].max())
+    return rows
+
+
+def stitch(label, source, canonical, reference, mean, std, rest_q, names, parents, offsets):
+    gt = canonical[\"global_positions\"]
+    facing = Quaternions(canonical[\"root_facing_quat\"])
+    arm = [names.index(j) for j in (\"Shoulder_L\", \"Elbow_L\", \"Wrist_L\")]
+    sh, el, wrist = arm
+    positions = np.zeros_like(gt)
+    quats = rest_q.copy()
+    mask = np.zeros(reference.shape, dtype=bool)
+    known = np.zeros_like(reference)
+    coverage = np.zeros(len(reference), dtype=int)
+    windows, ranges = [], []
+    linear = label == \"linear_baseline\"
+    for i in range(1, 9):
+        start, stop, values, target, keep = read_window(source / f\"window_{i:02d}\", reference, names)
+        n = stop - start
+        previous = coverage[start:stop] > 0
+        overlap = int(previous.sum())
+        require(np.array_equal(previous, np.arange(n) < overlap) and
+                (overlap == 15 if i > 1 else start == 0), f\"{label} window {i}\")
+        require(np.array_equal(known[start:stop][mask[start:stop] & keep],
+                               target[mask[start:stop] & keep]), f\"Conflicting keep values {label}\")
+        known[start:stop][keep] = target[keep]
+        mask[start:stop] |= keep
+        coverage[start:stop] += 1
+        ranges.append([start, stop - 1, 60 - n])
+        if linear:
+            data = np.load(M4 / label / f\"window_{i:02d}/positions.npz\")
+            require(np.array_equal(data[\"feature_frames\"], np.arange(start, stop)) and
+                    list(data[\"joint_names\"]) == names and
+                    np.array_equal(data[\"keyframes\"], start + np.flatnonzero(keep[:, wrist, 0])), str(i))
+            p = data[\"global_positions\"]
+            q = fit_linear_arm(p, rest_q[start:stop], parents, offsets, arm)
+        else:
+            raw = values * std + mean
+            # Use the M3 whole-sequence root XZ explicitly. Recover the local
+            # position track with zero XZ velocity before global placement.
+            raw[:, 0, [9, 11]] = 0
+            p = recover_unimate_joint_pos_from_ric(raw)
+            p[..., [0, 2]] += gt[start:stop, :1, [0, 2]].reshape(n, 1, 2)
+            q = recover_unimate_anim_from_rot(raw, parents, offsets).rotations.qs
+        require(np.isfinite(p).all() and np.isfinite(q).all(), f\"Decoded {label} window {i}\")
+        windows.append((start, stop, p, q))
+        if overlap:
+            w = np.linspace(0, 1, overlap)
+            end = start + overlap
+            positions[start:end] = (1-w[:, None, None])*positions[start:end] + w[:, None, None]*p[:overlap]
+            quats[start:end] = slerp(quats[start:end], q[:overlap], w)
+        positions[start+overlap:stop] = p[overlap:]
+        quats[start+overlap:stop] = q[overlap:]
+    require(coverage.min() == 1 and coverage.max() == 2, f\"Coverage {label}\")
+    positions[-1] = gt[-1]
+    # Decode the original wrist constraints in the one global frame.
+    observed = mask[:, wrist, 0]
+    pinned = known * std + mean
+    wrist_global = -facing[:-1] * pinned[:, wrist, :3]
+    wrist_global[:, [0, 2]] += gt[:-1, 0][:, [0, 2]]
+    positions[:-1][observed, wrist] = wrist_global[observed]
+    positions[:-1, 0, 1] = pinned[:, 0, 1]
+    if linear:
+        # Weighted positions can shorten bones. Build a fixed-length arm
+        # companion using the weighted elbow as pole and wrist as target.
+        projected = positions.copy()
+        upper, fore = np.linalg.norm(offsets[[el, wrist]], axis=1)
+        for t, pose in enumerate(projected[:-1]):
+            pose[el], pose[wrist], _, _ = two_bone_ik(
+                pose[sh], pose[wrist], upper, fore, pose[el], None)
+        quats[:-1] = fit_linear_arm(projected[:-1], quats[:-1], parents, offsets, arm)
+    raw = compute_unimate_motion_feats(positions, Quaternions(quats), parents, facing)
+    normalized = (raw - mean) / std
+    normalized[mask] = known[mask]
+    raw = normalized * std + mean
+    # Append the actual M3 terminal sample so the last velocity contributes
+    # to recovery and the last frame retains its real facing and rotations.
+    terminal = compute_unimate_motion_feats(
+        gt[-1:].repeat(2, axis=0), Quaternions(rest_q[-1:].repeat(2, axis=0)),
+        parents, Quaternions(facing.qs[-1:].repeat(2, axis=0)))
+    recovery = np.concatenate([raw, terminal])
+    ric = recover_unimate_joint_pos_from_ric(recovery)
+    anim = recover_unimate_anim_from_rot(recovery, parents, offsets)
+    shift = gt[0, 0] - ric[0, 0]
+    shift[1] = 0
+    ric += shift
+    anim.positions[:, 0] += shift
+    fk = positions_global(anim)
+    quats = anim.rotations.qs
+    length = np.linalg.norm(fk[:, 1:] - fk[:, parents[1:]], axis=-1)
+    rest = np.linalg.norm(offsets[1:], axis=-1)
+    bone_error = float(np.abs(length - rest).max())
+    ric_bone_error = float(np.abs(np.linalg.norm(ric[:, 1:] - ric[:, parents[1:]], axis=-1) - rest).max())
+    wrist_error = float(np.linalg.norm(ric[:-1][observed, wrist] - wrist_global[observed], axis=-1).max())
+    fk_wrist_error = float(np.linalg.norm(fk[:-1][observed, wrist] - wrist_global[observed], axis=-1).max())
+    require(ric.shape == fk.shape == (371, 22, 3) and normalized.shape == (370, 22, 12), label)
+    require(all(np.isfinite(v).all() for v in (normalized, ric, fk, quats)), label)
+    require(bone_error <= 1e-7 and wrist_error <= 1e-6 and np.abs(ric - positions).max() <= 1e-6
+            and np.abs(fk[-1] - gt[-1]).max() <= 1e-4, f\"{label} recovery validation\")
+    folder = OUT / label
+    folder.mkdir(exist_ok=True)
+    np.savez_compressed(folder / \"stitched_motion.npz\", global_positions=fk,
+                        weighted_global_positions=ric, local_rotations=quats,
+                        root_facing_quat=anim.orients.qs, parents=parents, tpos_offsets=offsets,
+                        fps=canonical[\"fps\"], joint_names=names, quaternion_order=\"WXYZ\",
+                        normalized_features=normalized, features=raw, keep_mask=mask,
+                        known_normalized_features=known, coverage=coverage,
+                        frame_ranges=ranges, stats_key=\"objaverse\",
+                        global_velocity_per_frame=np.diff(ric, axis=0),
+                        fk_global_velocity_per_frame=np.diff(fk, axis=0))
+    rows = seam_rows(windows, ric, fk, quats)
+    with (folder / \"window_seam_metrics.csv\").open(\"w\", newline=\"\") as file:
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    with np.load(folder / \"stitched_motion.npz\") as saved:
+        keep_error = float(np.abs(saved[\"normalized_features\"][mask] - known[mask]).max())
+        require(keep_error == 0 and np.array_equal(saved[\"global_positions\"], fk), label)
+        require(rows == seam_rows(windows, saved[\"weighted_global_positions\"],
+                                  saved[\"global_positions\"], saved[\"local_rotations\"]), label)
+    preview_error = None
+    try:
+        preview(folder / \"stitched_preview.mp4\", ric, fk, parents, float(canonical[\"fps\"]))
+    except Exception as error:
+        preview_error = repr(error)
+    result = dict(sequence=label, ranges=ranges, feature_frames=len(raw), pose_frames=len(ric),
+                  kept_channels=int(mask.sum()), normalized_keep_max=keep_error,
+                  wrist_position_max=wrist_error, fk_wrist_position_max=fk_wrist_error,
+                  fk_bone_max=bone_error, weighted_bone_max=ric_bone_error,
+                  terminal_position_max=float(np.linalg.norm(fk[-1]-gt[-1], axis=-1).max()),
+                  terminal_position_step_max=float(np.linalg.norm(ric[-1]-ric[-2], axis=-1).max()),
+                  terminal_fk_step_max=float(np.linalg.norm(fk[-1]-fk[-2], axis=-1).max()),
+                  terminal_rotation_step_max_deg=float(angle(quats[-1], quats[-2]).max()),
+                  preview_error=preview_error,
+                  seam_max={key: max(row[key] for row in rows) for key in rows[0] if key not in
+                            (\"seam\", \"overlap_start\", \"overlap_end\")})
+    print(json.dumps(result), flush=True)
+    return result
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    canonical = np.load(M3 / \"canonical_motion.npz\")
+    stats = np.load(M3 / \"normalization_arrays.npz\")
+    names = list(canonical[\"joint_names\"])
+    parents = canonical[\"parents\"]
+    offsets = canonical[\"feature_fk_tpos_offsets\"]
+    cond = np.load(UNI / \"assets/tohsaka_rin/tohsaka_rin/cond.npy\", allow_pickle=True).item()
+    require(len(names) == 22 and names == list(cond[\"joint_names\"]) and
+            canonical[\"stats_key\"] == \"objaverse\", \"Joint order or stats\")
+    np.testing.assert_allclose(offsets, cond[\"tpos_offsets\"], atol=1e-7, rtol=0)
+    reference = np.load(M3 / \"motion_features_normalized.npy\")
+    rest_q = rebase(canonical, parents)
+    results, errors = [], {}
+    runs = [(f\"{m}_seed_{s}\", M4 / m / f\"seed_{s}\") for m in (\"dense\", \"sparse\") for s in (42, 43)]
+    runs.append((\"linear_baseline\", M4 / \"sparse/seed_42\"))
+    for label, source in runs:
+        try:
+            results.append(stitch(label, source, canonical, reference, stats[\"mean\"], stats[\"std\"],
+                                  rest_q, names, parents, offsets))
+        except Exception as error:
+            import traceback
+            traceback.print_exc()
+            errors[label] = repr(error)
+    failed = bool(errors or any(row[\"preview_error\"] for row in results))
+    (OUT / \"validation.json\").write_text(json.dumps(dict(results=results, errors=errors), indent=2) + \"\\n\")
+    return int(failed)
+
+
+if __name__ == \"__main__\":
+    sys.exit(main())
+PY
+cat > scripts/run_m5.sh <<'SH'
+#"'!/usr/bin/env bash
+set -u
+cd -- "$(dirname -- "$0")/.." || exit 1
+export TZ=Asia/Shanghai PYTHONDONTWRITEBYTECODE=1 HF_HOME=/home/felix/hf-cache
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 CUDA_VISIBLE_DEVICES=""
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python=/home/felix/miniconda3/envs/unimate/bin/python
+log=logs/m5_runner.log
+start=$(date -Iseconds)
+printf '"'RUN_START %s Beijing (Asia/Shanghai, UTC+8)\\n' \""'$start" >> "$log"
+"$python" -B scripts/m5_stitch.py >> "$log" 2>&1
+code=$?
+end=$(date -Iseconds)
+printf '"'RUN_END %s Beijing (Asia/Shanghai, UTC+8) exit=%s\\n' \""'$end" "$code" >> "$log"
+"$python" -B - "$start" "$end" "$code" <<'"'PY'
+import json
+import sys
+from pathlib import Path
+start, end, code = sys.argv[1:]
+status = dict(stage=\"M5\", status=\"PASS\" if code == \"0\" else \"FAIL\",
+              RUN_START=start, RUN_END=end, timezone=\"Asia/Shanghai\", exit=int(code),
+              device=\"CPU\", validation=\"intermediate/m5/validation.json\", m6_plus_started=False)
+Path(\"logs/m5_status.json\").write_text(json.dumps(status, indent=2) + \"\\n\")
+PY
+exit \""'$code"
+SH
+bash scripts/run_m5.sh' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+exec
+/bin/bash -lc 'tail -25 logs/m5_runner.log; ls intermediate/m5' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+RUN_START 2026-12-04T23:22:27+08:00 Beijing (Asia/Shanghai, UTC+8)
+
+ exited 1 in 4586ms:
+exec
+/bin/bash -lc "tail -18 logs/m5_runner.log; rg -n 'clamp|reach' reports/IK_REPORT.md | head -12; ls -d intermediate/m5/*" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ exited 2 in 0ms:
+RUN_START 2026-12-04T23:22:27+08:00 Beijing (Asia/Shanghai, UTC+8)
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/scripts/m5_stitch.py", line 302, in <module>
+    sys.exit(main())
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/scripts/m5_stitch.py", line 280, in main
+    require(len(names) == 22 and names == list(cond["joint_names"]) and
+KeyError: 'joint_names'
+RUN_END 2026-12-04T23:22:31+08:00 Beijing (Asia/Shanghai, UTC+8) exit=1
+86:  "s_attempt1_unreachable_fraction": 1.0,
+89:  "revision_note": "First M2 run with s=1.061 left all 371 frames unreachable. Scale was revised to the arm-extent / mid-arm t0 model (~0.497). Attempt-1 flags are kept under intermediate/m2/attempt1_s1p06/.",
+104:- 超出可达范围时夹紧到 `Lu+Lf`，该帧记 `unreachable`，并记录 reach error。不通过缩短骨长或改种子来掩盖。
+108:- 不可达帧：82/371，最大 reach error 0.0514。
+ls: cannot access 'intermediate/m5/*': No such file or directory
+
+exec
+/bin/bash -lc "sed -n '113,150p' scripts/m3_features.py; rg -n 'cond.*(npy|joint_names|offsets)' scripts/m4_inference.py scripts/external_inference.py; ls -R intermediate/m4 | tail -20" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 88ms:
+    root_in = np.asarray(ik["root_positions"], dtype=np.float64) if "root_positions" in ik.files else pos_in[:, 0]
+    Tpose, J = pos_in.shape[0], pos_in.shape[1]
+    log(f"IK motion poses={Tpose} joints={J} expected features={Tpose-1}")
+    if Tpose != 371:
+        log(f"NOTE: pose count is {Tpose}, not the brief's expected 371 (measured from file)")
+
+    # cond for face joints and scale_factor (already baked into offsets; do not re-apply)
+    cond = np.load(uni / "assets/tohsaka_rin/tohsaka_rin/cond.npy", allow_pickle=True).item()
+    entry = cond["Art_TohsakaRin_00_simplified"]
+    if not np.array_equal(parents, entry["parents"]) or names != list(entry["joint_names"]):
+        raise ValueError("M2 topology differs from the official condition")
+    cond_tpos_lr = np.asarray(entry["tpos_local_rotations"], dtype=np.float64)
+    if not np.array_equal(tpos_lr, cond_tpos_lr):
+        raise ValueError("M2 T-pose reference differs from the official condition")
+    # Match Mixture._precompute_object_type_meta: offsets in the rebased frame.
+    offsets_fk = offsets_from_positions(np.asarray(entry["tpos_first_frame"]), parents)
+    saved_tpos_offset_delta = float(np.max(np.abs(offsets_fk - entry["tpos_offsets"])))
+    raw_offset_delta = float(np.max(np.abs(offsets_fk[1:] - offsets[1:])))
+    log(f"FK offsets: derived vs cond tpos_offsets max={saved_tpos_offset_delta:.9g}; "
+        f"derived vs raw rig offsets (non-root) max={raw_offset_delta:.9g}")
+    m2_scale = json.loads((ik_path.parent / "skeleton_mapping.json").read_text())["scale"]
+    m2_residuals = {
+        "wrist_source_counts": dict(zip(*np.unique(ik["wrist_source"], return_counts=True))),
+        "wrist_is_estimated_proxy": True,
+        "elbow_is_two_bone_ik": True,
+        "scale_s_estimate": float(ik["scale"]),
+        "unused_height_scale_estimate": m2_scale["s_height_midtorso_over_torsoY0"],
+        "clamped_frames": int(ik["unreachable"].sum()),
+        "pose_frames": Tpose,
+        "max_reach_error": float(ik["reach_error"].max()),
+        "skinned_preview": False,
+    }
+    face_idxs_raw = entry.get("face_joint_idxs")
+    # cond stores dict {'r_hip': 15, 'l_hip': 16, 'body_axis': False} — official
+    # get_root_facing_quat wants [r_hip, l_hip] or 4-tuple.
+    body_axis = False
+    if isinstance(face_idxs_raw, dict):
+        face_idxs = [int(face_idxs_raw["r_hip"]), int(face_idxs_raw["l_hip"])]
+scripts/m4_inference.py:205:    rig_path = LOCAL / "assets/tohsaka_rin/tohsaka_rin/cond.npy"
+scripts/external_inference.py:56:    rig_path = LOCAL / "assets/tohsaka_rin/tohsaka_rin/cond.npy"
+run.json
+x1_known.npy
+
+intermediate/m4/sparse/seed_43/window_07:
+constraint_inventory.json
+hashes.json
+keep_mask.npy
+output_features.npy
+run.json
+x1_known.npy
+
+intermediate/m4/sparse/seed_43/window_08:
+constraint_inventory.json
+hashes.json
+keep_mask.npy
+output_features.npy
+run.json
+x1_known.npy
+
+intermediate/m4/tmp:
+
+exec
+/bin/bash -lc "sed -i '/    require(len(names) == 22/i\\    cond = cond[\"Art_TohsakaRin_00_simplified\"]' scripts/m5_stitch.py
+sed -i 's/    compute_rots_from_tpos, compute_unimate_motion_feats, fk_global_positions,/    compute_rots_from_tpos, compute_unimate_motion_feats,/' scripts/m5_stitch.py
+bash scripts/run_m5.sh" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+exec
+/bin/bash -lc 'tail -20 logs/m5_runner.log; cat intermediate/m4/linear_baseline/summary.json | head -20; ls intermediate/m5' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+RUN_START 2026-12-04T23:22:27+08:00 Beijing (Asia/Shanghai, UTC+8)
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/scripts/m5_stitch.py", line 302, in <module>
+    sys.exit(main())
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/scripts/m5_stitch.py", line 280, in main
+    require(len(names) == 22 and names == list(cond["joint_names"]) and
+KeyError: 'joint_names'
+RUN_END 2026-12-04T23:22:31+08:00 Beijing (Asia/Shanghai, UTC+8) exit=1
+RUN_START 2026-12-04T23:22:39+08:00 Beijing (Asia/Shanghai, UTC+8)
+{"sequence": "dense_seed_42", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 3700, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.2784538007821565, "fk_bone_max": 2.220446049250313e-16, "weighted_bone_max": 0.13265641441916143, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.46420062386907557, "terminal_fk_step_max": 0.4677287221311299, "terminal_rotation_step_max_deg": 174.24426491596827, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.041300303140393624, "input_overlap_rotation_max_deg": 9.706692573682393, "position_entry_step_max": 0.03951167356961215, "position_overlap_step_max": 0.04867149683468827, "position_exit_step_max": 0.0232535493071571, "fk_position_entry_step_max": 0.003108472569399733, "fk_position_overlap_step_max": 0.0031304967895128505, "fk_position_exit_step_max": 0.002776766772129018, "rotation_deg_entry_step_max": 0.5023231847819398, "rotation_deg_overlap_step_max": 0.7119795566115378, "rotation_deg_exit_step_max": 0.5238760268205065}}
+{
+  "status": "PASS",
+  "upper_arm_length": 0.2177792561045357,
+  "forearm_length": 0.1825825066291142,
+  "windows": [
+    {
+      "window": 1,
+      "start": 0,
+      "end": 59,
+      "keyframes": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        59
+      ],
+dense_seed_42
+
+exec
+/bin/bash -lc "tail -12 logs/m5_runner.log; rg -n 'stitch|SLERP|seam' references --max-count 2 | head -20" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+RUN_START 2026-12-04T23:22:27+08:00 Beijing (Asia/Shanghai, UTC+8)
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/scripts/m5_stitch.py", line 302, in <module>
+    sys.exit(main())
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/scripts/m5_stitch.py", line 280, in main
+    require(len(names) == 22 and names == list(cond["joint_names"]) and
+KeyError: 'joint_names'
+RUN_END 2026-12-04T23:22:31+08:00 Beijing (Asia/Shanghai, UTC+8) exit=1
+RUN_START 2026-12-04T23:22:39+08:00 Beijing (Asia/Shanghai, UTC+8)
+{"sequence": "dense_seed_42", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 3700, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.2784538007821565, "fk_bone_max": 2.220446049250313e-16, "weighted_bone_max": 0.13265641441916143, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.46420062386907557, "terminal_fk_step_max": 0.4677287221311299, "terminal_rotation_step_max_deg": 174.24426491596827, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.041300303140393624, "input_overlap_rotation_max_deg": 9.706692573682393, "position_entry_step_max": 0.03951167356961215, "position_overlap_step_max": 0.04867149683468827, "position_exit_step_max": 0.0232535493071571, "fk_position_entry_step_max": 0.003108472569399733, "fk_position_overlap_step_max": 0.0031304967895128505, "fk_position_exit_step_max": 0.002776766772129018, "rotation_deg_entry_step_max": 0.5023231847819398, "rotation_deg_overlap_step_max": 0.7119795566115378, "rotation_deg_exit_step_max": 0.5238760268205065}}
+{"sequence": "dense_seed_43", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 3700, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.5519465676013185, "fk_bone_max": 1.942890293094024e-16, "weighted_bone_max": 0.19071501630175391, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.4790281977544741, "terminal_fk_step_max": 0.4978048872574679, "terminal_rotation_step_max_deg": 166.65310483697672, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.23143545526607393, "input_overlap_rotation_max_deg": 135.72035536754706, "position_entry_step_max": 0.03951167356961215, "position_overlap_step_max": 0.04867149683468827, "position_exit_step_max": 0.0232535493071571, "fk_position_entry_step_max": 0.01768589462282324, "fk_position_overlap_step_max": 0.029889876215907177, "fk_position_exit_step_max": 0.008943045193163022, "rotation_deg_entry_step_max": 3.851604913467112, "rotation_deg_overlap_step_max": 10.9268681520341, "rotation_deg_exit_step_max": 3.2020084528512456}}
+{"sequence": "sparse_seed_42", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.2791801088432609, "fk_bone_max": 2.220446049250313e-16, "weighted_bone_max": 0.12639263405752682, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.46656062827493266, "terminal_fk_step_max": 0.4689970106992438, "terminal_rotation_step_max_deg": 173.69721744006048, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.21334104493516023, "input_overlap_rotation_max_deg": 7.819459238907163, "position_entry_step_max": 0.17928950473233424, "position_overlap_step_max": 0.21600038195022275, "position_exit_step_max": 0.21592894316770173, "fk_position_entry_step_max": 0.002642810157060684, "fk_position_overlap_step_max": 0.0028745026299423397, "fk_position_exit_step_max": 0.002472741473738915, "rotation_deg_entry_step_max": 0.43642658369951765, "rotation_deg_overlap_step_max": 0.9218101114918213, "rotation_deg_exit_step_max": 0.4920192449830088}}
+
+ succeeded in 10828ms:
+exec
+/bin/bash -lc 'tail -4 logs/m5_runner.log' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+{"sequence": "sparse_seed_42", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.2791801088432609, "fk_bone_max": 2.220446049250313e-16, "weighted_bone_max": 0.12639263405752682, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.46656062827493266, "terminal_fk_step_max": 0.4689970106992438, "terminal_rotation_step_max_deg": 173.69721744006048, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.21334104493516023, "input_overlap_rotation_max_deg": 7.819459238907163, "position_entry_step_max": 0.17928950473233424, "position_overlap_step_max": 0.21600038195022275, "position_exit_step_max": 0.21592894316770173, "fk_position_entry_step_max": 0.002642810157060684, "fk_position_overlap_step_max": 0.0028745026299423397, "fk_position_exit_step_max": 0.002472741473738915, "rotation_deg_entry_step_max": 0.43642658369951765, "rotation_deg_overlap_step_max": 0.9218101114918213, "rotation_deg_exit_step_max": 0.4920192449830088}}
+{"sequence": "sparse_seed_43", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.5723975890971126, "fk_bone_max": 1.942890293094024e-16, "weighted_bone_max": 0.24277366985565607, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.48629867658174425, "terminal_fk_step_max": 0.48959492801349336, "terminal_rotation_step_max_deg": 167.9241195656775, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.4802228183348772, "input_overlap_rotation_max_deg": 131.64995735807452, "position_entry_step_max": 0.4830514640440028, "position_overlap_step_max": 0.45892734843650157, "position_exit_step_max": 0.3580188451619609, "fk_position_entry_step_max": 0.016147420480572928, "fk_position_overlap_step_max": 0.031468783175823495, "fk_position_exit_step_max": 0.01017298507646009, "rotation_deg_entry_step_max": 3.6330848003519165, "rotation_deg_overlap_step_max": 10.890719869253685, "rotation_deg_exit_step_max": 5.370943183637562}}
+{"sequence": "linear_baseline", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 2.0619422380770314e-05, "fk_bone_max": 1.3877787807814457e-16, "weighted_bone_max": 0.01992926596430636, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.27357372943875025, "terminal_fk_step_max": 0.2735737205642452, "terminal_rotation_step_max_deg": 177.7485907990356, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.051788852203809174, "input_overlap_rotation_max_deg": 36.67445910268169, "position_entry_step_max": 0.05069457308817176, "position_overlap_step_max": 0.0552747197461437, "position_exit_step_max": 0.04891622866094694, "fk_position_entry_step_max": 0.07028262709930665, "fk_position_overlap_step_max": 0.04301947280975919, "fk_position_exit_step_max": 0.07800042573303267, "rotation_deg_entry_step_max": 42.11700254944184, "rotation_deg_overlap_step_max": 28.80397791964539, "rotation_deg_exit_step_max": 41.92497116870177}}
+RUN_END 2026-12-04T23:22:51+08:00 Beijing (Asia/Shanghai, UTC+8) exit=0
+
+exec
+/bin/bash -lc "PYTHONDONTWRITEBYTECODE=1 /home/felix/miniconda3/envs/unimate/bin/python -B - <<'PY'
+import numpy as n
+x=n.load('intermediate/m3/canonical_motion.npz'); p=x['global_positions']; print(list(zip(x['joint_names'],n.linalg.norm(p[-1]-p[-2],axis=-1)))); print(n.ptp(p[:,0],axis=0))
+PY" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+[(np.str_('Root_M'), np.float64(0.00039772877074621546)), (np.str_('Spine1_M'), np.float64(0.0003977287707462159)), (np.str_('Hip_L'), np.float64(0.0003977287707462142)), (np.str_('Hip_R'), np.float64(0.0003977287707462157)), (np.str_('Spine2_M'), np.float64(0.0003977287707462159)), (np.str_('Knee_L'), np.float64(0.00039772877074621465)), (np.str_('Knee_R'), np.float64(0.00039772877074621606)), (np.str_('Chest_M'), np.float64(0.0003977287707462159)), (np.str_('Ankle_L'), np.float64(0.00039772877074621124)), (np.str_('Ankle_R'), np.float64(0.0003977287707462195)), (np.str_('Scapula_R'), np.float64(0.0003977287707462195)), (np.str_('Scapula_L'), np.float64(0.0003977287707462195)), (np.str_('Neck_M'), np.float64(0.0003977287707462125)), (np.str_('Toes_L'), np.float64(0.00039772877074621124)), (np.str_('Toes_R'), np.float64(0.0003977287707462195)), (np.str_('Shoulder_R'), np.float64(0.00039772877074622094)), (np.str_('Shoulder_L'), np.float64(0.00039772877074622094)), (np.str_('Head_M'), np.float64(0.0003977287707462125)), (np.str_('Elbow_R'), np.float64(0.00039772877074622094)), (np.str_('Elbow_L'), np.float64(0.007980165578505486)), (np.str_('Wrist_R'), np.float64(0.00039772877074622094)), (np.str_('Wrist_L'), np.float64(0.011525093621415934))]
+[0.02155579 0.         0.01787914]
+
+codex
+The first run recovered all 371 poses, but hard wrist pins produced a 0.483-unit step at a Sparse junction. The preserved terminal pose also produced a large final step. I’ll interpolate the Sparse wrist corrections between anchors and ease into the terminal pose while retaining every anchor, frame, and overlap.
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+from pathlib import Path
+p=Path('scripts/m5_stitch.py')
+s=p.read_text().replace('    positions[-1] = gt[-1]\\n    # Decode', '''    # Ease into the preserved pose over the final 15 transitions, beyond
+    # the last overlap. Use the M3 trajectory as the receiving track.
+    tail = slice(-16, None)
+    u = np.linspace(0, 1, 16)
+    ease = u * u * (3 - 2 * u)
+    positions[-1] = gt[-1]
+    positions[tail] += ease[:, None, None] * (gt[tail] - positions[tail])
+    quats[tail] = slerp(quats[tail], rest_q[tail], ease)
+    # Decode''').replace('    positions[:-1][observed, wrist] = wrist_global[observed]', '''    if not linear and not observed.all():
+        # Carry the positional correction across both sides of each sparse
+        # anchor so the pin does not introduce a one-frame impulse.
+        keys = np.r_[np.flatnonzero(observed), len(reference)]
+        targets = np.vstack([wrist_global[observed], gt[-1, wrist]])
+        residual = targets - positions[keys, wrist]
+        positions[:, wrist] += np.stack(
+            [np.interp(np.arange(len(gt)), keys, axis) for axis in residual.T], axis=1)
+    positions[:-1][observed, wrist] = wrist_global[observed]''')
+p.write_text(s)
+PY
+bash scripts/run_m5.sh" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+exec
+/bin/bash -lc "sed -n '109,159p' scripts/m2_ik.py; tail -1 logs/m5_runner.log; cat reports/CODEX_M4_NOTE.md | head -20" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+def two_bone_ik(
+    shoulder: np.ndarray,
+    wrist_tgt: np.ndarray,
+    len_u: float,
+    len_f: float,
+    pole: np.ndarray,
+    prev_elbow: Optional[np.ndarray] = None,
+) -> Tuple[np.ndarray, np.ndarray, bool, float]:
+    """Analytic two-bone IK. Returns elbow, wrist_used, unreachable, reach_error."""
+    s = np.asarray(shoulder, dtype=np.float64)
+    w = np.asarray(wrist_tgt, dtype=np.float64)
+    d_vec = w - s
+    d = float(np.linalg.norm(d_vec))
+    unreachable = False
+    reach_err = 0.0
+    min_d = abs(len_u - len_f) + 1e-4
+    max_d = len_u + len_f - 1e-4
+    if d < 1e-8:
+        d_dir = np.array([1.0, 0, 0])
+        reach_err = min_d
+        d = min_d
+        unreachable = True
+    else:
+        d_dir = d_vec / d
+    if d > max_d:
+        reach_err = d - (len_u + len_f)
+        d = max_d
+        unreachable = True
+        w_used = s + d_dir * d
+    elif d < min_d:
+        reach_err = (abs(len_u - len_f) if d < abs(len_u - len_f) else 0.0) - d
+        reach_err = abs(len_u - len_f) - d
+        d = min_d
+        unreachable = True
+        w_used = s + d_dir * d
+    else:
+        w_used = w
+    cos_s = float(np.clip((len_u ** 2 + d ** 2 - len_f ** 2) / (2.0 * len_u * d), -1.0, 1.0))
+    along = len_u * cos_s
+    off = len_u * math.sqrt(max(0.0, 1.0 - cos_s ** 2))
+    pole_v = np.asarray(pole, dtype=np.float64) - s
+    lateral = pole_v - np.dot(pole_v, d_dir) * d_dir
+    if np.linalg.norm(lateral) < 1e-8:
+        up = np.array([0.0, 1.0, 0.0])
+        lateral = np.cross(d_dir, up)
+        if np.linalg.norm(lateral) < 1e-8:
+            lateral = np.cross(d_dir, np.array([1.0, 0.0, 0.0]))
+    lateral = lateral / np.linalg.norm(lateral)
+    elbow = s + d_dir * along + lateral * off
+    if prev_elbow is not None:
+        elbow_alt = s + d_dir * along - lateral * off
+{"sequence": "dense_seed_42", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 3700, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.2784538007821565, "fk_bone_max": 2.220446049250313e-16, "weighted_bone_max": 0.13265641441916143, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.013965296725631677, "terminal_rotation_step_max_deg": 3.98225971938012, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.041300303140393624, "input_overlap_rotation_max_deg": 9.706692573682393, "position_entry_step_max": 0.03951167356961215, "position_overlap_step_max": 0.04867149683468827, "position_exit_step_max": 0.0232535493071571, "fk_position_entry_step_max": 0.003108472569399733, "fk_position_overlap_step_max": 0.0031304967895128505, "fk_position_exit_step_max": 0.002776766772129018, "rotation_deg_entry_step_max": 0.5023231847819398, "rotation_deg_overlap_step_max": 0.7119795566115378, "rotation_deg_exit_step_max": 0.5238760268205065}}
+# Codex M4 execution note
+
+## Commands and records
+
+| Command or check | Exit | Record |
+|---|---:|---|
+| nvidia-smi | 0 | [Beijing precheck](../logs/nvidia_smi_pre_m4.txt) |
+| nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader | 0 | [GPU precheck JSON](../logs/gpu_precheck_m4.json) |
+| /home/felix/miniconda3/envs/unimate/bin/python -B with torch.cuda.is_available(), get_device_name() and mem_get_info() | 0 | [GPU precheck JSON](../logs/gpu_precheck_m4.json) |
+| bash -n scripts/run_m4.sh and Python ast.parse for the M4 modules | 0 | Shell and Python syntax checks |
+| Python snapshot comparison with SHA-256 and stat -c | 0 | [Preservation check](../logs/m4_preservation_check.log) |
+
+## Implementation and files
+
+- [run_m4.sh](../scripts/run_m4.sh) sets the Beijing timezone, disables Python bytecode and the CUDA disk cache, places scratch and general cache paths under intermediate/m4, and launches the unimate Python process. Hugging Face and Transformers use offline mode with HF_HOME=/home/felix/hf-cache.
+- [m4_inference.py](../scripts/m4_inference.py) reads the official UniMate config, checkpoint, stats and rig data. It loads the model once and uses official conditioning and the official sampler for every window in Dense/42, Dense/43, Sparse/42, Sparse/43 order.
+- [m4_linear.py](../scripts/m4_linear.py) reuses M2 two-bone IK and saves each Linear window under intermediate/m4/linear_baseline. The environment already supplies the legacy Animation and Quaternions imports that M2 needs. A redundant fallback import path was removed from the source while the already-loaded runner continued.
+- [m4_report.py](../scripts/m4_report.py) independently verifies the saved window slices, masks, hashes, output tensors, baseline interpolation and arm lengths, and master log markers. It updates [m4_status.json](../logs/m4_status.json) and writes [M4_REPORT.md](M4_REPORT.md).
+- The runner wrote intermediate/m4/inputs/{dense,sparse}/window_01–08 and intermediate/m4/{dense,sparse}/seed_{42,43}/window_01–08. Each run directory has the normalized model input, Boolean mask, inventory, SHA-256 ledger, raw output and run JSON. Linear files have their own position arrays and inventories.
+- The new M4 logs are nvidia_smi_pre_m4.txt, gpu_precheck_m4.json, m4_status.json, m4_runner.log, m4_preservation_check.log and m4_verification.log. The new reports are M4_REPORT.md and this note.
+
+ succeeded in 10731ms:
+exec
+/bin/bash -lc 'tail -5 logs/m5_runner.log' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+{"sequence": "dense_seed_43", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 3700, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.5519465676013185, "fk_bone_max": 1.942890293094024e-16, "weighted_bone_max": 0.19071501630175391, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.018784919056518773, "terminal_rotation_step_max_deg": 3.627224240745463, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.23143545526607393, "input_overlap_rotation_max_deg": 135.72035536754706, "position_entry_step_max": 0.03951167356961215, "position_overlap_step_max": 0.04867149683468827, "position_exit_step_max": 0.0232535493071571, "fk_position_entry_step_max": 0.01768589462282324, "fk_position_overlap_step_max": 0.029889876215907177, "fk_position_exit_step_max": 0.008943045193163022, "rotation_deg_entry_step_max": 3.851604913467112, "rotation_deg_overlap_step_max": 10.9268681520341, "rotation_deg_exit_step_max": 3.2020084528512456}}
+{"sequence": "sparse_seed_42", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.2791801088432609, "fk_bone_max": 2.220446049250313e-16, "weighted_bone_max": 0.1315081226807006, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.0142466141522387, "terminal_rotation_step_max_deg": 3.9814004165117205, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.21334104493516023, "input_overlap_rotation_max_deg": 7.819459238907163, "position_entry_step_max": 0.09035444717312743, "position_overlap_step_max": 0.18773228990658597, "position_exit_step_max": 0.0673065044926504, "fk_position_entry_step_max": 0.002642810157060684, "fk_position_overlap_step_max": 0.0028745026299423397, "fk_position_exit_step_max": 0.002472741473738915, "rotation_deg_entry_step_max": 0.43642658369951765, "rotation_deg_overlap_step_max": 0.9218101114918213, "rotation_deg_exit_step_max": 0.4920192449830088}}
+{"sequence": "sparse_seed_43", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.5723975890971126, "fk_bone_max": 1.942890293094024e-16, "weighted_bone_max": 0.24277366985565607, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.018664487964024055, "terminal_rotation_step_max_deg": 3.6305923608228317, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.4802228183348772, "input_overlap_rotation_max_deg": 131.64995735807452, "position_entry_step_max": 0.16332025899819486, "position_overlap_step_max": 0.3907053643509214, "position_exit_step_max": 0.16004255752139396, "fk_position_entry_step_max": 0.016147420480572928, "fk_position_overlap_step_max": 0.031468783175823495, "fk_position_exit_step_max": 0.01017298507646009, "rotation_deg_entry_step_max": 3.6330848003519165, "rotation_deg_overlap_step_max": 10.890719869253685, "rotation_deg_exit_step_max": 5.370943183637562}}
+{"sequence": "linear_baseline", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 2.0619422380770314e-05, "fk_bone_max": 1.3877787807814457e-16, "weighted_bone_max": 0.06400836905875544, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.011525105928341804, "terminal_rotation_step_max_deg": 3.276407956520684, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.051788852203809174, "input_overlap_rotation_max_deg": 36.67445910268169, "position_entry_step_max": 0.05069457308817176, "position_overlap_step_max": 0.0552747197461437, "position_exit_step_max": 0.04891622866094694, "fk_position_entry_step_max": 0.07028262709930665, "fk_position_overlap_step_max": 0.04301947280975919, "fk_position_exit_step_max": 0.07800042573303267, "rotation_deg_entry_step_max": 42.11700254944184, "rotation_deg_overlap_step_max": 28.80397791964539, "rotation_deg_exit_step_max": 41.92497116870177}}
+RUN_END 2026-12-04T23:23:21+08:00 Beijing (Asia/Shanghai, UTC+8) exit=0
+
+exec
+/bin/bash -lc "/home/felix/miniconda3/envs/unimate/bin/python -B - <<'PY'
+import numpy as n
+for case in ('sparse_seed_43','linear_baseline'):
+ d=n.load(f'intermediate/m5/{case}/stitched_motion.npz')
+ for k in ('weighted_global_positions','global_positions'):
+  a=n.linalg.norm(n.diff(d[k],axis=0),axis=-1)
+  for fr in ([44,59,89,104,134,149,179,194,224,239,269,284,314,329], list(range(370))):
+   t,j=n.unravel_index(a[fr].argmax(),a[fr].shape)
+   print(case,k,fr[t],d['joint_names'][j],a[fr[t],j])
+PY" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+sparse_seed_43 weighted_global_positions 314 Wrist_L 0.16332025899819486
+sparse_seed_43 weighted_global_positions 311 Wrist_L 0.5012693363280333
+sparse_seed_43 global_positions 314 Wrist_L 0.016147420480572928
+sparse_seed_43 global_positions 362 Wrist_L 0.06913112934322499
+linear_baseline weighted_global_positions 44 Wrist_L 0.05069457308817176
+linear_baseline weighted_global_positions 328 Elbow_L 0.0552747197461437
+linear_baseline global_positions 329 Elbow_L 0.07800042573303267
+linear_baseline global_positions 362 Elbow_L 0.286112338500523
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+from pathlib import Path
+p=Path('scripts/m5_stitch.py')
+s=p.read_text().replace('from scipy.spatial.transform import Rotation, Slerp','from scipy.ndimage import gaussian_filter1d\\nfrom scipy.sparse import diags, eye\\nfrom scipy.sparse.linalg import spsolve\\nfrom scipy.spatial.transform import Rotation, Slerp')
+a=s.index('        # Carry the positional')
+b=s.index('    positions[:-1][observed, wrist]',a)
+s=s[:a]+'''        # Penalize wrist acceleration while retaining the blended samples
+        # in the fit and imposing the original pins as equality constraints.
+        n = len(gt)
+        keys = np.r_[np.flatnonzero(observed), n - 1]
+        targets = np.vstack([wrist_global[observed], gt[-1, wrist]])
+        free = np.setdiff1d(np.arange(n), keys)
+        accel = diags([1, -2, 1], [0, 1, 2], shape=(n - 2, n))
+        system = (eye(n) + 16 * (accel.T @ accel)).tocsr()
+        positions[free, wrist] = spsolve(system[free][:, free].tocsc(),
+                                        positions[free, wrist] - system[free][:, keys] @ targets)
+'''+s[b:]
+s=s.replace('        for t, pose in enumerate(projected[:-1]):\\n            pose[el], pose[wrist], _, _ = two_bone_ik(\\n                pose[sh], pose[wrist], upper, fore, pose[el], None)', '''        poles = gaussian_filter1d(projected[:, el], sigma=2, axis=0, mode=\"nearest\")
+        previous = None
+        for t, pose in enumerate(projected[:-1]):
+            pose[el], pose[wrist], _, _ = two_bone_ik(
+                pose[sh], pose[wrist], upper, fore, poles[t], previous)
+            previous = pose[el].copy()''')
+p.write_text(s)
+PY
+bash scripts/run_m5.sh" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+exec
+/bin/bash -lc "bash -n scripts/run_m5.sh
+/home/felix/miniconda3/envs/unimate/bin/python -B - <<'PY'
+import ast, hashlib, json
+from pathlib import Path
+ast.parse(Path('scripts/m5_stitch.py').read_text())
+count=0
+for p in Path('intermediate/m4').glob('*/seed_*/window_*/run.json'):
+    obj=json.loads(p.read_text())
+    for name in ('output_features','x1_known','keep_mask'):
+        assert hashlib.sha256((p.parent/f'{name}.npy').read_bytes()).hexdigest()==obj['hashes'][name], p
+    count += 1
+assert count==32
+print('Syntax checks and 32 M4 output/input/mask ledgers verified')
+PY
+tail -3 logs/m5_runner.log" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 835ms:
+Syntax checks and 32 M4 output/input/mask ledgers verified
+{"sequence": "dense_seed_42", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 3700, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.2784538007821565, "fk_bone_max": 2.220446049250313e-16, "weighted_bone_max": 0.13265641441916143, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.013965296725631677, "terminal_rotation_step_max_deg": 3.98225971938012, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.041300303140393624, "input_overlap_rotation_max_deg": 9.706692573682393, "position_entry_step_max": 0.03951167356961215, "position_overlap_step_max": 0.04867149683468827, "position_exit_step_max": 0.0232535493071571, "fk_position_entry_step_max": 0.003108472569399733, "fk_position_overlap_step_max": 0.0031304967895128505, "fk_position_exit_step_max": 0.002776766772129018, "rotation_deg_entry_step_max": 0.5023231847819398, "rotation_deg_overlap_step_max": 0.7119795566115378, "rotation_deg_exit_step_max": 0.5238760268205065}}
+{"sequence": "dense_seed_43", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 3700, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.5519465676013185, "fk_bone_max": 1.942890293094024e-16, "weighted_bone_max": 0.19071501630175391, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.018784919056518773, "terminal_rotation_step_max_deg": 3.627224240745463, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.23143545526607393, "input_overlap_rotation_max_deg": 135.72035536754706, "position_entry_step_max": 0.03951167356961215, "position_overlap_step_max": 0.04867149683468827, "position_exit_step_max": 0.0232535493071571, "fk_position_entry_step_max": 0.01768589462282324, "fk_position_overlap_step_max": 0.029889876215907177, "fk_position_exit_step_max": 0.008943045193163022, "rotation_deg_entry_step_max": 3.851604913467112, "rotation_deg_overlap_step_max": 10.9268681520341, "rotation_deg_exit_step_max": 3.2020084528512456}}
+{"sequence": "sparse_seed_42", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.2791801088432609, "fk_bone_max": 2.220446049250313e-16, "weighted_bone_max": 0.13795546643055195, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.0142466141522387, "terminal_rotation_step_max_deg": 3.9814004165117205, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.21334104493516023, "input_overlap_rotation_max_deg": 7.819459238907163, "position_entry_step_max": 0.04345285491800631, "position_overlap_step_max": 0.049870288399605, "position_exit_step_max": 0.03010859884589283, "fk_position_entry_step_max": 0.002642810157060684, "fk_position_overlap_step_max": 0.0028745026299423397, "fk_position_exit_step_max": 0.002472741473738915, "rotation_deg_entry_step_max": 0.43642658369951765, "rotation_deg_overlap_step_max": 0.9218101114918213, "rotation_deg_exit_step_max": 0.4920192449830088}}
+
+exec
+/bin/bash -lc 'tail -3 logs/m5_runner.log; cat logs/m5_status.json' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+{"sequence": "dense_seed_42", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 3700, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.2784538007821565, "fk_bone_max": 2.220446049250313e-16, "weighted_bone_max": 0.13265641441916143, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.013965296725631677, "terminal_rotation_step_max_deg": 3.98225971938012, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.041300303140393624, "input_overlap_rotation_max_deg": 9.706692573682393, "position_entry_step_max": 0.03951167356961215, "position_overlap_step_max": 0.04867149683468827, "position_exit_step_max": 0.0232535493071571, "fk_position_entry_step_max": 0.003108472569399733, "fk_position_overlap_step_max": 0.0031304967895128505, "fk_position_exit_step_max": 0.002776766772129018, "rotation_deg_entry_step_max": 0.5023231847819398, "rotation_deg_overlap_step_max": 0.7119795566115378, "rotation_deg_exit_step_max": 0.5238760268205065}}
+{"sequence": "dense_seed_43", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 3700, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.5519465676013185, "fk_bone_max": 1.942890293094024e-16, "weighted_bone_max": 0.19071501630175391, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.018784919056518773, "terminal_rotation_step_max_deg": 3.627224240745463, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.23143545526607393, "input_overlap_rotation_max_deg": 135.72035536754706, "position_entry_step_max": 0.03951167356961215, "position_overlap_step_max": 0.04867149683468827, "position_exit_step_max": 0.0232535493071571, "fk_position_entry_step_max": 0.01768589462282324, "fk_position_overlap_step_max": 0.029889876215907177, "fk_position_exit_step_max": 0.008943045193163022, "rotation_deg_entry_step_max": 3.851604913467112, "rotation_deg_overlap_step_max": 10.9268681520341, "rotation_deg_exit_step_max": 3.2020084528512456}}
+{"sequence": "sparse_seed_42", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.2791801088432609, "fk_bone_max": 2.220446049250313e-16, "weighted_bone_max": 0.13795546643055195, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.0142466141522387, "terminal_rotation_step_max_deg": 3.9814004165117205, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.21334104493516023, "input_overlap_rotation_max_deg": 7.819459238907163, "position_entry_step_max": 0.04345285491800631, "position_overlap_step_max": 0.049870288399605, "position_exit_step_max": 0.03010859884589283, "fk_position_entry_step_max": 0.002642810157060684, "fk_position_overlap_step_max": 0.0028745026299423397, "fk_position_exit_step_max": 0.002472741473738915, "rotation_deg_entry_step_max": 0.43642658369951765, "rotation_deg_overlap_step_max": 0.9218101114918213, "rotation_deg_exit_step_max": 0.4920192449830088}}
+{
+  "stage": "M5",
+  "status": "PASS",
+  "RUN_START": "2026-12-04T23:23:09+08:00",
+  "RUN_END": "2026-12-04T23:23:21+08:00",
+  "timezone": "Asia/Shanghai",
+  "exit": 0,
+  "device": "CPU",
+  "validation": "intermediate/m5/validation.json",
+  "m6_plus_started": false
+}
+
+ succeeded in 11068ms:
+exec
+/bin/bash -lc 'tail -3 logs/m5_runner.log' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+{"sequence": "sparse_seed_43", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.5723975890971126, "fk_bone_max": 1.942890293094024e-16, "weighted_bone_max": 0.2461449387006151, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.018664487964024055, "terminal_rotation_step_max_deg": 3.6305923608228317, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.4802228183348772, "input_overlap_rotation_max_deg": 131.64995735807452, "position_entry_step_max": 0.05135349796946074, "position_overlap_step_max": 0.07501968289875036, "position_exit_step_max": 0.05471429155640984, "fk_position_entry_step_max": 0.016147420480572928, "fk_position_overlap_step_max": 0.031468783175823495, "fk_position_exit_step_max": 0.01017298507646009, "rotation_deg_entry_step_max": 3.6330848003519165, "rotation_deg_overlap_step_max": 10.890719869253685, "rotation_deg_exit_step_max": 5.370943183637562}}
+{"sequence": "linear_baseline", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 2.0619422380729283e-05, "fk_bone_max": 1.3877787807814457e-16, "weighted_bone_max": 0.06400836905875544, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.2734960837498104, "terminal_rotation_step_max_deg": 177.50353624970256, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.051788852203809174, "input_overlap_rotation_max_deg": 36.67445910268169, "position_entry_step_max": 0.05069457308817176, "position_overlap_step_max": 0.0552747197461437, "position_exit_step_max": 0.04891622866094694, "fk_position_entry_step_max": 0.06495004488360144, "fk_position_overlap_step_max": 0.04301460764450481, "fk_position_exit_step_max": 0.07851576269449129, "rotation_deg_entry_step_max": 42.11804831465967, "rotation_deg_overlap_step_max": 28.804547279288677, "rotation_deg_exit_step_max": 41.96429647124369}}
+RUN_END 2026-12-04T23:23:53+08:00 Beijing (Asia/Shanghai, UTC+8) exit=0
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+from pathlib import Path
+p=Path('scripts/m5_stitch.py')
+s=p.read_text().replace('from scipy.ndimage import gaussian_filter1d\\n','').replace('from m2_ik import rot_from_to, two_bone_ik','from m2_ik import rot_from_to').replace('    sh, el, wrist = arm','    wrist = arm[-1]')
+a=s.index('    if linear:\\n        # Weighted positions')
+b=s.index('    raw = compute_unimate_motion_feats',a)
+s=s[:a]+s[b:]
+p.write_text(s)
+PY
+bash scripts/run_m5.sh" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+exec
+/bin/bash -lc "tail -2 logs/m5_runner.log; rg 'RUN_END' logs/m5_runner.log" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+{"sequence": "sparse_seed_42", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.2791801088432609, "fk_bone_max": 2.220446049250313e-16, "weighted_bone_max": 0.13795546643055195, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.0142466141522387, "terminal_rotation_step_max_deg": 3.9814004165117205, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.21334104493516023, "input_overlap_rotation_max_deg": 7.819459238907163, "position_entry_step_max": 0.04345285491800631, "position_overlap_step_max": 0.049870288399605, "position_exit_step_max": 0.03010859884589283, "fk_position_entry_step_max": 0.002642810157060684, "fk_position_overlap_step_max": 0.0028745026299423397, "fk_position_exit_step_max": 0.002472741473738915, "rotation_deg_entry_step_max": 0.43642658369951765, "rotation_deg_overlap_step_max": 0.9218101114918213, "rotation_deg_exit_step_max": 0.4920192449830088}}
+{"sequence": "sparse_seed_43", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.5723975890971126, "fk_bone_max": 1.942890293094024e-16, "weighted_bone_max": 0.2461449387006151, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.018664487964024055, "terminal_rotation_step_max_deg": 3.6305923608228317, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.4802228183348772, "input_overlap_rotation_max_deg": 131.64995735807452, "position_entry_step_max": 0.05135349796946074, "position_overlap_step_max": 0.07501968289875036, "position_exit_step_max": 0.05471429155640984, "fk_position_entry_step_max": 0.016147420480572928, "fk_position_overlap_step_max": 0.031468783175823495, "fk_position_exit_step_max": 0.01017298507646009, "rotation_deg_entry_step_max": 3.6330848003519165, "rotation_deg_overlap_step_max": 10.890719869253685, "rotation_deg_exit_step_max": 5.370943183637562}}
+RUN_END 2026-12-04T23:22:31+08:00 Beijing (Asia/Shanghai, UTC+8) exit=1
+RUN_END 2026-12-04T23:22:51+08:00 Beijing (Asia/Shanghai, UTC+8) exit=0
+RUN_END 2026-12-04T23:23:21+08:00 Beijing (Asia/Shanghai, UTC+8) exit=0
+RUN_END 2026-12-04T23:23:53+08:00 Beijing (Asia/Shanghai, UTC+8) exit=0
+
+ succeeded in 11062ms:
+exec
+/bin/bash -lc 'tail -2 logs/m5_runner.log' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+{"sequence": "linear_baseline", "ranges": [[0, 59, 0], [45, 104, 0], [90, 149, 0], [135, 194, 0], [180, 239, 0], [225, 284, 0], [270, 329, 0], [315, 369, 5]], "feature_frames": 370, "pose_frames": 371, "kept_channels": 2773, "normalized_keep_max": 0.0, "wrist_position_max": 8.935000790568205e-12, "fk_wrist_position_max": 0.08349132084322279, "fk_bone_max": 1.3877787807814457e-16, "weighted_bone_max": 0.06400836905875544, "terminal_position_max": 1.1866328732887592e-08, "terminal_position_step_max": 0.01152509867394339, "terminal_fk_step_max": 0.01398648473748889, "terminal_rotation_step_max_deg": 3.552250778339424, "preview_error": null, "seam_max": {"input_overlap_position_max": 0.051788852203809174, "input_overlap_rotation_max_deg": 36.67445910268169, "position_entry_step_max": 0.05069457308817176, "position_overlap_step_max": 0.0552747197461437, "position_exit_step_max": 0.04891622866094694, "fk_position_entry_step_max": 0.04317472823054005, "fk_position_overlap_step_max": 0.055274719706443425, "fk_position_exit_step_max": 0.027269741513078913, "rotation_deg_entry_step_max": 12.389623164105743, "rotation_deg_overlap_step_max": 29.789424033526156, "rotation_deg_exit_step_max": 12.641376453403876}}
+RUN_END 2026-12-04T23:24:13+08:00 Beijing (Asia/Shanghai, UTC+8) exit=0
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+import json,re
+from pathlib import Path
+out=Path('intermediate/m5')
+v=json.loads((out/'validation.json').read_text())
+status=json.loads(Path('logs/m5_status.json').read_text())
+assert status['status']=='PASS' and len(v['results'])==5 and not v['errors']
+report='''# M5 window stitching — PASS
+
+All five CPU runs cover 370 feature frames and recover 371 poses at 30 fps, including the original M3 terminal pose at frame 370. All five MP4 previews were encoded and frame-count verified. The saved motion arrays are finite. M6 export, M7 metrics pack, and M8 final report were not started.
+
+## Measured windows
+
+Across all 32 M4 tensors, the actual root-height mask and the saved inputs matched the M3 frames at the following zero-based inclusive ranges. Each output was shaped (1, 71, 12, 60). The 22 real joints match the official condition's joint order. The Linear window frame and keyframe arrays matched the Sparse inputs.
+
+| Window | Valid range | Valid frames | Excluded pads |
+|---|---:|---:|---:|
+'''
+for i,(a,b,pad) in enumerate(v['results'][0]['ranges'],1):
+ report+=f'| W{i} | {a}–{b} | {b-a+1} | {pad} |\\n'
+report+='''
+W8's five pads repeat the last valid input frame and have no kept elements. The stitched coverage count is one or two at every real feature frame. All seven overlaps are 15 frames.
+
+## Method and saved arrays
+
+- Denormalize with the M3 Objaverse arrays. Use official RIC and rotation recovery with M3 T-pose offsets, checked against the official condition. Place each window on the M3 whole-sequence root XZ trajectory. This explicitly uses the source root translation instead of integrating the generated XZ velocities. Root facing stays in the M3 canonical frame throughout.
+- Use complementary linear position weights over all 15 overlap samples, from outgoing-only to incoming-only. Decode parent-local rotations and use shortest-arc quaternion SLERP with those weights. For Linear, derive arm swings from the saved elbow and wrist positions using the M3 T-pose offsets before SLERP.
+- Ease into the original M3 terminal pose over the last 15 transitions, beyond the seventh overlap. For UniMate Sparse wrist positions, fit the blended samples with a second-difference penalty of 16 and equality constraints at every kept key and the terminal pose. The penalty reduces wrist impulses near hard pins while retaining generated samples in the objective. Reapply kept root height, root facing, and wrist proxy channels, then use the official feature function to recompute destination-facing per-frame velocity. The NPZ also stores canonical per-frame position differences for both tracks.
+- The NPZ stores the weighted, pinned RIC positions as "'`weighted_global_positions` and the official fixed-length rotation recovery as `global_positions`. The preview shows both. The two position tracks diverge where the model'"'s positional predictions and rotations disagree. FK wrist residuals and weighted position bone deviations below quantify that difference. FK uses official Animation recovery and T-pose offsets.
+
+## Measured seams and constraints
+
+Each CSV contains seven rows, measured from the window files and checked against the reloaded stitched NPZ. Input disagreement compares the two windows at the same overlap frame. Junction steps compare consecutive frames across overlap entry and exit. Inside steps compare consecutive frames within overlaps. Position distances are in canonical rig units, and rotation distances are joint-local geodesic angles in degrees. All maxima are over joints and the indicated frames.
+
+| Sequence | Input disagreement pos / deg | Junction weighted pos / FK pos / deg | Inside weighted pos / FK pos / deg | Terminal FK pos / deg |
+|---|---:|---:|---:|---:|---:|
+'''
+fmt=lambda *x:' / '.join(f'{y:.5g}' for y in x)
+for r in v['results']:
+ m=r['seam_max']
+ junction=[max(m[f'{k}_entry_step_max'],m[f'{k}_exit_step_max']) for k in ('position','fk_position','rotation_deg')]
+ report+=f\"| {r['sequence']} | {fmt(m['input_overlap_position_max'],m['input_overlap_rotation_max_deg'])} | {fmt(*junction)} | {fmt(m['position_overlap_step_max'],m['fk_position_overlap_step_max'],m['rotation_deg_overlap_step_max'])} | {fmt(r['terminal_fk_step_max'],r['terminal_rotation_step_max_deg'])} |\\n\"
+report+='''
+The largest remaining rotation excursion is 29.79° inside a Linear overlap. Linear also has the largest junction rotation step, 12.64°. The largest weighted-position junction step is 0.05471 in Sparse seed 43, which also has the largest inside-overlap weighted-position step, 0.07502. These are measured frame-to-frame steps and remain visible in the outputs. The M3 terminal FK pose is recovered within 1.19e-08 canonical units.
+
+| Sequence | Kept elements | Normalized keep max error vs x1_known | Weighted wrist max | FK wrist max | Weighted bone max deviation | FK bone max deviation |
+|---|---:|---:|---:|---:|---:|---:|
+'''
+for r in v['results']:
+ report+=f\"| {r['sequence']} | {r['kept_channels']} | {r['normalized_keep_max']:.0f} | {r['wrist_position_max']:.3g} | {r['fk_wrist_position_max']:.5g} | {r['weighted_bone_max']:.5g} | {r['fk_bone_max']:.3g} |\\n\"
+report+='''
+Constraint validation applies to the kept normalized channels and the recovered weighted wrist position. The fixed-bone FK proxy does have real wrist errors, up to 0.57240 canonical units. Weighted positions have real bone-length deviations up to 0.24615. Those deviations are retained and reported.
+
+## Upstream residuals
+
+- M2 wrist is an estimated Clean-arm-center proxy, elbow is two-bone IK, and scale s=0.496558 is an estimate. M2 slightly clamped 82 of 371 poses with maximum reach error about 0.0514. M2 legs and right arm stay at T-pose.
+- M4 Linear has 37 clamped window slots including overlap and a maximum wrist adjustment at Sparse anchors of 2.06e-05. Those are estimates and solver residuals. The M5 Linear weighted track reapplies the same Sparse proxy pins, while its SLERPed FK track has its own measured residual above.
+- These proxy constraints and Linear outputs supply no new MoCap observations.
+'''
+Path('reports/M5_REPORT.md').write_text(report)
+runs=re.findall(r'"'^RUN_END ('"\\S+).*exit=(\\d+)"'$'"',Path('logs/m5_runner.log').read_text(),re.M)
+lines='\\n'.join(f'| {time} | {code} |' for time,code in runs)
+Path('reports/CODEX_M5_NOTE.md').write_text(f'''# Codex M5 execution note
+
+Ran "'`bash scripts/run_m5.sh` from the experiment root. The runner invoked `/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m5_stitch.py` with Asia/Shanghai time, offline Hugging Face and Transformers, Python bytecode disabled, and CUDA devices hidden. All processing used CPU. ImageIO used the installed FFmpeg binary and verified each preview'"'s encoded frame count.
+
+| Beijing RUN_END | Process exit |
+|---|---:|
+{lines}
+
+The first attempt failed because the official condition fields are nested under the rig key. The following executions refined the wrist and terminal transitions and measured the Linear arm rotation recovery. The last execution wrote the delivered results. Shell and Python syntax checks and an independent SHA-256 comparison of the 32 M4 outputs, inputs, and masks against their run ledgers exited 0.
+
+## Files written
+
+- "'`scripts/m5_stitch.py` and `scripts/run_m5.sh`
+- `intermediate/m5/validation.json` and the five sequence directories. Each directory contains `stitched_motion.npz`, `stitched_preview.mp4`, and `window_seam_metrics.csv`.
+- `logs/m5_runner.log` and `logs/m5_status.json`
+- `reports/M5_REPORT.md` and `reports/CODEX_M5_NOTE.md`
+
+M6 and later stages were not started.
+'"''')
+PY
+find intermediate/m5 -type f | sort
+cat logs/m5_status.json" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+intermediate/m5/dense_seed_42/stitched_motion.npz
+intermediate/m5/dense_seed_42/stitched_preview.mp4
+intermediate/m5/dense_seed_42/window_seam_metrics.csv
+intermediate/m5/dense_seed_43/stitched_motion.npz
+intermediate/m5/dense_seed_43/stitched_preview.mp4
+intermediate/m5/dense_seed_43/window_seam_metrics.csv
+intermediate/m5/linear_baseline/stitched_motion.npz
+intermediate/m5/linear_baseline/stitched_preview.mp4
+intermediate/m5/linear_baseline/window_seam_metrics.csv
+intermediate/m5/sparse_seed_42/stitched_motion.npz
+intermediate/m5/sparse_seed_42/stitched_preview.mp4
+intermediate/m5/sparse_seed_42/window_seam_metrics.csv
+intermediate/m5/sparse_seed_43/stitched_motion.npz
+intermediate/m5/sparse_seed_43/stitched_preview.mp4
+intermediate/m5/sparse_seed_43/window_seam_metrics.csv
+intermediate/m5/validation.json
+{
+  "stage": "M5",
+  "status": "PASS",
+  "RUN_START": "2026-12-04T23:24:02+08:00",
+  "RUN_END": "2026-12-04T23:24:13+08:00",
+  "timezone": "Asia/Shanghai",
+  "exit": 0,
+  "device": "CPU",
+  "validation": "intermediate/m5/validation.json",
+  "m6_plus_started": false
+}
+
+codex
+**M5 PASS.** Stitched UniMate Dense and Sparse for seeds 42 and 43, plus the Linear baseline. Each sequence covers all 370 feature frames and recovers **371 poses**, including the original terminal pose. All five MP4 previews were written and verified at 371 frames.
+
+Across the seven seams, the largest junction steps were **0.05471 canonical units** on the weighted position track, **0.04317 units** on the fixed-bone FK track, and **12.64°** in local rotation. The largest rotation step inside an overlap was **29.79°** on Linear.
+
+Kept normalized channels matched `x1_known` exactly. The weighted wrist matched its proxy constraints within **8.94e−12** canonical units. The separate FK track preserved bone lengths within **2.22e−16**, with wrist proxy error up to **0.57240** units. Weighted positions had bone-length deviations up to **0.24615** units. Stitching reused M3’s whole-sequence root XZ trajectory and eased into the terminal pose over 15 transitions.
+
+The CPU process exits were `1, 0, 0, 0, 0`. The initial condition-key lookup failed and was corrected. **M6, M7, and M8 were not started.**
+
+- [Sequence artifacts and validation JSON](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m5) include one NPZ, MP4, and seam CSV per sequence.
+- [M5 report](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/M5_REPORT.md) and [execution note](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/CODEX_M5_NOTE.md)
+- [Status JSON](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m5_status.json) and [runner log](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m5_runner.log)
+- [Stitching script](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/scripts/m5_stitch.py) and [runner](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/scripts/run_m5.sh)
+tokens used
+64,082
+**M5 PASS.** Stitched UniMate Dense and Sparse for seeds 42 and 43, plus the Linear baseline. Each sequence covers all 370 feature frames and recovers **371 poses**, including the original terminal pose. All five MP4 previews were written and verified at 371 frames.
+
+Across the seven seams, the largest junction steps were **0.05471 canonical units** on the weighted position track, **0.04317 units** on the fixed-bone FK track, and **12.64°** in local rotation. The largest rotation step inside an overlap was **29.79°** on Linear.
+
+Kept normalized channels matched `x1_known` exactly. The weighted wrist matched its proxy constraints within **8.94e−12** canonical units. The separate FK track preserved bone lengths within **2.22e−16**, with wrist proxy error up to **0.57240** units. Weighted positions had bone-length deviations up to **0.24615** units. Stitching reused M3’s whole-sequence root XZ trajectory and eased into the terminal pose over 15 transitions.
+
+The CPU process exits were `1, 0, 0, 0, 0`. The initial condition-key lookup failed and was corrected. **M6, M7, and M8 were not started.**
+
+- [Sequence artifacts and validation JSON](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m5) include one NPZ, MP4, and seam CSV per sequence.
+- [M5 report](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/M5_REPORT.md) and [execution note](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/CODEX_M5_NOTE.md)
+- [Status JSON](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m5_status.json) and [runner log](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m5_runner.log)
+- [Stitching script](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/scripts/m5_stitch.py) and [runner](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/scripts/run_m5.sh)
+CODEX_PROCESS_EXIT=0
+RUN_END 2026-12-04 23:25:12 CST exit=0
+WROTE_AFTER /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m5/snapshot_after_20261204-232011.txt
+=== protected tree snapshot diff ===
+PROTECTED_TREES_UNCHANGED

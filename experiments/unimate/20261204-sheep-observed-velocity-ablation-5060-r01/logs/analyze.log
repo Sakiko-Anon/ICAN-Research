@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "model_results": [
+    "z_42",
+    "z_43",
+    "e_42",
+    "e_43"
+  ],
+  "single_variable_invariance": {
+    "42": {
+      "mask_bitwise_identical": true,
+      "raw_nonvelocity_bitwise_identical": true,
+      "normalized_nonvelocity_bitwise_identical": true,
+      "nonobserved_slots_both_strictly_zero": true,
+      "initial_noise_bitwise_identical": true,
+      "condition_tensor_hashes_identical": true,
+      "root_xz_target_identical": true,
+      "projected_frames_identical": true,
+      "ode_steps_identical": true,
+      "all_arguments_except_paths_identical": true,
+      "different_arguments_only_output_and_input_json": {
+        "output_dir": [
+          "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/outputs/z_42/samples",
+          "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/outputs/e_42/samples"
+        ],
+        "test_cases_json": [
+          "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/z.json",
+          "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/e.json"
+        ]
+      },
+      "velocity_max_abs_difference": 0.01973184570670128,
+      "velocity_changed_value_count": 215,
+      "target_root_delta_world_xz": [
+        1.3966210132831947e-10,
+        0.10000000149011612
+      ]
+    },
+    "43": {
+      "mask_bitwise_identical": true,
+      "raw_nonvelocity_bitwise_identical": true,
+      "normalized_nonvelocity_bitwise_identical": true,
+      "nonobserved_slots_both_strictly_zero": true,
+      "initial_noise_bitwise_identical": true,
+      "condition_tensor_hashes_identical": true,
+      "root_xz_target_identical": true,
+      "projected_frames_identical": true,
+      "ode_steps_identical": true,
+      "all_arguments_except_paths_identical": true,
+      "different_arguments_only_output_and_input_json": {
+        "output_dir": [
+          "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/outputs/z_43/samples",
+          "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/outputs/e_43/samples"
+        ],
+        "test_cases_json": [
+          "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/z.json",
+          "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/e.json"
+        ]
+      },
+      "velocity_max_abs_difference": 0.01973184570670128,
+      "velocity_changed_value_count": 215,
+      "target_root_delta_world_xz": [
+        1.3966210132831947e-10,
+        0.10000000149011612
+      ]
+    }
+  },
+  "previous_d_consistency": {
+    "42": {
+      "current_z": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/outputs/z_42/samples/inbetween/motions/Sheep-z-rep_0-0.npy",
+      "current_z_sha256": "ba73673f67325ce472a560d98b7e1e869788dbd7e171767d8785d9358c3c1570",
+      "previous_d": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/outputs/d_42/samples/inbetween/motions/Sheep-d-rep_0-0.npy",
+      "previous_d_sha256": "ba73673f67325ce472a560d98b7e1e869788dbd7e171767d8785d9358c3c1570",
+      "bitwise_identical": true,
+      "max_abs_difference": 0.0,
+      "zero_observed_features_match_previous_d_bitwise": true
+    },
+    "43": {
+      "current_z": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/outputs/z_43/samples/inbetween/motions/Sheep-z-rep_0-0.npy",
+      "current_z_sha256": "50c5c3aeb9817f3ed550bad81f3dca5b63de45b2173c91b72ffdcd4949657cce",
+      "previous_d": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/outputs/d_43/samples/inbetween/motions/Sheep-d-rep_0-0.npy",
+      "previous_d_sha256": "50c5c3aeb9817f3ed550bad81f3dca5b63de45b2173c91b72ffdcd4949657cce",
+      "bitwise_identical": true,
+      "max_abs_difference": 0.0,
+      "zero_observed_features_match_previous_d_bitwise": true
+    }
+  },
+  "counterfactuals": {
+    "z": {
+      "seed": 42,
+      "hidden_loader_input_max_abs_position_difference": 0.31000000000000005,
+      "bitwise_identical_output": true,
+      "max_abs_output_difference": 0.0,
+      "same_observed_tensor": true,
+      "same_initial_noise": true,
+      "original_sha256": "ba73673f67325ce472a560d98b7e1e869788dbd7e171767d8785d9358c3c1570",
+      "changed_hidden_loader_sha256": "ba73673f67325ce472a560d98b7e1e869788dbd7e171767d8785d9358c3c1570",
+      "interpretation": "Reusable hidden-loader counterfactual passes within this wrapper; it rules out this loader-hidden-input leak, not every conceivable leak."
+    },
+    "e": {
+      "seed": 42,
+      "hidden_loader_input_max_abs_position_difference": 0.31000000000000005,
+      "bitwise_identical_output": true,
+      "max_abs_output_difference": 0.0,
+      "same_observed_tensor": true,
+      "same_initial_noise": true,
+      "original_sha256": "2682372f26460e608a55cf50f9d7f7643429eebb278eb1be94804b5d0274c303",
+      "changed_hidden_loader_sha256": "2682372f26460e608a55cf50f9d7f7643429eebb278eb1be94804b5d0274c303",
+      "interpretation": "Reusable hidden-loader counterfactual passes within this wrapper; it rules out this loader-hidden-input leak, not every conceivable leak."
+    }
+  }
+}

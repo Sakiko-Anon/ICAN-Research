@@ -1,0 +1,342 @@
+RUN_START 2026-12-04 22:49:12 CST
+codex=/home/felix/.local/bin/codex
+codex_version=codex-cli 0.174.0
+cwd_will_be=/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+prompt=/mnt/c/Users/felix/AppData/Local/Temp/codex_smoke_prompt.md
+forbidden_flags=none (no --dangerously-bypass-approvals-and-sandbox / --yolo / --auto)
+=== scheduler nvidia-smi preflight (not a substitute for Codex check) ===
+Fri Dec  4 22:49:13 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.65.06              KMD Version: 616.56        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5060 ...    On  |   00000000:01:00.0  On |                  N/A |
+| N/A   59C    P4             18W /   70W |    3041MiB /   8151MiB |      5%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+PRESERVED_FIRST_M3_RUN_STILL_PRESENT /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m3/pre_codex_first_m3_run
+WROTE_BEFORE /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/snapshot_before_20261204-224912.txt
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a24187-f009-72a2-b8fb-c71fdf6cb0fa
+--------
+user
+You are the implementer for the next authorized Box2Unimate_A work after a verified M3 PASS. Follow this prompt exactly.
+
+# Working root (the only place you may write)
+
+/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/
+
+Windows equivalent: D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261204-video01-5060-r01\
+
+Write only inside this experiment directory. Do not modify original DancingBox or UniMate workspaces, weights, or existing results. Do not use --add-dir to make those trees writable. Read official sources only.
+
+Do not delete, overwrite, or redo M0–M3 artifacts unless a later measured gate proves them factually wrong. In particular, leave intact:
+- logs/codex_m3/pre_codex_first_m3_run/  (first M3 FAIL evidence)
+- intermediate/m2/attempt1_s1p06/ and intermediate/m2/attempt2_s0497_2CS/
+- existing M0–M3 reports, status JSON, features, and visualizations
+
+# Already done (not end-to-end success)
+
+- Same r01 run. M0 PASS, M1 PASS, M2 PASS with residuals, M3 Feature Round-trip PASS (verified).
+- M3 official _validate_motion True: ric_max=2.7755575615628914e-17, fk_max=2.1468009786529407e-08, feature shape (370, 22, 12), stats key objaverse. Features are already on disk:
+  - intermediate/m3/motion_features.npy
+  - intermediate/m3/motion_features_normalized.npy
+  - intermediate/m3/canonical_motion.npz
+  - intermediate/m3/normalization_arrays.npz
+  - intermediate/m3/feature_statistics.json
+- M2 residuals that MUST stay visible in this stage's reports: wrist is an estimated Clean-arm-center proxy, not a joint observation; elbow is two-bone IK, not MoCap; scale s=0.496558 is an estimate (height-based ~2.21 was not used); 82/371 frames slightly clamped to Lu+Lf (max reach error ~0.0514); legs and right arm stay at T-pose; no skinned preview (that is M6).
+- Mapping facts: Label 0=desk, 1=torso, 2=left arm (back view); bbox0->label1, bbox1->label2. Joint order is cond['joint_names'], not annotation_reviewed.json index order.
+- Official cond already has scale_factor=0.956 baked into offsets; do not re-apply. M3 canonicalize used scale_factor=1.0.
+
+# THIS TASK SCOPE (hard stop after Smoke Test)
+
+Do two things, in order:
+
+1. Re-check GPU with nvidia-smi and torch CUDA BEFORE any model load or inference.
+2. If and only if the GPU is free for this job, implement and run the brief's Smoke Test.
+
+Do NOT start the full 32 inference runs in this task, even if Smoke Test passes. That is a later gated task after independent verification. Do not start M5 stitching, M6 export, M7 metrics, or M8.
+
+# Step 1 — nvidia-smi / CUDA (mandatory first)
+
+Use conda env unimate, prefer:
+  /home/felix/miniconda3/envs/unimate/bin/python
+
+Export:
+  TZ=Asia/Shanghai
+  PYTHONDONTWRITEBYTECODE=1
+  HF_HOME=/home/felix/hf-cache
+  HF_HUB_OFFLINE=1
+  TRANSFORMERS_OFFLINE=1
+
+Run and save raw output (with Beijing timestamps) under:
+  logs/nvidia_smi_pre_smoke.txt
+  and a short logs/gpu_precheck.json
+
+Required checks:
+  nvidia-smi
+  python -c "import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
+
+Rules:
+- Local RTX 5060 Laptop only. No remote 5090.
+- If another job is using the GPU (compute processes that are not this Smoke Test, or a clearly occupied card), do NOT kill anything. Stop immediately. Write reports/SMOKE_REPORT.md and logs/smoke_status.json with status BLOCKED (not PASS), include the nvidia-smi evidence, and exit. Do not load the UniMate checkpoint.
+- If nvidia-smi or CUDA is unavailable because of sandbox/device restrictions, record the exact error, do not use forbidden CLI flags, do not work around by installing packages, and stop with status BLOCKED.
+- A mostly idle card with only display/system processes is OK to proceed. Document what you observed.
+
+# Step 2 — Smoke Test (only if Step 1 allows GPU work)
+
+Implement an independent entry under this experiment directory (do not edit official UniMate or sample.py). Preferred names:
+  scripts/external_inference.py
+  scripts/run_smoke.sh  (or a Python runner invoked from a log-wrapping command)
+
+Reuse official UniMate APIs by importing them, do not reimplement:
+  create_model, create_transport, create_diffusion, create_sample_condition, generate_samples
+
+Official read-only paths:
+  /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/
+  Checkpoint: UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt
+  Config in the same model dir (read max_motion_length from the actual file; expected 60, but measure)
+  cond: /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/assets/tohsaka_rin/tohsaka_rin/cond.npy
+  stats already used in M3: official dataset_stats.npy, key objaverse
+
+Smoke Test as specified:
+  Select ONE complete 60-feature-frame window from mid-video.
+  Feature sequence length is 370 (indices 0..369). Choose a mid window of exactly 60 frames (no shrinking). Prefer a window that does not need end-padding. Record the exact start/end you used. Do not treat any brief window table as a fact until you measure it.
+  Then:
+  1. Load the official model (offline; no downloads, no weight edits, no training).
+  2. Input external x1_known. x1_known MUST be the already-normalized UniMate features from intermediate/m3/motion_features_normalized.npy, sliced to the window. It must not be 3D joint positions.
+  3. Input a spatiotemporal keep_mask compatible with the actual motion tensor shape (brief design: M in {0,1}^{1 x J x 12 x 60}, but match the official generate_samples / inbetween_sample_ode layout you measure).
+  4. Execute ONE generation.
+  5. Check tensor sizes, NaN/Inf, and that an output exists.
+  6. Check that constrained features stay consistent with x1_known on kept channels.
+
+Smoke mask policy (Dense-style for this one window; save a per-frame constraint inventory):
+  - Torso: constrain reliable torso position and orientation channels for all frames in the window.
+  - Wrist: constrain observable position channels for all frames in the window. In reports, still label the wrist as an estimated Clean-arm-center proxy, not a MoCap joint observation.
+  - Elbow: default NOT treated as a real observation; do not keep it as ground truth. The model may complete it.
+  - Unobserved joints (including legs and right arm, which are T-pose estimates): do not apply fake ground-truth constraints.
+  - Velocity channels: keep only if a real usable motion observation exists; otherwise do not keep them.
+  Dense vs Sparse must be different later; this Smoke Test is one Dense-style mid window only.
+
+Inference parameters (measure/confirm from config and the run, do not invent a successful shortcut):
+  - Model: UniML3D f60 v3, checkpoint_step_150000.pt
+  - FPS 30, window 60, batch 1
+  - CFG 3.0
+  - ODE: official fixed-step Euler, 50 steps
+  - Seed 42 for this Smoke Test (do not change the seed if the test fails)
+  - Device: local RTX 5060
+  - Prompt: "An object raises its left arm and lowers it."
+  If the target rig's left/right semantic mapping needs care, follow the already-audited skeleton mapping and cond joint_names (Shoulder_L / Wrist_L are the character-left arm).
+
+Acceptance checks to measure and record:
+  - Output tensor shape matches the official window motion tensor.
+  - No NaN/Inf in the output.
+  - Constrained / kept channels vs x1_known: report max abs error in normalized space. The pre-registered target is < 1e-5 on kept channels. If the official solver does not strictly overwrite kept channels, measure the actual error and do not silently loosen the criterion. If it exceeds 1e-5, status is FAIL.
+  - One generation actually ran on GPU (or record if it unexpectedly ran on CPU, which is a fail/block for this brief).
+  - Record wall time, peak GPU memory from nvidia-smi or torch, seed, prompt, ODE params, input feature hash, mask hash, output feature hash.
+
+# Hard rules
+
+- No new dependency installs, no new model downloads, no training, no weight edits. If something required is missing (including local Flan-T5 / HF cache files needed by the official loader), stop and report. Do not try to pip install or huggingface download.
+- Do not hide a failure by shrinking or shifting the window, dropping joints/frames, loosening tolerance, skipping checks, or changing the seed.
+- Never mark a failed or blocked stage as PASS.
+- GPU tasks stay serial. Do not kill other processes.
+- Estimates must not be presented as observations. Measure from files. Times in Beijing time (Asia/Shanghai, UTC+8).
+- Record process exit codes in raw logs (RUN_START / RUN_END / exit=...).
+- Official UniMate/DancingBox trees are read-only.
+
+# Deliverables (inside the experiment directory)
+
+- reports/SMOKE_REPORT.md (Chinese is fine). Include: nvidia-smi/CUDA findings, window start/end, mask policy and per-frame inventory summary, official APIs used, measured shapes, NaN/Inf, kept-channel errors, timing, peak VRAM, hashes, M2 residuals, PASS/FAIL/BLOCKED, and a clear statement that the 32 runs were not started.
+- reports/CODEX_SMOKE_NOTE.md: what you implemented, commands, exit codes, files touched, gate result.
+- logs/smoke_status.json with at least: stage, status (PASS|FAIL|BLOCKED), time, cuda_available, gpu_name, nvidia_smi_summary, window_start, window_end, official_kept_channel_abs_max, kept_tol, has_nan_or_inf, seed, gpu_work_started, full_32_runs_started (must be false), peak_vram, elapsed_s.
+- logs/smoke_runner.log (wrapper around the actual python run, with exit code)
+- logs/nvidia_smi_pre_smoke.txt and logs/gpu_precheck.json
+- intermediate/m4/ or intermediate/smoke/ artifacts: x1_known slice, keep_mask, output features, constraint inventory, hashes
+- visualizations if useful (optional)
+- scripts you add or update for the independent inference entry
+
+# Last message
+
+State explicitly:
+  - nvidia-smi / CUDA findings (free or occupied; GPU name)
+  - Smoke Test status PASS, FAIL, or BLOCKED
+  - measured kept-channel max abs error and whether NaN/Inf occurred
+  - window range used
+  - whether the 32 inference runs were correctly NOT started
+  - paths of new/updated files under the experiment directory
+  - process exit codes
+
+Do not self-declare overall experiment acceptance.
+
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  session-flags: `sandbox_permissions` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  session-flags: `sandbox_permissions` is ignored.
+codex
+I’ll run and record the NVIDIA and PyTorch CUDA checks first. The GPU gate will determine whether the Smoke Test can proceed.
+exec
+/bin/bash -lc "export TZ=Asia/Shanghai PYTHONDONTWRITEBYTECODE=1 HF_HOME=/home/felix/hf-cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+mkdir -p logs reports
+{
+printf 'RUN_START %s nvidia-smi\\n' \""'$(date -Iseconds)"
+nvidia-smi
+smi_exit=$?
+printf '"'RUN_END %s nvidia-smi exit=%s\\n' \""'$(date -Iseconds)" "$smi_exit"
+printf '"'RUN_START %s torch CUDA probe\\n' \""'$(date -Iseconds)"
+/home/felix/miniconda3/envs/unimate/bin/python -c "import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
+cuda_exit=$?
+printf '"'RUN_END %s torch CUDA probe exit=%s\\n' \""'$(date -Iseconds)" "$cuda_exit"
+} > logs/nvidia_smi_pre_smoke.txt 2>&1
+cat logs/nvidia_smi_pre_smoke.txt' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 3466ms:
+RUN_START 2026-12-04T22:49:27+08:00 nvidia-smi
+Failed to initialize NVML: GPU access blocked by the operating system
+Failed to properly shut down NVML: GPU access blocked by the operating system
+
+RUN_END 2026-12-04T22:49:27+08:00 nvidia-smi exit=255
+RUN_START 2026-12-04T22:49:27+08:00 torch CUDA probe
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/felix/miniconda3/envs/unimate/lib/python3.10/site-packages/torch/cuda/__init__.py", line 584, in get_device_name
+    return get_device_properties(device).name
+  File "/home/felix/miniconda3/envs/unimate/lib/python3.10/site-packages/torch/cuda/__init__.py", line 616, in get_device_properties
+    _lazy_init()  # will define _get_device_properties
+  File "/home/felix/miniconda3/envs/unimate/lib/python3.10/site-packages/torch/cuda/__init__.py", line 412, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.nvidia.com/Download/index.aspx
+False
+RUN_END 2026-12-04T22:49:30+08:00 torch CUDA probe exit=1
+
+exec
+/bin/bash -lc "export TZ=Asia/Shanghai PYTHONDONTWRITEBYTECODE=1
+python3 - <<'PY'
+import json
+from datetime import datetime
+from pathlib import Path
+
+time = datetime.now().isoformat(timespec=\"seconds\")
+summary = \"NVML initialization and shutdown were blocked by the operating system. GPU occupancy and device name could not be verified.\"
+cuda_error = \"RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.nvidia.com/Download/index.aspx\"
+precheck = {
+    \"time\": time, \"status\": \"BLOCKED\", \"cuda_available\": False,
+    \"gpu_name\": None, \"gpu_occupancy\": \"unknown\", \"nvidia_smi_summary\": summary,
+    \"nvidia_smi_exit\": 255, \"torch_cuda_probe_exit\": 1, \"torch_cuda_error\": cuda_error,
+    \"raw_log\": \"logs/nvidia_smi_pre_smoke.txt\",
+}
+status = {
+    **precheck, \"stage\": \"Smoke Test\", \"window_start\": None, \"window_end\": None,
+    \"official_kept_channel_abs_max\": None, \"kept_tol\": 1e-5, \"has_nan_or_inf\": None,
+    \"seed\": 42, \"gpu_work_started\": False, \"full_32_runs_started\": False,
+    \"peak_vram\": None, \"elapsed_s\": None, \"smoke_runner_exit\": None,
+}
+for filename, data in ((\"logs/gpu_precheck.json\", precheck), (\"logs/smoke_status.json\", status)):
+    Path(filename).write_text(json.dumps(data, indent=2) + \"\\n\")
+Path(\"logs/smoke_runner.log\").write_text(
+    f\"RUN_SKIPPED {time} GPU precheck BLOCKED. No inference process was launched. exit=N/A\\n\"
+)
+Path(\"reports/SMOKE_REPORT.md\").write_text(f\"\"\"# Smoke Test — BLOCKED
+
+Beijing time {time}.
+
+"'`nvidia-smi` exited 255 with `Failed to initialize NVML: GPU access blocked by the operating system` and the same operating-system denial during shutdown. PyTorch reported `torch.cuda.is_available() == False` and exited 1 while querying device 0. The traceback ended with:
+
+```text
+{cuda_error}
+```
+
+GPU name and occupancy are unknown. The intended device was the local RTX 5060 Laptop. See [raw GPU precheck](../logs/nvidia_smi_pre_smoke.txt) for the timestamped commands and exit codes.
+
+The gate stopped work before checkpoint load or inference. No window was selected. No mask or per-frame inventory was produced, and no official inference APIs were called. Tensor shapes, NaN/Inf, normalized kept-channel error, inference wall time, peak VRAM, and feature and mask hashes were unmeasured. The planned seed was 42 and the planned normalized kept-channel threshold was strictly below 1e-5. The 32 inference runs were never started.
+
+## Carried-forward M2 residuals
+
+- Wrist position is estimated from the Clean-arm-center proxy. There is no MoCap joint observation for the wrist.
+- Elbow position comes from two-bone IK. There is no MoCap joint observation for the elbow.
+- The applied scale estimate was s=0.496558. The height-based estimate of about 2.21 was unused.
+- 82 of 371 frames were slightly clamped to Lu+Lf. Maximum reach error was about 0.0514.
+- The legs and right arm stayed in T-pose. A skinned preview is deferred to M6.
+""")
+Path("reports/CODEX_SMOKE_NOTE.md").write_text(f"""# Codex Smoke Note
+
+Beijing time {time}. GPU precheck gate **BLOCKED**. Smoke implementation and execution were conditional on passing the gate. No inference entry, model load, or Smoke artifacts were produced.
+
+```bash
+export TZ=Asia/Shanghai PYTHONDONTWRITEBYTECODE=1
+export HF_HOME=/home/felix/hf-cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+nvidia-smi
+/home/felix/miniconda3/envs/unimate/bin/python -c "import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
+```
+
+Process exits were 255 for `nvidia-smi` and 1 for the CUDA probe. The inference runner was skipped and has no process exit code. No full inference runs were started.
+
+## Files written
+
+- `logs/nvidia_smi_pre_smoke.txt`
+- `logs/gpu_precheck.json`
+- `logs/smoke_status.json`
+- `logs/smoke_runner.log` (skip record)
+- `reports/SMOKE_REPORT.md`
+- `reports/CODEX_SMOKE_NOTE.md`
+""")
+PY
+python3 -c '"'import json; from pathlib import Path; p=json.loads(Path(\"logs/smoke_status.json\").read_text()); assert p[\"status\"]==\"BLOCKED\" and not p[\"gpu_work_started\"] and not p[\"full_32_runs_started\"]; print(\"Verified BLOCKED status and launch flags\")'" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 119ms:
+Verified BLOCKED status and launch flags
+
+codex
+**Smoke Test status: BLOCKED.** `nvidia-smi` exited `255` because the operating system blocked NVML access. PyTorch reported CUDA unavailable and exited `1` while querying device 0. The intended device was the local RTX 5060 Laptop. Its name and occupancy could not be verified.
+
+No checkpoint was loaded and no inference process was launched, so the Smoke runner has no process exit code. No window was selected. Kept-channel max absolute error and NaN/Inf were unmeasured. **The 32 inference runs were not started.**
+
+Files written under the experiment directory:
+
+- [SMOKE_REPORT.md](reports/SMOKE_REPORT.md)
+- [CODEX_SMOKE_NOTE.md](reports/CODEX_SMOKE_NOTE.md)
+- [nvidia_smi_pre_smoke.txt](logs/nvidia_smi_pre_smoke.txt)
+- [gpu_precheck.json](logs/gpu_precheck.json)
+- [smoke_status.json](logs/smoke_status.json)
+- [smoke_runner.log](logs/smoke_runner.log), recording the skipped launch
+tokens used
+14,139
+**Smoke Test status: BLOCKED.** `nvidia-smi` exited `255` because the operating system blocked NVML access. PyTorch reported CUDA unavailable and exited `1` while querying device 0. The intended device was the local RTX 5060 Laptop. Its name and occupancy could not be verified.
+
+No checkpoint was loaded and no inference process was launched, so the Smoke runner has no process exit code. No window was selected. Kept-channel max absolute error and NaN/Inf were unmeasured. **The 32 inference runs were not started.**
+
+Files written under the experiment directory:
+
+- [SMOKE_REPORT.md](reports/SMOKE_REPORT.md)
+- [CODEX_SMOKE_NOTE.md](reports/CODEX_SMOKE_NOTE.md)
+- [nvidia_smi_pre_smoke.txt](logs/nvidia_smi_pre_smoke.txt)
+- [gpu_precheck.json](logs/gpu_precheck.json)
+- [smoke_status.json](logs/smoke_status.json)
+- [smoke_runner.log](logs/smoke_runner.log), recording the skipped launch
+CODEX_PROCESS_EXIT=0
+RUN_END 2026-12-04 22:50:03 CST exit=0
+WROTE_AFTER /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/snapshot_after_20261204-224912.txt
+=== protected tree snapshot diff (should be empty or metadata-only if clocks unchanged) ===
+PROTECTED_TREES_UNCHANGED

@@ -1,0 +1,16 @@
+Running official Gradio Jaguar request
+{
+  "http_status": 200,
+  "sample": "Jaguar run, 34 frames",
+  "target": "Jaguar",
+  "download_contents": [
+    "Jaguar_Jaguar_pose_pred.npy",
+    "Jaguar_Jaguar_rot6d_pred.npy",
+    "Jaguar_Jaguar_rot6d_pred.bvh",
+    "Jaguar_mesh.glb",
+    "Jaguar_skeleton.glb",
+    "Jaguar_req455184073_final.mp4"
+  ],
+  "preview": "Jaguar_req455184073_final.mp4",
+  "gradio": "5.49.1"
+}

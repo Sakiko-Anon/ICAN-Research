@@ -1,0 +1,171 @@
+2026-12-05T15:12:44+08:00
+c99fb22c2f6001958c73c197065322b98ca0b93b
+Command: /home/felix/miniconda3/envs/mocapanything_v2/bin/python inference/video2pose2rot.py --config /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/config.yaml
+12/05/2026 15:12:51 - INFO - utils.logger - Using device: cuda
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+12/05/2026 15:13:07 - INFO - utils.logger - Loaded checkpoint: ./checkpoints/video2pos2rot_epoch60.pt
+12/05/2026 15:13:07 - INFO - utils.logger - [nbg_wild] found 1 videos (shard 0/1)
+12/05/2026 15:13:11 - INFO - utils.logger - [nbg_wild] Pirrana#Pirrana_Act1: 60 frames -> 推理
+/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+[Info] Extracted image_embed shape: (60, 257, 1024)
+12/05/2026 15:13:23 - INFO - utils.logger - [EVALMETRIC] Pirrana#Pirrana_Act1 pose_mpjpe=0.530039 pose_mpjve=0.041934 rot_l1=0.098821 rot_l2=0.038340 angle_l1=18.3568 fk_l1=0.665766
+12/05/2026 15:13:23 - INFO - utils.logger - [Inference] Completed inference for Pirrana#Pirrana_Act1
+12/05/2026 15:13:23 - INFO - utils.logger - [Complete] Saved pose predictions to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1
+[INFO] Using skeleton structure: ./demo/data/zoo1030/bvh/Pirrana#Piranna-Biting/y0.bvh, valid joints=150, valid chains=12
+12/05/2026 15:13:24 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:13:24 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_camera.mp4'
+[DONE] Saved camera view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_camera.mp4
+12/05/2026 15:13:25 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:13:25 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_side.mp4'
+[DONE] Saved side view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_side.mp4
+12/05/2026 15:13:27 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:13:27 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 15 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_image.mp4'
+[DONE] Saved image view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_image.mp4
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:04.00, start: 0.000000, bitrate: 1134 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 1131 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:04.00, start: 0.000000, bitrate: 469 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 466 kb/s, 15 fps, 15 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+[in#2 @ 0x5e6340fd9b40] Error opening input: No such file or directory
+Error opening input file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2', '-y', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_image.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_camera.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_front.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (WILD mode)
+Detected species: Pirrana
+--- Paths configured ---
+Template BVH path:   ./demo/data/zoo1030/characters_fix_facezplus/Pirrana/Pirrana_ffs.bvh
+Base mesh path:      ./demo/data/zoo1030/characters_fix_facezplus/Pirrana/base_mesh.obj
+Skin weight path:    ./demo/data/zoo1030/characters_fix_facezplus/Pirrana/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_rot6d_pred.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_rot6d_pred.bvh
+exporting mesh:   0%|          | 0/60 [00:00<?, ?it/s]exporting mesh:   7%|▋         | 4/60 [00:00<00:01, 37.48it/s]exporting mesh:  15%|█▌        | 9/60 [00:00<00:01, 44.05it/s]exporting mesh:  25%|██▌       | 15/60 [00:00<00:00, 49.04it/s]exporting mesh:  40%|████      | 24/60 [00:00<00:00, 60.91it/s]exporting mesh:  52%|█████▏    | 31/60 [00:00<00:00, 55.65it/s]exporting mesh:  62%|██████▏   | 37/60 [00:00<00:00, 52.42it/s]exporting mesh:  72%|███████▏  | 43/60 [00:00<00:00, 54.47it/s]exporting mesh:  82%|████████▏ | 49/60 [00:00<00:00, 55.37it/s]exporting mesh:  92%|█████████▏| 55/60 [00:01<00:00, 56.05it/s]exporting mesh: 100%|██████████| 60/60 [00:01<00:00, 55.38it/s]
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, image2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/*.png':
+  Duration: 00:00:04.00, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 480x480, 15 fps, 15 tbr, 15 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0x5e7285403740] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x5e7285403740] profile High, level 2.2, 4:2:0, 8-bit
+[libx264 @ 0x5e7285403740] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=5 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=8 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=2 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=15 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=3 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=15 scenecut=40 intra_refresh=0 rc_lookahead=50 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/Pirrana_Pirrana_rot6d_pred.mp4':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 480x480, q=2-31, 15 fps, 15360 tbn
+    Metadata:
+      encoder         : Lavc63.1.102 libx264
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+[out#0/mp4 @ 0x5e7285401540] video:110KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.390168%
+frame=   60 fps=0.0 q=-1.0 Lsize=     112KiB time=00:00:03.86 bitrate= 236.9kbits/s speed=19.4x elapsed=0:00:00.19    
+[libx264 @ 0x5e7285403740] frame I:1     Avg QP: 4.55  size:  4712
+[libx264 @ 0x5e7285403740] frame P:17    Avg QP:12.76  size:  2851
+[libx264 @ 0x5e7285403740] frame B:42    Avg QP:15.71  size:  1407
+[libx264 @ 0x5e7285403740] consecutive B-frames:  1.7% 13.3%  5.0% 80.0%
+[libx264 @ 0x5e7285403740] mb I  I16..4: 88.3%  3.9%  7.8%
+[libx264 @ 0x5e7285403740] mb P  I16..4:  0.6%  2.7%  1.5%  P16..4:  3.7%  4.0%  2.3%  0.0%  0.0%    skip:85.0%
+[libx264 @ 0x5e7285403740] mb B  I16..4:  0.1%  0.5%  0.2%  B16..8:  5.7%  4.6%  1.5%  direct: 0.9%  skip:86.5%  L0:41.7% L1:32.0% BI:26.2%
+[libx264 @ 0x5e7285403740] 8x8 transform intra:33.5% inter:42.0%
+[libx264 @ 0x5e7285403740] direct mvs  spatial:76.2% temporal:23.8%
+[libx264 @ 0x5e7285403740] coded y,uvDC,uvAC intra: 43.2% 49.9% 40.9% inter: 5.3% 4.3% 1.6%
+[libx264 @ 0x5e7285403740] i16 v,h,dc,p: 92%  3%  4%  2%
+[libx264 @ 0x5e7285403740] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  7% 14% 14%  5% 12% 10% 20%  7% 11%
+[libx264 @ 0x5e7285403740] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu:  9%  9% 18%  7% 14% 10% 15%  8% 12%
+[libx264 @ 0x5e7285403740] i8c dc,h,v,p: 66% 13% 11% 10%
+[libx264 @ 0x5e7285403740] Weighted P-Frames: Y:35.3% UV:17.6%
+[libx264 @ 0x5e7285403740] ref P L0: 56.7% 10.0% 12.6% 10.5%  7.8%  2.4%
+[libx264 @ 0x5e7285403740] ref B L0: 80.9% 11.4%  4.2%  3.6%
+[libx264 @ 0x5e7285403740] ref B L1: 98.7%  1.3%
+[libx264 @ 0x5e7285403740] kb/s:224.52
+exporting mesh:   0%|          | 0/60 [00:00<?, ?it/s]exporting mesh:   8%|▊         | 5/60 [00:00<00:01, 41.91it/s]exporting mesh:  17%|█▋        | 10/60 [00:00<00:01, 44.20it/s]exporting mesh:  25%|██▌       | 15/60 [00:00<00:01, 42.42it/s]exporting mesh:  33%|███▎      | 20/60 [00:00<00:00, 42.99it/s]exporting mesh:  42%|████▏     | 25/60 [00:00<00:00, 43.76it/s]exporting mesh:  50%|█████     | 30/60 [00:00<00:00, 41.73it/s]exporting mesh:  58%|█████▊    | 35/60 [00:00<00:00, 42.66it/s]exporting mesh:  67%|██████▋   | 40/60 [00:00<00:00, 42.87it/s]exporting mesh:  75%|███████▌  | 45/60 [00:01<00:00, 43.52it/s]exporting mesh:  83%|████████▎ | 50/60 [00:01<00:00, 44.50it/s]exporting mesh:  92%|█████████▏| 55/60 [00:01<00:00, 45.86it/s]exporting mesh: 100%|██████████| 60/60 [00:01<00:00, 46.51it/s]exporting mesh: 100%|██████████| 60/60 [00:01<00:00, 44.20it/s]
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, image2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/*.png':
+  Duration: 00:00:04.00, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 480x480, 15 fps, 15 tbr, 15 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0x62384f0c0640] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x62384f0c0640] profile High, level 2.2, 4:2:0, 8-bit
+[libx264 @ 0x62384f0c0640] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=5 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=8 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=2 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=15 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=3 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=15 scenecut=40 intra_refresh=0 rc_lookahead=50 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/Pirrana_Pirrana_rot6d_pred.mp4':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 480x480, q=2-31, 15 fps, 15360 tbn
+    Metadata:
+      encoder         : Lavc63.1.102 libx264
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+[out#0/mp4 @ 0x62384ef1a740] video:112KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.351587%
+frame=   60 fps=0.0 q=-1.0 Lsize=     114KiB time=00:00:03.86 bitrate= 240.5kbits/s speed=24.2x elapsed=0:00:00.15    
+[libx264 @ 0x62384f0c0640] frame I:2     Avg QP: 3.22  size:  4832
+[libx264 @ 0x62384f0c0640] frame P:19    Avg QP:13.12  size:  2689
+[libx264 @ 0x62384f0c0640] frame B:39    Avg QP:15.75  size:  1365
+[libx264 @ 0x62384f0c0640] consecutive B-frames:  8.3% 10.0% 15.0% 66.7%
+[libx264 @ 0x62384f0c0640] mb I  I16..4: 88.4%  4.7%  6.9%
+[libx264 @ 0x62384f0c0640] mb P  I16..4:  0.6%  2.8%  1.5%  P16..4:  4.0%  3.8%  2.2%  0.0%  0.0%    skip:85.2%
+[libx264 @ 0x62384f0c0640] mb B  I16..4:  0.0%  0.5%  0.3%  B16..8:  5.9%  3.9%  1.3%  direct: 0.9%  skip:87.2%  L0:45.3% L1:28.2% BI:26.5%
+[libx264 @ 0x62384f0c0640] 8x8 transform intra:24.6% inter:40.0%
+[libx264 @ 0x62384f0c0640] direct mvs  spatial:79.5% temporal:20.5%
+[libx264 @ 0x62384f0c0640] coded y,uvDC,uvAC intra: 31.7% 36.4% 29.7% inter: 4.6% 3.9% 1.6%
+[libx264 @ 0x62384f0c0640] i16 v,h,dc,p: 94%  2%  4%  0%
+[libx264 @ 0x62384f0c0640] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 13%  8% 19%  4% 14% 12% 14%  7%  8%
+[libx264 @ 0x62384f0c0640] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 14%  8% 20%  9% 11% 10%  9%  9% 10%
+[libx264 @ 0x62384f0c0640] i8c dc,h,v,p: 77%  8%  8%  7%
+[libx264 @ 0x62384f0c0640] Weighted P-Frames: Y:42.1% UV:10.5%
+[libx264 @ 0x62384f0c0640] ref P L0: 59.9% 10.2% 10.6%  7.3%  9.4%  2.6%
+[libx264 @ 0x62384f0c0640] ref B L0: 87.0%  7.7%  4.1%  1.2%
+[libx264 @ 0x62384f0c0640] ref B L1: 98.6%  1.4%
+[libx264 @ 0x62384f0c0640] kb/s:228.01
+12/05/2026 15:15:34 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000
+12/05/2026 15:15:34 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000
+12/05/2026 15:15:35 - INFO - utils.logger - [DONE] 成功 1 / 失败 0
+2026-12-05T15:15:37+08:00

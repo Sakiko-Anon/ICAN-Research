@@ -1,0 +1,7 @@
+{
+  "reference": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_42/samples/motion_edit/motions/Sheep-jump_up-rep_0-0.npy",
+  "replay": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/samples/motion_edit/motions/Sheep-jump_up-rep_0-0.npy",
+  "exact": true,
+  "max_abs": 0.0,
+  "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/replays/Sheep_jump_up_chaintrack_42_20261204T023034Z/animated/Sheep-jump_up-rep_0-0.glb"
+}

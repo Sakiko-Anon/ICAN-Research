@@ -1,0 +1,33 @@
+RUN_START 2026-12-04T23:42:07+08:00
+m0 PASS (preserved historical stage)
+m1 PASS (preserved historical stage)
+m2 PASS (preserved historical stage)
+m3 PASS (preserved historical stage)
+smoke PASS (preserved historical stage)
+m4 PASS (preserved historical stage)
+m5 PASS (preserved historical stage)
+m6 PASS (preserved historical stage)
+m7 PASS (saved result)
+RUN_END 2026-12-04T23:43:16+08:00 exit=1
+RUN_START 2026-12-04T23:43:31+08:00
+m0 PASS (preserved historical stage)
+m1 PASS (preserved historical stage)
+m2 PASS (preserved historical stage)
+m3 PASS (preserved historical stage)
+smoke PASS (preserved historical stage)
+m4 PASS (preserved historical stage)
+m5 PASS (preserved historical stage)
+m6 PASS (preserved historical stage)
+m7 PASS (saved result)
+RUN_END 2026-12-04T23:44:13+08:00 exit=0
+RUN_START 2026-12-04T23:44:25+08:00
+m0 PASS (preserved historical stage)
+m1 PASS (preserved historical stage)
+m2 PASS (preserved historical stage)
+m3 PASS (preserved historical stage)
+smoke PASS (preserved historical stage)
+m4 PASS (preserved historical stage)
+m5 PASS (preserved historical stage)
+m6 PASS (preserved historical stage)
+m7 PASS (saved result)
+RUN_END 2026-12-04T23:45:10+08:00 exit=0

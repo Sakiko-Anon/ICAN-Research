@@ -1,0 +1,13 @@
+BEGIN pause 2026-12-05 13:17:05 +0800
+Reason: Master via 小此 requested immediate pause of 20261205-mocapanything-v2-setup. Stop related processes only; keep all files and logs; no delete/overwrite; no new work.
+=== before ===
+    763    01:49:24 bash /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/scripts/run_direct_smoke_proxy7890.sh
+   1307       53:10 python .setup_work/hf-retry-resume.py download facebook/dinov2-large --max-workers 1
+   1308       53:10 tee logs/hf-dinov2-proxy7890.log
+   2420       00:00 tee /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/logs/pause_stop_20261205-131705.log
+SIGTERM 1307 python .setup_work/hf-retry-resume.py download facebook/dinov2-large --max-workers 1
+SIGTERM 1308 tee logs/hf-dinov2-proxy7890.log
+SIGTERM 763 bash /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/scripts/run_direct_smoke_proxy7890.sh
+=== after ===
+   2420       00:04 tee /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/logs/pause_stop_20261205-131705.log
+END pause 2026-12-05 13:17:09 +0800

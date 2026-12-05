@@ -1,0 +1,78 @@
+{
+  "tag": "D_o10_s42",
+  "case": "D",
+  "seed": 42,
+  "overlap": 10,
+  "expected_frames": 310,
+  "fps": 30,
+  "asset_name": "Sheep",
+  "asset_dir": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain",
+  "cond_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/cond.npy",
+  "canonical_glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/Sheep.glb",
+  "joint_names": [
+    "root",
+    "Body",
+    "Shoulders",
+    "FrontLeg.L",
+    "FrontLeg.R",
+    "BackLeg.L",
+    "BackLeg.R",
+    "Hips",
+    "Back",
+    "Neck",
+    "FrontUpLeg.L",
+    "FrontUpLeg.R",
+    "BackUpLeg.L",
+    "BackUpLeg.R",
+    "Torso",
+    "Head",
+    "FrontLowLeg.L",
+    "FrontLowLeg.R",
+    "BackLowLeg.L",
+    "BackLowLeg.R",
+    "FrontFoot.L",
+    "FrontFoot.R",
+    "BackFoot.L",
+    "BackFoot.R"
+  ],
+  "feet": [
+    "FrontFoot.L",
+    "FrontFoot.R",
+    "BackFoot.L",
+    "BackFoot.R"
+  ],
+  "prompts": [
+    "An object walks forward.",
+    "An object walks forward.",
+    "An object walks forward.",
+    "An object walks forward.",
+    "An object walks forward.",
+    "An object walks forward."
+  ],
+  "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/outputs/D_o10_s42/motion_expand/motions/Sheep-D_walk_x6-rep_0-0.npy",
+  "motion_sha256": "3022a1410978f026c7d332a031f6aae53123db4bbcbb69dc6b4dc6c607e0e9a2",
+  "motion_shape": [
+    310,
+    24,
+    12
+  ],
+  "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/outputs/D_o10_s42/motion_expand/manifest.json",
+  "sample_output_dir": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/outputs/D_o10_s42/motion_expand",
+  "export_dir": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/exports/D_o10_s42",
+  "roundtrip_dir": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/roundtrip/D_o10_s42",
+  "segment_starts": [
+    0,
+    60,
+    110,
+    160,
+    210,
+    260
+  ],
+  "first_new_frames": [
+    60,
+    110,
+    160,
+    210,
+    260
+  ]
+}

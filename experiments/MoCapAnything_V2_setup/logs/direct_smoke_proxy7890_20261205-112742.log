@@ -1,0 +1,58 @@
+BEGIN proxy7890_smoke 2026-12-05 11:27:42 +0800
+PROXY_POLICY: use working 127.0.0.1:7890 for official HF only; avoid historically-dead 10808; no unofficial mirrors.
+pre_hf=200 t=1.074843
+/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/46ef7fe46f2ae284d8f1aaa24bfa5fca5ef25a34e2c7caa890a0029eb100e87f.incomplete
+=== RMBG ===
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Downloading '.gitattributes' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/85d164dd4039759357c6f4f14bb467c6b86bbedd.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/85d164dd4039759357c6f4f14bb467c6b86bbedd
+Fetching 20 files:   5%|▌         | 1/20 [00:00<00:15,  1.26it/s]Downloading 'MyConfig.py' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/d50006abdaa687edd18dd39c9fb5ac9a31023773.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/d50006abdaa687edd18dd39c9fb5ac9a31023773
+Fetching 20 files:  10%|█         | 2/20 [00:01<00:12,  1.50it/s]Downloading 'MyPipe.py' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/f98d8de2856793cb7d6ca894559366d979519e85.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/f98d8de2856793cb7d6ca894559366d979519e85
+Fetching 20 files:  15%|█▌        | 3/20 [00:01<00:10,  1.56it/s]Downloading 'README.md' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/1b0115fe8594db98e5d1168ed0d6c80fdf14b532.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/1b0115fe8594db98e5d1168ed0d6c80fdf14b532
+Fetching 20 files:  20%|██        | 4/20 [00:02<00:10,  1.51it/s]Downloading 'briarmbg.py' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/da8591aafb1fd74c194a665302452a2aa591d161.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/da8591aafb1fd74c194a665302452a2aa591d161
+Fetching 20 files:  25%|██▌       | 5/20 [00:03<00:09,  1.58it/s]Downloading 'example_inference.py' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/bb627e1952de7701331168357d9510c7c00f9fd5.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/bb627e1952de7701331168357d9510c7c00f9fd5
+Fetching 20 files:  35%|███▌      | 7/20 [00:03<00:06,  2.16it/s]Downloading 'example_input.jpg' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/4c51970914c075064c43b60c7e66b56be2c31463.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/4c51970914c075064c43b60c7e66b56be2c31463
+Fetching 20 files:  40%|████      | 8/20 [00:05<00:10,  1.16it/s]Downloading 'model.pth' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/893c16c340b1ddafc93e78457a4d94190da9b7179149f8574284c83caebf5e8c.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/893c16c340b1ddafc93e78457a4d94190da9b7179149f8574284c83caebf5e8c
+Fetching 20 files:  45%|████▌     | 9/20 [05:38<16:55, 92.28s/it]Downloading 'model.safetensors' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/46ef7fe46f2ae284d8f1aaa24bfa5fca5ef25a34e2c7caa890a0029eb100e87f.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/46ef7fe46f2ae284d8f1aaa24bfa5fca5ef25a34e2c7caa890a0029eb100e87f
+Fetching 20 files:  50%|█████     | 10/20 [18:43<47:58, 287.87s/it]Downloading 'onnx/model.onnx' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/8cafcf770b06757c4eaced21b1a88e57fd2b66de01b8045f35f01535ba742e0f.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/8cafcf770b06757c4eaced21b1a88e57fd2b66de01b8045f35f01535ba742e0f
+Fetching 20 files:  55%|█████▌    | 11/20 [29:24<58:24, 389.43s/it]Downloading 'onnx/model_fp16.onnx' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/9fdfdb41866d872e0acf4a010c35c1a8547bf0eebe0d1544406bbf1c824cb59d.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/9fdfdb41866d872e0acf4a010c35c1a8547bf0eebe0d1544406bbf1c824cb59d
+Fetching 20 files:  60%|██████    | 12/20 [37:49<56:23, 422.89s/it]Downloading 'onnx/model_quantized.onnx' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/a6648479275dfd0ede0f3a8abc20aa5c437b394681b05e5af6d268250aaf40f3.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/a6648479275dfd0ede0f3a8abc20aa5c437b394681b05e5af6d268250aaf40f3
+Fetching 20 files:  65%|██████▌   | 13/20 [41:34<42:33, 364.77s/it]Downloading 'onnx/quantize_config.json' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/d0dd447b33c4757b5e90081b61a48cb2d65d4634.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/d0dd447b33c4757b5e90081b61a48cb2d65d4634
+Fetching 20 files:  70%|███████   | 14/20 [41:35<25:43, 257.27s/it]Downloading 'preprocessor_config.json' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/ef29ef503ab28b350a34ea32785f8015af34b5c1.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/ef29ef503ab28b350a34ea32785f8015af34b5c1
+Fetching 20 files:  75%|███████▌  | 15/20 [41:36<15:05, 181.12s/it]Downloading 'pytorch_model.bin' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/59569acdb281ac9fc9f78f9d33b6f9f17f68e25086b74f9025c35bb5f2848967.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/59569acdb281ac9fc9f78f9d33b6f9f17f68e25086b74f9025c35bb5f2848967
+Fetching 20 files:  80%|████████  | 16/20 [55:49<25:25, 381.44s/it]Downloading 'requirements.txt' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/24fc6e3706df0ed5e8bf8ece6d3a14bf261679d6.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/24fc6e3706df0ed5e8bf8ece6d3a14bf261679d6
+Fetching 20 files:  85%|████████▌ | 17/20 [55:50<13:23, 267.90s/it]Downloading 'results.png' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/2b7f08fc4c09db56b516186c0629f72523a5cbe328beaedda8b36349af4b04bc.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/2b7f08fc4c09db56b516186c0629f72523a5cbe328beaedda8b36349af4b04bc
+Fetching 20 files:  90%|█████████ | 18/20 [55:57<06:19, 189.82s/it]Downloading 't4.png' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/43a9453f567d9bff7fe4481205575bbf302499379047ee6073247315452ba8fb.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/43a9453f567d9bff7fe4481205575bbf302499379047ee6073247315452ba8fb
+Fetching 20 files:  95%|█████████▌| 19/20 [56:09<02:16, 136.49s/it]Downloading 'utilities.py' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/77bf9e6f0ea22608c69a6e1c5528a3f225b48a63.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/blobs/77bf9e6f0ea22608c69a6e1c5528a3f225b48a63
+Fetching 20 files: 100%|██████████| 20/20 [56:10<00:00, 96.03s/it] Fetching 20 files: 100%|██████████| 20/20 [56:10<00:00, 168.53s/it]
+/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/snapshots/da1d078376e6691105a5530a374a010627fc60b5
+RMBG_EXIT=0
+=== DINOv2 ===
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Downloading '.gitattributes' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--facebook--dinov2-large/blobs/a6344aac8c09253b3b630fb776ae94478aa0275b.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--facebook--dinov2-large/blobs/a6344aac8c09253b3b630fb776ae94478aa0275b
+Fetching 6 files:  17%|█▋        | 1/6 [00:01<00:06,  1.26s/it]Downloading 'README.md' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--facebook--dinov2-large/blobs/3d7671e166807a113f7f8d3e1b79ebf0c32bc85d.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--facebook--dinov2-large/blobs/3d7671e166807a113f7f8d3e1b79ebf0c32bc85d
+Fetching 6 files:  33%|███▎      | 2/6 [00:01<00:03,  1.07it/s]Downloading 'config.json' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--facebook--dinov2-large/blobs/5def28dd2a0ecb2561a4649703f13c4dc595ee95.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--facebook--dinov2-large/blobs/5def28dd2a0ecb2561a4649703f13c4dc595ee95
+Fetching 6 files:  50%|█████     | 3/6 [00:02<00:02,  1.20it/s]Downloading 'model.safetensors' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--facebook--dinov2-large/blobs/399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--facebook--dinov2-large/blobs/399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23
+Fetching 6 files:  67%|██████▋   | 4/6 [49:02<38:42, 1161.16s/it]Downloading 'preprocessor_config.json' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--facebook--dinov2-large/blobs/ff5b47c2edcd1d3556d63c01a65d93b58b9efce1.incomplete'
+Download complete. Moving file to /home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--facebook--dinov2-large/blobs/ff5b47c2edcd1d3556d63c01a65d93b58b9efce1
+Fetching 6 files:  83%|████████▎ | 5/6 [49:03<12:22, 742.91s/it] Downloading 'pytorch_model.bin' to '/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--facebook--dinov2-large/blobs/8320e4778a7f8850d10f30d97e9138438e1851af1576fea789c43746140cc655.incomplete'

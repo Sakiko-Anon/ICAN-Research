@@ -1,0 +1,13 @@
+SKIP completed a_42
+SKIP completed a_43
+SKIP completed a_cf_42
+SKIP completed b_42
+SKIP completed b_43
+SKIP completed b_cf_42
+RUN d_42 group=d seed=42 frames=0,19,28,39,-1
+COMPLETED d_42
+RUN d_43 group=d seed=43 frames=0,19,28,39,-1
+COMPLETED d_43
+RUN d_cf_42 group=d_cf seed=42 frames=0,19,28,39,-1
+COMPLETED d_cf_42
+ALL_REQUESTED_MODEL_RUNS_COMPLETED

@@ -1,0 +1,126 @@
+{
+  "wrist_source_counts": {
+    "clean_arm_center_proxy": 371
+  },
+  "unreachable_frames": 82,
+  "unreachable_indices_sample": [
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    146,
+    147
+  ],
+  "bone_length_max_abs_dev": {
+    "Spine1_M": 8.136619156218217e-11,
+    "Hip_L": 7.224494613655708e-11,
+    "Hip_R": 7.030501181226612e-11,
+    "Spine2_M": 8.136613605103094e-11,
+    "Knee_L": 4.176565204794258e-10,
+    "Knee_R": 1.5299809530411324e-08,
+    "Chest_M": 8.136627482890901e-11,
+    "Ankle_L": 3.5574543311156503e-10,
+    "Ankle_R": 1.5856549573367573e-08,
+    "Scapula_R": 1.7649344485892726e-10,
+    "Scapula_L": 1.5290609056695104e-10,
+    "Neck_M": 2.2136928401472744e-10,
+    "Toes_L": 1.7972209831462749e-09,
+    "Toes_R": 2.1782902426270567e-09,
+    "Shoulder_R": 6.370719229931154e-10,
+    "Shoulder_L": 2.208066229858474e-09,
+    "Head_M": 2.246056118870854e-11,
+    "Elbow_R": 1.684682282565575e-09,
+    "Elbow_L": 1.2459205195325396e-08,
+    "Wrist_R": 1.3639804008480638e-09,
+    "Wrist_L": 1.1644708863833841e-08
+  },
+  "wrist_err_to_target": {
+    "mean": 0.010181686891589147,
+    "max": 0.051499736699803525,
+    "median": 0.0031170860026793167
+  },
+  "wrist_err_to_used": {
+    "mean": 0.0025937272027605693,
+    "max": 0.013889860558071085
+  },
+  "flip_stats": {
+    "Shoulder_L": {
+      "max_deg": 16.977838199866227,
+      "n_gt_30": 0,
+      "n_gt_60": 0,
+      "frames_gt_60": []
+    },
+    "Elbow_L": {
+      "max_deg": 22.887667626714013,
+      "n_gt_30": 0,
+      "n_gt_60": 0,
+      "frames_gt_60": []
+    },
+    "Wrist_L": {
+      "max_deg": 0.0,
+      "n_gt_30": 0,
+      "n_gt_60": 0,
+      "frames_gt_60": []
+    },
+    "Root_M": {
+      "max_deg": 0.0,
+      "n_gt_30": 0,
+      "n_gt_60": 0,
+      "frames_gt_60": []
+    }
+  },
+  "scale": {
+    "s_height_midtorso_over_torsoY0": 2.214014530470262,
+    "s_rootY_over_torsoY0": 1.96595248881168,
+    "s_skel_arm_over_bbox_long_extent": 0.496558285189238,
+    "s_midtorso_midarm_sep": 0.9180381289478506,
+    "torso_Y0_target": 0.4515536994866652,
+    "torso_Y_span_target": 0.0074834558239421645,
+    "arm_center_span_target": [
+      0.7409356166317884,
+      0.7468621040525054,
+      0.6111024476103756
+    ],
+    "skel_arm_shoulder_to_wrist": 0.400223017799623,
+    "bbox_long_extent": 0.8059940388409758,
+    "sep0_target": 0.2702061158119868,
+    "sep_skel_midtorso_midarm": 0.24805951699030257,
+    "s_skel_arm_over_arm_points_pca_span": 1.2047589699273327,
+    "s_attempt1_abandoned": 1.0613985494375917,
+    "s_attempt1_source": "mean(s_points, s_midtorso_midarm_sep)",
+    "s_attempt1_unreachable_fraction": 1.0,
+    "s_used": 0.496558285189238,
+    "s_used_source": "s_skel_arm_over_bbox_long_extent_and_t0_midarm_model",
+    "revision_note": "First M2 run with s=1.061 left all 371 frames unreachable. Scale was revised to the arm-extent / mid-arm t0 model (~0.497). Attempt-1 flags are kept under intermediate/m2/attempt1_s1p06/.",
+    "tvec": [
+      -1.384501753096235e-08,
+      0.7755237212631239,
+      0.0033388019179631852
+    ]
+  },
+  "fk_tpose_maxerr": 0.0
+}

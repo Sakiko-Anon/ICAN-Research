@@ -1,0 +1,10 @@
+**Smoke Test PASS.** One generation ran on the local NVIDIA GeForce RTX 5060 Laptop GPU under `danger-full-access`. Both `nvidia-smi` and the PyTorch CUDA check exited `0`. The precheck showed 2,960 of 8,151 MiB in use, 5% utilization, and no running processes listed.
+
+The run used feature frames **155–214 inclusive** at 30 FPS. The official CUDA output had shape `(1, 71, 12, 60)` with **zero NaN and zero Inf**. The maximum absolute error across all 600 kept values was **0.0** in normalized space, below the `1e-5` threshold. The wrist constraint used the estimated Clean-arm-center proxy.
+
+Generation took **10.40 s**. PyTorch measured peak VRAM of **433.24 MiB allocated** and **514 MiB reserved**. The Python runner and shell wrapper both exited `0`. **The full 32 inference runs were not started.**
+
+- Reports: [SMOKE_REPORT.md](reports/SMOKE_REPORT.md), [CODEX_SMOKE_NOTE.md](reports/CODEX_SMOKE_NOTE.md)
+- Logs: [GPU raw log](logs/nvidia_smi_pre_smoke.txt), [GPU precheck JSON](logs/gpu_precheck.json), [Smoke runner log](logs/smoke_runner.log), [Smoke status JSON](logs/smoke_status.json)
+- Scripts: [external_inference.py](scripts/external_inference.py), [run_smoke.sh](scripts/run_smoke.sh)
+- Artifacts: [M3 window slice](intermediate/smoke/x1_known_slice.npy), [model input](intermediate/smoke/x1_known.npy), [keep mask](intermediate/smoke/keep_mask.npy), [output features](intermediate/smoke/output_features.npy), [per-frame constraint inventory](intermediate/smoke/constraint_inventory.json), [SHA-256 ledger](intermediate/smoke/hashes.json)

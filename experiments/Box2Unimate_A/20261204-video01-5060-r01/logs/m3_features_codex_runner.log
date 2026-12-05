@@ -1,0 +1,38 @@
+RUN_START 2026-12-04 22:43:18 CST (Asia/Shanghai, UTC+8)
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] === M3 start ===
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] IK motion poses=371 joints=22 expected features=370
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] FK offsets: derived vs cond tpos_offsets max=0; derived vs raw rig offsets (non-root) max=0.405214887
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] face_joint_idxs=[15, 16] names=['Shoulder_R', 'Shoulder_L'] body_axis=False
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] cond.scale_factor=0.956049069032627 (offsets already in this units; canonicalize scale_factor=1.0)
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] FK(M2 locals, offsets) vs stored global_positions maxerr=0.000e+00
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] canonicalize scale_factor passed=1.0 returned=1.0
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] root_pose_init_xz=[0. 0. 0.] ground_height=-6.938893903907228e-17
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] |manual official steps - canonicalize_anim(scale=1)| max=0.000e+00
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] non-root offset change after canonicalize max=0.000e+00 (expect ~0 if scale=1)
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] root offset [0.         0.88773312 0.        ] was [0.         0.88773312 0.        ]
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] canon pos root t0=[0.         0.88773312 0.        ] Ymin=0.000000 joint=Toes_R
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] frame0 facing quat=[ 1. -0.  0.  0.] |w|=1.000000 (identity => face +Z)
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] features shape=(370, 22, 12) (expect (370, 22, 12))
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] features nan=0 inf=0
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] stats requested=general resolved=objaverse (STATS_FALLBACK['general']) keys_identical=True
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] normalize invert maxerr=1.110e-16
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] norm features nan=0 inf=0
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] saved motion_features.npy, motion_features_normalized.npy, canonical_motion.npz
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] official _validate_motion valid=True reason='' tol=0.0001
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] Offset control (same features and canonical poses): {'derived_vs_cond_tpos_offsets_max': 0.0, 'derived_vs_raw_non_root_offsets_max': 0.4052148865229153, 'raw_offset_fk_component_max': 1.195001197711627, 'raw_offset_fk_euclidean_max': 1.3790513774696158}
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] RIC vs GT: max=2.77556e-17 mean=1.16288e-18 worst={'joint': 'Wrist_L', 'index': 21, 'mean': 1.0420061960428254e-18, 'max': 2.7755575615628914e-17}
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] FK  vs GT: max=2.61689e-08 mean=1.38182e-09 worst={'joint': 'Wrist_L', 'index': 21, 'mean': 1.8539575438687353e-08, 'max': 2.6168890334671673e-08}
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] RIC vs FK: max=2.61689e-08 mean=1.38182e-09
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] root traj {'ric_vs_gt_max': 2.168404344971009e-19, 'fk_vs_gt_max': 2.168404344971009e-19, 'ric_vs_fk_max': 0.0}
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] bone length {'gt_vs_rest_max': 1.2615662514647852e-08, 'ric_vs_rest_max': 1.2615662514647852e-08, 'fk_vs_rest_max': 1.3877787807814457e-16, 'ric_vs_gt_max': 5.551115123125783e-17, 'fk_vs_gt_max': 1.2615662570159003e-08}
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] facing {'ric_vs_gt_max_deg': 0.0, 'fk_vs_gt_max_deg': 0.0, 'ric_vs_gt_mean_deg': 0.0, 'fk_vs_gt_mean_deg': 0.0, 'frame0_facing_w': 1.0}
+[2026-12-04 22:43:26 Beijing time (Asia/Shanghai, UTC+8)] decoded root from features {'decoded_root_facing_vs_get_root_facing_max_deg': 0.0, 'decoded_root_pos_vs_gt_max': 2.168404344971009e-19}
+[2026-12-04 22:43:27 Beijing time (Asia/Shanghai, UTC+8)] rotation recovery {'nonleaf_joint_count': 17, 'recovered_vs_rebased_nonleaf_max_deg': 2.4148365394514667e-06, 'animation_fk_vs_position_fk_component_max': 0.0, 'animation_fk_vs_gt_component_max': 2.1468009786529407e-08, 'note': 'HML inverse restores BVH joint order; leaves decode to identity.'}
+[2026-12-04 22:43:27 Beijing time (Asia/Shanghai, UTC+8)] wrote /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/M3_REPORT.md
+[2026-12-04 22:43:27 Beijing time (Asia/Shanghai, UTC+8)] === M3 done status=PASS elapsed=8.4s ===
+RUN_END 2026-12-04 22:43:28 CST (Asia/Shanghai, UTC+8) exit=0
+RUN_START 2026-12-04 22:43:48 CST (Asia/Shanghai, UTC+8)
+Normalization inverse max: 1.1102230246251565e-16
+saved raw: official_valid=True, reason='', ric_max=2.7755575615628914e-17, fk_max=2.1468009786529407e-08
+saved normalized after inversion: official_valid=True, reason='', ric_max=5.5511151231257827e-17, fk_max=2.1468009758773832e-08
+RUN_END 2026-12-04 22:43:53 CST (Asia/Shanghai, UTC+8) exit=0

@@ -1,0 +1,1862 @@
+[
+  {
+    "window_frame": 0,
+    "feature_frame": 155,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 1,
+    "feature_frame": 156,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 2,
+    "feature_frame": 157,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 3,
+    "feature_frame": 158,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 4,
+    "feature_frame": 159,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 5,
+    "feature_frame": 160,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 6,
+    "feature_frame": 161,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 7,
+    "feature_frame": 162,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 8,
+    "feature_frame": 163,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 9,
+    "feature_frame": 164,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 10,
+    "feature_frame": 165,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 11,
+    "feature_frame": 166,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 12,
+    "feature_frame": 167,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 13,
+    "feature_frame": 168,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 14,
+    "feature_frame": 169,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 15,
+    "feature_frame": 170,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 16,
+    "feature_frame": 171,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 17,
+    "feature_frame": 172,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 18,
+    "feature_frame": 173,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 19,
+    "feature_frame": 174,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 20,
+    "feature_frame": 175,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 21,
+    "feature_frame": 176,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 22,
+    "feature_frame": 177,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 23,
+    "feature_frame": 178,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 24,
+    "feature_frame": 179,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 25,
+    "feature_frame": 180,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 26,
+    "feature_frame": 181,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 27,
+    "feature_frame": 182,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 28,
+    "feature_frame": 183,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 29,
+    "feature_frame": 184,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 30,
+    "feature_frame": 185,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 31,
+    "feature_frame": 186,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 32,
+    "feature_frame": 187,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 33,
+    "feature_frame": 188,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 34,
+    "feature_frame": 189,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 35,
+    "feature_frame": 190,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 36,
+    "feature_frame": 191,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 37,
+    "feature_frame": 192,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 38,
+    "feature_frame": 193,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 39,
+    "feature_frame": 194,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 40,
+    "feature_frame": 195,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 41,
+    "feature_frame": 196,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 42,
+    "feature_frame": 197,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 43,
+    "feature_frame": 198,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 44,
+    "feature_frame": 199,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 45,
+    "feature_frame": 200,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 46,
+    "feature_frame": 201,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 47,
+    "feature_frame": 202,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 48,
+    "feature_frame": 203,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 49,
+    "feature_frame": 204,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 50,
+    "feature_frame": 205,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 51,
+    "feature_frame": 206,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 52,
+    "feature_frame": 207,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 53,
+    "feature_frame": 208,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 54,
+    "feature_frame": 209,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 55,
+    "feature_frame": 210,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 56,
+    "feature_frame": 211,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 57,
+    "feature_frame": 212,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 58,
+    "feature_frame": 213,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  },
+  {
+    "window_frame": 59,
+    "feature_frame": 214,
+    "kept": [
+      {
+        "joint": "Root_M",
+        "joint_index": 0,
+        "channels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "basis": "torso height and 6D facing estimate"
+      },
+      {
+        "joint": "Wrist_L",
+        "joint_index": 21,
+        "channels": [
+          0,
+          1,
+          2
+        ],
+        "basis": "position from estimated Clean-arm-center proxy"
+      }
+    ],
+    "kept_channels": 10
+  }
+]

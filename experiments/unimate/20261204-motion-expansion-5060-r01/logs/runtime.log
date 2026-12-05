@@ -1,0 +1,30 @@
+DATE_UTC=2026-12-04T08:39:57Z
+WSL_OS
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+PYTHON
+Python 3.10.22
+/home/felix/miniconda3/envs/unimate/bin/python
+torch 2.8.0+cu128 cuda True
+numpy 2.2.6
+ffmpeg /home/felix/miniconda3/envs/unimate/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
+BLENDER
+Blender 4.0.2
+	build date: 2023-12-05
+	build time: 08:48:50
+GPU
+NVIDIA GeForce RTX 5060 Laptop GPU, 616.56, 8151 MiB, 3644 MiB, 10 %
+CHECKPOINT
+f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6  /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt
+GO2
+46f56a7c5c73119327bc53d16b987307a22a839ad5e96f6a405e5ad0d5b9b4e4  assets/examples/unitree_go2/cond.npy
+c2247dd7ab047fc052fbef83cf3fb12a681112ce008bb3a7e18ed1582cd5f49d  assets/examples/unitree_go2/unitree_go2.glb
+SHEEP
+90602f9dc7cfe7e025c5bfd9070f468d31ca926bcf14f9afa4704877ed06d759  /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/cond.npy
+86fb8219363f918f09e50ea387189f4a80d5a382b04a86e41b67f1907b89ec2c  /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/Sheep.glb

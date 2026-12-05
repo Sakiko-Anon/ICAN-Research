@@ -1,0 +1,64 @@
+{
+  "format": "unimate-samples/1",
+  "motions_dir": "motions",
+  "runs": [
+    {
+      "exp_dir": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3",
+      "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+      "cfg_scale": 3.0,
+      "seed": 42,
+      "mode": "text"
+    }
+  ],
+  "assets": {
+    "Cow": {
+      "source": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Cow/canonical",
+      "dataset": null,
+      "cond_path": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Cow/canonical/cond.npy",
+      "cond_key": "Cow",
+      "canonical_glb": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Cow/canonical/Cow.glb",
+      "stats_dataset": "general",
+      "joint_names": [
+        "root",
+        "Body",
+        "FrontFoot.L",
+        "FrontFoot.R",
+        "BackFoot.L",
+        "BackFoot.R",
+        "Back",
+        "Shoulders",
+        "FrontLeg.L",
+        "FrontLeg.R",
+        "BackLeg.L",
+        "BackLeg.R",
+        "Hips",
+        "Tail1",
+        "Neck",
+        "FrontUpLeg.L",
+        "FrontUpLeg.R",
+        "BackUpLeg.L",
+        "BackUpLeg.R",
+        "Torso",
+        "Tail2",
+        "Head",
+        "FrontLowLeg.L",
+        "FrontLowLeg.R",
+        "BackLowLeg.L",
+        "BackLowLeg.R",
+        "Tail3",
+        "Tail4"
+      ],
+      "frame_digest": "4d35ec7fc86c058783de52cd3a2beb4f10dd370c"
+    }
+  },
+  "samples": {
+    "Cow-walk_forward-rep_0-0.npy": {
+      "asset": "Cow",
+      "case_id": "Cow-walk_forward",
+      "prompt": "A cow walks forward.",
+      "kind": "sample",
+      "run": 0,
+      "frame_digest": "4d35ec7fc86c058783de52cd3a2beb4f10dd370c"
+    }
+  }
+}

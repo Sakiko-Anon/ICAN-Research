@@ -1,0 +1,13 @@
+RUN a_42 group=a seed=42 frames=0,-1
+COMPLETED a_42
+RUN a_43 group=a seed=43 frames=0,-1
+COMPLETED a_43
+RUN a_cf_42 group=a_cf seed=42 frames=0,-1
+COMPLETED a_cf_42
+RUN b_42 group=b seed=42 frames=0,28,-1
+COMPLETED b_42
+RUN b_43 group=b seed=43 frames=0,28,-1
+COMPLETED b_43
+RUN b_cf_42 group=b_cf seed=42 frames=0,28,-1
+COMPLETED b_cf_42
+ALL_REQUESTED_MODEL_RUNS_COMPLETED

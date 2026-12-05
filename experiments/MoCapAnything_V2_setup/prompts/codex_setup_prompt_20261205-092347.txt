@@ -1,0 +1,45 @@
+你是本机 Linux 原生 Codex。任务 ID：20261205-mocapanything-v2-setup。只做 MoCapAnything V2 搭建 + 官方 demo 冒烟，不训练，不启动下一阶段实验。
+
+## 硬约束
+1. 工作目录：/mnt/d/Projects/SSH/ican/MoCapAnything_V2 （Windows：D:\Projects\SSH\ican\MoCapAnything_V2\）。该目录当前应为空或仅有占位；用官方仓库填充：git clone https://github.com/phongdaot/MocapAnything.git . （不要用同名 fork）。
+2. 写入范围仅限：本目录内部，以及新建的独立 conda 环境。禁止写入/修改/删除：/mnt/d/Projects/SSH/ican/dancingbox、unimate、experiments/Box2Unimate_A、Application*、provided_models，以及 ican 根下任何其他已有目录。不要把本项目做成 ican 根的 submodule。
+3. 新建 conda 环境 mocapanything_v2（Python>=3.10）。禁止改 unimate / s1bbox / s2motion 等已有环境。
+4. 本机 GPU：WSL nvidia-smi 可见 RTX 5060 Laptop 8GB。驱动约 616.56。先查 nvidia-smi；若有其他计算进程占用 GPU，停止并报告，不要杀进程。推理串行。
+5. 授权下载仅限：本 git 仓库；kehong/MoCapAnythingV2-weights；kehong/MoCapAnythingV2-data-sample；首次推理自动拉的 briaai/RMBG-1.4 与 facebook/dinov2-large。不要下载 kehong/MoCapAnythingV2-data（~25GB）。不要装 TripoSG / SAM2。不要为 Gradio 验收。
+6. 使用 HF_HOME=/home/felix/hf-cache。下载完成前不要设 HF_HUB_OFFLINE=1。若 HF 需要登录或拒绝下载，停止并报告。
+7. PyTorch 必须是 CUDA 构建。优先：按官方，先试匹配驱动的轮子。本机 UniMate 参考（不要复用其环境）是 torch 2.8.0+cu128。也可 torch==2.9.0 或 pytorch.org cu126/cu128。安装后在本环境内验证 torch.cuda.is_available() 与 device name。
+8. Blender：已有 /home/felix/blender-4.0.2-linux-x64/blender，设 BLENDER_BIN 指向它。禁止改 UniMate 的 blender402.tar.gz 或资产。禁止新下便携 Blender，除非现有二进制确实不可用并写明原因。无 Blender 渲染失败单独记录，不算整体搭建失败；仍应有 pose npy、BVH、骨架视频。
+9. 冒烟优先：python inference/video2pose2rot.py --config demo/configs/demo_zoo.yaml（官方 Quick Start）。若 5 条对 8GB 过重/OOM，可改为该配置中的单条官方样例（复制一份 smoke 配置到本仓库内，写明改了什么与为什么），仍用官方数据与官方入口。不要用自制视频。OOM 则记录命令、报错、峰值显存后停止；禁止把 CPU 跑通写成 GPU 搭建成功。
+10. 禁止参数：--dangerously-bypass-approvals-and-sandbox / --yolo / --auto（你已被以 danger-full-access 调度，不要再加那些）。
+11. 报告必须写明：本仓库是 clean reimplementation，不是论文原始研究代码；Zoo-Unseen 等指标可能与论文不同（RUN.md：约 19.6° vs 论文 6.54°）。本任务未下完整训练集、未训练、未用 5090。
+
+## 步骤（按序）
+A. 记录 precheck：磁盘、nvidia-smi、目标目录状态、HEAD 前后。
+B. 若目录空：git clone 官方进当前目录。记录 HEAD SHA 与 remote。
+C. 读 RUN.md / requirements.txt / demo/configs/demo_zoo.yaml。
+D. conda create -n mocapanything_v2 python=3.10 -y；激活后安装 PyTorch CUDA + requirements（优先 requirements.txt，否则 Quick Start 列表）。
+E. 验证：python -c "import torch; ..." 确认 RTX 5060。
+F. hf download kehong/MoCapAnythingV2-weights --local-dir ./checkpoints
+   hf download kehong/MoCapAnythingV2-data-sample --repo-type dataset --local-dir ./demo/data
+   记录实际权重文件名（主文件 video2pos2rot_epoch60.pt，pos 不是 pose）与 sha256。
+G. export PYTHONPATH=$PWD；export BLENDER_BIN=/home/felix/blender-4.0.2-linux-x64/blender；export HF_HOME=/home/felix/hf-cache；再查 GPU 空闲后跑官方冒烟。失败/OOM 完整归档到 logs/。
+H. 在本仓库内写交付物（中文优先）：
+   - SETUP_REPORT.md
+   - commands.md
+   - env_lock.txt（conda env export 或 pip freeze，含 Python/PyTorch/CUDA）
+   - SHA256SUMS.txt（权重、关键配置、报告、可哈希的非超大推理产物）
+   - FAILURES.md（无失败也写“无”）
+   - ON_MACHINE_PATHS.md
+   - logs/ 下保留关键原始日志（含 CODEX 之外的命令输出）
+I. 把上述报告/哈希/命令/关键日志副本同步到：
+   /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/delivery/
+   （该目录已存在 logs/scripts；可写 delivery 子目录）。不要拷超大权重/视频，只列路径+哈希。
+
+## 验收自检（不要自称验收通过，只做事实核对）
+- HEAD SHA 可复核，remote 是 phongdaot/MocapAnything
+- 独立 env GPU 可见
+- 至少一次官方 video2pose2rot 产物（pose/rot/BVH 等）或清晰失败归档
+- dancingbox/unimate/Box2Unimate_A 未被改动（用 ls/mtime 或 git status 旁证）
+- 区分已核实事实 / 假设 / 未测或失败项；时间用北京时间 Asia/Shanghai
+
+完成后用中文简短汇报：路径、HEAD、env、下载了什么、刻意没下什么、冒烟命令与结果、是否动过禁区、交付物路径、建议小此的下一步。

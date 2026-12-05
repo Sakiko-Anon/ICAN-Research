@@ -1,0 +1,3271 @@
+{
+  "schema_version": 2,
+  "run_id": "20261205-demo-5060-r02",
+  "project": "mocapanything_v2_setup",
+  "title": "Zoo 批量 CUDA 推理与 Windows 渲染验证",
+  "date": "2026-12-05",
+  "status": "运行受阻",
+  "summary": "官方 Zoo 全部 5 条样例完成 CUDA 推理、NPY/BVH 导出与双视角骨架视频；Windows Blender 因路径反斜杠 KeyError 未生成网格视频。",
+  "execution": {
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU (8151 MiB)",
+    "environment": "WSL2 Ubuntu 22.04; Python 3.10.22; PyTorch 2.9.0+cu128; Windows Blender 4.5.10 (经 WSL 互操作调用); RTX 5060 Laptop GPU; seed 42",
+    "code_revision": "c99fb22c2f6001958c73c197065322b98ca0b93b",
+    "weights": [
+      {
+        "name": "video2pos2rot_epoch60.pt",
+        "path": "MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt",
+        "sha256": "f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "path": "MoCapAnything_V2/demo/data/inputs/nbg_zoo/Dog-2#DOG-SwimIdle_y30.mp4",
+      "desc": "官方 Zoo Dog-2 视频（61 帧）",
+      "sha256": "98490972e911ba923460d29c45d55c77ee451737680a28951cf5657271d10e87"
+    },
+    {
+      "path": "MoCapAnything_V2/demo/data/inputs/nbg_zoo/Eagle#Eagle-Landing_y15.mp4",
+      "desc": "官方 Zoo Eagle 视频（91 帧）",
+      "sha256": "0eb5e71ea59dbf3e282fc1183e7a59cdd2564a2cfab695d48f6c31e81ac1d72d"
+    },
+    {
+      "path": "MoCapAnything_V2/demo/data/inputs/nbg_zoo/Hamster#Hamster-RollAttack_y60.mp4",
+      "desc": "官方 Zoo Hamster 视频（109 帧）",
+      "sha256": "b930874602f03d7d44f8aefa6aa107769b9e74d8bc851deaa67bb703e509d776"
+    },
+    {
+      "path": "MoCapAnything_V2/demo/data/inputs/nbg_zoo/Horse#HorseALL-FeetUp_y30.mp4",
+      "desc": "官方 Zoo Horse 视频（139 帧）",
+      "sha256": "159c3223724281fdfc13753928b99956806b1a75763f56198129180b1377f3d3"
+    },
+    {
+      "path": "MoCapAnything_V2/demo/data/inputs/nbg_zoo/Jaguar#Jaguar-Run_y60.mp4",
+      "desc": "官方 Zoo Jaguar 视频（34 帧）",
+      "sha256": "5e3036291d4a57c2134af65acbdad75137112223f49e18aef6537e10a1f0a02a"
+    }
+  ],
+  "primary_preview": "outputs/preview_keyframes.jpg",
+  "feishu_drive": {
+    "folder_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/Q9fsfh7RRlm0L1dO5kOcMLG9n6c",
+    "primary_preview_url": "https://gcntfe9jqoe9.feishu.cn/file/VWElbFKR5oRmKWxvRAccMZ0gndB",
+    "files": [
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part01.zip",
+        "token": "NxbCbQ6p5olc1Bx5ayMceVRonth",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/NxbCbQ6p5olc1Bx5ayMceVRonth",
+        "local_path": null,
+        "size_bytes": 6003374,
+        "sha256": "b597760e5db2442d1b7aef5de66989f32b4995d0622a5c7b42065eab4ed58e37"
+      },
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part02.zip",
+        "token": "HaXbbcVVMotXDSx5cCwcfItQnne",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/HaXbbcVVMotXDSx5cCwcfItQnne",
+        "local_path": null,
+        "size_bytes": 6765762,
+        "sha256": "9fe6cccb7293f8749dcde593a0d52bf55e38a36d846405aec8d8cb6a8383f8b7"
+      },
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part03.zip",
+        "token": "Twa5bzfAJovweJxP2HDc4IwsnQc",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Twa5bzfAJovweJxP2HDc4IwsnQc",
+        "local_path": null,
+        "size_bytes": 5488679,
+        "sha256": "8a9c51f72b444004b5ae0620093ba2a3ab0cc8f14dbde488c8507e3c1ef281ee"
+      },
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part04.zip",
+        "token": "GudGb2sW2o0h0mxF46ccW1YqnVd",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/GudGb2sW2o0h0mxF46ccW1YqnVd",
+        "local_path": null,
+        "size_bytes": 6724240,
+        "sha256": "a39d01801ed592d49d75972fb9d6a54fda77bad80a28936b1d7c97bfd1996503"
+      },
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part05.zip",
+        "token": "ZGambiEQCo3x5PxD78XcYSuBnZd",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/ZGambiEQCo3x5PxD78XcYSuBnZd",
+        "local_path": null,
+        "size_bytes": 5907529,
+        "sha256": "197855b9e63b521b0f6603651dd3c6c786532361444d7b3a17ab8c079734d87a"
+      },
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part06.zip",
+        "token": "F8IEbyFNZoG8MbxDH9rcggo1nIx",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/F8IEbyFNZoG8MbxDH9rcggo1nIx",
+        "local_path": null,
+        "size_bytes": 7151435,
+        "sha256": "5929d2af5ae41d5c78811d40ee1b5237a1618d2c7de08099c31141beba54b667"
+      },
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part07.zip",
+        "token": "PuRDbtEmvo2DG2xTWLAcih7inCc",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/PuRDbtEmvo2DG2xTWLAcih7inCc",
+        "local_path": null,
+        "size_bytes": 5436483,
+        "sha256": "59096393ea40088cdda546f49298b21eb50f673692103b5fa7f4f3abb9f11e2e"
+      },
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part08.zip",
+        "token": "QEJrbVRoho08BHxtx4WcUsuhnGo",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/QEJrbVRoho08BHxtx4WcUsuhnGo",
+        "local_path": null,
+        "size_bytes": 5444881,
+        "sha256": "2788ff0d2a9a9b14f748dc1d99b9a96380190d9a5122f05104e06e1f36081750"
+      },
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part09.zip",
+        "token": "U9U8b5DGioJlhtxJNHLcy520npc",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/U9U8b5DGioJlhtxJNHLcy520npc",
+        "local_path": null,
+        "size_bytes": 5458898,
+        "sha256": "6b5838a7ebd88905b9a94f10d29e7c97a29848e4124a564941e1ed808f105a9f"
+      },
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part10.zip",
+        "token": "KNHqbxszpoUWdrxjFL2cR0NjnRb",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/KNHqbxszpoUWdrxjFL2cR0NjnRb",
+        "local_path": null,
+        "size_bytes": 5454005,
+        "sha256": "f3fe9a9f140b6d5195b815f60e9f53686dfd50009d841cd5ec7f003e36e5bb5e"
+      },
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part11.zip",
+        "token": "TgLlbjsYJo6iSlxOs5ccrjDbnDh",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/TgLlbjsYJo6iSlxOs5ccrjDbnDh",
+        "local_path": null,
+        "size_bytes": 5433910,
+        "sha256": "714219ca9cfadb32ac7311d51492102a498ec1d7693c176f47457aec0468c8b2"
+      },
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part12.zip",
+        "token": "BCbVbq1SEobildx1BJnc7JmenTc",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/BCbVbq1SEobildx1BJnc7JmenTc",
+        "local_path": null,
+        "size_bytes": 5436952,
+        "sha256": "71d5861aba535c46cfce6113ba6d9de7a8ac49693447aef9c99b65a49efe022a"
+      },
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part13.zip",
+        "token": "LTVgbhWDto6l4FxN0DocMvfMnVp",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/LTVgbhWDto6l4FxN0DocMvfMnVp",
+        "local_path": null,
+        "size_bytes": 7538154,
+        "sha256": "ec1f6e21549ebbc4edadfd2bd4f01e69990ce19414f86e5169b7df6ffb4f9dee"
+      },
+      {
+        "name": "20261205-demo-5060-r02_outputs_all_part14.zip",
+        "token": "BIAdb4TULoJMCqxmVXYci7abnFx",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/BIAdb4TULoJMCqxmVXYci7abnFx",
+        "local_path": null,
+        "size_bytes": 3010572,
+        "sha256": "df2f1f73065fcf1a80f06a45d903981755c86a973a3fd766fb396bd75f3e7726"
+      },
+      {
+        "name": "Dog-2#DOG-SwimIdle_y30_final.mp4",
+        "token": "VWElbFKR5oRmKWxvRAccMZ0gndB",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/VWElbFKR5oRmKWxvRAccMZ0gndB",
+        "local_path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30_final.mp4",
+        "size_bytes": 262452,
+        "sha256": "aa68df763e2a1977008ac8bb000af22b1ab9a62e9c9a1cbc14df38d5a7510f95"
+      },
+      {
+        "name": "Eagle#Eagle-Landing_y15_final.mp4",
+        "token": "LhhYbH4ccoKO5AxWlVxcGRYKncc",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/LhhYbH4ccoKO5AxWlVxcGRYKncc",
+        "local_path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15_final.mp4",
+        "size_bytes": 266805,
+        "sha256": "c8e9993eb8115c8cbecd87b88e9ee386f17c36efb7b6fdfc3e8025901543aeb8"
+      },
+      {
+        "name": "Hamster#Hamster-RollAttack_y60_final.mp4",
+        "token": "Pf3Lbd1URocgXQxF3RYcaUtVnhc",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Pf3Lbd1URocgXQxF3RYcaUtVnhc",
+        "local_path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60_final.mp4",
+        "size_bytes": 443417,
+        "sha256": "ef28ffd84aea8840983cacf994a77e883b374627a24ce20e7de38e6bdf09454d"
+      },
+      {
+        "name": "Horse#HorseALL-FeetUp_y30_final.mp4",
+        "token": "RBZWbAh3eoQgaCxc4zVcDVAHnOb",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/RBZWbAh3eoQgaCxc4zVcDVAHnOb",
+        "local_path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30_final.mp4",
+        "size_bytes": 463249,
+        "sha256": "6a7020902a6f2639a217be777caf7c0a6fdf39080df69e94310ee01cb98260d9"
+      },
+      {
+        "name": "Jaguar#Jaguar-Run_y60_final.mp4",
+        "token": "Ilwtb9ttYo3z58x5dItc1shZnwd",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Ilwtb9ttYo3z58x5dItc1shZnwd",
+        "local_path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60_final.mp4",
+        "size_bytes": 133209,
+        "sha256": "3452215c883271ad6ba9bf0780ec748a0750f8db4a755d923e7018a2abab3946"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "COMMANDS.md",
+      "size_bytes": 373,
+      "storage": "github",
+      "sha256": "a6b9e1b23a4ce8e40bcf55068987ba4cde661b3254245f59be349f7f7ce942c8"
+    },
+    {
+      "path": "config/README.md",
+      "size_bytes": 158,
+      "storage": "github",
+      "sha256": "5eb048790b7de3d619af0e90cdecd862e19d0ead7dc2db527c9abf93ec1609b9"
+    },
+    {
+      "path": "inputs/README.md",
+      "size_bytes": 1018,
+      "storage": "github",
+      "sha256": "5c14dd24f1ebe4d45382aaf2c3e3eb5c7ffb61eae3d89408e08d37a891474dfc"
+    },
+    {
+      "path": "intermediate/matplotlib/fontlist-v330.json",
+      "size_bytes": 34199,
+      "storage": "local_or_drive",
+      "sha256": "d7a48f9e228b17ba9737c9c348d45ed96f043a420195c2f99f046da55d539bbc"
+    },
+    {
+      "path": "logs/zoo-gpu.csv",
+      "size_bytes": 8561,
+      "storage": "github",
+      "sha256": "9be697d2ec6337dac7abde6a0a6f1525513e3092b2675335f396bb6e1808a596"
+    },
+    {
+      "path": "logs/zoo.log",
+      "size_bytes": 75320,
+      "storage": "github",
+      "sha256": "48b71ae3add7e42560a8a7e6e9c0e84694c985080bfee723d4bca9ef25f6a345"
+    },
+    {
+      "path": "outputs/preview_keyframes.jpg",
+      "size_bytes": 225094,
+      "storage": "github",
+      "sha256": "7aaa3fdef007fc8efa67cf54d4a19d8289b52305f6db34b51ebee7af259dc89d"
+    },
+    {
+      "path": "outputs/zoo/config.yaml",
+      "size_bytes": 2161,
+      "storage": "github",
+      "sha256": "87674d30635753fc24755e2dbbaeb38f61692a441a1cc69cc21969ac267fa9e7"
+    },
+    {
+      "path": "outputs/zoo/exit-code",
+      "size_bytes": 2,
+      "storage": "github",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/blender.log",
+      "size_bytes": 3633,
+      "storage": "github",
+      "sha256": "b27f7fc2520cdd8e8374a374714f9373c66a9989cdf3f60e0487bd1e5a99e939"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/camera_trajectory.npy",
+      "size_bytes": 1592,
+      "storage": "local_or_drive",
+      "sha256": "12cc49da5a936135bf409b4f1804700f922de9295c25c3653e07096817f5bfcf"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0000.obj",
+      "size_bytes": 477188,
+      "storage": "local_or_drive",
+      "sha256": "46c6fca2160cfbac686d7392394b70e3f5eef9604b782911afad387c1debdafc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0001.obj",
+      "size_bytes": 477041,
+      "storage": "local_or_drive",
+      "sha256": "66abd338f597b0eb57309da0cc3096df24374d5107ca0c254d2a96cf29da343a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0002.obj",
+      "size_bytes": 476924,
+      "storage": "local_or_drive",
+      "sha256": "03b2f93ae90976c32235b4ad1d9b003fab17545867d4d49931e370d15c2534ab"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0003.obj",
+      "size_bytes": 477063,
+      "storage": "local_or_drive",
+      "sha256": "24fbf4b5851b36530ee4f90cf1ae54897693c85fd00d96263f18df2b391be220"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0004.obj",
+      "size_bytes": 477117,
+      "storage": "local_or_drive",
+      "sha256": "ca57febd9279105f406eaaa5ae9cbb0347e396f72c40d49c7929da23641de53d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0005.obj",
+      "size_bytes": 477352,
+      "storage": "local_or_drive",
+      "sha256": "da4bb63b92ed4599643fa68d0b74f7f0aae27a9fbbf59a68b8746e50b789b3cf"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0006.obj",
+      "size_bytes": 477297,
+      "storage": "local_or_drive",
+      "sha256": "eba767b377cdeb0ab764052adb4049d090742d488a5c4f9751125f6c8856ffae"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0007.obj",
+      "size_bytes": 477415,
+      "storage": "local_or_drive",
+      "sha256": "5e45b6db6ccf3c2abafa68266c6e8554b44e2c606a56e285abad9640f9d0aab2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0008.obj",
+      "size_bytes": 477392,
+      "storage": "local_or_drive",
+      "sha256": "ded3998f7b0efbe605c7a1454479541b4bd82012263be74f230401a903c34b28"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0009.obj",
+      "size_bytes": 477496,
+      "storage": "local_or_drive",
+      "sha256": "ed068e213c84161ef850e0667def19642231fc4d7f14e2adfee3622ed3371312"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0010.obj",
+      "size_bytes": 477307,
+      "storage": "local_or_drive",
+      "sha256": "94a23a69f4e98f78386d2539223216e0b086c12620cb2784a66b58e0fa1499ae"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0011.obj",
+      "size_bytes": 477201,
+      "storage": "local_or_drive",
+      "sha256": "cf55c76a1f676b3a2568b00eee47ad256aac4e3a6998e1f08a604b761807e5e1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0012.obj",
+      "size_bytes": 476987,
+      "storage": "local_or_drive",
+      "sha256": "778a383252fab8c7f9cf5bf6df05fb5a697f22dac5c00861be5ca5dd4ca40fab"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0013.obj",
+      "size_bytes": 476939,
+      "storage": "local_or_drive",
+      "sha256": "10d7093f3f02a0e120d91016f176a813f63a6c4b5f6e83277b34fbe793e6867c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0014.obj",
+      "size_bytes": 476980,
+      "storage": "local_or_drive",
+      "sha256": "04f075dad1aeb440318e7ef93328fccf78b5f66c0f40859c71bb284203ca0572"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0015.obj",
+      "size_bytes": 476995,
+      "storage": "local_or_drive",
+      "sha256": "2ac1b9265e5775829a7841e6674a5f1eb15218938e1d8df78672e942bc5cc8b6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0016.obj",
+      "size_bytes": 477035,
+      "storage": "local_or_drive",
+      "sha256": "eadf23c8c5717b33662c2ce10df4c1c1bd232021828646459e09097e1a0adefd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0017.obj",
+      "size_bytes": 477013,
+      "storage": "local_or_drive",
+      "sha256": "cc05b49295841f8b5d289d777f043f30e2ae7496c8a251a321761e7e0ef092dc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0018.obj",
+      "size_bytes": 477226,
+      "storage": "local_or_drive",
+      "sha256": "eee0e2f40608051fd4207cc78834260a865653483fc7ea1b10a288ae01d0758a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0019.obj",
+      "size_bytes": 477091,
+      "storage": "local_or_drive",
+      "sha256": "1ca68d7ec55b854cf1d98cd569d751e40f3ae0bfaa503286053bb89aef55ac3f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0020.obj",
+      "size_bytes": 477063,
+      "storage": "local_or_drive",
+      "sha256": "baa12d1f26a05854aa70fc980ecbe46dbdc4f35b5b14348a234d1abcc6e79b9b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0021.obj",
+      "size_bytes": 477241,
+      "storage": "local_or_drive",
+      "sha256": "12595e903e238f4bb3131ac4d84b0ea0378ad9d560ee4fcec7fbeab2a77f9678"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0022.obj",
+      "size_bytes": 477266,
+      "storage": "local_or_drive",
+      "sha256": "7434654bc5780a409298dc709745cfcf7cbfb0f2e96b22cea8502d4a04c2deb8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0023.obj",
+      "size_bytes": 477038,
+      "storage": "local_or_drive",
+      "sha256": "27eeaf402d4d240f04596c032df555d2eec554c7af19164f371e6480bb9dd093"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0024.obj",
+      "size_bytes": 477115,
+      "storage": "local_or_drive",
+      "sha256": "f90a00ab25c34ecbbcff255546aec8e1503b73bbaa4ec98a166c75d652600ef8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0025.obj",
+      "size_bytes": 477165,
+      "storage": "local_or_drive",
+      "sha256": "8424bc38cdeae2bcaa1e9405c780f10a8297457c958611cf48b20c1d5988d8d4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0026.obj",
+      "size_bytes": 477120,
+      "storage": "local_or_drive",
+      "sha256": "9501ca0738049b92a5edf8f1fe60bd9b6b9078dbf766799da0c374fcb4a5e093"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0027.obj",
+      "size_bytes": 477057,
+      "storage": "local_or_drive",
+      "sha256": "0991026d2cdfd9a348884eec4d041e9fda9ec24ad82fb95adc37fe7f4426c178"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0028.obj",
+      "size_bytes": 476985,
+      "storage": "local_or_drive",
+      "sha256": "07fc382871758281b8d6674a4d409f3bff395e4d0ab490e2869cb131aaa3b2a4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0029.obj",
+      "size_bytes": 476934,
+      "storage": "local_or_drive",
+      "sha256": "05fa6910f33ed7d647aa05eecc38b3cb4cb400bc2810339fff51876d1fdecee7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0030.obj",
+      "size_bytes": 477031,
+      "storage": "local_or_drive",
+      "sha256": "90156a5410969203655ac9da5cffadcda503d41012b5388fa41a2070f4852025"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0031.obj",
+      "size_bytes": 477089,
+      "storage": "local_or_drive",
+      "sha256": "cac8d09d32c9a656b477d4f218da219fa3404d0a1e92c3e6a90b7717d5fd653d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0032.obj",
+      "size_bytes": 476973,
+      "storage": "local_or_drive",
+      "sha256": "a7ea086eff19332559899ae0eacff7999b5145f3f6fe1a490f0d10a1a90b9b8d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0033.obj",
+      "size_bytes": 476883,
+      "storage": "local_or_drive",
+      "sha256": "85d6640ba70388f368a7ee7a8f80c16a04acbc40b91a966fa7a2c2d33efb3f9d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0034.obj",
+      "size_bytes": 477101,
+      "storage": "local_or_drive",
+      "sha256": "e7a3bb660725b5deb9d813869bd2a904ad345439589977fd9ff50f54a11e966d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0035.obj",
+      "size_bytes": 477297,
+      "storage": "local_or_drive",
+      "sha256": "cd84c13b589ea8ff0652c86eba9466ab98e6b8da1c59456f2934f5e7d0b0634f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0036.obj",
+      "size_bytes": 477395,
+      "storage": "local_or_drive",
+      "sha256": "9ba40df32df20d140345f56b8ef1baa82c3eb229a1c0a9a0aa402f50f3459936"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0037.obj",
+      "size_bytes": 477399,
+      "storage": "local_or_drive",
+      "sha256": "c1a74c710abd3aafd334a155f1edd45ef96d12c5cc1048e74b8440c79f84f070"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0038.obj",
+      "size_bytes": 477417,
+      "storage": "local_or_drive",
+      "sha256": "12b4868ae086031e6778072ec9dbdf1c0a9e2da75169660dbc4858329341a495"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0039.obj",
+      "size_bytes": 477383,
+      "storage": "local_or_drive",
+      "sha256": "c48160b83263434be72816085756841657c2cbb8dc6a4f7a165f141698a610a7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0040.obj",
+      "size_bytes": 477255,
+      "storage": "local_or_drive",
+      "sha256": "851033f23c506ddbb6f4d1478768e45bf1f9c262ada810920f4f18d7abc6df31"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0041.obj",
+      "size_bytes": 477072,
+      "storage": "local_or_drive",
+      "sha256": "fd899fef65084f3a863060e28f5136902d94406d527035564ef2dbca9d76095b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0042.obj",
+      "size_bytes": 476982,
+      "storage": "local_or_drive",
+      "sha256": "99f3700fa5ff697e03ebfb190636a64f8fe98d792be6e93e0a65f0bcb783a9d8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0043.obj",
+      "size_bytes": 476998,
+      "storage": "local_or_drive",
+      "sha256": "90176c987e4389d78892f2aabd8f35a22a57efb411dfa769ea03d4cd26d43715"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0044.obj",
+      "size_bytes": 477159,
+      "storage": "local_or_drive",
+      "sha256": "94e79954151639d568053937d2acdc8065c5ffcbbb20241e565c5551ec1c98d4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0045.obj",
+      "size_bytes": 477033,
+      "storage": "local_or_drive",
+      "sha256": "7330536c762101bfc34736868abc3bfd41e0809cf3ecd6f0d4fcf91f4ac74543"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0046.obj",
+      "size_bytes": 476833,
+      "storage": "local_or_drive",
+      "sha256": "d68822dbce719e06771fcf2e838dd9825f441a417f0d33dbad6e8708a8ca14f2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0047.obj",
+      "size_bytes": 476926,
+      "storage": "local_or_drive",
+      "sha256": "e001a9d4b012220bac411cd9985bbb5c7a3ccd39d6b09601dab3883c710e2182"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0048.obj",
+      "size_bytes": 476982,
+      "storage": "local_or_drive",
+      "sha256": "33171e38376a52e4d8a9b902e94386511a908dd94d19ea8bf5dd9bb1dfc25e27"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0049.obj",
+      "size_bytes": 476944,
+      "storage": "local_or_drive",
+      "sha256": "f243551fa228260ccc1f70737f432a8581e7a872887677d32a1ee09a2acbd7ef"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0050.obj",
+      "size_bytes": 477185,
+      "storage": "local_or_drive",
+      "sha256": "6d5ef47a0945f8884a81b57aa48b97ad75e95e52d768171246d81555e43109c0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0051.obj",
+      "size_bytes": 477089,
+      "storage": "local_or_drive",
+      "sha256": "45d1f42a9d8a00a94c992606e5414b8dc9c688edaa078e06ea9ba54d05848484"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0052.obj",
+      "size_bytes": 477048,
+      "storage": "local_or_drive",
+      "sha256": "e9c2146724cd372b883ac01f7af15f98cc2454e1fcb5c3e1ec440e0a5788ba7f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0053.obj",
+      "size_bytes": 477052,
+      "storage": "local_or_drive",
+      "sha256": "dbaf491865b3c86c4a0d1b1a33dc670b9ab561c485bd2006c3b8047e6a59926d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0054.obj",
+      "size_bytes": 477355,
+      "storage": "local_or_drive",
+      "sha256": "7a55c7d4693845d08ce750cd41f75a499cc3f902d23e035c009394e3dba2ece1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0055.obj",
+      "size_bytes": 477555,
+      "storage": "local_or_drive",
+      "sha256": "cdb414d63ca73bf6e7b953fd2131e4e48c5eab7e7d3bd90d2fc91b6a946c7e18"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0056.obj",
+      "size_bytes": 477532,
+      "storage": "local_or_drive",
+      "sha256": "ee393b30e9424b083f469ab2a65bb5d5a1b821ab301d88ff8094f80a56cb1873"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0057.obj",
+      "size_bytes": 477627,
+      "storage": "local_or_drive",
+      "sha256": "8af4e721ff79512e9fa2e184d352dfabd834bf054a2f068dff9e50fc724bcac5"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0058.obj",
+      "size_bytes": 477791,
+      "storage": "local_or_drive",
+      "sha256": "5a0b77acf6e91ab2ebfa95f9995ffdc134c8d2d8de5a3ec87293a955863b5c10"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0059.obj",
+      "size_bytes": 477853,
+      "storage": "local_or_drive",
+      "sha256": "0a0e69d13ba5bac9112a083b90eeb46c531401afabb9773385b16e045186925b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/camera/mesh/0060.obj",
+      "size_bytes": 477998,
+      "storage": "local_or_drive",
+      "sha256": "4a025144b11bc74b9b319c8a697668adce5f40af1e45f97657225dcbb991c003"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_camera.mp4",
+      "size_bytes": 425397,
+      "storage": "local_or_drive",
+      "sha256": "dc0fb51fde4fa7f597ce8ac56da37e78237cb36604acc608517a52776f70cfbe"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_image.mp4",
+      "size_bytes": 266994,
+      "storage": "local_or_drive",
+      "sha256": "8e48b931cc658106acc793c88b7b869be67adb0658207329759d95624b0181cd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_compare_side.mp4",
+      "size_bytes": 443496,
+      "storage": "local_or_drive",
+      "sha256": "4fd56cf77c83ea79dff8da5b5d4e9847ef1e4fbce3efe7059dde79280e338f95"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_pose_pred.npy",
+      "size_bytes": 109928,
+      "storage": "local_or_drive",
+      "sha256": "ae158ae71216d7dcd87a4a1d369c12b7e79a7b8a8b92e77bb02e5876a0b1558d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_rot6d_pred.bvh",
+      "size_bytes": 105903,
+      "storage": "local_or_drive",
+      "sha256": "d20300ed087fe1a9d5ae43d08004e8e3727203e31212bd000c8ea429c59c5cc0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_Dog-2_rot6d_pred.npy",
+      "size_bytes": 219728,
+      "storage": "local_or_drive",
+      "sha256": "01baba29c12253c917507f8518cd6270adb9a2f97058e20bf69507091c68a97b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_pose_gt.npy",
+      "size_bytes": 109928,
+      "storage": "local_or_drive",
+      "sha256": "2e42136705d65608b3961ec573effad150138b66c534e6c4002835c5c3280418"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_rot6d_gt.bvh",
+      "size_bytes": 105826,
+      "storage": "local_or_drive",
+      "sha256": "6c0c30aaea77b497653b41bd0bfd20867b3c1e782d766d2e06dbd66068d9c6ed"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30/Dog-2_rot6d_gt.npy",
+      "size_bytes": 219728,
+      "storage": "local_or_drive",
+      "sha256": "15aaa6db21d8008841a7c317339dcec627fd8fcc8f141820dc98c67dc4aa081a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Dog-2#DOG-SwimIdle_y30_final.mp4",
+      "size_bytes": 262452,
+      "storage": "feishu_drive",
+      "sha256": "aa68df763e2a1977008ac8bb000af22b1ab9a62e9c9a1cbc14df38d5a7510f95",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/VWElbFKR5oRmKWxvRAccMZ0gndB"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/blender.log",
+      "size_bytes": 4364,
+      "storage": "github",
+      "sha256": "2e8aef045f2add60e50fcbaa96b976a1ef089f139e1e96ca5f51f1383183e011"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/camera_trajectory.npy",
+      "size_bytes": 2312,
+      "storage": "local_or_drive",
+      "sha256": "41d59884f441441ace790c77d20c308ce9cea1a83b369ef31e6e8f003613d527"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0000.obj",
+      "size_bytes": 272315,
+      "storage": "local_or_drive",
+      "sha256": "8e4e8ee0199b07dabb1531b96c891ddcb9761452b50699b362772c0e0a54458c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0001.obj",
+      "size_bytes": 272346,
+      "storage": "local_or_drive",
+      "sha256": "50e746cc6f54e9f5f3a13a9bea75120fc8b36a6446ef536e59b2db7c4c7a0266"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0002.obj",
+      "size_bytes": 272150,
+      "storage": "local_or_drive",
+      "sha256": "5238f7bf1290acb1fa1b7c20b5a8a3d8c18125d68683faa32cc7a457ea8639ee"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0003.obj",
+      "size_bytes": 272126,
+      "storage": "local_or_drive",
+      "sha256": "7bfc2d4fd217ea15190d8ebbae93545924230087fb4bf5995cd32b528dd233dc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0004.obj",
+      "size_bytes": 272124,
+      "storage": "local_or_drive",
+      "sha256": "4094d7d5d05b61ef95f58952eb80b8e8b256a2f5579b2cf33400596c986fc1fc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0005.obj",
+      "size_bytes": 272140,
+      "storage": "local_or_drive",
+      "sha256": "f68c218ce52b14355d65ccfa0ef49d71c059e2b8ab5d387caa58da60f2999ebb"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0006.obj",
+      "size_bytes": 272348,
+      "storage": "local_or_drive",
+      "sha256": "cc18d0867802a6b347e60f54137a1049b0cc569a49433e84b34adbbfb03d50be"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0007.obj",
+      "size_bytes": 272483,
+      "storage": "local_or_drive",
+      "sha256": "d9ab61138fd14c2450084cd1aaab144a34726fdce580778b539e6bebd79941d1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0008.obj",
+      "size_bytes": 272899,
+      "storage": "local_or_drive",
+      "sha256": "ea83bce094ed90c93444e2bb6cd2745fc97231b4c3efe941739499c74fe65c76"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0009.obj",
+      "size_bytes": 273116,
+      "storage": "local_or_drive",
+      "sha256": "b19431ad371ff5851e06c8de48c81a1984833f80d8fdc2d08bf2b57b15317aaa"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0010.obj",
+      "size_bytes": 273606,
+      "storage": "local_or_drive",
+      "sha256": "bb943d6eee90ef0eb730bbb81a51007a3669d44860f49bc5a1d458a5d3073e91"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0011.obj",
+      "size_bytes": 273897,
+      "storage": "local_or_drive",
+      "sha256": "87901d97bfaafdcc81a33f8af34fe8dd144daac0a99f31fccee370bb34846b3b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0012.obj",
+      "size_bytes": 274296,
+      "storage": "local_or_drive",
+      "sha256": "e53d5dbce8467820bef561b436e962fe6c9d78b88eeb7e43a0e071c2b8878563"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0013.obj",
+      "size_bytes": 274440,
+      "storage": "local_or_drive",
+      "sha256": "1fb8aebd3819b5bd1519eb2939f9323e98b252022f1a5d111d58ad1a6c816a6d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0014.obj",
+      "size_bytes": 274290,
+      "storage": "local_or_drive",
+      "sha256": "2a00614e21ca9cc03d7170a99d246f03c5803dd8dbdc22ebb66b8b6c98d46a09"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0015.obj",
+      "size_bytes": 274354,
+      "storage": "local_or_drive",
+      "sha256": "b04a44352996dc3a13b9618825f64c4ff6145b5df8cd97f9b1273f6bbebaadad"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0016.obj",
+      "size_bytes": 274300,
+      "storage": "local_or_drive",
+      "sha256": "7cf0d4fa22dda72800012ee61f6a34cf5b194a60c665cbd7a48f135232b7d3b7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0017.obj",
+      "size_bytes": 274190,
+      "storage": "local_or_drive",
+      "sha256": "4f9489197257cfe42c5b64dfb17df8e6575387608d77602d96d96b6c171a1975"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0018.obj",
+      "size_bytes": 274169,
+      "storage": "local_or_drive",
+      "sha256": "f66c87e70bf395e5f3a00958224d6734c2b635202b1be049aa616b85a7da1e89"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0019.obj",
+      "size_bytes": 274319,
+      "storage": "local_or_drive",
+      "sha256": "ad34163a9a308f1a1eac255f6ff40536086cbcfea1ffe4a3be1ff3ed0ac6be69"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0020.obj",
+      "size_bytes": 274371,
+      "storage": "local_or_drive",
+      "sha256": "05a052e2a72ca73e6116d7c4b0faf3acecca4065aed9b35daa42240a77da74e3"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0021.obj",
+      "size_bytes": 274490,
+      "storage": "local_or_drive",
+      "sha256": "eff56e02e4d6a1e2b7506c1e0d6bad1f7e94ac75bb7eb2501ee2929639fd21a8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0022.obj",
+      "size_bytes": 274532,
+      "storage": "local_or_drive",
+      "sha256": "f26b75350240a036cee8dee0f17e684c3a6dbc60f7e0f7291f631a27a3fda961"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0023.obj",
+      "size_bytes": 274358,
+      "storage": "local_or_drive",
+      "sha256": "5eb9df5ab189151f22644901bf7ef69e78b68a8c24a050324013301e904f5754"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0024.obj",
+      "size_bytes": 274355,
+      "storage": "local_or_drive",
+      "sha256": "9d77915c88dfae5ffd5b84cfe5da5a14ddbe007922ea5fea087c1b3c7cf5ee06"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0025.obj",
+      "size_bytes": 273984,
+      "storage": "local_or_drive",
+      "sha256": "e401934de2ed36f985c0029111022b114f0280e43ec521fbcc64ed29d0bced02"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0026.obj",
+      "size_bytes": 273800,
+      "storage": "local_or_drive",
+      "sha256": "e26d52299dd00bbfdbf870bb6b77f29a8184ef9543800f98b080f8cdc7def567"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0027.obj",
+      "size_bytes": 273734,
+      "storage": "local_or_drive",
+      "sha256": "722d56598f8ddb1dd4304a50da29574db8f5c8d53f735288e80d2198b998da47"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0028.obj",
+      "size_bytes": 273492,
+      "storage": "local_or_drive",
+      "sha256": "38e652f67aacb05039b80b40834c6627785048ca484c41dcd938bf99f0413a10"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0029.obj",
+      "size_bytes": 273148,
+      "storage": "local_or_drive",
+      "sha256": "e9ed53e65796eb70d1473353105831b5c65a03a587f7e8b1f0ce4d90edd9e084"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0030.obj",
+      "size_bytes": 273007,
+      "storage": "local_or_drive",
+      "sha256": "4576cd87e508f58ec4d1ea0de0ebdc650dc3c8385645628cbbe9657d7ce01fa9"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0031.obj",
+      "size_bytes": 273041,
+      "storage": "local_or_drive",
+      "sha256": "d4d7fef1d019f2e98d7f57baa9504b894b9cd7333f1c84e1b6e0ba434945ea71"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0032.obj",
+      "size_bytes": 273134,
+      "storage": "local_or_drive",
+      "sha256": "b3aba64875c0eebb1953ea0c1f21b13006550869234147259a712f875973f41d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0033.obj",
+      "size_bytes": 273081,
+      "storage": "local_or_drive",
+      "sha256": "35933ee6d1b1e830eae35aaba2f9c029674fb089b9e6c20a92046b7e6d34aebf"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0034.obj",
+      "size_bytes": 273239,
+      "storage": "local_or_drive",
+      "sha256": "41fe7e4a318dcb9beb1072588dc7825d1234b3cc653d907c0bca6fc45587e6c3"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0035.obj",
+      "size_bytes": 273426,
+      "storage": "local_or_drive",
+      "sha256": "2d58f7510a5976ed614e3d8625b0fdd7bf48cffd83078510ba9ae130e5ce585a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0036.obj",
+      "size_bytes": 273538,
+      "storage": "local_or_drive",
+      "sha256": "bc2438e768483a92a6daa5fdee53c83f15a83e6fe708a77d007d970e5d96bd1c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0037.obj",
+      "size_bytes": 273767,
+      "storage": "local_or_drive",
+      "sha256": "eecd74bc91dfc34749b1cb91f4972e412eab79827bf9629de2f7519c1d7b52ea"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0038.obj",
+      "size_bytes": 274176,
+      "storage": "local_or_drive",
+      "sha256": "1cb04f379098c011ee23c8432197ed9ba668d505ef3c526775296431498e328c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0039.obj",
+      "size_bytes": 274158,
+      "storage": "local_or_drive",
+      "sha256": "1a7564179b0ef81049b9466f25839d19b48aee7dfea1bfc8cbe974f175ab7bfe"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0040.obj",
+      "size_bytes": 274293,
+      "storage": "local_or_drive",
+      "sha256": "1034b428ded753b5ddbac7e7585ab01fd4568cd0d239e51f522be2d724db8b96"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0041.obj",
+      "size_bytes": 274518,
+      "storage": "local_or_drive",
+      "sha256": "e5ed4eb99c48cdc608302c035826a17059c20e899d84498a9fdec1fc67e75931"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0042.obj",
+      "size_bytes": 274425,
+      "storage": "local_or_drive",
+      "sha256": "08a473530e2eabdf4ecccc3a2b5261e49d46b9afe9da4030b8d4ea9bdab0b576"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0043.obj",
+      "size_bytes": 274366,
+      "storage": "local_or_drive",
+      "sha256": "d2f43eb9374fce78c10ad283676436a5cfa604f06da08b8c9f8912ec36f2a9f1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0044.obj",
+      "size_bytes": 274373,
+      "storage": "local_or_drive",
+      "sha256": "38bdc0372c1faa8f226ab22ef0a8762434a762fac65fb078962c0682c065cf37"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0045.obj",
+      "size_bytes": 274429,
+      "storage": "local_or_drive",
+      "sha256": "2f131b415140a1019dec33dec48ec20277d7dd4a514395b424bf6a55079d3c49"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0046.obj",
+      "size_bytes": 274594,
+      "storage": "local_or_drive",
+      "sha256": "c60dc3cb0faf1eb16901b037e38a0a98cae3e80a6f042e07a0dc7891af8f8534"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0047.obj",
+      "size_bytes": 274693,
+      "storage": "local_or_drive",
+      "sha256": "e329090eff374eb5e13c32c65c1dfe315ddeee3ebb15fbf21d6df089f4959327"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0048.obj",
+      "size_bytes": 274793,
+      "storage": "local_or_drive",
+      "sha256": "69cf22938190d0739b8b8f98f2dc6c22cd19fb762e423ca5d4f0c5ccb7dd8a17"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0049.obj",
+      "size_bytes": 274712,
+      "storage": "local_or_drive",
+      "sha256": "f683d205720d1c01e2c3d725bcdf4e3408df2d0119c2ce73457a1304a7e0b4e0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0050.obj",
+      "size_bytes": 274846,
+      "storage": "local_or_drive",
+      "sha256": "91aca1a0d0e1d29c82dc47b308fe41e740e4a83057e151be6cd65621908d0a65"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0051.obj",
+      "size_bytes": 274783,
+      "storage": "local_or_drive",
+      "sha256": "2c08b4364810c01f4f7f66482a3891a73760d6ebc0a5165d1f7bb3c538fa9abe"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0052.obj",
+      "size_bytes": 274693,
+      "storage": "local_or_drive",
+      "sha256": "87dc67407f334dcae48d4acba37cd518f35aafc783a1f3de643d8a8ce25d5185"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0053.obj",
+      "size_bytes": 274610,
+      "storage": "local_or_drive",
+      "sha256": "5a8b4f01afed01a951ddde7cbb0e861ed5f9701f62d7f7b81110cefeffb0ea2f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0054.obj",
+      "size_bytes": 274521,
+      "storage": "local_or_drive",
+      "sha256": "462b10c82b0c0f396459135a474b2e9c048826c99783dd1bcffce916d27440ca"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0055.obj",
+      "size_bytes": 274445,
+      "storage": "local_or_drive",
+      "sha256": "9bc54e7a6c2ff4550d2732b1d2344394bb3812337d3a8ab354a84625af572b58"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0056.obj",
+      "size_bytes": 274291,
+      "storage": "local_or_drive",
+      "sha256": "7965b170e9319b098d0df06577b5a18b42e788709ba6b81868c6c94da46af36b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0057.obj",
+      "size_bytes": 274266,
+      "storage": "local_or_drive",
+      "sha256": "8dfdd443d4a7e440877f311562fdebee58f4cb06a771cd2a9b684c5cf77333be"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0058.obj",
+      "size_bytes": 274142,
+      "storage": "local_or_drive",
+      "sha256": "9e4b3392a26d720aa3b042bb384cfd67ea72dbf194ff16e89141e7521d4283e2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0059.obj",
+      "size_bytes": 273965,
+      "storage": "local_or_drive",
+      "sha256": "fe847cbbb2d3f918205e8052cd46e0dff6642156b6440abfd5dd3453cda4be98"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0060.obj",
+      "size_bytes": 273642,
+      "storage": "local_or_drive",
+      "sha256": "d68b186db365f3cf571ad7f51a019a7b472bd39b99ea885e28fafcfbc5804066"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0061.obj",
+      "size_bytes": 273439,
+      "storage": "local_or_drive",
+      "sha256": "53b5b4e9ef67d3e8c0fd6b51fa40d9663eb279b27960c94a13aa867e06f94dee"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0062.obj",
+      "size_bytes": 273076,
+      "storage": "local_or_drive",
+      "sha256": "132382b12a79373120b2956feec731453b821d8a9ef81eeab7a6640f777dff1b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0063.obj",
+      "size_bytes": 272957,
+      "storage": "local_or_drive",
+      "sha256": "a4d1e2f2983101f8fb05dc5109139c4009d069ea02d6358c2d0324d3d183145b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0064.obj",
+      "size_bytes": 272844,
+      "storage": "local_or_drive",
+      "sha256": "45559158882ab89630a9cdae3cd364eb1ee72d08b1c8887663fe9ff73831da52"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0065.obj",
+      "size_bytes": 272781,
+      "storage": "local_or_drive",
+      "sha256": "f83f3c50fdee2ee69d98954b9a4d08486419676a2351ba5fffcba4bd44e64b41"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0066.obj",
+      "size_bytes": 272649,
+      "storage": "local_or_drive",
+      "sha256": "9cc561752ec8c2b7aec9274ae7efc8f917361989976ae13668cf0db74f052aee"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0067.obj",
+      "size_bytes": 272433,
+      "storage": "local_or_drive",
+      "sha256": "5e200279f4ecdcd6ee48ad924f91f5f51f2b32d59af79565f6651921e8e92231"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0068.obj",
+      "size_bytes": 272485,
+      "storage": "local_or_drive",
+      "sha256": "1aef9199bc4dfe2a7ae4d4fb68d1928619057cac09ef7bdb1c4234554bc75c20"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0069.obj",
+      "size_bytes": 272365,
+      "storage": "local_or_drive",
+      "sha256": "ae50ba40393a87eaa9db36929bf8d79ef8f21cce5e1524e1d5e8e5b4e17ac50e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0070.obj",
+      "size_bytes": 272341,
+      "storage": "local_or_drive",
+      "sha256": "89ec1ea8516b8cde8ca9abea0f24307caef066816eae35191918690ba0e3b7aa"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0071.obj",
+      "size_bytes": 272389,
+      "storage": "local_or_drive",
+      "sha256": "cb7d5e4d3ad1d2b3488ca307c15cda921ff4e1bc777e95c920a4bca7600e046a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0072.obj",
+      "size_bytes": 272372,
+      "storage": "local_or_drive",
+      "sha256": "358e456bac33030a1f093d0e85c7a1e4919bc0afbdaa089c1a3e6594ba55aabd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0073.obj",
+      "size_bytes": 272368,
+      "storage": "local_or_drive",
+      "sha256": "dc641ac78199d579564e6e94eb1728c9203b3963816058a704c5b251d353bfdc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0074.obj",
+      "size_bytes": 272474,
+      "storage": "local_or_drive",
+      "sha256": "90aad05460bf0fafd9a650200f5bf1539f0cfab065ff2f11d1112453fd31c14f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0075.obj",
+      "size_bytes": 272323,
+      "storage": "local_or_drive",
+      "sha256": "d192ba85e25df0868afc4bd39997d8e9dfada2a04d9e6239c60c87ce0ded14de"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0076.obj",
+      "size_bytes": 272404,
+      "storage": "local_or_drive",
+      "sha256": "60ed7265220c3fcd267618d33b072163d98c624f47884011125c9ddcdb255611"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0077.obj",
+      "size_bytes": 272715,
+      "storage": "local_or_drive",
+      "sha256": "f817e405b9f88c7171d099b36693b83f56f1d2f3f987d8e40f4af1cebfaf7687"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0078.obj",
+      "size_bytes": 272857,
+      "storage": "local_or_drive",
+      "sha256": "7a1589fa81f3d5f57e9219327c6d63492ea8072aeea65efc4f44fb1ea210bf1e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0079.obj",
+      "size_bytes": 273237,
+      "storage": "local_or_drive",
+      "sha256": "441eaa0e53f02f4da8ae95875a66b186fecbfac031984415dd0f4aaf0468e531"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0080.obj",
+      "size_bytes": 273666,
+      "storage": "local_or_drive",
+      "sha256": "e9d38faa07d28eb09cf859535997e3a84b8717b30db4e0d94b7e73c37aed8020"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0081.obj",
+      "size_bytes": 273705,
+      "storage": "local_or_drive",
+      "sha256": "4428b031aab6dd962bcdb263c7e9cb7d4749b7ba7fb47522c728d2005408303d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0082.obj",
+      "size_bytes": 273879,
+      "storage": "local_or_drive",
+      "sha256": "2a89c91bb704e44436ade9e81bce8d94a386d595f63be3f151dcabbcc2d5d3f4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0083.obj",
+      "size_bytes": 273967,
+      "storage": "local_or_drive",
+      "sha256": "07aafaeb390fa9f68a0a56af391f04721920dc458e001795026ddae62797d956"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0084.obj",
+      "size_bytes": 274021,
+      "storage": "local_or_drive",
+      "sha256": "7043676afac951e37fd78d9111be0e11a5b6ee0ec8255e1e4e2ada14edb2663a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0085.obj",
+      "size_bytes": 273858,
+      "storage": "local_or_drive",
+      "sha256": "5455a082723c5d815f3420a80a1c8cd60b9fa40a38171959fb5f5d5ee53b003d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0086.obj",
+      "size_bytes": 273862,
+      "storage": "local_or_drive",
+      "sha256": "8bb1f79996f499cb11fff83b26d5d7a888da9fca335821b6dc4e10ec43ff1dd1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0087.obj",
+      "size_bytes": 273763,
+      "storage": "local_or_drive",
+      "sha256": "0db1ba642aa74a406768ec8708ed49371b8b09f091d434ec7a5de801116cf337"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0088.obj",
+      "size_bytes": 273630,
+      "storage": "local_or_drive",
+      "sha256": "25174d218fc31d7cc2147e63f4c9c8a92ef1b9f55cb9efb8a78b69c48a7ca225"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0089.obj",
+      "size_bytes": 273576,
+      "storage": "local_or_drive",
+      "sha256": "8ad489bebdec40f59b7ba56eff379f23fa7a75e2e9f1cc6768ef280fc9639dbe"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh/0090.obj",
+      "size_bytes": 273586,
+      "storage": "local_or_drive",
+      "sha256": "72e1bf7e9e736fc21ae81a8a4b4aa8513913266ec757a6c61a0efbd2ff0924a4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_camera.mp4",
+      "size_bytes": 423716,
+      "storage": "local_or_drive",
+      "sha256": "14043f5e8bdf11c0d2d510803c0c59bd0b79f1039d277d16515498b8e8211aa1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_image.mp4",
+      "size_bytes": 324598,
+      "storage": "local_or_drive",
+      "sha256": "5fd31d4da9ac8949b2f72bdfd64840ccd450c9581fd4da0b35be3b441fb7093b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_compare_side.mp4",
+      "size_bytes": 470076,
+      "storage": "local_or_drive",
+      "sha256": "a2fa2a5ac977fd5f40bfd37967f3d0116928d01fdb80b954f394b43c6d5afe78"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_pose_pred.npy",
+      "size_bytes": 163928,
+      "storage": "local_or_drive",
+      "sha256": "9267c3aa6f506606aa5705816f34fb72761044c990a207fba5857f40e0a484d9"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_rot6d_pred.bvh",
+      "size_bytes": 144540,
+      "storage": "local_or_drive",
+      "sha256": "cdbe1bd15c8f698ba3e6b1d420dcf051342cfce08f5921f8d707d6314f486f1b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_Eagle_rot6d_pred.npy",
+      "size_bytes": 327728,
+      "storage": "local_or_drive",
+      "sha256": "9b94d73ed3e6bb0ef2c8633bc2d14a785415991369b654f191e0b5f6f2a14ab5"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_pose_gt.npy",
+      "size_bytes": 163928,
+      "storage": "local_or_drive",
+      "sha256": "43afc6a8e0a12a234e98a60a1f212296c286d996b3af285de4c9592f1fe59b09"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_rot6d_gt.bvh",
+      "size_bytes": 145380,
+      "storage": "local_or_drive",
+      "sha256": "0ba4cf7fcaec4652cb0f0cafa1b5c9f702188c6402bd48d730e44e9d0fe4c64e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/Eagle_rot6d_gt.npy",
+      "size_bytes": 327728,
+      "storage": "local_or_drive",
+      "sha256": "974340cfe8d878bcb271a97c84b6d9c85b2ae68a9072ef5490562200be220908"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15_final.mp4",
+      "size_bytes": 266805,
+      "storage": "feishu_drive",
+      "sha256": "c8e9993eb8115c8cbecd87b88e9ee386f17c36efb7b6fdfc3e8025901543aeb8",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/LhhYbH4ccoKO5AxWlVxcGRYKncc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/blender.log",
+      "size_bytes": 3774,
+      "storage": "github",
+      "sha256": "d75fcd5e2c94a920e799b0757401a69a20375b4c349fd1bf76272d7ac130fbf5"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/camera_trajectory.npy",
+      "size_bytes": 2744,
+      "storage": "local_or_drive",
+      "sha256": "01723fd3307549d98ea3dc9d94b0970c61c605bfc0f7578405bc5beda893365c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0000.obj",
+      "size_bytes": 233540,
+      "storage": "local_or_drive",
+      "sha256": "7ba9a20447327c1fdca32154cd1d9c1d87bd0b23e50d0d20a5fd5d2f3009b854"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0001.obj",
+      "size_bytes": 233516,
+      "storage": "local_or_drive",
+      "sha256": "487b7674803c3edb4742a792c5c5dac16d2f2d0d096a2448a6d7285aff8fedee"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0002.obj",
+      "size_bytes": 233506,
+      "storage": "local_or_drive",
+      "sha256": "ef758880c81638014522d49345d1c7ea9a41bfbce8e07df0ce1fd4a76a9fb566"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0003.obj",
+      "size_bytes": 233540,
+      "storage": "local_or_drive",
+      "sha256": "44a7a61c4f69cc182c10e42dfea525e8ab63ef5ca5d3c1f0eac2c00b24b10a23"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0004.obj",
+      "size_bytes": 233472,
+      "storage": "local_or_drive",
+      "sha256": "2f633c3288b8202157d27a470c71f71b5fb8a2b36f3fa0b3cb425c4f31698d69"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0005.obj",
+      "size_bytes": 233501,
+      "storage": "local_or_drive",
+      "sha256": "471106368b0aaeada89c353d28ed943722cc137a2f6f73c01d560a8fa8fd0c26"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0006.obj",
+      "size_bytes": 233572,
+      "storage": "local_or_drive",
+      "sha256": "fff581a4baf21a80d97108d507368f12cf7866086a5594dfb0eab551ed2a7f40"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0007.obj",
+      "size_bytes": 233525,
+      "storage": "local_or_drive",
+      "sha256": "3321177b8bd20cc49d7e9433409f845973e461680516bc4a419418d94137f871"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0008.obj",
+      "size_bytes": 233588,
+      "storage": "local_or_drive",
+      "sha256": "0b5c2a8675120ab688ea405347e8828f09f225259dc86882e69ab1ff149e37ea"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0009.obj",
+      "size_bytes": 233572,
+      "storage": "local_or_drive",
+      "sha256": "b2b5f9affb6ff5dd974b691d0a782e3be7b23cadbab8c42f21a1dd4368e34eb6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0010.obj",
+      "size_bytes": 233694,
+      "storage": "local_or_drive",
+      "sha256": "049314dac09e59affc224182d5b7dbd9f1c00bb940a2b113b1d828bec1c9fa38"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0011.obj",
+      "size_bytes": 233565,
+      "storage": "local_or_drive",
+      "sha256": "a2386eb5e32128a1ec674bee9b7397dbb3a85e378fad0e54871d49b9644938e2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0012.obj",
+      "size_bytes": 233572,
+      "storage": "local_or_drive",
+      "sha256": "8755a6618214e41b7aca67ec591027b49b295d9d06b8beb7b58b25a01de95f5b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0013.obj",
+      "size_bytes": 233538,
+      "storage": "local_or_drive",
+      "sha256": "7a01801bcd4e2989a57206b3ebe3769cf10466fda9cffe725edd4ebaf4ef328d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0014.obj",
+      "size_bytes": 233398,
+      "storage": "local_or_drive",
+      "sha256": "67f2aac0790677a52a494d54d2b8b46cb3679a6187e47dd97a8802848b989643"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0015.obj",
+      "size_bytes": 233240,
+      "storage": "local_or_drive",
+      "sha256": "f5d4d2c57bb1a902f9c4df8fb3e3fedbfa9b00438205ac9ca57cd65741e91f89"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0016.obj",
+      "size_bytes": 233271,
+      "storage": "local_or_drive",
+      "sha256": "46076eb3be72877948f607604359dc417aa4fd390c68ad1778cfbbeb838bbab2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0017.obj",
+      "size_bytes": 233189,
+      "storage": "local_or_drive",
+      "sha256": "1b7a15c83ca3a3229a3c1e1f2be9251ac6130495e6e68aa7ccd26273e798665b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0018.obj",
+      "size_bytes": 233168,
+      "storage": "local_or_drive",
+      "sha256": "bb43559def17d59c5ea3c5671113e949bd2c7dce65600bdd01b2d202f4f390f1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0019.obj",
+      "size_bytes": 233082,
+      "storage": "local_or_drive",
+      "sha256": "cef45966c45b483add5201bc00f08cc7ae3f8f492a457926df93d907a962609d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0020.obj",
+      "size_bytes": 233127,
+      "storage": "local_or_drive",
+      "sha256": "5d8ca8a1f7edbf4bc5823b263e502d8d0f11060be8c1f544368e90da3b383c39"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0021.obj",
+      "size_bytes": 233060,
+      "storage": "local_or_drive",
+      "sha256": "bb5f1da3bf3ca9b004f86de297a10ffd607911a316e2cabedb69c43615fa869d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0022.obj",
+      "size_bytes": 233079,
+      "storage": "local_or_drive",
+      "sha256": "c0e7d2f1f77ea87aae71a92731dbc1ed418b8e1c58759bdbcb8d764fd1e3650c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0023.obj",
+      "size_bytes": 232957,
+      "storage": "local_or_drive",
+      "sha256": "a64b3faf2b192e574b600c5e22109114300b88b8e086960266e37c02f06a930a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0024.obj",
+      "size_bytes": 233074,
+      "storage": "local_or_drive",
+      "sha256": "d4719cfd447b1b31c0dce27a97a07889df06fc4896e85936647ff17146103db5"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0025.obj",
+      "size_bytes": 233092,
+      "storage": "local_or_drive",
+      "sha256": "1fb4a9baeb7576d57af277aedd655001dedb5917ccb2a342c734674d42ef0c41"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0026.obj",
+      "size_bytes": 233252,
+      "storage": "local_or_drive",
+      "sha256": "ba8638b611332bfb0defa32f97fe27e1822bb1e904573d5f549612ab528f98b4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0027.obj",
+      "size_bytes": 233310,
+      "storage": "local_or_drive",
+      "sha256": "fd8244d559646a43de8aef6ef4223336f43b92fa3d9647320f6f0a12ab5882b3"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0028.obj",
+      "size_bytes": 233454,
+      "storage": "local_or_drive",
+      "sha256": "0c978eeaa4fd4dd38401204b2bb8d6103feb2f57599706487dfebd1876c08c76"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0029.obj",
+      "size_bytes": 233740,
+      "storage": "local_or_drive",
+      "sha256": "ebfb6a1d2a9bb692b31fc0e210b332fc011e34b5dde77a1b31db660bd8f31a61"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0030.obj",
+      "size_bytes": 233769,
+      "storage": "local_or_drive",
+      "sha256": "55abe5c5ee3b9136d5e839d5ba3dea4bf6cf022d18c81e4b2eff4f2e42636f98"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0031.obj",
+      "size_bytes": 233898,
+      "storage": "local_or_drive",
+      "sha256": "2ec89b63dd7aadb9efdd317bfc975a6bdb0b585ef2c3087f0b3cf1961b6d3ca0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0032.obj",
+      "size_bytes": 234092,
+      "storage": "local_or_drive",
+      "sha256": "a0606f470cc0b12f7f1ae0f9a0706eae8608f90b7a89b40e55f49fe5d2e173e8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0033.obj",
+      "size_bytes": 234057,
+      "storage": "local_or_drive",
+      "sha256": "93f38382fe0af2d283cbac55cfcc1d19f0230035649fe0a7569d45193ef405ca"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0034.obj",
+      "size_bytes": 234156,
+      "storage": "local_or_drive",
+      "sha256": "77224fefae566e4a73daa0808c3ba5b194df9157b50614dd899a18dbed35e969"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0035.obj",
+      "size_bytes": 234153,
+      "storage": "local_or_drive",
+      "sha256": "a126e78c37c3516e2c6df5b416a1a422185a5d076dce008136c37a4a96e95a77"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0036.obj",
+      "size_bytes": 234125,
+      "storage": "local_or_drive",
+      "sha256": "b49f4cfc51d79d193c6a077ec08b7a1237fa68a38596c7c6f6808ade6c270435"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0037.obj",
+      "size_bytes": 234139,
+      "storage": "local_or_drive",
+      "sha256": "b4f1af1d8de7b0ca79b271e593bb8d1570fdfe4c9424ebed4a574d3b0d003a62"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0038.obj",
+      "size_bytes": 234178,
+      "storage": "local_or_drive",
+      "sha256": "f1b75b11021fa94139743951d337310df8da039190e4d23b49322b1384f175c7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0039.obj",
+      "size_bytes": 234025,
+      "storage": "local_or_drive",
+      "sha256": "4197635e1bf4192d28e33683027deef96583f368bc54d452f9ec0e536008b012"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0040.obj",
+      "size_bytes": 233479,
+      "storage": "local_or_drive",
+      "sha256": "f514685fe51a416b17ca71ad39d664cec38e534b35507108cb3ad07eacd041e5"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0041.obj",
+      "size_bytes": 233310,
+      "storage": "local_or_drive",
+      "sha256": "3679417d6651777acac816e3c9e9e08260ac55f19a82e84417d06add05c9adeb"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0042.obj",
+      "size_bytes": 233173,
+      "storage": "local_or_drive",
+      "sha256": "56d001a6692edf165c9404dc268cc71b0037ce1f0e2fb4531f0b2bcfefb45cdf"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0043.obj",
+      "size_bytes": 233382,
+      "storage": "local_or_drive",
+      "sha256": "c854f489d7119baea15793a29ff8be0a4d5790a4ed64532a335f103ea1ce11c5"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0044.obj",
+      "size_bytes": 233699,
+      "storage": "local_or_drive",
+      "sha256": "bce64e532e86eddc647145b3c8633b8eff3be5c1736a12e17c6cc6c9609efe85"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0045.obj",
+      "size_bytes": 234000,
+      "storage": "local_or_drive",
+      "sha256": "3a6c901bc2b8b111a3b4cdb7aca511f41ae6dd7e35b953b1daa27f1e30ddfd59"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0046.obj",
+      "size_bytes": 234687,
+      "storage": "local_or_drive",
+      "sha256": "bb17b8de99867f72bb361ce1be5c875d40e8683fb35827fc4ed4d9846770a000"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0047.obj",
+      "size_bytes": 235532,
+      "storage": "local_or_drive",
+      "sha256": "a0d1fc2a40764cc686d9143ba301c3154590ac50ca5294de25b803290feb8ca6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0048.obj",
+      "size_bytes": 236472,
+      "storage": "local_or_drive",
+      "sha256": "83232cf27731791a03f47e6c205c11911cf0d6ab02281e2b2f182802bc5a136f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0049.obj",
+      "size_bytes": 237295,
+      "storage": "local_or_drive",
+      "sha256": "1782162429ff20a7f60335e951146e41cad0e6b6f3e7ad9a1173eef0c8de582e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0050.obj",
+      "size_bytes": 237485,
+      "storage": "local_or_drive",
+      "sha256": "49f893b95f0fc5c74ef4546107f74e25def95fd3b6260a4865beaaf1739d3396"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0051.obj",
+      "size_bytes": 236077,
+      "storage": "local_or_drive",
+      "sha256": "b3aa1614d88fee96a7e1e09cb7d87159492b5e3f856d83236d309bf51ccf6764"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0052.obj",
+      "size_bytes": 234594,
+      "storage": "local_or_drive",
+      "sha256": "eeb532d115505fbe2e3274255647a82b4e3b97965cefcbf74139943b59d1655f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0053.obj",
+      "size_bytes": 234283,
+      "storage": "local_or_drive",
+      "sha256": "32beafb65d4fd1ae389ac8c957bc36f421827c474b6684b179ad693f780abef4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0054.obj",
+      "size_bytes": 234220,
+      "storage": "local_or_drive",
+      "sha256": "ad9192b10b231c9abfee5c8659f99a93fb1c4de276aa761755e03275240c46a7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0055.obj",
+      "size_bytes": 234327,
+      "storage": "local_or_drive",
+      "sha256": "c756302df69af6ad7557f4d10c3e00480bddfbfac5868c65b830b3203fa4f0c8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0056.obj",
+      "size_bytes": 234572,
+      "storage": "local_or_drive",
+      "sha256": "fb8a933578a9d99b77516cf10007ae9cb16225d833aa99b2076e03e3d564a2d0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0057.obj",
+      "size_bytes": 234773,
+      "storage": "local_or_drive",
+      "sha256": "8407a8e8242c3c2790aeda17f64b0099f3674261d583ac388b200ce6efeba62a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0058.obj",
+      "size_bytes": 234500,
+      "storage": "local_or_drive",
+      "sha256": "1309de0ef4511551b1d326a66e911141200b3b0b544519e79f391c6017d941d2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0059.obj",
+      "size_bytes": 234106,
+      "storage": "local_or_drive",
+      "sha256": "55eb0b23ce462ff5a6c45985cb7f2f3da6767ed72bdc826dbbd022d52395ef1d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0060.obj",
+      "size_bytes": 233762,
+      "storage": "local_or_drive",
+      "sha256": "2cb967a2d7d0c5a9468822c80cb6f36a5e32d8e150d2482433355e9c7996f23a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0061.obj",
+      "size_bytes": 233839,
+      "storage": "local_or_drive",
+      "sha256": "57a61fdd98ccfa8a30bd4bc668016ca8e69f601a8335cb267d008c5750843bc8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0062.obj",
+      "size_bytes": 233969,
+      "storage": "local_or_drive",
+      "sha256": "c608e9c5a27186dd7d325d1c35dd938bde123a452e0968145252278d571d3e9f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0063.obj",
+      "size_bytes": 234051,
+      "storage": "local_or_drive",
+      "sha256": "fb30515947399cac6fd840a1a099a51b8c0cbf805250923329ee390a2e0fc383"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0064.obj",
+      "size_bytes": 234161,
+      "storage": "local_or_drive",
+      "sha256": "182b6f264a9d706556c5557801a6f7e055542d6c5313652b87f504bc52baebf5"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0065.obj",
+      "size_bytes": 234105,
+      "storage": "local_or_drive",
+      "sha256": "be7a8bcd42dff27b353550ee6514cca2bce1d439d39be4dcc9af125e40bbdc9f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0066.obj",
+      "size_bytes": 234009,
+      "storage": "local_or_drive",
+      "sha256": "7c70703f0a79968ad7eeee1fe28b17385e78ba5bbf95fa8c24453a8da1d68dce"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0067.obj",
+      "size_bytes": 234186,
+      "storage": "local_or_drive",
+      "sha256": "d6a6dfe32e2ceee02ba8331bbdefb729038beac63dd3e3f97b735da7a7421276"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0068.obj",
+      "size_bytes": 234352,
+      "storage": "local_or_drive",
+      "sha256": "feab762048312b5c6ac020bec6f7e072f3946a943cb1205f71cc96d38558aa19"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0069.obj",
+      "size_bytes": 234724,
+      "storage": "local_or_drive",
+      "sha256": "2c06304341958431091c8c9df317e11e85f443ff84cffbb300aa7765dbe39d6e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0070.obj",
+      "size_bytes": 234793,
+      "storage": "local_or_drive",
+      "sha256": "cb184b77c50d8ec4d7743e2eec0c505806b311302c1e6c6b6a46798b8e1f59db"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0071.obj",
+      "size_bytes": 234693,
+      "storage": "local_or_drive",
+      "sha256": "c23fda2ba93794656db6a0fa46c981a7a82ce1cc9f33fd62fa84330193f9b0d1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0072.obj",
+      "size_bytes": 234589,
+      "storage": "local_or_drive",
+      "sha256": "de93a0ce56d71119e68c458eb9d7164832ac41a68f26e8a0f687fd59db3baa14"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0073.obj",
+      "size_bytes": 234410,
+      "storage": "local_or_drive",
+      "sha256": "d7652110d9fff92715621eb955714a73ae411ccceab2dce8e694b684034a5954"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0074.obj",
+      "size_bytes": 234199,
+      "storage": "local_or_drive",
+      "sha256": "0276b6a45968e0fee083f533c664c830a5a95dada2abbe028cba878089519484"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0075.obj",
+      "size_bytes": 233942,
+      "storage": "local_or_drive",
+      "sha256": "f3e807a7e4ebe00fdf327f50f5798e67682ae527d2f29fe6661b1c2c71dcd002"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0076.obj",
+      "size_bytes": 233695,
+      "storage": "local_or_drive",
+      "sha256": "bf25150763f256e52d284a95e80f576f94dbcfff8d26133826b02cb574151d6a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0077.obj",
+      "size_bytes": 233542,
+      "storage": "local_or_drive",
+      "sha256": "3ce2dc3116fcb320a427411cc66e592a520171a872ef1bee0d4ec54c6cb84b0a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0078.obj",
+      "size_bytes": 233622,
+      "storage": "local_or_drive",
+      "sha256": "bc2ee253095d4072a0ad08718a73b6cdda33f25d903dc8550b6b9a1645b97f1d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0079.obj",
+      "size_bytes": 233924,
+      "storage": "local_or_drive",
+      "sha256": "1def22c1499d68496e735815808850d15e093a5d97a350b050de3be86aa8956a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0080.obj",
+      "size_bytes": 234182,
+      "storage": "local_or_drive",
+      "sha256": "4d67bfa375226d111898be6a4cd824426204ed51b40bb7a922bd6c23d6e97f1c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0081.obj",
+      "size_bytes": 233472,
+      "storage": "local_or_drive",
+      "sha256": "db15af4cb378f35f2b3827a451dc6a8ae470b238f787965609277af2f126e6bf"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0082.obj",
+      "size_bytes": 233142,
+      "storage": "local_or_drive",
+      "sha256": "4040016885568bd68fb9cb0cd4045c503711355a629a326cb0b0d7557997e98d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0083.obj",
+      "size_bytes": 233003,
+      "storage": "local_or_drive",
+      "sha256": "c96d2843666a6e8973db90447b91a5cc4fcc3980f4964014c139eb085bab3403"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0084.obj",
+      "size_bytes": 232889,
+      "storage": "local_or_drive",
+      "sha256": "df92e2c07d93ae5906d286af730d5d0ee3b8023a602e4e0a40c41ed39a5a38be"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0085.obj",
+      "size_bytes": 232882,
+      "storage": "local_or_drive",
+      "sha256": "55c43b17e92c45858a8fc55f08dd13f8d35b6dfe569513a117cb98da709ebaa2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0086.obj",
+      "size_bytes": 232909,
+      "storage": "local_or_drive",
+      "sha256": "af90ac7c9fe7de8360d0cb71f1c1f1f14be3d08fa05e02b2eabd7251eb1f7261"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0087.obj",
+      "size_bytes": 232972,
+      "storage": "local_or_drive",
+      "sha256": "15234fb53088a2ea1d4fcbff1cc78e3583191ed732f8ae37b7c82864a0c38a92"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0088.obj",
+      "size_bytes": 233059,
+      "storage": "local_or_drive",
+      "sha256": "e7e619bd31a376b700d1b59786b1ae773faf3415fa081f160af049585a98c39d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0089.obj",
+      "size_bytes": 233195,
+      "storage": "local_or_drive",
+      "sha256": "25b8eac30aa81155c490efa6e2cb4139619e9d966ba799a1df92603bae138860"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0090.obj",
+      "size_bytes": 233220,
+      "storage": "local_or_drive",
+      "sha256": "4de74c067b1f5bb59105dbc9defa3c2fa9cba7cdbf0ffd5e322c5923e7454d00"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0091.obj",
+      "size_bytes": 233347,
+      "storage": "local_or_drive",
+      "sha256": "27080906a94e2768ac0d026367e0f1d0079cb9f571c5b64683de7d314c51d7a3"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0092.obj",
+      "size_bytes": 233423,
+      "storage": "local_or_drive",
+      "sha256": "afc6fb1bac7dec47ef5b9654d489ccc110a3f25576caf76dd7bb3b668a0912cd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0093.obj",
+      "size_bytes": 233414,
+      "storage": "local_or_drive",
+      "sha256": "93aed3f30c41b78677925c399996275b69a2be24890f28203dd635b871a9ab2b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0094.obj",
+      "size_bytes": 233460,
+      "storage": "local_or_drive",
+      "sha256": "83f04eb4eadf41ae4432c97b40b345c28b11f76bdc6c1d4cba48fbded9b55f78"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0095.obj",
+      "size_bytes": 233451,
+      "storage": "local_or_drive",
+      "sha256": "7b30980704b078096d41ef7a449158c36fdde4b974e6c52b91b61b3b371641d5"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0096.obj",
+      "size_bytes": 233458,
+      "storage": "local_or_drive",
+      "sha256": "ce0c1b572def49204c11745d0e42ac3eb55b22a4461203b17028e708311b63ee"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0097.obj",
+      "size_bytes": 233402,
+      "storage": "local_or_drive",
+      "sha256": "f8a69171a6227f20963fa058c6ce599890291108786b74a3f7642e9e862219ea"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0098.obj",
+      "size_bytes": 233467,
+      "storage": "local_or_drive",
+      "sha256": "13f1bb15d7c9e6d78086328ff839389ea041eb359e1ebe55f57b659ab5a5595d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0099.obj",
+      "size_bytes": 233427,
+      "storage": "local_or_drive",
+      "sha256": "1750a0bf2ae6b1e239ce55f70e2b40e5445bed47595c10c4bdb7b2cb583409fd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0100.obj",
+      "size_bytes": 233413,
+      "storage": "local_or_drive",
+      "sha256": "960056c5d5597d2dbac4ef2441ceb523e8aa61b32ded0b92610f46b1f25400bd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0101.obj",
+      "size_bytes": 233525,
+      "storage": "local_or_drive",
+      "sha256": "810800680c3ee4bfc34b4ccdca3d3bfa65c6dffe0e852dcac3166ed7ea8118de"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0102.obj",
+      "size_bytes": 233467,
+      "storage": "local_or_drive",
+      "sha256": "784f9896ca08b0137e0c22934ca75de9aa4086a2c67120676a96b61b5eee2d20"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0103.obj",
+      "size_bytes": 233653,
+      "storage": "local_or_drive",
+      "sha256": "8c5a067aaef1b1fb84b0152d8b691c1f744188be27f3e404f05609101c6cde07"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0104.obj",
+      "size_bytes": 233618,
+      "storage": "local_or_drive",
+      "sha256": "b69c5479ad42d38932609d15a8bddc8ba13aa4c74104ac0c84cc42b8c30085c0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0105.obj",
+      "size_bytes": 233551,
+      "storage": "local_or_drive",
+      "sha256": "13e18639661188bd1cf5968442f28cf42eafba26d60caef0b18227e1edc78540"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0106.obj",
+      "size_bytes": 233514,
+      "storage": "local_or_drive",
+      "sha256": "4f23b951f6ff0372d12281da751f7dbbf514f8eb13f7ef2fcfec5421129d5cdc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0107.obj",
+      "size_bytes": 233590,
+      "storage": "local_or_drive",
+      "sha256": "edbcc057a9bdd52756495de7ecf61fc6f2d4c839ad1041e3a067a6b14b9caf7f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/camera/mesh/0108.obj",
+      "size_bytes": 233498,
+      "storage": "local_or_drive",
+      "sha256": "edc6ab10074446a5df0bdd6ad93b7b1632ef364e28ae8d6bf479ea50ca73c998"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_camera.mp4",
+      "size_bytes": 779252,
+      "storage": "local_or_drive",
+      "sha256": "40cae86021b7298871f49cd9efe4a866984a43764472b5d8a475be4d1f8c30af"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_image.mp4",
+      "size_bytes": 984206,
+      "storage": "local_or_drive",
+      "sha256": "6295e6d14730e2c184df2b692ce2860d3b1bd33856f3e54ad184991ce965d635"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_compare_side.mp4",
+      "size_bytes": 613088,
+      "storage": "local_or_drive",
+      "sha256": "1a4e11612024f07a5374e2f6405257040b8756699a4282466b47b00f706eaefc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_pose_pred.npy",
+      "size_bytes": 196328,
+      "storage": "local_or_drive",
+      "sha256": "a9295aea0158377891271741a3198d7feb916fbcfd173cabc4de20f6f600c96f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_rot6d_pred.bvh",
+      "size_bytes": 127026,
+      "storage": "local_or_drive",
+      "sha256": "8bf678ec619cc14bac5f1e701c58994180b61aa53f1abc7442ee59eac33aa369"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_Hamster_rot6d_pred.npy",
+      "size_bytes": 392528,
+      "storage": "local_or_drive",
+      "sha256": "1235e4f1b026b3b1209e4b521054d7bab108b5d53d63aebf48d935e9ed433475"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_pose_gt.npy",
+      "size_bytes": 196328,
+      "storage": "local_or_drive",
+      "sha256": "1b57de2f4e1b6ee500bfd1b4bc2a6a0b07484c4c8dead345e37bf25f9795d053"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_rot6d_gt.bvh",
+      "size_bytes": 128937,
+      "storage": "local_or_drive",
+      "sha256": "ca0f569be0eeb9a1e26c0ea0d4e15db30439203193bb1a682d21ab48f1f82718"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60/Hamster_rot6d_gt.npy",
+      "size_bytes": 392528,
+      "storage": "local_or_drive",
+      "sha256": "9383d93a63a5c5a1603db94202d1ba088cc74a79f6064ea2cd42d17d0078eb64"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Hamster#Hamster-RollAttack_y60_final.mp4",
+      "size_bytes": 443417,
+      "storage": "feishu_drive",
+      "sha256": "ef28ffd84aea8840983cacf994a77e883b374627a24ce20e7de38e6bdf09454d",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/Pf3Lbd1URocgXQxF3RYcaUtVnhc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/blender.log",
+      "size_bytes": 5471,
+      "storage": "github",
+      "sha256": "838ff0d193dfcbeb497eb0fa9e66ee519b3d2347b651bd2cb586c2050ded763b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/camera_trajectory.npy",
+      "size_bytes": 3464,
+      "storage": "local_or_drive",
+      "sha256": "3bcbbe62acd9a01f062935b6fd0a5b53dbb9150d5a46434605fea5d878434f38"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0000.obj",
+      "size_bytes": 834146,
+      "storage": "local_or_drive",
+      "sha256": "979c3c155a5d4f8b0a8052a244b70d1c1daabae4ced804281d2235d867ffbb7d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0001.obj",
+      "size_bytes": 834215,
+      "storage": "local_or_drive",
+      "sha256": "0c1184dbe8b0a7cc399da21c860fd674ffb3174b53d51f0dc9bf4a7f30521c85"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0002.obj",
+      "size_bytes": 834341,
+      "storage": "local_or_drive",
+      "sha256": "2c65f41c5f26dc39b0422cddbcec6d1e2f48a024baefa7cee7ecf6216106a03e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0003.obj",
+      "size_bytes": 834240,
+      "storage": "local_or_drive",
+      "sha256": "d96c71cbf79993e3158c6d73691c065dcf0f51f20b17fc28e83a0c934fc887cc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0004.obj",
+      "size_bytes": 834276,
+      "storage": "local_or_drive",
+      "sha256": "88e7d01352b9c8743056eccf96d78788c47e2cd7fcd3ab78e7c21c644d76dae7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0005.obj",
+      "size_bytes": 834298,
+      "storage": "local_or_drive",
+      "sha256": "f00550ef804fe303ac97b1060a12148e86686958799b2b3e2beaaf8290680e4b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0006.obj",
+      "size_bytes": 834206,
+      "storage": "local_or_drive",
+      "sha256": "d7fa315ea30905c2390252e5db25954cb0ab37ace9d366d5051a287428aab7bd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0007.obj",
+      "size_bytes": 834311,
+      "storage": "local_or_drive",
+      "sha256": "398a98b314eace36719adb3ebe7086da093b40a3a1ba943c2d199f7028cd6679"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0008.obj",
+      "size_bytes": 834199,
+      "storage": "local_or_drive",
+      "sha256": "352a27752f5cb999af5491033b75c250e05872fd8f86d76285fab23d7a94a45e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0009.obj",
+      "size_bytes": 834165,
+      "storage": "local_or_drive",
+      "sha256": "cba9f3e0e5eeaaa58816d243add25018bd31d7b6cfe990c696129ffbfb787f0d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0010.obj",
+      "size_bytes": 834293,
+      "storage": "local_or_drive",
+      "sha256": "c90d03382f974f026ed66637a7eef35b2736047e51c50883aeec20d8ff1bf1ff"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0011.obj",
+      "size_bytes": 834141,
+      "storage": "local_or_drive",
+      "sha256": "504feee7f4c37e63111428b7532190a863a601870facc20bc5fac1535d4cbad8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0012.obj",
+      "size_bytes": 834207,
+      "storage": "local_or_drive",
+      "sha256": "4e5abd72e63d6b48d45198e9c39fe0ddd50800079d907f82d0bddd6651c3bb41"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0013.obj",
+      "size_bytes": 834103,
+      "storage": "local_or_drive",
+      "sha256": "6c5a40f6f168b147e5f7bb99f4844cebad313a2f48504ff3181b90cefa727393"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0014.obj",
+      "size_bytes": 833894,
+      "storage": "local_or_drive",
+      "sha256": "2e7504f447beb96a93ce0fc054c2871d853bfe2125755612a990b11da3f65942"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0015.obj",
+      "size_bytes": 833903,
+      "storage": "local_or_drive",
+      "sha256": "568dd754d83af7a8fd25b3242d812d8a22f649098cf829e4509b7db8ef82aabd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0016.obj",
+      "size_bytes": 834131,
+      "storage": "local_or_drive",
+      "sha256": "58237a0c43a8c1ba3e3819a650359a315ac4f4eebad1846ad270fe945a2041bd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0017.obj",
+      "size_bytes": 833989,
+      "storage": "local_or_drive",
+      "sha256": "2436340c478fd9944078c42efe50c94677927dd8a9b7d742409410d98467cb50"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0018.obj",
+      "size_bytes": 834108,
+      "storage": "local_or_drive",
+      "sha256": "1ffd2749e3e11fdea008bbdb8ce48a858e4aa44b6b1000e83959b163d653dc4c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0019.obj",
+      "size_bytes": 833967,
+      "storage": "local_or_drive",
+      "sha256": "750c8f676753ae7200f397b4b6595a8ee4be5ba99306bd5321f8e770d4075e01"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0020.obj",
+      "size_bytes": 834298,
+      "storage": "local_or_drive",
+      "sha256": "010faf0632ce150503d1e4b78ccb713155e4b6d572eb8d98057a9147c05ae219"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0021.obj",
+      "size_bytes": 834414,
+      "storage": "local_or_drive",
+      "sha256": "c2794d22b9bd1d904d872460258773ddce4d99ff218b4a5f84e6633ff25b3c5f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0022.obj",
+      "size_bytes": 834699,
+      "storage": "local_or_drive",
+      "sha256": "9137f5851466f936577ba0c685db5141419625a76b839f78a0ef90271aa8c3f9"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0023.obj",
+      "size_bytes": 834775,
+      "storage": "local_or_drive",
+      "sha256": "cfb7eaa4fb6434c940e6e015456e625978bdf552d907ac37504085688081cc97"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0024.obj",
+      "size_bytes": 834875,
+      "storage": "local_or_drive",
+      "sha256": "973ba24a698e5d9eae565546cac88661c91ec979d0cd4ef2f6bdd51850e7c454"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0025.obj",
+      "size_bytes": 835072,
+      "storage": "local_or_drive",
+      "sha256": "f064f53cfa07e8dca3e17385b953bce14f3dd07cdbddfeb796d8bb748278060c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0026.obj",
+      "size_bytes": 835105,
+      "storage": "local_or_drive",
+      "sha256": "b6c4a7d88c740fe47b5ab4b9e59e652704a2ce6947d09d64e75c95d91ef9dc67"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0027.obj",
+      "size_bytes": 835327,
+      "storage": "local_or_drive",
+      "sha256": "a0b5f3370c0a72e78e7d1bee38e48aaf3fafca892a8f022821ac6839ca64039b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0028.obj",
+      "size_bytes": 835477,
+      "storage": "local_or_drive",
+      "sha256": "b5fb69a5743e49cfd00858ba4f114716bc3ccdd0e4de15248970066e00ca62a8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0029.obj",
+      "size_bytes": 835497,
+      "storage": "local_or_drive",
+      "sha256": "3c79af328b23d4f1373a8faaee6678093fbd0d61d16301e7e85e16762b2697c4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0030.obj",
+      "size_bytes": 835619,
+      "storage": "local_or_drive",
+      "sha256": "5b90897be204063dec60be89c7b40d62df0b7c051b8733cdf62604f349bcbfc4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0031.obj",
+      "size_bytes": 835549,
+      "storage": "local_or_drive",
+      "sha256": "f0e30c7ae3b7957eb9f9c187bafefac87d9053798b58480f0e4c4b764814c2cc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0032.obj",
+      "size_bytes": 835503,
+      "storage": "local_or_drive",
+      "sha256": "e3a5a91160dd8db7789ebd77ca9caa614bd989149eb736e9d1b7f6402de096c7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0033.obj",
+      "size_bytes": 835686,
+      "storage": "local_or_drive",
+      "sha256": "448c79b8ea0cab81e535ad4f7cb65a32f2f2c9f02f48b55aa3080eeef28cd6f2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0034.obj",
+      "size_bytes": 835590,
+      "storage": "local_or_drive",
+      "sha256": "cb71bcb56f97b396ef015206855c357a3bfcf062f49f03f783b6d7ddd848a067"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0035.obj",
+      "size_bytes": 835581,
+      "storage": "local_or_drive",
+      "sha256": "16b91d1d2b709779e54b1fc1dbf73d9543b4f5f543780a9377e06bbdd453bb0d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0036.obj",
+      "size_bytes": 835532,
+      "storage": "local_or_drive",
+      "sha256": "b1d2feb6a7d47c24e4ca4203663e4bcab8d6a5e35c8408b083f13711e2d600c1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0037.obj",
+      "size_bytes": 835426,
+      "storage": "local_or_drive",
+      "sha256": "2838776c711bd4690110988b2b8e37a991f2699ed9d1e57b0e04837396b2ce19"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0038.obj",
+      "size_bytes": 835464,
+      "storage": "local_or_drive",
+      "sha256": "32aede2bd1194117023f7a282ddaf253a8c288c31cadae0cd37257e732138a5c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0039.obj",
+      "size_bytes": 835403,
+      "storage": "local_or_drive",
+      "sha256": "9f9750bb840759b3ede38825adca2238eb41c4a5df336a7e76b6013947466d30"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0040.obj",
+      "size_bytes": 835487,
+      "storage": "local_or_drive",
+      "sha256": "250bd43bb338773e68be79c2475155ab7ab01901041d875dae1ad0964744d87a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0041.obj",
+      "size_bytes": 835181,
+      "storage": "local_or_drive",
+      "sha256": "f4fa4bd548b6c184ccd92b76e3d0e20a8018bfb57f3495bc49254886c16980ff"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0042.obj",
+      "size_bytes": 835176,
+      "storage": "local_or_drive",
+      "sha256": "550e80f15fae654bced0437e1678969143a09f1543820679aa4fbf6b21eeafef"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0043.obj",
+      "size_bytes": 835086,
+      "storage": "local_or_drive",
+      "sha256": "0f184775e4b1d03da0e9400ccbf7f2dc4623ecded2524ec615b3a8289fecae61"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0044.obj",
+      "size_bytes": 834773,
+      "storage": "local_or_drive",
+      "sha256": "8041147067d5c6b0c0c7281fee9e7d62635c9ac5c47c2ef4cf36b2510ea3c90b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0045.obj",
+      "size_bytes": 835033,
+      "storage": "local_or_drive",
+      "sha256": "ec34f0180a20152d58b09b1bd732159e6d90320c2a19b94c4257a28ac4779729"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0046.obj",
+      "size_bytes": 835023,
+      "storage": "local_or_drive",
+      "sha256": "69a9b396e63a97c7d241fe1f8d164e8e869bbe9ff3feda6cfc01b814c6835f19"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0047.obj",
+      "size_bytes": 835214,
+      "storage": "local_or_drive",
+      "sha256": "3bfb353e631f2417d02a118b7e482b5f743b9ac2e04a6f22c1191d486ddb606e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0048.obj",
+      "size_bytes": 835489,
+      "storage": "local_or_drive",
+      "sha256": "28b10c7546ba7103ac33034ec5100b7213a78d83b808953ec3cf643cab516b39"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0049.obj",
+      "size_bytes": 835626,
+      "storage": "local_or_drive",
+      "sha256": "a8929f200f32616fb11e2f6d988312596544ed047889abc0849dfc1e6fa877c5"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0050.obj",
+      "size_bytes": 835668,
+      "storage": "local_or_drive",
+      "sha256": "eb5e5e686d1b64f92e08910e4f972a65191cea2b58cb08c28d0f76b18faf4ab8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0051.obj",
+      "size_bytes": 835709,
+      "storage": "local_or_drive",
+      "sha256": "fbe864e256bc51547ba4deeeeebfa5bc20d728c69bca2df006f07f96e5bb5bd6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0052.obj",
+      "size_bytes": 835811,
+      "storage": "local_or_drive",
+      "sha256": "74b79bb5105ac0fc987a4e2b66dd7d71413b22044e350e4114f75f225ab5bce8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0053.obj",
+      "size_bytes": 835740,
+      "storage": "local_or_drive",
+      "sha256": "f969ba06bd76a6b2d0ebc8bf3b16c212f195158f335a9d093ec97d4bda50e123"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0054.obj",
+      "size_bytes": 835803,
+      "storage": "local_or_drive",
+      "sha256": "f03ff4f0c17ca1b24b864789f0cb97c9dba56672e11a1f5e7f7b35d27d2d8397"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0055.obj",
+      "size_bytes": 836020,
+      "storage": "local_or_drive",
+      "sha256": "3d2bc722cdccc29c1e3dbe61ba171e09c265bd21647dcb3e531f40556afbfbf8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0056.obj",
+      "size_bytes": 836089,
+      "storage": "local_or_drive",
+      "sha256": "79c0547e48776c3ec4e53ecb497774b09dd5edae7d81fed766b95a3a585a752e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0057.obj",
+      "size_bytes": 836145,
+      "storage": "local_or_drive",
+      "sha256": "b4aeec1ede0389e40ffc8c0aa7d143c72fae99d7cb172b4128a1ca5ebe5da846"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0058.obj",
+      "size_bytes": 836120,
+      "storage": "local_or_drive",
+      "sha256": "d02dc50afb80003f239005cbec1c0fbde1d829ec4c34a71066f1e86c2147deea"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0059.obj",
+      "size_bytes": 835947,
+      "storage": "local_or_drive",
+      "sha256": "f9d33eceb85cab5433cdf87f388f644c6fa72739b209cd949d70f21cb4e82b95"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0060.obj",
+      "size_bytes": 836095,
+      "storage": "local_or_drive",
+      "sha256": "f05f2bba382b4966c56f3e7185bcc83eef37ff641da85a09f2365e9ab2786afa"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0061.obj",
+      "size_bytes": 836025,
+      "storage": "local_or_drive",
+      "sha256": "330838052a424eb6ed98477eb75c66605bc34644e2d466baf766f43362e03a8f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0062.obj",
+      "size_bytes": 836257,
+      "storage": "local_or_drive",
+      "sha256": "cb9b08ca09b2705eb48555a472b35d04f0c3ec64aba3b3f255d6c48e7f18dfad"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0063.obj",
+      "size_bytes": 836457,
+      "storage": "local_or_drive",
+      "sha256": "593b170c23c6031c5758c76a088057220625a601656666a52c60c32edb06ea55"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0064.obj",
+      "size_bytes": 837134,
+      "storage": "local_or_drive",
+      "sha256": "710395a0d37c07b676fb03d7861016d2d87356fb895103485b98518fe6f49e52"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0065.obj",
+      "size_bytes": 837560,
+      "storage": "local_or_drive",
+      "sha256": "725cba42ce9114b00455e5c8a5b4d901c0b4b8c3ed92ff0a2d9453a82b705a34"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0066.obj",
+      "size_bytes": 837796,
+      "storage": "local_or_drive",
+      "sha256": "b183ddfc7e4c39f979c184add3f9ac55fff646065190c1eb81f35e0f30b96b27"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0067.obj",
+      "size_bytes": 837971,
+      "storage": "local_or_drive",
+      "sha256": "3286ec531146deef2bd4ccef17b259a592378fe81688d12316cb7a94dcca166e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0068.obj",
+      "size_bytes": 837942,
+      "storage": "local_or_drive",
+      "sha256": "0317c7679b1d84be57542b8a5bfc4baae3d799ad3d3aba1d979be4baa3e0a2c1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0069.obj",
+      "size_bytes": 838002,
+      "storage": "local_or_drive",
+      "sha256": "f6c2b100d8d0d5b629200ef83e448bd0a86b841cc2dc7bece28a88252a61195f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0070.obj",
+      "size_bytes": 837963,
+      "storage": "local_or_drive",
+      "sha256": "78f93914cde8c54214af86683f3909ee8548bfe5efa8bd488c0b1f64e588a95e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0071.obj",
+      "size_bytes": 838048,
+      "storage": "local_or_drive",
+      "sha256": "3e3bd4addf6e7c5ed008f0ac2e2d78ab922f214c05b8b44e306f55689f23ab4e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0072.obj",
+      "size_bytes": 838292,
+      "storage": "local_or_drive",
+      "sha256": "7e41f5e7fd084548a70d7b5b831dbf11bac9f11fd25dbc5fed448610334ff48d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0073.obj",
+      "size_bytes": 838356,
+      "storage": "local_or_drive",
+      "sha256": "783f1fe51464209048a8e1871264e91f79ef06d87ea2a04fcbbafdfa6c145671"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0074.obj",
+      "size_bytes": 838445,
+      "storage": "local_or_drive",
+      "sha256": "17c10c0a21a651d5ca565a0ecbaa58c117f9de8155572f8c8dfef112f75bf8a0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0075.obj",
+      "size_bytes": 838298,
+      "storage": "local_or_drive",
+      "sha256": "0ef380d75a90c512cefa8766809d4b852c3ecc375d7ae49b6738580e9c2e22e8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0076.obj",
+      "size_bytes": 838016,
+      "storage": "local_or_drive",
+      "sha256": "404320afd06855a5758488dbc0ffb4ac398d29723b793f1ec9d52ae99c1cb081"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0077.obj",
+      "size_bytes": 837834,
+      "storage": "local_or_drive",
+      "sha256": "aca939af5b16369ed5dec1dbcdca84a19612d9f02de168d29ce06788ebda7b7a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0078.obj",
+      "size_bytes": 837425,
+      "storage": "local_or_drive",
+      "sha256": "7e66b40ec15154c37f39c79509a18e1df22b19723c94deb9eaf7783e413d9693"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0079.obj",
+      "size_bytes": 836986,
+      "storage": "local_or_drive",
+      "sha256": "975c3444b778ea10c4f3dc1f2120696330f5a1618044166969e12f9b83f2bdf1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0080.obj",
+      "size_bytes": 836721,
+      "storage": "local_or_drive",
+      "sha256": "08142505b13ad7d677ce8debee93a8666391a173adf61702b80473fbccf1d57b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0081.obj",
+      "size_bytes": 836256,
+      "storage": "local_or_drive",
+      "sha256": "556e568f01bf2a2f031a1d669f0ff36a66902586dfc99ec839a32fbdf1caa071"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0082.obj",
+      "size_bytes": 836084,
+      "storage": "local_or_drive",
+      "sha256": "7527084ebf555d6010fe897424df4eae4cba40389ba082cc941f55402ccc32f4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0083.obj",
+      "size_bytes": 835742,
+      "storage": "local_or_drive",
+      "sha256": "6b76c54aa5cf709bf6dff53f583c1330714da1a7ff634d9a92b35ac8c8848d2c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0084.obj",
+      "size_bytes": 835553,
+      "storage": "local_or_drive",
+      "sha256": "f0f25317a792fa92560081cacb7706295ea5aabc9c46940520fa04f28ce8486a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0085.obj",
+      "size_bytes": 835473,
+      "storage": "local_or_drive",
+      "sha256": "34919fc344fd5412649e3309879f24f1ec3bc5c8196a559b37fee01a3376caf2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0086.obj",
+      "size_bytes": 834959,
+      "storage": "local_or_drive",
+      "sha256": "b0976c39e24d3ebfd4fd9423f6eb8453cb7a4968b23366cfb40bd2af2850f684"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0087.obj",
+      "size_bytes": 834687,
+      "storage": "local_or_drive",
+      "sha256": "1cc672d6173ace2c8db8faa6cdd1344742e1461249e289965bd567e431c6d46b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0088.obj",
+      "size_bytes": 834620,
+      "storage": "local_or_drive",
+      "sha256": "1847b092c4f6d62a80205578391dc4ab3e185e0ca871a4778e2f72dce0bda367"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0089.obj",
+      "size_bytes": 834413,
+      "storage": "local_or_drive",
+      "sha256": "5c025f97396f439e9f524b6a5f50e128594e13e174d0476f106d8b467bbe481a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0090.obj",
+      "size_bytes": 834145,
+      "storage": "local_or_drive",
+      "sha256": "0d3f8b10711a3df06ebd28d9cca86e8162a28d9b828b49b82df917e6495edc77"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0091.obj",
+      "size_bytes": 833941,
+      "storage": "local_or_drive",
+      "sha256": "813adbfcad3b06764681f96074738ea6a17107cd863916a4a84b3cb59a88562b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0092.obj",
+      "size_bytes": 833792,
+      "storage": "local_or_drive",
+      "sha256": "259960b6cae443bc38052c95c27ff23caeb88f5159272d9b178a558188afc2cb"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0093.obj",
+      "size_bytes": 833757,
+      "storage": "local_or_drive",
+      "sha256": "d35ada948ae395cba61aa6644b114809d7bd38be887cf84874c5bf7b81cec099"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0094.obj",
+      "size_bytes": 833796,
+      "storage": "local_or_drive",
+      "sha256": "a03eaeea047d461b4d1c2cd84c7e9f8e148dd05cb6a700fa6b0960b920e00c82"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0095.obj",
+      "size_bytes": 833759,
+      "storage": "local_or_drive",
+      "sha256": "0edf373ca5cf51b68dfd8cdfbf7b2c622a32f2cea21b92896f182294e8e5e204"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0096.obj",
+      "size_bytes": 833810,
+      "storage": "local_or_drive",
+      "sha256": "bc81400e045264077b4f3705b3c47527f5244cd7ab72f39bbccffeafdb6d7470"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0097.obj",
+      "size_bytes": 833735,
+      "storage": "local_or_drive",
+      "sha256": "e242dc182a26d00aa15e8f21750e8b61fdd869c439aa0cd8bb43b58844954d08"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0098.obj",
+      "size_bytes": 833773,
+      "storage": "local_or_drive",
+      "sha256": "1432b5d76f49e188ffde91f741ae541173fb6704ae47db14de3e141e1156ffde"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0099.obj",
+      "size_bytes": 833811,
+      "storage": "local_or_drive",
+      "sha256": "a3a56ff20d7bd9c70446c898d41499bad757710fd1246abba1a3025fcdca940e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0100.obj",
+      "size_bytes": 833951,
+      "storage": "local_or_drive",
+      "sha256": "373f0c502d7e674ef398abd89ecf059d35a944b8e74fa57ca1b230fec24a1d2f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0101.obj",
+      "size_bytes": 833812,
+      "storage": "local_or_drive",
+      "sha256": "37af6a8d28c6d1eb81b614751d61cfd1baf8bf21c6f32764f528213bf0420895"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0102.obj",
+      "size_bytes": 833854,
+      "storage": "local_or_drive",
+      "sha256": "5c9eb44e2459224af25cb3fbd2886390b279556774c445929283da971f26f631"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0103.obj",
+      "size_bytes": 834033,
+      "storage": "local_or_drive",
+      "sha256": "cf1e39bdc5233a45847de89dcbed3aae45703fcd16f61b6c20721ea22c834507"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0104.obj",
+      "size_bytes": 834100,
+      "storage": "local_or_drive",
+      "sha256": "fd9a1c52eb77d9fc8ac759d8d245cb698e8ce3c23e614bb25a4d72b7fa2428ad"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0105.obj",
+      "size_bytes": 834031,
+      "storage": "local_or_drive",
+      "sha256": "5e95fbc69a2d9272d1935bc8bef87c1f0a811a7cc542684bd538cd56579d7349"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0106.obj",
+      "size_bytes": 834057,
+      "storage": "local_or_drive",
+      "sha256": "b4485b81d6c38d0bb3b45cc011ff1a0211e702f5691718a714eabc216f44320c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0107.obj",
+      "size_bytes": 834085,
+      "storage": "local_or_drive",
+      "sha256": "535d333a7a693c31020eb8a9571d14da4d27209b7cf23db36f427dff07da3d2f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0108.obj",
+      "size_bytes": 834225,
+      "storage": "local_or_drive",
+      "sha256": "ed98528e53445b187de538b21b429fe898bdf91f2cdf0a6d54718c105ec148fa"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0109.obj",
+      "size_bytes": 834065,
+      "storage": "local_or_drive",
+      "sha256": "80d75b0710edc75f3ff71b6bf95ca312ec693c27e4d4f49673f8700806326a18"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0110.obj",
+      "size_bytes": 834153,
+      "storage": "local_or_drive",
+      "sha256": "409797f024be284cec632c66be0e55de6d9da74b64dd00209ddc8b6e6dcc70e0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0111.obj",
+      "size_bytes": 834062,
+      "storage": "local_or_drive",
+      "sha256": "68cdbb92bd0be15983ffbd49e2ef16781f0eefe722b13c65ca294d9adec62b76"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0112.obj",
+      "size_bytes": 834154,
+      "storage": "local_or_drive",
+      "sha256": "dc33f59119a755a44cf49397377d27106ff63796fb0c3cbbcef0f599def00b0c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0113.obj",
+      "size_bytes": 834286,
+      "storage": "local_or_drive",
+      "sha256": "c038482b846d1e7ebdede2a4a4e905f9c6d49c880c731d062912c243dceedf79"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0114.obj",
+      "size_bytes": 834216,
+      "storage": "local_or_drive",
+      "sha256": "c57d5aba116da64340345fb6fd5089486b073a49fcc6b8a976669085fdcca65a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0115.obj",
+      "size_bytes": 834206,
+      "storage": "local_or_drive",
+      "sha256": "4d8c3230fc7c8fcbd884f7259511dff2a893cfb77d4354f48896f343af19a958"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0116.obj",
+      "size_bytes": 834373,
+      "storage": "local_or_drive",
+      "sha256": "7776438bce6421c19d6f3a7df5aac3277a7e7a4c32667e9590061c616dc06060"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0117.obj",
+      "size_bytes": 834359,
+      "storage": "local_or_drive",
+      "sha256": "169458a28965b81cbea0d41f84bd079c831ecfb1e98b4ffe467b373ee924d619"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0118.obj",
+      "size_bytes": 834375,
+      "storage": "local_or_drive",
+      "sha256": "d9dde403807067a1970dab5fd5c236ace513b57dd0908b0688c733ec9be0b395"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0119.obj",
+      "size_bytes": 834238,
+      "storage": "local_or_drive",
+      "sha256": "ee47e8e574b2fd756b098234f9341c3409a3d76d3b7cf3f8033bd31a837002a9"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0120.obj",
+      "size_bytes": 834362,
+      "storage": "local_or_drive",
+      "sha256": "903a515e0135690632eb2b2606007f976534d2c8a3a05274cf9fd3c2feb81d1c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0121.obj",
+      "size_bytes": 834378,
+      "storage": "local_or_drive",
+      "sha256": "e46b94b09c30def96a103049e034556508f876ab95d491592fcf4c130661f302"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0122.obj",
+      "size_bytes": 834356,
+      "storage": "local_or_drive",
+      "sha256": "d87bd49b1cdc73950b813cdcdfbcffaf41d5fd6575643253da2df58af63fdf89"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0123.obj",
+      "size_bytes": 834306,
+      "storage": "local_or_drive",
+      "sha256": "5f7952d8b9a325eb318c743f9a169d8585b01a4312a5abcfe8e41e9fedd32eab"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0124.obj",
+      "size_bytes": 834356,
+      "storage": "local_or_drive",
+      "sha256": "1d8e9be405f1eaa0017c5be8022010a107068da00c8d9cc18a77dd1f44a388bd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0125.obj",
+      "size_bytes": 834342,
+      "storage": "local_or_drive",
+      "sha256": "4322598df65b26ed6c6a20b0cd3ec0a08fbba21abd82056a8036076f5534eb65"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0126.obj",
+      "size_bytes": 834394,
+      "storage": "local_or_drive",
+      "sha256": "7af8dc9db38a3923ccb0977f2923e3020ae15c691b29078ab15a13755664310e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0127.obj",
+      "size_bytes": 834351,
+      "storage": "local_or_drive",
+      "sha256": "883653a66e2b6d71b8b31f13199b144c45e537202c97a81e6737c6565a4d8b28"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0128.obj",
+      "size_bytes": 834305,
+      "storage": "local_or_drive",
+      "sha256": "53dc1cb25559a011ed7674c293acfd53bc39711963fd48b8584fe773ed198233"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0129.obj",
+      "size_bytes": 834319,
+      "storage": "local_or_drive",
+      "sha256": "089c95dd0d95c44fc80b53b149c348e106471dc181cab2f31f088d8b72e84be2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0130.obj",
+      "size_bytes": 834353,
+      "storage": "local_or_drive",
+      "sha256": "477e6dc5272661d8e7078fd694248ebb0be96e285fc4a1b428fd58fa2a6ac241"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0131.obj",
+      "size_bytes": 834298,
+      "storage": "local_or_drive",
+      "sha256": "b1d77ac5c0fd3f53d6e41d3f7c0241dc4a785abe585a55a7bd4a1731173188c8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0132.obj",
+      "size_bytes": 834241,
+      "storage": "local_or_drive",
+      "sha256": "cd9e2dc1932442ed1c55487c234e61d8b3218c953dfc3c2afc1d31bd63905007"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0133.obj",
+      "size_bytes": 834320,
+      "storage": "local_or_drive",
+      "sha256": "0a72464295ab0250683dbc4c5cdb63c645b975ede7e07bf3bcb9d7ce206c5606"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0134.obj",
+      "size_bytes": 834441,
+      "storage": "local_or_drive",
+      "sha256": "6a1bcec4783e4c97c443bac671d929f65becb7370345a37bbcc12cbc25615696"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0135.obj",
+      "size_bytes": 834334,
+      "storage": "local_or_drive",
+      "sha256": "987f2d0ec87426a1749c1609fdcf3c4ca18e6d92cca66f38f9a1fea229e2e46c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0136.obj",
+      "size_bytes": 834337,
+      "storage": "local_or_drive",
+      "sha256": "df225fc4348d3edba8d8740b86f4addf31859c735efc6ef97e645a8b8dbb8d48"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0137.obj",
+      "size_bytes": 834264,
+      "storage": "local_or_drive",
+      "sha256": "29c32f8ec613d62cf9bcab94b53be7dfc10f14b145fcb0e6ea3465a5ea23dbf0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/camera/mesh/0138.obj",
+      "size_bytes": 834216,
+      "storage": "local_or_drive",
+      "sha256": "004bb501f5b43dab0f7cd25cfc203579fe23dd609dd6e78779854f511b9ae171"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_camera.mp4",
+      "size_bytes": 936454,
+      "storage": "local_or_drive",
+      "sha256": "5681596ba3f477a55c5eb58660dfec6c46d4ed92ba64eb76b57a41a9dc2023f0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_image.mp4",
+      "size_bytes": 567801,
+      "storage": "local_or_drive",
+      "sha256": "ac5370bd0bdbf21bb9582f9133a290afe986b9db92795953a51ecd02ed53a73a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_compare_side.mp4",
+      "size_bytes": 965653,
+      "storage": "local_or_drive",
+      "sha256": "dcc2a226159edcadae85357d2631b47d99020ddaff2145a3cc6985306ba13b63"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_pose_pred.npy",
+      "size_bytes": 250328,
+      "storage": "local_or_drive",
+      "sha256": "f88314a5fc42d069a98b2b6f3b4fb7ce8552d0445d588db9895db45334dc3174"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_rot6d_pred.bvh",
+      "size_bytes": 266271,
+      "storage": "local_or_drive",
+      "sha256": "4ae9c7e52f41938d4e82dd6b36953bae40a2357f0c6d26fb21d5c2fd125cca3c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_Horse_rot6d_pred.npy",
+      "size_bytes": 500528,
+      "storage": "local_or_drive",
+      "sha256": "e2bf613af9f6cb10a7e4824644e92a14035d434753327a7da443ba6883e53065"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_pose_gt.npy",
+      "size_bytes": 250328,
+      "storage": "local_or_drive",
+      "sha256": "d25014f82f092f95a052f25f38a6c1f4ad25c02c44a8a7da340ba3924987c68b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_rot6d_gt.bvh",
+      "size_bytes": 269399,
+      "storage": "local_or_drive",
+      "sha256": "10ea08c1d1bb8c88da1cf6c6696ff4a27918b2209813b32bd3cfb2da14458e48"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30/Horse_rot6d_gt.npy",
+      "size_bytes": 500528,
+      "storage": "local_or_drive",
+      "sha256": "1d18eb51b82ff29a2f9638bdcde16379c69dfc45cacfcbdd63f2df722f50c344"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Horse#HorseALL-FeetUp_y30_final.mp4",
+      "size_bytes": 463249,
+      "storage": "feishu_drive",
+      "sha256": "6a7020902a6f2639a217be777caf7c0a6fdf39080df69e94310ee01cb98260d9",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/RBZWbAh3eoQgaCxc4zVcDVAHnOb"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/blender.log",
+      "size_bytes": 4353,
+      "storage": "github",
+      "sha256": "2a585801ff55948b084e940f614d45dd631cb579fd242953bf5753cf2a5285f5"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/camera_trajectory.npy",
+      "size_bytes": 944,
+      "storage": "local_or_drive",
+      "sha256": "b0cacbd2e3bdf14f3e612c9aa06fdc3a85cf991402bf5790f3c7b7211473891b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0000.obj",
+      "size_bytes": 387971,
+      "storage": "local_or_drive",
+      "sha256": "ccee885e0eed651c3839791648131d1dd1bec12b007f58cc816d7066eb4ca58b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0001.obj",
+      "size_bytes": 388102,
+      "storage": "local_or_drive",
+      "sha256": "806582d8fe8ed7267a673b243820489fae425b86ceaf431173902f4e540a4c02"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0002.obj",
+      "size_bytes": 388266,
+      "storage": "local_or_drive",
+      "sha256": "87293d4ae6a5f1daa8382c569f81b777a756147a322d2d93935a48a3c6ebf4fc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0003.obj",
+      "size_bytes": 388409,
+      "storage": "local_or_drive",
+      "sha256": "72f1b08045e090f7f216837a15859ac4f710797933f6bf70faf52434ff188db4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0004.obj",
+      "size_bytes": 388357,
+      "storage": "local_or_drive",
+      "sha256": "474ba9d7249ee6b5fd6921b614031a3657e6d8274015073f163f7ab488dbfb2c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0005.obj",
+      "size_bytes": 388562,
+      "storage": "local_or_drive",
+      "sha256": "2fa0da446ae74e5c0e3f9731a006cfa8f534b1f6edfb993a195bfbc7788d2a3b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0006.obj",
+      "size_bytes": 388635,
+      "storage": "local_or_drive",
+      "sha256": "5c471c957662f60c1db4c409ad30c84a389fad70ebb77d593a5136fe26ab8cd7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0007.obj",
+      "size_bytes": 388711,
+      "storage": "local_or_drive",
+      "sha256": "2193746d1867685dfc198f1704fc4ae496bd3dd916a22af7682aeb4c6fb34736"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0008.obj",
+      "size_bytes": 389038,
+      "storage": "local_or_drive",
+      "sha256": "4b0775cfbbf7740a553ae2a3fc757d30e1c30b6fc9d0a4ae3de22329d9ccea91"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0009.obj",
+      "size_bytes": 389404,
+      "storage": "local_or_drive",
+      "sha256": "e21a3b8fda6804b6ec54bebce0809aff6e15ea9a3d78239718897fb0178b1ae6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0010.obj",
+      "size_bytes": 389335,
+      "storage": "local_or_drive",
+      "sha256": "ec6c7b3d773027dd9e229e19fc7a9d620f4fa2d393d67244220e75cdc5edb102"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0011.obj",
+      "size_bytes": 389273,
+      "storage": "local_or_drive",
+      "sha256": "f375bf90d4dcb700d5b9ab6b36b9772190d9d558b5f9c63462ad4ddc9f887a10"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0012.obj",
+      "size_bytes": 389202,
+      "storage": "local_or_drive",
+      "sha256": "1b14fde8ca70dbf53e44ec537908323e3918f0b83ee85caa81a484a69ae2ea88"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0013.obj",
+      "size_bytes": 389112,
+      "storage": "local_or_drive",
+      "sha256": "586c4dfc5bbcd9835fcfe6580dbedec5cfd4229ddd3bff0aae31c313b5e40d94"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0014.obj",
+      "size_bytes": 389042,
+      "storage": "local_or_drive",
+      "sha256": "1296efce6d22588980a676a6f0a1180b99a973467f10f336040e0eefa82cf902"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0015.obj",
+      "size_bytes": 388859,
+      "storage": "local_or_drive",
+      "sha256": "1282fc21a0b877ec3b8f44c7ea06bb92102db528d3ee994c9d4c03963f0673fb"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0016.obj",
+      "size_bytes": 388819,
+      "storage": "local_or_drive",
+      "sha256": "e98576e7295e0b9747b89227e8730420d08699d0d075e15a569dc126e2cbca67"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0017.obj",
+      "size_bytes": 388876,
+      "storage": "local_or_drive",
+      "sha256": "7bded05c14c52754163dd65855dd50fc73b7e698e2060f825f8a769c47464eab"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0018.obj",
+      "size_bytes": 388935,
+      "storage": "local_or_drive",
+      "sha256": "216bcf31d6e22cc5a8a94909668d9310ae449c46da74eff7c1ecdb75a0d0daaa"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0019.obj",
+      "size_bytes": 388991,
+      "storage": "local_or_drive",
+      "sha256": "5f581bf20a17a52ea08c7fcbaa78c820e03af6c0a8c1515d96ef006be350346f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0020.obj",
+      "size_bytes": 388802,
+      "storage": "local_or_drive",
+      "sha256": "deb7693e7e3abb145215b517ad2c0fffde28661573557846f21e10703b795fb2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0021.obj",
+      "size_bytes": 388687,
+      "storage": "local_or_drive",
+      "sha256": "9783817e329bd611ed9ad95328a43ed87b69d8e30bc12597bfac9d6a2195082a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0022.obj",
+      "size_bytes": 388525,
+      "storage": "local_or_drive",
+      "sha256": "66a44080a34b4e764c4fb99d26deed6e49af7344866bff130fffdf3e420c7d62"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0023.obj",
+      "size_bytes": 388291,
+      "storage": "local_or_drive",
+      "sha256": "1d67cc6451ec86c297a64c5f48be55945b0f6067b6fa682e62dbc479cf810fbd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0024.obj",
+      "size_bytes": 388198,
+      "storage": "local_or_drive",
+      "sha256": "3acec422608f83721bbc346646fa7a83dadb4373608a4fe0fa0c975d51c77da8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0025.obj",
+      "size_bytes": 388072,
+      "storage": "local_or_drive",
+      "sha256": "155904636c1a80f55803ba072eb456c8ab3945f88031c2deba009fc5a5fcb9ce"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0026.obj",
+      "size_bytes": 388153,
+      "storage": "local_or_drive",
+      "sha256": "299af4045f36555fccb2ba73fba7d0ac8275b874b7f384431eda8231951551bf"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0027.obj",
+      "size_bytes": 388216,
+      "storage": "local_or_drive",
+      "sha256": "9f3f4ae6e2fec3e6489915a8f96dfc2ebd4d92564542cd026fd438db6206aee0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0028.obj",
+      "size_bytes": 388561,
+      "storage": "local_or_drive",
+      "sha256": "0977ab57f1831d178e4fdce7d8c7415422f2d91d7ccd0101ad6a6422c1d890e7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0029.obj",
+      "size_bytes": 388796,
+      "storage": "local_or_drive",
+      "sha256": "dd97d0d55315b2dc8e6f173f7e5b52f86b810c14e57806c5f00681cc2b7c4862"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0030.obj",
+      "size_bytes": 388948,
+      "storage": "local_or_drive",
+      "sha256": "bb933e526a5e3ad8c01ec035dc30b9587b67e01ed5d79615ec482296108e05f8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0031.obj",
+      "size_bytes": 388962,
+      "storage": "local_or_drive",
+      "sha256": "54e808ee070e0fc5ca90b2bac687d535f9b0460e912974b0bfecd36c21347a33"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0032.obj",
+      "size_bytes": 388986,
+      "storage": "local_or_drive",
+      "sha256": "4dc18fc19e305640036611208efadc6716080c79c2098942dd891eb81b3afc8a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0033.obj",
+      "size_bytes": 389078,
+      "storage": "local_or_drive",
+      "sha256": "a5c8c49b51b8e62e5658367a36d0715ac034a85d28daa6cfc72c32cf5e259132"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4",
+      "size_bytes": 219011,
+      "storage": "local_or_drive",
+      "sha256": "37bea28c32270556c5397543cabaff633c4418e174c371c17d4e2b4d1ab76b7c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4",
+      "size_bytes": 180942,
+      "storage": "local_or_drive",
+      "sha256": "efefaf33a749c996d529b1bc5a351a5a35121f23dec3954362178ad60b8cf14b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4",
+      "size_bytes": 140393,
+      "storage": "local_or_drive",
+      "sha256": "5402811109def6c0a6b880bffb772fff80a84986e8d256d59154bbe073c512c7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_pred.npy",
+      "size_bytes": 61328,
+      "storage": "local_or_drive",
+      "sha256": "8c3eb03f66e946f36123ce7d2b3441e37112851cab2b45964aa8d28132dee7b2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh",
+      "size_bytes": 46005,
+      "storage": "local_or_drive",
+      "sha256": "7450f22e7e98a8b8a8a2726b34b96868a6346438d8b6a989bfbbad552f0f3638"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.npy",
+      "size_bytes": 122528,
+      "storage": "local_or_drive",
+      "sha256": "fabca30aa091d3f3a904877eae221c6d3b1adf13a2a82b3f90baed4481baa19c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_pose_gt.npy",
+      "size_bytes": 61328,
+      "storage": "local_or_drive",
+      "sha256": "e4aba501fa18836f2b22cee7eb66f49189af8c4242571e9c05ba8fa6edb32505"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh",
+      "size_bytes": 45975,
+      "storage": "local_or_drive",
+      "sha256": "69ace1e15f592d6d8c6fa3d85222d0b905d402e7ce7d81934fec88705551f914"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.npy",
+      "size_bytes": 122528,
+      "storage": "local_or_drive",
+      "sha256": "61657886093a5eac0223b0bee2aabc51eff171e9ebd8ee2364071ed32703b76a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60_final.mp4",
+      "size_bytes": 133209,
+      "storage": "feishu_drive",
+      "sha256": "3452215c883271ad6ba9bf0780ec748a0750f8db4a755d923e7018a2abab3946",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/Ilwtb9ttYo3z58x5dItc1shZnwd"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 7172,
+      "storage": "github",
+      "sha256": "46ac19a41fc5595f40a7fc0ae5a21543462465b4a09705e180752dbfde36de0f"
+    },
+    {
+      "path": "REPORT_zh.md",
+      "size_bytes": 875,
+      "storage": "github",
+      "sha256": "a559556bde0a26dc5b2da0e132cdd50c8a228e18ce9ead3d8c188899ac087050"
+    },
+    {
+      "path": "run.json",
+      "size_bytes": 1655,
+      "storage": "github",
+      "sha256": "1a320a9ff006c7d6faf368af0de1739b7d2981c51e0fc52c8fcfeb23d68c6c5b"
+    },
+    {
+      "path": "scripts/run_batch.sh",
+      "size_bytes": 320,
+      "storage": "github",
+      "sha256": "43ae6ce7829302b510f6b69b70701f80d133562c04f591e00df6cea1403f0843"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 10494,
+      "storage": "github",
+      "sha256": "504db09a61d1edfe396e9509544bd8c9051901edf7a944cc6f17acac24a4e888"
+    }
+  ],
+  "file_summary": {
+    "total_files": 508,
+    "total_bytes": 224569623,
+    "github_files": 18,
+    "github_bytes": 354798,
+    "local_only_files": 490,
+    "local_only_bytes": 224214825,
+    "large_github_files": []
+  }
+}

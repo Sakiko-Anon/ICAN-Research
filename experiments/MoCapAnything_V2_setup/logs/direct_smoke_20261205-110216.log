@@ -1,0 +1,77 @@
+BEGIN direct_smoke 2026-12-05 11:02:16 +0800
+REASON: Codex smoke2 CODEX_PROCESS_EXIT=1 (workspace routing discovery timed out); Codex probe timeout; Kimi -p failed. Running existing .setup_work helpers without Coding Agent API.
+PROXIES: unset HTTP(S)_PROXY ALL_PROXY for this run. Historical failures used dead 127.0.0.1:10808.
+HF_HOME=/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf
+python=/home/felix/miniconda3/envs/mocapanything_v2/bin/python; 2.9.0+cu128 True NVIDIA GeForce RTX 5060 Laptop GPU
+pid, process_name, used_gpu_memory [MiB]
+=== download RMBG-1.4 ===
+usage: hf <command> [<args>]
+hf: error: unrecognized arguments: --local-dir-use-symlinks False
+RMBG_DOWNLOAD_EXIT=2
+=== download dinov2-large ===
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  [Previous line repeated 1 more time]
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models/facebook/dinov2-large/revision/main (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 165, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 2867, in repo_info
+    return method(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 2660, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 95, in send
+    return super().send(request, *args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models/facebook/dinov2-large/revision/main (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"), '(Request ID: 14123f38-d3ed-4a51-934a-afce80a55448)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/.setup_work/hf-retry-resume.py", line 32, in <module>
+    main()
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/hf.py", line 59, in main
+    service.run()
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 136, in run
+    print(self._download())  # Print path to downloaded files
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 169, in _download
+    return snapshot_download(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 248, in snapshot_download
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+DINO_DOWNLOAD_EXIT=1
+28K	/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4
+STOP: RMBG download failed; not starting smoke
+DIRECT_SMOKE_EXIT=rmbg_failed
+END direct_smoke 2026-12-05 11:04:13 +0800

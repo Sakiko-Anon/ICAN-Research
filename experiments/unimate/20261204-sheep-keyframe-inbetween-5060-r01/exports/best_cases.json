@@ -1,0 +1,20 @@
+{
+  "jump": {
+    "tag": "jump_aligned_42",
+    "seed": 42,
+    "selection": "Among the two aligned seeds, lowest interior mean joint-position error to the declared non-unique reference; endpoint and observation audits must pass.",
+    "candidate_interior_mean_joint_position_errors": {
+      "jump_aligned_42": 0.15173445027598542,
+      "jump_aligned_43": 0.279129488793419
+    }
+  },
+  "bow": {
+    "tag": "bow_aligned_42",
+    "seed": 42,
+    "selection": "Among the two aligned seeds, lowest interior mean joint-position error to the declared non-unique reference; endpoint and observation audits must pass.",
+    "candidate_interior_mean_joint_position_errors": {
+      "bow_aligned_42": 0.08060148671979386,
+      "bow_aligned_43": 0.08133758000328922
+    }
+  }
+}

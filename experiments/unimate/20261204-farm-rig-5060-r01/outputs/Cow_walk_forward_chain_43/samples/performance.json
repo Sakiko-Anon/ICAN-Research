@@ -1,0 +1,39 @@
+{
+  "arguments": {
+    "exp_dir": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3",
+    "model_path": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "seed": 43,
+    "output_dir": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Cow_walk_forward_chain_43/samples",
+    "num_repetitions": 1,
+    "cfg_scale": null,
+    "test_cases_json": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Cow/walk_forward/test_cases.json",
+    "test_cases_txt": null,
+    "asset": [
+      "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/Cow"
+    ],
+    "prompt": [],
+    "batch_size": 1,
+    "only_save_motion": false,
+    "save_ric": false,
+    "inbetween": false,
+    "keep_frames": "0,-1",
+    "motion_edit": false,
+    "keep_joints": "",
+    "gt_start_frame": null,
+    "motion_expand": false,
+    "expand_overlap": 10,
+    "cond_path": [],
+    "cond_dataset_type": null
+  },
+  "torch_version": "2.8.0+cu128",
+  "cuda_available": true,
+  "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "started_unix": 1796350326.2974315,
+  "status": "completed",
+  "elapsed_seconds": 38.63376404500002,
+  "torch_max_memory_allocated_bytes": 462630912,
+  "torch_max_memory_reserved_bytes": 541065216,
+  "torch_max_memory_allocated_mib": 441.19921875,
+  "torch_max_memory_reserved_mib": 516.0,
+  "finished_unix": 1796350365.6647024
+}

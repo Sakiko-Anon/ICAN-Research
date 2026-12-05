@@ -1,0 +1,8 @@
+12/05/2026 09:56:27 - INFO - matplotlib.font_manager - generated new fontManager
+usage: video2pose2rot.py [-h] [--config CONFIG]
+
+Inference script for Video2Pose
+
+options:
+  -h, --help       show this help message and exit
+  --config CONFIG  Path to the YAML config file

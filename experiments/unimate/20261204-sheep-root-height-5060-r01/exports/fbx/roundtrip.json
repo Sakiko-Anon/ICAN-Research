@@ -1,0 +1,14 @@
+{
+  "h_42": {
+    "frames": 60,
+    "fps": 30,
+    "glb_to_fbx_root_head_world_max_delta": 3.122362236350814e-08,
+    "fbx": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/exports/fbx/Sheep-h_42-rep_0-0.fbx"
+  },
+  "h_43": {
+    "frames": 60,
+    "fps": 30,
+    "glb_to_fbx_root_head_world_max_delta": 3.0719530773294423e-08,
+    "fbx": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-root-height-5060-r01/exports/fbx/Sheep-h_43-rep_0-0.fbx"
+  }
+}

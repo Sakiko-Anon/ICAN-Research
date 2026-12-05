@@ -27,16 +27,22 @@ secrets*.json
 /dancingbox/results_e2e/
 /dancingbox/retarget_test/
 /unimate/UniMate_Local/UniMate/
+/unimate/UniMate_Local/models/
+/unimate/UniMate_Local/artifacts/
+/unimate/UniMate_Local/logs/
 /unimate/UniMate_Local/assets/*
 !/unimate/UniMate_Local/assets/alpaca_diagnosis/
 /unimate/UniMate_Local/assets/alpaca_diagnosis/*
 !/unimate/UniMate_Local/assets/alpaca_diagnosis/ALPACA_RIG_DIAGNOSIS.md
 !/unimate/UniMate_Local/assets/alpaca_diagnosis/AB_MOTION_METRICS.json
+!/unimate/UniMate_Local/assets/alpaca_diagnosis/comparison/
+/unimate/UniMate_Local/assets/alpaca_diagnosis/comparison/*
+!/unimate/UniMate_Local/assets/alpaca_diagnosis/comparison/AB_keyframes.png
 /unimate/work_tmp/
 /unimate/nul
 /MoCapAnything_V2/
 
-# 实验重文件与缓存
+# 实验可重建缓存、重复文件、临时文件与大纹理/逐帧图像
 __pycache__/
 *.py[cod]
 .venv/
@@ -46,22 +52,33 @@ __pycache__/
 artifacts/
 checkpoints/
 datasets/
-inputs/
-intermediate/
-outputs/
-exports/
-references/
-roundtrip/
-superseded/
-logs/
-prompts/
-jobs/
+*.lock
+/experiments/**/intermediate/wheels/
+/experiments/**/intermediate/cache/
+/experiments/**/intermediate/tmp/
+/experiments/**/intermediate/matplotlib/
+fontlist-v*.json
+/experiments/**/intermediate/gradio/
+/experiments/**/intermediate/dataset/
+/experiments/**/superseded/
+/experiments/**/delivery_snapshot_*/
+/experiments/**/outputs/**/textures/
+/experiments/**/outputs/**/frames/
+/experiments/**/outputs/**/images/
+/experiments/**/outputs/**/input/
+/experiments/**/references/images/
+/experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/
+/experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/
+
+# 实验重文件与二进制产物（大文件统一归档飞书云盘，GitHub 保留索引与校验）
 *.log
+!/experiments/**/*.log
 *.zip
 *.7z
 *.tar
 *.tgz
 *.gz
+*.whl
 *.pt
 *.pth
 *.ckpt
@@ -76,6 +93,9 @@ jobs/
 *.blend[0-9]*
 *.glb
 *.gltf
+*.obj
+*.ply
+*.mtl
 *.bin
 *.mp4
 *.mov

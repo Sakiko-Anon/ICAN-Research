@@ -1,0 +1,8 @@
+**M4 PASS.** Under `danger-full-access`, `nvidia-smi` and PyTorch CUDA both detected the local RTX 5060 Laptop GPU. The precheck found no competing compute process.
+
+- **Official UniMate generations:** 32/32 completed and passed. Zero failures, zero NaN or Inf values, and a normalized kept-channel error range of **0.0–0.0**. The runner took **354.25 s**, with peak PyTorch VRAM of **433.24 MiB allocated / 514 MiB reserved**.
+- **Windows:** All 370 feature frames were covered. The final window used frames 315–369 and five repeated input padding frames with no kept channels.
+- **Linear baseline:** Passed all eight windows using the same Sparse anchors and the M2 two-bone IK constraints. The largest IK adjustment at a wrist anchor was **2.06 × 10⁻⁵** in canonical position units.
+- **Process exits:** GPU prechecks, the formal runner, and saved-artifact verification all exited **0**. M5–M8 were not started.
+
+[ M4 report](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/M4_REPORT.md) · [Execution note](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/CODEX_M4_NOTE.md) · [Status JSON](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m4_status.json) · [Runner log](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m4_runner.log) · [Per-window artifacts](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m4)

@@ -1,0 +1,29 @@
+LOG=/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/logs/codex_setup_20261205-092347.log
+LAST=/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/logs/codex_setup_last_message_20261205-092347.txt
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/scripts/run_codex_setup.sh: line 49: rg: command not found
+CODEX_PROCESS_EXIT=
+BEGIN mocapanything-v2-setup 2026-12-05 09:23:47 +0800
+resolved codex: /home/felix/.local/bin/codex -> /home/felix/.codex/packages/standalone/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex
+codex-cli 0.174.0
+target: /mnt/d/Projects/SSH/ican/MoCapAnything_V2
+sandbox: danger-full-access
+forbidden flags not used: --dangerously-bypass-approvals-and-sandbox --yolo --auto
+total 0
+drwxrwxrwx 1 felix felix 512 Dec  5 09:23 .
+drwxrwxrwx 1 felix felix 512 Dec  5 09:23 ..
+--- nvidia-smi before ---
+name, memory.total [MiB], memory.used [MiB], memory.free [MiB]
+NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 2933 MiB, 4967 MiB
+pid, process_name, used_gpu_memory [MiB]
+--- disk ---
+Filesystem      Size  Used Avail Use% Mounted on
+D:\             954G  645G  310G  68% /mnt/d
+/dev/sdd       1007G   66G  891G   7% /
+command: codex exec -s danger-full-access -C /mnt/d/Projects/SSH/ican/MoCapAnything_V2 --color never -o /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/logs/codex_setup_last_message_20261205-092347.txt <prompt>
+--- codex output ---
+Reading additional input from stdin...
+Not inside a trusted directory and --skip-git-repo-check was not specified.
+--- codex finished ---
+CODEX_PROCESS_EXIT=1
+elapsed_seconds=0
+END mocapanything-v2-setup 2026-12-05 09:23:48 +0800

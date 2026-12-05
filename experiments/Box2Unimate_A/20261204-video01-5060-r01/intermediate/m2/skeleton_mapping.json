@@ -1,0 +1,202 @@
+{
+  "physical_proxy": {
+    "torso_bbox": {
+      "bbox_index": 0,
+      "label": 1,
+      "maps_to": [
+        "Root_M/Hips",
+        "Spine1_M",
+        "Spine2_M",
+        "Chest_M"
+      ],
+      "role": "anchors standing root XZ (scaled) and mid-torso correspondence; local spine joints stay at T-pose (prior)."
+    },
+    "moving_arm_bbox_and_points": {
+      "bbox_index": 1,
+      "label": 2,
+      "side": "character_left",
+      "maps_to": [
+        "Shoulder_L",
+        "Elbow_L",
+        "Wrist_L"
+      ],
+      "note": "A single bbox cannot recover all joint angles. Wrist is ESTIMATED. Elbow is INFERRED by two-bone IK, never a MoCap observation."
+    },
+    "distal_endpoint": {
+      "maps_to": [
+        "Wrist_L"
+      ],
+      "status": "estimated"
+    },
+    "unoperated_arm": {
+      "side": "character_right",
+      "maps_to": [
+        "Scapula_R",
+        "Shoulder_R",
+        "Elbow_R",
+        "Wrist_R"
+      ],
+      "status": "prior_initial_Tpose"
+    },
+    "legs": {
+      "maps_to": [
+        "Hip_L",
+        "Knee_L",
+        "Ankle_L",
+        "Toes_L",
+        "Hip_R",
+        "Knee_R",
+        "Ankle_R",
+        "Toes_R"
+      ],
+      "status": "prior_initial_stance"
+    }
+  },
+  "side_rule": "Left/right from the character's own frame after T_world_to_target and official T-pose (Shoulder_L / Hip_L have +X). Not from image left/right (back view: image-right is character-left).",
+  "scale": {
+    "s_height_midtorso_over_torsoY0": 2.214014530470262,
+    "s_rootY_over_torsoY0": 1.96595248881168,
+    "s_skel_arm_over_bbox_long_extent": 0.496558285189238,
+    "s_midtorso_midarm_sep": 0.9180381289478506,
+    "torso_Y0_target": 0.4515536994866652,
+    "torso_Y_span_target": 0.0074834558239421645,
+    "arm_center_span_target": [
+      0.7409356166317884,
+      0.7468621040525054,
+      0.6111024476103756
+    ],
+    "skel_arm_shoulder_to_wrist": 0.400223017799623,
+    "bbox_long_extent": 0.8059940388409758,
+    "sep0_target": 0.2702061158119868,
+    "sep_skel_midtorso_midarm": 0.24805951699030257,
+    "s_skel_arm_over_arm_points_pca_span": 1.2047589699273327,
+    "s_attempt1_abandoned": 1.0613985494375917,
+    "s_attempt1_source": "mean(s_points, s_midtorso_midarm_sep)",
+    "s_attempt1_unreachable_fraction": 1.0,
+    "s_used": 0.496558285189238,
+    "s_used_source": "s_skel_arm_over_bbox_long_extent_and_t0_midarm_model",
+    "revision_note": "First M2 run with s=1.061 left all 371 frames unreachable. Scale was revised to the arm-extent / mid-arm t0 model (~0.497). Attempt-1 flags are kept under intermediate/m2/attempt1_s1p06/.",
+    "tvec": [
+      -1.384501753096235e-08,
+      0.7755237212631239,
+      0.0033388019179631852
+    ]
+  },
+  "points_diag": {
+    "n_mocap": 186,
+    "n_points": 73,
+    "finite_per_frame_min_max_median": [
+      73,
+      73,
+      73.0
+    ],
+    "t_pick_mocap": 0,
+    "n_finite": 73,
+    "pca_span_target": 0.3322017331182545,
+    "s_points": 1.2047589699273327
+  },
+  "joint_names": [
+    "Root_M",
+    "Spine1_M",
+    "Hip_L",
+    "Hip_R",
+    "Spine2_M",
+    "Knee_L",
+    "Knee_R",
+    "Chest_M",
+    "Ankle_L",
+    "Ankle_R",
+    "Scapula_R",
+    "Scapula_L",
+    "Neck_M",
+    "Toes_L",
+    "Toes_R",
+    "Shoulder_R",
+    "Shoulder_L",
+    "Head_M",
+    "Elbow_R",
+    "Elbow_L",
+    "Wrist_R",
+    "Wrist_L"
+  ],
+  "clean_joint_names": [
+    "Hips",
+    "Spine",
+    "Left Thigh",
+    "Right Thigh",
+    "Spine",
+    "Left Knee",
+    "Right Knee",
+    "Chest",
+    "Left Ankle",
+    "Right Ankle",
+    "Right Scapula",
+    "Left Scapula",
+    "Neck",
+    "Left Toe",
+    "Right Toe",
+    "Right Upper Arm",
+    "Left Upper Arm",
+    "Head",
+    "Right Elbow",
+    "Left Elbow",
+    "Right Wrist",
+    "Left Wrist"
+  ],
+  "parents": [
+    -1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    7,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    15,
+    16,
+    18,
+    19
+  ],
+  "face_pair": {
+    "right": "Shoulder_R",
+    "left": "Shoulder_L",
+    "body_axis": false,
+    "source": "shoulder",
+    "check": false
+  },
+  "bone_lengths_rest": {
+    "Root_M": 0.8877331193379309,
+    "Spine1_M": 0.07470864982447493,
+    "Hip_L": 0.06542880763046867,
+    "Hip_R": 0.06542880904990503,
+    "Spine2_M": 0.0747087353019512,
+    "Knee_L": 0.3905837268058322,
+    "Knee_R": 0.39058369831338635,
+    "Chest_M": 0.07470877804066464,
+    "Ankle_L": 0.4050451148286381,
+    "Ankle_R": 0.40504545674434783,
+    "Scapula_R": 0.11845170811875338,
+    "Scapula_L": 0.11845181367499387,
+    "Neck_M": 0.15076363149013344,
+    "Toes_L": 0.13894221344627483,
+    "Toes_R": 0.13894217318114707,
+    "Shoulder_R": 0.08195941680290603,
+    "Shoulder_L": 0.08195951651369082,
+    "Head_M": 0.07236139637131238,
+    "Elbow_R": 0.2177789000075427,
+    "Elbow_L": 0.2177792561045357,
+    "Wrist_R": 0.18258213623760006,
+    "Wrist_L": 0.1825825066291142
+  },
+  "fk_tpose_maxerr": 0.0
+}

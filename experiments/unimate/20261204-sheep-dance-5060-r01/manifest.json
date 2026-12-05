@@ -1,0 +1,1241 @@
+{
+  "schema_version": 2,
+  "run_id": "20261204-sheep-dance-5060-r01",
+  "project": "unimate",
+  "title": "UniMate 修脚链羊短动作与跳舞纯文本实验",
+  "date": "2026-12-04",
+  "status": "运行完成",
+  "summary": "完成 11 段纯文本生成、GLB 重导入蒙皮核验与统一相机预览（技术核验 PASS）；完整目标动作与可辨认舞蹈均为 0/11，仅 two_hops_quarter_turn_42 具两次垂直腾空。",
+  "execution": {
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "environment": "WSL Ubuntu-22.04; PyTorch 2.8.0+cu128; Blender 4.0.2",
+    "code_revision": null,
+    "weights": [
+      {
+        "name": "checkpoint_step_150000.pt",
+        "path": "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+        "sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "path": "inputs/prompts.json",
+      "desc": "首轮 4 条短动作/跳舞提示词",
+      "sha256": null
+    },
+    {
+      "path": "inputs/simple_head_tap.json",
+      "desc": "简化摇头点蹄提示词",
+      "sha256": null
+    }
+  ],
+  "primary_preview": "media/primary_simple_head_tap/primary_two_hops_quarter_turn_42_keyframes.jpg",
+  "feishu_drive": {
+    "folder_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/IO7qf53AZlP7iEdQLtVcFtGRnNb",
+    "primary_preview_url": "https://gcntfe9jqoe9.feishu.cn/file/I9zKbnZ1uoxqqsxCvn3cILUuny7",
+    "files": [
+      {
+        "name": "20261204-sheep-dance-5060-r01_binaries_all.zip",
+        "token": "XdJpbopILom46yxxSAGcvJL8nUe",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/XdJpbopILom46yxxSAGcvJL8nUe",
+        "local_path": null,
+        "size_bytes": 8223192,
+        "sha256": "0ef89b111d1fcc5b0e07d8cb6f1d530524c931ac1860b88f5e96f6d1ae352f72"
+      },
+      {
+        "name": "Sheep-two_hops_quarter_turn-rep_0-0.glb",
+        "token": "S7pKb28NRoHz3dxM2rncM2ZfnSf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/S7pKb28NRoHz3dxM2rncM2ZfnSf",
+        "local_path": "outputs/primary_42/samples/animated/Sheep-two_hops_quarter_turn-rep_0-0.glb",
+        "size_bytes": 130448,
+        "sha256": "0b122bd39f6bab3b52b595a2b8d6cd2819021db0eda42d40a41af29b055427cb"
+      },
+      {
+        "name": "primary_overview.mp4",
+        "token": "I9zKbnZ1uoxqqsxCvn3cILUuny7",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/I9zKbnZ1uoxqqsxCvn3cILUuny7",
+        "local_path": "media/primary/primary_overview.mp4",
+        "size_bytes": 999237,
+        "sha256": "e3da185f1d27ebf53b99cdb60946a17a65a068b35d0fc406c8dbd3ba9f43420b"
+      },
+      {
+        "name": "primary_two_hops_quarter_turn_42.mp4",
+        "token": "XvJEbQMseoDjmwxwqLicnHoHn4b",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/XvJEbQMseoDjmwxwqLicnHoHn4b",
+        "local_path": "media/primary/primary_two_hops_quarter_turn_42.mp4",
+        "size_bytes": 167646,
+        "sha256": "49e7bcae8d9bbea0ee8219229603c6b8fdabbdef7eef9b5a569c5af913d9828d"
+      },
+      {
+        "name": "simple_head_tap_overview.mp4",
+        "token": "QkBUbh6XPogNK9xB3c0coKChnfh",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/QkBUbh6XPogNK9xB3c0coKChnfh",
+        "local_path": "media/primary_simple_head_tap/simple_head_tap_overview.mp4",
+        "size_bytes": 293642,
+        "sha256": "6cc0dcfae140aca88ad9f29f1cffcfbf3cc34419128ff1e9030a899f03dd96fe"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "COMMANDS.md",
+      "size_bytes": 934,
+      "storage": "github",
+      "sha256": "bfe7b1789f5a770b2cc1930d9514dd75b990cfd765b56ae26c24988a1d0f7dfe"
+    },
+    {
+      "path": "config/README.md",
+      "size_bytes": 406,
+      "storage": "github",
+      "sha256": "2892d9dd24376f8ef06ac2485b32a9f6eba359e14b3dd29fd9a827fc1893fbd2"
+    },
+    {
+      "path": "evaluation.json",
+      "size_bytes": 22463,
+      "storage": "github",
+      "sha256": "1a40c3ae105d2f214da344ef25c41941af5ca0e0d4479fe09d3cee5785bdcb05"
+    },
+    {
+      "path": "geometry/primary_generic_dance_42.npz",
+      "size_bytes": 244591,
+      "storage": "local_or_drive",
+      "sha256": "fcc2c98401126fb4a434e08fa0a93ba5601fe0d57092c3dcb73044ad4fbb9819"
+    },
+    {
+      "path": "geometry/primary_generic_dance_43.npz",
+      "size_bytes": 243626,
+      "storage": "local_or_drive",
+      "sha256": "73aeef2b313cf9eb9ae1d62c76f3a6f052bb1508db0a516cf480cdefc771c62c"
+    },
+    {
+      "path": "geometry/primary_head_tap_42.npz",
+      "size_bytes": 242629,
+      "storage": "local_or_drive",
+      "sha256": "6c4bbdddbc1a4bc8e1c2a9b8ee20249ef361bfcb0a1df7183a11b492bc8d01cf"
+    },
+    {
+      "path": "geometry/primary_head_tap_43.npz",
+      "size_bytes": 241995,
+      "storage": "local_or_drive",
+      "sha256": "9b4de289f18f69b8c8820432597e6da83477b6733a5b4f6a2f1c48c0f03305a5"
+    },
+    {
+      "path": "geometry/primary_side_step_42.npz",
+      "size_bytes": 242215,
+      "storage": "local_or_drive",
+      "sha256": "101e5d8f5e93cc38088a60771e7f120873e73f08255404704c757a6fa6278c85"
+    },
+    {
+      "path": "geometry/primary_side_step_43.npz",
+      "size_bytes": 242355,
+      "storage": "local_or_drive",
+      "sha256": "4cb8890dbe69b131973516710149b5618ae60ba38027de80130bd95f202c861e"
+    },
+    {
+      "path": "geometry/primary_two_hops_quarter_turn_42.npz",
+      "size_bytes": 242430,
+      "storage": "local_or_drive",
+      "sha256": "efc3becb7067ac8616ef3e78f7bce5ae662275612e1221b6c2dac92e53397406"
+    },
+    {
+      "path": "geometry/primary_two_hops_quarter_turn_43.npz",
+      "size_bytes": 241973,
+      "storage": "local_or_drive",
+      "sha256": "e93a14de6f0e0f631afa148e5b2e9c21a3958140afa2b63f37478f32ae9c7f8f"
+    },
+    {
+      "path": "geometry/simple_head_tap_simple_head_tap_42.npz",
+      "size_bytes": 242051,
+      "storage": "local_or_drive",
+      "sha256": "50f96ce57c72a1a85cfa934953a9ff34d309e077c9ffdd55b61aae27725edce5"
+    },
+    {
+      "path": "geometry/simple_head_tap_simple_head_tap_43.npz",
+      "size_bytes": 241962,
+      "storage": "local_or_drive",
+      "sha256": "3bcf34d946e9d987a32a94e5f693aafb9eb5cacf21ac03ecbb488b73c138e141"
+    },
+    {
+      "path": "geometry/simple_head_tap_simple_head_tap_44.npz",
+      "size_bytes": 242320,
+      "storage": "local_or_drive",
+      "sha256": "a39d69facd82116da5636d040a7560498657f5eeac9bc9fb08c04e017e88159b"
+    },
+    {
+      "path": "inputs/prompts.json",
+      "size_bytes": 692,
+      "storage": "github",
+      "sha256": "f0c38fe1ef227b67f92e799f4055f6889006091867421a0c7fc264cc34dcf111"
+    },
+    {
+      "path": "inputs/simple_head_tap.json",
+      "size_bytes": 129,
+      "storage": "github",
+      "sha256": "b05274a935e64915721ac1a72ee4fb25be85f586709b608c55e1eff982237e0d"
+    },
+    {
+      "path": "intermediate/README.md",
+      "size_bytes": 265,
+      "storage": "github",
+      "sha256": "d64b1c45ad5739d7df485233ddd682f128f94b09deab491838c83b98dba59b46"
+    },
+    {
+      "path": "logs/audit_primary.log",
+      "size_bytes": 7733,
+      "storage": "github",
+      "sha256": "c6cf90635b03bd85add19fa8311f107191575e3b7eb0d659547d57bae206085f"
+    },
+    {
+      "path": "logs/audit_simple_head_tap.log",
+      "size_bytes": 3449,
+      "storage": "github",
+      "sha256": "aec1fc96965787aec3e47943785d6b9cc110b8c6976edeae63e83c72216c09c4"
+    },
+    {
+      "path": "logs/combine_provenance.log",
+      "size_bytes": 37,
+      "storage": "github",
+      "sha256": "2163429190d76ecebee5a8e072e2f7e0f2e21ea94cf341d5255aee371684af45"
+    },
+    {
+      "path": "logs/combined_preflight_attempt1.log",
+      "size_bytes": 137,
+      "storage": "github",
+      "sha256": "5594e6a84a379a57a0c164539add830164833293f55b84fe152da4418aff2403"
+    },
+    {
+      "path": "logs/mpl/fontlist-v390.json",
+      "size_bytes": 34199,
+      "storage": "local_or_drive",
+      "sha256": "d760c5d8620477743631f893046a0534c636d3749f686bf212925af1aa706e14"
+    },
+    {
+      "path": "logs/preflight_attempt2.log",
+      "size_bytes": 190,
+      "storage": "github",
+      "sha256": "34df7c2ee51a53dfeb059b2d2ec351931713920e79393865143843c5d07dfd13"
+    },
+    {
+      "path": "logs/render_combined.log",
+      "size_bytes": 2006,
+      "storage": "github",
+      "sha256": "56c2a199bc8f8126fd37882486fe8eb521212d81d1553d5eca0c7ad1c8591f00"
+    },
+    {
+      "path": "logs/render_primary.log",
+      "size_bytes": 1244,
+      "storage": "github",
+      "sha256": "06a9f6dab77117d477b5e25fb387d735bcb4c62c2d379504f7226b9bbb26d1c8"
+    },
+    {
+      "path": "logs/render_simple_head_tap.log",
+      "size_bytes": 689,
+      "storage": "github",
+      "sha256": "3d056854297c335e93a85265aa1adad4f3070160a409596228876e60138960ec"
+    },
+    {
+      "path": "logs/run_primary.log",
+      "size_bytes": 190,
+      "storage": "github",
+      "sha256": "d520f463e106957d89cdb42e76dbef227b2becfef1000f722ec31ffc73e3c9c6"
+    },
+    {
+      "path": "logs/run_simple_head_tap.log",
+      "size_bytes": 369,
+      "storage": "github",
+      "sha256": "36cbf7128b81d2f95ae460200d2e25961373c2a42d0af4db84505d4112382fc7"
+    },
+    {
+      "path": "logs/verify_combined.log",
+      "size_bytes": 171,
+      "storage": "github",
+      "sha256": "63e00a70c56c72fe1ca2e96bb550530d3361151ea1d491805eea69d9b66b6c71"
+    },
+    {
+      "path": "logs/verify_primary.log",
+      "size_bytes": 154,
+      "storage": "github",
+      "sha256": "b45d9f479c3b600e8a7c04fa081eccd4b22f141bf79e45e27d3f395b05fea358"
+    },
+    {
+      "path": "logs/verify_simple_head_tap.log",
+      "size_bytes": 161,
+      "storage": "github",
+      "sha256": "9050a0188e108075dc3c356ef39594ec425789004dd51f1b785dedced2d43d96"
+    },
+    {
+      "path": "logs_primary_driver.log",
+      "size_bytes": 524,
+      "storage": "github",
+      "sha256": "56fda05809260693eb84cbe4688284fcc742bd17b98379f2f69e75642189c021"
+    },
+    {
+      "path": "media/primary/primary_generic_dance_42.mp4",
+      "size_bytes": 145485,
+      "storage": "local_or_drive",
+      "sha256": "63068f83dfa15885f3c371c7d78fc61938dde261f5849176549b84ba8d38a767"
+    },
+    {
+      "path": "media/primary/primary_generic_dance_42_keyframes.jpg",
+      "size_bytes": 259573,
+      "storage": "local_or_drive",
+      "sha256": "e0229671f539427af5a34cdfd311e90ef38a9cde3a49a5852ae0de138e6535a5"
+    },
+    {
+      "path": "media/primary/primary_generic_dance_43.mp4",
+      "size_bytes": 180749,
+      "storage": "local_or_drive",
+      "sha256": "35290474552a9d82194505c922c99e83c0f3523183fed7019e4bc5ba47d0bccb"
+    },
+    {
+      "path": "media/primary/primary_generic_dance_43_keyframes.jpg",
+      "size_bytes": 258542,
+      "storage": "local_or_drive",
+      "sha256": "1345947402b5b644e3b479532b609f5d04e3069e9cbd35d68b2d4535fde0ceb9"
+    },
+    {
+      "path": "media/primary/primary_head_tap_42.mp4",
+      "size_bytes": 125466,
+      "storage": "local_or_drive",
+      "sha256": "ce1dceb2db042926a824e29bad75c47c005b9e31af91e1f0ea735e222d3f1a49"
+    },
+    {
+      "path": "media/primary/primary_head_tap_42_keyframes.jpg",
+      "size_bytes": 308957,
+      "storage": "local_or_drive",
+      "sha256": "f4da4cc4ca561d2bd0ba4a82447a8b6b56e140beb3fd24c05b0fcdf0afcb5a42"
+    },
+    {
+      "path": "media/primary/primary_head_tap_43.mp4",
+      "size_bytes": 93913,
+      "storage": "local_or_drive",
+      "sha256": "574da73208b5e7153b02fc2271ad179e3d82d545a6f9e65dfd89b1e6e9f7969f"
+    },
+    {
+      "path": "media/primary/primary_head_tap_43_keyframes.jpg",
+      "size_bytes": 308245,
+      "storage": "local_or_drive",
+      "sha256": "4ace1466b13b51f1e17a5ace42316dce5902f09f86d2c4c12c22b92affafbd84"
+    },
+    {
+      "path": "media/primary/primary_overview.mp4",
+      "size_bytes": 999237,
+      "storage": "feishu_drive",
+      "sha256": "e3da185f1d27ebf53b99cdb60946a17a65a068b35d0fc406c8dbd3ba9f43420b",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/I9zKbnZ1uoxqqsxCvn3cILUuny7"
+    },
+    {
+      "path": "media/primary/primary_overview_keyframes.jpg",
+      "size_bytes": 2407251,
+      "storage": "local_or_drive",
+      "sha256": "e16aab8852a5d518483807f02d7bc7d0bf7f36c983a8e81ba7e77476d3ef8663"
+    },
+    {
+      "path": "media/primary/primary_side_step_42.mp4",
+      "size_bytes": 105653,
+      "storage": "local_or_drive",
+      "sha256": "8da036216566143683b159fc2a59fd09b42366c53ed7fbd74651278e02653928"
+    },
+    {
+      "path": "media/primary/primary_side_step_42_keyframes.jpg",
+      "size_bytes": 319961,
+      "storage": "local_or_drive",
+      "sha256": "eac3e7dfc7840159dd0694d970756821bf341db82faf70c02932f72b67b64861"
+    },
+    {
+      "path": "media/primary/primary_side_step_43.mp4",
+      "size_bytes": 128599,
+      "storage": "local_or_drive",
+      "sha256": "245db3eb6fe9e82b5ee72cd1a99c8869343b01b467d9e4149569a868d26b3ce4"
+    },
+    {
+      "path": "media/primary/primary_side_step_43_keyframes.jpg",
+      "size_bytes": 320400,
+      "storage": "local_or_drive",
+      "sha256": "64133cb89a568f578cfead947cfd966d19fa564e907070caea3bd77037a18caa"
+    },
+    {
+      "path": "media/primary/primary_two_hops_quarter_turn_42.mp4",
+      "size_bytes": 167646,
+      "storage": "feishu_drive",
+      "sha256": "49e7bcae8d9bbea0ee8219229603c6b8fdabbdef7eef9b5a569c5af913d9828d",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/XvJEbQMseoDjmwxwqLicnHoHn4b"
+    },
+    {
+      "path": "media/primary/primary_two_hops_quarter_turn_42_keyframes.jpg",
+      "size_bytes": 301896,
+      "storage": "local_or_drive",
+      "sha256": "7482df3b3169de5ce52efc0f411f6c697d7d213a6d016984091d97ea46d087f2"
+    },
+    {
+      "path": "media/primary/primary_two_hops_quarter_turn_43.mp4",
+      "size_bytes": 93883,
+      "storage": "local_or_drive",
+      "sha256": "1b72f2f27d71438c8ab8e9a280267bcb509eae9d34a475bda3a9ed35e0d17063"
+    },
+    {
+      "path": "media/primary/primary_two_hops_quarter_turn_43_keyframes.jpg",
+      "size_bytes": 297992,
+      "storage": "local_or_drive",
+      "sha256": "8c348ab5867472284b3ed201e26077819800f68cb8fcd4d2ca868ea49d0faae9"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_generic_dance_42.mp4",
+      "size_bytes": 145485,
+      "storage": "local_or_drive",
+      "sha256": "63068f83dfa15885f3c371c7d78fc61938dde261f5849176549b84ba8d38a767"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_generic_dance_42_keyframes.jpg",
+      "size_bytes": 259573,
+      "storage": "github",
+      "sha256": "e0229671f539427af5a34cdfd311e90ef38a9cde3a49a5852ae0de138e6535a5"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_generic_dance_43.mp4",
+      "size_bytes": 180749,
+      "storage": "local_or_drive",
+      "sha256": "35290474552a9d82194505c922c99e83c0f3523183fed7019e4bc5ba47d0bccb"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_generic_dance_43_keyframes.jpg",
+      "size_bytes": 258542,
+      "storage": "github",
+      "sha256": "1345947402b5b644e3b479532b609f5d04e3069e9cbd35d68b2d4535fde0ceb9"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_head_tap_42.mp4",
+      "size_bytes": 125466,
+      "storage": "local_or_drive",
+      "sha256": "ce1dceb2db042926a824e29bad75c47c005b9e31af91e1f0ea735e222d3f1a49"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_head_tap_42_keyframes.jpg",
+      "size_bytes": 308957,
+      "storage": "github",
+      "sha256": "f4da4cc4ca561d2bd0ba4a82447a8b6b56e140beb3fd24c05b0fcdf0afcb5a42"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_head_tap_43.mp4",
+      "size_bytes": 93913,
+      "storage": "local_or_drive",
+      "sha256": "574da73208b5e7153b02fc2271ad179e3d82d545a6f9e65dfd89b1e6e9f7969f"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_head_tap_43_keyframes.jpg",
+      "size_bytes": 308245,
+      "storage": "github",
+      "sha256": "4ace1466b13b51f1e17a5ace42316dce5902f09f86d2c4c12c22b92affafbd84"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_overview.mp4",
+      "size_bytes": 999237,
+      "storage": "local_or_drive",
+      "sha256": "e3da185f1d27ebf53b99cdb60946a17a65a068b35d0fc406c8dbd3ba9f43420b"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_overview_keyframes.jpg",
+      "size_bytes": 2407251,
+      "storage": "github",
+      "sha256": "e16aab8852a5d518483807f02d7bc7d0bf7f36c983a8e81ba7e77476d3ef8663"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_side_step_42.mp4",
+      "size_bytes": 105653,
+      "storage": "local_or_drive",
+      "sha256": "8da036216566143683b159fc2a59fd09b42366c53ed7fbd74651278e02653928"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_side_step_42_keyframes.jpg",
+      "size_bytes": 319961,
+      "storage": "github",
+      "sha256": "eac3e7dfc7840159dd0694d970756821bf341db82faf70c02932f72b67b64861"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_side_step_43.mp4",
+      "size_bytes": 128599,
+      "storage": "local_or_drive",
+      "sha256": "245db3eb6fe9e82b5ee72cd1a99c8869343b01b467d9e4149569a868d26b3ce4"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_side_step_43_keyframes.jpg",
+      "size_bytes": 320400,
+      "storage": "github",
+      "sha256": "64133cb89a568f578cfead947cfd966d19fa564e907070caea3bd77037a18caa"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_two_hops_quarter_turn_42.mp4",
+      "size_bytes": 167646,
+      "storage": "local_or_drive",
+      "sha256": "49e7bcae8d9bbea0ee8219229603c6b8fdabbdef7eef9b5a569c5af913d9828d"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_two_hops_quarter_turn_42_keyframes.jpg",
+      "size_bytes": 301896,
+      "storage": "github",
+      "sha256": "7482df3b3169de5ce52efc0f411f6c697d7d213a6d016984091d97ea46d087f2"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_two_hops_quarter_turn_43.mp4",
+      "size_bytes": 93883,
+      "storage": "local_or_drive",
+      "sha256": "1b72f2f27d71438c8ab8e9a280267bcb509eae9d34a475bda3a9ed35e0d17063"
+    },
+    {
+      "path": "media/primary_simple_head_tap/primary_two_hops_quarter_turn_43_keyframes.jpg",
+      "size_bytes": 297992,
+      "storage": "github",
+      "sha256": "8c348ab5867472284b3ed201e26077819800f68cb8fcd4d2ca868ea49d0faae9"
+    },
+    {
+      "path": "media/primary_simple_head_tap/simple_head_tap_overview.mp4",
+      "size_bytes": 293642,
+      "storage": "feishu_drive",
+      "sha256": "6cc0dcfae140aca88ad9f29f1cffcfbf3cc34419128ff1e9030a899f03dd96fe",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/QkBUbh6XPogNK9xB3c0coKChnfh"
+    },
+    {
+      "path": "media/primary_simple_head_tap/simple_head_tap_overview_keyframes.jpg",
+      "size_bytes": 875601,
+      "storage": "github",
+      "sha256": "e4816cdfa6303d5b05c1e498f82fb68b81d09cf81408b9368c05186299f36bd5"
+    },
+    {
+      "path": "media/primary_simple_head_tap/simple_head_tap_simple_head_tap_42.mp4",
+      "size_bytes": 94031,
+      "storage": "local_or_drive",
+      "sha256": "a0e77b6ade668bd24c7e6ee965e8e5dd2eaacbd022cecaa4a2d55d9f7c77a438"
+    },
+    {
+      "path": "media/primary_simple_head_tap/simple_head_tap_simple_head_tap_42_keyframes.jpg",
+      "size_bytes": 287666,
+      "storage": "github",
+      "sha256": "7d67b88acd8093b2635aecd9690f03b60f6df1190d2155b895ab8ae999e90cb2"
+    },
+    {
+      "path": "media/primary_simple_head_tap/simple_head_tap_simple_head_tap_43.mp4",
+      "size_bytes": 128586,
+      "storage": "local_or_drive",
+      "sha256": "f26136a5d2220bca414a620b7c36b09932837f7faecfac10f345caefd0298321"
+    },
+    {
+      "path": "media/primary_simple_head_tap/simple_head_tap_simple_head_tap_43_keyframes.jpg",
+      "size_bytes": 289619,
+      "storage": "github",
+      "sha256": "73ad7b6bb6b937360ac48611d253075e0b6a536104c9751ba5cd5bf27a87307b"
+    },
+    {
+      "path": "media/primary_simple_head_tap/simple_head_tap_simple_head_tap_44.mp4",
+      "size_bytes": 84307,
+      "storage": "local_or_drive",
+      "sha256": "34a46e5f5769ab2f6cb3b5b243b8d291c179410522b7caa8ddc3ba712ab83c4c"
+    },
+    {
+      "path": "media/primary_simple_head_tap/simple_head_tap_simple_head_tap_44_keyframes.jpg",
+      "size_bytes": 288460,
+      "storage": "github",
+      "sha256": "220f48e98f17c5d9394420d248c8d55c07e018bb91f307b5662e67fcf5a43f5a"
+    },
+    {
+      "path": "media/simple_head_tap/simple_head_tap_overview.mp4",
+      "size_bytes": 316208,
+      "storage": "local_or_drive",
+      "sha256": "8ad4e20e3f66e2cd9e5d6232dfa9c142755b264b7a849324facc6a8de6b8990a"
+    },
+    {
+      "path": "media/simple_head_tap/simple_head_tap_overview_keyframes.jpg",
+      "size_bytes": 871410,
+      "storage": "local_or_drive",
+      "sha256": "6c1f4a2c75019e865c2c2064bebf3d806f21cbd7325e09e602ab99003bcb7346"
+    },
+    {
+      "path": "media/simple_head_tap/simple_head_tap_simple_head_tap_42.mp4",
+      "size_bytes": 98775,
+      "storage": "local_or_drive",
+      "sha256": "742d5ff54f8167dc8e9f57cf413ce8b01b58a5749094e4d15854bbae3eeb69cd"
+    },
+    {
+      "path": "media/simple_head_tap/simple_head_tap_simple_head_tap_42_keyframes.jpg",
+      "size_bytes": 286711,
+      "storage": "local_or_drive",
+      "sha256": "45bb1bf483a82814a88d5eaf9cf826ffe34ef9069b2749e28e2865d851104bee"
+    },
+    {
+      "path": "media/simple_head_tap/simple_head_tap_simple_head_tap_43.mp4",
+      "size_bytes": 138633,
+      "storage": "local_or_drive",
+      "sha256": "8ccc3a4d1081774d9fa6b5102a46b1a8a7fa94f55581ad686b93c054328d13e2"
+    },
+    {
+      "path": "media/simple_head_tap/simple_head_tap_simple_head_tap_43_keyframes.jpg",
+      "size_bytes": 288298,
+      "storage": "local_or_drive",
+      "sha256": "b462978a53dd01f67124e86aa77dedc86122f3bd1659bb39e5baf6013b23c23e"
+    },
+    {
+      "path": "media/simple_head_tap/simple_head_tap_simple_head_tap_44.mp4",
+      "size_bytes": 90070,
+      "storage": "local_or_drive",
+      "sha256": "5c42a00861116b03b1dd242c9cca1b37e37f34d4b51eb995aea840ba1a871c22"
+    },
+    {
+      "path": "media/simple_head_tap/simple_head_tap_simple_head_tap_44_keyframes.jpg",
+      "size_bytes": 286234,
+      "storage": "local_or_drive",
+      "sha256": "80345f42648cb7d9a05490a6ea7bb3c192736290910accc0d871af51af6831e1"
+    },
+    {
+      "path": "metrics_primary.json",
+      "size_bytes": 31005,
+      "storage": "github",
+      "sha256": "af2f2ef98767532beda566bbfe981c8995bf41757ced9a9217add08443e3915a"
+    },
+    {
+      "path": "metrics_primary_simple_head_tap.json",
+      "size_bytes": 42459,
+      "storage": "github",
+      "sha256": "734c4d6bcccc7588eb9219073fc3054c6b1fdba9c1a5f7e979dee72e67d3782b"
+    },
+    {
+      "path": "metrics_simple_head_tap.json",
+      "size_bytes": 11809,
+      "storage": "github",
+      "sha256": "e83daaa315585e80bda55fd7061631a5a69aa4a3ae171da44723bbdaa4f052ab"
+    },
+    {
+      "path": "outputs/primary_42/driver.log",
+      "size_bytes": 29206,
+      "storage": "github",
+      "sha256": "2db1fbf9a5f1e13624690135856d7eef42ef736582ef875c655129bc894d413e"
+    },
+    {
+      "path": "outputs/primary_42/export.log",
+      "size_bytes": 16158,
+      "storage": "github",
+      "sha256": "0b94d27fe5ed287c714d254e72e12b9dbcca86bfb9b5a230110949cc9f0a602d"
+    },
+    {
+      "path": "outputs/primary_42/sample.log",
+      "size_bytes": 9404,
+      "storage": "github",
+      "sha256": "88587df0b708bbe5d203f2b8ddaf7641bce454b30ea8b8272fbd0c40080f9416"
+    },
+    {
+      "path": "outputs/primary_42/samples/animated/Sheep-generic_dance-rep_0-0.fbx",
+      "size_bytes": 248124,
+      "storage": "local_or_drive",
+      "sha256": "daee5880018d1ab340b3dd38d5bbc3d1ff93b1d2088ad251d3e79ad881750ed4"
+    },
+    {
+      "path": "outputs/primary_42/samples/animated/Sheep-generic_dance-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "766ad667930c3aea60c317404fdcead11b85e632b1c203e4463815781d7d4906"
+    },
+    {
+      "path": "outputs/primary_42/samples/animated/Sheep-head_tap-rep_0-0.fbx",
+      "size_bytes": 245980,
+      "storage": "local_or_drive",
+      "sha256": "b30328f8ee498f8ee118da7ad54b8b762548655519de928ab4d797470d79cc17"
+    },
+    {
+      "path": "outputs/primary_42/samples/animated/Sheep-head_tap-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "629939e80aaf15bfbe12aad28806f521220e50b6df869a3c256dc1a85227e2b9"
+    },
+    {
+      "path": "outputs/primary_42/samples/animated/Sheep-side_step-rep_0-0.fbx",
+      "size_bytes": 244508,
+      "storage": "local_or_drive",
+      "sha256": "a2b6e18b6d70037386c22771fff059591b07ac5f87c4dc89ed6d0a83ef13803e"
+    },
+    {
+      "path": "outputs/primary_42/samples/animated/Sheep-side_step-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "3411c3a01acd8f0c8a4d9fdbb74d34f058cf032fd6825fa3c63db901b219acf9"
+    },
+    {
+      "path": "outputs/primary_42/samples/animated/Sheep-two_hops_quarter_turn-rep_0-0.fbx",
+      "size_bytes": 247884,
+      "storage": "local_or_drive",
+      "sha256": "c286ded6871a9efb2437c557aee80efdbb1b9c34b2057476f98c1c3b930b0275"
+    },
+    {
+      "path": "outputs/primary_42/samples/animated/Sheep-two_hops_quarter_turn-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "feishu_drive",
+      "sha256": "0b122bd39f6bab3b52b595a2b8d6cd2819021db0eda42d40a41af29b055427cb",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/S7pKb28NRoHz3dxM2rncM2ZfnSf"
+    },
+    {
+      "path": "outputs/primary_42/samples/animations/Sheep-generic_dance-rep_0-sample0_fk.mp4",
+      "size_bytes": 99017,
+      "storage": "local_or_drive",
+      "sha256": "655352f0657a01e7ef816f3fda75ca7b7b4df7dc1119d1221e4ef0c7104e3cc9"
+    },
+    {
+      "path": "outputs/primary_42/samples/animations/Sheep-head_tap-rep_0-sample0_fk.mp4",
+      "size_bytes": 94427,
+      "storage": "local_or_drive",
+      "sha256": "1ac1d0023eccd26a68aa13c31414492436f479c53260ff075cb4bf30740a01d0"
+    },
+    {
+      "path": "outputs/primary_42/samples/animations/Sheep-side_step-rep_0-sample0_fk.mp4",
+      "size_bytes": 71104,
+      "storage": "local_or_drive",
+      "sha256": "5957ea0b278916f453e63d4fad6b415564bddf3bc01c1d525b68e27e475ae6ff"
+    },
+    {
+      "path": "outputs/primary_42/samples/animations/Sheep-two_hops_quarter_turn-rep_0-sample0_fk.mp4",
+      "size_bytes": 104257,
+      "storage": "local_or_drive",
+      "sha256": "6cebaf898f74ed05360d5d55ca0dc2a32707b55759fc8423e5f588e797f54926"
+    },
+    {
+      "path": "outputs/primary_42/samples/animations/Sheep_tpos.png",
+      "size_bytes": 98405,
+      "storage": "github",
+      "sha256": "5d489d4a2370f5b2ed6906df3ea0c76c100c2d9846ec1c0b95dad269163a7872"
+    },
+    {
+      "path": "outputs/primary_42/samples/captions.json",
+      "size_bytes": 739,
+      "storage": "github",
+      "sha256": "4bb5539c0ff0c3d5655a12fec15a94685014f4e95ed7e118ab2260d35efcfbd2"
+    },
+    {
+      "path": "outputs/primary_42/samples/manifest.json",
+      "size_bytes": 3025,
+      "storage": "github",
+      "sha256": "c19b46b7982f4d32b1fd214d64918e4bdcb9a9c5487a05adaf73ad98303b8759"
+    },
+    {
+      "path": "outputs/primary_42/samples/motions/Sheep-generic_dance-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "e52c5ab5b6437d3acd9bb8082137c0f3221ac859da04447527cf742756ba4c3e"
+    },
+    {
+      "path": "outputs/primary_42/samples/motions/Sheep-head_tap-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "edd25d0f99ac3412335f94234fb0fb17b2f4566d6d92bc34e8a8c7cb5155d849"
+    },
+    {
+      "path": "outputs/primary_42/samples/motions/Sheep-side_step-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "7927d89d40c3540b67766a9c4761ff44084774f0ecc2531b6fda484b6462693e"
+    },
+    {
+      "path": "outputs/primary_42/samples/motions/Sheep-two_hops_quarter_turn-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "04518650b10b55f3da1fad8f1b2d298ed34cf69ef83ff0dab892568a3b89b064"
+    },
+    {
+      "path": "outputs/primary_42/samples/performance.json",
+      "size_bytes": 1531,
+      "storage": "github",
+      "sha256": "96b731b431802c7dd63baed572f6d42205ae99546e3ac7df7583c2f41cefab96"
+    },
+    {
+      "path": "outputs/primary_43/driver.log",
+      "size_bytes": 29206,
+      "storage": "github",
+      "sha256": "e99d46ceef91090562837fbe1479ebf1e6715516a0f479862780c0aeedabd3cc"
+    },
+    {
+      "path": "outputs/primary_43/export.log",
+      "size_bytes": 16154,
+      "storage": "github",
+      "sha256": "627a5ad8df1978301b026491f73902e0dd691dd5a26b9a170f681b89264765f0"
+    },
+    {
+      "path": "outputs/primary_43/sample.log",
+      "size_bytes": 9266,
+      "storage": "github",
+      "sha256": "90479747b7a8a4f6af8d9b1bba167f4693818b989718a74a6cf4ffda630310bc"
+    },
+    {
+      "path": "outputs/primary_43/samples/animated/Sheep-generic_dance-rep_0-0.fbx",
+      "size_bytes": 248812,
+      "storage": "local_or_drive",
+      "sha256": "b48ebef0d639b709ed86cef08ee075328bb1025bc7033660f530f3ec74180f41"
+    },
+    {
+      "path": "outputs/primary_43/samples/animated/Sheep-generic_dance-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "e9b41fbc1b9178da1e323617ed2b038cedaae3f1da005f6493a03be2c5351ad6"
+    },
+    {
+      "path": "outputs/primary_43/samples/animated/Sheep-head_tap-rep_0-0.fbx",
+      "size_bytes": 243308,
+      "storage": "local_or_drive",
+      "sha256": "2a032bafe483fa872c4f78038577f4e5330c207424c74fc7c5f625fcab6ea4b9"
+    },
+    {
+      "path": "outputs/primary_43/samples/animated/Sheep-head_tap-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "e730b5f838a4e4887d9903bfe59123da2c4ecb50f01d50e302421bd329a8d90c"
+    },
+    {
+      "path": "outputs/primary_43/samples/animated/Sheep-side_step-rep_0-0.fbx",
+      "size_bytes": 246124,
+      "storage": "local_or_drive",
+      "sha256": "09440b7f0179194b680008270d9df7fdebc51f52f4de81679bac37b029c0ca83"
+    },
+    {
+      "path": "outputs/primary_43/samples/animated/Sheep-side_step-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "7127bc7c864a79406767f36a345f7f4da43bc0c9ff88f16072ada666093bd13a"
+    },
+    {
+      "path": "outputs/primary_43/samples/animated/Sheep-two_hops_quarter_turn-rep_0-0.fbx",
+      "size_bytes": 244716,
+      "storage": "local_or_drive",
+      "sha256": "c60408867e91acda61e346be53d4c3e30182d860425fa4c0951a9bcba8cd5fd9"
+    },
+    {
+      "path": "outputs/primary_43/samples/animated/Sheep-two_hops_quarter_turn-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "c827a02b5d09f6c23c37b63bb4cf8f6e71338e25088c169a9036f19762a48072"
+    },
+    {
+      "path": "outputs/primary_43/samples/animations/Sheep-generic_dance-rep_0-sample0_fk.mp4",
+      "size_bytes": 103649,
+      "storage": "local_or_drive",
+      "sha256": "5db966181e6cd08d55a21dda7c1f95b28861fbe67e175097b5a6c808832e6b84"
+    },
+    {
+      "path": "outputs/primary_43/samples/animations/Sheep-head_tap-rep_0-sample0_fk.mp4",
+      "size_bytes": 68031,
+      "storage": "local_or_drive",
+      "sha256": "57a8f02ad7c796243ad3dd131fe85a4b956849612d670fe9db463554337a549d"
+    },
+    {
+      "path": "outputs/primary_43/samples/animations/Sheep-side_step-rep_0-sample0_fk.mp4",
+      "size_bytes": 84195,
+      "storage": "local_or_drive",
+      "sha256": "e3938c019e1a6d80700280a7dc7d5085528974742f3b1b0bcafe6dc8e2d7dcc6"
+    },
+    {
+      "path": "outputs/primary_43/samples/animations/Sheep-two_hops_quarter_turn-rep_0-sample0_fk.mp4",
+      "size_bytes": 68718,
+      "storage": "local_or_drive",
+      "sha256": "19f7a899385a8cd462b83391b49b8ea7d61a4eaff4b94047451022ed2c23d27b"
+    },
+    {
+      "path": "outputs/primary_43/samples/animations/Sheep_tpos.png",
+      "size_bytes": 98405,
+      "storage": "github",
+      "sha256": "5d489d4a2370f5b2ed6906df3ea0c76c100c2d9846ec1c0b95dad269163a7872"
+    },
+    {
+      "path": "outputs/primary_43/samples/captions.json",
+      "size_bytes": 739,
+      "storage": "github",
+      "sha256": "4bb5539c0ff0c3d5655a12fec15a94685014f4e95ed7e118ab2260d35efcfbd2"
+    },
+    {
+      "path": "outputs/primary_43/samples/manifest.json",
+      "size_bytes": 3025,
+      "storage": "github",
+      "sha256": "96e06b9a7207cd50f327212f50758729468e31d88098d0f343d2c100a80ba426"
+    },
+    {
+      "path": "outputs/primary_43/samples/motions/Sheep-generic_dance-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "2eed28324fc544000d6914b65ffe8720a7468c8e9dcfef8e916665484deb95a2"
+    },
+    {
+      "path": "outputs/primary_43/samples/motions/Sheep-head_tap-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "fab2296544d544d610cf19c4475b7d9234e36480a5d4ce9eb0f6aaa17e88a18c"
+    },
+    {
+      "path": "outputs/primary_43/samples/motions/Sheep-side_step-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "c9f615fefaef053fc57d436ba90482610408b9e4e79fb7c9d4c55b096ee58bba"
+    },
+    {
+      "path": "outputs/primary_43/samples/motions/Sheep-two_hops_quarter_turn-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "5f53ae178a514640efb900a4ff0bbb9f97e91b67b064f8d3fbe9f76b0beaa359"
+    },
+    {
+      "path": "outputs/primary_43/samples/performance.json",
+      "size_bytes": 1536,
+      "storage": "github",
+      "sha256": "631e1fc57f0277f5b415745e8f9c72306b6e2b938a51b3020eee99d93d6bd6b0"
+    },
+    {
+      "path": "outputs/simple_head_tap_42/driver.log",
+      "size_bytes": 29230,
+      "storage": "github",
+      "sha256": "afbf56ade448835eb4f1dd1b3a24f9a235adc0292268d6675a48d69a4237ac01"
+    },
+    {
+      "path": "outputs/simple_head_tap_42/export.log",
+      "size_bytes": 4496,
+      "storage": "github",
+      "sha256": "256afe08d013daf83e331c6b4941f43678526206470180b32ab511f469c88c53"
+    },
+    {
+      "path": "outputs/simple_head_tap_42/sample.log",
+      "size_bytes": 6331,
+      "storage": "github",
+      "sha256": "e4f773bed1517746de0b8c2bb16172d377005cb2830ad9ff4161f7917516e7a3"
+    },
+    {
+      "path": "outputs/simple_head_tap_42/samples/animated/Sheep-simple_head_tap-rep_0-0.fbx",
+      "size_bytes": 243148,
+      "storage": "local_or_drive",
+      "sha256": "b234aae15310d092632e01d98c4b1dcb1b79c3bf0b6090624861846d7314bb84"
+    },
+    {
+      "path": "outputs/simple_head_tap_42/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "d403be9497da2a235074e6de5b88e89d59bfe81d8d1d2afdbd3af6a2b9a638c0"
+    },
+    {
+      "path": "outputs/simple_head_tap_42/samples/animations/Sheep-simple_head_tap-rep_0-sample0_fk.mp4",
+      "size_bytes": 65986,
+      "storage": "local_or_drive",
+      "sha256": "9298c7dd2b79649570056c30506b057a1d65cf6dac3f56459143802bfd15e3ed"
+    },
+    {
+      "path": "outputs/simple_head_tap_42/samples/animations/Sheep_tpos.png",
+      "size_bytes": 98405,
+      "storage": "github",
+      "sha256": "5d489d4a2370f5b2ed6906df3ea0c76c100c2d9846ec1c0b95dad269163a7872"
+    },
+    {
+      "path": "outputs/simple_head_tap_42/samples/captions.json",
+      "size_bytes": 140,
+      "storage": "github",
+      "sha256": "0a82eba6de572f4948c553b0b1e22a31bb605b398ca81d66e7866bfe34b91fdb"
+    },
+    {
+      "path": "outputs/simple_head_tap_42/samples/manifest.json",
+      "size_bytes": 1841,
+      "storage": "github",
+      "sha256": "37e0387bffa79ce31cdc2dd8d7830ce40a59914ec758e1f36c2ef19dfc379c85"
+    },
+    {
+      "path": "outputs/simple_head_tap_42/samples/motions/Sheep-simple_head_tap-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "91f37252c82a5fcb3db39c58e62d6a6370427d34bbb417f7351d5a510db40c2d"
+    },
+    {
+      "path": "outputs/simple_head_tap_42/samples/performance.json",
+      "size_bytes": 1552,
+      "storage": "github",
+      "sha256": "fd99689e41aaaae397427618bf0c96911cabaa86cb7e41a77f5da0c3a5054a4c"
+    },
+    {
+      "path": "outputs/simple_head_tap_43/driver.log",
+      "size_bytes": 29230,
+      "storage": "github",
+      "sha256": "233c6bfbaf14052d3f46d58108a2619eceec9c2c7bfb5759bfd3ec337fa441de"
+    },
+    {
+      "path": "outputs/simple_head_tap_43/export.log",
+      "size_bytes": 4495,
+      "storage": "github",
+      "sha256": "952a4001f29242ef000de99dfbd885525b8de07c4fc92e155bbfb89a8da3dace"
+    },
+    {
+      "path": "outputs/simple_head_tap_43/sample.log",
+      "size_bytes": 6183,
+      "storage": "github",
+      "sha256": "78c47ca6def2ee17e4f0d3eea8b89c45084e6c8766b5a266ec9164faba2d3229"
+    },
+    {
+      "path": "outputs/simple_head_tap_43/samples/animated/Sheep-simple_head_tap-rep_0-0.fbx",
+      "size_bytes": 245260,
+      "storage": "local_or_drive",
+      "sha256": "f43d1fd1a70948c91219c334061c35da427d40941871f6bbabbb1ea856ad15d6"
+    },
+    {
+      "path": "outputs/simple_head_tap_43/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "234b444e25725209879be9d7757a48cf61b085a350f58494e2cd18ce6c079146"
+    },
+    {
+      "path": "outputs/simple_head_tap_43/samples/animations/Sheep-simple_head_tap-rep_0-sample0_fk.mp4",
+      "size_bytes": 94265,
+      "storage": "local_or_drive",
+      "sha256": "5065a24b84d02057678466f87bdc84818abb392bab290685697848b8b0e1e1ea"
+    },
+    {
+      "path": "outputs/simple_head_tap_43/samples/animations/Sheep_tpos.png",
+      "size_bytes": 98405,
+      "storage": "github",
+      "sha256": "5d489d4a2370f5b2ed6906df3ea0c76c100c2d9846ec1c0b95dad269163a7872"
+    },
+    {
+      "path": "outputs/simple_head_tap_43/samples/captions.json",
+      "size_bytes": 140,
+      "storage": "github",
+      "sha256": "0a82eba6de572f4948c553b0b1e22a31bb605b398ca81d66e7866bfe34b91fdb"
+    },
+    {
+      "path": "outputs/simple_head_tap_43/samples/manifest.json",
+      "size_bytes": 1841,
+      "storage": "github",
+      "sha256": "1d6192ff95c7daa38fb4b2781979ddd4d093b51d8d9d725fb441aa0b7d9040b6"
+    },
+    {
+      "path": "outputs/simple_head_tap_43/samples/motions/Sheep-simple_head_tap-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "22cff5c8361632513c8c1b9820c1bcd383e157958723c17926a1639c3afcf0f3"
+    },
+    {
+      "path": "outputs/simple_head_tap_43/samples/performance.json",
+      "size_bytes": 1547,
+      "storage": "github",
+      "sha256": "e3e1a776802db4191e438b06b32eb0cdbc8144624a7d6931a64982818f203213"
+    },
+    {
+      "path": "outputs/simple_head_tap_44/driver.log",
+      "size_bytes": 29230,
+      "storage": "github",
+      "sha256": "720c96866d544331c576024b2f4374b27fa1bcbf4c97832c2c35d52ddb1abbc7"
+    },
+    {
+      "path": "outputs/simple_head_tap_44/export.log",
+      "size_bytes": 4496,
+      "storage": "github",
+      "sha256": "a7ba5f804b17c23163ed0323d219430746a07a741db8bad18a9ba0ca0d4a6d99"
+    },
+    {
+      "path": "outputs/simple_head_tap_44/sample.log",
+      "size_bytes": 6188,
+      "storage": "github",
+      "sha256": "3568a373117702478404762dc10a56c2c2c604c140b06ce16139d42a953bed5e"
+    },
+    {
+      "path": "outputs/simple_head_tap_44/samples/animated/Sheep-simple_head_tap-rep_0-0.fbx",
+      "size_bytes": 242476,
+      "storage": "local_or_drive",
+      "sha256": "b5c88e88c0862c4c291193bd428c7290c3bd0bf7eeece1bf26e1ee4ae0ebd6ca"
+    },
+    {
+      "path": "outputs/simple_head_tap_44/samples/animated/Sheep-simple_head_tap-rep_0-0.glb",
+      "size_bytes": 130448,
+      "storage": "local_or_drive",
+      "sha256": "6f26e6bcd0e3251c0ed413d8d0b02c3a0bdfa9bf176b8a2f80483c6675beceff"
+    },
+    {
+      "path": "outputs/simple_head_tap_44/samples/animations/Sheep-simple_head_tap-rep_0-sample0_fk.mp4",
+      "size_bytes": 59981,
+      "storage": "local_or_drive",
+      "sha256": "5afe7def45231b9df05be1c838e8ad44befcd370ab53f073a390a10222ac1a4c"
+    },
+    {
+      "path": "outputs/simple_head_tap_44/samples/animations/Sheep_tpos.png",
+      "size_bytes": 98405,
+      "storage": "github",
+      "sha256": "5d489d4a2370f5b2ed6906df3ea0c76c100c2d9846ec1c0b95dad269163a7872"
+    },
+    {
+      "path": "outputs/simple_head_tap_44/samples/captions.json",
+      "size_bytes": 140,
+      "storage": "github",
+      "sha256": "0a82eba6de572f4948c553b0b1e22a31bb605b398ca81d66e7866bfe34b91fdb"
+    },
+    {
+      "path": "outputs/simple_head_tap_44/samples/manifest.json",
+      "size_bytes": 1841,
+      "storage": "github",
+      "sha256": "00bc918a1fe32c0cd8693d77b43ba435cbf2e69c3f57bd0c49f14a1bd9dbf875"
+    },
+    {
+      "path": "outputs/simple_head_tap_44/samples/motions/Sheep-simple_head_tap-rep_0-0.npy",
+      "size_bytes": 69248,
+      "storage": "local_or_drive",
+      "sha256": "ce296a99ed84557219b80dfefd56c47bd5a2213e1a4d82d45cef60d6c33d9416"
+    },
+    {
+      "path": "outputs/simple_head_tap_44/samples/performance.json",
+      "size_bytes": 1552,
+      "storage": "github",
+      "sha256": "dc633f2ddfc92197e71c3c5bd7f9ebd8371a57e53f7d52227e30e69370dc81fc"
+    },
+    {
+      "path": "per_frame_metrics_primary.csv",
+      "size_bytes": 134460,
+      "storage": "github",
+      "sha256": "3e146c3831edf81f8722d7a415bafd3fac0ac90b0c002169a24f1347a5d883eb"
+    },
+    {
+      "path": "per_frame_metrics_primary_simple_head_tap.csv",
+      "size_bytes": 188774,
+      "storage": "github",
+      "sha256": "2072ea44b887fafea11f9a9d031fc706af3d3a829fe9448f36b16c587cafd38e"
+    },
+    {
+      "path": "per_frame_metrics_simple_head_tap.csv",
+      "size_bytes": 54554,
+      "storage": "github",
+      "sha256": "12e3a771ce5d07a23175c14eef85bc10f1e53dd75ae375ba1ffd587c19b1b760"
+    },
+    {
+      "path": "preview_manifest_primary.json",
+      "size_bytes": 17251,
+      "storage": "github",
+      "sha256": "9d06f1f215a4fdb1056ab7fe0088e61528096a4b058b26dcaf9fa2efb1a23910"
+    },
+    {
+      "path": "preview_manifest_primary_simple_head_tap.json",
+      "size_bytes": 25119,
+      "storage": "github",
+      "sha256": "2cecf91a8e4acc4d4247d40c5f95edf7872f32d309ffa3cf330d3f6250a90e6b"
+    },
+    {
+      "path": "preview_manifest_simple_head_tap.json",
+      "size_bytes": 8016,
+      "storage": "github",
+      "sha256": "1445200b1a0ff72e5bfe0b55198f04a10ec0ad21352d83029ec44c2209f83f68"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 4618,
+      "storage": "github",
+      "sha256": "5966f8b1ddf25cf5c978778218c764d64aab805a26dd53a7b47e693069c134dc"
+    },
+    {
+      "path": "REPORT_zh.md",
+      "size_bytes": 13226,
+      "storage": "github",
+      "sha256": "42b33e9e4f570a0f51d2ed15eccba810f73e7d1bc96649b2650a5bf622a52a45"
+    },
+    {
+      "path": "scripts/audit_and_render_primary.sh",
+      "size_bytes": 433,
+      "storage": "github",
+      "sha256": "7ac7c6402f2b0a4f4856e871ab457b516f17c091e97ec656461413a6c8dc7fc2"
+    },
+    {
+      "path": "scripts/audit_and_render_simple.sh",
+      "size_bytes": 618,
+      "storage": "github",
+      "sha256": "c07524430d23daa16370c663b961c6ae3d77af88b2e5f44f757d86020fa7d1c5"
+    },
+    {
+      "path": "scripts/audit_skins.py",
+      "size_bytes": 11224,
+      "storage": "github",
+      "sha256": "9c16da5a6834ab601bc78359f00d7dd92fa951b6fa6463f196f955d4468696bd"
+    },
+    {
+      "path": "scripts/build_evaluation.py",
+      "size_bytes": 7181,
+      "storage": "github",
+      "sha256": "8379cb2181914861980206ac9832c999074425ec4c38a7bc47054b2889ab9bf8"
+    },
+    {
+      "path": "scripts/combine_provenance.py",
+      "size_bytes": 1199,
+      "storage": "github",
+      "sha256": "2db217f8ae3881bafd36f931b2ce4b9c9fe239ad744ef482ff26497fd3123755"
+    },
+    {
+      "path": "scripts/render_previews.py",
+      "size_bytes": 8555,
+      "storage": "github",
+      "sha256": "92cb59bffe9d45b59421dff232736bd4ec636a390fcf9af34d6bafca51ffb0aa"
+    },
+    {
+      "path": "scripts/run_primary.sh",
+      "size_bytes": 425,
+      "storage": "github",
+      "sha256": "023ca354e6ba88b976affa2946659326b3a9b469ba511785dd9f1a14cae6600b"
+    },
+    {
+      "path": "scripts/run_text_group.sh",
+      "size_bytes": 484,
+      "storage": "github",
+      "sha256": "ca809556a6891d5ec92e05cd160c98ae9cf5ac43725962ed9241824c0cec3cee"
+    },
+    {
+      "path": "scripts/sample_primary.sh",
+      "size_bytes": 1317,
+      "storage": "github",
+      "sha256": "d26d7551c4016e492132997f3f9a55f43b745eff5bafd87ae5791ce1886e675b"
+    },
+    {
+      "path": "scripts/sample_text.sh",
+      "size_bytes": 1346,
+      "storage": "github",
+      "sha256": "6d44f45562c2637fe837121e3041d149d63ea34c5d3dfb1b0185f3ec131b7027"
+    },
+    {
+      "path": "scripts/verify_artifacts.py",
+      "size_bytes": 3767,
+      "storage": "github",
+      "sha256": "f6e2613c33f7ef826ab25979c3c20119dce701f846883b564031d80010f88cbd"
+    },
+    {
+      "path": "sources_primary.json",
+      "size_bytes": 7474,
+      "storage": "github",
+      "sha256": "f37b46f73ddc35540c817073becd6473719adf6b700ce4878ceac208fcd4e9c5"
+    },
+    {
+      "path": "sources_primary_simple_head_tap.json",
+      "size_bytes": 10315,
+      "storage": "github",
+      "sha256": "4da5b94f3885369bfe9dfd285456ebb32486c40d31715ba7e0da1dc90df725f8"
+    },
+    {
+      "path": "sources_simple_head_tap.json",
+      "size_bytes": 2843,
+      "storage": "github",
+      "sha256": "882f810af9b78dfc63be353b90a8e7accf354daf48237b0b1cbf24ce6dfb828c"
+    },
+    {
+      "path": "verification_primary.json",
+      "size_bytes": 11049,
+      "storage": "github",
+      "sha256": "4081d568775d4f0032a4a57ea9361ddf3b4c7c8d68ec75546f1f320d574cefe0"
+    },
+    {
+      "path": "verification_primary_simple_head_tap.json",
+      "size_bytes": 16033,
+      "storage": "github",
+      "sha256": "aabf98a168639f2a6e1e0dc79f9dced9cb33e845176eb3f6384204061de8fa15"
+    },
+    {
+      "path": "verification_simple_head_tap.json",
+      "size_bytes": 5368,
+      "storage": "github",
+      "sha256": "2818670e46c26431155a3b97e1d97bd6fb640054dfed2bf975c8e2f09e63f805"
+    }
+  ],
+  "file_summary": {
+    "total_files": 191,
+    "total_bytes": 28283471,
+    "github_files": 96,
+    "github_bytes": 7929515,
+    "local_only_files": 95,
+    "local_only_bytes": 20353956,
+    "large_github_files": []
+  }
+}

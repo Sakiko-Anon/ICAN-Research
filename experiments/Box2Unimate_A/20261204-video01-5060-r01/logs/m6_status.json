@@ -1,0 +1,47 @@
+{
+  "stage": "M6",
+  "status": "PASS",
+  "RUN_START": "2026-12-04T23:29:34+08:00",
+  "RUN_END": "2026-12-04T23:32:45+08:00",
+  "timezone": "Asia/Shanghai",
+  "exit": 0,
+  "device": "CPU",
+  "blender_cli": "4.0.2",
+  "conda_bpy": "4.0.0",
+  "process_exits": {
+    "blender_cli": 0,
+    "cli_loguru": 1,
+    "conda_bpy": 0,
+    "comparison": 0,
+    "export_Box2Unimate_A_dense_seed43": 0,
+    "export_Box2Unimate_A_sparse_seed43": 0,
+    "verify_Box2Unimate_A_dense_seed42.glb": 0,
+    "verify_Box2Unimate_A_dense_seed42.fbx": 0,
+    "export_Box2Unimate_A_sparse_seed42": 0,
+    "verify_Box2Unimate_A_sparse_seed42.glb": 0,
+    "verify_Box2Unimate_A_dense_seed43.glb": 0,
+    "verify_Box2Unimate_A_sparse_seed42.fbx": 0,
+    "verify_Box2Unimate_A_sparse_seed43.glb": 0,
+    "preservation": 0,
+    "export_Box2Unimate_A_dense_seed42": 0
+  },
+  "files": [
+    "outputs/animated/Box2Unimate_A_dense_seed42.glb",
+    "outputs/animated/Box2Unimate_A_dense_seed43.glb",
+    "outputs/animated/Box2Unimate_A_sparse_seed42.glb",
+    "outputs/animated/Box2Unimate_A_sparse_seed43.glb",
+    "outputs/animated/Box2Unimate_A_dense_seed42.fbx",
+    "outputs/animated/Box2Unimate_A_sparse_seed42.fbx",
+    "outputs/animated/Box2Unimate_A_comparison.mp4"
+  ],
+  "comparison": "intermediate/m6/comparison.json",
+  "reimport": [
+    "intermediate/m6/Box2Unimate_A_dense_seed42.glb.json",
+    "intermediate/m6/Box2Unimate_A_dense_seed43.glb.json",
+    "intermediate/m6/Box2Unimate_A_sparse_seed42.glb.json",
+    "intermediate/m6/Box2Unimate_A_sparse_seed43.glb.json",
+    "intermediate/m6/Box2Unimate_A_dense_seed42.fbx.json",
+    "intermediate/m6/Box2Unimate_A_sparse_seed42.fbx.json"
+  ],
+  "m7_plus_started": false
+}

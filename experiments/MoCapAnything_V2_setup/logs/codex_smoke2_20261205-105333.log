@@ -1,0 +1,63 @@
+BEGIN smoke2 2026-12-05 10:53:33 +0800
+resolved codex: /home/felix/.local/bin/codex -> /home/felix/.codex/packages/standalone/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex
+codex-cli 0.174.0
+target: /mnt/d/Projects/SSH/ican/MoCapAnything_V2
+HEAD: c99fb22c2f6001958c73c197065322b98ca0b93b
+sandbox: danger-full-access
+proxies unset for this runner
+note: previous abort 105311 was false positive from loose pgrep
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 5060 Laptop GPU, 3069 MiB, 8151 MiB
+pid, process_name, used_gpu_memory [MiB]
+--- codex ---
+Reading additional input from stdin...
+2026-12-05T02:53:39.127514Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-05T02:53:39.202027Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-05T02:53:44.206167Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /mnt/d/Projects/SSH/ican/MoCapAnything_V2
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2441f-086f-72d3-8a9f-d7a97c7ec374
+--------
+user
+继续任务 20261205-mocapanything-v2-setup。上一轮 wedged Codex 已在 10:52 CST 被授权结束（pid 442/480）。当前事实：
+- 仓库 /mnt/d/Projects/SSH/ican/MoCapAnything_V2 HEAD c99fb22…，env mocapanything_v2，torch 2.9.0+cu128，RTX 5060 CUDA OK
+- 权重 video2pos2rot_epoch60.pt 已在
+- zoo1030 + nbg_zoo 五条官方视频已齐；完整 sample 剩余文件非必须
+- 官方冒烟曾启动但在拉 briaai/RMBG-1.4 时失败（HF CDN / 曾出现 127.0.0.1:10808 死代理 ProxyError）。无 demo_outputs。
+- 日志证明 10808 未监听；huggingface.co 直连可用。请在本任务授权下载与冒烟时显式 unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy，并写入报告。不要用非官方镜像。若需登录或被拒，停止报告。
+
+请只做：
+1. source .setup_work/runtime.sh；激活 mocapanything_v2。HF 缓存：优先复用已有可写缓存，避免盲目双份。检查 /home/felix/hf-cache 与 $CONDA_PREFIX/.mocap-hf；选择其一作为本次 HF_HOME/HF_HUB_CACHE（推荐可写且已有 RMBG 半成品的那个，或统一到 /home/felix/hf-cache 并记录）。不要下载完整训练集。
+2. 续下官方 briaai/RMBG-1.4，并确保首次推理可用的 facebook/dinov2-large（可先单独 hf download，或让推理拉取；失败则停）。
+3. GPU 无计算进程则跑：python inference/video2pose2rot.py --config demo/configs/demo_zoo.yaml（PYTHONPATH=$PWD，BLENDER_BIN=/home/felix/blender-4.0.2-linux-x64/blender）。可用已有 .setup_work/smoke.py 记显存峰值。5 条 OOM 则复制单条官方样例配置并写明原因；OOM 记录命令/报错/峰值后停。禁止把 CPU 写成 GPU 成功。禁止装 TripoSG/SAM2；不改 dancingbox/unimate/Box2Unimate_A；不用 5090。
+4. 更新 setup_docs 使与最新事实一致（非冒烟前草稿）：SETUP_REPORT.md、FAILURES.md、commands.md、SHA256SUMS.txt、ON_MACHINE_PATHS.md、env_lock.txt（若未变可保留）。必须写明：本仓库是 clean reimplementation；Zoo-Unseen ~19.6° vs 论文 6.54°；未下完整训练集、未训练、未用 5090；代理问题与 unset 处理。
+5. 把报告/哈希/关键日志副本同步到 /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/delivery/。
+6. 旁证禁区未改。完成后中文事实汇报，不要自称验收通过。时间用北京时间。
+2026-12-05T02:53:49.383715Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-05T02:54:14.348222Z  WARN codex_mcp_startup: MCP server unavailable server_name="codex_apps" reason="startup timed out"
+ERROR: Reconnecting... 2/5
+ERROR: Reconnecting... 3/5
+ERROR: Reconnecting... 4/5
+ERROR: Reconnecting... 5/5
+warning: Falling back from WebSockets to HTTPS transport. workspace routing discovery timed out
+ERROR: Reconnecting... 1/5
+ERROR: Reconnecting... 2/5
+ERROR: Reconnecting... 3/5
+ERROR: Reconnecting... 4/5
+ERROR: Reconnecting... 5/5
+ERROR: workspace routing discovery timed out
+ERROR: workspace routing discovery timed out
+CODEX_PROCESS_EXIT=1
+elapsed_seconds=238
+END smoke2 2026-12-05 10:57:31 +0800

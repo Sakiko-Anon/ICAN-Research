@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-12-04T13:37:52+08:00",
+  "windows_project_root": "D:\\Projects\\SSH\\ican",
+  "wsl_distribution": "Ubuntu-22.04",
+  "python": "3.10.22",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "blender": "4.0.2",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "checkpoint": "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+  "checkpoint_sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6",
+  "training": false,
+  "installation_or_downloads": false,
+  "remote_gpu": false,
+  "uploads_or_credential_reads": false
+}

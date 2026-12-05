@@ -1,0 +1,23 @@
+2026-12-05 09:23:13 CST
+disk:
+Filesystem      Size  Used Avail Use% Mounted on
+D:\             954G  645G  310G  68% /mnt/d
+/dev/sdd       1007G   66G  891G   7% /
+gpu:
+name, driver_version, memory.total [MiB], memory.used [MiB], memory.free [MiB]
+NVIDIA GeForce RTX 5060 Laptop GPU, 616.56, 8151 MiB, 2942 MiB, 4958 MiB
+apps:
+pid, process_name, used_gpu_memory [MiB]
+blender:
+-rwxr-xr-x 1 felix felix 229296864 Dec  5  2023 /home/felix/blender-4.0.2-linux-x64/blender
+target:
+NOT_EXISTS
+siblings:
+Application
+Application_V2_QA_20261124
+README.md
+dancingbox
+dancingbox.zip
+experiments
+provided_models
+unimate

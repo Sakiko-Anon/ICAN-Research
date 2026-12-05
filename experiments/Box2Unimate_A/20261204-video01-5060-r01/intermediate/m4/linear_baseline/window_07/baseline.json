@@ -1,0 +1,24 @@
+{
+  "window": 7,
+  "start": 270,
+  "end": 329,
+  "keyframes": [
+    270,
+    272,
+    280,
+    288,
+    296,
+    304,
+    312,
+    320,
+    328,
+    329
+  ],
+  "sparse_mask_hash": "75204d18c3b4eaa6c57ef4d6a5cdf6c61cc2b36457dfebfbc6d931de5718e58f",
+  "clamped_frames": 3,
+  "bone_abs_max": 1.942890293094024e-16,
+  "keyframe_wrist_distance_max": 1.1866472370788257e-07,
+  "target_projection_distance_max": 1.1866472370788257e-07,
+  "file": "intermediate/m4/linear_baseline/window_07/positions.npz",
+  "sha256": "906baabf62616417a1c1f330e5f980373053fd0e58f7c4e95b9dba3989e1c8e9"
+}

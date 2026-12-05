@@ -1,0 +1,523 @@
+{
+  "window": 8,
+  "mode": "dense",
+  "start": 315,
+  "end": 369,
+  "padding": 5,
+  "valid_frames": 55,
+  "shape": [
+    1,
+    71,
+    12,
+    60
+  ],
+  "constraints": [
+    {
+      "joint": "Root_M",
+      "joint_index": 0,
+      "channels": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "basis": "M2 torso height and 6D facing",
+      "feature_frames": [
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369
+      ]
+    },
+    {
+      "joint": "Wrist_L",
+      "joint_index": 21,
+      "channels": [
+        0,
+        1,
+        2
+      ],
+      "basis": "Estimated Clean-arm-center proxy",
+      "feature_frames": [
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369
+      ]
+    }
+  ],
+  "kept_elements": 550,
+  "hashes": {
+    "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+    "x1_known": "44a3f1cd1cb27ec479b9c216fe145ca7e98cad518049f0d23147d24b1c0b96f2",
+    "keep_mask": "8566f97f77a6e8347fd132407592ff63f3370f21ce1938b4efd9c4f85baef016"
+  },
+  "directory": "intermediate/m4/inputs/dense/window_08",
+  "frames": [
+    {
+      "window_frame": 0,
+      "feature_frame": 315,
+      "input_source_frame": 315,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 1,
+      "feature_frame": 316,
+      "input_source_frame": 316,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 2,
+      "feature_frame": 317,
+      "input_source_frame": 317,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 3,
+      "feature_frame": 318,
+      "input_source_frame": 318,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 4,
+      "feature_frame": 319,
+      "input_source_frame": 319,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 5,
+      "feature_frame": 320,
+      "input_source_frame": 320,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 6,
+      "feature_frame": 321,
+      "input_source_frame": 321,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 7,
+      "feature_frame": 322,
+      "input_source_frame": 322,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 8,
+      "feature_frame": 323,
+      "input_source_frame": 323,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 9,
+      "feature_frame": 324,
+      "input_source_frame": 324,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 10,
+      "feature_frame": 325,
+      "input_source_frame": 325,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 11,
+      "feature_frame": 326,
+      "input_source_frame": 326,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 12,
+      "feature_frame": 327,
+      "input_source_frame": 327,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 13,
+      "feature_frame": 328,
+      "input_source_frame": 328,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 14,
+      "feature_frame": 329,
+      "input_source_frame": 329,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 15,
+      "feature_frame": 330,
+      "input_source_frame": 330,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 16,
+      "feature_frame": 331,
+      "input_source_frame": 331,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 17,
+      "feature_frame": 332,
+      "input_source_frame": 332,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 18,
+      "feature_frame": 333,
+      "input_source_frame": 333,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 19,
+      "feature_frame": 334,
+      "input_source_frame": 334,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 20,
+      "feature_frame": 335,
+      "input_source_frame": 335,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 21,
+      "feature_frame": 336,
+      "input_source_frame": 336,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 22,
+      "feature_frame": 337,
+      "input_source_frame": 337,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 23,
+      "feature_frame": 338,
+      "input_source_frame": 338,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 24,
+      "feature_frame": 339,
+      "input_source_frame": 339,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 25,
+      "feature_frame": 340,
+      "input_source_frame": 340,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 26,
+      "feature_frame": 341,
+      "input_source_frame": 341,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 27,
+      "feature_frame": 342,
+      "input_source_frame": 342,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 28,
+      "feature_frame": 343,
+      "input_source_frame": 343,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 29,
+      "feature_frame": 344,
+      "input_source_frame": 344,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 30,
+      "feature_frame": 345,
+      "input_source_frame": 345,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 31,
+      "feature_frame": 346,
+      "input_source_frame": 346,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 32,
+      "feature_frame": 347,
+      "input_source_frame": 347,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 33,
+      "feature_frame": 348,
+      "input_source_frame": 348,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 34,
+      "feature_frame": 349,
+      "input_source_frame": 349,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 35,
+      "feature_frame": 350,
+      "input_source_frame": 350,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 36,
+      "feature_frame": 351,
+      "input_source_frame": 351,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 37,
+      "feature_frame": 352,
+      "input_source_frame": 352,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 38,
+      "feature_frame": 353,
+      "input_source_frame": 353,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 39,
+      "feature_frame": 354,
+      "input_source_frame": 354,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 40,
+      "feature_frame": 355,
+      "input_source_frame": 355,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 41,
+      "feature_frame": 356,
+      "input_source_frame": 356,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 42,
+      "feature_frame": 357,
+      "input_source_frame": 357,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 43,
+      "feature_frame": 358,
+      "input_source_frame": 358,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 44,
+      "feature_frame": 359,
+      "input_source_frame": 359,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 45,
+      "feature_frame": 360,
+      "input_source_frame": 360,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 46,
+      "feature_frame": 361,
+      "input_source_frame": 361,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 47,
+      "feature_frame": 362,
+      "input_source_frame": 362,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 48,
+      "feature_frame": 363,
+      "input_source_frame": 363,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 49,
+      "feature_frame": 364,
+      "input_source_frame": 364,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 50,
+      "feature_frame": 365,
+      "input_source_frame": 365,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 51,
+      "feature_frame": 366,
+      "input_source_frame": 366,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 52,
+      "feature_frame": 367,
+      "input_source_frame": 367,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 53,
+      "feature_frame": 368,
+      "input_source_frame": 368,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 54,
+      "feature_frame": 369,
+      "input_source_frame": 369,
+      "kept_channels": 10
+    },
+    {
+      "window_frame": 55,
+      "feature_frame": null,
+      "input_source_frame": 369,
+      "kept_channels": 0
+    },
+    {
+      "window_frame": 56,
+      "feature_frame": null,
+      "input_source_frame": 369,
+      "kept_channels": 0
+    },
+    {
+      "window_frame": 57,
+      "feature_frame": null,
+      "input_source_frame": 369,
+      "kept_channels": 0
+    },
+    {
+      "window_frame": 58,
+      "feature_frame": null,
+      "input_source_frame": 369,
+      "kept_channels": 0
+    },
+    {
+      "window_frame": 59,
+      "feature_frame": null,
+      "input_source_frame": 369,
+      "kept_channels": 0
+    }
+  ]
+}

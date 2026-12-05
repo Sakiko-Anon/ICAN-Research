@@ -1,0 +1,14 @@
+{
+  "tag": "d_smooth",
+  "method": "Five-sparse-pose deterministic piecewise joint SLERP + smoothstep root translation; additional anchors and smoothing, not a UniMate sample.",
+  "selection_rule": "Numeric identifiable jump, no preregistered continuity/deformation flag, and acceptable visual transition review. Preferred over d_slerp for continuous zero phase velocity at segment joins, not for reference-error minimization.",
+  "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_smooth/Sheep-d_smooth-rep_0-0.glb",
+  "project_relative_glb": "experiments/unimate/20261204-sheep-natural-jump-5060-r01/exports/glb/d_smooth/Sheep-d_smooth-rep_0-0.glb",
+  "glb_sha256": "f660c50560ae52c9bca83b9269ca09cf6918ddcef6279c7b8d235b7764a8b637",
+  "mp4": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/best_reference.mp4",
+  "keyframes": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-natural-jump-5060-r01/media/best_reference_keyframes.jpg",
+  "mp4_sha256": "c3ec1f593c317cfbea169451bab13e1018c7a24a027f37910b5e9df1da08d1e5",
+  "keyframes_sha256": "312415c3e07a4b2c1f259e4b4db8756f2d68d1a5cc110df436b02847632c0dcb",
+  "unimate_best_natural_sample": null,
+  "unimate_natural_sample_note": "No A/B/D UniMate sample passed both numeric and visual naturalness review."
+}

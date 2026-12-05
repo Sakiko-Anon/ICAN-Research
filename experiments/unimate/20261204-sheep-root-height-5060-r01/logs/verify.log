@@ -1,0 +1,38 @@
+{
+  "h_42": {
+    "checkpoint_and_static_condition_equal": true,
+    "initial_noise_equal": true,
+    "root_height_abs_max_error": 5.6877905718621946e-08,
+    "anchor_position_and_rot6d_feature_abs_max_error": 6.617272718667522e-08,
+    "hidden_nonroot_rot6d_temporal_max_diff": 0.36477869749069214,
+    "hidden_nonroot_rot6d_delta_from_E": 0.03317815065383911,
+    "root_height_anchor": [
+      0.002832745900377631,
+      0.017564808949828148,
+      0.39693525433540344,
+      0.017564808949828148,
+      0.002832745900377631
+    ],
+    "generated_sha256": "32d6ff98d3f519e218750610cf45aa0bf5341e38b049ea25e6d1ad9623fd4596"
+  },
+  "h_43": {
+    "checkpoint_and_static_condition_equal": true,
+    "initial_noise_equal": true,
+    "root_height_abs_max_error": 5.6877905718621946e-08,
+    "anchor_position_and_rot6d_feature_abs_max_error": 6.617272718667522e-08,
+    "hidden_nonroot_rot6d_temporal_max_diff": 0.5324307680130005,
+    "hidden_nonroot_rot6d_delta_from_E": 0.08765560388565063,
+    "root_height_anchor": [
+      0.002832745900377631,
+      0.017564808949828148,
+      0.39693525433540344,
+      0.017564808949828148,
+      0.002832745900377631
+    ],
+    "generated_sha256": "1150db1be8760534b036eb7eae31a7b9912e9d25fe172ac9779d71630a3f2411"
+  },
+  "counterfactual": {
+    "perturbation": "Existing e_cf loader input changes hidden frames; independent five-pose feature inputs unchanged",
+    "bitwise_same_output": true
+  }
+}

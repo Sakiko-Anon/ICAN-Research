@@ -1,0 +1,366 @@
+BEGIN direct_smoke_retry 2026-12-05 11:06:09 +0800
+Fix: previous RMBG fail was CLI typo --local-dir-use-symlinks; proxies unset; HF flaky.
+HF_HOME=/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf
+curl: (28) SSL connection timeout
+precheck_hf=000 time=15.001151
+precheck_hf_failed
+=== RMBG attempt 1 ===
+Traceback (most recent call last):
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/models.py", line 937, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/response.py", line 1284, in stream
+    yield from self.read_chunked(amt, decode_content=decode_content)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/response.py", line 1459, in read_chunked
+    self._update_chunk_length()
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/response.py", line 1383, in _update_chunk_length
+    raise ProtocolError("Response ended prematurely") from None
+urllib3.exceptions.ProtocolError: Response ended prematurely
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/.setup_work/hf-retry-resume.py", line 32, in <module>
+    main()
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/hf.py", line 59, in main
+    service.run()
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 136, in run
+    print(self._download())  # Print path to downloaded files
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 169, in _download
+    return snapshot_download(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 165, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 2867, in repo_info
+    return method(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 2660, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 827, in send
+    r.content
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/models.py", line 1042, in content
+    self._content = b"".join(self.iter_content(CONTENT_CHUNK_SIZE)) or b""
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/models.py", line 939, in generate
+    raise ChunkedEncodingError(e)
+requests.exceptions.ChunkedEncodingError: Response ended prematurely
+RMBG_DOWNLOAD_EXIT=1 attempt=1
+=== RMBG attempt 2 ===
+/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4/snapshots/da1d078376e6691105a5530a374a010627fc60b5
+RMBG_DOWNLOAD_EXIT=0 attempt=2
+=== DINOv2 attempt 1 ===
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  [Previous line repeated 1 more time]
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models/facebook/dinov2-large/revision/main (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 165, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 2867, in repo_info
+    return method(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 2660, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 95, in send
+    return super().send(request, *args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models/facebook/dinov2-large/revision/main (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"), '(Request ID: 46529138-6667-479c-bc40-e1574845d258)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/.setup_work/hf-retry-resume.py", line 32, in <module>
+    main()
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/hf.py", line 59, in main
+    service.run()
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 136, in run
+    print(self._download())  # Print path to downloaded files
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 169, in _download
+    return snapshot_download(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 248, in snapshot_download
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+DINO_DOWNLOAD_EXIT=1 attempt=1
+=== DINOv2 attempt 2 ===
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  [Previous line repeated 1 more time]
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models/facebook/dinov2-large/revision/main (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 165, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 2867, in repo_info
+    return method(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 2660, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 95, in send
+    return super().send(request, *args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models/facebook/dinov2-large/revision/main (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"), '(Request ID: b154a6b3-8d76-46a9-9b1b-11d03fe24537)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/.setup_work/hf-retry-resume.py", line 32, in <module>
+    main()
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/hf.py", line 59, in main
+    service.run()
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 136, in run
+    print(self._download())  # Print path to downloaded files
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 169, in _download
+    return snapshot_download(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 248, in snapshot_download
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+DINO_DOWNLOAD_EXIT=1 attempt=2
+=== DINOv2 attempt 3 ===
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  [Previous line repeated 1 more time]
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models/facebook/dinov2-large/revision/main (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 165, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 2867, in repo_info
+    return method(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 2660, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 95, in send
+    return super().send(request, *args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models/facebook/dinov2-large/revision/main (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"), '(Request ID: 200d2c1f-30f0-41f9-b59e-55ec405a735c)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/.setup_work/hf-retry-resume.py", line 32, in <module>
+    main()
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/hf.py", line 59, in main
+    service.run()
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 136, in run
+    print(self._download())  # Print path to downloaded files
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 169, in _download
+    return snapshot_download(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 248, in snapshot_download
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+DINO_DOWNLOAD_EXIT=1 attempt=3
+=== DINOv2 attempt 4 ===
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 886, in urlopen
+    return self.urlopen(
+  [Previous line repeated 1 more time]
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models/facebook/dinov2-large/revision/main (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 165, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 2867, in repo_info
+    return method(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 2660, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 95, in send
+    return super().send(request, *args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models/facebook/dinov2-large/revision/main (Caused by ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"), '(Request ID: fa366d76-3875-4527-a4ed-e0485ee0d396)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/.setup_work/hf-retry-resume.py", line 32, in <module>
+    main()
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/hf.py", line 59, in main
+    service.run()
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 136, in run
+    print(self._download())  # Print path to downloaded files
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 169, in _download
+    return snapshot_download(
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 248, in snapshot_download
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the files on the Hub and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
+DINO_DOWNLOAD_EXIT=1 attempt=4
+NOTE: dinov2 pre-download failed; will still try smoke in case cached/partial
+28K	/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf/hub/models--briaai--RMBG-1.4
+pid, process_name, used_gpu_memory [MiB]
+=== smoke ===
+2026-12-05T11:20:19.957088+08:00
+python inference/video2pose2rot.py --config demo/configs/demo_zoo.yaml
+Sat Dec  5 11:20:20 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.65.06              KMD Version: 616.56        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5060 ...    On  |   00000000:01:00.0  On |                  N/A |
+| N/A   62C    P4             18W /   74W |    3322MiB /   8151MiB |      7%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+12/05/2026 11:20:30 - INFO - utils.logger - Using device: cuda
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 18c3ae45-0c52-44ba-adb5-9a405bee63e5)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+12/05/2026 11:20:40 - WARNING - huggingface_hub.utils._http - '(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 18c3ae45-0c52-44ba-adb5-9a405bee63e5)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+Retrying in 1s [Retry 1/5].
+12/05/2026 11:20:40 - WARNING - huggingface_hub.utils._http - Retrying in 1s [Retry 1/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 0ad9b977-c15a-4724-95d5-7e87f465a9d4)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+12/05/2026 11:20:51 - WARNING - huggingface_hub.utils._http - '(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 0ad9b977-c15a-4724-95d5-7e87f465a9d4)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+Retrying in 2s [Retry 2/5].
+12/05/2026 11:20:51 - WARNING - huggingface_hub.utils._http - Retrying in 2s [Retry 2/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: e167e4f2-2503-4429-8ade-4acb6ea33de8)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+12/05/2026 11:21:03 - WARNING - huggingface_hub.utils._http - '(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: e167e4f2-2503-4429-8ade-4acb6ea33de8)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+Retrying in 4s [Retry 3/5].
+12/05/2026 11:21:03 - WARNING - huggingface_hub.utils._http - Retrying in 4s [Retry 3/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 80bbbd48-590c-4949-87af-087dcf4adc00)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+12/05/2026 11:21:17 - WARNING - huggingface_hub.utils._http - '(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 80bbbd48-590c-4949-87af-087dcf4adc00)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+Retrying in 8s [Retry 4/5].
+12/05/2026 11:21:17 - WARNING - huggingface_hub.utils._http - Retrying in 8s [Retry 4/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 3e8fbb52-56a2-42c5-820f-fe5f377e9f6d)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+12/05/2026 11:21:35 - WARNING - huggingface_hub.utils._http - '(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 3e8fbb52-56a2-42c5-820f-fe5f377e9f6d)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+Retrying in 8s [Retry 5/5].
+12/05/2026 11:21:35 - WARNING - huggingface_hub.utils._http - Retrying in 8s [Retry 5/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 02b86689-79ef-4e87-a38c-c0104735092b)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+12/05/2026 11:21:53 - WARNING - huggingface_hub.utils._http - '(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 02b86689-79ef-4e87-a38c-c0104735092b)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 55d51d3f-4c4f-4564-8396-5d1dbcd3bd30)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/model.safetensors
+12/05/2026 11:22:04 - WARNING - huggingface_hub.utils._http - '(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 55d51d3f-4c4f-4564-8396-5d1dbcd3bd30)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/model.safetensors
+Retrying in 1s [Retry 1/5].
+12/05/2026 11:22:04 - WARNING - huggingface_hub.utils._http - Retrying in 1s [Retry 1/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 3a284d96-63ff-410a-b8be-b25973b174b1)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/model.safetensors
+12/05/2026 11:22:15 - WARNING - huggingface_hub.utils._http - '(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 3a284d96-63ff-410a-b8be-b25973b174b1)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/model.safetensors
+Retrying in 2s [Retry 2/5].
+12/05/2026 11:22:15 - WARNING - huggingface_hub.utils._http - Retrying in 2s [Retry 2/5].
+Terminated

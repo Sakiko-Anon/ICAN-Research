@@ -1,0 +1,789 @@
+{
+  "schema_version": 2,
+  "run_id": "20261205-dance-5060-r05",
+  "project": "mocapanything_v2_setup",
+  "title": "Dance Anything 音视频链路复验",
+  "date": "2026-12-05",
+  "status": "运行完成",
+  "summary": "经 FFmpeg -fps_mode 兼容包装复验官方 dance/n2.mp4 前 3 秒到 Jaguar：检出 8 个 SAM2 图层、跟踪 90 帧并导出含 2.995s AAC 音轨的 45 帧成片。",
+  "execution": {
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU (8151 MiB)",
+    "environment": "WSL2 Python 3.10.22; PyTorch 2.9.0+cu128; Transformers 4.57.1; Gradio 5.49.1; imageio-FFmpeg 9.0.2 (经 r04 ffmpeg_compat.sh 包装); SAM2.1 Hiera Base Plus (b7320756a13354e7530a63935656d35b2f91a290); RTX 5060 Laptop GPU",
+    "code_revision": "c99fb22c2f6001958c73c197065322b98ca0b93b",
+    "weights": [
+      {
+        "name": "video2pos2rot_epoch60.pt",
+        "path": "MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt",
+        "sha256": "f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "path": "MoCapAnything_V2/demo/data/inputs/dance/n2.mp4",
+      "desc": "官方 Dance 样例（前 3 秒，标准化 30 FPS / 90 帧）",
+      "sha256": "00095922e6e1e4fabe4c4f71486ecbdfcb1b8cdc63c84e18e236277dda50d926"
+    }
+  ],
+  "primary_preview": "outputs/dance/dance_Jaguar_keyframes.jpg",
+  "feishu_drive": {
+    "folder_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/CJoEfCpDUlLtevdjis0cp0d3nRe",
+    "primary_preview_url": "https://gcntfe9jqoe9.feishu.cn/file/YCGSbye3po8geRxcXDUcq4ixnN0",
+    "files": [
+      {
+        "name": "20261205-dance-5060-r05_sam2_candidates.zip",
+        "token": "M4yebUfJgodqkLx0TNLc4r1Hn2c",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/M4yebUfJgodqkLx0TNLc4r1Hn2c",
+        "local_path": null,
+        "size_bytes": 3632764,
+        "sha256": "a191d691ae29c05fb01dabfdad054dfea884abf56759e9be480907f8f4d66362"
+      },
+      {
+        "name": "dance_Jaguar.mp4",
+        "token": "YCGSbye3po8geRxcXDUcq4ixnN0",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/YCGSbye3po8geRxcXDUcq4ixnN0",
+        "local_path": "intermediate/gradio/616007d75824ebdd5a7ee238f5da01a01ef03c7d3338f015a2a8e1be395fdae0/dance_Jaguar.mp4",
+        "size_bytes": 355174,
+        "sha256": "ccaad41649e8afea068f03507239a2591ab7b35f72472e280fb664548146b026"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "COMMANDS.md",
+      "size_bytes": 330,
+      "storage": "github",
+      "sha256": "4a8ab106a1a5a14be26f8d5ad8fa8e44d7b8a1f9cf2b705c49bd4e28c9ca4851"
+    },
+    {
+      "path": "config/README.md",
+      "size_bytes": 258,
+      "storage": "github",
+      "sha256": "b9c1536cfc9c40666309621039a59445d19bf5462ed1e1c8a9e07691450e06e1"
+    },
+    {
+      "path": "inputs/README.md",
+      "size_bytes": 244,
+      "storage": "github",
+      "sha256": "84566a074fc8ed2beaa80879c28033d5a2a1f78247b98c342465d022cd8a4df7"
+    },
+    {
+      "path": "intermediate/gradio/01a43d3ee699f7cb8d02c9a6454f01a122db8f6e1361ddc46b1bcf968e68adc7/Raptor_Raptor_Act1.jpg",
+      "size_bytes": 3358,
+      "storage": "local_or_drive",
+      "sha256": "2754c06d02bf77902e14dd21508831333e5f8c4754711fc964bf4698ed9979ef"
+    },
+    {
+      "path": "intermediate/gradio/10d3f7f5955ca8c2599c4d62c665502914ced813adf5c2ae098770a4b9a4ace7/HermitCrab.jpg",
+      "size_bytes": 7120,
+      "storage": "local_or_drive",
+      "sha256": "11ea7afa9e623e883b3541dd241182f854678965d3505959d77ac3e7bda2b362"
+    },
+    {
+      "path": "intermediate/gradio/10f7d195f83d4c72129bf148c009d881056f43ce10450caf681b92b957a78b3e/Rhino.jpg",
+      "size_bytes": 3136,
+      "storage": "local_or_drive",
+      "sha256": "87ad0bc4d6eb50adc6ae20e986e0741b7587d6dc771087108ba6750e6ff3afbb"
+    },
+    {
+      "path": "intermediate/gradio/1104c0fda7138d90e7abbd41863b89717f64c36b7c1401a3a9a9a26bc254643e/Coyote_Coyote_Act1.jpg",
+      "size_bytes": 3110,
+      "storage": "local_or_drive",
+      "sha256": "047c7b5218cd4e5474995cc7be1d77c294d0aac0c4e60073ea7acd5a587c0be0"
+    },
+    {
+      "path": "intermediate/gradio/1fa5e97ed3fdf1aeb3db7246b9ee30b9bfa5c6faaabb5fc39b7e6b858ea34fe0/Tyranno_Tyranno_Act1.jpg",
+      "size_bytes": 3805,
+      "storage": "local_or_drive",
+      "sha256": "c5077a86460e723742275f14eb02d6bf79665449e4268bd8b9aca0af9a8fed89"
+    },
+    {
+      "path": "intermediate/gradio/29df3f9a74716bb949e07aac8704177281e90207f0d27db2f23be4a175a03ab5/SabreToothTiger.jpg",
+      "size_bytes": 2843,
+      "storage": "local_or_drive",
+      "sha256": "01cf52a1f09a63b51d5a512512e857b888e9a4cd91423bfa2e14d2bbb5b11d43"
+    },
+    {
+      "path": "intermediate/gradio/2c9f5a47ea2bab86426818206d65c44c6238a3abc662de90cea3b476c6035a0c/KingCobra.jpg",
+      "size_bytes": 2922,
+      "storage": "local_or_drive",
+      "sha256": "1dc8216c8a1487249a65152116ca4fdf2635f2e97948ef09c10481a257e63444"
+    },
+    {
+      "path": "intermediate/gradio/2e28e5fa562b5d51d289aee0d3353875dca383d8ebdf5d9e0694ab08916619ad/Puppy.jpg",
+      "size_bytes": 4579,
+      "storage": "local_or_drive",
+      "sha256": "00a1acefb4836c6437703b47d95f39f2ff50371151c79f324328793eb6a1bcb2"
+    },
+    {
+      "path": "intermediate/gradio/329179d3b33c1e03aaebccae0d7754155b821c50f9ea6b962b1dcc7e450f7610/Buffalo_Buffalo-Act0.jpg",
+      "size_bytes": 5238,
+      "storage": "local_or_drive",
+      "sha256": "02ce0cb25de2d9e257fbfff221a78ba5ae26485dceeffc1d71d327d0d1293013"
+    },
+    {
+      "path": "intermediate/gradio/32e1c1438799c22406bf5da3bcaed554592d3b6d04b56b62383cc0cf627ade17/Camel.jpg",
+      "size_bytes": 4408,
+      "storage": "local_or_drive",
+      "sha256": "5e30aa77a9749975e68aadea14a4e616f2118bb3f901832d8e46bb33d86e47ba"
+    },
+    {
+      "path": "intermediate/gradio/334357bdedeced8083c149233d5bacc06e1dcd9c4ce6b253a45884321eafb3fe/Dog.jpg",
+      "size_bytes": 3830,
+      "storage": "local_or_drive",
+      "sha256": "ff3f1c5755b7df98875b6ff5dfdcfbe7444363ad527751aed0adedd8e64a8219"
+    },
+    {
+      "path": "intermediate/gradio/36a180662a99120747d37845008b5966e67539958b5f757d89c80795f3e4b7ac/Jaws.jpg",
+      "size_bytes": 3178,
+      "storage": "local_or_drive",
+      "sha256": "c9f65463233f3cb673a2497c3e53fd38374dfca57004129e94fabb92af366285"
+    },
+    {
+      "path": "intermediate/gradio/3b00dfd1ad4c19c22a9aac260da369b952bef01ec8e909bc5e73b807fc7b317b/PolarBear.jpg",
+      "size_bytes": 4908,
+      "storage": "local_or_drive",
+      "sha256": "ba1496ff896d6d2e7ea624443fdf7bd255f5db25947ca8d5902bf8e77969ae98"
+    },
+    {
+      "path": "intermediate/gradio/3e3d3166ea27e9ee19c6add37559325357bc1b5cfc17f6149d435db8cdc7020b/Scorpion-2.jpg",
+      "size_bytes": 3854,
+      "storage": "local_or_drive",
+      "sha256": "8e2a27f017c01680f333be704a215a1bf38a9e63aef6da538b479a0334bfbfbf"
+    },
+    {
+      "path": "intermediate/gradio/40899b439375fb3e455f7e16a4c2676db8b4c87f22c782b13a7840984915c01a/Tyranno.jpg",
+      "size_bytes": 3383,
+      "storage": "local_or_drive",
+      "sha256": "a0c3ea6e96474e5ba13800c5651eae2ba342089a7835c812e6a969f596d4932d"
+    },
+    {
+      "path": "intermediate/gradio/42dd608a19ab77902e208074d875ee858bf944bdfac0baae9488926a40a685f1/Stego.jpg",
+      "size_bytes": 3625,
+      "storage": "local_or_drive",
+      "sha256": "3feeed6e30558f39321b03b093b733727ebfe1c7fd179459ab9ade9dd0e963c9"
+    },
+    {
+      "path": "intermediate/gradio/449b51ba0327b51190e5ddc3b0485c0c811a5c8539c503b7c0f3b43b74292efd/Parrot_Parrot_Act2.jpg",
+      "size_bytes": 3671,
+      "storage": "local_or_drive",
+      "sha256": "8061808efd22651f9b2ba9bf7bf87d6d81552ed6bb4cd7a1c194f445fa572e50"
+    },
+    {
+      "path": "intermediate/gradio/44a45f2b02b12de1a92df5e6fcee564172b93f50c4fe8654ede823523c1c5cbe/SandMouse.jpg",
+      "size_bytes": 3283,
+      "storage": "local_or_drive",
+      "sha256": "3a26c69c7bafea3f2d75b691272e5485263bb5802381e38dd49049b80b6e9270"
+    },
+    {
+      "path": "intermediate/gradio/49f08e7f78612d2e8def02010252a99268133337fa70d2cdcd9d5d191b062456/Cat.jpg",
+      "size_bytes": 3640,
+      "storage": "local_or_drive",
+      "sha256": "7ab423788f65bb600e70434c6440cfd13d47c6d979cc1a416634c3568fc4cd9d"
+    },
+    {
+      "path": "intermediate/gradio/4d537d08291072ce5420127b22c79f8486f880e811d8f9d951ddab2cd4850549/Turtle.jpg",
+      "size_bytes": 4294,
+      "storage": "local_or_drive",
+      "sha256": "b1bddf9514bb1ab854dbb8c475b9c810be77faa7a149521ef498e0fc254678e3"
+    },
+    {
+      "path": "intermediate/gradio/4fb0fc50ed0c9ea2154358140f72c2b30de918d378aa18a78e58cca908ab00a1/Raptor2.jpg",
+      "size_bytes": 3059,
+      "storage": "local_or_drive",
+      "sha256": "1258a08764fcd87a0a971eaaa246053670a632498dbc117de0614e6873e35a6d"
+    },
+    {
+      "path": "intermediate/gradio/57c705b8c914310ea22a987253e80fd08f46a3d03dec4e8e4b5151a2bf0f4b06/Lion_Lion_Act2.jpg",
+      "size_bytes": 8386,
+      "storage": "local_or_drive",
+      "sha256": "77242be36800096dfd693d088ef124f88ceac64dc63458995593597b80f31ded"
+    },
+    {
+      "path": "intermediate/gradio/58833f5a75c89655c2f9d282ff53707b7bce1658de01e43f559d3e2c02aee2b4/cand_4.png",
+      "size_bytes": 454635,
+      "storage": "local_or_drive",
+      "sha256": "c78b93da218c85c07a1ff8b5c64ccf53c3e04152d73752ca9748f0d9ea1af1f7"
+    },
+    {
+      "path": "intermediate/gradio/5a2d684d40aa53f23517fbf0a9cb412a673b68c9e28ec415e00e2d7f25ba3d30/Chicken_Chicken_Act2.jpg",
+      "size_bytes": 5378,
+      "storage": "local_or_drive",
+      "sha256": "16bc6b11b37c69a6977cc420f9d7be9fcb3619f30b49efd947b4551c94086b3f"
+    },
+    {
+      "path": "intermediate/gradio/5c765a4f3f36066da7f33210add0aa4364944a828aa795f849524590171cea7d/Elephant.jpg",
+      "size_bytes": 3583,
+      "storage": "local_or_drive",
+      "sha256": "4a047e84a09b6db1199bfdb92b9cd55b7d8cf0d64565728668c4675b31e5c5f4"
+    },
+    {
+      "path": "intermediate/gradio/5d4e8739a4f4a7f0252fa788455dc0bfc693757d490832f3174e34306aa5b28b/cand_7.png",
+      "size_bytes": 456932,
+      "storage": "local_or_drive",
+      "sha256": "7bbdea8636c07a2dd612e1cf5579b1207f511f5211e78fd081301b099c54170a"
+    },
+    {
+      "path": "intermediate/gradio/5d98d0e263eba3237d7b3f8f555609205490e94d9e3918592d6a2e9af16026e7/cand_3.png",
+      "size_bytes": 454879,
+      "storage": "local_or_drive",
+      "sha256": "783af1fa4321863e246fdfa332aecbf1434019a70c7cc42e6b2e6ffd0c9d6c00"
+    },
+    {
+      "path": "intermediate/gradio/5fc7fb82057f376cf5deacd2b35b08cf4f01b23b4d43c8b1847f3e40db80076d/Bear.jpg",
+      "size_bytes": 4341,
+      "storage": "local_or_drive",
+      "sha256": "2c54793558e1a4ca290b95266027c1ebe30d41b0bc014410d9548957866c6314"
+    },
+    {
+      "path": "intermediate/gradio/616007d75824ebdd5a7ee238f5da01a01ef03c7d3338f015a2a8e1be395fdae0/dance_Jaguar.mp4",
+      "size_bytes": 355174,
+      "storage": "feishu_drive",
+      "sha256": "ccaad41649e8afea068f03507239a2591ab7b35f72472e280fb664548146b026",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/YCGSbye3po8geRxcXDUcq4ixnN0"
+    },
+    {
+      "path": "intermediate/gradio/61682551f4677ec5dd52208c4b575a06afd4de8bfc2e90af83d2656d890cff1e/Goat.jpg",
+      "size_bytes": 4360,
+      "storage": "local_or_drive",
+      "sha256": "1b38925fea428f4e485f8e5b0a39fbba13cb03bf99e9e9a724fd1407a19cd64e"
+    },
+    {
+      "path": "intermediate/gradio/62223ab05c4ffee5ef4a9a5f71e321cd2ea9cc01a0aeb71e234bfdb51ffc4b9d/Flamingo.jpg",
+      "size_bytes": 4515,
+      "storage": "local_or_drive",
+      "sha256": "44d5d519433bc50e23ad08184a33462db303235a7841ca4c18380ba2e2c5cbec"
+    },
+    {
+      "path": "intermediate/gradio/705a8ae9fa1786cd62d7cfc2cd6322a53839279ee2904d6f03fccddf09ca6d2f/cand_6.png",
+      "size_bytes": 461082,
+      "storage": "local_or_drive",
+      "sha256": "ad8e7749922c23b7776fb81c7405e626a35e0a49eb2d34004ac4f6081fc39f31"
+    },
+    {
+      "path": "intermediate/gradio/715fd39dd2b7aadc81931dad71bbde87308aa119c1362b7d91f4d450b8ced02f/Jaguar.jpg",
+      "size_bytes": 3602,
+      "storage": "local_or_drive",
+      "sha256": "5ad1cb996a7a7acfd6e3bc07dab8118e90b1f63d41f3ea7bad65a3eabbd95130"
+    },
+    {
+      "path": "intermediate/gradio/7327b0aade4fd1c1e7ebbbb181b2e0223550b2c1abeaa67c164a544938e066ad/Jaguar_Jaguar_Act1.jpg",
+      "size_bytes": 8746,
+      "storage": "local_or_drive",
+      "sha256": "0c5c2865dbb770e2c107df1bf7e9fabfab7d6b2eaae153a431631aeef092aa2d"
+    },
+    {
+      "path": "intermediate/gradio/74476deb97f7f82b4ff9d23a537952883d0ab4cdd8bbcb95f1ac0d6ef23a03f3/Mammoth.jpg",
+      "size_bytes": 3113,
+      "storage": "local_or_drive",
+      "sha256": "91fbadc9e54faa57053c9f9d51af7ce12ac8209b243bf5c80607e19e427c7517"
+    },
+    {
+      "path": "intermediate/gradio/7581e36e578c28a9391d0a92788b371a9950fe355036b64c22741af79b6d3411/Coyote.jpg",
+      "size_bytes": 4119,
+      "storage": "local_or_drive",
+      "sha256": "8efb0aea7e258728d658a4931bb0c272ed4b4955981143caa739e6fc99666c45"
+    },
+    {
+      "path": "intermediate/gradio/75c310e646dc80b269c272a798217d44472689017e537d405d9804a3798b8136/SpiderG.jpg",
+      "size_bytes": 5580,
+      "storage": "local_or_drive",
+      "sha256": "0fa762c70a2f110b851a5f1ee1326e7ded864e3e4874a2862cfb3aad67d07869"
+    },
+    {
+      "path": "intermediate/gradio/775b84ac1c658a4c3aec66d8dec4467bccb72f8c599b48fc9340a78fb61b5949/Dog_Dog_Act1.jpg",
+      "size_bytes": 2981,
+      "storage": "local_or_drive",
+      "sha256": "01313263e786b085bd7d904feec0e42a57a0e27e21ee17f73d3b9ffea05c8359"
+    },
+    {
+      "path": "intermediate/gradio/7a5ea335283e4fdec08e2b4d29a7a97c55556232a0dcf3212f56d421b01494e8/Spider.jpg",
+      "size_bytes": 5884,
+      "storage": "local_or_drive",
+      "sha256": "0569d1db03586e506ce10ea851d41d15bd772f976088ba58ee7187cd51d0b9e9"
+    },
+    {
+      "path": "intermediate/gradio/7b28b6a7e49f8ee2ec05d9ec95e12a643b8aac6b327b3655c0afd3aae6f4cc81/Leapord_Leapord_Act4.jpg",
+      "size_bytes": 2310,
+      "storage": "local_or_drive",
+      "sha256": "c9e395e7e81141c12c1bd38c71a6ea4650f62ae04534b92acedf0331ea52946e"
+    },
+    {
+      "path": "intermediate/gradio/7c6e8ce1a44ec4c46638e6d5c8af2d017bfae75bc229bbbad9b9e7116493b278/FireAnt.jpg",
+      "size_bytes": 5930,
+      "storage": "local_or_drive",
+      "sha256": "a0eaf4d844ee352b24d22596b5cd81329b6f387486649b524124498385cb7f9c"
+    },
+    {
+      "path": "intermediate/gradio/8002917aedcc7412a7ea7b2ec3df2a627eef23170a7dac3772dcba09c762de8e/PolarBear_PolarBear_Act1.jpg",
+      "size_bytes": 1911,
+      "storage": "local_or_drive",
+      "sha256": "b91477ed00dbba0a03ebd978ee1b3d165418eff078c568f897f7d43e00b5bb5e"
+    },
+    {
+      "path": "intermediate/gradio/82823ecc26c551fea47fb823b9d1e013547cd5c7b7ad856e99fceca67dd089b3/Pigeon.jpg",
+      "size_bytes": 2986,
+      "storage": "local_or_drive",
+      "sha256": "e6cd42b0fe05477015fac52d2172c2ba7747c6ed9e9d40d775d0f07331588585"
+    },
+    {
+      "path": "intermediate/gradio/82e8334bc61a8ce0bc6d992d301177b681bafccc62d9b7468b85aab27a50efca/Parrot2.jpg",
+      "size_bytes": 3850,
+      "storage": "local_or_drive",
+      "sha256": "fedfba605ea0c55980eb37a127df9823c322a938a479339491c6538dfe5beb59"
+    },
+    {
+      "path": "intermediate/gradio/83b26de27a1a791bfccb570d30a454627034c6ac8593e9131460e92cb7ac5aa2/Raptor.jpg",
+      "size_bytes": 4322,
+      "storage": "local_or_drive",
+      "sha256": "d707e6da019c34ec30452e9b1aefcca420aff86e8a8b3dc1498b51db4c027a10"
+    },
+    {
+      "path": "intermediate/gradio/86e0302b81c2f4d71f7fade91e8fc110f909bbf3f005d72322adf1a388f44fa8/Horse.jpg",
+      "size_bytes": 3377,
+      "storage": "local_or_drive",
+      "sha256": "9e8deda497fde7a464815efaed94668400dcee79a088eeb1efe4999e7034e22e"
+    },
+    {
+      "path": "intermediate/gradio/8b7b8a7c43da0fe1d1c7c0a778408d3b75c75b4aaad233cb8d43882f05edf600/Raindeer.jpg",
+      "size_bytes": 4348,
+      "storage": "local_or_drive",
+      "sha256": "1babcbb9b0d5dc5f3e2b5af8a5a90ab1e61804c855450d7161707d83de67d180"
+    },
+    {
+      "path": "intermediate/gradio/8e021183fd331bdf5c76238be53f01fc0c5587e3418c991817b0e2a7dc44baa6/Ostrich.jpg",
+      "size_bytes": 5061,
+      "storage": "local_or_drive",
+      "sha256": "73e579c995665acaa0a2882df76518730e12fbe1d619bd2b77a9df43515388e9"
+    },
+    {
+      "path": "intermediate/gradio/8edb45cccfc0e32d2f953ad6bd6d39cac35cca157fbe45252b365c08fbc34b3c/Centipede.jpg",
+      "size_bytes": 4656,
+      "storage": "local_or_drive",
+      "sha256": "8ca9577037039222d963b16925f93232f755fe947c1a245b521f8a9621a416a6"
+    },
+    {
+      "path": "intermediate/gradio/8fb43714ff1dc8d9993bb5ddaecd475c0f02af8cce9329a950eb3beff3cad58c/Bird.jpg",
+      "size_bytes": 2850,
+      "storage": "local_or_drive",
+      "sha256": "7ac685504a804b2945ad24537d2812013cf2cf0fa183721cc321af0e6803b0e5"
+    },
+    {
+      "path": "intermediate/gradio/90acc050b4ce6e85d7f9ec7b3ea5df4cd54461ef86624c5e1f61675be5cf6000/Camel_Camel-Act2.jpg",
+      "size_bytes": 2766,
+      "storage": "local_or_drive",
+      "sha256": "86c53beb798e56f55c23981784e8a045b35935a9e6c5a13190211844b0474f4a"
+    },
+    {
+      "path": "intermediate/gradio/92c7ac9380496cd5de37abf7a5fcf998266347b5b5ef6fb0b2c37e3edf2ba4e5/BrownBear.jpg",
+      "size_bytes": 4421,
+      "storage": "local_or_drive",
+      "sha256": "1d014a83be33cb245cbd23aa0e0ff58448f10c9c536345d20f0adbd9cd3f09ba"
+    },
+    {
+      "path": "intermediate/gradio/94bfcb33001fcdbcb0409e8b90f66ab0fc3af11220e4db6cc20c40b03e747c3d/cand_0.png",
+      "size_bytes": 438470,
+      "storage": "local_or_drive",
+      "sha256": "96a85a3f620403c4c516d322df1ef09dc8981599b2613cd82953e075a6e420dd"
+    },
+    {
+      "path": "intermediate/gradio/9544853b778c54a75fd35527838cd59bfd3f9dac06e8eff31a1a0784b3ea8da7/Trex.jpg",
+      "size_bytes": 2858,
+      "storage": "local_or_drive",
+      "sha256": "3e2b470f3296ae24418958d3480d6a484eab6546ce059883a8e61933cda39323"
+    },
+    {
+      "path": "intermediate/gradio/9738b67f047f7e3edac666e077a84a8a2b00fc4af7befdb5ba0d772c2db6aceb/Eagle_Eagle_Act3.jpg",
+      "size_bytes": 1699,
+      "storage": "local_or_drive",
+      "sha256": "6f3c4572868e5a2c82842b43609ed0295a92958c705b4c31ffd63ae5b45f1322"
+    },
+    {
+      "path": "intermediate/gradio/97989ec2fd875287e8baffa271b48faadd005c3a2188b142da5e19ede4ccdd58/Crocodile.jpg",
+      "size_bytes": 2998,
+      "storage": "local_or_drive",
+      "sha256": "0e54422b53fab9f861c70ae2a4e7515a0826d78c87a8fe5ae560898f307c45b5"
+    },
+    {
+      "path": "intermediate/gradio/9aebefdc99c8c0f81eabe450249188ad6c8613060f6acdd3d9973b05b4c26dfe/Pirrana_Pirrana_Act1.jpg",
+      "size_bytes": 5648,
+      "storage": "local_or_drive",
+      "sha256": "e6ba49b3ce58c55da6340696d2386a8a1463d0e140c60608f4780750eb67f0fa"
+    },
+    {
+      "path": "intermediate/gradio/9b6a4b73b2a4b3ee36f2b35f989add7dad5e8d26d13d4529613290c276f3a119/cand_2.png",
+      "size_bytes": 452155,
+      "storage": "local_or_drive",
+      "sha256": "e0a3fdecca93d9eedb5bae4574cb86b49978b760a4084cde9f7c6227ca6f39cc"
+    },
+    {
+      "path": "intermediate/gradio/9cc0bd90e460f389670f0113fd7f344a7efc581dd27449f95bac295bf44cb65c/Cat_Cat_Act0.jpg",
+      "size_bytes": 4593,
+      "storage": "local_or_drive",
+      "sha256": "5e8ca0e0a0ac161f0b099b343924bc46b5b645ad45a1dfd3dbf5c470dd4fdbd8"
+    },
+    {
+      "path": "intermediate/gradio/9d7939377de3e327656e0b6128a48eb054d26a44928d2581ffd58de297fc83d2/Pirrana.jpg",
+      "size_bytes": 2775,
+      "storage": "local_or_drive",
+      "sha256": "8efe021a22eb94d3960a3b54e742c4762ad4155d83d0c4ee04e8afe778b106e2"
+    },
+    {
+      "path": "intermediate/gradio/9df9a0933f770979886f03f2926d2b7136cd0f493e8a154716f60298f85d73a5/Hamster.jpg",
+      "size_bytes": 5243,
+      "storage": "local_or_drive",
+      "sha256": "521f35b3111945e6c7379e704687705afe3cf4caf3b4256da6c23bf4331229e3"
+    },
+    {
+      "path": "intermediate/gradio/9ede85ab331596c53d45e9eb7c1f7af0135f2f1601e2929f0202424b06a1a256/Fox.jpg",
+      "size_bytes": 3481,
+      "storage": "local_or_drive",
+      "sha256": "67a683146187a63204c8751e70fd9050681dbeb119ab62b8e004828955f92900"
+    },
+    {
+      "path": "intermediate/gradio/a5fcace64e1776238a358b5e88d2678d01269348baf91e0eae1240beb67c7c4a/Hippopotamus.jpg",
+      "size_bytes": 3051,
+      "storage": "local_or_drive",
+      "sha256": "f816fdd2463047f61721480afc716354660d8a1984e41221ece64e141e6d7928"
+    },
+    {
+      "path": "intermediate/gradio/a91eae9414acd409a1bd24c3057561851f168de565dfef0acfacec8d1c4cf436/Anaconda.jpg",
+      "size_bytes": 2074,
+      "storage": "local_or_drive",
+      "sha256": "e682c74528efda89e05a48945c2e82e0107de16863eecc88dc7527d903b2462e"
+    },
+    {
+      "path": "intermediate/gradio/ae5554745ec87d3ef93a8725bc18609c5a851e30d590983a800072fb3f327492/Alligator.jpg",
+      "size_bytes": 2633,
+      "storage": "local_or_drive",
+      "sha256": "ebddb86f683c179140687bceaee5a769fef33aaebede633e5dc5e1fe276bb082"
+    },
+    {
+      "path": "intermediate/gradio/b0127350b52e0ff7ca2cf755dbe079d64126f8fcd8a5749a295a3aae741d8e9c/Comodoa.jpg",
+      "size_bytes": 5475,
+      "storage": "local_or_drive",
+      "sha256": "7bc1b2e793a6ea8e353ca1bdf53713a7416bc1f67b16f7cd328599beaf89b80a"
+    },
+    {
+      "path": "intermediate/gradio/b167b05d87d643167d88cec8faa3324fe4e2a25a4ecb73c78614b5799d1b4331/Lynx.jpg",
+      "size_bytes": 4741,
+      "storage": "local_or_drive",
+      "sha256": "10293055c5a96523683a8c7413999aefb5c80cb2f1f1c46280ad2ce9b83a2af7"
+    },
+    {
+      "path": "intermediate/gradio/b3afe7db7f85788a1638ab8e03e48e59ba638230641adea0e3fc4cd0e831c7a2/Rat.jpg",
+      "size_bytes": 2777,
+      "storage": "local_or_drive",
+      "sha256": "d39e272d0c73497269fd75ce2ec0b0d3e9651adbf420418ae3eb657bedd5e252"
+    },
+    {
+      "path": "intermediate/gradio/b9905b6c10a0fe9598dc466549420e0383e5282ed6d065f8ff7c8c30966c139b/Alligator_Alligator_Act1.jpg",
+      "size_bytes": 5071,
+      "storage": "local_or_drive",
+      "sha256": "411c1f74940b0a352dbca97c048eb87de6703ecda78690e418b5a894297f2ff9"
+    },
+    {
+      "path": "intermediate/gradio/b9f8a06b91bc621e73d0a2181950bbc5cb983705fc230d463399c9de2067d801/Buffalo.jpg",
+      "size_bytes": 5361,
+      "storage": "local_or_drive",
+      "sha256": "584dfc77188611eb217143294a80b3c249ccdd4921b9581765afd007c74f5333"
+    },
+    {
+      "path": "intermediate/gradio/bb7b66cc170681ef428854d2cbd1a98329ed225dd4abaed9732e432ff36196b2/Skunk.jpg",
+      "size_bytes": 5086,
+      "storage": "local_or_drive",
+      "sha256": "411bea08a59a6e43de61f9a424a391a6539a0905bccb8b357ee85549b2c77183"
+    },
+    {
+      "path": "intermediate/gradio/be10031eb99c7dc2053e3fd81a02c8e476303f208f9722d0ad70f1ae0918e2a2/Cat_Cat_Act1.jpg",
+      "size_bytes": 2530,
+      "storage": "local_or_drive",
+      "sha256": "33fbb2c8656c2360f30f4a3789a2382f7479099e4f3c3b9e22faef6ceb8b8c4c"
+    },
+    {
+      "path": "intermediate/gradio/c05ba4a8e82eef18b5e4ed7596f85250b5b7c109ed34731fec5ad49e591a6a61/Cricket.jpg",
+      "size_bytes": 5205,
+      "storage": "local_or_drive",
+      "sha256": "198198fae391330483e7b8733666fd2734d26e42e09d5bf92c2ed4b5e2866bab"
+    },
+    {
+      "path": "intermediate/gradio/c29f0d66a8081c42edf2d792cf995d01de96fab5cb9a925f72df78523fade576/Bat.jpg",
+      "size_bytes": 4088,
+      "storage": "local_or_drive",
+      "sha256": "400d958ad32dd1cfd52d239d92b16cd6c89ba67694dbf512a6e7b6c9a06566e1"
+    },
+    {
+      "path": "intermediate/gradio/c5b94276ce75323be2a3abccb5e66b86907a8ed26b364500f198dbfb4dd8d9dc/Giantbee.jpg",
+      "size_bytes": 4394,
+      "storage": "local_or_drive",
+      "sha256": "fb417e78c854eff2093397d7d9dcbdb6efbe50a38a54ebc3f5c1994344b65cba"
+    },
+    {
+      "path": "intermediate/gradio/c6327d53c936587f912bc56678319cc44e183e2a09011a5a86aa7165c08f5bf6/Buzzard.jpg",
+      "size_bytes": 4752,
+      "storage": "local_or_drive",
+      "sha256": "359c2c355abc12f8379b84246e994b1d88279ce5a47ecca35c713ad40a35af3c"
+    },
+    {
+      "path": "intermediate/gradio/cb99e6b8aa4878369417e56b041a845983b0e08f007b5491a6dfd7205f3e805c/Leapord.jpg",
+      "size_bytes": 3508,
+      "storage": "local_or_drive",
+      "sha256": "322d2d192aaf24cdd9af8bbf11cdc4d49c51a48d59d6f373bba3036329126abf"
+    },
+    {
+      "path": "intermediate/gradio/cbf29ce6403dc2447ecc7ea367a6f3dd2c59ef6c3bd29a3cb663d0bf1ac9b76e/cand_1.png",
+      "size_bytes": 456612,
+      "storage": "local_or_drive",
+      "sha256": "62b7bc11887601ce3c3ec04f6a57801b1063a24abf9f8172bb1cc59176885488"
+    },
+    {
+      "path": "intermediate/gradio/ce2d227b76964e575f4283487eee6dcb845684ebed6d0d45b6d0bda759141d66/Scorpion.jpg",
+      "size_bytes": 4242,
+      "storage": "local_or_drive",
+      "sha256": "794f0e1b70ddf09c32cd92408068ac7e062a1be5d114ac5d0b15627364d9f5fa"
+    },
+    {
+      "path": "intermediate/gradio/d0e53714b8cd43d1606b284a05e30a4365e200dd7c580977009cfb2ed299678a/Lion_Lion_Act1.jpg",
+      "size_bytes": 6361,
+      "storage": "local_or_drive",
+      "sha256": "458bebea0963515bd2a2a345fdc8b4777f5ca64c38b94fff57ad29c9641e6f79"
+    },
+    {
+      "path": "intermediate/gradio/d61efee9ecba1536ede83635f6eebd6fc7c1d8b9e950f2da0b846ad99666da16/Parrot.jpg",
+      "size_bytes": 4800,
+      "storage": "local_or_drive",
+      "sha256": "449d69ba24488232fa1c4de027bb40d42cf6df52c1092dc4587d1eb7219fcdb0"
+    },
+    {
+      "path": "intermediate/gradio/d6b636504fbeb01404f369776b523dd44b16b41dc51e364197fdb41c0c13e237/Deer.jpg",
+      "size_bytes": 5674,
+      "storage": "local_or_drive",
+      "sha256": "d121d9e042b13ebf445a7aee84103319ad13829b8b365e75d3270c45bbf879a8"
+    },
+    {
+      "path": "intermediate/gradio/d8754939fcfa6ce0064a7857fe01c2bee601a4bee38874cd836195c23bdf1038/Eagle.jpg",
+      "size_bytes": 4974,
+      "storage": "local_or_drive",
+      "sha256": "51f52290281b61bf2030c240e036251314b5eb0595745cfca85a95ee86265633"
+    },
+    {
+      "path": "intermediate/gradio/d9c6b5453c095671e23402c385bd34bbb6400b399efd868943ec7108d7ef62a8/Roach.jpg",
+      "size_bytes": 3801,
+      "storage": "local_or_drive",
+      "sha256": "a9134036e2df94298192fe84feebef890cc55a1ef622dc5be0b5859f2ad339b5"
+    },
+    {
+      "path": "intermediate/gradio/dbee31c0b86cb8409947260eb917132f057a68bf1568ad909b98ba1aee0c334d/Dragon.jpg",
+      "size_bytes": 4119,
+      "storage": "local_or_drive",
+      "sha256": "7233de6b233f567d89f6dd5fcf2fc655469546567f5c96de0420548e8023c7c9"
+    },
+    {
+      "path": "intermediate/gradio/df4086ce9a6dedc416627185b057087cb359dfdbb5e3879d1f6d1867baed771f/_ex_n2.mp4",
+      "size_bytes": 2329727,
+      "storage": "local_or_drive",
+      "sha256": "00095922e6e1e4fabe4c4f71486ecbdfcb1b8cdc63c84e18e236277dda50d926"
+    },
+    {
+      "path": "intermediate/gradio/dfe825ac420f7e3a3dd02d52e6c1d4aa648b0db7308c2077575a61b65edd25e4/Hound.jpg",
+      "size_bytes": 4148,
+      "storage": "local_or_drive",
+      "sha256": "1d023396807158c8c96579a22bf60f15f0f4a6c7f57a355ed898ed784b0c9420"
+    },
+    {
+      "path": "intermediate/gradio/e3bb0c6e9cd96c4825747139ebf37ecf21af4b459f514c36a47e32ad64b6a144/Tricera.jpg",
+      "size_bytes": 4467,
+      "storage": "local_or_drive",
+      "sha256": "fa65f65a9dc9e553971b71c4b1895e4e2f9b173f4ec1eb375d34ac9afc0d9a04"
+    },
+    {
+      "path": "intermediate/gradio/e40537359188ab051fc8a589ade6e492ae2c025f8198f6d8ff9ab181a8a5dde4/Jaguar_Jaguar_Act2.jpg",
+      "size_bytes": 11403,
+      "storage": "local_or_drive",
+      "sha256": "1bb7f641fefec0b5bffd14b90c8235b20ba88637bb13b2991ece669c865d40c7"
+    },
+    {
+      "path": "intermediate/gradio/e4b59bee14d487dfe053d193af2dbdb4cd4ca7dc79b8a01cd27d8045ae7ed83b/Crab.jpg",
+      "size_bytes": 5393,
+      "storage": "local_or_drive",
+      "sha256": "1038386b239957a5ef29892750d1e3baa0829fbdc1d8b199a927e3ade549029a"
+    },
+    {
+      "path": "intermediate/gradio/e518586d365e8b09d81e2fd169269ce868bb25741d6d7283a2f14c83fa505afc/Chicken.jpg",
+      "size_bytes": 5350,
+      "storage": "local_or_drive",
+      "sha256": "912bb6606add3d1f0bfc11b05506e88850d8ad6f5076e252e9d5171104bff981"
+    },
+    {
+      "path": "intermediate/gradio/e66b81e7044f2fec82d9ceeb10b50e768585e22e1f833343e6c56df5454377be/Dog-2.jpg",
+      "size_bytes": 3367,
+      "storage": "local_or_drive",
+      "sha256": "b2b868f79168f72a0d19db6394882d8e019eefca5a7a4bf41f6517bd90a24049"
+    },
+    {
+      "path": "intermediate/gradio/e681d761ca1601a67c902cb07f29c7a0196e44f06f2d93d9912e3c27be0a1891/Eagle_Eagle_Act2.jpg",
+      "size_bytes": 2512,
+      "storage": "local_or_drive",
+      "sha256": "b7113a62997fd93982dcaae653d8c87595f91af32dd4675ec577f83d8b970779"
+    },
+    {
+      "path": "intermediate/gradio/e77cd56f7ed31cae69cd295e7509784963aacf1c8ae3a86a4974856a4cfe3a36/Gazelle.jpg",
+      "size_bytes": 4337,
+      "storage": "local_or_drive",
+      "sha256": "0c959ca17e39d159653504dedf8916391a68c76727e8be6af039c06286e14280"
+    },
+    {
+      "path": "intermediate/gradio/e93c5eb4ff894af848c0826bd27a24e4f958ca7c82b0dd026cbfb0b4145fe42d/Raptor3.jpg",
+      "size_bytes": 3331,
+      "storage": "local_or_drive",
+      "sha256": "cefaaea97e3244ffc1a0045d7e2ebcedfda558106faed5cc050f03c55d07cf75"
+    },
+    {
+      "path": "intermediate/gradio/ead7c3cad45b126d3078c312bdf58e18c78c008227ac6085e7e0750cbcbc2359/Leapord_Leapord_Act3.jpg",
+      "size_bytes": 2230,
+      "storage": "local_or_drive",
+      "sha256": "35c5d68025ac0c09911b570dd0185038063530e080931cba54563174338e890d"
+    },
+    {
+      "path": "intermediate/gradio/eb4bfdc1d117ed05cef6ea6d2d0e33e9f72d849ac351668366685ea6d6feed59/Dog_Dog_Act2.jpg",
+      "size_bytes": 8215,
+      "storage": "local_or_drive",
+      "sha256": "207b8ac1acde6c45e12df2b7de2065d7aa3b3e31bc8bcddbbdbc48470687d558"
+    },
+    {
+      "path": "intermediate/gradio/ed0d2af635d91dade06146f299c63da5cb48cc6a8d702e0a4d85f81bafb8cec5/PolarBearB.jpg",
+      "size_bytes": 4029,
+      "storage": "local_or_drive",
+      "sha256": "cb02e5d6bdc26c3d9becfad7b9ead2255d1a3df4e0c6d9f4620dce8ab2988a35"
+    },
+    {
+      "path": "intermediate/gradio/edfbda416c52e7d4d012333af81fe088cf5dcf35c784755ba82b747f2b26217f/Bear_Bear_Act0.jpg",
+      "size_bytes": 3992,
+      "storage": "local_or_drive",
+      "sha256": "77c0b598675edb09479c55d4ff730613761a0caa76bffd46864c3d437ea2473b"
+    },
+    {
+      "path": "intermediate/gradio/eed33340ab03cd99675c19a76e3da4262099d514e3b22afc7b118f6dc1d9d65b/Pteranodon.jpg",
+      "size_bytes": 2983,
+      "storage": "local_or_drive",
+      "sha256": "b51312393b2236dc77a08c8e2b3bc0f24019cb51c08270a40f89eb6ed3833e08"
+    },
+    {
+      "path": "intermediate/gradio/f2eac72d599a62c230abbf88aaecf7b949477dd0c860383b7b2b9d0d7101ba72/Tukan.jpg",
+      "size_bytes": 2947,
+      "storage": "local_or_drive",
+      "sha256": "eddb14836f49afe593568acbd2e73e62886d8c19b1e0339a87c8150378e91fbf"
+    },
+    {
+      "path": "intermediate/gradio/f4e3c36ac979f2a262016866a0e68344e1d5daf1be3bb5e0cc5eb44435adc6e4/cand_5.png",
+      "size_bytes": 456941,
+      "storage": "local_or_drive",
+      "sha256": "dacdb40aaa0a9b56feb1471211042db02a0d238ac4667b67b4b052ad374ceded"
+    },
+    {
+      "path": "intermediate/gradio/f79e9d6bf04af85456723931abe5d30c6849f2a03726bd389b0a05fab227bb3f/Lion.jpg",
+      "size_bytes": 3666,
+      "storage": "local_or_drive",
+      "sha256": "299cb542a7e9800718d532a5257919181819b9b1b97c549b6ade3596ca48e367"
+    },
+    {
+      "path": "intermediate/gradio/f8653f8e0e784479348e69aeb767c20274ebc360f422ed82276467ccfd7d5eb6/Isopetra.jpg",
+      "size_bytes": 5171,
+      "storage": "local_or_drive",
+      "sha256": "9bf6c0032741ce75a547f695097d95a1bab122a6d926d65d0f6b3d207476a43c"
+    },
+    {
+      "path": "intermediate/gradio/fa538ea3b5e5b50924cdcf5bf5162834b50ea1f218cb75a5024858e0045f2cef/Ant.jpg",
+      "size_bytes": 5285,
+      "storage": "local_or_drive",
+      "sha256": "9e33a859ad70ec1073357170bd2d28f2592c75b0454380de494d645ce6d8a0e7"
+    },
+    {
+      "path": "intermediate/gradio/fb3fee11fcc3ba12671afbb2bda174d35c63e1a9d143feedbaa753c1bd528453/Cat_Cat_Act2.jpg",
+      "size_bytes": 4088,
+      "storage": "local_or_drive",
+      "sha256": "4910089c650777e2021dee2db5c4da0f2d07add3d6ae23ea7e8d5246927390a1"
+    },
+    {
+      "path": "intermediate/gradio/fc1ca194f73c172011457ef1463f05de124691561f991e980ec95ca07ad92a7b/Eagle_Eagle_Act1.jpg",
+      "size_bytes": 3458,
+      "storage": "local_or_drive",
+      "sha256": "7e0acb0e35a3b81f1b598a7cc088463adc57fe89e092c86c88967fd4a606e368"
+    },
+    {
+      "path": "intermediate/matplotlib/fontlist-v330.json",
+      "size_bytes": 34199,
+      "storage": "local_or_drive",
+      "sha256": "51c5443006b7fc351cce4e037631362da946c6f55018e903a23624bbe4951f67"
+    },
+    {
+      "path": "intermediate/sam2_candidates_grid.jpg",
+      "size_bytes": 259606,
+      "storage": "github",
+      "sha256": "4530bb3ae080b92980b654389d01ee34f5ce454f59112ad76ed09c10dd3ecb42"
+    },
+    {
+      "path": "logs/dance-verification.log",
+      "size_bytes": 217,
+      "storage": "github",
+      "sha256": "b9cce2707ffcb345ded82d1db575734dbdfa61c56edeace5141b42b8cf956eb9"
+    },
+    {
+      "path": "logs/web-server.log",
+      "size_bytes": 18244,
+      "storage": "github",
+      "sha256": "dd52a8a8ab90d03c75dfac1fa053a2de5f083de730da0984148a4a4172d4aa84"
+    },
+    {
+      "path": "outputs/dance/dance_Jaguar.mp4",
+      "size_bytes": 355174,
+      "storage": "local_or_drive",
+      "sha256": "ccaad41649e8afea068f03507239a2591ab7b35f72472e280fb664548146b026"
+    },
+    {
+      "path": "outputs/dance/dance_Jaguar_keyframes.jpg",
+      "size_bytes": 37567,
+      "storage": "github",
+      "sha256": "24ae611f40bc980f25377643a930a5dc78e9f0a12c0c238774e539a5e5d8bcc9"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3436,
+      "storage": "github",
+      "sha256": "86d1e5ec6334cc0e9b72f06d6f41a389ee86fff20df37bbb012a15eb96bd4a55"
+    },
+    {
+      "path": "REPORT_zh.md",
+      "size_bytes": 1214,
+      "storage": "github",
+      "sha256": "a9700e2adbdc817add45d48e52ac1de28642bb9088b065e328f82bf5d81970a5"
+    },
+    {
+      "path": "run.json",
+      "size_bytes": 1664,
+      "storage": "github",
+      "sha256": "e9683e274fbb657db51be7087f4c7a446b33fc123d32193c1bc36f25b42bb22d"
+    },
+    {
+      "path": "scripts/start_demo.sh",
+      "size_bytes": 217,
+      "storage": "github",
+      "sha256": "cbd2c15241e789d0a5015ebbf1229c105d807d08cda24e765d7f183351dc82f7"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 590,
+      "storage": "github",
+      "sha256": "74d5b087f73a38ff07af464d0755e3dfb855c02e8aef0e24b86b52b65a3f32ff"
+    }
+  ],
+  "file_summary": {
+    "total_files": 121,
+    "total_bytes": 7438571,
+    "github_files": 12,
+    "github_bytes": 323587,
+    "local_only_files": 109,
+    "local_only_bytes": 7114984,
+    "large_github_files": []
+  }
+}

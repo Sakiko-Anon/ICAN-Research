@@ -1,0 +1,7 @@
+stage,interval,elapsed_seconds,peak_gpu_mib,return_code
+pi3_i1,1,130,30178,1
+pi3_i2,2,113,19252,0
+sam2,2,91,5372,0
+cotracker,2,24,32034,0
+pcds2bbox,2,32,4,0
+encode_segmentation,2,1,0,234

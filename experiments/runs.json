@@ -32,6 +32,19 @@
           "label": "本地产物",
           "path": "unimate/UniMate_Local/artifacts"
         }
+      ],
+      "dir": "unimate/UniMate_Local/reports",
+      "readme": "unimate/EXPERIMENTS.md",
+      "preview_feishu_url": "https://gcntfe9jqoe9.feishu.cn/file/We2PbCUwkoEguoxYdGRcyAdanZf",
+      "feishu_drive_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/JiGOfB4fDlgl2tdrrsScbcEmnEt",
+      "feishu_drive_files": [
+        {
+          "name": "Eagle-an_object_flaps_its_wings-rep_0-sample0_fk.mp4",
+          "token": "We2PbCUwkoEguoxYdGRcyAdanZf",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/We2PbCUwkoEguoxYdGRcyAdanZf",
+          "size_bytes": 97812,
+          "sha256": "567d50a9f6a2c91896f140a5a662cd0c8ff81336bc1788a760e261ac72fc8b5b"
+        }
       ]
     },
     {
@@ -63,6 +76,19 @@
           "label": "远端入口",
           "path": "unimate/UniMate_Local/tools/run_rin_test.sh"
         }
+      ],
+      "dir": "unimate/UniMate_Local",
+      "readme": "unimate/EXPERIMENTS.md",
+      "preview_feishu_url": "https://gcntfe9jqoe9.feishu.cn/file/ICL6bTHiKobFdpx5q8EcaO8VnXf",
+      "feishu_drive_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/SyZ7fH3bzlCFPHdROA3cHIOWn6e",
+      "feishu_drive_files": [
+        {
+          "name": "Art_TohsakaRin_walks_forward-rep_0-sample0_fk.mp4",
+          "token": "ICL6bTHiKobFdpx5q8EcaO8VnXf",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/ICL6bTHiKobFdpx5q8EcaO8VnXf",
+          "size_bytes": 69434,
+          "sha256": "20e311830780f685fa2c75cb8218bd57750fc5c5ce76d1c09ff5ebca2c000ec2"
+        }
       ]
     },
     {
@@ -93,6 +119,26 @@
         {
           "label": "审查截图",
           "path": "unimate/UniMate_Local/assets/review_frames_batch"
+        }
+      ],
+      "dir": "unimate/UniMate_Local",
+      "readme": "unimate/EXPERIMENTS.md",
+      "preview_feishu_url": "https://gcntfe9jqoe9.feishu.cn/file/Y6VPbXAiOo0g7Rx8iWecKbYNnBh",
+      "feishu_drive_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/F9OEf3g2KlRVZWd2HPTcayRtnOd",
+      "feishu_drive_files": [
+        {
+          "name": "20261122-unimate-batch19-5060_review_frames_part01.zip",
+          "token": "Y6VPbXAiOo0g7Rx8iWecKbYNnBh",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/Y6VPbXAiOo0g7Rx8iWecKbYNnBh",
+          "size_bytes": 16557555,
+          "sha256": "b3bc324691e37cc8eb9d4f0a15aa95267bf019c617beb531ed1e9083c0d35006"
+        },
+        {
+          "name": "20261122-unimate-batch19-5060_review_frames_part02.zip",
+          "token": "VYYtbUGJNofDM9xOqXhcv5lynd9",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/VYYtbUGJNofDM9xOqXhcv5lynd9",
+          "size_bytes": 15183132,
+          "sha256": "20aa68bcd8404b73bb1b5b339ca533681489142bd4969aa97f3c9e1cbd4a2ab2"
         }
       ]
     },
@@ -129,6 +175,20 @@
           "label": "历史脚本",
           "path": "unimate/work_tmp"
         }
+      ],
+      "dir": "unimate/UniMate_Local/assets/alpaca_diagnosis",
+      "readme": "unimate/EXPERIMENTS.md",
+      "preview": "unimate/UniMate_Local/assets/alpaca_diagnosis/comparison/AB_keyframes.png",
+      "preview_feishu_url": "https://gcntfe9jqoe9.feishu.cn/file/Zw23b7OSFoRdntxNJoQcd4fQn9f",
+      "feishu_drive_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/RIDffLW8NluYTsdesXncEr7unNd",
+      "feishu_drive_files": [
+        {
+          "name": "AB_keyframes.png",
+          "token": "Zw23b7OSFoRdntxNJoQcd4fQn9f",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/Zw23b7OSFoRdntxNJoQcd4fQn9f",
+          "size_bytes": 480550,
+          "sha256": "54db66d4d6dedbe1718fcebf7f9c9f2ca39cdd8135cab407acccb794808d0b6b"
+        }
       ]
     },
     {
@@ -164,6 +224,26 @@
           "label": "运动指标",
           "path": "unimate/UniMate_Local/artifacts/farm_animals/motion_metrics.json"
         }
+      ],
+      "dir": "unimate/UniMate_Local/reports",
+      "readme": "unimate/EXPERIMENTS.md",
+      "preview_feishu_url": "https://gcntfe9jqoe9.feishu.cn/file/IpwjbcoOboUYEQxU5RnclzcWnFd",
+      "feishu_drive_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/PwZtfPm0Nlt2VxduKQ0c5UVdnve",
+      "feishu_drive_files": [
+        {
+          "name": "ALL_FARM_ANIMATIONS.blend.zip",
+          "token": "O5vUbH41QoLfVTxm8XMclLa5nQc",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/O5vUbH41QoLfVTxm8XMclLa5nQc",
+          "size_bytes": 3698743,
+          "sha256": "405313dc85b69346ee1373989b21d107f3ad00a984c377ba43f7dc85c95eadb7"
+        },
+        {
+          "name": "ALL_FARM_ANIMATIONS.mp4",
+          "token": "IpwjbcoOboUYEQxU5RnclzcWnFd",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/IpwjbcoOboUYEQxU5RnclzcWnFd",
+          "size_bytes": 285753,
+          "sha256": "6936b887521f5c755ec14cfde601d6f281d83ece622bdf34b27baa55e93ece44"
+        }
       ]
     },
     {
@@ -194,6 +274,26 @@
         {
           "label": "本机 BBox",
           "path": "dancingbox/DancingBox/results/working_dir_008593amraiseArm/bboxs/bboxs.npy"
+        }
+      ],
+      "dir": "dancingbox/reports",
+      "readme": "dancingbox/EXPERIMENTS.md",
+      "preview_feishu_url": "https://gcntfe9jqoe9.feishu.cn/file/XhJxbDfshosv5OxGNKUcBe7Wnmh",
+      "feishu_drive_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/GO7bfQntol5ehJdyFOtc7iwkn0c",
+      "feishu_drive_files": [
+        {
+          "name": "e2e_sample00_rep00.mp4",
+          "token": "XhJxbDfshosv5OxGNKUcBe7Wnmh",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/XhJxbDfshosv5OxGNKUcBe7Wnmh",
+          "size_bytes": 7420,
+          "sha256": "13c6e9e0517479c601135404a96dc197c0753cc827d9f808a64dbf8be04a2b0c"
+        },
+        {
+          "name": "mogen_smoke_sample00_rep00.mp4",
+          "token": "JF24b8PdgonEwyxGeGNcGeTAn5b",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/JF24b8PdgonEwyxGeGNcGeTAn5b",
+          "size_bytes": 17263,
+          "sha256": "f5e330be6a0dff68f4a43a4f49f39c05c8c67337be2975050a3f3ac43b89885d"
         }
       ]
     },
@@ -229,6 +329,26 @@
         {
           "label": "绑定排查历史",
           "path": "dancingbox/retarget_test"
+        }
+      ],
+      "dir": "dancingbox/results_5090",
+      "readme": "dancingbox/EXPERIMENTS.md",
+      "preview_feishu_url": "https://gcntfe9jqoe9.feishu.cn/file/SxfXbfXrkoSBNKxWvSGc4Pvtnph",
+      "feishu_drive_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/YkzufIJzxlly55dV4uWcZ4QZnbf",
+      "feishu_drive_files": [
+        {
+          "name": "008593amraiseArm.mp4",
+          "token": "HbY4bz8IuomrUcxm6TlcvXdknYT",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/HbY4bz8IuomrUcxm6TlcvXdknYT",
+          "size_bytes": 1010239,
+          "sha256": "5169acd4a83637bf3471249a9ff0e8a0e3a1f724897d19ddf8128e0f34f8d3c0"
+        },
+        {
+          "name": "comparison_4way.mp4",
+          "token": "SxfXbfXrkoSBNKxWvSGc4Pvtnph",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/SxfXbfXrkoSBNKxWvSGc4Pvtnph",
+          "size_bytes": 233630,
+          "sha256": "ba42c646707fbae4d94ecc913ba41813bd2cf4cf641ff8c13c2d69d98eb2304d"
         }
       ]
     },
@@ -284,6 +404,61 @@
         {
           "label": "本地验收入口",
           "path": "dancingbox/results_5090/scripts/camera_local_validate.py"
+        }
+      ],
+      "dir": "dancingbox/results_5090/camera_tests",
+      "readme": "dancingbox/results_5090/camera_tests/README.md",
+      "preview_feishu_url": "https://gcntfe9jqoe9.feishu.cn/file/MU3jbvUdToagTDxxZR8csFAOnhf",
+      "feishu_drive_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/KvUHfwlwGlkNSTdl1OgcDE0HnPc",
+      "feishu_drive_files": [
+        {
+          "name": "VID_20261203_183137_video01.mp4.zip.001",
+          "token": "WDREbgkgsoJr94xINSmcGS5CnEf",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/WDREbgkgsoJr94xINSmcGS5CnEf",
+          "size_bytes": 18874368,
+          "sha256": "adc91c702bbef7ab1bdfd19a8a09c5ed7b472c2bcb23df6e53c95e65add933be"
+        },
+        {
+          "name": "VID_20261203_183137_video01.mp4.zip.002",
+          "token": "Ng8LbtjglogavPxaDfacOZpJnpb",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/Ng8LbtjglogavPxaDfacOZpJnpb",
+          "size_bytes": 6924096,
+          "sha256": "f854fdace13066adc7b1c2653ea53445fff02be44cff81b695b318e4c434bc00"
+        },
+        {
+          "name": "VID_20261203_183244_video02.mp4.zip.001",
+          "token": "MoLSbzixtoeVqGxJH8XcdKT8nwb",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/MoLSbzixtoeVqGxJH8XcdKT8nwb",
+          "size_bytes": 18874368,
+          "sha256": "0775f103ccc8c12533cc9940345ae042445e8653380f7ac59e255da16d27d36f"
+        },
+        {
+          "name": "VID_20261203_183244_video02.mp4.zip.002",
+          "token": "UJeBbQcx6opJnDxhbTBcPmI2nAv",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/UJeBbQcx6opJnDxhbTBcPmI2nAv",
+          "size_bytes": 8815840,
+          "sha256": "8d7719c1a196c7ccf4c649ef6e812ed8076f7dad332ec017282406aad0eaf74e"
+        },
+        {
+          "name": "VID_20261203_183359_video03.mp4.zip.001",
+          "token": "BNebbN9dWovCBGxqnOqcd2Runqe",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/BNebbN9dWovCBGxqnOqcd2Runqe",
+          "size_bytes": 18874368,
+          "sha256": "dbf912391981ad2166620d1b214d3913f23595768f8a916ebf8e0913326449e5"
+        },
+        {
+          "name": "VID_20261203_183359_video03.mp4.zip.002",
+          "token": "QQbKbrBvhoUHCfxk7ifcQKzOnSg",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/QQbKbrBvhoUHCfxk7ifcQKzOnSg",
+          "size_bytes": 6953763,
+          "sha256": "cc4a228274107afa205d6860844f2df14f3b84f3641d21024bcc9e811d03d325"
+        },
+        {
+          "name": "all_videos_comparison.mp4",
+          "token": "MU3jbvUdToagTDxxZR8csFAOnhf",
+          "url": "https://gcntfe9jqoe9.feishu.cn/file/MU3jbvUdToagTDxxZR8csFAOnhf",
+          "size_bytes": 2482782,
+          "sha256": "4b650cb9d9af45bd0bbc8bc428f356ae30f3961638d5dededf0e41f828456eec"
         }
       ]
     },

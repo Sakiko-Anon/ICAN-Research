@@ -1,0 +1,7 @@
+BEGIN 2026-12-05 11:27:29 +0800
+Reason: smoke hung on RMBG HF ReadTimeout; incomplete blob still 0 bytes for >5 min; stopping this hung direct_smoke_retry only.
+SIGTERM 623 python inference/video2pose2rot.py --config demo/configs/demo_zoo.yaml
+SIGTERM 616 python .setup_work/smoke.py
+SIGTERM 460 bash /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/scripts/run_direct_smoke_retry.sh
+cleared
+END 2026-12-05 11:27:31 +0800

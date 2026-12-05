@@ -1,0 +1,63 @@
+{
+  "tag": "A_o10_s42",
+  "case": "A",
+  "seed": 42,
+  "overlap": 10,
+  "expected_frames": 160,
+  "fps": 30,
+  "asset_name": "unitree_go2",
+  "asset_dir": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/assets/examples/unitree_go2",
+  "cond_path": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/assets/examples/unitree_go2/cond.npy",
+  "canonical_glb": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/assets/examples/unitree_go2/unitree_go2.glb",
+  "joint_names": [
+    "base",
+    "FR_hip",
+    "RL_hip",
+    "FL_hip",
+    "RR_hip",
+    "Head_upper",
+    "FR_thigh",
+    "RL_thigh",
+    "FL_thigh",
+    "RR_thigh",
+    "FR_calf",
+    "RL_calf",
+    "FL_calf",
+    "RR_calf",
+    "FR_foot",
+    "RL_foot",
+    "FL_foot",
+    "RR_foot"
+  ],
+  "feet": [
+    "FR_foot",
+    "RL_foot",
+    "FL_foot",
+    "RR_foot"
+  ],
+  "prompts": [
+    "An object trots forward.",
+    "An object trots forward.",
+    "An object trots forward."
+  ],
+  "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/outputs/A_o10_s42/motion_expand/motions/unitree_go2-A_go2_trot_x3-rep_0-0.npy",
+  "motion_sha256": "8576dd8e855a824545b2e5fb961957e50f1fbea3c09d03bb2173f621a3cced36",
+  "motion_shape": [
+    160,
+    18,
+    12
+  ],
+  "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/outputs/A_o10_s42/motion_expand/manifest.json",
+  "sample_output_dir": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/outputs/A_o10_s42/motion_expand",
+  "export_dir": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/exports/A_o10_s42",
+  "roundtrip_dir": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/roundtrip/A_o10_s42",
+  "segment_starts": [
+    0,
+    60,
+    110
+  ],
+  "first_new_frames": [
+    60,
+    110
+  ]
+}

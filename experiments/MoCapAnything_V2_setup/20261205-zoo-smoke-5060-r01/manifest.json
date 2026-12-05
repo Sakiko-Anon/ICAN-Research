@@ -1,0 +1,967 @@
+{
+  "schema_version": 2,
+  "run_id": "20261205-zoo-smoke-5060-r01",
+  "project": "mocapanything_v2_setup",
+  "title": "Zoo 单样例 CUDA 推理与 BVH 回读",
+  "date": "2026-12-05",
+  "status": "运行受阻",
+  "summary": "Jaguar GPU 推理和 34 帧 BVH 回读均通过；WSL Blender 4.0.2 Cycles 网格渲染约 4 分钟后中止，缺两路网格视频。",
+  "execution": {
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU (8151 MiB)",
+    "environment": "WSL2 Ubuntu 22.04; mocapanything_v2 Python 3.10.22; PyTorch 2.9.0+cu128; GeForce RTX 5060 Laptop GPU (8151 MiB); Blender 4.0.2 (WSL 网格渲染中止); Windows Blender 4.5.10 LTS (BVH 回读); seed 42",
+    "code_revision": "c99fb22c2f6001958c73c197065322b98ca0b93b",
+    "weights": [
+      {
+        "name": "video2pos2rot_epoch60.pt",
+        "path": "MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt",
+        "sha256": "f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "path": "MoCapAnything_V2/demo/data/inputs/nbg_zoo/Jaguar#Jaguar-Run_y60.mp4",
+      "desc": "官方 Zoo Jaguar 奔跑样例（34 帧，30 FPS）",
+      "sha256": "5e3036291d4a57c2134af65acbdad75137112223f49e18aef6537e10a1f0a02a"
+    },
+    {
+      "path": "MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt",
+      "desc": "官方主权重",
+      "sha256": "f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f"
+    }
+  ],
+  "primary_preview": "outputs/preview_keyframes.jpg",
+  "feishu_drive": {
+    "folder_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/VIMIfgUlqlxIPGdCsEjcXXeBnoe",
+    "primary_preview_url": "https://gcntfe9jqoe9.feishu.cn/file/C6kAbNAj6oqDZAxGqRlcbdVonWe",
+    "files": [
+      {
+        "name": "20261205-zoo-smoke-5060-r01_outputs_and_intermediate_part01.zip",
+        "token": "C1VmbHw26o9E4jx9g8Mcp2yhnje",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/C1VmbHw26o9E4jx9g8Mcp2yhnje",
+        "local_path": null,
+        "size_bytes": 6127692,
+        "sha256": "558b5c5264e60affe2b5491e7550419e35befc77cabb832223b812e69f26b910"
+      },
+      {
+        "name": "20261205-zoo-smoke-5060-r01_outputs_and_intermediate_part02.zip",
+        "token": "MqCGbCy4Poi55ixYFlmcd6Xcn5e",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/MqCGbCy4Poi55ixYFlmcd6Xcn5e",
+        "local_path": null,
+        "size_bytes": 1840217,
+        "sha256": "e219d6f7f01605eb1bdbd608941efd4d09d9342ba71820e45b959aeb888f2c97"
+      },
+      {
+        "name": "Jaguar#Jaguar-Run_y60_final.mp4",
+        "token": "C6kAbNAj6oqDZAxGqRlcbdVonWe",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/C6kAbNAj6oqDZAxGqRlcbdVonWe",
+        "local_path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60_final.mp4",
+        "size_bytes": 133209,
+        "sha256": "3452215c883271ad6ba9bf0780ec748a0750f8db4a755d923e7018a2abab3946"
+      },
+      {
+        "name": "Jaguar_Jaguar_pose_compare_camera.mp4",
+        "token": "KROfbdw2todEhbxzUQBcOAOXnIc",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/KROfbdw2todEhbxzUQBcOAOXnIc",
+        "local_path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4",
+        "size_bytes": 219011,
+        "sha256": "37bea28c32270556c5397543cabaff633c4418e174c371c17d4e2b4d1ab76b7c"
+      },
+      {
+        "name": "Jaguar_Jaguar_pose_compare_side.mp4",
+        "token": "Aqpqb7K2RoNEW1xo7SxcfXaDn9f",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Aqpqb7K2RoNEW1xo7SxcfXaDn9f",
+        "local_path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4",
+        "size_bytes": 140393,
+        "sha256": "5402811109def6c0a6b880bffb772fff80a84986e8d256d59154bbe073c512c7"
+      },
+      {
+        "name": "Jaguar_Jaguar_rot6d_pred.bvh",
+        "token": "JrTwbVVkSoHrW9x5NPMcvNJdnse",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/JrTwbVVkSoHrW9x5NPMcvNJdnse",
+        "local_path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh",
+        "size_bytes": 46005,
+        "sha256": "7450f22e7e98a8b8a8a2726b34b96868a6346438d8b6a989bfbbad552f0f3638"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "COMMANDS.md",
+      "size_bytes": 633,
+      "storage": "github",
+      "sha256": "149d684e3ace21411b78d6799cd11daca76cc5dca7e50549a418595939ad5cc4"
+    },
+    {
+      "path": "config/README.md",
+      "size_bytes": 168,
+      "storage": "github",
+      "sha256": "65261eec1781604eb06a32e8a931f0656faafda2bb5e18177abffb889683690e"
+    },
+    {
+      "path": "inputs/README.md",
+      "size_bytes": 414,
+      "storage": "github",
+      "sha256": "62d1851d5c1f5f0a5f1686c707ec06aa4aaf1dded9ebfbbb6f87b0518250744e"
+    },
+    {
+      "path": "intermediate/dataset/windows-incompatible/obj1k/characters/041e47df-98cb-5b9c-bc54-77f179b4a00a/eyes%3Afile61.png",
+      "size_bytes": 6806532,
+      "storage": "local_or_drive",
+      "sha256": "eedba4de81a0a1b628868ae3519b0cb1fa823428eddd5f530930fe326da1898e"
+    },
+    {
+      "path": "intermediate/matplotlib/fontlist-v330.json",
+      "size_bytes": 34199,
+      "storage": "local_or_drive",
+      "sha256": "b07a4e8253f93bb22a1346d650d752d063a16fe9af2997fd3248385843752831"
+    },
+    {
+      "path": "intermediate/species-info-probe.npy",
+      "size_bytes": 6009550,
+      "storage": "local_or_drive",
+      "sha256": "7c705ad450d3e008f626a54da05e30cd09389e7b8b0b1b9ff29aabe858db1479"
+    },
+    {
+      "path": "intermediate/wheels/aiofiles-24.1.0-py3-none-any.whl",
+      "size_bytes": 15896,
+      "storage": "local_or_drive",
+      "sha256": "b4ec55f4195e3eb5d7abd1bf7e061763e864dd4954231fb8539a0ef8bb8260e5"
+    },
+    {
+      "path": "intermediate/wheels/annotated_doc-0.0.6-py3-none-any.whl",
+      "size_bytes": 5293,
+      "storage": "local_or_drive",
+      "sha256": "361ca0950cc7082f53fa69e9328409f40a62c61e57e0a47e1825a08078a58a53"
+    },
+    {
+      "path": "intermediate/wheels/annotated_types-0.8.0-py3-none-any.whl",
+      "size_bytes": 13427,
+      "storage": "local_or_drive",
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+    },
+    {
+      "path": "intermediate/wheels/anyio-4.16.0-py3-none-any.whl",
+      "size_bytes": 134521,
+      "storage": "local_or_drive",
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+    },
+    {
+      "path": "intermediate/wheels/brotli-1.2.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "size_bytes": 1425229,
+      "storage": "local_or_drive",
+      "sha256": "f760d9a9c441bfc87eee720ddb0946d3e19995b20983ae14038e033f1664efcb"
+    },
+    {
+      "path": "intermediate/wheels/certifi-2026.11.20-py3-none-any.whl",
+      "size_bytes": 127913,
+      "storage": "local_or_drive",
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+    },
+    {
+      "path": "intermediate/wheels/charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "size_bytes": 263930,
+      "storage": "local_or_drive",
+      "sha256": "b6dad86d938104f9d43404029e5fc8392f82762d171933be4f192a6008bffa53"
+    },
+    {
+      "path": "intermediate/wheels/click-8.5.1-py3-none-any.whl",
+      "size_bytes": 126163,
+      "storage": "local_or_drive",
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+    },
+    {
+      "path": "intermediate/wheels/colorama-0.4.6-py2.py3-none-any.whl",
+      "size_bytes": 25335,
+      "storage": "local_or_drive",
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+    },
+    {
+      "path": "intermediate/wheels/dataclasses_json-0.6.7-py3-none-any.whl",
+      "size_bytes": 28686,
+      "storage": "local_or_drive",
+      "sha256": "0dbf33f26c8d5305befd61b39d2b3414e8a407bedc2834dea9b8d642666fb40a"
+    },
+    {
+      "path": "intermediate/wheels/deprecated-1.3.1-py2.py3-none-any.whl",
+      "size_bytes": 11298,
+      "storage": "local_or_drive",
+      "sha256": "597bfef186b6f60181535a29fbe44865ce137a5079f295b479886c82729d5f3f"
+    },
+    {
+      "path": "intermediate/wheels/exceptiongroup-1.3.2-py3-none-any.whl",
+      "size_bytes": 16854,
+      "storage": "local_or_drive",
+      "sha256": "41c6a70dfec22050d3d8b43386b059a4dc0bca3f3d40a40971cb206fff1785af"
+    },
+    {
+      "path": "intermediate/wheels/fastapi-0.162.5-py3-none-any.whl",
+      "size_bytes": 151782,
+      "storage": "local_or_drive",
+      "sha256": "5303c67415fde762889ca337db79d27b755b8bd09cef314fa7a4340bb30bfd2b"
+    },
+    {
+      "path": "intermediate/wheels/ffmpy-1.0.0-py3-none-any.whl",
+      "size_bytes": 5614,
+      "storage": "local_or_drive",
+      "sha256": "5640e5f0fd03fb6236d0e119b16ccf6522db1c826fdf35dcb87087b60fd7504f"
+    },
+    {
+      "path": "intermediate/wheels/filelock-4.1.0-py3-none-any.whl",
+      "size_bytes": 133003,
+      "storage": "local_or_drive",
+      "sha256": "2ce9818e3e2d8f284c1a964414447ef148d42a5fd5e2a477a7118e574b293ec1"
+    },
+    {
+      "path": "intermediate/wheels/fsspec-2026.9.0-py3-none-any.whl",
+      "size_bytes": 221738,
+      "storage": "local_or_drive",
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+    },
+    {
+      "path": "intermediate/wheels/gradio-5.49.1-py3-none-any.whl",
+      "size_bytes": 63523840,
+      "storage": "local_or_drive",
+      "sha256": "1b19369387801a26a6ba7fd2f74d46c5b0e2ac9ddef14f24ddc0d11fb19421b7"
+    },
+    {
+      "path": "intermediate/wheels/gradio_client-1.13.3-py3-none-any.whl",
+      "size_bytes": 325350,
+      "storage": "local_or_drive",
+      "sha256": "3f63e4d33a2899c1a12b10fe3cf77b82a6919ff1a1fb6391f6aa225811aa390c"
+    },
+    {
+      "path": "intermediate/wheels/groovy-0.1.2-py3-none-any.whl",
+      "size_bytes": 14090,
+      "storage": "local_or_drive",
+      "sha256": "7f7975bab18c729a257a8b1ae9dcd70b7cafb1720481beae47719af57c35fa64"
+    },
+    {
+      "path": "intermediate/wheels/h11-0.16.0-py3-none-any.whl",
+      "size_bytes": 37515,
+      "storage": "local_or_drive",
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+    },
+    {
+      "path": "intermediate/wheels/httpcore-1.0.9-py3-none-any.whl",
+      "size_bytes": 78784,
+      "storage": "local_or_drive",
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+    },
+    {
+      "path": "intermediate/wheels/httpx-0.29.0-py3-none-any.whl",
+      "size_bytes": 73532,
+      "storage": "local_or_drive",
+      "sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1"
+    },
+    {
+      "path": "intermediate/wheels/huggingface_hub-0.36.0-py3-none-any.whl",
+      "size_bytes": 566094,
+      "storage": "local_or_drive",
+      "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d"
+    },
+    {
+      "path": "intermediate/wheels/idna-3.21-py3-none-any.whl",
+      "size_bytes": 69750,
+      "storage": "local_or_drive",
+      "sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"
+    },
+    {
+      "path": "intermediate/wheels/importlib_metadata-10.2.0-py3-none-any.whl",
+      "size_bytes": 34109,
+      "storage": "local_or_drive",
+      "sha256": "c7a4bf1c7479601f6b8e437cfc14f4f77028ba62a8f34ae95cd93d9774dfba51"
+    },
+    {
+      "path": "intermediate/wheels/importlib_resources-7.1.0-py3-none-any.whl",
+      "size_bytes": 37232,
+      "storage": "local_or_drive",
+      "sha256": "1bd7b48b4088eddb2cd16382150bb515af0bd2c70128194392725f82ad2c96a1"
+    },
+    {
+      "path": "intermediate/wheels/jinja2-3.1.6-py3-none-any.whl",
+      "size_bytes": 134899,
+      "storage": "local_or_drive",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+    },
+    {
+      "path": "intermediate/wheels/markdown_it_py-4.3.0-py3-none-any.whl",
+      "size_bytes": 96951,
+      "storage": "local_or_drive",
+      "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa"
+    },
+    {
+      "path": "intermediate/wheels/markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 20712,
+      "storage": "local_or_drive",
+      "sha256": "d1aca03ede943eb80ab3d63bb082c84b7aab85ea83bd0fd0c200260945fb49d9"
+    },
+    {
+      "path": "intermediate/wheels/marshmallow-3.26.2-py3-none-any.whl",
+      "size_bytes": 50964,
+      "storage": "local_or_drive",
+      "sha256": "013fa8a3c4c276c24d26d84ce934dc964e2aa794345a0f8c7e5a7191482c8a73"
+    },
+    {
+      "path": "intermediate/wheels/mdurl-0.1.2-py3-none-any.whl",
+      "size_bytes": 9979,
+      "storage": "local_or_drive",
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+    },
+    {
+      "path": "intermediate/wheels/mypy_extensions-1.2.0-py3-none-any.whl",
+      "size_bytes": 5114,
+      "storage": "local_or_drive",
+      "sha256": "993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768"
+    },
+    {
+      "path": "intermediate/wheels/numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 16801050,
+      "storage": "local_or_drive",
+      "sha256": "fc7b73d02efb0e18c000e9ad8b83480dfcd5dfd11065997ed4c6747470ae8915"
+    },
+    {
+      "path": "intermediate/wheels/opentelemetry_api-1.46.1-py3-none-any.whl",
+      "size_bytes": 65371,
+      "storage": "local_or_drive",
+      "sha256": "d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5"
+    },
+    {
+      "path": "intermediate/wheels/orjson-3.13.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 130727,
+      "storage": "local_or_drive",
+      "sha256": "93c70a5e22bbbbdeafc7b273441e8452a196041d67fd4d9a9c450c66370a8486"
+    },
+    {
+      "path": "intermediate/wheels/packaging-26.4-py3-none-any.whl",
+      "size_bytes": 140049,
+      "storage": "local_or_drive",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    {
+      "path": "intermediate/wheels/pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 12769373,
+      "storage": "local_or_drive",
+      "sha256": "dd7478f1463441ae4ca7308a70e90b33470fa593429f9d4c578dd00d1fa78838"
+    },
+    {
+      "path": "intermediate/wheels/pillow-11.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 6631840,
+      "storage": "local_or_drive",
+      "sha256": "4445fa62e15936a028672fd48c4c11a66d641d2c05726c7ec1f8ba6a572036ae"
+    },
+    {
+      "path": "intermediate/wheels/pydantic-2.11.10-py3-none-any.whl",
+      "size_bytes": 444823,
+      "storage": "local_or_drive",
+      "sha256": "802a655709d49bd004c31e865ef37da30b540786a46bfce02333e0e24b5fe29a"
+    },
+    {
+      "path": "intermediate/wheels/pydantic_core-2.33.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 2005652,
+      "storage": "local_or_drive",
+      "sha256": "6bdfe4b3789761f3bcb4b1ddf33355a71079858958e3a552f16d5af19768fef2"
+    },
+    {
+      "path": "intermediate/wheels/pydub-0.25.1-py2.py3-none-any.whl",
+      "size_bytes": 32327,
+      "storage": "local_or_drive",
+      "sha256": "65617e33033874b59d87db603aa1ed450633288aefead953b30bded59cb599a6"
+    },
+    {
+      "path": "intermediate/wheels/pygltflib-1.16.5-py3-none-any.whl",
+      "size_bytes": 27557,
+      "storage": "local_or_drive",
+      "sha256": "41d3349c59dcf1586faeaee29c967be07ac2bf7cecdb8ae2b527da1f25afdaac"
+    },
+    {
+      "path": "intermediate/wheels/pygments-2.21.0-py3-none-any.whl",
+      "size_bytes": 1250147,
+      "storage": "local_or_drive",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+    },
+    {
+      "path": "intermediate/wheels/python_dateutil-3.0.0-py2.py3-none-any.whl",
+      "size_bytes": 94659,
+      "storage": "local_or_drive",
+      "sha256": "3c79630202e4152c6add678446984236efe4f57e84d8e892aab0637bab82e9fd"
+    },
+    {
+      "path": "intermediate/wheels/python_multipart-0.0.32-py3-none-any.whl",
+      "size_bytes": 30042,
+      "storage": "local_or_drive",
+      "sha256": "ff6d3f776f16878c894e52e107296ffc890e913c611b1a4ec6c44e2821fe2e23"
+    },
+    {
+      "path": "intermediate/wheels/pytz-2026.6-py2.py3-none-any.whl",
+      "size_bytes": 506321,
+      "storage": "local_or_drive",
+      "sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3"
+    },
+    {
+      "path": "intermediate/wheels/pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size_bytes": 798866,
+      "storage": "local_or_drive",
+      "sha256": "88a089e6424a8a256321270620d5a4328ad5227fb2061b07d33f596894336914"
+    },
+    {
+      "path": "intermediate/wheels/requests-2.34.2-py3-none-any.whl",
+      "size_bytes": 73075,
+      "storage": "local_or_drive",
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+    },
+    {
+      "path": "intermediate/wheels/rich-15.0.0-py3-none-any.whl",
+      "size_bytes": 310654,
+      "storage": "local_or_drive",
+      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb"
+    },
+    {
+      "path": "intermediate/wheels/ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 10645279,
+      "storage": "local_or_drive",
+      "sha256": "aa3b08254a732acba246891089a152c47c5733dc36b8ecb76ce8602f8326e5e4"
+    },
+    {
+      "path": "intermediate/wheels/safehttpx-0.1.7-py3-none-any.whl",
+      "size_bytes": 8959,
+      "storage": "local_or_drive",
+      "sha256": "c4f4a162db6993464d7ca3d7cc4af0ffc6515a606dfd220b9f82c6945d869cde"
+    },
+    {
+      "path": "intermediate/wheels/semantic_version-2.10.0-py2.py3-none-any.whl",
+      "size_bytes": 15552,
+      "storage": "local_or_drive",
+      "sha256": "de78a3b8e0feda74cabc54aab2da702113e33ac9d9eb9d2389bcf1f58b7d9177"
+    },
+    {
+      "path": "intermediate/wheels/shellingham-1.5.4-py2.py3-none-any.whl",
+      "size_bytes": 9755,
+      "storage": "local_or_drive",
+      "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686"
+    },
+    {
+      "path": "intermediate/wheels/six-1.17.0-py2.py3-none-any.whl",
+      "size_bytes": 11050,
+      "storage": "local_or_drive",
+      "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+    },
+    {
+      "path": "intermediate/wheels/starlette-0.52.1-py3-none-any.whl",
+      "size_bytes": 74272,
+      "storage": "local_or_drive",
+      "sha256": "0029d43eb3d273bc4f83a08720b4912ea4b071087a3b48db01b7c839f7954d74"
+    },
+    {
+      "path": "intermediate/wheels/tomli-2.5.0-cp311-cp311-win_amd64.whl",
+      "size_bytes": 112742,
+      "storage": "local_or_drive",
+      "sha256": "c804ae44fe7b4bab5da295e4f980a1ff04670bca9d23fe0a4e887e08ebd741a8"
+    },
+    {
+      "path": "intermediate/wheels/tomlkit-0.13.3-py3-none-any.whl",
+      "size_bytes": 38901,
+      "storage": "local_or_drive",
+      "sha256": "c89c649d79ee40629a9fda55f8ace8c6a1b42deb912b2a8fd8d942ddadb606b0"
+    },
+    {
+      "path": "intermediate/wheels/tqdm-4.70.1-py3-none-any.whl",
+      "size_bytes": 80199,
+      "storage": "local_or_drive",
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"
+    },
+    {
+      "path": "intermediate/wheels/typer-0.29.1-py3-none-any.whl",
+      "size_bytes": 121064,
+      "storage": "local_or_drive",
+      "sha256": "00dbc549c13428bec1be55fe1f4d0fb8c6637a310e4f178ef14abe9534ee7b58"
+    },
+    {
+      "path": "intermediate/wheels/typing_extensions-4.16.0-py3-none-any.whl",
+      "size_bytes": 45571,
+      "storage": "local_or_drive",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "path": "intermediate/wheels/typing_inspect-0.9.0-py3-none-any.whl",
+      "size_bytes": 8827,
+      "storage": "local_or_drive",
+      "sha256": "9ee6fc59062311ef8547596ab6b955e1b8aa46242d854bfc78f4f6b0eff35f9f"
+    },
+    {
+      "path": "intermediate/wheels/typing_inspection-0.4.5-py3-none-any.whl",
+      "size_bytes": 14874,
+      "storage": "local_or_drive",
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39"
+    },
+    {
+      "path": "intermediate/wheels/tzdata-2026.6-py2.py3-none-any.whl",
+      "size_bytes": 348210,
+      "storage": "local_or_drive",
+      "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+    },
+    {
+      "path": "intermediate/wheels/urllib3-2.8.0-py3-none-any.whl",
+      "size_bytes": 135717,
+      "storage": "local_or_drive",
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+    },
+    {
+      "path": "intermediate/wheels/uvicorn-0.54.0-py3-none-any.whl",
+      "size_bytes": 87427,
+      "storage": "local_or_drive",
+      "sha256": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf"
+    },
+    {
+      "path": "intermediate/wheels/websockets-15.0.1-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "size_bytes": 181631,
+      "storage": "local_or_drive",
+      "sha256": "ac1e5c9054fe23226fb11e05a6e630837f074174c4c2f0fe442996112a6de4fb"
+    },
+    {
+      "path": "intermediate/wheels/wrapt-2.5.2-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "size_bytes": 231522,
+      "storage": "local_or_drive",
+      "sha256": "0fa61d2f1033039aa47f8f1b4e076ca3c9d0fc08e448c4b1bd06d8b59da89cbf"
+    },
+    {
+      "path": "intermediate/wheels/zipp-4.1.2-py3-none-any.whl",
+      "size_bytes": 10581,
+      "storage": "local_or_drive",
+      "sha256": "b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d"
+    },
+    {
+      "path": "logs/dataset-final-verify.log",
+      "size_bytes": 531,
+      "storage": "github",
+      "sha256": "111c6ccfae9ff3ab72db95fb9fffd2db0e67b598d27b364f0d0c8923b7fcb177"
+    },
+    {
+      "path": "logs/dataset.log",
+      "size_bytes": 1122,
+      "storage": "github",
+      "sha256": "3655ee6840b87bc495e5c9d47d3c1243e13304fc39d1cc1eb9d6084c7de9a658"
+    },
+    {
+      "path": "logs/gradio-wheels.log",
+      "size_bytes": 22779,
+      "storage": "github",
+      "sha256": "775d69bd7f71b0f263f8a6c1aef9e945ae8a31dc2d809ef434781b6170d4840b"
+    },
+    {
+      "path": "logs/sam2-download.log",
+      "size_bytes": 139,
+      "storage": "github",
+      "sha256": "434163ec04538c2fdbad5456ed8e582789f167ae348a9b9e4a494b7801e87046"
+    },
+    {
+      "path": "logs/zoo-blender-readback.log",
+      "size_bytes": 1071,
+      "storage": "github",
+      "sha256": "e4860f9bc921f62576a086a6f55e807760440da8c16d15bf48f8a4da517bb150"
+    },
+    {
+      "path": "logs/zoo-gpu.csv",
+      "size_bytes": 9873,
+      "storage": "github",
+      "sha256": "1bc87fd3762090851e0b157b93cd8b7eaed903e02fc1003dc6a40c5752ea50f9"
+    },
+    {
+      "path": "logs/zoo.log",
+      "size_bytes": 13883,
+      "storage": "github",
+      "sha256": "3031a43514a604477028e386c8dca138e8a3d9acd4932c3de38fc5de6bb0c5df"
+    },
+    {
+      "path": "outputs/preview_keyframes.jpg",
+      "size_bytes": 38801,
+      "storage": "github",
+      "sha256": "106e86b4ced865bc73700d0a4f2a94ca60331f4804fb7235852f9345e4be477d"
+    },
+    {
+      "path": "outputs/zoo/config.yaml",
+      "size_bytes": 2258,
+      "storage": "github",
+      "sha256": "8599fa9fe83d03a71063f28995d9e7b52092f628a048e0be59ef4ef639770c3b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/blender.log",
+      "size_bytes": 25286,
+      "storage": "github",
+      "sha256": "d6a11dc5e7de78bc7d080b6eebee29cd1ccb6b4ac88c8efd0649d06c5fd0f1a6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/camera_trajectory.npy",
+      "size_bytes": 944,
+      "storage": "local_or_drive",
+      "sha256": "b0cacbd2e3bdf14f3e612c9aa06fdc3a85cf991402bf5790f3c7b7211473891b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00000.png",
+      "size_bytes": 130401,
+      "storage": "local_or_drive",
+      "sha256": "2c7ca298c666667d895e433f1e618e9b51e1c917c70b671f43482257bf324e15"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00001.png",
+      "size_bytes": 130333,
+      "storage": "local_or_drive",
+      "sha256": "3642ed6fd9f6f990573398aaabf61257b6941611966b51706971271cb56ad296"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00002.png",
+      "size_bytes": 130153,
+      "storage": "local_or_drive",
+      "sha256": "588c3631d4e30eda106d80cb78cfa8bfc589a833687de19b748ba6573531cec2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0000.obj",
+      "size_bytes": 387971,
+      "storage": "local_or_drive",
+      "sha256": "ccee885e0eed651c3839791648131d1dd1bec12b007f58cc816d7066eb4ca58b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0001.obj",
+      "size_bytes": 388102,
+      "storage": "local_or_drive",
+      "sha256": "806582d8fe8ed7267a673b243820489fae425b86ceaf431173902f4e540a4c02"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0002.obj",
+      "size_bytes": 388266,
+      "storage": "local_or_drive",
+      "sha256": "87293d4ae6a5f1daa8382c569f81b777a756147a322d2d93935a48a3c6ebf4fc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0003.obj",
+      "size_bytes": 388409,
+      "storage": "local_or_drive",
+      "sha256": "72f1b08045e090f7f216837a15859ac4f710797933f6bf70faf52434ff188db4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0004.obj",
+      "size_bytes": 388357,
+      "storage": "local_or_drive",
+      "sha256": "474ba9d7249ee6b5fd6921b614031a3657e6d8274015073f163f7ab488dbfb2c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0005.obj",
+      "size_bytes": 388562,
+      "storage": "local_or_drive",
+      "sha256": "2fa0da446ae74e5c0e3f9731a006cfa8f534b1f6edfb993a195bfbc7788d2a3b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0006.obj",
+      "size_bytes": 388635,
+      "storage": "local_or_drive",
+      "sha256": "5c471c957662f60c1db4c409ad30c84a389fad70ebb77d593a5136fe26ab8cd7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0007.obj",
+      "size_bytes": 388711,
+      "storage": "local_or_drive",
+      "sha256": "2193746d1867685dfc198f1704fc4ae496bd3dd916a22af7682aeb4c6fb34736"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0008.obj",
+      "size_bytes": 389038,
+      "storage": "local_or_drive",
+      "sha256": "4b0775cfbbf7740a553ae2a3fc757d30e1c30b6fc9d0a4ae3de22329d9ccea91"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0009.obj",
+      "size_bytes": 389404,
+      "storage": "local_or_drive",
+      "sha256": "e21a3b8fda6804b6ec54bebce0809aff6e15ea9a3d78239718897fb0178b1ae6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0010.obj",
+      "size_bytes": 389335,
+      "storage": "local_or_drive",
+      "sha256": "ec6c7b3d773027dd9e229e19fc7a9d620f4fa2d393d67244220e75cdc5edb102"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0011.obj",
+      "size_bytes": 389273,
+      "storage": "local_or_drive",
+      "sha256": "f375bf90d4dcb700d5b9ab6b36b9772190d9d558b5f9c63462ad4ddc9f887a10"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0012.obj",
+      "size_bytes": 389202,
+      "storage": "local_or_drive",
+      "sha256": "1b14fde8ca70dbf53e44ec537908323e3918f0b83ee85caa81a484a69ae2ea88"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0013.obj",
+      "size_bytes": 389112,
+      "storage": "local_or_drive",
+      "sha256": "586c4dfc5bbcd9835fcfe6580dbedec5cfd4229ddd3bff0aae31c313b5e40d94"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0014.obj",
+      "size_bytes": 389042,
+      "storage": "local_or_drive",
+      "sha256": "1296efce6d22588980a676a6f0a1180b99a973467f10f336040e0eefa82cf902"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0015.obj",
+      "size_bytes": 388859,
+      "storage": "local_or_drive",
+      "sha256": "1282fc21a0b877ec3b8f44c7ea06bb92102db528d3ee994c9d4c03963f0673fb"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0016.obj",
+      "size_bytes": 388819,
+      "storage": "local_or_drive",
+      "sha256": "e98576e7295e0b9747b89227e8730420d08699d0d075e15a569dc126e2cbca67"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0017.obj",
+      "size_bytes": 388876,
+      "storage": "local_or_drive",
+      "sha256": "7bded05c14c52754163dd65855dd50fc73b7e698e2060f825f8a769c47464eab"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0018.obj",
+      "size_bytes": 388935,
+      "storage": "local_or_drive",
+      "sha256": "216bcf31d6e22cc5a8a94909668d9310ae449c46da74eff7c1ecdb75a0d0daaa"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0019.obj",
+      "size_bytes": 388991,
+      "storage": "local_or_drive",
+      "sha256": "5f581bf20a17a52ea08c7fcbaa78c820e03af6c0a8c1515d96ef006be350346f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0020.obj",
+      "size_bytes": 388802,
+      "storage": "local_or_drive",
+      "sha256": "deb7693e7e3abb145215b517ad2c0fffde28661573557846f21e10703b795fb2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0021.obj",
+      "size_bytes": 388687,
+      "storage": "local_or_drive",
+      "sha256": "9783817e329bd611ed9ad95328a43ed87b69d8e30bc12597bfac9d6a2195082a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0022.obj",
+      "size_bytes": 388525,
+      "storage": "local_or_drive",
+      "sha256": "66a44080a34b4e764c4fb99d26deed6e49af7344866bff130fffdf3e420c7d62"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0023.obj",
+      "size_bytes": 388291,
+      "storage": "local_or_drive",
+      "sha256": "1d67cc6451ec86c297a64c5f48be55945b0f6067b6fa682e62dbc479cf810fbd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0024.obj",
+      "size_bytes": 388198,
+      "storage": "local_or_drive",
+      "sha256": "3acec422608f83721bbc346646fa7a83dadb4373608a4fe0fa0c975d51c77da8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0025.obj",
+      "size_bytes": 388072,
+      "storage": "local_or_drive",
+      "sha256": "155904636c1a80f55803ba072eb456c8ab3945f88031c2deba009fc5a5fcb9ce"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0026.obj",
+      "size_bytes": 388153,
+      "storage": "local_or_drive",
+      "sha256": "299af4045f36555fccb2ba73fba7d0ac8275b874b7f384431eda8231951551bf"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0027.obj",
+      "size_bytes": 388216,
+      "storage": "local_or_drive",
+      "sha256": "9f3f4ae6e2fec3e6489915a8f96dfc2ebd4d92564542cd026fd438db6206aee0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0028.obj",
+      "size_bytes": 388561,
+      "storage": "local_or_drive",
+      "sha256": "0977ab57f1831d178e4fdce7d8c7415422f2d91d7ccd0101ad6a6422c1d890e7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0029.obj",
+      "size_bytes": 388796,
+      "storage": "local_or_drive",
+      "sha256": "dd97d0d55315b2dc8e6f173f7e5b52f86b810c14e57806c5f00681cc2b7c4862"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0030.obj",
+      "size_bytes": 388948,
+      "storage": "local_or_drive",
+      "sha256": "bb933e526a5e3ad8c01ec035dc30b9587b67e01ed5d79615ec482296108e05f8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0031.obj",
+      "size_bytes": 388962,
+      "storage": "local_or_drive",
+      "sha256": "54e808ee070e0fc5ca90b2bac687d535f9b0460e912974b0bfecd36c21347a33"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0032.obj",
+      "size_bytes": 388986,
+      "storage": "local_or_drive",
+      "sha256": "4dc18fc19e305640036611208efadc6716080c79c2098942dd891eb81b3afc8a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0033.obj",
+      "size_bytes": 389078,
+      "storage": "local_or_drive",
+      "sha256": "a5c8c49b51b8e62e5658367a36d0715ac034a85d28daa6cfc72c32cf5e259132"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4",
+      "size_bytes": 219011,
+      "storage": "feishu_drive",
+      "sha256": "37bea28c32270556c5397543cabaff633c4418e174c371c17d4e2b4d1ab76b7c",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/KROfbdw2todEhbxzUQBcOAOXnIc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4",
+      "size_bytes": 180942,
+      "storage": "local_or_drive",
+      "sha256": "efefaf33a749c996d529b1bc5a351a5a35121f23dec3954362178ad60b8cf14b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4",
+      "size_bytes": 140393,
+      "storage": "feishu_drive",
+      "sha256": "5402811109def6c0a6b880bffb772fff80a84986e8d256d59154bbe073c512c7",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/Aqpqb7K2RoNEW1xo7SxcfXaDn9f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_pred.npy",
+      "size_bytes": 61328,
+      "storage": "local_or_drive",
+      "sha256": "8c3eb03f66e946f36123ce7d2b3441e37112851cab2b45964aa8d28132dee7b2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh",
+      "size_bytes": 46005,
+      "storage": "feishu_drive",
+      "sha256": "7450f22e7e98a8b8a8a2726b34b96868a6346438d8b6a989bfbbad552f0f3638",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/JrTwbVVkSoHrW9x5NPMcvNJdnse"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.npy",
+      "size_bytes": 122528,
+      "storage": "local_or_drive",
+      "sha256": "fabca30aa091d3f3a904877eae221c6d3b1adf13a2a82b3f90baed4481baa19c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_pose_gt.npy",
+      "size_bytes": 61328,
+      "storage": "local_or_drive",
+      "sha256": "e4aba501fa18836f2b22cee7eb66f49189af8c4242571e9c05ba8fa6edb32505"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh",
+      "size_bytes": 45975,
+      "storage": "local_or_drive",
+      "sha256": "69ace1e15f592d6d8c6fa3d85222d0b905d402e7ce7d81934fec88705551f914"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.npy",
+      "size_bytes": 122528,
+      "storage": "local_or_drive",
+      "sha256": "61657886093a5eac0223b0bee2aabc51eff171e9ebd8ee2364071ed32703b76a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60_final.mp4",
+      "size_bytes": 133209,
+      "storage": "feishu_drive",
+      "sha256": "3452215c883271ad6ba9bf0780ec748a0750f8db4a755d923e7018a2abab3946",
+      "drive_url": "https://gcntfe9jqoe9.feishu.cn/file/C6kAbNAj6oqDZAxGqRlcbdVonWe"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 5137,
+      "storage": "github",
+      "sha256": "689c1b68a1e295052c996702494fcc1d59bbf0c0c2b6132e8b1c97a290014415"
+    },
+    {
+      "path": "REPORT_zh.md",
+      "size_bytes": 1564,
+      "storage": "github",
+      "sha256": "40e9c2728b35734d2f950937a7d5691d4b1dde65a068792eec9a63ed35765d25"
+    },
+    {
+      "path": "run.json",
+      "size_bytes": 2064,
+      "storage": "github",
+      "sha256": "b0cb4317a9f8e730aefddccbcf1a81efcf343580ea60ffaf7252f406975963d4"
+    },
+    {
+      "path": "scripts/__pycache__/blender_readback.cpython-311.pyc",
+      "size_bytes": 3106,
+      "storage": "local_or_drive",
+      "sha256": "d5425f2adb8516e0c1a7256e4dd701af7fd161c3e48338400760eb2bf0b45cb6"
+    },
+    {
+      "path": "scripts/__pycache__/fetch_demo.cpython-311.pyc",
+      "size_bytes": 8720,
+      "storage": "local_or_drive",
+      "sha256": "e4be9b17c0d3665f44077f18ab607a9176401bb3bc404bd67bd372f0abfbbae5"
+    },
+    {
+      "path": "scripts/__pycache__/verify_run.cpython-311.pyc",
+      "size_bytes": 9423,
+      "storage": "local_or_drive",
+      "sha256": "ae2533dca10c7f9bd4a7f82c420438b6243c6f1b09358f556377143e06b6acbb"
+    },
+    {
+      "path": "scripts/blender_readback.py",
+      "size_bytes": 1133,
+      "storage": "github",
+      "sha256": "54cb34dec17b2d70034877f09e2d1f77449bff0ee1f47407828851064581f2b5"
+    },
+    {
+      "path": "scripts/blender_windows.sh",
+      "size_bytes": 331,
+      "storage": "github",
+      "sha256": "be375b92d8bf3f1e3ff55c1d3dc3834ac390a8db3b2fdafa6731dad5c4ae4db3"
+    },
+    {
+      "path": "scripts/fetch_demo.py",
+      "size_bytes": 3645,
+      "storage": "github",
+      "sha256": "7369e292ce7097ac235d630638ab9f0aafa1ccf53ef614e6bbca41738c4c5779"
+    },
+    {
+      "path": "scripts/run.sh",
+      "size_bytes": 2627,
+      "storage": "github",
+      "sha256": "676b8457a06850bbce816fb461051e7a480f3829e5bd154205756e4e33f61923"
+    },
+    {
+      "path": "scripts/verify_run.py",
+      "size_bytes": 4782,
+      "storage": "github",
+      "sha256": "b36be68c96987ba62f836bcc93c2f092d5a80ac3be8aef639633233f4e6e35c5"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 2185,
+      "storage": "github",
+      "sha256": "ba18c038236b4ac1b627ca689be2bf2f770f0784babe4f676ba0bda738d4246a"
+    }
+  ],
+  "file_summary": {
+    "total_files": 144,
+    "total_bytes": 149833471,
+    "github_files": 22,
+    "github_bytes": 140426,
+    "local_only_files": 122,
+    "local_only_bytes": 149693045,
+    "large_github_files": []
+  }
+}

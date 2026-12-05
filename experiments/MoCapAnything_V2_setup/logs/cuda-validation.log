@@ -1,0 +1,6 @@
+Python 3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]
+Prefix /home/felix/miniconda3/envs/mocapanything_v2
+Torch 2.9.0+cu128 Torchvision 0.24.0+cu128
+CUDA build 12.8 CUDA available True
+GPU NVIDIA GeForce RTX 5060 Laptop GPU Capability (12, 0)
+CUDA matrix multiplication OK

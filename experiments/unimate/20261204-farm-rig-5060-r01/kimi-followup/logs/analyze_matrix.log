@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/scripts/analyze_matrix.py", line 111, in <module>
+    matrix = [matrix_row(seed, topology, root_mode) for seed in (42, 43) for root_mode in ("unconstrained", "continuous_root") for topology in ("original", "repaired_chain")]
+  File "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/scripts/analyze_matrix.py", line 111, in <listcomp>
+    matrix = [matrix_row(seed, topology, root_mode) for seed in (42, 43) for root_mode in ("unconstrained", "continuous_root") for topology in ("original", "repaired_chain")]
+  File "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/kimi-followup/scripts/analyze_matrix.py", line 56, in matrix_row
+    with np.load(geometry_path) as data:
+  File "/home/felix/miniconda3/envs/unimate/lib/python3.10/site-packages/numpy/lib/_npyio_impl.py", line 451, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/geometry/Sheep_jump_up_chain_42.npz'

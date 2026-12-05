@@ -1,0 +1,29 @@
+WARN (io.obj): C:\Users\blender\git\blender-v450\blender.git\source\blender\io\wavefront_obj\importer\obj_import_mtl.cc:73 load_image_at_path: Cannot load image file: './demo/data/zoo1030/characters_fix_facezplus/Eagle\texmap0.png'
+WARN (io.obj): C:\Users\blender\git\blender-v450\blender.git\source\blender\io\wavefront_obj\importer\obj_import_mtl.cc:73 load_image_at_path: Cannot load image file: 'texmap0.png'
+WARN (io.obj): C:\Users\blender\git\blender-v450\blender.git\source\blender\io\wavefront_obj\importer\obj_import_mtl.cc:73 load_image_at_path: Cannot load image file: './demo/data/zoo1030/characters_fix_facezplus/Eagle\CH_NPC_MOB_GEagle_A01_SP_IRS.jpg'
+WARN (io.obj): C:\Users\blender\git\blender-v450\blender.git\source\blender\io\wavefront_obj\importer\obj_import_mtl.cc:73 load_image_at_path: Cannot load image file: 'CH_NPC_MOB_GEagle_A01_SP_IRS.jpg'
+WARN (io.obj): C:\Users\blender\git\blender-v450\blender.git\source\blender\io\wavefront_obj\importer\obj_import_mtl.cc:73 load_image_at_path: Cannot load image file: 'CH NPC MOB GEagle A01 SP IRS.jpg'
+WARN (io.obj): C:\Users\blender\git\blender-v450\blender.git\source\blender\io\wavefront_obj\importer\obj_import_mtl.cc:73 load_image_at_path: Cannot load image file: './demo/data/zoo1030/characters_fix_facezplus/Eagle\CH_NPC_MOB_GEagle_A01_N_IRS.jpg'
+WARN (io.obj): C:\Users\blender\git\blender-v450\blender.git\source\blender\io\wavefront_obj\importer\obj_import_mtl.cc:73 load_image_at_path: Cannot load image file: 'CH_NPC_MOB_GEagle_A01_N_IRS.jpg'
+WARN (io.obj): C:\Users\blender\git\blender-v450\blender.git\source\blender\io\wavefront_obj\importer\obj_import_mtl.cc:73 load_image_at_path: Cannot load image file: 'CH NPC MOB GEagle A01 N IRS.jpg'
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+Read blend: "D:\Projects\SSH\ican\MoCapAnything_V2\preprocess\blank.blend"
+OBJ import of 'base_mesh.obj' took 14.59 ms
+OBJ import of '0000.obj' took 2.21 ms
+Traceback (most recent call last):
+BlenderMCP: cannot start server in background mode (blender -b) - commands would never execute
+BlenderMCP: run Blender with a GUI, or use a virtual display: xvfb-run -a blender
+BlenderMCP addon registered
+argsv:['--folder', 'D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh', '--scene', 'D:/Projects/SSH/ican/MoCapAnything_V2/preprocess/blank.blend', '--out-folder', 'D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/images', '--use-mtl', '--character-folder', './demo/data/zoo1030/characters_fix_facezplus/Eagle', '--camera-traj', 'D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/camera_trajectory.npy', '--samples', '32', '--fast', '--resolution', '480']
+args:Namespace(folder='D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh', out_folder='D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/images', use_mtl=True, character_folder='./demo/data/zoo1030/characters_fix_facezplus/Eagle', scene='D:/Projects/SSH/ican/MoCapAnything_V2/preprocess/blank.blend', hdri='', camera_traj='D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/camera_trajectory.npy', samples=32, fast=True, resolution=480)
+scene name:blank
+mesh_folder:D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/mesh
+output dir:D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-demo-5060-r02/outputs/zoo/results/demo_zoo/nbg_zoo/Eagle#Eagle-Landing_y15/camera/images
+  File "D:\Projects\SSH\ican\MoCapAnything_V2\utils\blender_mesh_utils.py", line 346, in <module>
+    obj_object = bpy.data.objects[file_name[:-4]]
+                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'bpy_prop_collection[key]: key "mesh\\0000" not found'
+BlenderMCP server stopped
+BlenderMCP addon unregistered
+
+Blender quit

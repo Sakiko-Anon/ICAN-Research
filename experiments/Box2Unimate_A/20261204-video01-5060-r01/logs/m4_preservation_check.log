@@ -1,0 +1,3 @@
+CHECK_START 2026-12-04T23:13:22.732685+08:00
+{'experiment_hashes': 165, 'external_hashes': 5, 'external_metadata': 6}
+CHECK_END 2026-12-04T23:13:25.154021+08:00 exit=0

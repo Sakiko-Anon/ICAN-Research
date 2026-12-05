@@ -1,0 +1,173 @@
+12/05/2026 15:23:09 - INFO - matplotlib.font_manager - generated new fontManager
+[app] mode=local blender=True
+[app] loading models on CPU …
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[app] preloading SAM2 (transformers) on CPU …
+You are using a model of type sam2_video to instantiate a model of type sam2. This is not supported for all configurations of models and can yield errors.
+[app] SAM2 ready
+[app] models ready
+[app] refs: zoo=72 zoo_side=72 obj=19
+[app] samples: wild=25 human=5 dance=3 zoo=5 obj=5
+* Running on local URL:  http://127.0.0.1:7860
+12/05/2026 15:23:37 - INFO - httpx - HTTP Request: GET http://127.0.0.1:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+12/05/2026 15:23:37 - INFO - httpx - HTTP Request: HEAD http://127.0.0.1:7860/ "HTTP/1.1 200 OK"
+* To create a public link, set `share=True` in `launch()`.
+
+propagate in video:   0%|          | 0/45 [00:00<?, ?it/s]
+propagate in video:   4%|▍         | 2/45 [00:00<00:18,  2.26it/s]
+propagate in video:   7%|▋         | 3/45 [00:01<00:24,  1.74it/s]
+propagate in video:   9%|▉         | 4/45 [00:02<00:23,  1.77it/s]
+propagate in video:  11%|█         | 5/45 [00:02<00:23,  1.71it/s]
+propagate in video:  13%|█▎        | 6/45 [00:03<00:23,  1.65it/s]
+propagate in video:  16%|█▌        | 7/45 [00:04<00:26,  1.44it/s]
+propagate in video:  18%|█▊        | 8/45 [00:05<00:25,  1.45it/s]
+propagate in video:  20%|██        | 9/45 [00:05<00:24,  1.48it/s]
+propagate in video:  22%|██▏       | 10/45 [00:06<00:22,  1.55it/s]
+propagate in video:  24%|██▍       | 11/45 [00:06<00:21,  1.60it/s]
+propagate in video:  27%|██▋       | 12/45 [00:07<00:21,  1.56it/s]
+propagate in video:  29%|██▉       | 13/45 [00:08<00:21,  1.50it/s]
+propagate in video:  31%|███       | 14/45 [00:08<00:20,  1.50it/s]
+propagate in video:  33%|███▎      | 15/45 [00:09<00:19,  1.50it/s]
+propagate in video:  36%|███▌      | 16/45 [00:10<00:19,  1.51it/s]
+propagate in video:  38%|███▊      | 17/45 [00:10<00:19,  1.47it/s]
+propagate in video:  40%|████      | 18/45 [00:11<00:19,  1.37it/s]
+propagate in video:  42%|████▏     | 19/45 [00:12<00:18,  1.43it/s]
+propagate in video:  44%|████▍     | 20/45 [00:13<00:16,  1.50it/s]
+propagate in video:  47%|████▋     | 21/45 [00:13<00:15,  1.53it/s]
+propagate in video:  49%|████▉     | 22/45 [00:14<00:14,  1.54it/s]
+propagate in video:  51%|█████     | 23/45 [00:14<00:14,  1.55it/s]
+propagate in video:  53%|█████▎    | 24/45 [00:15<00:14,  1.48it/s]
+propagate in video:  56%|█████▌    | 25/45 [00:16<00:13,  1.49it/s]
+propagate in video:  58%|█████▊    | 26/45 [00:16<00:12,  1.48it/s]
+propagate in video:  60%|██████    | 27/45 [00:17<00:12,  1.49it/s]
+propagate in video:  62%|██████▏   | 28/45 [00:18<00:12,  1.31it/s]
+propagate in video:  64%|██████▍   | 29/45 [00:19<00:11,  1.40it/s]
+propagate in video:  67%|██████▋   | 30/45 [00:19<00:10,  1.48it/s]
+propagate in video:  69%|██████▉   | 31/45 [00:20<00:09,  1.51it/s]
+propagate in video:  71%|███████   | 32/45 [00:21<00:08,  1.51it/s]
+propagate in video:  73%|███████▎  | 33/45 [00:21<00:07,  1.53it/s]
+propagate in video:  76%|███████▌  | 34/45 [00:22<00:07,  1.46it/s]
+propagate in video:  78%|███████▊  | 35/45 [00:23<00:06,  1.47it/s]
+propagate in video:  80%|████████  | 36/45 [00:23<00:06,  1.49it/s]
+propagate in video:  82%|████████▏ | 37/45 [00:24<00:05,  1.51it/s]
+propagate in video:  84%|████████▍ | 38/45 [00:25<00:04,  1.52it/s]
+propagate in video:  87%|████████▋ | 39/45 [00:25<00:03,  1.53it/s]
+propagate in video:  89%|████████▉ | 40/45 [00:26<00:03,  1.47it/s]
+propagate in video:  91%|█████████ | 41/45 [00:27<00:02,  1.42it/s]
+propagate in video:  93%|█████████▎| 42/45 [00:27<00:02,  1.44it/s]
+propagate in video:  96%|█████████▌| 43/45 [00:28<00:01,  1.28it/s]
+propagate in video:  98%|█████████▊| 44/45 [00:29<00:00,  1.31it/s]
+propagate in video: 100%|██████████| 45/45 [00:30<00:00,  1.30it/s]
+propagate in video: 100%|██████████| 45/45 [00:30<00:00,  1.48it/s]
+
+propagate in video:   0%|          | 0/46 [00:00<?, ?it/s]
+propagate in video:   4%|▍         | 2/46 [00:00<00:14,  2.97it/s]
+propagate in video:   7%|▋         | 3/46 [00:01<00:20,  2.09it/s]
+propagate in video:   9%|▊         | 4/46 [00:01<00:22,  1.89it/s]
+propagate in video:  11%|█         | 5/46 [00:02<00:23,  1.72it/s]
+propagate in video:  13%|█▎        | 6/46 [00:03<00:24,  1.60it/s]
+propagate in video:  15%|█▌        | 7/46 [00:04<00:27,  1.44it/s]
+propagate in video:  17%|█▋        | 8/46 [00:04<00:26,  1.45it/s]
+propagate in video:  20%|█▉        | 9/46 [00:05<00:25,  1.43it/s]
+propagate in video:  22%|██▏       | 10/46 [00:06<00:25,  1.42it/s]
+propagate in video:  24%|██▍       | 11/46 [00:07<00:24,  1.43it/s]
+propagate in video:  26%|██▌       | 12/46 [00:07<00:23,  1.48it/s]
+propagate in video:  28%|██▊       | 13/46 [00:08<00:22,  1.49it/s]
+propagate in video:  30%|███       | 14/46 [00:09<00:24,  1.30it/s]
+propagate in video:  33%|███▎      | 15/46 [00:09<00:22,  1.37it/s]
+propagate in video:  35%|███▍      | 16/46 [00:10<00:20,  1.45it/s]
+propagate in video:  37%|███▋      | 17/46 [00:11<00:19,  1.50it/s]
+propagate in video:  39%|███▉      | 18/46 [00:11<00:19,  1.41it/s]
+propagate in video:  41%|████▏     | 19/46 [00:12<00:18,  1.43it/s]
+propagate in video:  43%|████▎     | 20/46 [00:13<00:18,  1.38it/s]
+propagate in video:  46%|████▌     | 21/46 [00:14<00:17,  1.44it/s]
+propagate in video:  48%|████▊     | 22/46 [00:14<00:16,  1.48it/s]
+propagate in video:  50%|█████     | 23/46 [00:15<00:14,  1.53it/s]
+propagate in video:  52%|█████▏    | 24/46 [00:15<00:13,  1.58it/s]
+propagate in video:  54%|█████▍    | 25/46 [00:16<00:13,  1.55it/s]
+propagate in video:  57%|█████▋    | 26/46 [00:17<00:13,  1.52it/s]
+propagate in video:  59%|█████▊    | 27/46 [00:17<00:12,  1.53it/s]
+propagate in video:  61%|██████    | 28/46 [00:18<00:11,  1.52it/s]
+propagate in video:  63%|██████▎   | 29/46 [00:19<00:12,  1.38it/s]
+propagate in video:  65%|██████▌   | 30/46 [00:20<00:11,  1.40it/s]
+propagate in video:  67%|██████▋   | 31/46 [00:20<00:10,  1.45it/s]
+propagate in video:  70%|██████▉   | 32/46 [00:21<00:09,  1.49it/s]
+propagate in video:  72%|███████▏  | 33/46 [00:21<00:08,  1.54it/s]
+propagate in video:  74%|███████▍  | 34/46 [00:22<00:07,  1.55it/s]
+propagate in video:  76%|███████▌  | 35/46 [00:23<00:07,  1.45it/s]
+propagate in video:  78%|███████▊  | 36/46 [00:24<00:07,  1.38it/s]
+propagate in video:  80%|████████  | 37/46 [00:25<00:06,  1.31it/s]
+propagate in video:  83%|████████▎ | 38/46 [00:25<00:06,  1.30it/s]
+propagate in video:  85%|████████▍ | 39/46 [00:26<00:05,  1.33it/s]
+propagate in video:  87%|████████▋ | 40/46 [00:27<00:04,  1.27it/s]
+propagate in video:  89%|████████▉ | 41/46 [00:28<00:03,  1.34it/s]
+propagate in video:  91%|█████████▏| 42/46 [00:28<00:02,  1.42it/s]
+propagate in video:  93%|█████████▎| 43/46 [00:29<00:02,  1.44it/s]
+propagate in video:  96%|█████████▌| 44/46 [00:29<00:01,  1.46it/s]
+propagate in video:  98%|█████████▊| 45/46 [00:30<00:00,  1.49it/s]
+propagate in video: 100%|██████████| 46/46 [00:31<00:00,  1.46it/s]
+propagate in video: 100%|██████████| 46/46 [00:31<00:00,  1.47it/s]
+[Info] Extracted image_embed shape: (90, 257, 1024)
+/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/torch/nn/modules/loss.py:132: UserWarning: Using a target size (torch.Size([1, 117, 150, 3])) that is different to the input size (torch.Size([1, 90, 150, 3])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  return F.l1_loss(input, target, reduction=self.reduction)
+12/05/2026 15:26:08 - WARNING - utils.logger - [EVALMETRIC fail] Jaguar#ddance455430836: The size of tensor a (90) must match the size of tensor b (117) at non-singleton dimension 1
+12/05/2026 15:26:08 - INFO - utils.logger - [Inference] Completed inference for Jaguar#ddance455430836
+12/05/2026 15:26:08 - INFO - utils.logger - [Complete] Saved pose predictions to /mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836
+[INFO] Using skeleton structure: /mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo/data/zoo1030/bvh/Jaguar#Jaguar-Attack/y0.bvh, valid joints=150, valid chains=12
+12/05/2026 15:26:09 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:26:09 - INFO - matplotlib.animation - MovieWriter._run: running command: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/scripts/ffmpeg_compat.sh -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 30 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare_camera.mp4'
+[DONE] Saved camera view → /mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare_camera.mp4
+12/05/2026 15:26:13 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:26:13 - INFO - matplotlib.animation - MovieWriter._run: running command: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/scripts/ffmpeg_compat.sh -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 30 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare_side.mp4'
+[DONE] Saved side view → /mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare_side.mp4
+12/05/2026 15:26:17 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/05/2026 15:26:17 - INFO - matplotlib.animation - MovieWriter._run: running command: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/scripts/ffmpeg_compat.sh -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 30 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare_image.mp4'
+[DONE] Saved image view → /mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare_image.mp4
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:03.00, start: 0.000000, bitrate: 1187 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 1182 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:03.00, start: 0.000000, bitrate: 1288 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 1283 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+[in#2 @ 0x585ef1a7d180] Error opening input: No such file or directory
+Error opening input file /mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[WARN] ffmpeg concatenation failed: Command '['/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/scripts/ffmpeg_compat.sh', '-y', '-i', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare_image.mp4', '-i', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare_camera.mp4', '-i', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare_front.mp4', '-i', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (WILD mode)
+Detected species: Jaguar
+--- Paths configured ---
+Template BVH path:   /mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo/data/zoo1030/characters_fix_facezplus/Jaguar/Jaguar_ffs.bvh
+Base mesh path:      /mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo/data/zoo1030/characters_fix_facezplus/Jaguar/base_mesh.obj
+Skin weight path:    /mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo/data/zoo1030/characters_fix_facezplus/Jaguar/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_rot6d_pred.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/MoCapAnything_V2/demo_outputs/_app/dance455430836/out/dance/frames/Jaguar#ddance455430836/Jaguar_Jaguar_rot6d_pred.bvh
+12/05/2026 15:26:26 - WARNING - utils.logger - Blender path None does not exist. Skipping video export.
+12/05/2026 15:26:26 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000
+12/05/2026 15:26:26 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000

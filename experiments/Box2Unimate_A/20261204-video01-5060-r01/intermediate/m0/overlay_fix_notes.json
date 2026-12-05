@@ -1,0 +1,49 @@
+{
+  "track_space": "pred_tracks are in 504x504, the same stretched space as annotation_base.png (first_frame 1080x1920 stretched to square, MAE~1.87).",
+  "scale": {
+    "ann": 504,
+    "video_WH": [
+      1080,
+      1920
+    ],
+    "sx": 2.142857142857143,
+    "sy": 3.8095238095238093
+  },
+  "obj_id_nums": {
+    "0": 1091,
+    "1": 189,
+    "2": 73
+  },
+  "tracked_points_counts": {
+    "0": 1084,
+    "1": 189,
+    "2": 73
+  },
+  "label0_count_mismatch": {
+    "obj_id_nums": 1091,
+    "tracked_points": 1084
+  },
+  "pinhole_scaled_labels_1_2_raw3d": {
+    "fx": 0.002026812406256795,
+    "fy": 0.013355743139982224,
+    "cx": 546.5492553710938,
+    "cy": 643.012939453125,
+    "n": 3406,
+    "reproj_median_px": 158.652099609375,
+    "reproj_mean_px": 172.04554748535156,
+    "reproj_p95_px": 318.296875
+  },
+  "pinhole_scaled_labels_1_2_rotated3d": {
+    "fx": -0.028608796712190132,
+    "fy": -0.19768127650953166,
+    "cx": 546.6628144237219,
+    "cy": 642.8460844885868,
+    "n": 3406,
+    "reproj_median_px": 158.74572272604712,
+    "reproj_p95_px": 318.2114339965103
+  },
+  "used_camera_for_bbox_projection": null,
+  "first_overlay": "The first bbox_overlay.mp4 / mask_track_overlay.mp4 plotted tracks in 504-space on 1080x1920 frames, so points clustered in the upper-left. This rerun overwrites those two videos with scaled coordinates. 3D preview was already in 3D and was not regenerated.",
+  "segs_type": "<class 'dict'>",
+  "segs_shape": null
+}

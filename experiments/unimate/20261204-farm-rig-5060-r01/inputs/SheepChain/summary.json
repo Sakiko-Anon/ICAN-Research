@@ -1,0 +1,45 @@
+{
+  "name": "Sheep",
+  "profile": "general",
+  "inputs": [
+    "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Sheep/source/Sheep.glb"
+  ],
+  "annotate": "file",
+  "annotation": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Sheep/canonical/annotation.json",
+  "animated": false,
+  "n_joints_export": 24,
+  "rig_glb": null,
+  "stats_dataset": "general",
+  "dropped_translation": {
+    "max_share_of_extent": 0.0,
+    "clip": null,
+    "joint": null
+  },
+  "face_pair": {
+    "r_hip": {
+      "raw": "BackUpLeg.R",
+      "clean": "Right Thigh"
+    },
+    "l_hip": {
+      "raw": "BackUpLeg.L",
+      "clean": "Left Thigh"
+    },
+    "source": "reviewed"
+  },
+  "annotation_notes": [
+    "annotation from /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Sheep/canonical/annotation.json"
+  ],
+  "n_joints": 24,
+  "model_joint_limit": {
+    "max_joints": 71,
+    "source": "released UniML3D models",
+    "fits": true
+  },
+  "n_clips": 0,
+  "cond": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy",
+  "canonical_glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/Sheep.glb",
+  "notes": [
+    "Derived from old canonical; four foot edges changed; see invariants.json"
+  ],
+  "preview": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Sheep/canonical/preview.png"
+}

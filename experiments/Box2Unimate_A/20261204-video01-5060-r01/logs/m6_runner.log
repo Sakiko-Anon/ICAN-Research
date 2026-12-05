@@ -1,0 +1,86 @@
+2026-12-04T23:29:34+08:00
+2026-12-04 23:29:37.891 | INFO     | data_process.mesh_animation.animate_motion:build_anim_from_npy:163 - Recovering animation using FK mode
+2026-12-04 23:29:38.494 | INFO     | data_process.utils.blender_rig:load_file:79 - Imported: ['Armature', 'Body', 'Face', 'Face_Mask', 'Hair', 'Icosphere', 'Weapon']
+2026-12-04 23:29:38.526 | INFO     | data_process.utils.skeleton:motion_axis_alignment:674 - Rig bone axes differ from the motion's on 7 bone(s) (['Hip_L', 'Hip_R', 'Knee_L', 'Knee_R']...): keys re-expressed in the rig's axes (rest skeletons agree within 4.9e-07)
+2026-12-04 23:29:40.724 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: outputs/animated/Box2Unimate_A_dense_seed42.glb
+2026-12-04 23:29:40.725 | INFO     | data_process.utils.blender_rig:simplify_materials_for_fbx:268 - Material 'TohsakaRin_00_Mat_Hair': rewired image 'Avatar_TohsakaRin_00_Hair_Color' directly to Base Color for FBX
+2026-12-04 23:29:40.726 | INFO     | data_process.utils.blender_rig:simplify_materials_for_fbx:268 - Material 'TohsakaRin_00_Mat_Gemstone': rewired image 'Avatar_TohsakaRin_00_Body_Color_L' directly to Base Color for FBX
+2026-12-04 23:29:40.727 | INFO     | data_process.utils.blender_rig:simplify_materials_for_fbx:268 - Material 'TohsakaRin_00_Mat_Body_Stockings': rewired image 'Avatar_TohsakaRin_00_Body_Color_L' directly to Base Color for FBX
+2026-12-04 23:29:40.727 | INFO     | data_process.utils.blender_rig:simplify_materials_for_fbx:268 - Material 'TohsakaRin_00_Mat_Metal': rewired image 'Avatar_TohsakaRin_00_Body_Color_L' directly to Base Color for FBX
+2026-12-04 23:29:40.727 | INFO     | data_process.utils.blender_rig:simplify_materials_for_fbx:268 - Material 'TohsakaRin_00_Mat_Weapon': rewired image 'Avatar_TohsakaRin_00_Weapon_Color' directly to Base Color for FBX
+2026-12-04 23:29:40.728 | INFO     | data_process.utils.blender_rig:simplify_materials_for_fbx:268 - Material 'TohsakaRin_00_Mat_Body_S': rewired image 'Avatar_TohsakaRin_00_Body_Color_L' directly to Base Color for FBX
+2026-12-04 23:29:40.728 | INFO     | data_process.utils.blender_rig:simplify_materials_for_fbx:268 - Material 'TohsakaRin_00_Mat_Body_D': rewired image 'Avatar_TohsakaRin_00_Body_Color_L' directly to Base Color for FBX
+2026-12-04 23:29:40.728 | INFO     | data_process.utils.blender_rig:simplify_materials_for_fbx:268 - Material 'TohsakaRin_00_Mat_EyeSpecular': rewired image 'Avatar_TohsakaRin_00_EyeSpecular_Color' directly to Base Color for FBX
+2026-12-04 23:29:40.729 | INFO     | data_process.utils.blender_rig:simplify_materials_for_fbx:268 - Material 'TohsakaRin_00_Mat_Face': rewired image 'Avatar_TohsakaRin_00_Face_Color' directly to Base Color for FBX
+2026-12-04 23:29:40.825 | INFO     | data_process.utils.blender_rig:write_packed_images_to_dir:214 - Put 7 packed image(s) in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/outputs/animated/textures for FBX embedding
+2026-12-04 23:29:43.731 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: outputs/animated/Box2Unimate_A_dense_seed42.fbx
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.29s
+15:29:38 | ERROR: Draco mesh compression is not available because library could not be found at /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+15:29:38 | INFO: Starting glTF 2.0 export
+15:29:38 | INFO: Extracting primitive: Body
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:38 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:39 | INFO: Primitives created: 5
+15:29:39 | INFO: Extracting primitive: Face
+15:29:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:39 | INFO: Primitives created: 3
+15:29:40 | INFO: Extracting primitive: Face_Mask
+15:29:40 | INFO: Primitives created: 1
+15:29:40 | INFO: Extracting primitive: Hair
+15:29:40 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:40 | INFO: Primitives created: 1
+15:29:40 | INFO: Extracting primitive: Weapon
+15:29:40 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:29:40 | INFO: Primitives created: 1
+15:29:40 | INFO: Finished glTF 2.0 export in 2.0899617671966553 s
+
+
+FBX export starting... 'outputs/animated/Box2Unimate_A_dense_seed42.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 15.5571 sec.
+Box2Unimate_A_dense_seed42: recovered FK max coordinate error vs M5 = 0
+Error: Not freed memory blocks: 103284, total unfreed memory 177.051167 MB
+2026-12-04T23:29:44+08:00 pilot export exit=0
+2026-12-04T23:30:37+08:00 START export_Box2Unimate_A_sparse_seed42 command=nd=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py export dense_seed_43 Box2Unimate_A_dense_seed43 2 x \ print\(\[\(op.get_rna_type\(\).identifier\)\ for\ op\ in\ \[bpy.ops.export_scene.gltf\,bpy.ops.export_scene.fbx\,bpy.ops.import_scene.gltf\,bpy.ops.import_scene.fbx\]\]\) 
+home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py export sparse_seed_43 Box2Unimate_A_sparse_seed43 
+2026-12-04T23:30:38+08:00 END blender_cli exit=0 log=intermediate/m6/blender_cli.log
+2026-12-04T23:30:38+08:00 START cli_loguru command=blender -b -noaudio -t 1 --factory-startup --python-exit-code 1 --python-expr import\ loguru 
+2026-12-04T23:30:38+08:00 END cli_loguru exit=1 log=intermediate/m6/cli_loguru.log
+2026-12-04T23:30:38+08:00 START conda_bpy command=/home/felix/miniconda3/envs/unimate/bin/python -B -c import\ bpy\,loguru\,imageio_ffmpeg\;\ print\(bpy.app.version_string\)\;\ print\(\[\(op.get_rna_type\(\).identifier\)\ for\ op\ in\ \[bpy.ops.export_scene.gltf\,bpy.ops.export_scene.fbx\,bpy.ops.import_scene.gltf\,bpy.ops.import_scene.fbx\]\]\)\;\ print\(imageio_ffmpeg.get_ffmpeg_exe\(\)\) 
+2026-12-04T23:30:39+08:00 END conda_bpy exit=0 log=intermediate/m6/conda_bpy.log
+2026-12-04T23:30:44+08:00 END comparison exit=0 log=intermediate/m6/comparison.log
+2026-12-04T23:30:47+08:00 END export_Box2Unimate_A_dense_seed43 exit=0 log=intermediate/m6/export_Box2Unimate_A_dense_seed43.log
+2026-12-04T23:30:47+08:00 END export_Box2Unimate_A_sparse_seed43 exit=0 log=intermediate/m6/export_Box2Unimate_A_sparse_seed43.log
+2026-12-04T23:30:48+08:00 END verify_Box2Unimate_A_dense_seed42.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.glb.log
+2026-12-04T23:30:50+08:00 END verify_Box2Unimate_A_dense_seed42.fbx exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.fbx.log
+2026-12-04T23:30:50+08:00 END export_Box2Unimate_A_sparse_seed42 exit=0 log=intermediate/m6/export_Box2Unimate_A_sparse_seed42.log
+2026-12-04T23:30:59+08:00 START comparison command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_comparison.py 
+2026-12-04T23:31:04+08:00 END comparison exit=0 log=intermediate/m6/comparison.log
+2026-12-04T23:31:06+08:00 START verify_Box2Unimate_A_sparse_seed43.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify sparse_seed_43 Box2Unimate_A_sparse_seed43.glb 
+2026-12-04T23:31:15+08:00 END verify_Box2Unimate_A_sparse_seed42.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed42.glb.log
+2026-12-04T23:31:15+08:00 END verify_Box2Unimate_A_dense_seed43.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed43.glb.log
+g
+2026-12-04T23:31:16+08:00 END verify_Box2Unimate_A_sparse_seed42.fbx exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed42.fbx.log
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_sparse_seed43.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify sparse_seed_43 Box2Unimate_A_sparse_seed43.glb 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_dense_seed42.fbx command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify dense_seed_42 Box2Unimate_A_dense_seed42.fbx 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_sparse_seed42.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify sparse_seed_42 Box2Unimate_A_sparse_seed42.glb 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_dense_seed43.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify dense_seed_43 Box2Unimate_A_dense_seed43.glb 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_dense_seed42.glb command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify dense_seed_42 Box2Unimate_A_dense_seed42.glb 
+2026-12-04T23:31:30+08:00 START verify_Box2Unimate_A_sparse_seed42.fbx command=/home/felix/miniconda3/envs/unimate/bin/python -B scripts/m6_animation.py verify sparse_seed_42 Box2Unimate_A_sparse_seed42.fbx 
+2026-12-04T23:31:42+08:00 END verify_Box2Unimate_A_dense_seed43.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed43.glb.log
+2026-12-04T23:31:42+08:00 END verify_Box2Unimate_A_sparse_seed43.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed43.glb.log
+2026-12-04T23:31:42+08:00 END verify_Box2Unimate_A_dense_seed42.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.glb.log
+2026-12-04T23:31:42+08:00 END verify_Box2Unimate_A_sparse_seed42.glb exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed42.glb.log
+2026-12-04T23:31:45+08:00 END verify_Box2Unimate_A_sparse_seed42.fbx exit=0 log=intermediate/m6/verify_Box2Unimate_A_sparse_seed42.fbx.log
+2026-12-04T23:31:46+08:00 END verify_Box2Unimate_A_dense_seed42.fbx exit=0 log=intermediate/m6/verify_Box2Unimate_A_dense_seed42.fbx.log
+2026-12-04T23:31:55+08:00 END preservation exit=0
+2026-12-04T23:32:45+08:00 RUN_END M6 status=PASS exit=0

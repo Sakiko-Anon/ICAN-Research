@@ -1,0 +1,1256 @@
+{
+  "Cow_walk_forward_base_42": {
+    "animal": "Cow",
+    "action": "walk_forward",
+    "variant": "base",
+    "seed": 42,
+    "prompt": "A cow walks forward.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Cow/canonical/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Cow_walk_forward_base_42/samples/animated/Cow-walk_forward-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Cow_walk_forward_base_42/samples/motions/Cow-walk_forward-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Cow_walk_forward_base_42",
+    "sha256": "ed7e5893409a2f4b149ae18d3387d1178aa5c5cbf03721eb766229078a3c6783",
+    "equal_old_npy": true,
+    "max_fk_blender_error": 8.388830328738318e-07,
+    "old_offsets_fk_blender_error": 0.49568350495731356,
+    "root_delta": [
+      0.00293289928224736,
+      -0.0027244091033935547,
+      0.04183311695983127
+    ],
+    "root_yaw_deg": -0.07181459064840551,
+    "body_yaw_deg": -0.13581863440220465,
+    "forward_rest": [
+      -1.4042161085170754e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 0.8032365504453771,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      2.220446049250313e-16,
+      2.220446049250313e-16,
+      2.7755575615628914e-16,
+      2.7755575615628914e-16
+    ],
+    "foot_root_frame_lift": [
+      1.0408340855860843e-17,
+      1.3877787807814457e-17,
+      1.0408340855860843e-17,
+      1.0408340855860843e-17
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9977664248699512,
+      0.9946664859376104
+    ],
+    "grounded_pairs": 236,
+    "stance_mean_speed": 0.023060922449357108,
+    "contact_coverage": 1.0,
+    "flight_frames": 0,
+    "longest_flight": 0,
+    "peak_clearance": 0.0032637566328048706,
+    "end_clearance": -0.002958625555038452,
+    "last3_clearance_max": 0.002958625555038452,
+    "last3_root_height_delta_max": 0.0027244091033935547,
+    "min_clearance": -0.007141606882214546,
+    "max_joint_step": 0.010054526282103023,
+    "max_mesh_step": 0.010902786389738298,
+    "max_joint_angle_step_deg": 2.349511629270193
+  },
+  "Cow_walk_forward_base_43": {
+    "animal": "Cow",
+    "action": "walk_forward",
+    "variant": "base",
+    "seed": 43,
+    "prompt": "A cow walks forward.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Cow/canonical/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Cow_walk_forward_base_43/samples/animated/Cow-walk_forward-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Cow_walk_forward_base_43/samples/motions/Cow-walk_forward-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Cow_walk_forward_base_43",
+    "sha256": "ad7802c0cd15140ede062012ee9be73576868a56b78693040685652678263e27",
+    "equal_old_npy": false,
+    "max_fk_blender_error": 7.878876058316772e-07,
+    "old_offsets_fk_blender_error": 0.4956834552681792,
+    "root_delta": [
+      -0.020979268740101396,
+      0.002766430377960205,
+      0.11120949237317442
+    ],
+    "root_yaw_deg": -0.42363378816940955,
+    "body_yaw_deg": 8.923927727879716,
+    "forward_rest": [
+      -1.4042161085170754e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 0.8032365504453771,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      2.7755575615628914e-16,
+      2.7755575615628914e-16,
+      2.7755575615628914e-16,
+      2.7755575615628914e-16
+    ],
+    "foot_root_frame_lift": [
+      1.0408340855860843e-17,
+      1.0408340855860843e-17,
+      1.0408340855860843e-17,
+      1.0408340855860843e-17
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9949390059518348,
+      0.48910815724067436
+    ],
+    "grounded_pairs": 236,
+    "stance_mean_speed": 0.0624014038608363,
+    "contact_coverage": 1.0,
+    "flight_frames": 0,
+    "longest_flight": 0,
+    "peak_clearance": 0.00897017540410161,
+    "end_clearance": 0.0010743699967861176,
+    "last3_clearance_max": 0.004380408674478531,
+    "last3_root_height_delta_max": 0.005560398101806641,
+    "min_clearance": -0.0004237983375787735,
+    "max_joint_step": 0.01822865864032667,
+    "max_mesh_step": 0.036347747383442604,
+    "max_joint_angle_step_deg": 4.785172811708934
+  },
+  "Cow_walk_forward_chain_42": {
+    "animal": "Cow",
+    "action": "walk_forward",
+    "variant": "chain",
+    "seed": 42,
+    "prompt": "A cow walks forward.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/Cow/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Cow_walk_forward_chain_42/samples/animated/Cow-walk_forward-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Cow_walk_forward_chain_42/samples/motions/Cow-walk_forward-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Cow_walk_forward_chain_42",
+    "sha256": "562d6e8e42e56c3aa08adf06ea089f557975eea7881de7f5a026968b4173fa2b",
+    "equal_old_npy": null,
+    "max_fk_blender_error": 7.94702634253751e-07,
+    "old_offsets_fk_blender_error": 1.0080544033150858,
+    "root_delta": [
+      -0.001015150914775323,
+      0.0050844550132751465,
+      0.06464210596386985
+    ],
+    "root_yaw_deg": 0.36104683514199387,
+    "body_yaw_deg": 0.1213440504517273,
+    "forward_rest": [
+      -1.4042161085170754e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 0.8032365504453771,
+    "lower_leg_deg": [
+      0.5200022479490506,
+      0.4648118871003644,
+      2.768474438584103,
+      2.4458723883692084
+    ],
+    "foot_root_frame_stride": [
+      0.0067153472630187006,
+      0.010029126981720315,
+      0.014111847334665972,
+      0.011518681506765105
+    ],
+    "foot_root_frame_lift": [
+      0.002002202545220582,
+      0.0016397660728444327,
+      0.0025689287009217562,
+      0.0026457202475796034
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.97796879786506,
+      0.9240072930011441
+    ],
+    "grounded_pairs": 236,
+    "stance_mean_speed": 0.05529467304253682,
+    "contact_coverage": 1.0,
+    "flight_frames": 0,
+    "longest_flight": 0,
+    "peak_clearance": 0.010423820494906977,
+    "end_clearance": 0.003406268107937649,
+    "last3_clearance_max": 0.004892061493592337,
+    "last3_root_height_delta_max": 0.006389737129211426,
+    "min_clearance": -0.002654076524777338,
+    "max_joint_step": 0.011346858896572805,
+    "max_mesh_step": 0.0144148968803204,
+    "max_joint_angle_step_deg": 1.3638241622454494
+  },
+  "Cow_walk_forward_chain_43": {
+    "animal": "Cow",
+    "action": "walk_forward",
+    "variant": "chain",
+    "seed": 43,
+    "prompt": "A cow walks forward.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/Cow/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Cow_walk_forward_chain_43/samples/animated/Cow-walk_forward-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Cow_walk_forward_chain_43/samples/motions/Cow-walk_forward-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Cow_walk_forward_chain_43",
+    "sha256": "33603e0494ec6a85c5c0e1f4285b9b31650332754a59653d40537d99aa5ddf1c",
+    "equal_old_npy": null,
+    "max_fk_blender_error": 1.385343625119255e-06,
+    "old_offsets_fk_blender_error": 1.0205114698806106,
+    "root_delta": [
+      -0.0767933614749686,
+      0.01060032844543457,
+      1.8797615637235046
+    ],
+    "root_yaw_deg": 0.2722882272008884,
+    "body_yaw_deg": 1.7478247222917866,
+    "forward_rest": [
+      -1.4042161085170754e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 0.8032365504453771,
+    "lower_leg_deg": [
+      59.24471427514562,
+      58.31823663198551,
+      27.995547470201032,
+      40.49996634092643
+    ],
+    "foot_root_frame_stride": [
+      0.4168188254902472,
+      0.4387846729222281,
+      0.2390645005664317,
+      0.40006276892888437
+    ],
+    "foot_root_frame_lift": [
+      0.09575055732170115,
+      0.07215215664184037,
+      0.04519782258235008,
+      0.1849592813243407
+    ],
+    "fore_hind_lr_vertical_corr": [
+      -0.34839674547564053,
+      -0.11118728847307541
+    ],
+    "grounded_pairs": 114,
+    "stance_mean_speed": 0.8079702277588793,
+    "contact_coverage": 0.5208333333333334,
+    "flight_frames": 0,
+    "longest_flight": 0,
+    "peak_clearance": 0.01992909424006939,
+    "end_clearance": 0.0006468286737799644,
+    "last3_clearance_max": 0.004164192825555801,
+    "last3_root_height_delta_max": 0.01229625940322876,
+    "min_clearance": -0.0072759827598929405,
+    "max_joint_step": 0.10557137505280353,
+    "max_mesh_step": 0.11354698436091927,
+    "max_joint_angle_step_deg": 22.625163833685164
+  },
+  "Cow_walk_forward_old_42": {
+    "animal": "Cow",
+    "action": "walk_forward",
+    "variant": "old",
+    "seed": 42,
+    "prompt": "A cow walks forward.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Cow/canonical/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Cow/walk_forward/samples/animated/Cow-walk_forward-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Cow/walk_forward/samples/motions/Cow-walk_forward-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Cow/walk_forward",
+    "sha256": "ed7e5893409a2f4b149ae18d3387d1178aa5c5cbf03721eb766229078a3c6783",
+    "equal_old_npy": true,
+    "max_fk_blender_error": 8.388830328738318e-07,
+    "old_offsets_fk_blender_error": 0.49568350495731356,
+    "root_delta": [
+      0.00293289928224736,
+      -0.0027244091033935547,
+      0.04183311695983127
+    ],
+    "root_yaw_deg": -0.07181459064840551,
+    "body_yaw_deg": -0.13581863440220465,
+    "forward_rest": [
+      -1.4042161085170754e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 0.8032365504453771,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      2.220446049250313e-16,
+      2.220446049250313e-16,
+      2.7755575615628914e-16,
+      2.7755575615628914e-16
+    ],
+    "foot_root_frame_lift": [
+      1.0408340855860843e-17,
+      1.3877787807814457e-17,
+      1.0408340855860843e-17,
+      1.0408340855860843e-17
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9977664248699512,
+      0.9946664859376104
+    ],
+    "grounded_pairs": 236,
+    "stance_mean_speed": 0.023060922449357108,
+    "contact_coverage": 1.0,
+    "flight_frames": 0,
+    "longest_flight": 0,
+    "peak_clearance": 0.0032637566328048706,
+    "end_clearance": -0.002958625555038452,
+    "last3_clearance_max": 0.002958625555038452,
+    "last3_root_height_delta_max": 0.0027244091033935547,
+    "min_clearance": -0.007141606882214546,
+    "max_joint_step": 0.010054526282103023,
+    "max_mesh_step": 0.010902786389738298,
+    "max_joint_angle_step_deg": 2.349511629270193
+  },
+  "Horse_walk_forward_old_42": {
+    "animal": "Horse",
+    "action": "walk_forward",
+    "variant": "old",
+    "seed": 42,
+    "prompt": "A horse walks forward.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Horse/canonical/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Horse/walk_forward/samples/animated/Horse-walk_forward-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Horse/walk_forward/samples/motions/Horse-walk_forward-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Horse/walk_forward",
+    "sha256": "1f5e6984f02aac79465c92ce7b6ef687615238e49cf419f5075817af7463a54f",
+    "equal_old_npy": true,
+    "max_fk_blender_error": 9.813403630807157e-07,
+    "old_offsets_fk_blender_error": 0.6239247396056031,
+    "root_delta": [
+      0.0038295763753416773,
+      0.003193974494934082,
+      0.0539734724391191
+    ],
+    "root_yaw_deg": -0.10406761651442277,
+    "body_yaw_deg": -0.22212763950475703,
+    "forward_rest": [
+      -5.67938513962834e-15,
+      0.0,
+      1.0
+    ],
+    "rest_height": 1.0744377675233499,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      1.6653345369377348e-16,
+      2.220446049250313e-16,
+      2.7755575615628914e-16,
+      2.220446049250313e-16
+    ],
+    "foot_root_frame_lift": [
+      1.0408340855860843e-17,
+      1.0408340855860843e-17,
+      1.0408340855860843e-17,
+      1.0408340855860843e-17
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.3184856596470793,
+      0.9930081052987205
+    ],
+    "grounded_pairs": 236,
+    "stance_mean_speed": 0.029278428014864157,
+    "contact_coverage": 1.0,
+    "flight_frames": 0,
+    "longest_flight": 0,
+    "peak_clearance": 0.006510207429528236,
+    "end_clearance": 0.003436303697526455,
+    "last3_clearance_max": 0.00506209023296833,
+    "last3_root_height_delta_max": 0.004906356334686279,
+    "min_clearance": -0.0012556333094835281,
+    "max_joint_step": 0.016223341452030346,
+    "max_mesh_step": 0.028452107945936705,
+    "max_joint_angle_step_deg": 3.3334139859773066
+  },
+  "Pig_turn_around_base_43": {
+    "animal": "Pig",
+    "action": "turn_around",
+    "variant": "base",
+    "seed": 43,
+    "prompt": "A pig turns around.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Pig/canonical/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Pig_turn_around_base_43/samples/animated/Pig-turn_around-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Pig_turn_around_base_43/samples/motions/Pig-turn_around-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Pig_turn_around_base_43",
+    "sha256": "5e56604b9f0ae36476a4aae2fab602a6b4ad9432ac93ebe0f7a2d7b3eb0e6072",
+    "equal_old_npy": false,
+    "max_fk_blender_error": 7.287448547840299e-07,
+    "old_offsets_fk_blender_error": 0.7165865150711559,
+    "root_delta": [
+      0.05718092107030774,
+      0.030401766300201416,
+      0.013342411205149007
+    ],
+    "root_yaw_deg": 95.94487260119703,
+    "body_yaw_deg": 95.45656088426556,
+    "forward_rest": [
+      -5.559362698513246e-16,
+      0.0,
+      1.0
+    ],
+    "rest_height": 0.6070407856148812,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      2.7755575615628914e-16,
+      3.3306690738754696e-16,
+      4.440892098500626e-16,
+      4.440892098500626e-16
+    ],
+    "foot_root_frame_lift": [
+      1.734723475976807e-17,
+      1.734723475976807e-17,
+      1.734723475976807e-17,
+      1.3877787807814457e-17
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9973288303489124,
+      0.9746883542376379
+    ],
+    "grounded_pairs": 179,
+    "stance_mean_speed": 0.4152969219472995,
+    "contact_coverage": 0.7833333333333333,
+    "flight_frames": 0,
+    "longest_flight": 0,
+    "peak_clearance": 0.018001763382926583,
+    "end_clearance": 0.009306124178692698,
+    "last3_clearance_max": 0.016704623820260167,
+    "last3_root_height_delta_max": 0.0350680947303772,
+    "min_clearance": -2.720579504966736e-05,
+    "max_joint_step": 0.04071949368325877,
+    "max_mesh_step": 0.06824426308330671,
+    "max_joint_angle_step_deg": 3.512236341449972
+  },
+  "Pig_turn_around_old_42": {
+    "animal": "Pig",
+    "action": "turn_around",
+    "variant": "old",
+    "seed": 42,
+    "prompt": "A pig turns around.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Pig/canonical/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Pig/turn_around/samples/animated/Pig-turn_around-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Pig/turn_around/samples/motions/Pig-turn_around-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Pig/turn_around",
+    "sha256": "f0c64f1caf481e6231bc79ce02e9b0d469133e9a6c3d5e9404bb0319cc74af15",
+    "equal_old_npy": true,
+    "max_fk_blender_error": 6.930128756318559e-07,
+    "old_offsets_fk_blender_error": 0.7127600455565768,
+    "root_delta": [
+      0.01517273366523437,
+      -0.0026984810829162598,
+      0.03650118804429277
+    ],
+    "root_yaw_deg": -0.12122889516565895,
+    "body_yaw_deg": -0.30526134275084743,
+    "forward_rest": [
+      -5.559362698513246e-16,
+      0.0,
+      1.0
+    ],
+    "rest_height": 0.6070407856148812,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      2.220446049250313e-16,
+      1.6653345369377348e-16,
+      3.3306690738754696e-16,
+      3.3306690738754696e-16
+    ],
+    "foot_root_frame_lift": [
+      1.3877787807814457e-17,
+      1.0408340855860843e-17,
+      1.0408340855860843e-17,
+      1.3877787807814457e-17
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9850615180788864,
+      0.963570424105897
+    ],
+    "grounded_pairs": 236,
+    "stance_mean_speed": 0.024028265074242976,
+    "contact_coverage": 1.0,
+    "flight_frames": 0,
+    "longest_flight": 0,
+    "peak_clearance": 0.0019828345393761992,
+    "end_clearance": -0.0036911554634571075,
+    "last3_clearance_max": 0.0036911554634571075,
+    "last3_root_height_delta_max": 0.0026984810829162598,
+    "min_clearance": -0.0069070979952812195,
+    "max_joint_step": 0.0065126861691394665,
+    "max_mesh_step": 0.008004278947645695,
+    "max_joint_angle_step_deg": 0.5820730807854947
+  },
+  "Pig_turn_around_prompt_42": {
+    "animal": "Pig",
+    "action": "turn_around",
+    "variant": "prompt",
+    "seed": 42,
+    "prompt": "A pig makes a half turn. It steps around in a tight semicircle until its whole body faces the opposite direction.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Pig/canonical/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Pig_turn_around_prompt_42/samples/animated/Pig-turn_around-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Pig_turn_around_prompt_42/samples/motions/Pig-turn_around-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Pig_turn_around_prompt_42",
+    "sha256": "1c1a593a039b79eb10cf615748adcd9ac2bb4b5c2af1b36599c76f564a11e1c6",
+    "equal_old_npy": false,
+    "max_fk_blender_error": 7.31881794128971e-07,
+    "old_offsets_fk_blender_error": 0.7148711702401453,
+    "root_delta": [
+      0.011277232991160986,
+      -0.0027060508728027344,
+      0.03327637553999971
+    ],
+    "root_yaw_deg": -0.1528915080601609,
+    "body_yaw_deg": -0.3818971945163465,
+    "forward_rest": [
+      -5.559362698513246e-16,
+      0.0,
+      1.0
+    ],
+    "rest_height": 0.6070407856148812,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      1.6653345369377348e-16,
+      1.6653345369377348e-16,
+      3.3306690738754696e-16,
+      3.3306690738754696e-16
+    ],
+    "foot_root_frame_lift": [
+      1.3877787807814457e-17,
+      1.0408340855860843e-17,
+      1.0408340855860843e-17,
+      1.0408340855860843e-17
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9830393271550153,
+      0.9739080010521276
+    ],
+    "grounded_pairs": 236,
+    "stance_mean_speed": 0.022008321139477205,
+    "contact_coverage": 1.0,
+    "flight_frames": 0,
+    "longest_flight": 0,
+    "peak_clearance": 0.0021390197798609734,
+    "end_clearance": -0.002814495121128857,
+    "last3_clearance_max": 0.002814495121128857,
+    "last3_root_height_delta_max": 0.0027060508728027344,
+    "min_clearance": -0.007171187549829483,
+    "max_joint_step": 0.006224691103885458,
+    "max_mesh_step": 0.007599430895743675,
+    "max_joint_angle_step_deg": 0.558836047593556
+  },
+  "Pig_turn_around_prompt_43": {
+    "animal": "Pig",
+    "action": "turn_around",
+    "variant": "prompt",
+    "seed": 43,
+    "prompt": "A pig makes a half turn. It steps around in a tight semicircle until its whole body faces the opposite direction.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Pig/canonical/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Pig_turn_around_prompt_43/samples/animated/Pig-turn_around-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Pig_turn_around_prompt_43/samples/motions/Pig-turn_around-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Pig_turn_around_prompt_43",
+    "sha256": "13d85db5e2ce757ff05510975b3f71a8c20597e4da9a8cb7eb4f59cd25884807",
+    "equal_old_npy": false,
+    "max_fk_blender_error": 6.93373024719395e-07,
+    "old_offsets_fk_blender_error": 0.7196987022857922,
+    "root_delta": [
+      0.03963470424046468,
+      0.022232770919799805,
+      0.05320202190188658
+    ],
+    "root_yaw_deg": 91.24063200695969,
+    "body_yaw_deg": 90.79611606444976,
+    "forward_rest": [
+      -5.559362698513246e-16,
+      0.0,
+      1.0
+    ],
+    "rest_height": 0.6070407856148812,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      3.3306690738754696e-16,
+      3.3306690738754696e-16,
+      4.440892098500626e-16,
+      4.440892098500626e-16
+    ],
+    "foot_root_frame_lift": [
+      1.3877787807814457e-17,
+      1.3877787807814457e-17,
+      1.3877787807814457e-17,
+      1.0408340855860843e-17
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9960024733939449,
+      0.9721277620400435
+    ],
+    "grounded_pairs": 206,
+    "stance_mean_speed": 0.4499124552732475,
+    "contact_coverage": 0.8875,
+    "flight_frames": 0,
+    "longest_flight": 0,
+    "peak_clearance": 0.014848282571620075,
+    "end_clearance": 0.008011695939785568,
+    "last3_clearance_max": 0.014848282571620075,
+    "last3_root_height_delta_max": 0.02702265977859497,
+    "min_clearance": -0.002450274991133483,
+    "max_joint_step": 0.04196478164925534,
+    "max_mesh_step": 0.06914165286851454,
+    "max_joint_angle_step_deg": 3.621052982630537
+  },
+  "Sheep_jump_up_base_43": {
+    "animal": "Sheep",
+    "action": "jump_up",
+    "variant": "base",
+    "seed": 43,
+    "prompt": "A sheep jumps up.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Sheep/canonical/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_base_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_base_43/samples/motions/Sheep-jump_up-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_base_43",
+    "sha256": "2a616d13b44d0ea6ee3c413cec532f49c573d32fb223ea0853f0b29bbc12c75c",
+    "equal_old_npy": false,
+    "max_fk_blender_error": 2.054855528179033e-06,
+    "old_offsets_fk_blender_error": 0.8723042626705639,
+    "root_delta": [
+      0.061231031486856866,
+      2.249240458011627,
+      1.326198353511649
+    ],
+    "root_yaw_deg": -165.1997136397208,
+    "body_yaw_deg": 184.3997855876923,
+    "forward_rest": [
+      -1.0454596384290206e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 1.124968932996876,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      3.885780586188048e-16,
+      3.885780586188048e-16,
+      4.440892098500626e-16,
+      4.996003610813204e-16
+    ],
+    "foot_root_frame_lift": [
+      3.400058012914542e-16,
+      2.498001805406602e-16,
+      2.636779683484747e-16,
+      3.469446951953614e-16
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9984850112252095,
+      0.9993603354812449
+    ],
+    "grounded_pairs": 32,
+    "stance_mean_speed": 1.4245357228699367,
+    "contact_coverage": 0.14166666666666666,
+    "flight_frames": 43,
+    "longest_flight": 43,
+    "peak_clearance": 2.3486150801181793,
+    "end_clearance": 2.3486150801181793,
+    "last3_clearance_max": 2.3486150801181793,
+    "last3_root_height_delta_max": 2.249240458011627,
+    "min_clearance": -0.16151362657546997,
+    "max_joint_step": 0.27812693239726977,
+    "max_mesh_step": 0.29665909375756533,
+    "max_joint_angle_step_deg": 11.709892927361953
+  },
+  "Sheep_jump_up_chaintrack_42": {
+    "animal": "Sheep",
+    "action": "jump_up",
+    "variant": "chaintrack",
+    "seed": 42,
+    "prompt": "A sheep jumps up.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_42/samples/motion_edit/motions/Sheep-jump_up-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_42",
+    "sha256": "103717a9f6b1143c03d67f526385ec6d840e3d1e928a8fb6c10cdf0a560e5f15",
+    "equal_old_npy": false,
+    "max_fk_blender_error": 1.1425471226832002e-06,
+    "old_offsets_fk_blender_error": 1.4857324688560456,
+    "root_delta": [
+      1.3966209536723866e-10,
+      0.0,
+      0.10000000370305634
+    ],
+    "root_yaw_deg": -0.08106094537160502,
+    "body_yaw_deg": -0.20405320298587543,
+    "forward_rest": [
+      -1.0454596384290206e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 1.124968932996876,
+    "lower_leg_deg": [
+      55.698362479302396,
+      54.593846112662035,
+      35.93914472289529,
+      51.54021969247407
+    ],
+    "foot_root_frame_stride": [
+      0.12272828391911914,
+      0.15004048678722456,
+      0.1644591181885584,
+      0.37977603499344176
+    ],
+    "foot_root_frame_lift": [
+      0.19746113400138465,
+      0.1280986131772133,
+      0.19259532913289878,
+      0.24036695560364627
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9839718781137279,
+      0.9681309700953689
+    ],
+    "grounded_pairs": 127,
+    "stance_mean_speed": 0.15211884663873443,
+    "contact_coverage": 0.5708333333333333,
+    "flight_frames": 17,
+    "longest_flight": 17,
+    "peak_clearance": 0.27695904672145844,
+    "end_clearance": -0.11757380980998278,
+    "last3_clearance_max": 0.11757380980998278,
+    "last3_root_height_delta_max": 0.001905977725982666,
+    "min_clearance": -0.11757380980998278,
+    "max_joint_step": 0.0835680876762733,
+    "max_mesh_step": 0.08585038778304598,
+    "max_joint_angle_step_deg": 10.086207606489976
+  },
+  "Sheep_jump_up_chaintrack_43": {
+    "animal": "Sheep",
+    "action": "jump_up",
+    "variant": "chaintrack",
+    "seed": 43,
+    "prompt": "A sheep jumps up.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_43/samples/motion_edit/motions/Sheep-jump_up-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_chaintrack_43",
+    "sha256": "462cf339ae80b992f4061eb60d2a5da6bc230ad58e94241407a5b46f22747fae",
+    "equal_old_npy": false,
+    "max_fk_blender_error": 1.1337040823877103e-06,
+    "old_offsets_fk_blender_error": 1.4920658598492242,
+    "root_delta": [
+      1.3966209536723866e-10,
+      0.0,
+      0.10000000370305634
+    ],
+    "root_yaw_deg": 0.831709036201249,
+    "body_yaw_deg": 2.754397034361478,
+    "forward_rest": [
+      -1.0454596384290206e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 1.124968932996876,
+    "lower_leg_deg": [
+      46.258436554276756,
+      53.05660244214965,
+      31.587751691096486,
+      36.03296865435714
+    ],
+    "foot_root_frame_stride": [
+      0.29709275521327577,
+      0.3880476105092844,
+      0.7405391136613337,
+      0.7385752334101469
+    ],
+    "foot_root_frame_lift": [
+      0.7052035715217947,
+      0.7209855941706896,
+      0.46399683203927833,
+      0.49680610181523344
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9325458422005929,
+      0.9946062234437961
+    ],
+    "grounded_pairs": 63,
+    "stance_mean_speed": 0.9416125038377292,
+    "contact_coverage": 0.29583333333333334,
+    "flight_frames": 23,
+    "longest_flight": 19,
+    "peak_clearance": 0.3381814621388912,
+    "end_clearance": -0.2793627567589283,
+    "last3_clearance_max": 0.2793627567589283,
+    "last3_root_height_delta_max": 0.001905977725982666,
+    "min_clearance": -0.2793627567589283,
+    "max_joint_step": 0.1886402588690636,
+    "max_mesh_step": 0.2020000463444843,
+    "max_joint_angle_step_deg": 26.24905731344467
+  },
+  "Sheep_jump_up_guided_42": {
+    "animal": "Sheep",
+    "action": "jump_up",
+    "variant": "guided",
+    "seed": 42,
+    "prompt": "A sheep jumps up.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/Sheep/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_guided_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_guided_42/samples/inbetween/motions/Sheep-jump_up-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_guided_42",
+    "sha256": "d494b416a25a46ae559e43e598c0f2e4439126e307ab0efc3b197c54a1530ca9",
+    "equal_old_npy": false,
+    "max_fk_blender_error": 1.4285136901698452e-06,
+    "old_offsets_fk_blender_error": 0.8969236874594414,
+    "root_delta": [
+      0.02764033538137896,
+      0.0,
+      0.23044088455493603
+    ],
+    "root_yaw_deg": 0.0,
+    "body_yaw_deg": 5.2689949071632714e-08,
+    "forward_rest": [
+      -1.0454596384290206e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 1.124968932996876,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      1.6653345369377348e-16,
+      1.6653345369377348e-16,
+      2.7755575615628914e-16,
+      2.220446049250313e-16
+    ],
+    "foot_root_frame_lift": [
+      1.8735013540549517e-16,
+      1.9081958235744878e-16,
+      2.0469737016526324e-16,
+      1.5265566588595902e-16
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9999665985003672,
+      0.9998912306063021
+    ],
+    "grounded_pairs": 102,
+    "stance_mean_speed": 0.07944921302549182,
+    "contact_coverage": 0.49166666666666664,
+    "flight_frames": 24,
+    "longest_flight": 12,
+    "peak_clearance": 1.1576947367284447,
+    "end_clearance": -8.02901922725141e-08,
+    "last3_clearance_max": 1.155026117572561,
+    "last3_root_height_delta_max": 1.148999035358429,
+    "min_clearance": -0.04454674362204969,
+    "max_joint_step": 1.6211657330319367,
+    "max_mesh_step": 1.8985430137431456,
+    "max_joint_angle_step_deg": 113.1981997682356
+  },
+  "Sheep_jump_up_guided_43": {
+    "animal": "Sheep",
+    "action": "jump_up",
+    "variant": "guided",
+    "seed": 43,
+    "prompt": "A sheep jumps up.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/Sheep/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_guided_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_guided_43/samples/inbetween/motions/Sheep-jump_up-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_guided_43",
+    "sha256": "737a1833df94cf49138d8eaefeda646ba2ef86f4ee9e72836dd6b10f54318b25",
+    "equal_old_npy": false,
+    "max_fk_blender_error": 1.5524099662327038e-06,
+    "old_offsets_fk_blender_error": 0.8853850658168186,
+    "root_delta": [
+      0.07488940073842608,
+      0.0,
+      0.7471621932501846
+    ],
+    "root_yaw_deg": 5.088887490341627e-14,
+    "body_yaw_deg": -4.2093392821578705e-07,
+    "forward_rest": [
+      -1.0454596384290206e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 1.124968932996876,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      2.7755575615628914e-16,
+      2.7755575615628914e-16,
+      3.885780586188048e-16,
+      3.885780586188048e-16
+    ],
+    "foot_root_frame_lift": [
+      1.8388068845354155e-16,
+      1.734723475976807e-16,
+      2.220446049250313e-16,
+      2.914335439641036e-16
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9995821988631647,
+      0.9999600442808861
+    ],
+    "grounded_pairs": 40,
+    "stance_mean_speed": 2.790297511323304,
+    "contact_coverage": 0.25,
+    "flight_frames": 35,
+    "longest_flight": 17,
+    "peak_clearance": 1.2766385471913964,
+    "end_clearance": -2.6872294256463647e-07,
+    "last3_clearance_max": 1.2766385471913964,
+    "last3_root_height_delta_max": 1.355089247226715,
+    "min_clearance": -0.3848252499010414,
+    "max_joint_step": 1.489965645113842,
+    "max_mesh_step": 1.752779200641974,
+    "max_joint_angle_step_deg": 94.2220316895133
+  },
+  "Sheep_jump_up_old_42": {
+    "animal": "Sheep",
+    "action": "jump_up",
+    "variant": "old",
+    "seed": 42,
+    "prompt": "A sheep jumps up.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Sheep/canonical/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Sheep/jump_up/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Sheep/jump_up/samples/motions/Sheep-jump_up-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Sheep/jump_up",
+    "sha256": "69d431a2bf7cf0e12a242730c16ca4b9286a28c950f8671f7858b2b61b33786e",
+    "equal_old_npy": true,
+    "max_fk_blender_error": 1.6688696987764245e-06,
+    "old_offsets_fk_blender_error": 0.8972892482531084,
+    "root_delta": [
+      0.03261799727967831,
+      1.9428724646568298,
+      0.3677068028178351
+    ],
+    "root_yaw_deg": -0.5754827177102657,
+    "body_yaw_deg": -0.8486893383136844,
+    "forward_rest": [
+      -1.0454596384290206e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 1.124968932996876,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      2.7755575615628914e-16,
+      2.220446049250313e-16,
+      3.3306690738754696e-16,
+      3.3306690738754696e-16
+    ],
+    "foot_root_frame_lift": [
+      1.9081958235744878e-16,
+      1.6653345369377348e-16,
+      2.220446049250313e-16,
+      1.8041124150158794e-16
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9999820236192252,
+      0.9999873111770506
+    ],
+    "grounded_pairs": 144,
+    "stance_mean_speed": 0.027052584693855308,
+    "contact_coverage": 0.6166666666666667,
+    "flight_frames": 19,
+    "longest_flight": 19,
+    "peak_clearance": 1.9640320762991905,
+    "end_clearance": 1.9640320762991905,
+    "last3_clearance_max": 1.9640320762991905,
+    "last3_root_height_delta_max": 1.9428724646568298,
+    "min_clearance": -0.021660126745700836,
+    "max_joint_step": 0.24245202681684416,
+    "max_mesh_step": 0.32144944039562234,
+    "max_joint_angle_step_deg": 21.730045250455778
+  },
+  "Sheep_jump_up_prompt_42": {
+    "animal": "Sheep",
+    "action": "jump_up",
+    "variant": "prompt",
+    "seed": 42,
+    "prompt": "A sheep jumps once, briefly lifting all four feet off the ground, then comes back down, lands on all four feet, and stands still.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Sheep/canonical/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_prompt_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_prompt_42/samples/motions/Sheep-jump_up-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_prompt_42",
+    "sha256": "1c74a3316392a5eb111c6c48b9e58a0632d9d3c9814bc10d3837dc156a394459",
+    "equal_old_npy": false,
+    "max_fk_blender_error": 1.0021177873616237e-06,
+    "old_offsets_fk_blender_error": 0.8684108002469854,
+    "root_delta": [
+      0.009812573590048038,
+      -0.012900173664093018,
+      0.015697493857826716
+    ],
+    "root_yaw_deg": 0.08105537962226346,
+    "body_yaw_deg": 0.9769668250594635,
+    "forward_rest": [
+      -1.0454596384290206e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 1.124968932996876,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      2.220446049250313e-16,
+      1.6653345369377348e-16,
+      2.7755575615628914e-16,
+      2.220446049250313e-16
+    ],
+    "foot_root_frame_lift": [
+      1.734723475976807e-17,
+      2.0816681711721685e-17,
+      2.0816681711721685e-17,
+      1.734723475976807e-17
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.8982963122574192,
+      0.9940870535475675
+    ],
+    "grounded_pairs": 227,
+    "stance_mean_speed": 0.04199104169577139,
+    "contact_coverage": 0.9625,
+    "flight_frames": 0,
+    "longest_flight": 0,
+    "peak_clearance": 0.006322083994746208,
+    "end_clearance": 0.004559893161058426,
+    "last3_clearance_max": 0.006322083994746208,
+    "last3_root_height_delta_max": 0.012900173664093018,
+    "min_clearance": -0.014004644006490707,
+    "max_joint_step": 0.04189784107632622,
+    "max_mesh_step": 0.051873332524178146,
+    "max_joint_angle_step_deg": 3.2479403277654044
+  },
+  "Sheep_jump_up_roottrack_42": {
+    "animal": "Sheep",
+    "action": "jump_up",
+    "variant": "roottrack",
+    "seed": 42,
+    "prompt": "A sheep jumps up.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/Sheep/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_roottrack_42/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_roottrack_42/samples/motion_edit/motions/Sheep-jump_up-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_roottrack_42",
+    "sha256": "c727b9e6aa52a5293867495191937ee7a7c153ff35be4a079126a1ba61737059",
+    "equal_old_npy": false,
+    "max_fk_blender_error": 1.1241231453081984e-06,
+    "old_offsets_fk_blender_error": 0.8958910215737466,
+    "root_delta": [
+      1.3966209536723866e-10,
+      0.0,
+      0.10000000370305634
+    ],
+    "root_yaw_deg": -0.8267688163287561,
+    "body_yaw_deg": -1.1607790243265197,
+    "forward_rest": [
+      -1.0454596384290206e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 1.124968932996876,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      2.220446049250313e-16,
+      2.220446049250313e-16,
+      2.220446049250313e-16,
+      2.220446049250313e-16
+    ],
+    "foot_root_frame_lift": [
+      5.551115123125783e-17,
+      4.5102810375396984e-17,
+      5.898059818321144e-17,
+      4.5102810375396984e-17
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9996342554445785,
+      0.9989511355768932
+    ],
+    "grounded_pairs": 112,
+    "stance_mean_speed": 0.06961896382935938,
+    "contact_coverage": 0.5041666666666667,
+    "flight_frames": 19,
+    "longest_flight": 19,
+    "peak_clearance": 0.3903334450442344,
+    "end_clearance": 0.019099286990240216,
+    "last3_clearance_max": 0.0228763569612056,
+    "last3_root_height_delta_max": 0.001905977725982666,
+    "min_clearance": 0.0,
+    "max_joint_step": 0.1150185094557554,
+    "max_mesh_step": 0.20080721576985505,
+    "max_joint_angle_step_deg": 18.7431029377371
+  },
+  "Sheep_jump_up_roottrack_43": {
+    "animal": "Sheep",
+    "action": "jump_up",
+    "variant": "roottrack",
+    "seed": 43,
+    "prompt": "A sheep jumps up.",
+    "model": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+    "asset": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/Sheep/cond.npy",
+    "frames": 60,
+    "fps": 30,
+    "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_roottrack_43/samples/animated/Sheep-jump_up-rep_0-0.glb",
+    "motion": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_roottrack_43/samples/motion_edit/motions/Sheep-jump_up-rep_0-0.npy",
+    "logs": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/outputs/Sheep_jump_up_roottrack_43",
+    "sha256": "d88fe1aae7e7e9627a9721bb8b489886453f23d2cdc756c2502a6015fdd519dd",
+    "equal_old_npy": false,
+    "max_fk_blender_error": 1.0071316750577364e-06,
+    "old_offsets_fk_blender_error": 0.896700553526983,
+    "root_delta": [
+      1.3966209536723866e-10,
+      0.0,
+      0.10000000370305634
+    ],
+    "root_yaw_deg": -169.41005377003222,
+    "body_yaw_deg": 186.75632996498445,
+    "forward_rest": [
+      -1.0454596384290206e-14,
+      0.0,
+      1.0
+    ],
+    "rest_height": 1.124968932996876,
+    "lower_leg_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "foot_root_frame_stride": [
+      3.3306690738754696e-16,
+      2.7755575615628914e-16,
+      3.885780586188048e-16,
+      3.885780586188048e-16
+    ],
+    "foot_root_frame_lift": [
+      1.8388068845354155e-16,
+      1.734723475976807e-16,
+      2.393918396847994e-16,
+      2.636779683484747e-16
+    ],
+    "fore_hind_lr_vertical_corr": [
+      0.9887482419299127,
+      0.9978275096326646
+    ],
+    "grounded_pairs": 83,
+    "stance_mean_speed": 0.7543219276987603,
+    "contact_coverage": 0.3625,
+    "flight_frames": 15,
+    "longest_flight": 15,
+    "peak_clearance": 0.5647226125001907,
+    "end_clearance": 0.005980342626571655,
+    "last3_clearance_max": 0.009907454252243042,
+    "last3_root_height_delta_max": 0.001905977725982666,
+    "min_clearance": -0.23345507681369781,
+    "max_joint_step": 0.2321361831278285,
+    "max_mesh_step": 0.26273500883868034,
+    "max_joint_angle_step_deg": 19.757975060176744
+  }
+}

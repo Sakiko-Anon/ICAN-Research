@@ -1,0 +1,262 @@
+Collecting gradio==5.49.1
+  Downloading gradio-5.49.1-py3-none-any.whl.metadata (16 kB)
+Collecting huggingface-hub==0.36.0
+  Downloading huggingface_hub-0.36.0-py3-none-any.whl.metadata (14 kB)
+Collecting pygltflib==1.16.5
+  Downloading pygltflib-1.16.5-py3-none-any.whl.metadata (33 kB)
+Collecting aiofiles<25.0,>=22.0 (from gradio==5.49.1)
+  Downloading aiofiles-24.1.0-py3-none-any.whl.metadata (10 kB)
+Collecting anyio<5.0,>=3.0 (from gradio==5.49.1)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting brotli>=1.1.0 (from gradio==5.49.1)
+  Downloading brotli-1.2.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.1 kB)
+Collecting fastapi<1.0,>=0.115.2 (from gradio==5.49.1)
+  Downloading fastapi-0.162.5-py3-none-any.whl.metadata (27 kB)
+Collecting ffmpy (from gradio==5.49.1)
+  Using cached ffmpy-1.0.0-py3-none-any.whl.metadata (3.0 kB)
+Collecting gradio-client==1.13.3 (from gradio==5.49.1)
+  Downloading gradio_client-1.13.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting groovy~=0.1 (from gradio==5.49.1)
+  Downloading groovy-0.1.2-py3-none-any.whl.metadata (6.1 kB)
+Collecting httpx<1.0,>=0.24.1 (from gradio==5.49.1)
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting jinja2<4.0 (from gradio==5.49.1)
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting markupsafe<4.0,>=2.0 (from gradio==5.49.1)
+  Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting numpy<3.0,>=1.0 (from gradio==5.49.1)
+  Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting orjson~=3.0 (from gradio==5.49.1)
+  Downloading orjson-3.13.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (42 kB)
+Collecting packaging (from gradio==5.49.1)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pandas<3.0,>=1.0 (from gradio==5.49.1)
+  Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (91 kB)
+Collecting pillow<12.0,>=8.0 (from gradio==5.49.1)
+  Downloading pillow-11.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.0 kB)
+Collecting pydantic<2.12,>=2.0 (from gradio==5.49.1)
+  Downloading pydantic-2.11.10-py3-none-any.whl.metadata (68 kB)
+Collecting pydub (from gradio==5.49.1)
+  Using cached pydub-0.25.1-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting python-multipart>=0.0.18 (from gradio==5.49.1)
+  Using cached python_multipart-0.0.32-py3-none-any.whl.metadata (2.1 kB)
+Collecting pyyaml<7.0,>=5.0 (from gradio==5.49.1)
+  Downloading pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting ruff>=0.9.3 (from gradio==5.49.1)
+  Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+Collecting safehttpx<0.2.0,>=0.1.6 (from gradio==5.49.1)
+  Downloading safehttpx-0.1.7-py3-none-any.whl.metadata (4.2 kB)
+Collecting semantic-version~=2.0 (from gradio==5.49.1)
+  Downloading semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+Collecting starlette<1.0,>=0.40.0 (from gradio==5.49.1)
+  Using cached starlette-0.52.1-py3-none-any.whl.metadata (6.3 kB)
+Collecting tomlkit<0.14.0,>=0.12.0 (from gradio==5.49.1)
+  Downloading tomlkit-0.13.3-py3-none-any.whl.metadata (2.8 kB)
+Collecting typer<1.0,>=0.12 (from gradio==5.49.1)
+  Downloading typer-0.29.1-py3-none-any.whl.metadata (16 kB)
+Collecting typing-extensions~=4.0 (from gradio==5.49.1)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting uvicorn>=0.14.0 (from gradio==5.49.1)
+  Using cached uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting filelock (from huggingface-hub==0.36.0)
+  Downloading filelock-4.1.0-py3-none-any.whl.metadata (2.0 kB)
+Collecting fsspec>=2023.5.0 (from huggingface-hub==0.36.0)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting requests (from huggingface-hub==0.36.0)
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tqdm>=4.42.1 (from huggingface-hub==0.36.0)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting dataclasses-json>=0.0.25 (from pygltflib==1.16.5)
+  Downloading dataclasses_json-0.6.7-py3-none-any.whl.metadata (25 kB)
+Collecting deprecated (from pygltflib==1.16.5)
+  Using cached deprecated-1.3.1-py2.py3-none-any.whl.metadata (5.9 kB)
+Collecting websockets<16.0,>=13.0 (from gradio-client==1.13.3->gradio==5.49.1)
+  Downloading websockets-15.0.1-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+Collecting idna>=2.8 (from anyio<5.0,>=3.0->gradio==5.49.1)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi<1.0,>=0.115.2->gradio==5.49.1)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi<1.0,>=0.115.2->gradio==5.49.1)
+  Downloading annotated_doc-0.0.6-py3-none-any.whl.metadata (6.5 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi<1.0,>=0.115.2->gradio==5.49.1)
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting certifi (from httpx<1.0,>=0.24.1->gradio==5.49.1)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx<1.0,>=0.24.1->gradio==5.49.1)
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting h11>=0.16 (from httpcore==1.*->httpx<1.0,>=0.24.1->gradio==5.49.1)
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting python-dateutil>=2.8.2 (from pandas<3.0,>=1.0->gradio==5.49.1)
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting pytz>=2020.1 (from pandas<3.0,>=1.0->gradio==5.49.1)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas<3.0,>=1.0->gradio==5.49.1)
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<2.12,>=2.0->gradio==5.49.1)
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.33.2 (from pydantic<2.12,>=2.0->gradio==5.49.1)
+  Downloading pydantic_core-2.33.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+Collecting shellingham>=1.3.0 (from typer<1.0,>=0.12->gradio==5.49.1)
+  Using cached shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+Collecting rich>=13.8.0 (from typer<1.0,>=0.12->gradio==5.49.1)
+  Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting colorama (from typer<1.0,>=0.12->gradio==5.49.1)
+  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting marshmallow<4.0.0,>=3.18.0 (from dataclasses-json>=0.0.25->pygltflib==1.16.5)
+  Downloading marshmallow-3.26.2-py3-none-any.whl.metadata (7.3 kB)
+Collecting typing-inspect<1,>=0.4.0 (from dataclasses-json>=0.0.25->pygltflib==1.16.5)
+  Downloading typing_inspect-0.9.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting mypy-extensions>=0.3.0 (from typing-inspect<1,>=0.4.0->dataclasses-json>=0.0.25->pygltflib==1.16.5)
+  Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+Collecting six>=1.6 (from python-dateutil>=2.8.2->pandas<3.0,>=1.0->gradio==5.49.1)
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting markdown-it-py>=2.2.0 (from rich>=13.8.0->typer<1.0,>=0.12->gradio==5.49.1)
+  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich>=13.8.0->typer<1.0,>=0.12->gradio==5.49.1)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.8.0->typer<1.0,>=0.12->gradio==5.49.1)
+  Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting click>=7.0 (from uvicorn>=0.14.0->gradio==5.49.1)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting wrapt<3,>=1.10 (from deprecated->pygltflib==1.16.5)
+  Downloading wrapt-2.5.2-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Collecting charset_normalizer<4,>=2 (from requests->huggingface-hub==0.36.0)
+  Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting urllib3<3,>=1.26 (from requests->huggingface-hub==0.36.0)
+  Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Downloading gradio-5.49.1-py3-none-any.whl (63.5 MB)
+   ---------------------------------------- 63.5/63.5 MB 634.8 kB/s  0:02:22
+Downloading huggingface_hub-0.36.0-py3-none-any.whl (566 kB)
+   ---------------------------------------- 566.1/566.1 kB 748.6 kB/s  0:00:01
+Downloading pygltflib-1.16.5-py3-none-any.whl (27 kB)
+Downloading gradio_client-1.13.3-py3-none-any.whl (325 kB)
+Downloading aiofiles-24.1.0-py3-none-any.whl (15 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading fastapi-0.162.5-py3-none-any.whl (151 kB)
+Downloading groovy-0.1.2-py3-none-any.whl (14 kB)
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+   ---------------------------------------- 16.8/16.8 MB 498.2 kB/s  0:00:34
+Downloading orjson-3.13.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (130 kB)
+Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+   ---------------------------------------- 12.8/12.8 MB 501.5 kB/s  0:00:25
+Downloading pillow-11.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.6 MB)
+   ---------------------------------------- 6.6/6.6 MB 716.4 kB/s  0:00:09
+Downloading pydantic-2.11.10-py3-none-any.whl (444 kB)
+Downloading pydantic_core-2.33.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.0 MB)
+   ---------------------------------------- 2.0/2.0 MB 555.1 kB/s  0:00:03
+Downloading pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (798 kB)
+   ---------------------------------------- 798.9/798.9 kB 715.6 kB/s  0:00:01
+Downloading safehttpx-0.1.7-py3-none-any.whl (9.0 kB)
+Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+Using cached starlette-0.52.1-py3-none-any.whl (74 kB)
+Downloading tomlkit-0.13.3-py3-none-any.whl (38 kB)
+Downloading typer-0.29.1-py3-none-any.whl (121 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading websockets-15.0.1-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (181 kB)
+Downloading annotated_doc-0.0.6-py3-none-any.whl (5.3 kB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading brotli-1.2.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ---------------------------------------- 1.4/1.4 MB 729.7 kB/s  0:00:02
+Downloading dataclasses_json-0.6.7-py3-none-any.whl (28 kB)
+Downloading marshmallow-3.26.2-py3-none-any.whl (50 kB)
+Downloading typing_inspect-0.9.0-py3-none-any.whl (8.8 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Using cached python_multipart-0.0.32-py3-none-any.whl (30 kB)
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.6 MB)
+   ---------------------------------------- 10.6/10.6 MB 739.2 kB/s  0:00:14
+Using cached shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Using cached uvicorn-0.54.0-py3-none-any.whl (87 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Using cached deprecated-1.3.1-py2.py3-none-any.whl (11 kB)
+Downloading wrapt-2.5.2-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+Using cached ffmpy-1.0.0-py3-none-any.whl (5.6 kB)
+Downloading filelock-4.1.0-py3-none-any.whl (133 kB)
+Using cached pydub-0.25.1-py2.py3-none-any.whl (32 kB)
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\gradio-5.49.1-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\huggingface_hub-0.36.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\pygltflib-1.16.5-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\gradio_client-1.13.3-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\aiofiles-24.1.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\anyio-4.16.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\fastapi-0.162.5-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\groovy-0.1.2-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\httpx-0.29.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\httpcore-1.0.9-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\jinja2-3.1.6-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\orjson-3.13.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\pillow-11.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\pydantic-2.11.10-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\pydantic_core-2.33.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\safehttpx-0.1.7-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\semantic_version-2.10.0-py2.py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\starlette-0.52.1-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\tomlkit-0.13.3-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\typer-0.29.1-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\typing_extensions-4.16.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\websockets-15.0.1-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\annotated_doc-0.0.6-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\annotated_types-0.8.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\brotli-1.2.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\dataclasses_json-0.6.7-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\marshmallow-3.26.2-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\typing_inspect-0.9.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\fsspec-2026.9.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\h11-0.16.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\idna-3.21-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\mypy_extensions-1.2.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\opentelemetry_api-1.46.1-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\packaging-26.4-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\python_dateutil-3.0.0-py2.py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\python_multipart-0.0.32-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\pytz-2026.6-py2.py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\rich-15.0.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\pygments-2.21.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\markdown_it_py-4.3.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\mdurl-0.1.2-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\shellingham-1.5.4-py2.py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\six-1.17.0-py2.py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\tqdm-4.70.1-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\typing_inspection-0.4.5-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\tzdata-2026.6-py2.py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\uvicorn-0.54.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\click-8.5.1-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\certifi-2026.11.20-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\colorama-0.4.6-py2.py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\deprecated-1.3.1-py2.py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\wrapt-2.5.2-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\ffmpy-1.0.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\filelock-4.1.0-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\pydub-0.25.1-py2.py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\requests-2.34.2-py3-none-any.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+Saved .\experiments\mocapanything_v2_setup\20261205-zoo-smoke-5060-r01\intermediate\wheels\urllib3-2.8.0-py3-none-any.whl
+Successfully downloaded gradio huggingface-hub pygltflib gradio-client aiofiles anyio fastapi groovy httpx httpcore jinja2 markupsafe numpy orjson pandas pillow pydantic pydantic-core pyyaml safehttpx semantic-version starlette tomlkit typer typing-extensions websockets annotated-doc annotated-types brotli dataclasses-json marshmallow typing-inspect fsspec h11 idna mypy-extensions opentelemetry-api packaging python-dateutil python-multipart pytz rich pygments markdown-it-py mdurl ruff shellingham six tqdm typing-inspection tzdata uvicorn click certifi colorama deprecated wrapt ffmpy filelock pydub requests charset_normalizer urllib3

@@ -1,0 +1,70 @@
+{
+  "expected": 1,
+  "verified_exports": 1,
+  "fully_verified": 1,
+  "samples": {
+    "97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30": {
+      "pose_shape": [
+        52,
+        150,
+        3
+      ],
+      "rotation_shape": [
+        52,
+        150,
+        6
+      ],
+      "bvh": {
+        "frames": 52,
+        "fps": 30.000300003000028,
+        "sha256": "7bbbc25c49c42821dadccaec7a5a2eeb3b73f69b19945ff6b854f09dc6ad5760"
+      },
+      "videos": {
+        "input_panel": {
+          "frames": 52,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 565 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 246326
+        },
+        "skeleton_camera": {
+          "frames": 52,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 822 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 357789
+        },
+        "skeleton_side": {
+          "frames": 52,
+          "width": 400,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 952 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 414162
+        },
+        "mesh_camera": {
+          "frames": 52,
+          "width": 480,
+          "height": 480,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 480x480, 138 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 61665
+        },
+        "mesh_side": {
+          "frames": 52,
+          "width": 480,
+          "height": 480,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 480x480, 140 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 62217
+        },
+        "final": {
+          "frames": 52,
+          "width": 2000,
+          "height": 400,
+          "stream": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 2000x400, 620 kb/s, 15 fps, 15 tbr, 15360 tbn (default)",
+          "bytes": 270454
+        }
+      },
+      "video_errors": {}
+    }
+  },
+  "errors": {}
+}

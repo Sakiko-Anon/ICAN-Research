@@ -1,0 +1,178 @@
+{
+  "method": "Orthographic software rendering of freshly reimported Blender-evaluated skinned vertices; no NPY skeleton-only rendering.",
+  "fps": 30,
+  "keyframes_clip_indices_default": [
+    0,
+    19,
+    27,
+    28,
+    29,
+    39,
+    58,
+    59
+  ],
+  "canvas_per_panel": [
+    420,
+    360
+  ],
+  "camera_direction_toward_camera": [
+    0.8774330708611853,
+    -0.38022099737318027,
+    0.2924776902870617
+  ],
+  "camera_shared_within_each_video": true,
+  "sources": {
+    "e_42": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/glb/e_42/Sheep-e_42-rep_0-0.glb",
+      "glb_sha256": "23c91b2fab0a9ae86882024bf1180699f6331646f0dff098c3b1123b5fc9310c",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/geometry/e_42.npz",
+      "geometry_sha256": "c346ab7bdd3e931392485e505b8654b53afd34cdcebaa1bf14660f8da7d70636"
+    },
+    "e_43": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/glb/e_43/Sheep-e_43-rep_0-0.glb",
+      "glb_sha256": "b999c03bec5837bf534ea81636b925e5475604f3db273af14e7bec29f1eef7a8",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/geometry/e_43.npz",
+      "geometry_sha256": "3a15253893fa2dc60dae83a944a78a5af19a294595b477c791c84435f2fa29cb"
+    },
+    "reference": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/glb/reference/Sheep-reference-rep_0-0.glb",
+      "glb_sha256": "be3b6c60572e1603f6c15fe974302b215769565c2631da91de484594af176f79",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/geometry/reference.npz",
+      "geometry_sha256": "a2ccdf42d3aa0f8ca67fb28cd1dda518c4064daf90c411002b0cb718f4f6198e"
+    },
+    "z_42": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/glb/z_42/Sheep-z_42-rep_0-0.glb",
+      "glb_sha256": "b5c21320d0a06ea8833170cd8ae20d1291e75f947931a0759d28eb922e3333d4",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/geometry/z_42.npz",
+      "geometry_sha256": "e2780444df1e5ddb7a68db83ab13233599a8e480453dd78cec3b88b97c00d347"
+    },
+    "z_43": {
+      "glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/glb/z_43/Sheep-z_43-rep_0-0.glb",
+      "glb_sha256": "4d6276e03d39703325e980fa6472aab0c97acb2fdb5ed52c4f24d12d9aa45ee8",
+      "geometry": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/exports/geometry/z_43.npz",
+      "geometry_sha256": "d93f65ee68c369ba654774e775603c474bf2a050a5f24060b12a4ae67ff50304"
+    }
+  },
+  "outputs": {
+    "observed_velocity_seed42.mp4": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/media/observed_velocity_seed42.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/media/observed_velocity_seed42.mp4",
+      "sha256": "6cbbf6f271620994b334d48670d2c57ece2364ff97c1e01f81fa1328d691121f",
+      "bytes": 318590,
+      "source_tags": [
+        "reference",
+        "z_42",
+        "e_42"
+      ],
+      "pixels_per_world_unit": 153.08117607000432,
+      "projected_center": [
+        -0.15933600440854961,
+        0.7011774980317187
+      ],
+      "canvas": [
+        1260,
+        360
+      ],
+      "keyframes": [
+        0,
+        19,
+        27,
+        28,
+        29,
+        39,
+        58,
+        59
+      ]
+    },
+    "observed_velocity_seed42_keyframes.jpg": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/media/observed_velocity_seed42_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/media/observed_velocity_seed42_keyframes.jpg",
+      "sha256": "b7ac50ced6936875b652fba00fb3edd9a2146c47334916da10b39ef1137ed707",
+      "bytes": 986659,
+      "source_tags": [
+        "reference",
+        "z_42",
+        "e_42"
+      ],
+      "pixels_per_world_unit": 153.08117607000432,
+      "projected_center": [
+        -0.15933600440854961,
+        0.7011774980317187
+      ],
+      "canvas": [
+        1260,
+        2880
+      ],
+      "keyframes": [
+        0,
+        19,
+        27,
+        28,
+        29,
+        39,
+        58,
+        59
+      ]
+    },
+    "observed_velocity_seed43.mp4": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/media/observed_velocity_seed43.mp4",
+      "project_relative_path": "experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/media/observed_velocity_seed43.mp4",
+      "sha256": "8dfbba82665300e5ed283c39ce7df95f317fb5fb4b0da6e2dcfa8714fec7770d",
+      "bytes": 322557,
+      "source_tags": [
+        "reference",
+        "z_43",
+        "e_43"
+      ],
+      "pixels_per_world_unit": 110.78085181905705,
+      "projected_center": [
+        -0.052611833050284496,
+        0.966408628023733
+      ],
+      "canvas": [
+        1260,
+        360
+      ],
+      "keyframes": [
+        0,
+        19,
+        27,
+        28,
+        29,
+        39,
+        58,
+        59
+      ]
+    },
+    "observed_velocity_seed43_keyframes.jpg": {
+      "path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/media/observed_velocity_seed43_keyframes.jpg",
+      "project_relative_path": "experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/media/observed_velocity_seed43_keyframes.jpg",
+      "sha256": "90658e95bba48507e793f3bbbadbbc5a39b31da650772d1b2386d846f32d1dc5",
+      "bytes": 955772,
+      "source_tags": [
+        "reference",
+        "z_43",
+        "e_43"
+      ],
+      "pixels_per_world_unit": 110.78085181905705,
+      "projected_center": [
+        -0.052611833050284496,
+        0.966408628023733
+      ],
+      "canvas": [
+        1260,
+        2880
+      ],
+      "keyframes": [
+        0,
+        19,
+        27,
+        28,
+        29,
+        39,
+        58,
+        59
+      ]
+    }
+  }
+}

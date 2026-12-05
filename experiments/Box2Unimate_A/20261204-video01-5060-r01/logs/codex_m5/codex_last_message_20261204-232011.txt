@@ -1,0 +1,12 @@
+**M5 PASS.** Stitched UniMate Dense and Sparse for seeds 42 and 43, plus the Linear baseline. Each sequence covers all 370 feature frames and recovers **371 poses**, including the original terminal pose. All five MP4 previews were written and verified at 371 frames.
+
+Across the seven seams, the largest junction steps were **0.05471 canonical units** on the weighted position track, **0.04317 units** on the fixed-bone FK track, and **12.64°** in local rotation. The largest rotation step inside an overlap was **29.79°** on Linear.
+
+Kept normalized channels matched `x1_known` exactly. The weighted wrist matched its proxy constraints within **8.94e−12** canonical units. The separate FK track preserved bone lengths within **2.22e−16**, with wrist proxy error up to **0.57240** units. Weighted positions had bone-length deviations up to **0.24615** units. Stitching reused M3’s whole-sequence root XZ trajectory and eased into the terminal pose over 15 transitions.
+
+The CPU process exits were `1, 0, 0, 0, 0`. The initial condition-key lookup failed and was corrected. **M6, M7, and M8 were not started.**
+
+- [Sequence artifacts and validation JSON](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m5) include one NPZ, MP4, and seam CSV per sequence.
+- [M5 report](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/M5_REPORT.md) and [execution note](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/CODEX_M5_NOTE.md)
+- [Status JSON](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m5_status.json) and [runner log](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m5_runner.log)
+- [Stitching script](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/scripts/m5_stitch.py) and [runner](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/scripts/run_m5.sh)

@@ -1,0 +1,82 @@
+{
+  "bbox_shape": [
+    186,
+    2,
+    8,
+    3
+  ],
+  "bbox_dtype": "float64",
+  "frames": 186,
+  "parts": 2,
+  "sampling_interval": 2,
+  "source_fps": 30.0,
+  "mocap_fps": 15.0,
+  "finite": true,
+  "nan_count": 0,
+  "inf_count": 0,
+  "all_zero_frames": 0,
+  "zero_frames_per_part": {
+    "0": 0,
+    "1": 0
+  },
+  "bbox_min": -0.8618230760331973,
+  "bbox_max": 1.3096744459290943,
+  "center_step_mean_per_part": {
+    "0": 0.0028112026587334502,
+    "1": 0.0909624232250873
+  },
+  "center_step_p95_per_part": {
+    "0": 0.007634737723786434,
+    "1": 0.32402877042623496
+  },
+  "center_step_max_per_part": {
+    "0": 0.022448674934252424,
+    "1": 1.1267384463640557
+  },
+  "center_step_max_frame_per_part": {
+    "0": 173,
+    "1": 147
+  },
+  "tracked_points_shapes": {
+    "0": [
+      186,
+      1084,
+      3
+    ],
+    "1": [
+      186,
+      189,
+      3
+    ],
+    "2": [
+      186,
+      73,
+      3
+    ]
+  },
+  "tracks_pred_shape": [
+    1,
+    186,
+    1353,
+    2
+  ],
+  "tracks_visibility_shape": [
+    1,
+    186,
+    1353
+  ],
+  "segmentation_frames": 186,
+  "segmentation_objects_per_first_frame": [
+    0,
+    1,
+    2
+  ],
+  "point_map_frames": 186,
+  "segmented_point_map_frames": 186,
+  "checks": {
+    "shape_valid": true,
+    "no_nan_inf": true,
+    "no_all_zero_frames": true,
+    "all_expected_parts_tracked": true
+  }
+}

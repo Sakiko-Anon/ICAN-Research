@@ -1,0 +1,12 @@
+SKIP existing reference
+SKIP existing c_slerp
+SKIP existing c_smooth
+EXPORT d_slerp
+EXPORT d_smooth
+SKIP existing a_42
+SKIP existing a_43
+SKIP existing b_42
+SKIP existing b_43
+SKIP existing d_42
+SKIP existing d_43
+ALL_REQUESTED_GLBS_EXPORTED

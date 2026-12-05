@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/scripts/verify_web.py", line 124, in <module>
+    main()
+  File "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/scripts/verify_web.py", line 93, in main
+    verify_dance(args, dependencies, session)
+  File "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/scripts/verify_web.py", line 55, in verify_dance
+    result = event(args.url, dependencies, session, "dance_segment", [video, 3])
+  File "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/scripts/verify_web.py", line 39, in event
+    raise RuntimeError(f"{name} failed: {message.get('output')}")
+RuntimeError: dance_segment failed: {'error': None}

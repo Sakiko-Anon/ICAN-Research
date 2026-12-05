@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "gates": {
+    "1 frame mapping": true,
+    "2 anomalies and Raw/Clean": true,
+    "3 IK tolerance and separate target error": true,
+    "4 official 12D round trip": true,
+    "5 normalized keep": true,
+    "6 feature coverage": true,
+    "7 reimport and playback": true,
+    "8 same-condition comparison": true
+  },
+  "rows": 2039
+}

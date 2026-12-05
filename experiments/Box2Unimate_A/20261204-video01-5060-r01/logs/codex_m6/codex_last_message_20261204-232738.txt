@@ -1,0 +1,15 @@
+**M6 PASS.** All seven required files exist in [outputs/animated](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/outputs/animated).
+
+- **GLB:** `Box2Unimate_A_dense_seed42.glb`, `Box2Unimate_A_dense_seed43.glb`, `Box2Unimate_A_sparse_seed42.glb`, `Box2Unimate_A_sparse_seed43.glb`
+- **FBX:** `Box2Unimate_A_dense_seed42.fbx`, `Box2Unimate_A_sparse_seed42.fbx`
+- **MP4:** `Box2Unimate_A_comparison.mp4`, with four synchronized panels and 371 decoded frames at 30 FPS, H.264, 1280×960. The UniMate panel shows the dense seed 42 skeleton.
+
+All six animation files re-imported with the expected 22-joint hierarchy and a bound action. The GLBs had 154 FCurves over frames 0–370, and the FBXs had 229 over frames 1–371. At 30 FPS, every clip showed skin movement. All evaluated frames were finite, and the geometry checks detected no gross mesh explosion.
+
+The export used official UniMate fixed-bone FK, with recovered local rotations and fixed offsets. It reproduced M5’s fixed-bone positions exactly before export and retained the documented wrist-proxy error of up to 0.57240 on sparse seed 43. The report records the M2 and M5 residuals.
+
+Standalone Blender 4.0.2 exposed all four import and export operators, but its bundled Python lacked Loguru. The installed UniMate environment provided bpy 4.0.0 and Loguru, and ran the official export on CPU. M6, all exports, all six re-imports, and the video encode and decode check exited **0**. The standalone Loguru probe exited **1**.
+
+[M6 report](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/M6_REPORT.md) · [Commands and exit codes](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/CODEX_M6_NOTE.md) · [Status JSON](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m6_status.json)
+
+**M7 and M8 were not started.**

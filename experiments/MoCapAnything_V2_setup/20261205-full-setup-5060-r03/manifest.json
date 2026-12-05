@@ -1,0 +1,4122 @@
+{
+  "schema_version": 2,
+  "run_id": "20261205-full-setup-5060-r03",
+  "project": "mocapanything_v2_setup",
+  "title": "Zoo、Obj、Wild 官方样例端到端验证",
+  "date": "2026-12-05",
+  "status": "运行完成",
+  "summary": "Zoo (34 帧)、Obj (52 帧)、Wild (60 帧) 三路配置均完成推理、BVH 导出与 2000×400 五栏成片渲染与校验；Jaguar 网格因相对路径呈粉色。",
+  "execution": {
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU (8151 MiB)",
+    "environment": "WSL2 Ubuntu 22.04; Python 3.10.22; PyTorch 2.9.0+cu128; Gradio 5.49.1 (已安装并锁定 env-lock.txt); Windows Blender 4.5.10 (经平台兼容临时脚本包装); NVIDIA RTX 5060 Laptop GPU; seed 42",
+    "code_revision": "c99fb22c2f6001958c73c197065322b98ca0b93b",
+    "weights": [
+      {
+        "name": "video2pos2rot_epoch60.pt",
+        "path": "MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt",
+        "sha256": "f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "path": "MoCapAnything_V2/demo/data/inputs/nbg_zoo/Jaguar#Jaguar-Run_y60.mp4",
+      "desc": "官方 Zoo Jaguar 样例（34 帧，30 FPS）",
+      "sha256": "5e3036291d4a57c2134af65acbdad75137112223f49e18aef6537e10a1f0a02a"
+    },
+    {
+      "path": "MoCapAnything_V2/demo/data/inputs/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30.mp4",
+      "desc": "官方 Obj 样例（52 帧，30 FPS）",
+      "sha256": "69eb2dfc7f73625349a8b310ee0501927eada0958b58ff94f473d9e565091626"
+    },
+    {
+      "path": "MoCapAnything_V2/demo/data/inputs/nbg_wild/Pirrana#Pirrana_Act1.mp4",
+      "desc": "官方 Wild 样例（60 帧，15 FPS）",
+      "sha256": "ea2a8f0ad3a167033441a42774745ebbc9a11a2282fc57760d3ec69b4bc2a20c"
+    }
+  ],
+  "primary_preview": "outputs/preview_keyframes.jpg",
+  "feishu_drive": {
+    "folder_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/NhNLfN2gplXtOrdM20jcPHLdnuf",
+    "primary_preview_url": "https://gcntfe9jqoe9.feishu.cn/file/QnHtbzf78olsQyxmuA4cVs1vnMf",
+    "files": [
+      {
+        "name": "20261205-full-setup-5060-r03_outputs_all_part01.zip",
+        "token": "LgAUb1q1XozbQkxsCmScbiyrncf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/LgAUb1q1XozbQkxsCmScbiyrncf",
+        "local_path": null,
+        "size_bytes": 7118050,
+        "sha256": "622f12fcf8a2d4ff0c9f9a7ff5f874ac153b49c6a445acc97502f858fa296122"
+      },
+      {
+        "name": "20261205-full-setup-5060-r03_outputs_all_part02.zip",
+        "token": "KMBGb0MuroqqOYxvcOvcwoE8nUd",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/KMBGb0MuroqqOYxvcOvcwoE8nUd",
+        "local_path": null,
+        "size_bytes": 5714610,
+        "sha256": "5e3618079b80d27dd0c41d4834212799a69771b1ee43cd664b187f633aa460ce"
+      },
+      {
+        "name": "20261205-full-setup-5060-r03_outputs_all_part03.zip",
+        "token": "UBwUbWW9So2cOrxOAVKcVBVXng8",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/UBwUbWW9So2cOrxOAVKcVBVXng8",
+        "local_path": null,
+        "size_bytes": 6413542,
+        "sha256": "10a0d0f7b22e178df9bb08c1be1193e85d7d7906f982477888af094cf27617e4"
+      },
+      {
+        "name": "20261205-full-setup-5060-r03_outputs_all_part04.zip",
+        "token": "IORNbaZxyoV6OgxvLbrcn2NUnuc",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/IORNbaZxyoV6OgxvLbrcn2NUnuc",
+        "local_path": null,
+        "size_bytes": 5716374,
+        "sha256": "29097cf90aee68c24c62848e277d53eb0dea318bb972b11e9ecdf0139c845f16"
+      },
+      {
+        "name": "20261205-full-setup-5060-r03_outputs_all_part05.zip",
+        "token": "DV8GbaafdoQyNmxK4Anci9OJnSe",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/DV8GbaafdoQyNmxK4Anci9OJnSe",
+        "local_path": null,
+        "size_bytes": 5724917,
+        "sha256": "afb7e36bf8b5314ac2316802d0665b7d5feb5e99907a22343c8045428644feeb"
+      },
+      {
+        "name": "20261205-full-setup-5060-r03_outputs_all_part06.zip",
+        "token": "I5i7bpKGkonFB0xhH0fcL96Mnrh",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/I5i7bpKGkonFB0xhH0fcL96Mnrh",
+        "local_path": null,
+        "size_bytes": 9473019,
+        "sha256": "a3637de4a338aed72dda3ec12af5f544f4d41f9d88785ffb767267da12ef1b99"
+      },
+      {
+        "name": "20261205-full-setup-5060-r03_outputs_all_part07.zip",
+        "token": "VvQGbFFHPobS3IxiSZ1cAe2xnng",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/VvQGbFFHPobS3IxiSZ1cAe2xnng",
+        "local_path": null,
+        "size_bytes": 6337584,
+        "sha256": "a563a497700c88e06c7e23bc65c58ada53bd4776a6e970c96f86b8dca06e5be3"
+      },
+      {
+        "name": "20261205-full-setup-5060-r03_outputs_all_part08.zip",
+        "token": "NUX9bWUIvooxZSxqcz7cUoNHn1f",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/NUX9bWUIvooxZSxqcz7cUoNHn1f",
+        "local_path": null,
+        "size_bytes": 5661132,
+        "sha256": "7876088fbe7678c6584af3c198806db7fdfa5e37b7b3f7d261640daa59f5dbc0"
+      },
+      {
+        "name": "Obj_97e2fc5c_final.mp4",
+        "token": "Xn2AbmINTohxhVxHbmvcehsWnDb",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Xn2AbmINTohxhVxHbmvcehsWnDb",
+        "local_path": null,
+        "size_bytes": 270454,
+        "sha256": "49dad7a68b8f36f93f3dc6ef3b096298db55c1cd81ee190e329e6b0edd56935a"
+      },
+      {
+        "name": "Wild_Pirrana_Act1_final.mp4",
+        "token": "VbsYbOkYUoI2dexYAqYc9U8Anhf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/VbsYbOkYUoI2dexYAqYc9U8Anhf",
+        "local_path": null,
+        "size_bytes": 275018,
+        "sha256": "7bb2eda05154941346c22a9e4f8328d75a5d0ca081c2e2484f1a00191c74641c"
+      },
+      {
+        "name": "Zoo_Jaguar_final.mp4",
+        "token": "QnHtbzf78olsQyxmuA4cVs1vnMf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/QnHtbzf78olsQyxmuA4cVs1vnMf",
+        "local_path": null,
+        "size_bytes": 159645,
+        "sha256": "f53b64d6a07136bdeeeacaaae021a58e09da8eadf9bc1e30d7a54b2e51f2ea75"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "COMMANDS.md",
+      "size_bytes": 401,
+      "storage": "github",
+      "sha256": "a4ead46b054f2b14844357d37e68380e1f031115cc4cb76881816099a57fad74"
+    },
+    {
+      "path": "config/README.md",
+      "size_bytes": 537,
+      "storage": "github",
+      "sha256": "1475ea5deffa643582f1bf2c1361f4ad86ddde9dfa457268c6af7fb19f6bb58f"
+    },
+    {
+      "path": "env-lock.txt",
+      "size_bytes": 2253,
+      "storage": "github",
+      "sha256": "b0d2170326e0515b71ec2468dbe7424ab9fefea564410e81cd1b87dc5a3b0fb6"
+    },
+    {
+      "path": "inputs/README.md",
+      "size_bytes": 696,
+      "storage": "github",
+      "sha256": "e299f3feadbe7d10c94dfe9a3434ccbffe3e873ca532dc96250895daf06cf67e"
+    },
+    {
+      "path": "intermediate/matplotlib/fontlist-v330.json",
+      "size_bytes": 34199,
+      "storage": "local_or_drive",
+      "sha256": "bb29183eacfd349218121d139924311dc9c4deea05a3b8c69d63711e0c9c7307"
+    },
+    {
+      "path": "logs/gradio-install-r02.log",
+      "size_bytes": 20373,
+      "storage": "github",
+      "sha256": "45dc8ec2e0bb18ce776bbb5154116da31aed7dbb6925936fe6855788a77d860f"
+    },
+    {
+      "path": "logs/gradio-install.log",
+      "size_bytes": 11589,
+      "storage": "github",
+      "sha256": "8376fbb5daa30445a0ca227b2f1fb00d7e0afbe55d8d48536ef3138f06e92645"
+    },
+    {
+      "path": "logs/obj-gpu.csv",
+      "size_bytes": 5793,
+      "storage": "github",
+      "sha256": "08f838814537b428fd864dd17a35fca7d7aee2ba21c72d78f82a0ecf65be5558"
+    },
+    {
+      "path": "logs/obj-verification.json",
+      "size_bytes": 2336,
+      "storage": "github",
+      "sha256": "3d5dd9a729106b8dc6bf3b12091b95dc9f350687c4fa454144ac893b3d79c419"
+    },
+    {
+      "path": "logs/obj.log",
+      "size_bytes": 31924,
+      "storage": "github",
+      "sha256": "c57e9fa45de1229ccd2053f3cf14d5daa9b6866e4f5e1cb4049dfc1d308b734d"
+    },
+    {
+      "path": "logs/wild-gpu.csv",
+      "size_bytes": 5654,
+      "storage": "github",
+      "sha256": "800d6a66c659f24b372bf158af7e66bbe2361cf7f99d39b9c885aff8d1a4538f"
+    },
+    {
+      "path": "logs/wild-verification.json",
+      "size_bytes": 2282,
+      "storage": "github",
+      "sha256": "66459587a80289e6ddd0f3b7538fa20fbedef4a7a7d16d9c7609499219fdc0ba"
+    },
+    {
+      "path": "logs/wild.log",
+      "size_bytes": 24427,
+      "storage": "github",
+      "sha256": "b5b0e50633e78af98d91f19052564f19750ce6556efd0512dc18e74be9a0caab"
+    },
+    {
+      "path": "logs/zoo-gpu.csv",
+      "size_bytes": 4279,
+      "storage": "github",
+      "sha256": "755c58616a17183372fd709e483fbb38e3cde38beea62f89dd12c549b8ee1367"
+    },
+    {
+      "path": "logs/zoo-verification.json",
+      "size_bytes": 2279,
+      "storage": "github",
+      "sha256": "49d381ef05179e8edd7c2b2567ddea08a975de86e9ae7c39687e43b8330fd3b4"
+    },
+    {
+      "path": "logs/zoo.log",
+      "size_bytes": 26072,
+      "storage": "github",
+      "sha256": "f6fa534cf6d1d75f84389432a66102ec3db8edf255f59ba2ff6568e421efbaa0"
+    },
+    {
+      "path": "outputs/obj/config.yaml",
+      "size_bytes": 2239,
+      "storage": "github",
+      "sha256": "1235286e493366bb92d1aa08f893eab597cd2649fdf478f22bc2a790a9766886"
+    },
+    {
+      "path": "outputs/obj/exit-code",
+      "size_bytes": 2,
+      "storage": "github",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_camera.mp4",
+      "size_bytes": 357789,
+      "storage": "local_or_drive",
+      "sha256": "9ca3385d68f8d9cbfd23ecfc564f47fd8c7c2cabab5dd74229f1d4391a452ee3"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_image.mp4",
+      "size_bytes": 246326,
+      "storage": "local_or_drive",
+      "sha256": "895bf4793e03ff3cd25b4295e031b2a14ee3464cad657deb7d021d2cf6cd5c75"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_compare_side.mp4",
+      "size_bytes": 414162,
+      "storage": "local_or_drive",
+      "sha256": "0e99bbc44e6fb76bd656515bd815ba5f64f47a6825d369d9a540415d6c19dfe4"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_pose_pred.npy",
+      "size_bytes": 93728,
+      "storage": "local_or_drive",
+      "sha256": "b0e3bbc4dbae45912fb393801792d3defa536649e088422f5ac69d9e388e984f"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_rot6d_pred.bvh",
+      "size_bytes": 112280,
+      "storage": "local_or_drive",
+      "sha256": "7bbbc25c49c42821dadccaec7a5a2eeb3b73f69b19945ff6b854f09dc6ad5760"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_rot6d_pred.npy",
+      "size_bytes": 187328,
+      "storage": "local_or_drive",
+      "sha256": "7c35450fd29653c9336f44cb2eb79fcdd4850bc11511ed0a0fed3f903c485447"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_pose_gt.npy",
+      "size_bytes": 93728,
+      "storage": "local_or_drive",
+      "sha256": "33e3cda5dc57f9ccb5a37d9334b83caa75925f99dfbcd2d161190a036de8f89d"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_rot6d_gt.bvh",
+      "size_bytes": 112951,
+      "storage": "local_or_drive",
+      "sha256": "cf6f6eb668abfe8395b80011a36e6e9cdc0d733669b250591f231ec7e7b7485e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/97e2fc5c-50e4-5199-8632-99fa7160b126_rot6d_gt.npy",
+      "size_bytes": 187328,
+      "storage": "local_or_drive",
+      "sha256": "ca62616c7291184fd8dce0f187045e2f4a74f343b5c5b2341ff49c3f2f076d1a"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_rot6d_pred.mp4",
+      "size_bytes": 61665,
+      "storage": "local_or_drive",
+      "sha256": "0204af18aee4e13d669703471806803c5899e60079e325d1e204a74c997e6082"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/blender.log",
+      "size_bytes": 282938,
+      "storage": "github",
+      "sha256": "3dd5c3f0537e87414cc9d3a803a0a4195e7f61cc1772b91e326e3ccf3f2e55d0"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/camera_trajectory.npy",
+      "size_bytes": 1376,
+      "storage": "local_or_drive",
+      "sha256": "5973c1bda88862a6da7e18d7afa18531d7d9f41c2fc846a8297432a45f87eba3"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00000.png",
+      "size_bytes": 19396,
+      "storage": "local_or_drive",
+      "sha256": "b90efd2f1a74e1ba60f6e097f005ef399935cf45cb0586d276df8e22fbfdf5dd"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00001.png",
+      "size_bytes": 19362,
+      "storage": "local_or_drive",
+      "sha256": "b2163a9777032283f72feaf7e5b3387a474a037273f83c185a28dd74a16b753e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00002.png",
+      "size_bytes": 19303,
+      "storage": "local_or_drive",
+      "sha256": "c8fccbecb1821d6a04bf5fc5bb1c7887c13d5d9054374dc4b80f967135b8a90f"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00003.png",
+      "size_bytes": 19162,
+      "storage": "local_or_drive",
+      "sha256": "ac1ef7129d84632089211b6c5ddbe027532ac89fd27d2d11778525b0cfd387ff"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00004.png",
+      "size_bytes": 19049,
+      "storage": "local_or_drive",
+      "sha256": "643162c9985a953738d8171da7a3c7a09e7ca9d4293bbaaa26b75b3c5372ec8e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00005.png",
+      "size_bytes": 18921,
+      "storage": "local_or_drive",
+      "sha256": "7dc0ca3038649c5d6f0ef0572fcb72f21c32030224e62592efe44f698779a9a3"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00006.png",
+      "size_bytes": 18786,
+      "storage": "local_or_drive",
+      "sha256": "445477f82302c41bcd2bd575c2fc20b4b6b444a9fe067aa2f7849f77fd1368db"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00007.png",
+      "size_bytes": 18658,
+      "storage": "local_or_drive",
+      "sha256": "8c917753142f4d546561c3386615c3b600885a1dd63e6f8efe3f706eace4f84a"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00008.png",
+      "size_bytes": 18621,
+      "storage": "local_or_drive",
+      "sha256": "1f6e14a4240ebf1046972965b663c36bce468afa8a0ad2f963ca396f9e2e974f"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00009.png",
+      "size_bytes": 18468,
+      "storage": "local_or_drive",
+      "sha256": "42c7b7d8630a6ef64bc4a3f27e8cec031c38a4d550a811dab6bd40941394f6ff"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00010.png",
+      "size_bytes": 18476,
+      "storage": "local_or_drive",
+      "sha256": "1623480f2e46918867d8e9e30b67293c0c3d383472b5933f19406d5bba11245e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00011.png",
+      "size_bytes": 18552,
+      "storage": "local_or_drive",
+      "sha256": "ae9d99e1d71fe6c6925918c39a43671547b4ec6add1bb458a8b2959d2ccff473"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00012.png",
+      "size_bytes": 18684,
+      "storage": "local_or_drive",
+      "sha256": "bb61553e2873d771cfe93f192c8b15b555154e2c643db37944cdcef4ed748a79"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00013.png",
+      "size_bytes": 18981,
+      "storage": "local_or_drive",
+      "sha256": "dbe830928b62684f99607911df97dacdaf9176f6f03efb50190b2c31c9078921"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00014.png",
+      "size_bytes": 19355,
+      "storage": "local_or_drive",
+      "sha256": "5a99a95e6501d49fb6d6bd9c004c7ff8345fe69a2d244ae0cb690ef57656de61"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00015.png",
+      "size_bytes": 19761,
+      "storage": "local_or_drive",
+      "sha256": "679384b207c178d92dad52e40daebad3dec93d766451a61fa26bfdf73ba1c254"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00016.png",
+      "size_bytes": 19970,
+      "storage": "local_or_drive",
+      "sha256": "e4b6a19ecbcee00727de8149bbf0390df4de244505dd08ba4dac4cba61338f46"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00017.png",
+      "size_bytes": 19890,
+      "storage": "local_or_drive",
+      "sha256": "b18839700af513f91300e6687a448ce8dde0ed1f412f5ffcb18e5db6caf889ac"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00018.png",
+      "size_bytes": 19513,
+      "storage": "local_or_drive",
+      "sha256": "45225ddc466e76c3c44bec6cc37e49b145986b4fefea6829d2f9427dc8ea7e49"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00019.png",
+      "size_bytes": 19083,
+      "storage": "local_or_drive",
+      "sha256": "a8052b4d05b84da7017779e81af287a7a554ad52d64fb77e8a7ec801aac17224"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00020.png",
+      "size_bytes": 18076,
+      "storage": "local_or_drive",
+      "sha256": "0536811eff9452635888330aa4ad6ea63f410529db7fb1b8fa130804c059a1da"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00021.png",
+      "size_bytes": 16901,
+      "storage": "local_or_drive",
+      "sha256": "608e4ed218fc0ba38dd26250fd924077ac0a8696a61adbbfa901efe7b533298c"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00022.png",
+      "size_bytes": 16580,
+      "storage": "local_or_drive",
+      "sha256": "3cf0b50b9de6d8913d5f0de4edc91ea335f07b04fbeda9f75d728c8eaf7bbdbb"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00023.png",
+      "size_bytes": 17155,
+      "storage": "local_or_drive",
+      "sha256": "a6b565013a0af3d71e5c95495c1fd3a97e523e06cdbd029e49aea9249971a969"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00024.png",
+      "size_bytes": 17667,
+      "storage": "local_or_drive",
+      "sha256": "a066e0511b5500250c8ab6075072780fb09596cd0c92d97d7be8f1fb8ea19026"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00025.png",
+      "size_bytes": 18001,
+      "storage": "local_or_drive",
+      "sha256": "b8d050d3cb2067a98abc9cdd450dd52a196614e11eac1341356781fe4422741a"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00026.png",
+      "size_bytes": 18277,
+      "storage": "local_or_drive",
+      "sha256": "1bd9fbea2b879352faf35005ce554dd82e2e13faafc8db9f9c5a9c6f2340f3bd"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00027.png",
+      "size_bytes": 18160,
+      "storage": "local_or_drive",
+      "sha256": "bf05a12b07bcda5517e993f4b6549351161b007aadeec3346d053549ae612fbf"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00028.png",
+      "size_bytes": 17996,
+      "storage": "local_or_drive",
+      "sha256": "2611aa3cc7932ef1d0815ccc55e28c0a60e9dc5cb17015c10d302e5b25d7a640"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00029.png",
+      "size_bytes": 17582,
+      "storage": "local_or_drive",
+      "sha256": "72ea93c4d1b2f17e2d7682c87210d7fa48d2515c1ec46cce586beb806debb42f"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00030.png",
+      "size_bytes": 18459,
+      "storage": "local_or_drive",
+      "sha256": "71255655e6e7f67d6076b1cdde71d5530ba6ff993931e8bb75b6985494078586"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00031.png",
+      "size_bytes": 18394,
+      "storage": "local_or_drive",
+      "sha256": "2ee86b6ae85557f93f9906e8dd11e92554312c2c2f7a58f72eee561fd9f566ba"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00032.png",
+      "size_bytes": 18688,
+      "storage": "local_or_drive",
+      "sha256": "c2b1f7f55b180d3b6e4826ab91b18746c442e4fecf0207cecd1e63bccdcb6dd6"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00033.png",
+      "size_bytes": 18208,
+      "storage": "local_or_drive",
+      "sha256": "a3a6a2394839c5f34bc1466191c0a2c1e7719fcaf811aa5309fc9511e8074f60"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00034.png",
+      "size_bytes": 18938,
+      "storage": "local_or_drive",
+      "sha256": "94d85b4a3daa1e7f5be71a0966862f475ec6226f618674571015b0f0e625ad6c"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00035.png",
+      "size_bytes": 19498,
+      "storage": "local_or_drive",
+      "sha256": "c24a00d2f85c65d3e0b1f1e28bbfd2c29eb7979e77a34078c51e3f0aa2fa3641"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00036.png",
+      "size_bytes": 19781,
+      "storage": "local_or_drive",
+      "sha256": "e4ccb919e2e34e295387408d16320f115cb4eec77c22c65d9cff32bc94ddc04c"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00037.png",
+      "size_bytes": 19645,
+      "storage": "local_or_drive",
+      "sha256": "b7de56d89b4ab65610ca5d79df77d88096ea0fdce6004bcf21d679f9aca74c59"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00038.png",
+      "size_bytes": 19498,
+      "storage": "local_or_drive",
+      "sha256": "6efcf3f40e07a233879f9f682673c1a5248e96919620c5fbdc0754b2e1d3c9d7"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00039.png",
+      "size_bytes": 18835,
+      "storage": "local_or_drive",
+      "sha256": "02988c8f94c55c9f7c6fa22cfe341fbd85fd3843697fe3acad5d3fac35532c16"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00040.png",
+      "size_bytes": 17687,
+      "storage": "local_or_drive",
+      "sha256": "c04baefd91dbbcb1d419f4a03e90ec26521dc56e85affd938ddc8678c41891f2"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00041.png",
+      "size_bytes": 16241,
+      "storage": "local_or_drive",
+      "sha256": "e8cefde397271cfaa7716b56e8785d9b4e685104ec7ac053d204a60ec16d878e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00042.png",
+      "size_bytes": 16782,
+      "storage": "local_or_drive",
+      "sha256": "76078ab241bfdd8d122c9a1ec1844358ad8889380f56fa276bac08718a94f176"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00043.png",
+      "size_bytes": 17633,
+      "storage": "local_or_drive",
+      "sha256": "590580b2ed4c8ff1c42bb41c72fc0d786b7be2ec605711a948817d2b44279a2b"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00044.png",
+      "size_bytes": 18167,
+      "storage": "local_or_drive",
+      "sha256": "b9100c260c005a65290d7a6bcd75df7a34688acbcea700aae8e8b789f2fa3df1"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00045.png",
+      "size_bytes": 18284,
+      "storage": "local_or_drive",
+      "sha256": "7fd98fe20caeef97470f8f6004ff4b32bbcd8b1de4a4c4563630e1f082bc8c9a"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00046.png",
+      "size_bytes": 18350,
+      "storage": "local_or_drive",
+      "sha256": "3a1359d04b7111c39086b14247cb17f5e48beb3fd1592af6ee5fac2890d77e9b"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00047.png",
+      "size_bytes": 18387,
+      "storage": "local_or_drive",
+      "sha256": "8340b21887a0651c33458b8ecbfd91af6e012af47b5f3ed3e52f5521e72f5d16"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00048.png",
+      "size_bytes": 18079,
+      "storage": "local_or_drive",
+      "sha256": "54656063ba74a6c88e7845352cee625eb0f64b26ef0e8495bf1009dde7451960"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00049.png",
+      "size_bytes": 17435,
+      "storage": "local_or_drive",
+      "sha256": "8f2fc1b0c40eb92ac7c12315ce31b8f1f94af633ea523d6f34bf2ebf97a020db"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00050.png",
+      "size_bytes": 16644,
+      "storage": "local_or_drive",
+      "sha256": "dd61244379722d11a4962be4fa5bae2f004b6726b6f82ece1b2b0e9216f44aaf"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/images/00051.png",
+      "size_bytes": 16303,
+      "storage": "local_or_drive",
+      "sha256": "24984445a6fb865872d8a774125d755a05d610ef08066f7fd7ed241acea60a87"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0000.obj",
+      "size_bytes": 772151,
+      "storage": "local_or_drive",
+      "sha256": "6321685751ada750bd1592688add403a112eeef4ceee9393ed7f6832d15485cc"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0001.obj",
+      "size_bytes": 771922,
+      "storage": "local_or_drive",
+      "sha256": "9e2c59a1bb2033aa67ab103f40b17d7571c015f101aa6fdf35bcfec3131f3ec2"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0002.obj",
+      "size_bytes": 771869,
+      "storage": "local_or_drive",
+      "sha256": "fccb349c8745b06d9403e6a235d39b7d6bdc10cfd27d2b8d1593c3b522bffaa4"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0003.obj",
+      "size_bytes": 771983,
+      "storage": "local_or_drive",
+      "sha256": "a2bd5e6fad493799d5a03359a671923ebf0ed370b1ce3af832ff134a1228cd6b"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0004.obj",
+      "size_bytes": 771868,
+      "storage": "local_or_drive",
+      "sha256": "2b49b695a4c3bae4405a6324cc591995954f74632cd65fba73b9e3195be15f06"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0005.obj",
+      "size_bytes": 771980,
+      "storage": "local_or_drive",
+      "sha256": "3f4fe6b80556b1252d3b444af49b8ba4cf5803d5fbb11b198549c91a34601ea1"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0006.obj",
+      "size_bytes": 772011,
+      "storage": "local_or_drive",
+      "sha256": "506881dd567ac9c06cc2f4869493cd6e944e9977774a74c0166aceda4a080f0e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0007.obj",
+      "size_bytes": 771988,
+      "storage": "local_or_drive",
+      "sha256": "f280048bb147d863f73b2c794e7b8c79c23064227a588e63b6f834521768a7f7"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0008.obj",
+      "size_bytes": 771891,
+      "storage": "local_or_drive",
+      "sha256": "de6e4ad0c92ebf44f581e1557c3df157615f02dccc055ed8317c6e5bfcb3bc10"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0009.obj",
+      "size_bytes": 771765,
+      "storage": "local_or_drive",
+      "sha256": "dc7a0bc70224a42a00120dad505808a03879e20132654ad72e505f7414098f0e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0010.obj",
+      "size_bytes": 771603,
+      "storage": "local_or_drive",
+      "sha256": "3b1cc943b4208493d43e1ca85a1c71c27fae926e38d4f410418a7aab9a213fe1"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0011.obj",
+      "size_bytes": 771406,
+      "storage": "local_or_drive",
+      "sha256": "99767fdc9080dcb1eb7bf22c7007dd605f119c9d51608e4b9ea6d160cecf767c"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0012.obj",
+      "size_bytes": 771463,
+      "storage": "local_or_drive",
+      "sha256": "72f09f06ccacb6a74cda9af2592e9d3495c88a47d840ee1a19fcaff0a333880b"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0013.obj",
+      "size_bytes": 771094,
+      "storage": "local_or_drive",
+      "sha256": "cad690bb155b55523a79e76b2138b365d881c40c07c791449ce678fa3a28c9fe"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0014.obj",
+      "size_bytes": 770803,
+      "storage": "local_or_drive",
+      "sha256": "b84478ca043303adf0fd7848748364f0fcdcb3ad74b6c9b6d2c157180f67e36f"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0015.obj",
+      "size_bytes": 770661,
+      "storage": "local_or_drive",
+      "sha256": "2fb365997bfd03a0b45bf7159f6347a7e4751bbf512f80f2d95bc179fab72594"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0016.obj",
+      "size_bytes": 770336,
+      "storage": "local_or_drive",
+      "sha256": "bf82887228cdc47a635444c0b172a5d31508d397b45d88833ccd54eae3006b8c"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0017.obj",
+      "size_bytes": 769879,
+      "storage": "local_or_drive",
+      "sha256": "8c362e501253026f1b7f733c4254527df0c55df2694b3c11980be7fb00124155"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0018.obj",
+      "size_bytes": 769581,
+      "storage": "local_or_drive",
+      "sha256": "f3cbf8d74cad9a2a199a7ed4fa4249666c2bb481824a7991e2e8586302c8fa54"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0019.obj",
+      "size_bytes": 769685,
+      "storage": "local_or_drive",
+      "sha256": "d22e3632c0bec6b28344acfe3d753cbc28e65c99c39c5eccde5813dfad987143"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0020.obj",
+      "size_bytes": 770098,
+      "storage": "local_or_drive",
+      "sha256": "f1fe45ace2298facc335b91635fb09f9f2e06f368902469b97852036ca155541"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0021.obj",
+      "size_bytes": 769774,
+      "storage": "local_or_drive",
+      "sha256": "dbd8ce26308c6ab7af7798508d1abe7c0203203aa41c0a8039cb95147b8418ba"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0022.obj",
+      "size_bytes": 769834,
+      "storage": "local_or_drive",
+      "sha256": "b83a5880c74e7dec00ebef9121d5fed54117f6b446b9ed706e8a15b32f8b4a87"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0023.obj",
+      "size_bytes": 770506,
+      "storage": "local_or_drive",
+      "sha256": "0793c10ee0eea4ae57c594baf76339b95ee2dd14dd2496a0da07199c7ec0c4df"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0024.obj",
+      "size_bytes": 770850,
+      "storage": "local_or_drive",
+      "sha256": "5ed454dd58957657719dff67ae4bc26270e519a86f63580424c030ee9dc75bca"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0025.obj",
+      "size_bytes": 770834,
+      "storage": "local_or_drive",
+      "sha256": "dfd93f0377ea85757908bb1150c64ceb70f142258c400164a788cb383b7eb66e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0026.obj",
+      "size_bytes": 771131,
+      "storage": "local_or_drive",
+      "sha256": "1ba07b4d9d8722b95990d3c4725b350f926c8a809bf05a3cbf798cf49b37730d"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0027.obj",
+      "size_bytes": 771443,
+      "storage": "local_or_drive",
+      "sha256": "515fba6213530830f0cdfb95db6a53778c087eb3241f40bdd16ec368ee24d7e0"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0028.obj",
+      "size_bytes": 771763,
+      "storage": "local_or_drive",
+      "sha256": "0a9174cc5859246a5ecbf7e3b446391ad39cd7d2b9a0cdabb7de3ac74ccc97a6"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0029.obj",
+      "size_bytes": 771893,
+      "storage": "local_or_drive",
+      "sha256": "1f5496429144e43ef9070540b520d8dc67139908e2126a89dad75fea20b8ca0e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0030.obj",
+      "size_bytes": 771883,
+      "storage": "local_or_drive",
+      "sha256": "1be7a6647ab3f40060c8146141e1c7a0eddfcc83f6d133d33d3aa50621f44460"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0031.obj",
+      "size_bytes": 771963,
+      "storage": "local_or_drive",
+      "sha256": "73be63d4e05bc7a38ee6fdacf9f7ff0f44cc15ecf6e1ef032d09c1a63af8454d"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0032.obj",
+      "size_bytes": 771757,
+      "storage": "local_or_drive",
+      "sha256": "90c1f6c885342056931e5f0f6a25fbf8bd84f17e9a8cc95b1b3b04de66bce9d1"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0033.obj",
+      "size_bytes": 771526,
+      "storage": "local_or_drive",
+      "sha256": "02af35ef5c81dc0e2baaa4d395864ede6d74d442cf5970cb155f75610d8442a1"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0034.obj",
+      "size_bytes": 771034,
+      "storage": "local_or_drive",
+      "sha256": "b185d8d94ff91990114874032ce7a5de91fe15aa96b0e3d36d4b446c40b27c1c"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0035.obj",
+      "size_bytes": 771154,
+      "storage": "local_or_drive",
+      "sha256": "b004caf80eb516d55f3297ea7cb76256205698494a78f35a1372b8eb55e2d025"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0036.obj",
+      "size_bytes": 771290,
+      "storage": "local_or_drive",
+      "sha256": "00aca1db782b8624bc5b7b3ea6ee85f63c8c979d4e3cd38b2a9e69ed4c09463f"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0037.obj",
+      "size_bytes": 771424,
+      "storage": "local_or_drive",
+      "sha256": "9e5b781b9e0096026ab8852d450a00069ec16cbf6dd9c7fd8c8cef11df8c8b2c"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0038.obj",
+      "size_bytes": 771726,
+      "storage": "local_or_drive",
+      "sha256": "98201a2adbfafafe3b9d671103ff3935e3f272a2ef410dd9a9626c5beba63137"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0039.obj",
+      "size_bytes": 771941,
+      "storage": "local_or_drive",
+      "sha256": "0d9fe42cfc81f74a2324519dcd6a61f4be29369e1b38e1670eeb925874e62c81"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0040.obj",
+      "size_bytes": 772615,
+      "storage": "local_or_drive",
+      "sha256": "d876b6c251f05159428c2d3a5e01968fa3318c9bb66909c6b42a7e9fd62c05ce"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0041.obj",
+      "size_bytes": 772817,
+      "storage": "local_or_drive",
+      "sha256": "500e24706e0149549d965e2666d4c9532f8de439f5d8f687932a6bd1163b3c48"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0042.obj",
+      "size_bytes": 772669,
+      "storage": "local_or_drive",
+      "sha256": "2028b142ddb14ef2e77ffdaf67ce3cc6bf632d65a54c002292b906ec8186094f"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0043.obj",
+      "size_bytes": 772639,
+      "storage": "local_or_drive",
+      "sha256": "7dee1863dc25cd427f798cee97695ce2a5849da27747cdb7a74805471b72b20b"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0044.obj",
+      "size_bytes": 771816,
+      "storage": "local_or_drive",
+      "sha256": "1b7ea3a5a4f922324fa9438185e1843b5f5ddce137ca31bd8510c0c35a8ec346"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0045.obj",
+      "size_bytes": 771486,
+      "storage": "local_or_drive",
+      "sha256": "e9cca86a8d96a73fc273d150e956d03805ed820ed6d35ee4505b5712f180a0fa"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0046.obj",
+      "size_bytes": 771572,
+      "storage": "local_or_drive",
+      "sha256": "a90b38e6eb15689183380d90f71f9fb2f2789b8f6cbd6bbed5d1d0fb848ecde8"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0047.obj",
+      "size_bytes": 771807,
+      "storage": "local_or_drive",
+      "sha256": "925f812fa489b5321876d73e1ede4cee3d0a98757a7a591d43e27096ac135e66"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0048.obj",
+      "size_bytes": 772249,
+      "storage": "local_or_drive",
+      "sha256": "aa92620e2b0b51facc420f4cdf6a03fca41597b1556fde44bef1c27d00d0f30d"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0049.obj",
+      "size_bytes": 773020,
+      "storage": "local_or_drive",
+      "sha256": "65cba760c3846fefb62aeecb7fa45431cb93435e1ecf8073a02728dd46f4ea44"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0050.obj",
+      "size_bytes": 773299,
+      "storage": "local_or_drive",
+      "sha256": "3178bd7f595ce5d1321615d552dc92981be1f211c973bc5ee17f575d39532646"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/camera/mesh/0051.obj",
+      "size_bytes": 773213,
+      "storage": "local_or_drive",
+      "sha256": "b417922ff03dda1fab336f199072773319522a74ff7741d7fd80d5b99ab142b5"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/97e2fc5c-50e4-5199-8632-99fa7160b126_97e2fc5c-50e4-5199-8632-99fa7160b126_rot6d_pred.mp4",
+      "size_bytes": 62217,
+      "storage": "local_or_drive",
+      "sha256": "7b2117a0728c8e44b2204fff7d908471825a86fa8a2b6bd071c9e09bd02dfa97"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/blender.log",
+      "size_bytes": 283580,
+      "storage": "github",
+      "sha256": "c4ae50b862be3cacf4ceb9a47f9307e4ceeca881e80388c0097cdfada692f8a8"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/camera_trajectory.npy",
+      "size_bytes": 1376,
+      "storage": "local_or_drive",
+      "sha256": "3f80f74deff8fdb7b8674a1a77216d303315d08d3e4e48bd8a715a3a098d90cc"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00000.png",
+      "size_bytes": 19328,
+      "storage": "local_or_drive",
+      "sha256": "16191ea0932e712a82bfee1f0f0b49d0c78045d0b5186f86c5d9436e7aa7cc46"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00001.png",
+      "size_bytes": 19331,
+      "storage": "local_or_drive",
+      "sha256": "d7fe451a40ad751027113ec308e82a228fea60ce04f2c9c1b991101066b4568c"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00002.png",
+      "size_bytes": 19419,
+      "storage": "local_or_drive",
+      "sha256": "cd1bdc525d7cf3c3f4f7440ae5caa42143e65940e757c5c507e8b067e3e36340"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00003.png",
+      "size_bytes": 19440,
+      "storage": "local_or_drive",
+      "sha256": "64e15bfe24714f85cf5fa1237d9b3869d23eb1960e19dc58e162a33b5cfe7732"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00004.png",
+      "size_bytes": 19386,
+      "storage": "local_or_drive",
+      "sha256": "7c1d4c9e6d1dd30cd611fad3f7adb2eb5f6ff9357fa09c1ca0d4eef3ed3ecf84"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00005.png",
+      "size_bytes": 19402,
+      "storage": "local_or_drive",
+      "sha256": "14393b650f5d8472a219154f256a3285bda8c6409e61bd8516d13e592133087f"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00006.png",
+      "size_bytes": 19363,
+      "storage": "local_or_drive",
+      "sha256": "c4136a88621bd7c2bb253689e675b3e9e4f9ee3dcd7a3faf68f5240ae7431425"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00007.png",
+      "size_bytes": 19345,
+      "storage": "local_or_drive",
+      "sha256": "7090c93976e8a49e95bd9894022330daa24d9624ddc619a19c317538acd4a770"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00008.png",
+      "size_bytes": 19366,
+      "storage": "local_or_drive",
+      "sha256": "8437b1b8895617bf1521f173de5792481bb5b92abc56464d6ac82b3bb7fdffa3"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00009.png",
+      "size_bytes": 19302,
+      "storage": "local_or_drive",
+      "sha256": "23e46438a3f6ae84beb0bec1b4d32a8814350d2f4a4c8a30509e6f1c271ad52d"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00010.png",
+      "size_bytes": 19432,
+      "storage": "local_or_drive",
+      "sha256": "f037fa643b4a8b2314d19aea62e589590d2bffedde28bda462de5aaa0271b929"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00011.png",
+      "size_bytes": 19545,
+      "storage": "local_or_drive",
+      "sha256": "7822d04fec37c54350ebb7838c0e8deb91bea1d8a26467b78b1cc0b64126bfce"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00012.png",
+      "size_bytes": 19849,
+      "storage": "local_or_drive",
+      "sha256": "4488b10e9b3db0c9c34c3649b1dc6ea76d76a999e1002c51b19a8fa7ceb86aec"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00013.png",
+      "size_bytes": 20184,
+      "storage": "local_or_drive",
+      "sha256": "8c30e124774a4c5c2e2e1d34a9936740721c4b5ef380d974fead9d73af1e22bd"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00014.png",
+      "size_bytes": 20417,
+      "storage": "local_or_drive",
+      "sha256": "c47f3ecb71ed6401d18c654840e719e7535a2ceb893e37076203493e592ff4aa"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00015.png",
+      "size_bytes": 20578,
+      "storage": "local_or_drive",
+      "sha256": "e4e64a8025c082dc61c4a3ad8616d5a5a864bc32f9ba5764a777eef2b8ec7e18"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00016.png",
+      "size_bytes": 20202,
+      "storage": "local_or_drive",
+      "sha256": "609fea8f48be2ee4ad9cde2b263b24f173b3b0379cdde1d02511380074595e93"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00017.png",
+      "size_bytes": 19694,
+      "storage": "local_or_drive",
+      "sha256": "edb110cd4e98aaec00d93d5b15eaa4ccc78472fa3327456ec2aba65dd2665481"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00018.png",
+      "size_bytes": 18546,
+      "storage": "local_or_drive",
+      "sha256": "242d806c9d6c5c5ca6adf298b32b2ecd5cec2243926365e39315190f1efb3750"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00019.png",
+      "size_bytes": 17792,
+      "storage": "local_or_drive",
+      "sha256": "c8fdd2ca53cf792d9f509f1835b0520caeed154fa583e0600e0fcf7129f30b10"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00020.png",
+      "size_bytes": 17362,
+      "storage": "local_or_drive",
+      "sha256": "bb5233d0614c15c65e0c4f60fc2f170af05c16b9227bf4f94a5fef3602d43e5a"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00021.png",
+      "size_bytes": 17920,
+      "storage": "local_or_drive",
+      "sha256": "c8cd658b0583a498c67c94a4f5cae547e090163c46094d225dd861168ba9048a"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00022.png",
+      "size_bytes": 19114,
+      "storage": "local_or_drive",
+      "sha256": "44a8107d18d25b0ee222fc08b5c3952c155bdbeaa59cadf5c1ad1935ddb1b4ce"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00023.png",
+      "size_bytes": 20072,
+      "storage": "local_or_drive",
+      "sha256": "f790ea7b6092c378953ce466f763923fb77644aa5dcd7471e8f95391f8bf513e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00024.png",
+      "size_bytes": 20377,
+      "storage": "local_or_drive",
+      "sha256": "74c98347e337385e97194a9d9e3b926c9c01a8861c99cf02345b06a01f3b4dd6"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00025.png",
+      "size_bytes": 20417,
+      "storage": "local_or_drive",
+      "sha256": "b19cf86dfef3cfc41c4f32f4f8df132bc85076851255c610ced71115a9bcf3a3"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00026.png",
+      "size_bytes": 20228,
+      "storage": "local_or_drive",
+      "sha256": "74d0e87aeb17e54a00d93401248535b3cecadf5c2cef350dc540e8b0cb34408a"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00027.png",
+      "size_bytes": 19658,
+      "storage": "local_or_drive",
+      "sha256": "483124c1f86efe810520b3f64d77cb2ef1f44805121d6aed75183fe1380b0094"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00028.png",
+      "size_bytes": 18564,
+      "storage": "local_or_drive",
+      "sha256": "3160ad4d674ce931be94b9dfc58d9dcd46055ab5d8f377e8f09a4b532b60fef7"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00029.png",
+      "size_bytes": 17014,
+      "storage": "local_or_drive",
+      "sha256": "66f8835e0ce01e74d25a0c34383f4a432f4b82d1c8c375dc4c9d6507115192da"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00030.png",
+      "size_bytes": 15417,
+      "storage": "local_or_drive",
+      "sha256": "7ca54263533314ad76eb7c164bc78b707321a1ddc3abdf638233d6a5f7bcfcc1"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00031.png",
+      "size_bytes": 14706,
+      "storage": "local_or_drive",
+      "sha256": "525f7b60105c92327f11378aee489e5114d362804859bf0a55bd9bdb48697a50"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00032.png",
+      "size_bytes": 16722,
+      "storage": "local_or_drive",
+      "sha256": "a3ac8decc3b8729606ff377f7a397dbee1e5ae422a54d19f696752bd24cd62ee"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00033.png",
+      "size_bytes": 17998,
+      "storage": "local_or_drive",
+      "sha256": "55698b44df5f62cac59b71da74e4e7e136f73c5ee7faa0b3199dee5f67830eb8"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00034.png",
+      "size_bytes": 18563,
+      "storage": "local_or_drive",
+      "sha256": "1f936ed4a06833df7808d9faa8c4a4c086d4c17bbd62cb9095df73d148372a04"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00035.png",
+      "size_bytes": 19087,
+      "storage": "local_or_drive",
+      "sha256": "f6671ba5e403eed53acc73c42d3d2d5b6c22f21d0306ff191a46ecf99cf4a384"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00036.png",
+      "size_bytes": 19354,
+      "storage": "local_or_drive",
+      "sha256": "2e66bc506fd5b3411bd79c8883fa87c695f2962ea813527e236991fc71fa36dd"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00037.png",
+      "size_bytes": 19464,
+      "storage": "local_or_drive",
+      "sha256": "f6ec215c351a7025af16980bd1152454e992b399b4d9b201c5e8665663301970"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00038.png",
+      "size_bytes": 18978,
+      "storage": "local_or_drive",
+      "sha256": "3af295d897ad1484f786cfced93430a674f314e487b9b974f0c0d9715a5663c6"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00039.png",
+      "size_bytes": 18388,
+      "storage": "local_or_drive",
+      "sha256": "66d9a8ffe23a68cbc48f7b9faa9fe579827f80b03c4a7cc5af86e35bd1c85fbd"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00040.png",
+      "size_bytes": 17462,
+      "storage": "local_or_drive",
+      "sha256": "07a220c1a045095693e596d9a79441d0ae1a87999e1e6eeb7d1b38cf9bda8df1"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00041.png",
+      "size_bytes": 16719,
+      "storage": "local_or_drive",
+      "sha256": "3f8310cace5d34daf751cb7197311d570648a350be9f972333ac06f68ecb2c24"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00042.png",
+      "size_bytes": 16393,
+      "storage": "local_or_drive",
+      "sha256": "a05a623ee528520569e3fe7a8aa899da425b7acea58a804eee3aa531bdd98af1"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00043.png",
+      "size_bytes": 17354,
+      "storage": "local_or_drive",
+      "sha256": "c21f3b989f2b2b8b63947619dbae1ee95a907757ba560d44d045ce809eeb45ad"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00044.png",
+      "size_bytes": 18140,
+      "storage": "local_or_drive",
+      "sha256": "a439d46f887810f885562c03a21d1cb14dac1547d6805efd70ca209fbab846bc"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00045.png",
+      "size_bytes": 18433,
+      "storage": "local_or_drive",
+      "sha256": "4e43c0c1dcc162ca92807ac448d79dbc4ad718bef5efb1600948dcedea990f1b"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00046.png",
+      "size_bytes": 18458,
+      "storage": "local_or_drive",
+      "sha256": "3fd4b8b917ac948d0e61b15cb83803f86a6b718132062da25be435307213cfcf"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00047.png",
+      "size_bytes": 18136,
+      "storage": "local_or_drive",
+      "sha256": "7a12c898227ea6e1dd24cb694da4cc1f10839a836049e0c2f9e28864061da167"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00048.png",
+      "size_bytes": 17648,
+      "storage": "local_or_drive",
+      "sha256": "843ef0e340360ba346fe16b08c91e1edf3a6467226e5f456eae60f9596a0900e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00049.png",
+      "size_bytes": 16698,
+      "storage": "local_or_drive",
+      "sha256": "9ec5a58f77d8ddc3d44bb7a52912c5aebc24043060db0dbf94d374781653a206"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00050.png",
+      "size_bytes": 15630,
+      "storage": "local_or_drive",
+      "sha256": "c0d2769074bdc2845ddcbfca05e943b8a61b9440a456e3526af46a4165ea6ebe"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/images/00051.png",
+      "size_bytes": 15455,
+      "storage": "local_or_drive",
+      "sha256": "4f54cda60265053615e5e572fefe4773f6aeed209ccb93b146b5611ec8d2d5b6"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0000.obj",
+      "size_bytes": 771992,
+      "storage": "local_or_drive",
+      "sha256": "ec11d6717d06566a261f2ae1acc7ff2ecc19e441d6d888c389aa11505424159e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0001.obj",
+      "size_bytes": 772083,
+      "storage": "local_or_drive",
+      "sha256": "c6708000d82881423336f4e5a4dc096e115889f59986a1c964c9c67f83e43ac3"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0002.obj",
+      "size_bytes": 772036,
+      "storage": "local_or_drive",
+      "sha256": "46f1ab3e039988e54c06b6fbdb4b260c8d877cba58b0ab80a86c85d1b4fd6fc7"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0003.obj",
+      "size_bytes": 772147,
+      "storage": "local_or_drive",
+      "sha256": "9a3b00561456c5a55ecd18051d1b1cd6df7db5e73e865cd8a4ea01892b0d1fc0"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0004.obj",
+      "size_bytes": 772106,
+      "storage": "local_or_drive",
+      "sha256": "88cf5242f7583f92e399db8062f1bb35803ecd5fa08befb68c8292d285942d4b"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0005.obj",
+      "size_bytes": 772283,
+      "storage": "local_or_drive",
+      "sha256": "0bf9f56a702b899ce37770b055084f65f3331ff1889e098153ce8dfb7b09e355"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0006.obj",
+      "size_bytes": 772282,
+      "storage": "local_or_drive",
+      "sha256": "0ea6fc25366cdd5d7336dedcbe8487cb3ca57dc41867dd2f356afd0ad4d79032"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0007.obj",
+      "size_bytes": 772186,
+      "storage": "local_or_drive",
+      "sha256": "d4e0fbac6c5e811176b580c5fd8aec6dcc484ddd3a9b75333619d22fe640deb7"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0008.obj",
+      "size_bytes": 772197,
+      "storage": "local_or_drive",
+      "sha256": "f503ded38a8750b3c9375eef50ecd810e4a72b6083f1b3ed08abfb5337237fa7"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0009.obj",
+      "size_bytes": 772149,
+      "storage": "local_or_drive",
+      "sha256": "156a6a69e27850b9822548c7bb7e98e828a41ef5c97aab07590e4871114d037e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0010.obj",
+      "size_bytes": 772103,
+      "storage": "local_or_drive",
+      "sha256": "3d3b756a690da8c4be3e50831540f0921c2a2582b84842b3b81356d484a24cbc"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0011.obj",
+      "size_bytes": 771911,
+      "storage": "local_or_drive",
+      "sha256": "ab8b9d7ecf525065ea5de04c89cdb78ee15c307c011c9910f3078d698157eecc"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0012.obj",
+      "size_bytes": 771883,
+      "storage": "local_or_drive",
+      "sha256": "5d71501a4c6474f51419cc76c343df5f726299e8a6dac28180ae6e0eb5a3ffbf"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0013.obj",
+      "size_bytes": 771511,
+      "storage": "local_or_drive",
+      "sha256": "a6e05560d07b6f7f0ec560de59e9a1f7cc9a6587c6c9600715a405196c6bb926"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0014.obj",
+      "size_bytes": 771038,
+      "storage": "local_or_drive",
+      "sha256": "7993e553da96f122ff3102dbc4e7c73a81fcef3c4a0dbb7811a6862a3c2c3784"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0015.obj",
+      "size_bytes": 770957,
+      "storage": "local_or_drive",
+      "sha256": "22171f66ba655b6677a1dc7e04c617a55ccdf8b3860bd014a13181b4305dad59"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0016.obj",
+      "size_bytes": 770944,
+      "storage": "local_or_drive",
+      "sha256": "cc59c82388725a43a697329c19e79ad0a6ebf07eefec03b9ede33c46dbe4eed4"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0017.obj",
+      "size_bytes": 771049,
+      "storage": "local_or_drive",
+      "sha256": "383b5dfefe98a4dc38560f58af6cf4ad31bb084ec098eba3639462ae45f32911"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0018.obj",
+      "size_bytes": 771319,
+      "storage": "local_or_drive",
+      "sha256": "696594443c7ef9278ace1cb242712af77767113b4a5eab9dae226cb9e979a208"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0019.obj",
+      "size_bytes": 771470,
+      "storage": "local_or_drive",
+      "sha256": "8811499e171fade23427fe5386e2ab6e304c0b918866268f479cd492d2f34764"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0020.obj",
+      "size_bytes": 771864,
+      "storage": "local_or_drive",
+      "sha256": "ac676a2f758b7ab2a8dd2433c61637e1bc911a3c359537206945b41d8ca03702"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0021.obj",
+      "size_bytes": 771957,
+      "storage": "local_or_drive",
+      "sha256": "54b11aa7275b9d0e9ee1cbc6537ef7f66161bcd3c13034755d4b0ebe62968aaa"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0022.obj",
+      "size_bytes": 772104,
+      "storage": "local_or_drive",
+      "sha256": "7c43516c9da3c6670ab96c4d4e5c08cfe22d21d9ad10ccef112e0bdb87955a5e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0023.obj",
+      "size_bytes": 772134,
+      "storage": "local_or_drive",
+      "sha256": "284f9bc82de7901885c598e34261d4080810e362c541e20fb464d6534a19f91e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0024.obj",
+      "size_bytes": 772001,
+      "storage": "local_or_drive",
+      "sha256": "0f8e9d78891024cd80f2117f49e7bec5e66fabc06227f845822d1566bd089ef3"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0025.obj",
+      "size_bytes": 772199,
+      "storage": "local_or_drive",
+      "sha256": "adaef067d2664a6a7efa60579baf7f26f11a487df475e1fccaca47f123c14ba7"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0026.obj",
+      "size_bytes": 772353,
+      "storage": "local_or_drive",
+      "sha256": "7670710f96307b46da2a1aa74c2078f1f3d64bd7ed73fb031c38b191e233d9e4"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0027.obj",
+      "size_bytes": 772449,
+      "storage": "local_or_drive",
+      "sha256": "994716187b4434e05b4213ac7c79a67856be6d940213f37c31a2633a75e06634"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0028.obj",
+      "size_bytes": 772711,
+      "storage": "local_or_drive",
+      "sha256": "372b7f47361a592e455b7c958360377d5bd32e5ead81ffeaf74e070b5bcf9c83"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0029.obj",
+      "size_bytes": 773206,
+      "storage": "local_or_drive",
+      "sha256": "13c852282c224a782545e636c769d9b48513d8924ed4dd41956810af6a6814b4"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0030.obj",
+      "size_bytes": 773818,
+      "storage": "local_or_drive",
+      "sha256": "73eee35ced102bb66578c009256c5827cdb471b16648792d25af77707b821a0e"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0031.obj",
+      "size_bytes": 774072,
+      "storage": "local_or_drive",
+      "sha256": "6c4b4c513f671445368871167ffa84ad89ed9474bc0c809bc1407e6edfdf096a"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0032.obj",
+      "size_bytes": 773911,
+      "storage": "local_or_drive",
+      "sha256": "e442e8003fe7c11f4058cff4c1166c199264003d3d0fdf5b67635e41578913b5"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0033.obj",
+      "size_bytes": 773802,
+      "storage": "local_or_drive",
+      "sha256": "6d22881776ee158457935aaee72277d5cedc70c1ed2250f4c2cc3652a454516f"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0034.obj",
+      "size_bytes": 773373,
+      "storage": "local_or_drive",
+      "sha256": "47da3ccbfbe5fcffb2a3baa057c3cf3d78f4b5fd4ad68a65b7defcf9211c39c0"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0035.obj",
+      "size_bytes": 773089,
+      "storage": "local_or_drive",
+      "sha256": "56715a785d053f6c06fd382e2917ec6fa73236de33e4269ceb5e9909d8fde485"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0036.obj",
+      "size_bytes": 772917,
+      "storage": "local_or_drive",
+      "sha256": "b00d16e5944aa53dde05ea08fe53d38ec9392924c00ad12a585c39fcbdba195f"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0037.obj",
+      "size_bytes": 772775,
+      "storage": "local_or_drive",
+      "sha256": "c7ca6755bba64d8a63be30f71ac221263df5e351b5e67a61be7cadc56c0c1ae9"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0038.obj",
+      "size_bytes": 773037,
+      "storage": "local_or_drive",
+      "sha256": "4710daf03e27008694e87b82915dc1e00799891a0d03dab4e474e246e2220712"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0039.obj",
+      "size_bytes": 773288,
+      "storage": "local_or_drive",
+      "sha256": "9db8b971c7a410ff9f9e50ab3ab4b82e7aaa1a31ce682eaf77b9325de09be8a9"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0040.obj",
+      "size_bytes": 774194,
+      "storage": "local_or_drive",
+      "sha256": "f7d02560832a13d239af27f84a4e0f0ebc48c0372716af408f415502439d1cbd"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0041.obj",
+      "size_bytes": 774580,
+      "storage": "local_or_drive",
+      "sha256": "7e34e7446460ce3e72d1d660fc4d183c90d146636cec0701eeab3a40446b04df"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0042.obj",
+      "size_bytes": 774095,
+      "storage": "local_or_drive",
+      "sha256": "98eafe3ff7a8acad13cb05fddd52418ee6aa4b7e6c35d2ec17b07c26f4f1cfd4"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0043.obj",
+      "size_bytes": 773618,
+      "storage": "local_or_drive",
+      "sha256": "92d2c6e09b0d495093e2f29025a2d1de9f0e8514e773dc04de4fe6b67ab6d8b2"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0044.obj",
+      "size_bytes": 773681,
+      "storage": "local_or_drive",
+      "sha256": "b5f62219618fb0477817ed04d3aa67a33786d768e7f2623a6ec152b38a5eab8f"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0045.obj",
+      "size_bytes": 773966,
+      "storage": "local_or_drive",
+      "sha256": "c2de741624cb1e368e421c96fbed1e2abd65535da002f55f3171b1819503cc12"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0046.obj",
+      "size_bytes": 773732,
+      "storage": "local_or_drive",
+      "sha256": "5cbcbae4936457e08f380029f15773a6ce9973baba9fa0201f88466cdadc7220"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0047.obj",
+      "size_bytes": 773810,
+      "storage": "local_or_drive",
+      "sha256": "a78a87437fe2df904f52ed1751897e01410b04646c7e42b84093bc1d702c8e47"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0048.obj",
+      "size_bytes": 773936,
+      "storage": "local_or_drive",
+      "sha256": "0b496c259d015153870d4ece49070b20315b52daa319a37fe182d1ccc74255f0"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0049.obj",
+      "size_bytes": 774016,
+      "storage": "local_or_drive",
+      "sha256": "9ec13dd337d387fa961012a1ede382ce3b70dce7bb1451cae892390c48793c87"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0050.obj",
+      "size_bytes": 774094,
+      "storage": "local_or_drive",
+      "sha256": "0fddede6ad1da4ab057caac9620b2bf4af384ae1253bc38d3ea9fc8b8096e0c3"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30/side/mesh/0051.obj",
+      "size_bytes": 773983,
+      "storage": "local_or_drive",
+      "sha256": "2194e1fbe784327a46715ea53fd2f16559033b4274f94474b0c8eee6800af59d"
+    },
+    {
+      "path": "outputs/obj/results/demo_obj/nbg_obj/97e2fc5c-50e4-5199-8632-99fa7160b126#97e2fc5c-50e4-5199-8632-99fa7160b126_y30_final.mp4",
+      "size_bytes": 270454,
+      "storage": "local_or_drive",
+      "sha256": "49dad7a68b8f36f93f3dc6ef3b096298db55c1cd81ee190e329e6b0edd56935a"
+    },
+    {
+      "path": "outputs/preview_keyframes.jpg",
+      "size_bytes": 89583,
+      "storage": "github",
+      "sha256": "c068673bbbc9203a0fd6bbb8e16340fd3f131fcf4248e0c54f6697ce64f88aaf"
+    },
+    {
+      "path": "outputs/wild/config.yaml",
+      "size_bytes": 2283,
+      "storage": "github",
+      "sha256": "fb047fcc5726853ad394ccfe08dc99777aec67afd10fc2e8d464f027b307fff0"
+    },
+    {
+      "path": "outputs/wild/exit-code",
+      "size_bytes": 2,
+      "storage": "github",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/blender.log",
+      "size_bytes": 317737,
+      "storage": "github",
+      "sha256": "c73ced80d750635ac4dde2b0ce12d75b0b2c97b379973fe5cd34e4ee4092145f"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/camera_trajectory.npy",
+      "size_bytes": 1568,
+      "storage": "local_or_drive",
+      "sha256": "9679f042b1a60443f9f475061a183f0344f5931c7f07a580fdf2d14c5e5f9360"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00000.png",
+      "size_bytes": 33104,
+      "storage": "local_or_drive",
+      "sha256": "42a8bce2515d6850f099aeaaa18b6d31925322715c0f3772ee3fada55a44250a"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00001.png",
+      "size_bytes": 32928,
+      "storage": "local_or_drive",
+      "sha256": "21677c2b2c361d2a5ccb6fbd0ff220ebd87975fcb34cf5b16e9b1a9d1f409b75"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00002.png",
+      "size_bytes": 32889,
+      "storage": "local_or_drive",
+      "sha256": "a772717eabc75855027be212264b6c325828b198ef79c47dac39fb452faa8c82"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00003.png",
+      "size_bytes": 32891,
+      "storage": "local_or_drive",
+      "sha256": "389ce36f4bb183b36926e908b9abed05115b466df05f7f9c8e061008c0164b58"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00004.png",
+      "size_bytes": 32873,
+      "storage": "local_or_drive",
+      "sha256": "60a8a4afc2c06ce211b434c81aea22eafe59aa225ee4e9d71d045c416bc7af8f"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00005.png",
+      "size_bytes": 32987,
+      "storage": "local_or_drive",
+      "sha256": "1e605a0d9709ec96e074d17d7242f9cb6cf95727b31b063ca5132dfe7523ef86"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00006.png",
+      "size_bytes": 32935,
+      "storage": "local_or_drive",
+      "sha256": "757321475971eca5ea55df0469efe6e8bf10f0170f3c843f3aa5929f73157daf"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00007.png",
+      "size_bytes": 32503,
+      "storage": "local_or_drive",
+      "sha256": "9230365a6f05280a0cd9bfbad553f75bc2faf90a2a1f963fbf1b4a874b5bdfca"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00008.png",
+      "size_bytes": 32186,
+      "storage": "local_or_drive",
+      "sha256": "29575bcd18bebad0f8184c6a9b402356908ae0f7f01fa95a124abbbd86444119"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00009.png",
+      "size_bytes": 32348,
+      "storage": "local_or_drive",
+      "sha256": "cd78089d82d8eed363eb7a7dd7fe54b6592f796a3cf82b14eb631e3b96951521"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00010.png",
+      "size_bytes": 32416,
+      "storage": "local_or_drive",
+      "sha256": "ba809be530a34dbfef41bd3fa94d0dc97f7c89b5dfe1d962a8a4aaa551a5d262"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00011.png",
+      "size_bytes": 32459,
+      "storage": "local_or_drive",
+      "sha256": "58fbb791ba9fcbfca24de1f690f42c030c2bfb2077f62836cb3c864ada729daa"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00012.png",
+      "size_bytes": 32618,
+      "storage": "local_or_drive",
+      "sha256": "68c00f448a00690cc843e5fbb98bc31199de896052c2daa29f861096acc55d27"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00013.png",
+      "size_bytes": 32710,
+      "storage": "local_or_drive",
+      "sha256": "26db4824d5bb0b58eee4a03f9dae24a1b2d4e82dbe0b03fe78a34d060e3cba47"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00014.png",
+      "size_bytes": 32878,
+      "storage": "local_or_drive",
+      "sha256": "d38b2143709f34dd81ffe87eea337120edea4293abd3b954c035ec76e8d89e85"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00015.png",
+      "size_bytes": 32991,
+      "storage": "local_or_drive",
+      "sha256": "1acfc7e8e395f7b162b87bbe2fa197fdd097821c8c4e55b0feb48ac21bee485f"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00016.png",
+      "size_bytes": 33188,
+      "storage": "local_or_drive",
+      "sha256": "d5e903c9a56fade688391df00e7d6a4d86b26b03716236630abb2a5a2ea98437"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00017.png",
+      "size_bytes": 33107,
+      "storage": "local_or_drive",
+      "sha256": "7dd58f4161545828d849fd73e34a1c4e687f79a25e088d1c760c9ca859d2b4aa"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00018.png",
+      "size_bytes": 33171,
+      "storage": "local_or_drive",
+      "sha256": "b8a35ed6622e6cdfd39a232858957e1a8e5105a3ba72d8bda0845c95b4c44afc"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00019.png",
+      "size_bytes": 33200,
+      "storage": "local_or_drive",
+      "sha256": "1719d6ba9d4f869620512d4d679c17066b56636c7bb339a889c8e79c7a7cdc93"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00020.png",
+      "size_bytes": 32932,
+      "storage": "local_or_drive",
+      "sha256": "78e69018f5f37d6353d61770d0129dbf8f43664519c8a88002555e4c2b490294"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00021.png",
+      "size_bytes": 32244,
+      "storage": "local_or_drive",
+      "sha256": "bce79c927537cb246200b2de111e4ef263b1a943950c17df49663d692e81a9d1"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00022.png",
+      "size_bytes": 32049,
+      "storage": "local_or_drive",
+      "sha256": "dc6c4f98cde71e8d2f5ccc7fab866b90e7b018758191e84282d99b0ba0956765"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00023.png",
+      "size_bytes": 32537,
+      "storage": "local_or_drive",
+      "sha256": "b8462907941bd896d276f036d279627ed767b169aded209d8508a740acd91539"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00024.png",
+      "size_bytes": 36980,
+      "storage": "local_or_drive",
+      "sha256": "7f32587012bdd6a0e3b7be5c00f8bd1bdbcac8d1daf831f36bb65f6300b5c3d8"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00025.png",
+      "size_bytes": 40617,
+      "storage": "local_or_drive",
+      "sha256": "cf6f225490e281d75e59e5d25c86a66926186b18a178af41d20b58265cf82052"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00026.png",
+      "size_bytes": 41498,
+      "storage": "local_or_drive",
+      "sha256": "139a25845af9cc63cb481c004ff9b0286547f911f3d817bb22e025728ce3f0af"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00027.png",
+      "size_bytes": 42957,
+      "storage": "local_or_drive",
+      "sha256": "b588bdbe71aaa1d4e58f01ca46cf7c5cd6e121f05c73a98c8b1a0c9f4133f7d1"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00028.png",
+      "size_bytes": 43009,
+      "storage": "local_or_drive",
+      "sha256": "773edc80865659b98ad5b7f92f5cd910f6032b11e55cec885a5434ee67cffd12"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00029.png",
+      "size_bytes": 42252,
+      "storage": "local_or_drive",
+      "sha256": "cd323bfcb5dd2ab26ebe86df6c7eb021e37f82d9e067424a40c1cb584b9fafbf"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00030.png",
+      "size_bytes": 39877,
+      "storage": "local_or_drive",
+      "sha256": "045f7c1354c9b4e57d510e28c6e846e3e945104b49d8ce6e4d9450d03b2a5275"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00031.png",
+      "size_bytes": 37001,
+      "storage": "local_or_drive",
+      "sha256": "643e9bbecdc0f47a7bb63391861addba3fdc2810e7851fc3ca3dd66d57bbe120"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00032.png",
+      "size_bytes": 35141,
+      "storage": "local_or_drive",
+      "sha256": "d32618888f3c21e7a5144e5fd868c01260fdabcea7334e4f48004a7e5eb274e8"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00033.png",
+      "size_bytes": 33797,
+      "storage": "local_or_drive",
+      "sha256": "39a9b33b565f115d33702bd9f25dcdad9b9b64174a2cd951fd8e917f74d6d66c"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00034.png",
+      "size_bytes": 33055,
+      "storage": "local_or_drive",
+      "sha256": "ddac22d042da9020b96e9e6bd7502ae2ea74817324644ebbe0fb224d9795aecb"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00035.png",
+      "size_bytes": 32359,
+      "storage": "local_or_drive",
+      "sha256": "6b01f804d98b6437b8ec3e831ddfca146bb38ffb26a0a1bf8b56f03b2c0dc036"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00036.png",
+      "size_bytes": 31762,
+      "storage": "local_or_drive",
+      "sha256": "c3fece240cf7fd45844f96a538a96bba0e4f4cb0ee830ddc7f7e45cce9fad255"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00037.png",
+      "size_bytes": 31172,
+      "storage": "local_or_drive",
+      "sha256": "9776734e8a2c667114f1d85e16a6be6596483c8a8f0aad8e639151ef1cd0d3eb"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00038.png",
+      "size_bytes": 30545,
+      "storage": "local_or_drive",
+      "sha256": "d068636dccd3dd8b922c48d8ec77b17f4de83a7fb1ba95eb77224d6691460ccd"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00039.png",
+      "size_bytes": 30585,
+      "storage": "local_or_drive",
+      "sha256": "f68ef1ef09d91e60cd864c527d079fbed9669497e29c2523a2158b97e806b3b1"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00040.png",
+      "size_bytes": 30621,
+      "storage": "local_or_drive",
+      "sha256": "29590f7aaedf4309ad0b063146d973914f996e113050f766d1e324ea7fde36f1"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00041.png",
+      "size_bytes": 30932,
+      "storage": "local_or_drive",
+      "sha256": "b77acb062e85055530ab638d4be908893f74928e61fd3cc102b6fc1b0c2a25b5"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00042.png",
+      "size_bytes": 31578,
+      "storage": "local_or_drive",
+      "sha256": "8f06168016b7010e195f369c5b9a6dc0b7ba4ad758e93503476eaaf5be962663"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00043.png",
+      "size_bytes": 33562,
+      "storage": "local_or_drive",
+      "sha256": "b97703502f88e85b8f3d2f4fc545879ac5bf69c2873b77d26c9c03d555949768"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00044.png",
+      "size_bytes": 36509,
+      "storage": "local_or_drive",
+      "sha256": "90a4a672ee43b4b793d6f107404646c17f3eaed05c1b5d6e40429bfdfe956002"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00045.png",
+      "size_bytes": 39663,
+      "storage": "local_or_drive",
+      "sha256": "e0f8199f5d33ab0c62e54556491c1303831946ca8cb4d3b0ed30a773cedcb6e8"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00046.png",
+      "size_bytes": 42391,
+      "storage": "local_or_drive",
+      "sha256": "71e64d2bba71375b1e3cba92718f12f1b411b188ef818bc1b2b0e61ec1b4eb4d"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00047.png",
+      "size_bytes": 43352,
+      "storage": "local_or_drive",
+      "sha256": "42273d296d23c24f79bb1a15cc8198c829a93a15763f9ab62f8e2b004d2c4ed1"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00048.png",
+      "size_bytes": 42755,
+      "storage": "local_or_drive",
+      "sha256": "2714918c4c6d3999b27242bb41d2f4667c959996e3b369e7ad111246eb6298b7"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00049.png",
+      "size_bytes": 40329,
+      "storage": "local_or_drive",
+      "sha256": "94f521b8cc9ab8d4ed1b5323bb039d7360be89e51b0fcb82d9080a5c99ff48ab"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00050.png",
+      "size_bytes": 37659,
+      "storage": "local_or_drive",
+      "sha256": "407a4c07b94b26ec768e39afec94f8af54ced86365baf020a4f4162fc1612a87"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00051.png",
+      "size_bytes": 34805,
+      "storage": "local_or_drive",
+      "sha256": "4192dfe2a71794b31a796474afbb75182d267a19e0c67980d72908b37155318b"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00052.png",
+      "size_bytes": 33543,
+      "storage": "local_or_drive",
+      "sha256": "4c2659c820630c1d9658d1d1b8daeb08221c5a9b3e1be47052e9d388e7b0b3e0"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00053.png",
+      "size_bytes": 33647,
+      "storage": "local_or_drive",
+      "sha256": "4c59feee9c466c8749baedb894e2eb626935abe4bdf5ea33a83e8aaf0f7b764f"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00054.png",
+      "size_bytes": 35284,
+      "storage": "local_or_drive",
+      "sha256": "7a98a39b8e4765fa631c2df8d0ea2d33a20669243c5896669a0c3222f7126bfb"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00055.png",
+      "size_bytes": 37413,
+      "storage": "local_or_drive",
+      "sha256": "f5cff181377e3e5b4398872429fca1713d0ae6ee3d11ce764cb084d311cb286a"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00056.png",
+      "size_bytes": 37923,
+      "storage": "local_or_drive",
+      "sha256": "2320b8f9e5aee2156b82fafcf566a2c1b473813f1dd65c11634ba049525988f9"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00057.png",
+      "size_bytes": 37473,
+      "storage": "local_or_drive",
+      "sha256": "ed4e64bab074d7fd81a5e011ba03d3ca00c3ce17849d02a9cbbcef5534f911cd"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00058.png",
+      "size_bytes": 37617,
+      "storage": "local_or_drive",
+      "sha256": "4091bb34b94d4485d4c8367d38fb158b988ca967c4c64b50edbb6464266dcdaf"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/images/00059.png",
+      "size_bytes": 37805,
+      "storage": "local_or_drive",
+      "sha256": "056d1c7a17e9d8344c66df1dcf48b5f25a012be846d68a6f4ad84888b1cf6ea1"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0000.obj",
+      "size_bytes": 93525,
+      "storage": "local_or_drive",
+      "sha256": "b0e6230374d7736758f583ead2f9ad99403c1ec1ec511c2949125c16b4a58322"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0001.obj",
+      "size_bytes": 93542,
+      "storage": "local_or_drive",
+      "sha256": "ff3bddf95459225778f900fc00b3b167337fb4e5e01cc3fcd32f534c536b044b"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0002.obj",
+      "size_bytes": 93538,
+      "storage": "local_or_drive",
+      "sha256": "62c131af4632ce3a6ee8df401b3c50ed803bc203e06491e802372d90f8e1da3b"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0003.obj",
+      "size_bytes": 93549,
+      "storage": "local_or_drive",
+      "sha256": "aa9578165e75b68fb8955eabbe5cb9fcf8b56ee5a250d7a76784352986bb538b"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0004.obj",
+      "size_bytes": 93514,
+      "storage": "local_or_drive",
+      "sha256": "2f8dd1a809901090cb3b7abb9ba7e7a5d5598521cd772bc25140b738bb8e7d3b"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0005.obj",
+      "size_bytes": 93495,
+      "storage": "local_or_drive",
+      "sha256": "727902af403ab5aceadca4c2ee3e9702b6a2e50fafe3f4c95e62ada2429ad2fd"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0006.obj",
+      "size_bytes": 93485,
+      "storage": "local_or_drive",
+      "sha256": "737898ca3ad08c121fed8fff93a5432fdebdcde53cbfd5178439ae5fd09dd36f"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0007.obj",
+      "size_bytes": 93522,
+      "storage": "local_or_drive",
+      "sha256": "bc9f1ead24aa85cad3968a64c2de4c859dad578c0978b741012e07a521f31aed"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0008.obj",
+      "size_bytes": 93535,
+      "storage": "local_or_drive",
+      "sha256": "de4185c531b9e0aec85d3c8504b785a69816d0051e251649290ea88c3f8add1c"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0009.obj",
+      "size_bytes": 93508,
+      "storage": "local_or_drive",
+      "sha256": "e699ccbb929ee5a0c5ea449570d87a0916ac749752e8025de837b70d18435e98"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0010.obj",
+      "size_bytes": 93479,
+      "storage": "local_or_drive",
+      "sha256": "1b308acfa9dc7b8891aab8d8672e51ee75950bf09d9cb91d6f61910b69a20795"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0011.obj",
+      "size_bytes": 93543,
+      "storage": "local_or_drive",
+      "sha256": "623b532cea29c5f8fc9715f28eca64b31267d3bc31fb3f8e3ca605c1633a7232"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0012.obj",
+      "size_bytes": 93483,
+      "storage": "local_or_drive",
+      "sha256": "8b01ede077336b7620a668ec1471377d69ded25ab1397b668326a6b14aab5f77"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0013.obj",
+      "size_bytes": 93529,
+      "storage": "local_or_drive",
+      "sha256": "a67183135f98ff2fe5c478f73017bd2c35c2288b025344f072e637e2aa21fe5c"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0014.obj",
+      "size_bytes": 93449,
+      "storage": "local_or_drive",
+      "sha256": "d5ae26c52f354bd23a67c6c07a00f3ba3e40f27d2ab7d21c382612fcd34963fc"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0015.obj",
+      "size_bytes": 93503,
+      "storage": "local_or_drive",
+      "sha256": "57d67be7aab75decfc8273e28af7fd6113fcd457230c9017fd8549f6bf1f1c24"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0016.obj",
+      "size_bytes": 93522,
+      "storage": "local_or_drive",
+      "sha256": "cba7534a54ff71ea1096fc6e6c51482aa268c735316647bc83711ccb75eab541"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0017.obj",
+      "size_bytes": 93510,
+      "storage": "local_or_drive",
+      "sha256": "a0622741037b4bc1f23d19a9a764e8b3f34958bd68b7b7dfe77a0524777b0991"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0018.obj",
+      "size_bytes": 93459,
+      "storage": "local_or_drive",
+      "sha256": "05ffaf1695e5196fb545b4dd008369e688924456e59a2714dea1d344de50c81c"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0019.obj",
+      "size_bytes": 93496,
+      "storage": "local_or_drive",
+      "sha256": "ef1498ab1d75a0e0ee57c09d45f0948bea490aef397bbb67b74fafb7a029988e"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0020.obj",
+      "size_bytes": 93414,
+      "storage": "local_or_drive",
+      "sha256": "85ead354e732bf9ef2fff58094e24a02a831e316407d603dbcb165d6d161b311"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0021.obj",
+      "size_bytes": 93422,
+      "storage": "local_or_drive",
+      "sha256": "927dd7649b40ebcee99b1a16529cee525965337f516e4e9469c5c42e897eb7a1"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0022.obj",
+      "size_bytes": 93466,
+      "storage": "local_or_drive",
+      "sha256": "63c3dfcc4ce632c2fdbe4390a2e374b424351eaa5a8498ae1c50786073cf4d24"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0023.obj",
+      "size_bytes": 93462,
+      "storage": "local_or_drive",
+      "sha256": "b11d396595ddaf0cb5c8c8c7f202c31019fd8dbae5350f60e19f484cd4a04156"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0024.obj",
+      "size_bytes": 93527,
+      "storage": "local_or_drive",
+      "sha256": "008609419ab84338550a4734a93aaeec7c09680a7901acc142dbe363e3f22e59"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0025.obj",
+      "size_bytes": 93792,
+      "storage": "local_or_drive",
+      "sha256": "f517f129f28290baaaeb71e2415381fab5056165ed3257de742f304d5600c0fd"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0026.obj",
+      "size_bytes": 93875,
+      "storage": "local_or_drive",
+      "sha256": "85fae13133fc42c375668edd39cb216416e0f5713553f6c6357a2d979287afe5"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0027.obj",
+      "size_bytes": 93743,
+      "storage": "local_or_drive",
+      "sha256": "c144197fb785ebb4f32ab9905592b928c4492960ed03fbc1f9d51207b7d25cb6"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0028.obj",
+      "size_bytes": 93644,
+      "storage": "local_or_drive",
+      "sha256": "ccb214875248c7c07112062f999c816c1cc8d4e5f9085410e84157c436548a04"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0029.obj",
+      "size_bytes": 93652,
+      "storage": "local_or_drive",
+      "sha256": "c29e971a63633e1116d0be1d83182cb7f9d3ad5ba1c002dcfdea27d9b241cb64"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0030.obj",
+      "size_bytes": 93559,
+      "storage": "local_or_drive",
+      "sha256": "671bc44bbafde15decbd01187e95c9c0fb7582b500406ce0893d3258cf6f93c4"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0031.obj",
+      "size_bytes": 93597,
+      "storage": "local_or_drive",
+      "sha256": "89de6e49009fc879ab1a3dc30c9a55ded682422d80ce266c2ed290f1335b22f2"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0032.obj",
+      "size_bytes": 93596,
+      "storage": "local_or_drive",
+      "sha256": "6ca512425906db93120c31fce88008f2c9b7d79cc7c9a719e37b3af6d286f82b"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0033.obj",
+      "size_bytes": 93603,
+      "storage": "local_or_drive",
+      "sha256": "e8c2a2fb67b3d45fb84f62eaf38119ab61e85e33cc3b81810176777fd379227a"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0034.obj",
+      "size_bytes": 93634,
+      "storage": "local_or_drive",
+      "sha256": "3e1ea3bf5d36be1797146d21069017ceed012e200e2e0aae66398f3232976df0"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0035.obj",
+      "size_bytes": 93611,
+      "storage": "local_or_drive",
+      "sha256": "96c52ced05a2c758e8a0ae17ab18e16c64781657ee48529c3ec74fedbf877ad4"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0036.obj",
+      "size_bytes": 93631,
+      "storage": "local_or_drive",
+      "sha256": "1d58ce61be798be3c170c9a67ee0f3826cab594cb33eebed5ea00fb82058d98c"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0037.obj",
+      "size_bytes": 93601,
+      "storage": "local_or_drive",
+      "sha256": "fa9a461b1432459dfd1986870b73a80720bc6de045b9ab925bbe4d9ea52a17e9"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0038.obj",
+      "size_bytes": 93630,
+      "storage": "local_or_drive",
+      "sha256": "ab321099fe107f9f0bf941296c48d90ccf291dc35e6cdc44e8fe8f49e9f473e3"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0039.obj",
+      "size_bytes": 93631,
+      "storage": "local_or_drive",
+      "sha256": "89f270ece8fb74cfd4d06faee1f71383c3d7d4ff887c7878f533086ecda960a7"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0040.obj",
+      "size_bytes": 93682,
+      "storage": "local_or_drive",
+      "sha256": "68c0110907748ae4798172061fd2aafc18099f2cb4ee8cae6b26321d73885eb2"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0041.obj",
+      "size_bytes": 93711,
+      "storage": "local_or_drive",
+      "sha256": "d6dbbb1afda582afb8a1269358df86b69131cbb0e5093140230e98258595326d"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0042.obj",
+      "size_bytes": 93811,
+      "storage": "local_or_drive",
+      "sha256": "6f76d5da3dfd0a15884be900889a0a3cbe5708625000700c1124aa2d3680c883"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0043.obj",
+      "size_bytes": 93927,
+      "storage": "local_or_drive",
+      "sha256": "800013ddedfe204e85c20326bacc071240832686a70f71032e29800b7753d4a2"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0044.obj",
+      "size_bytes": 93900,
+      "storage": "local_or_drive",
+      "sha256": "32597aac7a05f3b469bf7538fb79105e23e76a14d0c9d767bd2c00e5ae481243"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0045.obj",
+      "size_bytes": 93806,
+      "storage": "local_or_drive",
+      "sha256": "65030ebfd11e30dc2738d23e8668272cb5e9d449959a7e6d29204828a9c8399e"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0046.obj",
+      "size_bytes": 93778,
+      "storage": "local_or_drive",
+      "sha256": "48f5695d243db909ca50cd3247acd6676dfc764f279eb41ee2c9c195f520b813"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0047.obj",
+      "size_bytes": 93713,
+      "storage": "local_or_drive",
+      "sha256": "92f59967a0bbe430fa6725bc980a17efa1d4352fbbb1a89bddbee852f1f3d0dc"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0048.obj",
+      "size_bytes": 93723,
+      "storage": "local_or_drive",
+      "sha256": "6aa983bb59842efb99a89c8741badd7a3dfa1dfb94d65238c44b2f5300ea8f48"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0049.obj",
+      "size_bytes": 93672,
+      "storage": "local_or_drive",
+      "sha256": "472ca68c271b8609106fa73e569a6a94bef10c3f14d3ef3479c3d92b8f11cbfd"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0050.obj",
+      "size_bytes": 93694,
+      "storage": "local_or_drive",
+      "sha256": "5d61398be7df26649232057f26962420e007b87e0a6a8cf1ead0a6a9bd35dfac"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0051.obj",
+      "size_bytes": 93630,
+      "storage": "local_or_drive",
+      "sha256": "959daeafe26bb87a52288e392d54c7bf8db7c6977da442c035673a81c4647966"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0052.obj",
+      "size_bytes": 93660,
+      "storage": "local_or_drive",
+      "sha256": "df0e754a452bddfd0d2282976199aca2665d489b12f42c74c2acb62ec07527bb"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0053.obj",
+      "size_bytes": 93645,
+      "storage": "local_or_drive",
+      "sha256": "3d9db725a3cbcb5b7a2a67609a780f41dd1f915ea7d9f18289b40d2ba91ba6d0"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0054.obj",
+      "size_bytes": 93583,
+      "storage": "local_or_drive",
+      "sha256": "7fd35dba98dcb016d8aea57f1d5109093e1be4f072837a59fddeea0bb9247f58"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0055.obj",
+      "size_bytes": 93568,
+      "storage": "local_or_drive",
+      "sha256": "13dd6fa45667df531575889348a53d87f4c90cacc13fc660299ac3f5efd52a99"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0056.obj",
+      "size_bytes": 93533,
+      "storage": "local_or_drive",
+      "sha256": "3cd7c457cd12aada69b6c5c56dca9818e44f18ced239723baa84e207809e76ea"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0057.obj",
+      "size_bytes": 93556,
+      "storage": "local_or_drive",
+      "sha256": "34a431cb07442200b1134666a5cb997a316bff1a1ae0a02155b3196e2f19c702"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0058.obj",
+      "size_bytes": 93510,
+      "storage": "local_or_drive",
+      "sha256": "757bd1019da8b02b715ff619f0809ee9074a267c9581058a46204985fe1f3fb9"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/mesh/0059.obj",
+      "size_bytes": 93528,
+      "storage": "local_or_drive",
+      "sha256": "c6e6ae4770becb7f9786bcc323eb104cc07ddd12d1bd1532ea1089359cd1c75a"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/camera/Pirrana_Pirrana_rot6d_pred.mp4",
+      "size_bytes": 114506,
+      "storage": "local_or_drive",
+      "sha256": "521804e1248eae1087e31542c1f5939baa95ba6734e6052cccce290c78d72bfb"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_camera.mp4",
+      "size_bytes": 234903,
+      "storage": "local_or_drive",
+      "sha256": "965095f0e91de255093871feef6a24ab06d54aa8d34961f5fa357af3da5f4c41"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_image.mp4",
+      "size_bytes": 567386,
+      "storage": "local_or_drive",
+      "sha256": "35cad005b94e9984f840a417b69d3c3898d5b059a68d151d3243c43729fddee7"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_compare_side.mp4",
+      "size_bytes": 224656,
+      "storage": "local_or_drive",
+      "sha256": "1d953938622437bf2cf4c30137c652851a603a377924282081ab7064da62bf6e"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_pose_pred.npy",
+      "size_bytes": 108128,
+      "storage": "local_or_drive",
+      "sha256": "fb2be0d27299a218de2721a6ee3fb3fe1c4178ea2239459359db2a7976d57d08"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_rot6d_pred.bvh",
+      "size_bytes": 44066,
+      "storage": "local_or_drive",
+      "sha256": "a3f14bb72a7daebc6c1751b1c77292c9c3fdb27bfbc1618f6156867f422f1f22"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/Pirrana_Pirrana_rot6d_pred.npy",
+      "size_bytes": 216128,
+      "storage": "local_or_drive",
+      "sha256": "b206f23fe708b555569a297dce7ee1ba755fe9c0a93e0dcd6bde30e2d4fd65ec"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/blender.log",
+      "size_bytes": 315041,
+      "storage": "github",
+      "sha256": "0879defdde4b6df50acb80161aade37e35b40dbafcff2b73e8e51206d920cb8d"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/camera_trajectory.npy",
+      "size_bytes": 1568,
+      "storage": "local_or_drive",
+      "sha256": "9679f042b1a60443f9f475061a183f0344f5931c7f07a580fdf2d14c5e5f9360"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00000.png",
+      "size_bytes": 43164,
+      "storage": "local_or_drive",
+      "sha256": "e07f620625bcf2e8afa902a329de3f51c537db299e22b41a5e19e976dd708447"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00001.png",
+      "size_bytes": 43192,
+      "storage": "local_or_drive",
+      "sha256": "52ee2e22887f11df81c6cc7cad99c41ae3f4edc2a729694cc1b69d77592c0294"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00002.png",
+      "size_bytes": 43147,
+      "storage": "local_or_drive",
+      "sha256": "dfb24937dd9a96d463418b420f79873fefbeb4f3457124f8b54853030ce47bc6"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00003.png",
+      "size_bytes": 43313,
+      "storage": "local_or_drive",
+      "sha256": "956f042ee86f636ea24a5eabb8b5f2763473fec42063dd0bafced7de95cada8b"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00004.png",
+      "size_bytes": 43215,
+      "storage": "local_or_drive",
+      "sha256": "9eaa3df4b0eb26954203f554569e859daf7b91285bdf2f1b06dfc72c8418a26d"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00005.png",
+      "size_bytes": 42947,
+      "storage": "local_or_drive",
+      "sha256": "281b164313a0394168911f25bdf5dc7af951db49e8e87af7653dda03af5b5428"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00006.png",
+      "size_bytes": 42495,
+      "storage": "local_or_drive",
+      "sha256": "cf6d90c864de43761bcfa65c978c0faf8717645e66094a08292be578294bf2a7"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00007.png",
+      "size_bytes": 41734,
+      "storage": "local_or_drive",
+      "sha256": "19e455ef157f2b3755b92cd59e79a520b117d6cad043d1c55a2929b109b38006"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00008.png",
+      "size_bytes": 41406,
+      "storage": "local_or_drive",
+      "sha256": "14de4700e31b1d9e372ebcf19d3f38a575f1a209c5de336b103c3f7b90a9eac6"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00009.png",
+      "size_bytes": 41619,
+      "storage": "local_or_drive",
+      "sha256": "1cbb708dcf089987881a363c73f6153abbb4f7d14dbe6a0663bae54b3cc70073"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00010.png",
+      "size_bytes": 41868,
+      "storage": "local_or_drive",
+      "sha256": "6f9a9bfb67f86cfd056325d9748fdc5a609ad06ba9c0eaeb52b235efb34fa37a"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00011.png",
+      "size_bytes": 41840,
+      "storage": "local_or_drive",
+      "sha256": "2f831363c0af515037646920f4a883719aa872501d4b262551b954f26a477e43"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00012.png",
+      "size_bytes": 41967,
+      "storage": "local_or_drive",
+      "sha256": "d729ebd0cee813fc824899d2cd4a3e6218fafc5e9ed750925341ef236bc68968"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00013.png",
+      "size_bytes": 42020,
+      "storage": "local_or_drive",
+      "sha256": "7455891662602d3febaf65bf6a528dbbbb1798d095c14658884bf0b153307621"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00014.png",
+      "size_bytes": 42028,
+      "storage": "local_or_drive",
+      "sha256": "1dce3096642a0277aa67a16edcc380d0319d7e15379345dd58a3bf8a8a134f63"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00015.png",
+      "size_bytes": 42181,
+      "storage": "local_or_drive",
+      "sha256": "3665fd3c7f9bd2251338b8ca0e493662f0207a8584bee9ebc290836f634e4ead"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00016.png",
+      "size_bytes": 42423,
+      "storage": "local_or_drive",
+      "sha256": "29c0a7e16bb36fa4993bab1946477ab36cb5180ceb402b9939dbd202812e475d"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00017.png",
+      "size_bytes": 42702,
+      "storage": "local_or_drive",
+      "sha256": "aadf0e8c0cdc2d301adf178b6deb730e93bc2f99c2e3e19e2e3298f10d450c65"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00018.png",
+      "size_bytes": 42779,
+      "storage": "local_or_drive",
+      "sha256": "def92d8f66f5046f135434cf5c4869df9aa3fc239623f2f4448e13a7980bba76"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00019.png",
+      "size_bytes": 42456,
+      "storage": "local_or_drive",
+      "sha256": "26eca25e35ff0828ccb521809d96ffecda631f5efca3c77a822e24c1ce6257af"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00020.png",
+      "size_bytes": 42252,
+      "storage": "local_or_drive",
+      "sha256": "9cf7b2b063169e35902530d1007eb647ffaf54d829202b049515d441feaa7b03"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00021.png",
+      "size_bytes": 41831,
+      "storage": "local_or_drive",
+      "sha256": "d0f6e1cbb21ac0fb67a7cbc11cdcff2282e6e6fa8539647b05de2a6f675aaecd"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00022.png",
+      "size_bytes": 41595,
+      "storage": "local_or_drive",
+      "sha256": "7bcd7aa8fdab00ec30a078be7e1fe6022071739bf4e2dad2bcc8af9f66bc4e5a"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00023.png",
+      "size_bytes": 41433,
+      "storage": "local_or_drive",
+      "sha256": "469f0a3e29266befb2d1098722f35424189aba94135488618ee44f0fd94d04c6"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00024.png",
+      "size_bytes": 38900,
+      "storage": "local_or_drive",
+      "sha256": "a47a34b906a0bc0d5549294c5cb085b380af39e4f8ab5691263a8fbebe47cdda"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00025.png",
+      "size_bytes": 32393,
+      "storage": "local_or_drive",
+      "sha256": "3b8925721400ec622a766e015ca507621f5daf59be3b89612032cc5e2a36d0fd"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00026.png",
+      "size_bytes": 28952,
+      "storage": "local_or_drive",
+      "sha256": "41ee3290c9544c8303e23996c2c896a7f68eae73f48d45663f60f217c9dfa20a"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00027.png",
+      "size_bytes": 27151,
+      "storage": "local_or_drive",
+      "sha256": "7dd22991af3d15e4ae7e7d4f2844196186e04da0af043f070eb46c53c193eb46"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00028.png",
+      "size_bytes": 26499,
+      "storage": "local_or_drive",
+      "sha256": "cf2bb671ca1ff3085bba1768812572978d5abae727e00372f1f789e57579fa61"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00029.png",
+      "size_bytes": 25679,
+      "storage": "local_or_drive",
+      "sha256": "496dd590227a612a02620ef70375f6c1739227f273a828f7760d018b4a56d6df"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00030.png",
+      "size_bytes": 24654,
+      "storage": "local_or_drive",
+      "sha256": "e22fff446ad920866a0be1ef7aaa41383ac3b31b0de23b93b07ea3b4e0bae7f0"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00031.png",
+      "size_bytes": 23931,
+      "storage": "local_or_drive",
+      "sha256": "fced6bc093521393ee828544a18f051c719d8c8c443b1d3deb8fe027c1d4629c"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00032.png",
+      "size_bytes": 23842,
+      "storage": "local_or_drive",
+      "sha256": "4672b5f1eb81465440902ed60c4c874f7be9352d5c58e286fece03dec5c5767e"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00033.png",
+      "size_bytes": 24139,
+      "storage": "local_or_drive",
+      "sha256": "7275b6bfbdcb57fd378b073593924cd42fbe855a552822c3c9c0f5b0d3b15ffd"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00034.png",
+      "size_bytes": 24861,
+      "storage": "local_or_drive",
+      "sha256": "07ab8eb806a45c0c4e13fb4260430f8ed409f5d30a6fab1550a9f520974000d0"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00035.png",
+      "size_bytes": 25694,
+      "storage": "local_or_drive",
+      "sha256": "7b99405ad7db7f2ecea3a31ad1b71589f96b55fd76835fea072f41a5ba7801cb"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00036.png",
+      "size_bytes": 26004,
+      "storage": "local_or_drive",
+      "sha256": "14337db827cb87c5aa1d1a2f2cf4e7c5f0e69c6091c6aa7f5e17e7879c46fb49"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00037.png",
+      "size_bytes": 26050,
+      "storage": "local_or_drive",
+      "sha256": "35b1d66a6c8ddcaf26e30ee038e16bfea8c4e1f07040550bee94679e64972772"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00038.png",
+      "size_bytes": 26170,
+      "storage": "local_or_drive",
+      "sha256": "e70f49feabef6b58ce5e21eefaf597124a0ea629b463050f9c6d7e48f0f9f9f8"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00039.png",
+      "size_bytes": 25935,
+      "storage": "local_or_drive",
+      "sha256": "05b13a37df886facfaee4a065fc423f0188d2e7319ea903928657285358d0114"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00040.png",
+      "size_bytes": 25465,
+      "storage": "local_or_drive",
+      "sha256": "15e62b242cf201c2041bd64edf834945c2e9602c9eefe40d770d6d1f75abf521"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00041.png",
+      "size_bytes": 24513,
+      "storage": "local_or_drive",
+      "sha256": "d3e7f5b65e0543fa8fd87c30e1d83aa6edf013382984cd1b035e092b817ffcac"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00042.png",
+      "size_bytes": 22942,
+      "storage": "local_or_drive",
+      "sha256": "3338204d9d4b606e1f63aed73ab5571bcac005e048717c61809ba9323e701d7e"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00043.png",
+      "size_bytes": 22981,
+      "storage": "local_or_drive",
+      "sha256": "1f13fd48a9ae9adb2e751e2bc9b39ee079bb2b48963d1d3a1b518de39c12595a"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00044.png",
+      "size_bytes": 23580,
+      "storage": "local_or_drive",
+      "sha256": "e452fb64af5807449b55690db9e75123141623ddf8c7ad97e817f52c248468e4"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00045.png",
+      "size_bytes": 24235,
+      "storage": "local_or_drive",
+      "sha256": "6f274816e8e9dbb39f82a778067fc77ac249b52f52dd1b6b919ecc4d37fee2f5"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00046.png",
+      "size_bytes": 23995,
+      "storage": "local_or_drive",
+      "sha256": "c048b5c0b4029d634327d6cc01c8f0110feff477c4611891e1c079ee699895e4"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00047.png",
+      "size_bytes": 25102,
+      "storage": "local_or_drive",
+      "sha256": "2216fcb3830a143940069655917ed67f16dcae9333a52bfdf86b72412e1e3875"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00048.png",
+      "size_bytes": 29020,
+      "storage": "local_or_drive",
+      "sha256": "519da63da577160a9470ab249febf9fe551dc66e698e88b25166aedd6db6aafb"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00049.png",
+      "size_bytes": 33079,
+      "storage": "local_or_drive",
+      "sha256": "e4633507c6ef3dbc3bd3d8e953b1050c2f94a657dd2cdc9b24115346a0b455ad"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00050.png",
+      "size_bytes": 34936,
+      "storage": "local_or_drive",
+      "sha256": "a7cce8028c234aec4ec9790a9356f68f5e77c16bb576c90de911e1b18745e7d8"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00051.png",
+      "size_bytes": 34943,
+      "storage": "local_or_drive",
+      "sha256": "491848e631e52184ab8c9f49b9fb7f56c69016fb45380841b3e8ada5f2861abe"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00052.png",
+      "size_bytes": 34665,
+      "storage": "local_or_drive",
+      "sha256": "851169f0dd4706a04d66b04a712cf54df2cdcff5190765ea242a68c47649eb27"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00053.png",
+      "size_bytes": 34886,
+      "storage": "local_or_drive",
+      "sha256": "05b66fdea26b2795e15e42a6579d15ba6c742c934f430feab39eda373cc93f32"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00054.png",
+      "size_bytes": 36019,
+      "storage": "local_or_drive",
+      "sha256": "39ce9da4d4ee861852d1a7ca13cc606cb47b0a1ff2176ba4259b893aeeda5981"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00055.png",
+      "size_bytes": 38957,
+      "storage": "local_or_drive",
+      "sha256": "d624dc18953335b53c347b318d6dddd9513decfcda0f4c1032b11929fda82487"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00056.png",
+      "size_bytes": 40447,
+      "storage": "local_or_drive",
+      "sha256": "848b9d7bdada41406f79e915bd6827c0003b1df1fc9e2293d0b50b1cc774a839"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00057.png",
+      "size_bytes": 40521,
+      "storage": "local_or_drive",
+      "sha256": "c28401b1bf512fbfd134571466f39097c9a7a16ad6fec7d24d7960e7bee37126"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00058.png",
+      "size_bytes": 40343,
+      "storage": "local_or_drive",
+      "sha256": "445c7429b4531743a7666c5007241a6336b9aaacc22f512b905d4cfbcfb32a72"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/images/00059.png",
+      "size_bytes": 40025,
+      "storage": "local_or_drive",
+      "sha256": "4e2bcd244fd0c77706281ff0e120f390f7af617b13d6ad63ffa21c76b2404313"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0000.obj",
+      "size_bytes": 93872,
+      "storage": "local_or_drive",
+      "sha256": "d5c35871f97e489875d86291e8fdfdf88cd815278f39deb1227c51ea659ef5bb"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0001.obj",
+      "size_bytes": 93884,
+      "storage": "local_or_drive",
+      "sha256": "3a17a85bba06cb70697cea5df9e9695335eaf591750a197e0c0e204941824c40"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0002.obj",
+      "size_bytes": 93869,
+      "storage": "local_or_drive",
+      "sha256": "c064ac7cd7f107d8f5d2d2e33ab6075ef4cf936f24ba278e1cbd966ef63ca2ba"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0003.obj",
+      "size_bytes": 93856,
+      "storage": "local_or_drive",
+      "sha256": "819aec1e1e364a782078c76a4ede57ab25f90035b188c0232dfb8a32d8849e6d"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0004.obj",
+      "size_bytes": 93817,
+      "storage": "local_or_drive",
+      "sha256": "ddf7173f28b690d66e6307011faca95bbaf5f9834f9e5f59a4ce5b648f8540ee"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0005.obj",
+      "size_bytes": 93815,
+      "storage": "local_or_drive",
+      "sha256": "2b1a452f00ebc8849016a9a4eef60b94716b3adfc780e13e6e574e55bd2a5b33"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0006.obj",
+      "size_bytes": 93761,
+      "storage": "local_or_drive",
+      "sha256": "58fdc1d96c739e776996b3c5a55d9b8b5a51e12c7295cc0d6157b1d753413bba"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0007.obj",
+      "size_bytes": 93781,
+      "storage": "local_or_drive",
+      "sha256": "d60f59320f05c98f8c547a09d068ceae59a2d5269bd27b6a074267dd751240be"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0008.obj",
+      "size_bytes": 93818,
+      "storage": "local_or_drive",
+      "sha256": "3dc9958687a6579e822264f1a4b74c0bb6679ae68371e7abcbece6c4b8c377b5"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0009.obj",
+      "size_bytes": 93789,
+      "storage": "local_or_drive",
+      "sha256": "9f923cfe325e4b1531c85f88662e55fc02b6a50abd701747d67852a75906ac69"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0010.obj",
+      "size_bytes": 93828,
+      "storage": "local_or_drive",
+      "sha256": "5196443d938444df01fc31e286d78c05ebaebf2e0fee058d360783fb9e8489b8"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0011.obj",
+      "size_bytes": 93811,
+      "storage": "local_or_drive",
+      "sha256": "664d12766a81f7e7e6c9fe95f466a257e572d3da43101210926217c15698224b"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0012.obj",
+      "size_bytes": 93811,
+      "storage": "local_or_drive",
+      "sha256": "83b41c3c8a22a21d0d88369773684883ec5cda78aac5ede2790fc5c698cc34bf"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0013.obj",
+      "size_bytes": 93833,
+      "storage": "local_or_drive",
+      "sha256": "71b9ed5bfe64eb936c3051c71991d55f8c7b701cbc4687a9515bd49ead63a337"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0014.obj",
+      "size_bytes": 93752,
+      "storage": "local_or_drive",
+      "sha256": "f513c56d728b28f5e700325917f63307fbb924e334ba777673c88bd9194fd923"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0015.obj",
+      "size_bytes": 93822,
+      "storage": "local_or_drive",
+      "sha256": "0ec88df39614a3d357a9cb5907430d6664dce0e76fd068d6018da84902cb89d8"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0016.obj",
+      "size_bytes": 93764,
+      "storage": "local_or_drive",
+      "sha256": "57e7d7f206deb9686b8cf43be8cb075f294dfc8ff78af59e37ece83802e7b22b"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0017.obj",
+      "size_bytes": 93749,
+      "storage": "local_or_drive",
+      "sha256": "ac06785fea017ac53f96c76dccbc8b4577a4a896b65d3fb567d78439aadb7518"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0018.obj",
+      "size_bytes": 93735,
+      "storage": "local_or_drive",
+      "sha256": "027b82d8a50184c58ebc68420240cd0a8676174d5f91f8d600704548bec4a524"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0019.obj",
+      "size_bytes": 93725,
+      "storage": "local_or_drive",
+      "sha256": "c55383b51c1f8647f765404cfa5ddf0be8811c13f5f0389400a002f770a736fa"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0020.obj",
+      "size_bytes": 93697,
+      "storage": "local_or_drive",
+      "sha256": "9aad4fb77fab956ad5434868e1de905aef4d4230692bcc2b32d7b5cc5ff09047"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0021.obj",
+      "size_bytes": 93721,
+      "storage": "local_or_drive",
+      "sha256": "e2bc0a088cf459d49fd578604620d7e64d770d3f7f4aff9a68efdf6d38022e60"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0022.obj",
+      "size_bytes": 93697,
+      "storage": "local_or_drive",
+      "sha256": "9cb1bc32e1400272b03e11c14ab6c065dd4e5dc00512c1d66f137216572824dd"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0023.obj",
+      "size_bytes": 93699,
+      "storage": "local_or_drive",
+      "sha256": "a01c463133b46fac8346ca7d22b44a85dac1a752b886e1f796a904bc81ed26ff"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0024.obj",
+      "size_bytes": 93580,
+      "storage": "local_or_drive",
+      "sha256": "649253b1199405137c987ddfe179e6d504b74364d841d9edc6fb10bd59cc2392"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0025.obj",
+      "size_bytes": 93606,
+      "storage": "local_or_drive",
+      "sha256": "0350159fe89045f9e6405db06a8b0a0314a05ee379e548c17ee685fe3315c7f1"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0026.obj",
+      "size_bytes": 93618,
+      "storage": "local_or_drive",
+      "sha256": "7a2c084e53efaa27ce41880b671200b42f392619fadebb242645b4de3e545f10"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0027.obj",
+      "size_bytes": 93593,
+      "storage": "local_or_drive",
+      "sha256": "3437fb03aeb913f62148220154261a07b17d087462b6bda9a980b310f3d3a8f3"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0028.obj",
+      "size_bytes": 93576,
+      "storage": "local_or_drive",
+      "sha256": "28ee73443a03aab93b632537d8e242920a1c9e81d063a86b3b58fb47e03e4557"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0029.obj",
+      "size_bytes": 93617,
+      "storage": "local_or_drive",
+      "sha256": "a21011419336fa0cf5ee5e050b39ba630efed49cc9fad67ef477fda096d9a900"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0030.obj",
+      "size_bytes": 93703,
+      "storage": "local_or_drive",
+      "sha256": "054fdec65b302243eac3bf9879091c0e7cda3e487f0a18f279cc46d2ccec28de"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0031.obj",
+      "size_bytes": 93770,
+      "storage": "local_or_drive",
+      "sha256": "57537ebec638a63c1191398b4c09dc01b1774ff0b062904da108f5062f878a2f"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0032.obj",
+      "size_bytes": 93732,
+      "storage": "local_or_drive",
+      "sha256": "c5e17cd6c0f32671b5bb3ab60783d24ca570cdc70ac1c365758a57866852d6e4"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0033.obj",
+      "size_bytes": 93700,
+      "storage": "local_or_drive",
+      "sha256": "a90d0a65413f6a71a0e618521b9757f5aec4c7693b0e26cbe19c213435c1e299"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0034.obj",
+      "size_bytes": 93637,
+      "storage": "local_or_drive",
+      "sha256": "f1871a2ed7bd06d112ffcb534d893e4c832ea90b00a07c80e113f86475f910e2"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0035.obj",
+      "size_bytes": 93622,
+      "storage": "local_or_drive",
+      "sha256": "a0780fd15fa026bd721f061e1a54603fd85348c2a460f148e487b44f7b117eeb"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0036.obj",
+      "size_bytes": 93617,
+      "storage": "local_or_drive",
+      "sha256": "697e9fee861c0a32b862c61db15db8d7b865fb4229c525ec5750ce2727d29eec"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0037.obj",
+      "size_bytes": 93600,
+      "storage": "local_or_drive",
+      "sha256": "980933fa3a24764db12a61ea47fc56ad83d91ccc4a4f729eb82e2245a63db06f"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0038.obj",
+      "size_bytes": 93646,
+      "storage": "local_or_drive",
+      "sha256": "6e2d2dd242e62e18a86995facb9830350c119971e711cda5a52f0d79277ca7a8"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0039.obj",
+      "size_bytes": 93635,
+      "storage": "local_or_drive",
+      "sha256": "5b6219dc2ab854e0920b9c0f51694b7479d5ed04cc1c7311d875bf456f75e9a6"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0040.obj",
+      "size_bytes": 93656,
+      "storage": "local_or_drive",
+      "sha256": "cd4902b1fa8bb02561912ab1aabe2f1bf998c718e35283f588d589dd2e7e431a"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0041.obj",
+      "size_bytes": 93806,
+      "storage": "local_or_drive",
+      "sha256": "51fe109b3640c446672761fe9807128369b657e60e0743c6fc45c94163084518"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0042.obj",
+      "size_bytes": 93926,
+      "storage": "local_or_drive",
+      "sha256": "198cad370bb044051554a1b6ed5f10a80b24b740e786e2506cdea0c5339af8aa"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0043.obj",
+      "size_bytes": 93927,
+      "storage": "local_or_drive",
+      "sha256": "83119f35fc02046fa4baf7b4475e9a80864fa63ed82182141715527c4fedd9f8"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0044.obj",
+      "size_bytes": 93899,
+      "storage": "local_or_drive",
+      "sha256": "dab6c445f96197b277410909bb08653b9171aec93bd771ec990e9644d7d2f244"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0045.obj",
+      "size_bytes": 93912,
+      "storage": "local_or_drive",
+      "sha256": "90b1065865a660b3374065abf7b0ecc7c5ae1e8ed87cd1e3e9e5d1fe0b255823"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0046.obj",
+      "size_bytes": 93929,
+      "storage": "local_or_drive",
+      "sha256": "aede06757d95b2dee7b3f654717a77e1a532281fef15ab6a7ba7e7190ee37ad7"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0047.obj",
+      "size_bytes": 93743,
+      "storage": "local_or_drive",
+      "sha256": "0283aa21ca3d20500b2cb5103b5288436d18ebe08456024b2d808294e1f19e88"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0048.obj",
+      "size_bytes": 93787,
+      "storage": "local_or_drive",
+      "sha256": "5d23a5b62d7bda9082066dacf06902f52bfe576d6b817e5782eb212ba2d89299"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0049.obj",
+      "size_bytes": 93721,
+      "storage": "local_or_drive",
+      "sha256": "00dff2b9420c61b0fca85e0fa6933a22ad786f93f397d203842499181d0656d1"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0050.obj",
+      "size_bytes": 93730,
+      "storage": "local_or_drive",
+      "sha256": "53abda6ade41e383ee0b54fb64df574d9917db03427540c05db091016c18b711"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0051.obj",
+      "size_bytes": 93828,
+      "storage": "local_or_drive",
+      "sha256": "286963e5ef9b820185f82250397ca30c6fb91674ec27d2e6445364031869b59b"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0052.obj",
+      "size_bytes": 93851,
+      "storage": "local_or_drive",
+      "sha256": "1c4d13c42d2f2455f8d121dc4b9325a419d1a45e99283691456cbdd5dea000c5"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0053.obj",
+      "size_bytes": 93787,
+      "storage": "local_or_drive",
+      "sha256": "953238541ffd16ff4656cf5b7e6b27cd4c67937e7654262fb0b746e340613117"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0054.obj",
+      "size_bytes": 93766,
+      "storage": "local_or_drive",
+      "sha256": "5f6403289dfab6118f6f0e6aa8c09bc50d8d9e5cdb414ee722dfac5bae13a4d2"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0055.obj",
+      "size_bytes": 93729,
+      "storage": "local_or_drive",
+      "sha256": "49192cd152f0ea9dc06fe81f1e1746d8e5819559d178a6c370d0c47bd76528ff"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0056.obj",
+      "size_bytes": 93720,
+      "storage": "local_or_drive",
+      "sha256": "26678f9d00bb4859f19ce99d663bb89066045b5092ece8a7d96256b8e905babe"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0057.obj",
+      "size_bytes": 93702,
+      "storage": "local_or_drive",
+      "sha256": "4f4c49fbb0603159dc4af54a7d25063fd9157356184ac34e2032ab342f3c30d9"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0058.obj",
+      "size_bytes": 93672,
+      "storage": "local_or_drive",
+      "sha256": "2bd36100935d9a84a29587ba0d5af3d90e0764ddb4fbb510a2263c4556e43b35"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/mesh/0059.obj",
+      "size_bytes": 93664,
+      "storage": "local_or_drive",
+      "sha256": "fa53b7f0a71e6d56cf478f57e054438e9e9bd56fd8a5febb8eac473f90c7bd0f"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1/side/Pirrana_Pirrana_rot6d_pred.mp4",
+      "size_bytes": 116230,
+      "storage": "local_or_drive",
+      "sha256": "09bab3d265b26ac20d43b03f1d1e2d684732325f22f89e0ae660aa95fb20a776"
+    },
+    {
+      "path": "outputs/wild/results/demo_wild/nbg_wild/Pirrana#Pirrana_Act1_final.mp4",
+      "size_bytes": 275018,
+      "storage": "local_or_drive",
+      "sha256": "7bb2eda05154941346c22a9e4f8328d75a5d0ca081c2e2484f1a00191c74641c"
+    },
+    {
+      "path": "outputs/zoo/config.yaml",
+      "size_bytes": 2261,
+      "storage": "github",
+      "sha256": "3a4d18c460c32542875cdf73dd08de309b89ef81550e1e89a0e66fc4c593f16d"
+    },
+    {
+      "path": "outputs/zoo/exit-code",
+      "size_bytes": 2,
+      "storage": "github",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "outputs/zoo/Jaguar-official-preview.png",
+      "size_bytes": 152242,
+      "storage": "github",
+      "sha256": "75d93a642e0a1ea1a74169161e87fa51ce7a8a593ace997cb9f49b0be748cfaa"
+    },
+    {
+      "path": "outputs/zoo/Jaguar-preview.png",
+      "size_bytes": 149671,
+      "storage": "github",
+      "sha256": "d7db6fb4a2f2e7a1e2a3290fca0c7b28298429cfbf4c00799b1c4ccfb074b8e4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/blender.log",
+      "size_bytes": 182283,
+      "storage": "github",
+      "sha256": "9cdd2364b36f4bfa02a853f6a2257604820e044911271feb08408c44d1e12b30"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/camera_trajectory.npy",
+      "size_bytes": 944,
+      "storage": "local_or_drive",
+      "sha256": "b0cacbd2e3bdf14f3e612c9aa06fdc3a85cf991402bf5790f3c7b7211473891b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00000.png",
+      "size_bytes": 19606,
+      "storage": "local_or_drive",
+      "sha256": "92add993026a8adf2a39e5e9f60b20e889eab5834b626a5eb1801dad3699f43b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00001.png",
+      "size_bytes": 19577,
+      "storage": "local_or_drive",
+      "sha256": "72449f13a3f90cdbb5fac2de5156f91deaac202d8227ed7ef478e1ea899c07d6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00002.png",
+      "size_bytes": 19525,
+      "storage": "local_or_drive",
+      "sha256": "a2b5a33920d72fbd32cb3de578bfc0f929bd3fe2e0ea0dec9aa77f35bb54fe21"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00003.png",
+      "size_bytes": 19325,
+      "storage": "local_or_drive",
+      "sha256": "481e9f00c165c94cd37e2b89aa81954cdd0c8d9aa54f1de34020182d65d9de30"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00004.png",
+      "size_bytes": 18977,
+      "storage": "local_or_drive",
+      "sha256": "e276afc135d9f19d46c390147bd4f01118a0c4078039f3968d6c98718a195166"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00005.png",
+      "size_bytes": 18736,
+      "storage": "local_or_drive",
+      "sha256": "1fa1b043490188569c305425b8a449dcd70f3b40127a09e1982536e5d4731db4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00006.png",
+      "size_bytes": 18818,
+      "storage": "local_or_drive",
+      "sha256": "11da2a94f1e5f6668b0102ad1a23192b04e844b1358719a7c17f0070c9be6849"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00007.png",
+      "size_bytes": 18711,
+      "storage": "local_or_drive",
+      "sha256": "e2f16d406ae967dcc2e0de582b12fc0dcecc9c01e4e478f94fd0c6752c686ca4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00008.png",
+      "size_bytes": 18326,
+      "storage": "local_or_drive",
+      "sha256": "7ebd9b2793ca7bac5564139a21e1cff274fce13fd289b6b7da3a80527f3674a7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00009.png",
+      "size_bytes": 17682,
+      "storage": "local_or_drive",
+      "sha256": "ccfd07270b2f709a2991225bab4f649078947692ce7e20236088cf403d6eaaf1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00010.png",
+      "size_bytes": 17310,
+      "storage": "local_or_drive",
+      "sha256": "8f3116930041d96a4a7ff994d93688eb46ef83312ba69fb26be57eb04c20777b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00011.png",
+      "size_bytes": 16840,
+      "storage": "local_or_drive",
+      "sha256": "92eef86f98cb0d6878ddb66942aea6315bd9a484c3361b07ef2eed27842734fa"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00012.png",
+      "size_bytes": 16073,
+      "storage": "local_or_drive",
+      "sha256": "557e3921998b6875810d887d821952ca69075c04956ef6a53b9adddff8ef373d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00013.png",
+      "size_bytes": 15414,
+      "storage": "local_or_drive",
+      "sha256": "ca74bb3ee0069502214d5f2afa541228c1ff132406af748dee4517e254f01c4f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00014.png",
+      "size_bytes": 15106,
+      "storage": "local_or_drive",
+      "sha256": "e9f534bc2254ed2444804518c541f64b54d71d3fa4d71a3e0d8e9a34638e12d1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00015.png",
+      "size_bytes": 15176,
+      "storage": "local_or_drive",
+      "sha256": "e68ffe5634b3a9ec141e3f354f56905f11ada622b1430eca3dd864f4c531d387"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00016.png",
+      "size_bytes": 15175,
+      "storage": "local_or_drive",
+      "sha256": "5d940e75e8afe280641058ab10135f931f7b353dfa951d4e6d20d2722fbd8e3d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00017.png",
+      "size_bytes": 15242,
+      "storage": "local_or_drive",
+      "sha256": "057732fa5fc2dc3ffb4c3861b0e81a1283870b16d479f9e0d656a86b933ce61b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00018.png",
+      "size_bytes": 15416,
+      "storage": "local_or_drive",
+      "sha256": "fdb750420fc29957c148b3b84380aeeef9b2b9228296711f79de7a66d15b79c7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00019.png",
+      "size_bytes": 15790,
+      "storage": "local_or_drive",
+      "sha256": "16112e8ddf4e53510931ad1bee8ac96a5c78a9912d51fbde68acad36ff04134c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00020.png",
+      "size_bytes": 16383,
+      "storage": "local_or_drive",
+      "sha256": "c5ef7862e0af915d87dc7a33393253b488ceaa3ed18cb77d60020b445a1fd6da"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00021.png",
+      "size_bytes": 16860,
+      "storage": "local_or_drive",
+      "sha256": "bab420d5f27713f9f3a5687acd0e510f97e17306ca35d1f4619c0f17baa7c168"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00022.png",
+      "size_bytes": 17625,
+      "storage": "local_or_drive",
+      "sha256": "8c0f22addc5e3e224090b6956eb17130c02db407060e71ee7bce6c45514bf048"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00023.png",
+      "size_bytes": 18383,
+      "storage": "local_or_drive",
+      "sha256": "999d02399023a9bbbbfb90cf12136ac33b6231c14cb74c982c5be493ac69d1b6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00024.png",
+      "size_bytes": 19173,
+      "storage": "local_or_drive",
+      "sha256": "2f200da8261efbc5fc20b33e4eaf50d7d1bc6883cc75fae837ff0ac558f688c1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00025.png",
+      "size_bytes": 19520,
+      "storage": "local_or_drive",
+      "sha256": "9440544f6d5c4a682cc993c2a79ee921b3e415a820530529f7904d4f93859cdd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00026.png",
+      "size_bytes": 19270,
+      "storage": "local_or_drive",
+      "sha256": "88a6f2fabf897c83ad8aaa4abaf07bedf54d48f4ade51f02cbf24f5f57697804"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00027.png",
+      "size_bytes": 18836,
+      "storage": "local_or_drive",
+      "sha256": "f13ece26f1081b610a3c5192a3298495b9775fcf3dcd6b446baae7e2872dc8cd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00028.png",
+      "size_bytes": 18582,
+      "storage": "local_or_drive",
+      "sha256": "20d8155fc7320f6c4d44e557538bad3729c7b8059a4c48daa960a0dd40902869"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00029.png",
+      "size_bytes": 18321,
+      "storage": "local_or_drive",
+      "sha256": "76e855d3dd260771a4a8b915c12f799d7a7888a6a796c0c58bcc1083d5aa8af3"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00030.png",
+      "size_bytes": 18958,
+      "storage": "local_or_drive",
+      "sha256": "62314a963d566cd2b112897586e132d2c3351a25c975087fcdd936ceec927941"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00031.png",
+      "size_bytes": 18843,
+      "storage": "local_or_drive",
+      "sha256": "437cdbfb90c23d6820bc70af075cdb14729457a31174681145c02c22f4ff226a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00032.png",
+      "size_bytes": 18921,
+      "storage": "local_or_drive",
+      "sha256": "b225bf13fe45a01a111b63e1a1e9cd7e535eebdd40d65ef20000eeaada220e55"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/images/00033.png",
+      "size_bytes": 18965,
+      "storage": "local_or_drive",
+      "sha256": "3acc41206cd7c1ea20d66a2c5b9416968409453d4116a99a254aa54393a1a292"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/Jaguar_Jaguar_rot6d_pred.mp4",
+      "size_bytes": 39589,
+      "storage": "local_or_drive",
+      "sha256": "3f4e39a3af06d53c74a95626d6e05b22df44983eef9ad0cbb8150efaf3d37623"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0000.obj",
+      "size_bytes": 387971,
+      "storage": "local_or_drive",
+      "sha256": "ccee885e0eed651c3839791648131d1dd1bec12b007f58cc816d7066eb4ca58b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0001.obj",
+      "size_bytes": 388102,
+      "storage": "local_or_drive",
+      "sha256": "806582d8fe8ed7267a673b243820489fae425b86ceaf431173902f4e540a4c02"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0002.obj",
+      "size_bytes": 388266,
+      "storage": "local_or_drive",
+      "sha256": "87293d4ae6a5f1daa8382c569f81b777a756147a322d2d93935a48a3c6ebf4fc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0003.obj",
+      "size_bytes": 388409,
+      "storage": "local_or_drive",
+      "sha256": "72f1b08045e090f7f216837a15859ac4f710797933f6bf70faf52434ff188db4"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0004.obj",
+      "size_bytes": 388357,
+      "storage": "local_or_drive",
+      "sha256": "474ba9d7249ee6b5fd6921b614031a3657e6d8274015073f163f7ab488dbfb2c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0005.obj",
+      "size_bytes": 388562,
+      "storage": "local_or_drive",
+      "sha256": "2fa0da446ae74e5c0e3f9731a006cfa8f534b1f6edfb993a195bfbc7788d2a3b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0006.obj",
+      "size_bytes": 388635,
+      "storage": "local_or_drive",
+      "sha256": "5c471c957662f60c1db4c409ad30c84a389fad70ebb77d593a5136fe26ab8cd7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0007.obj",
+      "size_bytes": 388711,
+      "storage": "local_or_drive",
+      "sha256": "2193746d1867685dfc198f1704fc4ae496bd3dd916a22af7682aeb4c6fb34736"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0008.obj",
+      "size_bytes": 389038,
+      "storage": "local_or_drive",
+      "sha256": "4b0775cfbbf7740a553ae2a3fc757d30e1c30b6fc9d0a4ae3de22329d9ccea91"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0009.obj",
+      "size_bytes": 389404,
+      "storage": "local_or_drive",
+      "sha256": "e21a3b8fda6804b6ec54bebce0809aff6e15ea9a3d78239718897fb0178b1ae6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0010.obj",
+      "size_bytes": 389335,
+      "storage": "local_or_drive",
+      "sha256": "ec6c7b3d773027dd9e229e19fc7a9d620f4fa2d393d67244220e75cdc5edb102"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0011.obj",
+      "size_bytes": 389273,
+      "storage": "local_or_drive",
+      "sha256": "f375bf90d4dcb700d5b9ab6b36b9772190d9d558b5f9c63462ad4ddc9f887a10"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0012.obj",
+      "size_bytes": 389202,
+      "storage": "local_or_drive",
+      "sha256": "1b14fde8ca70dbf53e44ec537908323e3918f0b83ee85caa81a484a69ae2ea88"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0013.obj",
+      "size_bytes": 389112,
+      "storage": "local_or_drive",
+      "sha256": "586c4dfc5bbcd9835fcfe6580dbedec5cfd4229ddd3bff0aae31c313b5e40d94"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0014.obj",
+      "size_bytes": 389042,
+      "storage": "local_or_drive",
+      "sha256": "1296efce6d22588980a676a6f0a1180b99a973467f10f336040e0eefa82cf902"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0015.obj",
+      "size_bytes": 388859,
+      "storage": "local_or_drive",
+      "sha256": "1282fc21a0b877ec3b8f44c7ea06bb92102db528d3ee994c9d4c03963f0673fb"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0016.obj",
+      "size_bytes": 388819,
+      "storage": "local_or_drive",
+      "sha256": "e98576e7295e0b9747b89227e8730420d08699d0d075e15a569dc126e2cbca67"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0017.obj",
+      "size_bytes": 388876,
+      "storage": "local_or_drive",
+      "sha256": "7bded05c14c52754163dd65855dd50fc73b7e698e2060f825f8a769c47464eab"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0018.obj",
+      "size_bytes": 388935,
+      "storage": "local_or_drive",
+      "sha256": "216bcf31d6e22cc5a8a94909668d9310ae449c46da74eff7c1ecdb75a0d0daaa"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0019.obj",
+      "size_bytes": 388991,
+      "storage": "local_or_drive",
+      "sha256": "5f581bf20a17a52ea08c7fcbaa78c820e03af6c0a8c1515d96ef006be350346f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0020.obj",
+      "size_bytes": 388802,
+      "storage": "local_or_drive",
+      "sha256": "deb7693e7e3abb145215b517ad2c0fffde28661573557846f21e10703b795fb2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0021.obj",
+      "size_bytes": 388687,
+      "storage": "local_or_drive",
+      "sha256": "9783817e329bd611ed9ad95328a43ed87b69d8e30bc12597bfac9d6a2195082a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0022.obj",
+      "size_bytes": 388525,
+      "storage": "local_or_drive",
+      "sha256": "66a44080a34b4e764c4fb99d26deed6e49af7344866bff130fffdf3e420c7d62"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0023.obj",
+      "size_bytes": 388291,
+      "storage": "local_or_drive",
+      "sha256": "1d67cc6451ec86c297a64c5f48be55945b0f6067b6fa682e62dbc479cf810fbd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0024.obj",
+      "size_bytes": 388198,
+      "storage": "local_or_drive",
+      "sha256": "3acec422608f83721bbc346646fa7a83dadb4373608a4fe0fa0c975d51c77da8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0025.obj",
+      "size_bytes": 388072,
+      "storage": "local_or_drive",
+      "sha256": "155904636c1a80f55803ba072eb456c8ab3945f88031c2deba009fc5a5fcb9ce"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0026.obj",
+      "size_bytes": 388153,
+      "storage": "local_or_drive",
+      "sha256": "299af4045f36555fccb2ba73fba7d0ac8275b874b7f384431eda8231951551bf"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0027.obj",
+      "size_bytes": 388216,
+      "storage": "local_or_drive",
+      "sha256": "9f3f4ae6e2fec3e6489915a8f96dfc2ebd4d92564542cd026fd438db6206aee0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0028.obj",
+      "size_bytes": 388561,
+      "storage": "local_or_drive",
+      "sha256": "0977ab57f1831d178e4fdce7d8c7415422f2d91d7ccd0101ad6a6422c1d890e7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0029.obj",
+      "size_bytes": 388796,
+      "storage": "local_or_drive",
+      "sha256": "dd97d0d55315b2dc8e6f173f7e5b52f86b810c14e57806c5f00681cc2b7c4862"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0030.obj",
+      "size_bytes": 388948,
+      "storage": "local_or_drive",
+      "sha256": "bb933e526a5e3ad8c01ec035dc30b9587b67e01ed5d79615ec482296108e05f8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0031.obj",
+      "size_bytes": 388962,
+      "storage": "local_or_drive",
+      "sha256": "54e808ee070e0fc5ca90b2bac687d535f9b0460e912974b0bfecd36c21347a33"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0032.obj",
+      "size_bytes": 388986,
+      "storage": "local_or_drive",
+      "sha256": "4dc18fc19e305640036611208efadc6716080c79c2098942dd891eb81b3afc8a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/camera/mesh/0033.obj",
+      "size_bytes": 389078,
+      "storage": "local_or_drive",
+      "sha256": "a5c8c49b51b8e62e5658367a36d0715ac034a85d28daa6cfc72c32cf5e259132"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_camera.mp4",
+      "size_bytes": 219011,
+      "storage": "local_or_drive",
+      "sha256": "37bea28c32270556c5397543cabaff633c4418e174c371c17d4e2b4d1ab76b7c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_image.mp4",
+      "size_bytes": 180942,
+      "storage": "local_or_drive",
+      "sha256": "efefaf33a749c996d529b1bc5a351a5a35121f23dec3954362178ad60b8cf14b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_compare_side.mp4",
+      "size_bytes": 140393,
+      "storage": "local_or_drive",
+      "sha256": "5402811109def6c0a6b880bffb772fff80a84986e8d256d59154bbe073c512c7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_pose_pred.npy",
+      "size_bytes": 61328,
+      "storage": "local_or_drive",
+      "sha256": "8c3eb03f66e946f36123ce7d2b3441e37112851cab2b45964aa8d28132dee7b2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.bvh",
+      "size_bytes": 46005,
+      "storage": "local_or_drive",
+      "sha256": "7450f22e7e98a8b8a8a2726b34b96868a6346438d8b6a989bfbbad552f0f3638"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_Jaguar_rot6d_pred.npy",
+      "size_bytes": 122528,
+      "storage": "local_or_drive",
+      "sha256": "fabca30aa091d3f3a904877eae221c6d3b1adf13a2a82b3f90baed4481baa19c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_pose_gt.npy",
+      "size_bytes": 61328,
+      "storage": "local_or_drive",
+      "sha256": "e4aba501fa18836f2b22cee7eb66f49189af8c4242571e9c05ba8fa6edb32505"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.bvh",
+      "size_bytes": 45975,
+      "storage": "local_or_drive",
+      "sha256": "69ace1e15f592d6d8c6fa3d85222d0b905d402e7ce7d81934fec88705551f914"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/Jaguar_rot6d_gt.npy",
+      "size_bytes": 122528,
+      "storage": "local_or_drive",
+      "sha256": "61657886093a5eac0223b0bee2aabc51eff171e9ebd8ee2364071ed32703b76a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/blender.log",
+      "size_bytes": 182341,
+      "storage": "github",
+      "sha256": "3c272e25dc4b690b353762c0fb6d521c12f93b76ee16e2afdb5255763060a312"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/camera_trajectory.npy",
+      "size_bytes": 944,
+      "storage": "local_or_drive",
+      "sha256": "a7febc78e2fc22484036cf8b79415cd09cafd578d416cf97ed682446bd099511"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00000.png",
+      "size_bytes": 10779,
+      "storage": "local_or_drive",
+      "sha256": "af0b06c0f887b57741e8e51359818f58a11f4e25969d5802e0dde34e74371784"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00001.png",
+      "size_bytes": 10744,
+      "storage": "local_or_drive",
+      "sha256": "8811bfc060a369c656fb5bc049c87c1628b8e2928ca1580485c5fb6c422dcc1b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00002.png",
+      "size_bytes": 10754,
+      "storage": "local_or_drive",
+      "sha256": "60279e320e2b8abbc314dad2b91e1c296a0d55b1043ff7e86332c443b1ab8c77"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00003.png",
+      "size_bytes": 10868,
+      "storage": "local_or_drive",
+      "sha256": "c3fc4a7b11e2d0bf00cf8c7783b89fa7079e2cc55aafb0ee35aead0177db928a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00004.png",
+      "size_bytes": 10873,
+      "storage": "local_or_drive",
+      "sha256": "1052287b96449fa1a42d1cd6b721ab96acd90d0b7dbfd4e2edf534c2044776ed"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00005.png",
+      "size_bytes": 10987,
+      "storage": "local_or_drive",
+      "sha256": "eb532bfba65122dca505eac9c17382786ea360fec2af37716a042814fb5e466d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00006.png",
+      "size_bytes": 11190,
+      "storage": "local_or_drive",
+      "sha256": "043bacdbbc037526c0b02970e0ccfd8e4e220ae461fbc14b494a070224703f2e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00007.png",
+      "size_bytes": 11256,
+      "storage": "local_or_drive",
+      "sha256": "86c8f20fcf8ac4fb4be4d115901ea32861e4f83c93d7ff5f6bb6658d94113064"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00008.png",
+      "size_bytes": 11222,
+      "storage": "local_or_drive",
+      "sha256": "597f526503cb81cfbfe7205f54c92781922b777a3341fa137b79b84b113ef1ed"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00009.png",
+      "size_bytes": 10993,
+      "storage": "local_or_drive",
+      "sha256": "df38bee31997b5b4a6e3bebfd21d1566ce73470759eb02d1aacedc0f7082250b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00010.png",
+      "size_bytes": 10617,
+      "storage": "local_or_drive",
+      "sha256": "e8cf37b2747c7fe947e5ce0908929c4135a6b0ecd6ef3c90451c9104d01bb35f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00011.png",
+      "size_bytes": 10281,
+      "storage": "local_or_drive",
+      "sha256": "e0f947f48996b09f6321c5b245bde47c21bdd05405b5d50078be77c4cb3c5b2d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00012.png",
+      "size_bytes": 9820,
+      "storage": "local_or_drive",
+      "sha256": "59f98463adea55a8197825bd811d48bc633b11fac7f43496d24f26a5b1806289"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00013.png",
+      "size_bytes": 9462,
+      "storage": "local_or_drive",
+      "sha256": "6977920cfc95f9537d28ea138c38fb64a0c128e914269aacdb81ca128594a0f3"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00014.png",
+      "size_bytes": 9183,
+      "storage": "local_or_drive",
+      "sha256": "2b781384aa072fcc86670411f8d7ccaf3282d340bbcc7ec44f9b817641e2d0ff"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00015.png",
+      "size_bytes": 8819,
+      "storage": "local_or_drive",
+      "sha256": "d0608210a82ce226508f83872725b211495ac701c891e6c5a6c0749a0da34847"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00016.png",
+      "size_bytes": 8731,
+      "storage": "local_or_drive",
+      "sha256": "a9f57ed8f0f1496a10961fba7626a765333b852c1ea23da02b5583237050f9d8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00017.png",
+      "size_bytes": 8677,
+      "storage": "local_or_drive",
+      "sha256": "d2ef9b02651e2da51f90cdddee9a747145b9ae80effc70142a11b19925029eb6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00018.png",
+      "size_bytes": 8780,
+      "storage": "local_or_drive",
+      "sha256": "ffa51d48c6025a6ec270d51977bb21852d1fd2f1f9dc282600948e1ad4467114"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00019.png",
+      "size_bytes": 8996,
+      "storage": "local_or_drive",
+      "sha256": "1f5784a5cac5d93d918e029120792834e559c28397aaa460fa86f9e8b9d537e7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00020.png",
+      "size_bytes": 9150,
+      "storage": "local_or_drive",
+      "sha256": "d44e1f49348db0e6bab6cfb8c2a98a67bda48898a798de81c4f0a602e48432ac"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00021.png",
+      "size_bytes": 9393,
+      "storage": "local_or_drive",
+      "sha256": "19ac2c8484a9a0c722f51a2d9a4da3d770927ee2c66fd0498fa8781c6e9e7ecb"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00022.png",
+      "size_bytes": 9664,
+      "storage": "local_or_drive",
+      "sha256": "96d2afed68c9ea23af624a351dfb4dc69656c882afa253be2dd81b5dda29523f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00023.png",
+      "size_bytes": 10251,
+      "storage": "local_or_drive",
+      "sha256": "c5161bf481efecdeeadb330bfb003f5af162756f7034b1e3bebf6d37d3c0bc53"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00024.png",
+      "size_bytes": 10675,
+      "storage": "local_or_drive",
+      "sha256": "f3df4a566d5a5d654da82a6a1e331d35412c7c41e5a1dc4dc1ed22caf4ba0276"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00025.png",
+      "size_bytes": 11116,
+      "storage": "local_or_drive",
+      "sha256": "72e10f6ffaada1894e8ffed2c42eaafc2b51807d54a6001ffc8c3849d0c0e939"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00026.png",
+      "size_bytes": 11208,
+      "storage": "local_or_drive",
+      "sha256": "a5ee84c006da9983c597a9ab73a677e3d6704f4c7b591e2d68c8dcec499a7bd1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00027.png",
+      "size_bytes": 11027,
+      "storage": "local_or_drive",
+      "sha256": "b325cb0e2c35497bbc44c0eee9577ce98ed6d4dfadc8efcd2a83538d9c98f0a9"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00028.png",
+      "size_bytes": 10727,
+      "storage": "local_or_drive",
+      "sha256": "d99c40d4813259dc390e251bba0207dbec9d909fa33596725fa943378c10d2af"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00029.png",
+      "size_bytes": 10681,
+      "storage": "local_or_drive",
+      "sha256": "9c13672ab45f9eb0e15f5b954903a9cead53696a3b9101f408ba8b46b1141fd6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00030.png",
+      "size_bytes": 10652,
+      "storage": "local_or_drive",
+      "sha256": "b76bdc438dc308a648298ae9995f4b5583582dc445cff34d73e9b5d7197587b7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00031.png",
+      "size_bytes": 10524,
+      "storage": "local_or_drive",
+      "sha256": "5e78c421afdd3fd0eed25cb0e9ca48dfefd18996b29704471bc1967434084f64"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00032.png",
+      "size_bytes": 10301,
+      "storage": "local_or_drive",
+      "sha256": "089c68bbbdf8b6cb52e5895271dd1cbe6865bb5284c89593d1385f132570855f"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/images/00033.png",
+      "size_bytes": 10159,
+      "storage": "local_or_drive",
+      "sha256": "a73a0ceaa427258c6c369fa8b070a097e93dddc8ec593463e8a6ea492fea104b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/Jaguar_Jaguar_rot6d_pred.mp4",
+      "size_bytes": 24676,
+      "storage": "local_or_drive",
+      "sha256": "d3febc32e38aa64892d318bb585833b8d8399e6c95537e3eb6a7e8822afc4552"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0000.obj",
+      "size_bytes": 386428,
+      "storage": "local_or_drive",
+      "sha256": "9770efc49f2507d0c02cd08c47f853197b8b39c268a90b8739d2cba3e3a8510c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0001.obj",
+      "size_bytes": 386475,
+      "storage": "local_or_drive",
+      "sha256": "b1797af8b0f70aa77f6de50869b63626c256c928610579089e3a037393523a28"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0002.obj",
+      "size_bytes": 386571,
+      "storage": "local_or_drive",
+      "sha256": "b6eb7a3fbeacba227cb949411a08db85fd5a5582e19a86403741fb3becca67c7"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0003.obj",
+      "size_bytes": 386774,
+      "storage": "local_or_drive",
+      "sha256": "5da2302b3e505234c717d21bcb75f2364a3192a1e26f0caf4a32fd946c509007"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0004.obj",
+      "size_bytes": 386785,
+      "storage": "local_or_drive",
+      "sha256": "56e55eeb2ef63e6a373e9e3f4a719aa8e4b3cccd3646378278146c1fea52a6c8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0005.obj",
+      "size_bytes": 387198,
+      "storage": "local_or_drive",
+      "sha256": "00be6e06d3e3810bc8a0683edcb8609072178ebfd9e685818b47c0de90abfce3"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0006.obj",
+      "size_bytes": 387353,
+      "storage": "local_or_drive",
+      "sha256": "a8fe023317264eaa769cb7851d75bc5f296e81d175f785d4f6777e81837c4863"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0007.obj",
+      "size_bytes": 387525,
+      "storage": "local_or_drive",
+      "sha256": "c82622abc39354b0cc61facd6f3ab299e5836b4e19a516eb9ab3ea79618fbb49"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0008.obj",
+      "size_bytes": 387717,
+      "storage": "local_or_drive",
+      "sha256": "fdeb41078ae3282f228dcfa05bab779bb0532c1a03c0a954b0b295a00bd484b0"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0009.obj",
+      "size_bytes": 388068,
+      "storage": "local_or_drive",
+      "sha256": "cc2fc9c6051719c4ab35d066433bc508a15880d0328ace0b38f230013383c31a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0010.obj",
+      "size_bytes": 387783,
+      "storage": "local_or_drive",
+      "sha256": "973b2ddab4cd8ff19b8cc9a6dc167bc3fa0de2bfdca7591bfafa4dfdf403bbe8"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0011.obj",
+      "size_bytes": 387831,
+      "storage": "local_or_drive",
+      "sha256": "78e5f7266b3865bc2087f0cbf267095465a57e089443242cc42704d3f6219262"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0012.obj",
+      "size_bytes": 387900,
+      "storage": "local_or_drive",
+      "sha256": "7b596941d6b99cab389c948bc55bd823194846be6d55846791b34bcf0deb861b"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0013.obj",
+      "size_bytes": 387625,
+      "storage": "local_or_drive",
+      "sha256": "9670622ee57a37403144cdd6a3e570e8b057761ab4dd76d72d7be4c1b6707dfa"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0014.obj",
+      "size_bytes": 387482,
+      "storage": "local_or_drive",
+      "sha256": "2b300a8fcf150df85122257e8100f36a3db076067654f0f8fbc7b86e6b52e3d6"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0015.obj",
+      "size_bytes": 387441,
+      "storage": "local_or_drive",
+      "sha256": "2108092f8753ecaf59fea792d0c35c8ed7a94318fdecd926b5f63c2645b25a9a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0016.obj",
+      "size_bytes": 387316,
+      "storage": "local_or_drive",
+      "sha256": "8401381dea71aea984566a3d88d244659391f49660692c8e2b1b050c1e6552c1"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0017.obj",
+      "size_bytes": 387320,
+      "storage": "local_or_drive",
+      "sha256": "afc13b9f992e4ebda090808c969d2fbdc81ff5cda798239be27ceb95aa56f9c9"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0018.obj",
+      "size_bytes": 387198,
+      "storage": "local_or_drive",
+      "sha256": "4a348ad720c9e21d77b4ebee40583341dbc2bd33d17b7943143bfea86d4b0ffc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0019.obj",
+      "size_bytes": 387120,
+      "storage": "local_or_drive",
+      "sha256": "c28bdd73bf3cb41da992919be76b997bc0a412b42c14c2d9b76b6d63ce36013d"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0020.obj",
+      "size_bytes": 386890,
+      "storage": "local_or_drive",
+      "sha256": "394987946fe0d5b9843a66cc983ddad80c6b146693dccf57ca82c3b18d5b9906"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0021.obj",
+      "size_bytes": 386780,
+      "storage": "local_or_drive",
+      "sha256": "35e93e1b34f9702b11cf12c49f21f7068491742f2e1bad994b748d783940a1bd"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0022.obj",
+      "size_bytes": 386687,
+      "storage": "local_or_drive",
+      "sha256": "41c50c1d971caedfff42216b5b0fa1f2ebb5e5a3bf2e60d66bd6c1fcba6a1c03"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0023.obj",
+      "size_bytes": 386625,
+      "storage": "local_or_drive",
+      "sha256": "0c524b9bc7b9e4a84d7645fca6d92f27a816d0d784333eedbd159cd79c1d2ab2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0024.obj",
+      "size_bytes": 386314,
+      "storage": "local_or_drive",
+      "sha256": "6bf20dc69fb9cac85937f9ffc02846d5db782954f9ffe2534ed5a85a9c8a580a"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0025.obj",
+      "size_bytes": 386170,
+      "storage": "local_or_drive",
+      "sha256": "566942cda9aa4f93ed684742d5927b84f187fb852ff42fa78d61337ed403b485"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0026.obj",
+      "size_bytes": 386152,
+      "storage": "local_or_drive",
+      "sha256": "5642526a009dc39cfe382a991d41d8410eae763a76fae21cdb7097a24d7659ff"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0027.obj",
+      "size_bytes": 385821,
+      "storage": "local_or_drive",
+      "sha256": "a08b0f74a5699352e54fd6a536a545d3ebbeb2abce900c995ddb9495bd743bf2"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0028.obj",
+      "size_bytes": 385826,
+      "storage": "local_or_drive",
+      "sha256": "5dd0b2f790cb758d23d95262ad87b9b8af363799cdd43686e49c88dbac95053e"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0029.obj",
+      "size_bytes": 385828,
+      "storage": "local_or_drive",
+      "sha256": "84fcc418fbd33cf7de1b35271236f38ef570992cb63455ff9666e9b89cde9fcc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0030.obj",
+      "size_bytes": 385698,
+      "storage": "local_or_drive",
+      "sha256": "0bd4c97937ecd3241c44be01f10087c52d82f8dfa3db17ff57f5b2f6f8f13e02"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0031.obj",
+      "size_bytes": 385658,
+      "storage": "local_or_drive",
+      "sha256": "a0ecad4e1110ebb2272c3a629a564932012a8111e49ca918751f85fb3402cffc"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0032.obj",
+      "size_bytes": 385689,
+      "storage": "local_or_drive",
+      "sha256": "3896783f6c3bdbbb3100cb78551c3344f5d3c220b1fd90ae36a38d25db08c6ee"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60/side/mesh/0033.obj",
+      "size_bytes": 385685,
+      "storage": "local_or_drive",
+      "sha256": "8d825e0dac1106d28311eb27a44d9ff870d687ddfae8214afd3e536daf83016c"
+    },
+    {
+      "path": "outputs/zoo/results/demo_zoo/nbg_zoo/Jaguar#Jaguar-Run_y60_final.mp4",
+      "size_bytes": 159645,
+      "storage": "local_or_drive",
+      "sha256": "f53b64d6a07136bdeeeacaaae021a58e09da8eadf9bc1e30d7a54b2e51f2ea75"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 6258,
+      "storage": "github",
+      "sha256": "2f4662f2e5155c5466dcfca5d865cf8553936844e782758493267c18b9b662a8"
+    },
+    {
+      "path": "REPORT_zh.md",
+      "size_bytes": 1585,
+      "storage": "github",
+      "sha256": "ed5709ca96be35e74bb21cbe11701d212bbb72c9ff1b89db2f0e553ebac5349c"
+    },
+    {
+      "path": "run.json",
+      "size_bytes": 2607,
+      "storage": "github",
+      "sha256": "6cd8d9a7f8a855313e888a6da26ed2c272dff254c9860153cbbce6d88b69d725"
+    },
+    {
+      "path": "scripts/blender_windows.sh",
+      "size_bytes": 1002,
+      "storage": "github",
+      "sha256": "34b366fb727d2b0356f3dc1f80425e7b1242962518a05769e8fb834cbb1e9129"
+    },
+    {
+      "path": "scripts/run_batch.sh",
+      "size_bytes": 348,
+      "storage": "github",
+      "sha256": "164cfd2fb83be09decf31cf86e7a14a1c89cb4d1e74612afa83e13620089962d"
+    },
+    {
+      "path": "scripts/run_remaining_smokes.sh",
+      "size_bytes": 1015,
+      "storage": "github",
+      "sha256": "33cdb6178a871d9a584750411813695a869a5f01cf9c5704eb9a0c9f9d88823e"
+    },
+    {
+      "path": "scripts/start_demo.sh",
+      "size_bytes": 1225,
+      "storage": "github",
+      "sha256": "675dd3078207507683849eb7cfb32b52b7e7c76c1f0c6a487613c1e32d33d2c0"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 7557,
+      "storage": "github",
+      "sha256": "90343a5f09687ebc8f567dd2b51fa1907ec951d4cd4f579457d58c36218bbb3e"
+    },
+    {
+      "path": "web-requirements.txt",
+      "size_bytes": 137,
+      "storage": "github",
+      "sha256": "a63cc7a9d4d3fecd620c64e7816293c3fda5d939ef0c6998533d1be0dded80d2"
+    }
+  ],
+  "file_summary": {
+    "total_files": 663,
+    "total_bytes": 132458760,
+    "github_files": 39,
+    "github_bytes": 2124834,
+    "local_only_files": 624,
+    "local_only_bytes": 130333926,
+    "large_github_files": []
+  }
+}

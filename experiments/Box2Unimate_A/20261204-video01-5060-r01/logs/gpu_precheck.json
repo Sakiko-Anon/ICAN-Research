@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-04T22:59:42+08:00",
+  "invocation": "danger-full-access",
+  "nvidia_smi_exit": 0,
+  "torch_cuda_exit": 0,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "memory_used_mib": 2960,
+  "memory_total_mib": 8151,
+  "utilization_pct": 5,
+  "process_table": "No running processes found",
+  "display_active": true,
+  "gate": "PROCEED",
+  "raw_log": "logs/nvidia_smi_pre_smoke.txt"
+}

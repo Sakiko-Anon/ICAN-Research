@@ -1,0 +1,127 @@
+{
+  "wrist_source_counts": {
+    "bbox_distal": 61,
+    "blend_points_bbox_distal": 239,
+    "points_distal": 71
+  },
+  "unreachable_frames": 371,
+  "unreachable_indices_sample": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "bone_length_max_abs_dev": {
+    "Spine1_M": 8.136619156218217e-11,
+    "Hip_L": 7.224494613655708e-11,
+    "Hip_R": 7.030501181226612e-11,
+    "Spine2_M": 8.136613605103094e-11,
+    "Knee_L": 4.176565204794258e-10,
+    "Knee_R": 1.5299809530411324e-08,
+    "Chest_M": 8.136627482890901e-11,
+    "Ankle_L": 3.5574543311156503e-10,
+    "Ankle_R": 1.5856549573367573e-08,
+    "Scapula_R": 1.7649344485892726e-10,
+    "Scapula_L": 1.5290609056695104e-10,
+    "Neck_M": 2.2136928401472744e-10,
+    "Toes_L": 1.7972209831462749e-09,
+    "Toes_R": 2.1782902426270567e-09,
+    "Shoulder_R": 6.370719368709032e-10,
+    "Shoulder_L": 2.208066229858474e-09,
+    "Head_M": 2.246056118870854e-11,
+    "Elbow_R": 1.684682282565575e-09,
+    "Elbow_L": 1.3909865148598044e-08,
+    "Wrist_R": 1.3639804008480638e-09,
+    "Wrist_L": 1.166461852109002e-08
+  },
+  "wrist_err_to_target": {
+    "mean": 0.46671327721936023,
+    "max": 1.093927167042742,
+    "median": 0.42255275824442806
+  },
+  "wrist_err_to_used": {
+    "mean": 0.017435317568011383,
+    "max": 0.24007721285114073
+  },
+  "flip_stats": {
+    "Shoulder_L": {
+      "max_deg": 62.761212071485964,
+      "n_gt_30": 10,
+      "n_gt_60": 2,
+      "frames_gt_60": [
+        252,
+        260
+      ]
+    },
+    "Elbow_L": {
+      "max_deg": 2.070700104957983,
+      "n_gt_30": 0,
+      "n_gt_60": 0,
+      "frames_gt_60": []
+    },
+    "Wrist_L": {
+      "max_deg": 0.0,
+      "n_gt_30": 0,
+      "n_gt_60": 0,
+      "frames_gt_60": []
+    },
+    "Root_M": {
+      "max_deg": 0.0,
+      "n_gt_30": 0,
+      "n_gt_60": 0,
+      "frames_gt_60": []
+    }
+  },
+  "scale": {
+    "s_height_midtorso_over_torsoY0": 2.214014530470262,
+    "s_rootY_over_torsoY0": 1.96595248881168,
+    "s_skel_arm_over_bbox_long_extent": 0.496558285189238,
+    "s_midtorso_midarm_sep": 0.9180381289478506,
+    "torso_Y0_target": 0.4515536994866652,
+    "torso_Y_span_target": 0.0074834558239421645,
+    "arm_center_span_target": [
+      0.7409356166317884,
+      0.7468621040525054,
+      0.6111024476103756
+    ],
+    "skel_arm_shoulder_to_wrist": 0.400223017799623,
+    "bbox_long_extent": 0.8059940388409758,
+    "sep0_target": 0.2702061158119868,
+    "sep_skel_midtorso_midarm": 0.24805951699030257,
+    "s_skel_arm_over_arm_points_pca_span": 1.2047589699273327,
+    "s_used": 1.0613985494375917,
+    "s_used_source": "mean(s_points, s_midtorso_midarm_sep)",
+    "tvec": [
+      -1.384501753096235e-08,
+      0.5204680103227541,
+      0.0033388019179631852
+    ]
+  },
+  "fk_tpose_maxerr": 0.0
+}

@@ -1,0 +1,11 @@
+独立环境和 CUDA 实算已完成。北京时间 09:57，Hugging Face 连续返回 HTTP 429，样例下载停止，官方 GPU 冒烟未启动。
+
+- 仓库位于 [MoCapAnything_V2](/mnt/d/Projects/SSH/ican/MoCapAnything_V2)，HEAD 为 `c99fb22c2f6001958c73c197065322b98ca0b93b`。origin 和官方已跟踪文件均未改动。
+- `mocapanything_v2` 使用 Python 3.10.22 和 PyTorch `2.9.0+cu128`。RTX 5060 Laptop GPU 上的 CUDA 矩阵乘法实算正常。
+- 主权重 `checkpoints/video2pos2rot_epoch60.pt` 已下载，SHA-256 与 HF 元数据一致。官方 demo 已落地 1,049/2,645 个文件。RMBG-1.4 和 DINOv2-Large 尚未触发下载。未下载完整训练集，未安装 TripoSG、SAM2 或 Gradio，未训练、未用 5090、未启动下一阶段实验。
+- `python inference/video2pose2rot.py --config demo/configs/demo_zoo.yaml` 尚未执行，因此没有 pose NPY、BVH、骨架视频或冒烟显存峰值。Blender 4.0.2 版本检查正常，渲染未触发。
+- `dancingbox`、`unimate` 和 `Box2Unimate_A` 的前后元数据清单哈希一致。Conda 预检更新了 `~/.conda/environments.txt` 的修改时间，新环境未写入该登记文件。
+
+六份交付文档和关键日志已同步到 [交付目录](/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/delivery/)。[中文报告](/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/delivery/SETUP_REPORT.md) 记录了发布版是 clean reimplementation，以及 Zoo-Unseen 约 19.6°、论文为 6.54° 的差异。
+
+下一步是等 HF 限流解除，续下同一 demo 快照，再用原配置在空闲 RTX 5060 上跑冒烟。

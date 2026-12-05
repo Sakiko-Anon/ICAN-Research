@@ -1,0 +1,15 @@
+{
+  "jobs": [
+    "reference",
+    "c_slerp",
+    "c_smooth",
+    "d_slerp",
+    "d_smooth",
+    "a_42",
+    "a_43",
+    "b_42",
+    "b_43",
+    "d_42",
+    "d_43"
+  ]
+}

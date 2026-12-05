@@ -1,0 +1,13 @@
+**M3 PASS.** UniMate’s official `_validate_motion` returned `(True, "")` at tolerance `1e-4` across all 370 feature frames and 22 joints. The saved features reproduced `ric_max = 2.7755575615628914e-17` and `fk_max = 2.1468009786529407e-08`. The corrected run and saved-file verification both exited `0`.
+
+The previous FK check paired T-pose-relative rotations with raw BVH offsets. Those offsets reproduced `fk_max = 1.195001197711627` on the same features. Using offsets derived from the official T-pose positions resolved the mismatch. RIC already matched because it reconstructs positions independently of the skeleton offsets.
+
+The M2 residuals remain documented, including the estimated wrist proxy, two-bone IK elbow, estimated scale, and 82 of 371 reach-clamped poses. The maximum reach error was `0.0514193`. The skinned preview remains pending for M6. GPU work was correctly left unstarted, including `nvidia-smi`, inference, the Smoke Test, and the 32 runs.
+
+Updated paths relative to the experiment root:
+
+- `reports/M3_REPORT.md` and `reports/CODEX_M3_NOTE.md`
+- `scripts/m3_features.py`
+- `intermediate/m3/` — `motion_features.npy`, `motion_features_normalized.npy`, `feature_statistics.json`, `canonical_motion.npz`, and `normalization_arrays.npz`
+- `logs/` — `m3_features.log`, `m3_features_codex_runner.log`, and `m3_status.json`
+- `visualizations/` — `m3_roundtrip_error.png`, `m3_roundtrip_per_joint.png`, and `m3_roundtrip_trajectories.png`

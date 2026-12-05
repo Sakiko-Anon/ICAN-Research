@@ -1,0 +1,52 @@
+BEGIN resume 2026-12-05 10:04:00 +0800
+codex: /home/felix/.local/bin/codex
+codex-cli 0.174.0
+HEAD: c99fb22c2f6001958c73c197065322b98ca0b93b
+pid, process_name, used_gpu_memory [MiB]
+--- codex ---
+Reading additional input from stdin...
+2026-12-05T02:04:08.556665Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-05T02:04:08.729707Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-05T02:04:13.738217Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /mnt/d/Projects/SSH/ican/MoCapAnything_V2
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a243f1-b508-7a02-8c98-6867226aa5bc
+--------
+user
+继续任务 20261205-mocapanything-v2-setup。上一轮因 Hugging Face HTTP 429，demo 样例只下到 1049/2645，zoo1030 缺失，官方冒烟未启动。请只做：
+
+1. 续下同一官方数据集 kehong/MoCapAnythingV2-data-sample 到 ./demo/data（可用已有 .setup_work/hf-retry.py，降低并发，如遇 429 指数退避重试，最多合理等待；若长时间仍 429/登录拒绝则停止并更新 FAILURES.md，不要换镜像或非授权下载）。
+2. 确认 demo_zoo.yaml 所需路径齐全：demo/data/zoo1030（含 scale cache、characters、bvh、species_info）、demo/data/inputs/nbg_zoo。
+3. GPU 空闲则跑官方冒烟：export PYTHONPATH=$PWD；BLENDER_BIN=/home/felix/blender-4.0.2-linux-x64/blender；HF_HOME=/home/felix/hf-cache；source .setup_work/runtime.sh；python inference/video2pose2rot.py --config demo/configs/demo_zoo.yaml。若 5 条 OOM，复制单条官方样例配置并写明原因，仍用官方入口。OOM 则记录命令/报错/峰值显存后停。禁止 CPU 冒充 GPU 成功。禁止装 TripoSG/SAM2；禁止下完整训练集；不改 dancingbox/unimate/Box2Unimate_A。
+4. 更新 setup_docs：SETUP_REPORT.md、commands.md、FAILURES.md、SHA256SUMS.txt、ON_MACHINE_PATHS.md、env_lock.txt（若环境未变可保持），并把副本同步到 /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/delivery/。关键日志写入 logs/ 与 delivery/logs/。
+5. 完成后中文事实汇报；不要自称验收通过。时间用北京时间。
+
+写入范围仅本仓库与已有 mocapanything_v2 环境。
+2026-12-05T02:04:19.035042Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-05T02:04:30.086968Z  WARN codex_mcp_startup: MCP server unavailable server_name="codex_apps" reason="HTTP request failed"
+ERROR: Reconnecting... 2/5
+ERROR: Reconnecting... 3/5
+ERROR: Reconnecting... 4/5
+ERROR: Reconnecting... 5/5
+warning: Falling back from WebSockets to HTTPS transport. workspace routing discovery failed
+ERROR: Reconnecting... 1/5
+ERROR: Reconnecting... 2/5
+ERROR: Reconnecting... 3/5
+ERROR: Reconnecting... 4/5
+ERROR: Reconnecting... 5/5
+ERROR: workspace routing discovery failed
+ERROR: workspace routing discovery failed
+CODEX_PROCESS_EXIT=1
+elapsed_seconds=174
+END resume 2026-12-05 10:06:56 +0800

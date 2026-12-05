@@ -1,0 +1,12 @@
+**Smoke Test status: BLOCKED.** `nvidia-smi` exited `255` because the operating system blocked NVML access. PyTorch reported CUDA unavailable and exited `1` while querying device 0. The intended device was the local RTX 5060 Laptop. Its name and occupancy could not be verified.
+
+No checkpoint was loaded and no inference process was launched, so the Smoke runner has no process exit code. No window was selected. Kept-channel max absolute error and NaN/Inf were unmeasured. **The 32 inference runs were not started.**
+
+Files written under the experiment directory:
+
+- [SMOKE_REPORT.md](reports/SMOKE_REPORT.md)
+- [CODEX_SMOKE_NOTE.md](reports/CODEX_SMOKE_NOTE.md)
+- [nvidia_smi_pre_smoke.txt](logs/nvidia_smi_pre_smoke.txt)
+- [gpu_precheck.json](logs/gpu_precheck.json)
+- [smoke_status.json](logs/smoke_status.json)
+- [smoke_runner.log](logs/smoke_runner.log), recording the skipped launch

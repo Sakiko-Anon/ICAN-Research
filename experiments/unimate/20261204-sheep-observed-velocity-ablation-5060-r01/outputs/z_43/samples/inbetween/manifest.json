@@ -1,0 +1,68 @@
+{
+  "format": "unimate-samples/1",
+  "motions_dir": "motions",
+  "runs": [
+    {
+      "exp_dir": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3",
+      "checkpoint": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+      "cfg_scale": 3.0,
+      "seed": 43,
+      "mode": "inbetween"
+    }
+  ],
+  "assets": {
+    "Sheep": {
+      "source": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain",
+      "dataset": null,
+      "cond_path": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/cond.npy",
+      "cond_key": "Sheep",
+      "canonical_glb": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-observed-velocity-ablation-5060-r01/inputs/SheepChain/Sheep.glb",
+      "stats_dataset": "general",
+      "joint_names": [
+        "root",
+        "Body",
+        "Shoulders",
+        "FrontLeg.L",
+        "FrontLeg.R",
+        "BackLeg.L",
+        "BackLeg.R",
+        "Hips",
+        "Back",
+        "Neck",
+        "FrontUpLeg.L",
+        "FrontUpLeg.R",
+        "BackUpLeg.L",
+        "BackUpLeg.R",
+        "Torso",
+        "Head",
+        "FrontLowLeg.L",
+        "FrontLowLeg.R",
+        "BackLowLeg.L",
+        "BackLowLeg.R",
+        "FrontFoot.L",
+        "FrontFoot.R",
+        "BackFoot.L",
+        "BackFoot.R"
+      ],
+      "frame_digest": "003b495a972b3048a562ceb942cbe773b7e84020"
+    }
+  },
+  "samples": {
+    "Sheep-z-rep_0-0.npy": {
+      "asset": "Sheep",
+      "case_id": "Sheep-z",
+      "prompt": "A sheep jumps up.",
+      "kind": "sample",
+      "run": 0,
+      "frame_digest": "003b495a972b3048a562ceb942cbe773b7e84020"
+    },
+    "Sheep-z-gt_rep_0-0.npy": {
+      "asset": "Sheep",
+      "case_id": "Sheep-z",
+      "prompt": "A sheep jumps up.",
+      "kind": "ground_truth",
+      "run": 0,
+      "frame_digest": "003b495a972b3048a562ceb942cbe773b7e84020"
+    }
+  }
+}

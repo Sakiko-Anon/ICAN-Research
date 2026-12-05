@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "time": "2026-12-04T23:45:10+08:00",
+  "process_exit": 0,
+  "checks": {
+    "official input hashes": {
+      "status": "PASS"
+    },
+    "pre-M7 experiment snapshot": {
+      "status": "PASS"
+    },
+    "checkpoint metadata and official config": {
+      "status": "PASS"
+    },
+    "M3 normalization": {
+      "status": "PASS"
+    },
+    "32 official windows seeds masks and tensors": {
+      "status": "PASS"
+    },
+    "stitched arrays and 370-frame coverage": {
+      "status": "PASS"
+    },
+    "GLB/FBX structures and prior complete re-imports": {
+      "status": "PASS"
+    },
+    "comparison video complete CPU decode": {
+      "status": "PASS"
+    },
+    "stage status and required failure archives": {
+      "status": "PASS"
+    },
+    "full input and output checksum inventory": {
+      "status": "PASS"
+    }
+  },
+  "failure_log_matches": 112
+}

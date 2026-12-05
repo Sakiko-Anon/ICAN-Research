@@ -1,0 +1,11 @@
+{
+  "stage": "M5",
+  "status": "PASS",
+  "RUN_START": "2026-12-04T23:24:02+08:00",
+  "RUN_END": "2026-12-04T23:24:13+08:00",
+  "timezone": "Asia/Shanghai",
+  "exit": 0,
+  "device": "CPU",
+  "validation": "intermediate/m5/validation.json",
+  "m6_plus_started": false
+}

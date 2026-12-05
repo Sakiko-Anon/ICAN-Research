@@ -1,0 +1,72 @@
+{
+  "R": [
+    [
+      0.4814085599037249,
+      -0.0,
+      0.8764963197010136
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -0.8764963197010138,
+      0.0,
+      0.481408559903725
+    ]
+  ],
+  "t": [
+    -0.20264787311060456,
+    0.5152556729574438,
+    0.1917068292032291
+  ],
+  "homogeneous": [
+    [
+      0.4814085599037249,
+      -0.0,
+      0.8764963197010136,
+      -0.20264787311060456
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.5152556729574438
+    ],
+    [
+      -0.8764963197010138,
+      0.0,
+      0.481408559903725,
+      0.1917068292032291
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "t_ref_mocap_frame": 0,
+  "up_source": "official_desk_aligned_+Y_verified_against_torso_PCA",
+  "torso_pca_axis_abs_dot_Y": [
+    0.9935566404334893,
+    0.011083221005577746,
+    0.11279345930797306
+  ],
+  "torso_up_axis_index": 0,
+  "ground_Y_source": "median_Y_of_desk_tracked_points_rotated_by_approx_R_desk",
+  "ground_Y_source_units": -0.5152556729574438,
+  "facing_source": "initial_torso_and_left_arm_offset_at_t_ref; NOT whole-sequence motion direction",
+  "target_convention": "+X = character left (moving arm side), +Y = up, +Z = forward",
+  "origin": "initial torso center projected to ground plane (Y=ground), then mapped",
+  "scale": 1.0,
+  "scale_note": "Relative only. No measured checkerboard square size was found. Do not claim metric camera calibration. Official pcds2bboxs comments use metres, but that is not independently verified.",
+  "arm_minus_torso_in_target_at_t_ref": [
+    0.40860037764320156,
+    -0.1586633518579283,
+    -1.8146911339750762e-17
+  ],
+  "R_desk_from_tracks_is_approximate": true,
+  "bboxs_already_in_official_desk_Y_up_frame": true
+}

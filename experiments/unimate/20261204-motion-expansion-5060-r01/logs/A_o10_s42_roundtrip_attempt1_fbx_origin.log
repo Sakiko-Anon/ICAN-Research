@@ -1,0 +1,16 @@
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.74s
+ROUNDTRIP A_o10_s42 glb frames 160 fps 30.0 verts 167826 bones 18
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 00:48:50)
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/scripts/audit_roundtrip.py", line 221, in <module>
+    result, roots = inspect(paths[kind], kind, kind == 'glb')
+  File "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/scripts/audit_roundtrip.py", line 51, in inspect
+    assert start == 0, (kind, 'action start', start)
+AssertionError: ('fbx', 'action start', 1)
+
+Error: script failed, file: '/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-motion-expansion-5060-r01/scripts/audit_roundtrip.py', exiting.
+FBX version: 7400
+Blender quit
+
+Preserved from the captured failed audit output. Repetitive ALSA no-sound-device warnings are omitted in this reconstruction. The rerun redirect replaced the original log. The defect was the audit's incorrect requirement that FBX actions start at zero, not an FBX frame-count failure.

@@ -1,0 +1,193 @@
+{
+  "status": "PASS",
+  "upper_arm_length": 0.2177792561045357,
+  "forearm_length": 0.1825825066291142,
+  "windows": [
+    {
+      "window": 1,
+      "start": 0,
+      "end": 59,
+      "keyframes": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        59
+      ],
+      "sparse_mask_hash": "3837609bc676edf67268e30c76853bf198b185b7a753f471c933df55787fc950",
+      "clamped_frames": 10,
+      "bone_abs_max": 2.220446049250313e-16,
+      "keyframe_wrist_distance_max": 2.924845084205073e-08,
+      "target_projection_distance_max": 0.00017506311102692462,
+      "file": "intermediate/m4/linear_baseline/window_01/positions.npz",
+      "sha256": "02cb8182f608592b4e41603f7a01cf2fdbde40ca0591f863508f11bf0fce0564"
+    },
+    {
+      "window": 2,
+      "start": 45,
+      "end": 104,
+      "keyframes": [
+        45,
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        104
+      ],
+      "sparse_mask_hash": "8b0f953b7fc16a3972c8f9a2a913816fb102eb7ad243a0d945a0c86e838c942d",
+      "clamped_frames": 11,
+      "bone_abs_max": 1.942890293094024e-16,
+      "keyframe_wrist_distance_max": 2.0627342696698063e-05,
+      "target_projection_distance_max": 0.00017506311102692462,
+      "file": "intermediate/m4/linear_baseline/window_02/positions.npz",
+      "sha256": "8e2a904f94f7c9a9876f61328d6b21ba15f2f54d6adaae43e85f0c3695cf0a7e"
+    },
+    {
+      "window": 3,
+      "start": 90,
+      "end": 149,
+      "keyframes": [
+        90,
+        96,
+        104,
+        112,
+        120,
+        128,
+        136,
+        144,
+        149
+      ],
+      "sparse_mask_hash": "8dee7e584fd74687912678d49ee46a587059e707cecb52bf38b2dcad83e9ca7b",
+      "clamped_frames": 1,
+      "bone_abs_max": 1.6653345369377348e-16,
+      "keyframe_wrist_distance_max": 2.273020134997378e-08,
+      "target_projection_distance_max": 2.273020134997378e-08,
+      "file": "intermediate/m4/linear_baseline/window_03/positions.npz",
+      "sha256": "be3c54628ace8021e1c55c3945bca5a7e0d74531e98a9f9d77a4378d60d676bf"
+    },
+    {
+      "window": 4,
+      "start": 135,
+      "end": 194,
+      "keyframes": [
+        135,
+        136,
+        144,
+        152,
+        160,
+        168,
+        176,
+        184,
+        192,
+        194
+      ],
+      "sparse_mask_hash": "d88973bbfd0193f6b51af3c624fdb562abc8ed7cce5f588ff5a0a6245ba0e310",
+      "clamped_frames": 10,
+      "bone_abs_max": 2.498001805406602e-16,
+      "keyframe_wrist_distance_max": 4.274360403689972e-08,
+      "target_projection_distance_max": 0.0002718809350276015,
+      "file": "intermediate/m4/linear_baseline/window_04/positions.npz",
+      "sha256": "aded4e708a5f1c1dae70032fa570f43dc6be2e78c4d36949afdfbbfb56bed418"
+    },
+    {
+      "window": 5,
+      "start": 180,
+      "end": 239,
+      "keyframes": [
+        180,
+        184,
+        192,
+        200,
+        208,
+        216,
+        224,
+        232,
+        239
+      ],
+      "sparse_mask_hash": "80c61403c424bb32d48c913c5a1a04371ed09fa1f76f377da694071196541dde",
+      "clamped_frames": 0,
+      "bone_abs_max": 1.942890293094024e-16,
+      "keyframe_wrist_distance_max": 0.0,
+      "target_projection_distance_max": 0.0,
+      "file": "intermediate/m4/linear_baseline/window_05/positions.npz",
+      "sha256": "48fdfcd43f8b64e8a868c57e8cbf9ef0c1cf0bad8c25e4c0330d99ebf1741771"
+    },
+    {
+      "window": 6,
+      "start": 225,
+      "end": 284,
+      "keyframes": [
+        225,
+        232,
+        240,
+        248,
+        256,
+        264,
+        272,
+        280,
+        284
+      ],
+      "sparse_mask_hash": "5895dbd0c1e90435ba1dc06f8ca47d75347625ee61efa3130efb5b82e8d4d229",
+      "clamped_frames": 0,
+      "bone_abs_max": 1.942890293094024e-16,
+      "keyframe_wrist_distance_max": 0.0,
+      "target_projection_distance_max": 0.0,
+      "file": "intermediate/m4/linear_baseline/window_06/positions.npz",
+      "sha256": "f804107caebdda1215e9dbd0f951b076ba9fd3d94778fb85e5c04723c27d7cf4"
+    },
+    {
+      "window": 7,
+      "start": 270,
+      "end": 329,
+      "keyframes": [
+        270,
+        272,
+        280,
+        288,
+        296,
+        304,
+        312,
+        320,
+        328,
+        329
+      ],
+      "sparse_mask_hash": "75204d18c3b4eaa6c57ef4d6a5cdf6c61cc2b36457dfebfbc6d931de5718e58f",
+      "clamped_frames": 3,
+      "bone_abs_max": 1.942890293094024e-16,
+      "keyframe_wrist_distance_max": 1.1866472370788257e-07,
+      "target_projection_distance_max": 1.1866472370788257e-07,
+      "file": "intermediate/m4/linear_baseline/window_07/positions.npz",
+      "sha256": "906baabf62616417a1c1f330e5f980373053fd0e58f7c4e95b9dba3989e1c8e9"
+    },
+    {
+      "window": 8,
+      "start": 315,
+      "end": 369,
+      "keyframes": [
+        315,
+        320,
+        328,
+        336,
+        344,
+        352,
+        360,
+        368,
+        369
+      ],
+      "sparse_mask_hash": "856f47dfcedeea40b485e20f7c420c7e731645e75866275c3964d605f47bf483",
+      "clamped_frames": 2,
+      "bone_abs_max": 1.942890293094024e-16,
+      "keyframe_wrist_distance_max": 2.1819812395685134e-08,
+      "target_projection_distance_max": 2.1819812395685134e-08,
+      "file": "intermediate/m4/linear_baseline/window_08/positions.npz",
+      "sha256": "90344b831de465d527a7a500462830ab2a31ebdca4b94e575e62bc1fb7e84342"
+    }
+  ]
+}

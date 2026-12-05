@@ -1,0 +1,78 @@
+[2026-12-04 22:27:37 Beijing time (Asia/Shanghai, UTC+8)] === M2 start ===
+[2026-12-04 22:27:37 Beijing time (Asia/Shanghai, UTC+8)] rig J=22 names=['Root_M', 'Spine1_M', 'Hip_L', 'Hip_R', 'Spine2_M', 'Knee_L', 'Knee_R', 'Chest_M', 'Ankle_L', 'Ankle_R', 'Scapula_R', 'Scapula_L', 'Neck_M', 'Toes_L', 'Toes_R', 'Shoulder_R', 'Shoulder_L', 'Head_M', 'Elbow_R', 'Elbow_L', 'Wrist_R', 'Wrist_L']
+[2026-12-04 22:27:37 Beijing time (Asia/Shanghai, UTC+8)] face_pair={'right': 'Shoulder_R', 'left': 'Shoulder_L', 'body_axis': False, 'source': 'shoulder', 'check': False} cond.face_joint_idxs={'r_hip': 15, 'l_hip': 16, 'body_axis': False}
+[2026-12-04 22:27:37 Beijing time (Asia/Shanghai, UTC+8)] cond.scale_factor=0.956049069032627 (already in this cond; not re-applied)
+[2026-12-04 22:27:37 Beijing time (Asia/Shanghai, UTC+8)] FK(offsets, tpos_local) vs tpos_first_frame maxerr=0.000e+00
+[2026-12-04 22:27:37 Beijing time (Asia/Shanghai, UTC+8)] left arm rest lengths upper=0.217779 forearm=0.182583 reach=0.400362
+[2026-12-04 22:27:37 Beijing time (Asia/Shanghai, UTC+8)] M1 30fps T=371 bbox_to_label=[1, 2] p_torso=0 p_arm=1
+[2026-12-04 22:27:37 Beijing time (Asia/Shanghai, UTC+8)] R_desk used for tracked_points (approximate): det=1.0000
+[2026-12-04 22:27:37 Beijing time (Asia/Shanghai, UTC+8)] scale candidates: {'s_height_midtorso_over_torsoY0': 2.214014530470262, 's_rootY_over_torsoY0': 1.96595248881168, 's_skel_arm_over_bbox_long_extent': 0.496558285189238, 's_midtorso_midarm_sep': 0.9180381289478506, 'torso_Y0_target': 0.4515536994866652, 'torso_Y_span_target': 0.0074834558239421645, 'arm_center_span_target': [0.7409356166317884, 0.7468621040525054, 0.6111024476103756], 'skel_arm_shoulder_to_wrist': 0.400223017799623, 'bbox_long_extent': 0.8059940388409758, 'sep0_target': 0.2702061158119868, 'sep_skel_midtorso_midarm': 0.24805951699030257}
+[2026-12-04 22:27:37 Beijing time (Asia/Shanghai, UTC+8)] arm points diag: {'n_mocap': 186, 'n_points': 73, 'finite_per_frame_min_max_median': [73, 73, 73.0], 't_pick_mocap': 0, 'n_finite': 73, 'pca_span_target': 0.3322017331182545, 's_points': 1.2047589699273327}
+[2026-12-04 22:27:37 Beijing time (Asia/Shanghai, UTC+8)] USING scale s=1.061399 source=mean(s_points, s_midtorso_midarm_sep) tvec=[-1.38450175e-08  5.20468010e-01  3.33880192e-03]
+[2026-12-04 22:27:37 Beijing time (Asia/Shanghai, UTC+8)] t0 |scaled arm center - tpose shoulder|=0.3664 reach=0.4004
+[2026-12-04 22:27:38 Beijing time (Asia/Shanghai, UTC+8)] bone length max abs deviation from rest: max over joints=1.586e-08
+[2026-12-04 22:27:38 Beijing time (Asia/Shanghai, UTC+8)] wrist vs target: mean=0.4667 max=1.0939 median=0.4226
+[2026-12-04 22:27:38 Beijing time (Asia/Shanghai, UTC+8)] wrist vs used (after clamp): mean=0.0174 max=0.2401
+[2026-12-04 22:27:38 Beijing time (Asia/Shanghai, UTC+8)] unreachable frames: 371/371 max_reach_err=1.0937
+[2026-12-04 22:27:38 Beijing time (Asia/Shanghai, UTC+8)] local rot steps Shoulder_L: {'max_deg': 62.761212071485964, 'n_gt_30': 10, 'n_gt_60': 2, 'frames_gt_60': [252, 260]}
+[2026-12-04 22:27:38 Beijing time (Asia/Shanghai, UTC+8)] local rot steps Elbow_L: {'max_deg': 2.070700104957983, 'n_gt_30': 0, 'n_gt_60': 0, 'frames_gt_60': []}
+[2026-12-04 22:27:38 Beijing time (Asia/Shanghai, UTC+8)] local rot steps Wrist_L: {'max_deg': 0.0, 'n_gt_30': 0, 'n_gt_60': 0, 'frames_gt_60': []}
+[2026-12-04 22:27:38 Beijing time (Asia/Shanghai, UTC+8)] local rot steps Root_M: {'max_deg': 0.0, 'n_gt_30': 0, 'n_gt_60': 0, 'frames_gt_60': []}
+[2026-12-04 22:27:38 Beijing time (Asia/Shanghai, UTC+8)] saved ik_motion.npz
+[2026-12-04 22:27:39 Beijing time (Asia/Shanghai, UTC+8)] rendering skeleton mp4
+[2026-12-04 22:28:01 Beijing time (Asia/Shanghai, UTC+8)] wrote /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_ik_skeleton.mp4 n=186
+[2026-12-04 22:28:01 Beijing time (Asia/Shanghai, UTC+8)] 目标模型蒙皮动画未在本阶段生成：优先交付 IK 骨架 MP4 与关键帧。unimate 环境内有 bpy 4.0 模块、但无 blender 可执行文件。完整 FBX/GLB 蒙皮导出按任务书属于 M6，将在 M6 尝试（只写实验目录，不改原始资产）。
+[2026-12-04 22:28:01 Beijing time (Asia/Shanghai, UTC+8)] wrote /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/IK_REPORT.md
+[2026-12-04 22:28:01 Beijing time (Asia/Shanghai, UTC+8)] === M2 done status=PARTIAL elapsed=23.9s ===
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] === M2 start ===
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] rig J=22 names=['Root_M', 'Spine1_M', 'Hip_L', 'Hip_R', 'Spine2_M', 'Knee_L', 'Knee_R', 'Chest_M', 'Ankle_L', 'Ankle_R', 'Scapula_R', 'Scapula_L', 'Neck_M', 'Toes_L', 'Toes_R', 'Shoulder_R', 'Shoulder_L', 'Head_M', 'Elbow_R', 'Elbow_L', 'Wrist_R', 'Wrist_L']
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] face_pair={'right': 'Shoulder_R', 'left': 'Shoulder_L', 'body_axis': False, 'source': 'shoulder', 'check': False} cond.face_joint_idxs={'r_hip': 15, 'l_hip': 16, 'body_axis': False}
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] cond.scale_factor=0.956049069032627 (already in this cond; not re-applied)
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] FK(offsets, tpos_local) vs tpos_first_frame maxerr=0.000e+00
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] left arm rest lengths upper=0.217779 forearm=0.182583 reach=0.400362
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] M1 30fps T=371 bbox_to_label=[1, 2] p_torso=0 p_arm=1
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] R_desk used for tracked_points (approximate): det=1.0000
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] scale candidates: {'s_height_midtorso_over_torsoY0': 2.214014530470262, 's_rootY_over_torsoY0': 1.96595248881168, 's_skel_arm_over_bbox_long_extent': 0.496558285189238, 's_midtorso_midarm_sep': 0.9180381289478506, 'torso_Y0_target': 0.4515536994866652, 'torso_Y_span_target': 0.0074834558239421645, 'arm_center_span_target': [0.7409356166317884, 0.7468621040525054, 0.6111024476103756], 'skel_arm_shoulder_to_wrist': 0.400223017799623, 'bbox_long_extent': 0.8059940388409758, 'sep0_target': 0.2702061158119868, 'sep_skel_midtorso_midarm': 0.24805951699030257}
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] arm points diag: {'n_mocap': 186, 'n_points': 73, 'finite_per_frame_min_max_median': [73, 73, 73.0], 't_pick_mocap': 0, 'n_finite': 73, 'pca_span_target': 0.3322017331182545, 's_points': 1.2047589699273327}
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] USING scale s=0.496558 source=s_skel_arm_over_bbox_long_extent_and_t0_midarm_model tvec=[-1.38450175e-08  7.75523721e-01  3.33880192e-03]
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] t0 |scaled arm center - tpose shoulder|=0.2676 reach=0.4004
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] bone length max abs deviation from rest: max over joints=1.586e-08
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] wrist vs target: mean=0.2388 max=0.5033 median=0.2044
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] wrist vs used (after clamp): mean=0.0030 max=0.0389
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] unreachable frames: 357/371 max_reach_err=0.5032
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] local rot steps Shoulder_L: {'max_deg': 23.286002793599533, 'n_gt_30': 0, 'n_gt_60': 0, 'frames_gt_60': []}
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] local rot steps Elbow_L: {'max_deg': 39.489107887590876, 'n_gt_30': 4, 'n_gt_60': 0, 'frames_gt_60': []}
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] local rot steps Wrist_L: {'max_deg': 0.0, 'n_gt_30': 0, 'n_gt_60': 0, 'frames_gt_60': []}
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] local rot steps Root_M: {'max_deg': 0.0, 'n_gt_30': 0, 'n_gt_60': 0, 'frames_gt_60': []}
+[2026-12-04 22:30:08 Beijing time (Asia/Shanghai, UTC+8)] saved ik_motion.npz
+[2026-12-04 22:30:10 Beijing time (Asia/Shanghai, UTC+8)] rendering skeleton mp4
+[2026-12-04 22:30:30 Beijing time (Asia/Shanghai, UTC+8)] wrote /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_ik_skeleton.mp4 n=186
+[2026-12-04 22:30:30 Beijing time (Asia/Shanghai, UTC+8)] 目标模型蒙皮动画未在本阶段生成：优先交付 IK 骨架 MP4 与关键帧。unimate 环境内有 bpy 4.0 模块、但无 blender 可执行文件。完整 FBX/GLB 蒙皮导出按任务书属于 M6，将在 M6 尝试（只写实验目录，不改原始资产）。
+[2026-12-04 22:30:30 Beijing time (Asia/Shanghai, UTC+8)] wrote /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/IK_REPORT.md
+[2026-12-04 22:30:30 Beijing time (Asia/Shanghai, UTC+8)] === M2 done status=PARTIAL elapsed=22.0s ===
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] === M2 start ===
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] rig J=22 names=['Root_M', 'Spine1_M', 'Hip_L', 'Hip_R', 'Spine2_M', 'Knee_L', 'Knee_R', 'Chest_M', 'Ankle_L', 'Ankle_R', 'Scapula_R', 'Scapula_L', 'Neck_M', 'Toes_L', 'Toes_R', 'Shoulder_R', 'Shoulder_L', 'Head_M', 'Elbow_R', 'Elbow_L', 'Wrist_R', 'Wrist_L']
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] face_pair={'right': 'Shoulder_R', 'left': 'Shoulder_L', 'body_axis': False, 'source': 'shoulder', 'check': False} cond.face_joint_idxs={'r_hip': 15, 'l_hip': 16, 'body_axis': False}
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] cond.scale_factor=0.956049069032627 (already in this cond; not re-applied)
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] FK(offsets, tpos_local) vs tpos_first_frame maxerr=0.000e+00
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] left arm rest lengths upper=0.217779 forearm=0.182583 reach=0.400362
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] M1 30fps T=371 bbox_to_label=[1, 2] p_torso=0 p_arm=1
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] R_desk used for tracked_points (approximate): det=1.0000
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] scale candidates: {'s_height_midtorso_over_torsoY0': 2.214014530470262, 's_rootY_over_torsoY0': 1.96595248881168, 's_skel_arm_over_bbox_long_extent': 0.496558285189238, 's_midtorso_midarm_sep': 0.9180381289478506, 'torso_Y0_target': 0.4515536994866652, 'torso_Y_span_target': 0.0074834558239421645, 'arm_center_span_target': [0.7409356166317884, 0.7468621040525054, 0.6111024476103756], 'skel_arm_shoulder_to_wrist': 0.400223017799623, 'bbox_long_extent': 0.8059940388409758, 'sep0_target': 0.2702061158119868, 'sep_skel_midtorso_midarm': 0.24805951699030257}
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] arm points diag: {'n_mocap': 186, 'n_points': 73, 'finite_per_frame_min_max_median': [73, 73, 73.0], 't_pick_mocap': 0, 'n_finite': 73, 'pca_span_target': 0.3322017331182545, 's_points': 1.2047589699273327}
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] USING scale s=0.496558 source=s_skel_arm_over_bbox_long_extent_and_t0_midarm_model tvec=[-1.38450175e-08  7.75523721e-01  3.33880192e-03]
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] t0 |scaled arm center - tpose shoulder|=0.2676 reach=0.4004
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] bone length max abs deviation from rest: max over joints=1.586e-08
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] wrist vs target: mean=0.0102 max=0.0515 median=0.0031
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] wrist vs used (after clamp): mean=0.0026 max=0.0139
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] unreachable frames: 82/371 max_reach_err=0.0514
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] local rot steps Shoulder_L: {'max_deg': 16.977838199866227, 'n_gt_30': 0, 'n_gt_60': 0, 'frames_gt_60': []}
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] local rot steps Elbow_L: {'max_deg': 22.887667626714013, 'n_gt_30': 0, 'n_gt_60': 0, 'frames_gt_60': []}
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] local rot steps Wrist_L: {'max_deg': 0.0, 'n_gt_30': 0, 'n_gt_60': 0, 'frames_gt_60': []}
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] local rot steps Root_M: {'max_deg': 0.0, 'n_gt_30': 0, 'n_gt_60': 0, 'frames_gt_60': []}
+[2026-12-04 22:31:25 Beijing time (Asia/Shanghai, UTC+8)] saved ik_motion.npz
+[2026-12-04 22:31:27 Beijing time (Asia/Shanghai, UTC+8)] rendering skeleton mp4
+[2026-12-04 22:31:48 Beijing time (Asia/Shanghai, UTC+8)] wrote /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_ik_skeleton.mp4 n=186
+[2026-12-04 22:31:48 Beijing time (Asia/Shanghai, UTC+8)] 目标模型蒙皮动画未在本阶段生成：优先交付 IK 骨架 MP4 与关键帧。unimate 环境内有 bpy 4.0 模块、但无 blender 可执行文件。完整 FBX/GLB 蒙皮导出按任务书属于 M6，将在 M6 尝试（只写实验目录，不改原始资产）。
+[2026-12-04 22:31:48 Beijing time (Asia/Shanghai, UTC+8)] wrote /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/IK_REPORT.md
+[2026-12-04 22:31:48 Beijing time (Asia/Shanghai, UTC+8)] === M2 done status=PASS elapsed=22.7s ===

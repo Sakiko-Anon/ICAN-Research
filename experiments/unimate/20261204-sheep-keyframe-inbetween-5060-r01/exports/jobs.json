@@ -1,0 +1,42 @@
+[
+  {
+    "tag": "jump_reference",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/manifests/jump_reference",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/jump_reference"
+  },
+  {
+    "tag": "jump_linear",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/manifests/jump_linear",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/jump_linear"
+  },
+  {
+    "tag": "jump_aligned_42",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/manifests/jump_aligned_42",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/jump_aligned_42"
+  },
+  {
+    "tag": "jump_aligned_43",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/manifests/jump_aligned_43",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/jump_aligned_43"
+  },
+  {
+    "tag": "bow_reference",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/manifests/bow_reference",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/bow_reference"
+  },
+  {
+    "tag": "bow_linear",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/manifests/bow_linear",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/bow_linear"
+  },
+  {
+    "tag": "bow_aligned_42",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/manifests/bow_aligned_42",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/bow_aligned_42"
+  },
+  {
+    "tag": "bow_aligned_43",
+    "manifest": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/manifests/bow_aligned_43",
+    "output": "/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-keyframe-inbetween-5060-r01/exports/glb/bow_aligned_43"
+  }
+]

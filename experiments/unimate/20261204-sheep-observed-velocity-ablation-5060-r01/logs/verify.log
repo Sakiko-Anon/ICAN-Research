@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "Technical chain, exact single-variable invariance, observations, artifacts and hashes only; not a claim that motion quality passed.",
+  "primary_model_motion_runs": 4,
+  "counterfactual_runs": 2,
+  "zero_velocity_matches_previous_d_bitwise": true,
+  "exported_and_skinned_glbs": 5,
+  "per_frame_skin_rows": 300,
+  "observed_velocity_rows": 480,
+  "comparison_mp4s_fully_decoded": 2,
+  "quality_outcomes": {
+    "z_42": "fail",
+    "e_42": "fail",
+    "z_43": "fail",
+    "e_43": "fail"
+  }
+}

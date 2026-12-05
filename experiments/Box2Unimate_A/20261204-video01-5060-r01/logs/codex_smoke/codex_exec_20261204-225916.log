@@ -1,0 +1,2849 @@
+RUN_START 2026-12-04 22:59:16 CST
+codex=/home/felix/.local/bin/codex
+codex_version=codex-cli 0.174.0
+cwd_will_be=/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+prompt=/mnt/c/Users/felix/AppData/Local/Temp/codex_smoke_fa_prompt.md
+sandbox_mode=danger-full-access
+forbidden_flags=none (no --dangerously-bypass-approvals-and-sandbox / --yolo / --auto)
+PRESERVED_BLOCKED_SMOKE /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/pre_fullaccess_blocked_20261204-224912
+PRESERVED_FIRST_M3_RUN_STILL_PRESENT /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m3/pre_codex_first_m3_run
+WROTE_BEFORE /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/snapshot_before_20261204-225916.txt
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a24191-2d5b-75a3-ac23-b19865e8a3b2
+--------
+user
+You are the implementer for the next authorized Box2Unimate_A work after a verified M3 PASS and a previous Smoke Test BLOCKED under workspace-write sandbox. Follow this prompt exactly.
+
+# Working root (the only place you may write)
+
+/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/
+
+Windows equivalent: D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261204-video01-5060-r01\
+
+This session may be running under official Codex full access (`-s danger-full-access`). That removes sandbox isolation, but it does NOT authorize writes outside this experiment directory. Write only inside the working root above. Do not modify original DancingBox or UniMate workspaces, weights, or existing experiment results. Do not use --add-dir. Read official sources only.
+
+Do not delete, overwrite, or redo M0–M3 artifacts unless a later measured gate proves them factually wrong. Leave intact:
+- logs/codex_m3/pre_codex_first_m3_run/  (first M3 FAIL evidence)
+- logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/  (previous Smoke BLOCKED evidence; the wrapper archives it)
+- intermediate/m2/attempt1_s1p06/ and intermediate/m2/attempt2_s0497_2CS/
+- existing M0–M3 reports, status JSON, features, and visualizations
+
+You may write new Smoke / M4 files (new reports, logs, scripts, intermediate/m4 or intermediate/smoke). If you replace reports/SMOKE_REPORT.md or logs/smoke_status.json, that is OK only because the previous BLOCKED copies were archived first. Do not edit the archive directory.
+
+# Already done (not end-to-end success)
+
+- Same r01 run. M0 PASS, M1 PASS, M2 PASS with residuals, M3 Feature Round-trip PASS (verified).
+- M3 official _validate_motion True: ric_max=2.7755575615628914e-17, fk_max=2.1468009786529407e-08, feature shape (370, 22, 12), stats key objaverse. Features already on disk:
+  - intermediate/m3/motion_features.npy
+  - intermediate/m3/motion_features_normalized.npy
+  - intermediate/m3/canonical_motion.npz
+  - intermediate/m3/normalization_arrays.npz
+  - intermediate/m3/feature_statistics.json
+- M2 residuals that MUST stay visible: wrist is an estimated Clean-arm-center proxy, not a joint observation; elbow is two-bone IK, not MoCap; scale s=0.496558 is an estimate (height-based ~2.21 was not used); 82/371 frames slightly clamped to Lu+Lf (max reach error ~0.0514); legs and right arm stay at T-pose; no skinned preview (that is M6).
+- Mapping facts: Label 0=desk, 1=torso, 2=left arm (back view); bbox0->label1, bbox1->label2. Joint order is cond['joint_names'], not annotation_reviewed.json index order.
+- Official cond already has scale_factor=0.956 baked into offsets; do not re-apply. M3 canonicalize used scale_factor=1.0.
+- Previous Smoke attempt under `-s workspace-write` was BLOCKED, not FAIL, at 2026-12-04 22:49:12–22:50:03 Beijing time: nvidia-smi exit=255 (NVML blocked by OS), torch found no NVIDIA driver, no weights loaded, no inference, no 32 runs. That evidence is archived. Do not treat it as a completed Smoke Test.
+
+# THIS TASK SCOPE (hard stop after Smoke Test)
+
+Do two things, in order:
+
+1. Re-check GPU with nvidia-smi and torch CUDA BEFORE any model load or inference.
+2. If and only if the GPU is visible and usable, and there is no competing compute job that must be avoided, implement and run the brief's Smoke Test.
+
+Do NOT start the full 32 inference runs in this task, even if Smoke Test passes. That is a later gated task after independent verification. Do not start M5 stitching, M6 export, M7 metrics, or M8.
+
+# Step 1 — nvidia-smi / CUDA (mandatory first)
+
+Use conda env unimate, prefer:
+  /home/felix/miniconda3/envs/unimate/bin/python
+
+Export:
+  TZ=Asia/Shanghai
+  PYTHONDONTWRITEBYTECODE=1
+  HF_HOME=/home/felix/hf-cache
+  HF_HUB_OFFLINE=1
+  TRANSFORMERS_OFFLINE=1
+
+Run and save raw output (with Beijing timestamps) under:
+  logs/nvidia_smi_pre_smoke.txt
+  and a short logs/gpu_precheck.json
+
+Required checks:
+  nvidia-smi
+  python -c "import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
+
+Rules:
+- Local RTX 5060 Laptop only. No remote 5090.
+- If the GPU is still not visible (nvidia-smi or CUDA fails), STOP immediately. Write reports/SMOKE_REPORT.md and logs/smoke_status.json with status BLOCKED (not PASS, not a fabricated FAIL of the generation itself). Include the raw errors. Do not load the UniMate checkpoint. Do not invent workarounds and do not use forbidden CLI flags.
+- If another job is using the GPU (compute processes that are not this Smoke Test, or a clearly occupied card that must be avoided), do NOT kill anything. Stop immediately with status BLOCKED, include the nvidia-smi evidence, and do not load the checkpoint.
+- A mostly idle card with only display/system processes, or WSL memory reserved with "No running processes found", is OK to proceed if CUDA is available. Document the measured memory/utilization/process table.
+- Record whether this check ran under danger-full-access (it should).
+
+# Step 2 — Smoke Test (only if Step 1 allows GPU work)
+
+Implement an independent entry under this experiment directory (do not edit official UniMate or sample.py). Preferred names:
+  scripts/external_inference.py
+  scripts/run_smoke.sh  (or a Python runner invoked from a log-wrapping command)
+
+Reuse official UniMate APIs by importing them; do not reimplement:
+  create_model, create_transport, create_diffusion, create_sample_condition, generate_samples
+
+Official read-only paths:
+  /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/
+  Checkpoint: UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt
+  Config in the same model dir (read max_motion_length from the actual file; expected 60, but measure)
+  cond: /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/assets/tohsaka_rin/tohsaka_rin/cond.npy
+  stats already used in M3: official dataset_stats.npy, key objaverse
+
+Smoke Test as specified:
+  Select ONE complete 60-feature-frame window from mid-video.
+  Feature sequence length is 370 (indices 0..369). Choose a mid window of exactly 60 frames (no shrinking). Prefer a window that does not need end-padding. Record the exact start/end you used. Do not treat any brief window table as a fact until you measure it.
+  Then:
+  1. Load the official model (offline; no downloads, no weight edits, no training).
+  2. Input external x1_known. x1_known MUST be the already-normalized UniMate features from intermediate/m3/motion_features_normalized.npy, sliced to the window. It must not be 3D joint positions.
+  3. Input a spatiotemporal keep_mask compatible with the actual motion tensor shape (brief design: M in {0,1}^{1 x J x 12 x 60}, but match the official generate_samples / inbetween_sample_ode layout you measure).
+  4. Execute ONE generation.
+  5. Check tensor sizes, NaN/Inf, and that an output exists.
+  6. Check that constrained features stay consistent with x1_known on kept channels.
+
+Smoke mask policy (Dense-style for this one window; save a per-frame constraint inventory):
+  - Torso: constrain reliable torso position and orientation channels for all frames in the window.
+  - Wrist: constrain observable position channels for all frames in the window. In reports, still label the wrist as an estimated Clean-arm-center proxy, not a MoCap joint observation.
+  - Elbow: default NOT treated as a real observation; do not keep it as ground truth. The model may complete it.
+  - Unobserved joints (including legs and right arm, which are T-pose estimates): do not apply fake ground-truth constraints.
+  - Velocity channels: keep only if a real usable motion observation exists; otherwise do not keep them.
+  Dense vs Sparse must be different later; this Smoke Test is one Dense-style mid window only.
+
+Inference parameters (measure/confirm from config and the run; do not invent a successful shortcut):
+  - Model: UniML3D f60 v3, checkpoint_step_150000.pt
+  - FPS 30, window 60, batch 1
+  - CFG 3.0
+  - ODE: official fixed-step Euler, 50 steps
+  - Seed 42 for this Smoke Test (do not change the seed if the test fails)
+  - Device: local RTX 5060
+  - Prompt: "An object raises its left arm and lowers it."
+  If the target rig's left/right semantic mapping needs care, follow the already-audited skeleton mapping and cond joint_names (Shoulder_L / Wrist_L are the character-left arm).
+
+Acceptance checks to measure and record:
+  - Output tensor shape matches the official window motion tensor.
+  - No NaN/Inf in the output.
+  - Constrained / kept channels vs x1_known: report max abs error in normalized space. The pre-registered target is < 1e-5 on kept channels. If the official solver does not strictly overwrite kept channels, measure the actual error and do not silently loosen the criterion. If it exceeds 1e-5, status is FAIL.
+  - One generation actually ran on GPU (or record if it unexpectedly ran on CPU, which is a fail/block for this brief).
+  - Record wall time, peak GPU memory from nvidia-smi or torch, seed, prompt, ODE params, input feature hash, mask hash, output feature hash.
+
+# Hard rules
+
+- No new dependency installs, no new model downloads, no training, no weight edits. If something required is missing (including local Flan-T5 / HF cache files needed by the official loader), stop and report. Do not pip install or huggingface download.
+- Do not hide a failure by shrinking or shifting the window, dropping joints/frames, loosening tolerance, skipping checks, or changing the seed.
+- Never mark a failed or blocked stage as PASS.
+- GPU tasks stay serial. Do not kill other processes.
+- Estimates must not be presented as observations. Measure from files. Times in Beijing time (Asia/Shanghai, UTC+8).
+- Record process exit codes in raw logs (RUN_START / RUN_END / exit=...).
+- Official UniMate/DancingBox trees are read-only.
+
+# Deliverables (inside the experiment directory)
+
+- reports/SMOKE_REPORT.md (Chinese is fine). Include: nvidia-smi/CUDA findings (and that this used danger-full-access), window start/end, mask policy and per-frame inventory summary, official APIs used, measured shapes, NaN/Inf, kept-channel errors, timing, peak VRAM, hashes, M2 residuals, PASS/FAIL/BLOCKED, and a clear statement that the 32 runs were not started.
+- reports/CODEX_SMOKE_NOTE.md: what you implemented, commands, exit codes, files touched, gate result.
+- logs/smoke_status.json with at least: stage, status (PASS|FAIL|BLOCKED), time, invocation (danger-full-access), cuda_available, gpu_name, nvidia_smi_summary, window_start, window_end, official_kept_channel_abs_max, kept_tol, has_nan_or_inf, seed, gpu_work_started, full_32_runs_started (must be false), peak_vram, elapsed_s.
+- logs/smoke_runner.log (wrapper around the actual python run, with exit code)
+- logs/nvidia_smi_pre_smoke.txt and logs/gpu_precheck.json
+- intermediate/m4/ or intermediate/smoke/ artifacts: x1_known slice, keep_mask, output features, constraint inventory, hashes
+- visualizations if useful (optional)
+- scripts you add or update for the independent inference entry
+
+# Last message
+
+State explicitly:
+  - Whether the GPU was visible under danger-full-access (nvidia-smi / CUDA findings; GPU name; occupancy)
+  - Smoke Test status PASS, FAIL, or BLOCKED
+  - measured kept-channel max abs error and whether NaN/Inf occurred
+  - window range used
+  - whether the 32 inference runs were correctly NOT started
+  - paths of new/updated files under the experiment directory
+  - process exit codes
+
+Do not self-declare overall experiment acceptance.
+
+codex
+I’ll run the GPU and CUDA precheck before reading model code or loading weights. The precheck will determine whether the Smoke Test can proceed.
+exec
+/bin/bash -lc 'export TZ=Asia/Shanghai PYTHONDONTWRITEBYTECODE=1 HF_HOME=/home/felix/hf-cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+mkdir -p logs
+{
+echo "RUN_START $(date -Iseconds) nvidia-smi"
+nvidia-smi
+smi=$?
+echo "RUN_END $(date -Iseconds) nvidia-smi exit=$smi"
+echo "RUN_START $(date -Iseconds) torch CUDA"
+/home/felix/miniconda3/envs/unimate/bin/python -c "import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
+cuda=$?
+echo "RUN_END $(date -Iseconds) torch CUDA exit=$cuda"
+} > logs/nvidia_smi_pre_smoke.txt 2>&1
+cat logs/nvidia_smi_pre_smoke.txt' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 4331ms:
+RUN_START 2026-12-04T22:59:37+08:00 nvidia-smi
+Fri Dec  4 22:59:37 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.65.06              KMD Version: 616.56        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5060 ...    On  |   00000000:01:00.0  On |                  N/A |
+| N/A   58C    P4             17W /   86W |    2960MiB /   8151MiB |      5%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+RUN_END 2026-12-04T22:59:37+08:00 nvidia-smi exit=0
+RUN_START 2026-12-04T22:59:37+08:00 torch CUDA
+True
+NVIDIA GeForce RTX 5060 Laptop GPU
+RUN_END 2026-12-04T22:59:42+08:00 torch CUDA exit=0
+
+exec
+/bin/bash -lc "ls -la
+ls scripts logs reports
+ls logs/codex_smoke/pre_fullaccess_blocked_20261204-224912
+rg --files -g 'AGENTS.md' -g '*BRIEF*' -g '*smoke*'
+u=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+ls \""'$u"
+ls "$u/outputs/unimate_uniml3d_f60_v3"
+rg -n '"'def (create_model|create_transport|create_diffusion|create_sample_condition|generate_samples|inbetween_sample_ode)' \""'$u" -g '"'*.py'" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 281ms:
+total 0
+drwxrwxrwx 1 felix felix 512 Dec  4 22:49 .
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 ..
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 configs
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 intermediate
+drwxrwxrwx 1 felix felix 512 Dec  4 22:49 logs
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 outputs
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 references
+drwxrwxrwx 1 felix felix 512 Dec  4 22:49 reports
+drwxrwxrwx 1 felix felix 512 Dec  4 22:38 scripts
+drwxrwxrwx 1 felix felix 512 Dec  4 22:38 visualizations
+logs:
+codex_m3
+codex_smoke
+created_at.txt
+gpu_precheck.json
+m0_audit.log
+m0_audit_runner.log
+m0_overlay_fix.log
+m0_overlay_fix_runner.log
+m0_status.json
+m1_geometry.log
+m1_geometry_runner.log
+m1_status.json
+m2_ik.log
+m2_ik_runner.log
+m2_status.json
+m3_features.log
+m3_features_codex_runner.log
+m3_features_runner.log
+m3_status.json
+nvidia_smi_pre_smoke.txt
+smoke_runner.log
+smoke_status.json
+
+reports:
+AUDIT_REPORT.md
+CODEX_M3_NOTE.md
+CODEX_SMOKE_NOTE.md
+IK_REPORT.md
+M0_AUDIT_REPORT.md
+M1_REPORT.md
+M3_REPORT.md
+SMOKE_REPORT.md
+bbox_audit.csv
+source_manifest.json
+
+scripts:
+fix_m0_overlays.py
+m0_audit.py
+m1_geometry.py
+m2_ik.py
+m3_features.py
+CODEX_SMOKE_NOTE.md
+SMOKE_REPORT.md
+gpu_precheck.json
+nvidia_smi_pre_smoke.txt
+smoke_runner.log
+smoke_status.json
+logs/nvidia_smi_pre_smoke.txt
+logs/smoke_runner.log
+logs/smoke_status.json
+logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/smoke_status.json
+logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/smoke_runner.log
+logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/nvidia_smi_pre_smoke.txt
+LICENSE
+README.md
+assets
+configs
+data_process
+outputs
+requirements-5090.txt
+requirements.txt
+scripts
+unimate
+checkpoints
+config.json
+dataset_stats.npy
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/motion_inbetweening.py:119:def inbetween_sample_ode(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/generate.py:40:def generate_samples(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/models/factory.py:30:def create_model(dataset_config, model_config):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/models/factory.py:97:def create_diffusion(scheduler_config, training_config):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/models/factory.py:132:def create_transport(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/conditioning.py:37:def create_sample_condition(
+
+exec
+/bin/bash -lc 'u=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+cat "$u/unimate/inference/generate.py" "$u/unimate/dataset/conditioning.py"
+cat "$u/unimate/inference/motion_inbetweening.py"
+rg -n '"'create_model|create_transport|create_diffusion|create_sample_condition|generate_samples|load_state_dict|Euler|euler' \""'$u/scripts"
+cat "$u/outputs/unimate_uniml3d_f60_v3/config.json"
+rg -n '"'feature|Torso|Wrist|rotation' scripts/m3_features.py" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 43ms:
+"""Sampling utilities for diffusion / flow-matching generation."""
+
+import torch
+import torch.nn as nn
+
+from unimate.utils.logger import get_logger
+
+logger = get_logger(file_name=__file__)
+
+
+class ClassifierFreeSampleModel(nn.Module):
+    """Wrapper that applies classifier-free guidance during sampling.
+
+    Runs the model twice (conditional + unconditional) and interpolates
+    outputs using the guidance scale: out = out_uncond + scale * (out_cond - out_uncond).
+
+    Reference: Ho & Salimans, "Classifier-Free Diffusion Guidance", 2022.
+    https://arxiv.org/abs/2207.12598
+
+    Args:
+        model: Diffusion model (must have cond_mask_prob > 0 from training).
+        cfg_scale: Classifier-free guidance scale (1.0 = no guidance).
+    """
+
+    def __init__(self, model, cfg_scale=1.0):
+        super().__init__()
+        self.model = model
+        self.cfg_scale = cfg_scale
+
+        assert self.model.cond_mask_prob > 0, \
+            'Cannot run guided diffusion on a model not trained with conditional dropout'
+
+    def forward(self, x, timesteps, cond=None):
+        out = self.model(x, timesteps, cond)
+        out_uncond = self.model(x, timesteps, cond, force_mask=True)
+
+        return out_uncond + (self.cfg_scale * (out - out_uncond))
+
+
+def generate_samples(
+    model,
+    cond,
+    motion_shape,
+    diff_model,
+    diffusion,
+    gen_diffusion=None,
+    device=None,
+    cfg_scale=1.0,
+    x1_known=None,
+    keep_mask=None,
+):
+    """Run the generative model to produce motion samples.
+
+    Shared between training-time visualization and standalone inference.
+
+    Args:
+        model: The denoising network (unwrapped, in eval mode).
+        cond: Conditioning dict (tensors already on device).
+        motion_shape: Tuple (B, J, D, T) for the output motion.
+        diff_model: ``"flow"`` or ``"diffusion"``.
+        diffusion: The diffusion schedule (Gaussian DDPM or flow transport).
+        gen_diffusion: ``Sampler`` wrapper for flow transport (required when
+            ``diff_model == "flow"``).
+        device: Target device for noise tensor. Inferred from model if None.
+        cfg_scale: Classifier-free guidance scale (1.0 = no guidance).
+        x1_known: optional ``(B, J, D, T)`` normalized clean motion for
+            in-betweening. When set, ``keep_mask`` must also be set, and
+            ``diff_model`` must be ``"flow"``.
+        keep_mask: optional ``(B, 1, 1, T)`` bool mask — True for frames
+            held fixed at ``x1_known`` during sampling.
+
+    Returns:
+        samples: Tensor of shape ``motion_shape``.
+    """
+    if device is None:
+        device = next(model.parameters()).device
+
+    # Optional classifier-free guidance wrapper. The cfg_scale is logged once
+    # by the caller (sample.py); skip a per-chunk log here to avoid flooding
+    # the output during multi-rep / multi-chunk runs.
+    if cfg_scale > 1.0:
+        sample_model = ClassifierFreeSampleModel(model, cfg_scale=cfg_scale)
+    else:
+        sample_model = model
+
+    inbetween = x1_known is not None or keep_mask is not None
+    if inbetween:
+        if x1_known is None or keep_mask is None:
+            raise ValueError("x1_known and keep_mask must both be set for in-betweening.")
+        if diff_model != "flow":
+            raise NotImplementedError(
+                "In-betweening currently supports diff_model='flow' only."
+            )
+        # Imported lazily so non-inbetween code paths don't pull torchdiffeq
+        # dependencies twice or fail on import errors here.
+        from unimate.inference.motion_inbetweening import inbetween_sample_ode
+        assert gen_diffusion is not None, "gen_diffusion (Sampler) required for flow sampling"
+        return inbetween_sample_ode(
+            sample_model=sample_model,
+            transport=gen_diffusion.transport,
+            cond=cond,
+            x1_known=x1_known,
+            keep_mask=keep_mask,
+            motion_shape=motion_shape,
+            device=device,
+        )
+
+    model_kwargs = dict(cond=cond)
+    noise = torch.randn(motion_shape, device=device)
+
+    if diff_model == "flow":
+        assert gen_diffusion is not None, "gen_diffusion (Sampler) required for flow sampling"
+        model_fn = gen_diffusion.sample_ode()
+        samples = model_fn(noise, sample_model, **model_kwargs)[-1]
+    elif diff_model == "diffusion":
+        samples = diffusion.p_sample_loop(
+            model=sample_model,
+            shape=motion_shape,
+            noise=noise,
+            clip_denoised=False,
+            model_kwargs=model_kwargs,
+            progress=False,
+        )
+    else:
+        raise ValueError(f"Unknown diff_model: {diff_model!r}")
+
+    return samples
+"""Build conditioning batches for sampling / visualization / inference.
+
+``create_sample_condition`` selects reference clips from the loaded
+``MotionDataset`` (see the mode priority in its docstring), reruns the same
+crop → condition-extraction → normalization → padding pipeline used for
+training samples, and collates the result with ``mixture_batch_collate`` so
+the generative model sees exactly the training-time cond format.
+"""
+
+import random
+from typing import Dict, List, Optional, Tuple
+
+import numpy as np
+import torch
+
+from Quaternions import Quaternions
+
+from unimate.configs.schema import MainConfig
+from unimate.dataset.transforms import (
+    apply_cropping, extract_conditions, apply_normalization,
+    apply_padding, build_parent_features,
+)
+from unimate.dataset.mixture.collate import mixture_batch_collate
+from unimate.utils.motion_utils import realign_unimate_clip
+from unimate.utils.topology_utils import compute_edge_indexs
+
+
+def _resolve_dataset(data):
+    """Accept either a Dataset or DataLoader, return the underlying Dataset."""
+    if isinstance(data, torch.utils.data.DataLoader):
+        return data.dataset
+    if isinstance(data, torch.utils.data.Dataset):
+        return data
+    raise ValueError("data must be either a Dataset or DataLoader instance.")
+
+
+def create_sample_condition(
+    config: MainConfig,
+    data,
+    num_samples: int = 3,
+    object_types: Optional[List[str]] = None,
+    test_case_captions: Optional[List[Tuple]] = None,
+    gt_start_frame: Optional[int] = None,
+):
+    """Build a conditioning batch for sampling / visualization / inference.
+
+    Modes (in priority order):
+      1. ``test_case_captions`` — list of
+         ``(object_type, caption, caption_enc[, clip_name])``, where
+         ``caption_enc`` is ``{'caption_emb': (D,)[, 'caption_tokens':
+         (T, D)]}``. One reference
+         clip per entry provides the target skeleton; the clip's own caption
+         is replaced by the user-supplied text + embedding. If a 4th element
+         ``clip_name`` is provided, that exact clip is used (resolved against
+         train then eval motion dicts); otherwise a random clip is picked.
+         The explicit-clip variant is required for motion in-betweening so
+         the generated batch lines up with the GT being clamped at sample
+         time. Used by ``unimate/inference/sample.py``.
+      2. ``object_types`` — pick one train clip and/or one eval clip per
+         listed object_type (each emitted only when its map has clips).
+      3. default — auto-sample ``num_samples`` types per dataset, routed by
+         split mode so visualization always covers both train and eval:
+           * ``'object_type'`` (truebones, objaverse): pick ``num_samples``
+             train types + ``num_samples`` eval types, one random clip each.
+           * ``'clip'`` (mixamo): pick ``num_samples`` types and emit one
+             train + one eval clip per picked type (eval skipped when
+             ``eval_map`` is empty for that type).
+
+    Args:
+        gt_start_frame: when set, the GT clip is cropped starting at this
+            absolute frame index instead of the default random ('tpos') /
+            zero ('first_frame') start. If fewer than
+            ``max_motion_length`` frames remain, the crop is trimmed and the
+            tail is zero-padded. ``cond["motion_length"]`` does NOT report
+            that: it is deliberately pinned to ``max_motion_length`` so the
+            model generates (and attends over) the whole padded window. The
+            caller tracks the real length separately — see
+            ``sample._gt_valid_lengths`` — and trims outputs at save time.
+    """
+    dataset = _resolve_dataset(data)
+    md = dataset.motion_dataset
+
+    topology_cond_type = config.dataset.topology_condition_type
+
+    train_map = md.train_object_motions_map
+    eval_map = md.eval_object_motions_map
+    split_mode = md.split_mode_by_dataset
+
+    def _pick(pool, n):
+        if not pool:
+            return []
+        return random.sample(pool, n) if len(pool) >= n else random.choices(pool, k=n)
+
+    # selection: (object_type, clip_name, split_tag) tuples consumed by the
+    # batch-building loop below. caption overrides keyed by *selection index*
+    # so multiple test cases can share the same reference clip without
+    # overwriting each other's caption.
+    selection = []
+    caption_override_by_idx: Dict[int, Tuple[str, np.ndarray]] = {}
+
+    if test_case_captions is not None:
+        # Reference clip provides topology only; the user override supplies
+        # the caption. Prefer a train clip; fall back to eval for held-out
+        # types. When a 4th tuple element is given, use that exact clip
+        # (in-betweening / motion editing pin a specific GT motion).
+        for entry in test_case_captions:
+            if len(entry) == 4:
+                obj_type, caption, caption_enc, explicit_clip = entry
+            else:
+                obj_type, caption, caption_enc = entry
+                explicit_clip = None
+
+            train_clips = train_map.get(obj_type, [])
+            eval_clips = eval_map.get(obj_type, [])
+
+            if explicit_clip is not None:
+                if explicit_clip in train_clips:
+                    clip_name, tag = explicit_clip, 'train'
+                elif explicit_clip in eval_clips:
+                    clip_name, tag = explicit_clip, 'eval'
+                else:
+                    raise ValueError(
+                        f"clip_name={explicit_clip!r} not found for "
+                        f"object_type={obj_type!r} in train or eval maps."
+                    )
+            else:
+                primary = train_clips or eval_clips
+                tag = 'train' if train_clips else 'eval'
+                if not primary:
+                    continue
+                clip_name = random.choice(primary)
+
+            caption_override_by_idx[len(selection)] = (caption, caption_enc)
+            selection.append((obj_type, clip_name, tag))
+    elif object_types is not None:
+        # One train + one eval clip per requested type when both pools have
+        # entries. With ``test_split_ratio == 0`` or a fully held-out type,
+        # emit just one — no synthetic duplicate.
+        for object_type in object_types:
+            train_clips = train_map.get(object_type, [])
+            eval_clips = eval_map.get(object_type, [])
+            if not (train_clips or eval_clips):
+                continue
+            if train_clips:
+                selection.append((object_type, random.choice(train_clips), 'train'))
+            if eval_clips:
+                selection.append((object_type, random.choice(eval_clips), 'eval'))
+    else:
+        for dataset_type, obj_counts in md.dataset_object_count.items():
+            mode = split_mode.get(dataset_type, 'clip')
+
+            if mode == 'object_type':
+                train_types = [t for t in obj_counts if train_map.get(t)]
+                eval_types = [t for t in obj_counts if eval_map.get(t)]
+                for t in _pick(train_types, num_samples):
+                    selection.append((t, random.choice(train_map[t]), 'train'))
+                for t in _pick(eval_types, num_samples):
+                    selection.append((t, random.choice(eval_map[t]), 'eval'))
+            else:
+                # 'clip' mode: emit train (+eval when present) per picked type.
+                # With test_split_ratio==0 (eval_map empty) the train pool is
+                # not sampled twice just to hit a sample count.
+                all_types = list(obj_counts.keys())
+                for t in _pick(all_types, num_samples):
+                    train_clips = train_map.get(t, [])
+                    eval_clips = eval_map.get(t, [])
+                    if not (train_clips or eval_clips):
+                        continue
+                    if train_clips:
+                        selection.append((t, random.choice(train_clips), 'train'))
+                    if eval_clips:
+                        selection.append((t, random.choice(eval_clips), 'eval'))
+
+    batches = []
+    for sel_idx, (object_type, selected_motion_name, _split_tag) in enumerate(selection):
+        condition = md.cond_dict[object_type].copy()
+        source = md.train_motion_dict if _split_tag == 'train' else md.eval_motion_dict
+        motion_data = source[selected_motion_name].copy()
+        assert motion_data['object_type'] == object_type
+
+        raw_motion = motion_data['motion']  # (F, J, D)
+        parents = motion_data['parents']    # (J,)
+        tpos = np.array(condition['tpos_first_frame'])
+        # Grounded like the training T-pose (Mixture._precompute_object_type_meta).
+        if config.dataset.ground_motion_height:
+            tpos[..., 1] -= tpos[..., 1].min()
+
+        max_motion_length = config.dataset.max_motion_length
+        raw_motion, start_idx = apply_cropping(
+            raw_motion, topology_cond_type, max_motion_length,
+            start_idx=gt_start_frame,
+        )
+
+        # Re-align so frame-0 facing is identity (matches training-time
+        # invariant assumed by the feature pipeline).
+        if config.dataset.realign_feature and start_idx > 0:
+            raw_motion = realign_unimate_clip(raw_motion, parents)
+
+        # Pad tpos (J, 3) to motion feature dim (J, 12): identity 6D
+        # rotation + zero velocity, matching the layout of motion features.
+        feature_len = config.dataset.feature_len
+        if tpos.shape[-1] < feature_len:
+            J = tpos.shape[0]
+            identity_6d = Quaternions.id(1).rotation_matrix(cont6d=True)[0]
+            pad = np.zeros((J, feature_len - 3))
+            pad[:, :6] = identity_6d
+            tpos = np.concatenate([tpos, pad], axis=-1)
+
+        conds = extract_conditions(raw_motion, tpos, topology_cond_type)
+        motion = conds['motion']
+        tpos_first_frame = conds['tpos_first_frame']
+        njoints, nfeats = tpos_first_frame.shape
+
+        # Dataset-level normalization stats (root vs. local split).
+        dataset_type = motion_data['dataset_type']
+        stats = md.dataset_stats[dataset_type]
+        mean = np.zeros((njoints, nfeats))
+        std = np.zeros((njoints, nfeats))
+        mean[0, :], std[0, :] = stats['mean_root'], stats['std_root']
+        mean[1:, :], std[1:, :] = stats['mean_local'], stats['std_local']
+
+        motion = apply_normalization(motion, mean, std)
+        tpos_first_frame = apply_normalization(tpos_first_frame, mean, std)
+
+        # Pad to fixed length so the generator always produces same-shape outputs.
+        motion, _ = apply_padding(motion, max_motion_length)
+
+        parent_feats = build_parent_features(tpos_first_frame, parents)
+        # Reuse the clip's stored eigenvectors (loaded via ``create_condition``)
+        # rather than recomputing: eigendecomposition signs are arbitrary, and
+        # the stored copy is the sign-pinned version the model saw at training
+        # time (matters for the non-sign-invariant WIRE spectral backend).
+        spectral_feats = motion_data['spectral_feats']
+
+        batch = {
+            'motion': motion,
+            'max_motion_length': config.dataset.max_motion_length,
+            # Always the full window, even for a short crop: the model is
+            # asked to generate every frame. See the gt_start_frame note above.
+            'motion_length': max_motion_length,
+            'max_joints': config.dataset.max_joints,
+            'parents': parents,
+            'edge_indexs': compute_edge_indexs(parents),
+            'tpos_first_frame': tpos_first_frame,
+            'tpos_first_frame_parents': parent_feats['tpos_first_frame_parents'],
+            'offsets': motion_data['offsets'],
+            'joint_graph_dist': motion_data['joint_graph_dist'],
+            'joint_relations': motion_data['joint_relations'],
+            'joint_depths': motion_data['joint_depths'],
+            'spectral_feats': spectral_feats,
+            'joint_names_emb': motion_data['joint_names_emb'],
+            'object_type': object_type,
+            'start_idx': start_idx,
+            'mean': mean,
+            'std': std,
+            'split_tag': _split_tag,
+        }
+
+        if sel_idx in caption_override_by_idx:
+            caption, caption_enc = caption_override_by_idx[sel_idx]
+            batch['caption'] = caption
+            # caption_enc is {'caption_emb': (D,)[, 'caption_tokens': (T, D)]};
+            # a caller that only produced the pooled vector still works.
+            batch.update(caption_enc)
+        else:
+            for key in ('caption', 'caption_emb', 'caption_tokens'):
+                if key in motion_data:
+                    batch[key] = motion_data[key]
+
+        batches.append(batch)
+
+    motion, cond = mixture_batch_collate(batches)
+    return motion, cond
+"""Motion in-betweening via replacement-style flow-matching inference.
+
+Given a clean ground-truth motion ``x1_known`` and a temporal ``keep_mask``
+marking which frames to hold fixed, run the flow ODE on the remaining frames
+while pinning the kept slice to the analytical interpolant
+``(1 - t) * eps + t * x1_known`` at every step. With a linear interpolant
+(``path.ICPlan``) and a velocity-prediction model this is exact: at ``t = 1``
+the kept frames equal ``x1_known``.
+
+Mirrors RePaint (Lugmayr et al. 2022) for diffusion, but for flow matching
+the analytic interpolant removes the need for forward/back resampling loops —
+one pass of fixed-step Euler with replacement is sufficient.
+
+Only supports ``diff_model == "flow"`` with ``ModelType.VELOCITY`` and
+``PathType.LINEAR`` — i.e. every current config in this repo. Diffusion-model
+in-betweening would need a separate RePaint variant.
+"""
+
+from typing import List, Optional, Sequence, Tuple
+
+import torch
+
+from unimate.utils.logger import get_logger
+
+logger = get_logger(file_name=__file__)
+
+
+# ---------------------------------------------------------------------------
+# Keep-frame spec parsing
+# ---------------------------------------------------------------------------
+
+
+def parse_keep_frames(spec: str) -> List[int]:
+    """Parse a comma-separated list of signed integer indices.
+
+    Negative indices are kept as-is here and resolved against the per-clip
+    valid frame count in :func:`build_keep_mask`. Duplicates are de-duplicated
+    after resolution, not at parse time (a user listing ``0,-1`` for a 1-frame
+    clip should still produce a single kept index, not an error).
+
+    Examples:
+        ``"0,-1"``        → ``[0, -1]``        (first + last frame)
+        ``"0,1,-2,-1"``   → ``[0, 1, -2, -1]`` (first two + last two)
+    """
+    if not spec.strip():
+        raise ValueError("keep_frames spec is empty.")
+    out: List[int] = []
+    for tok in spec.split(','):
+        tok = tok.strip()
+        if not tok:
+            continue
+        try:
+            out.append(int(tok))
+        except ValueError as e:
+            raise ValueError(
+                f"keep_frames: cannot parse {tok!r} as integer ({spec!r})."
+            ) from e
+    if not out:
+        raise ValueError(f"keep_frames spec parsed to empty list: {spec!r}.")
+    return out
+
+
+def build_keep_mask(
+    motion_lengths: torch.Tensor,
+    keep_indices: List[int],
+    max_T: int,
+    device: torch.device,
+    labels: Optional[Sequence[str]] = None,
+) -> Tuple[torch.Tensor, List[int]]:
+    """Build a ``(B, 1, 1, T)`` boolean keep-mask plus the resolved indices.
+
+    Indices resolve against ``max_T`` (so ``-1`` is always the last
+    generation slot, e.g. frame 59 when ``max_T = 60``) and clamp to
+    ``[0, max_T - 1]``. The mask is identical across the batch — the only
+    per-sample concern is that some clips are shorter than ``max_T`` and
+    need their ``x1_known`` patched so the kept slot ≥ ``T_i`` holds the
+    clip's last real frame; that patch lives in the caller (sample.py).
+
+    Args:
+        motion_lengths: ``(B,)`` long tensor of per-sample valid frame counts.
+            Only used here for logging — the resolution itself uses ``max_T``.
+        keep_indices: signed indices; negatives count from ``max_T``.
+        max_T: padded temporal length (``cond["lengths_mask"]`` width).
+        device: target device.
+        labels: optional per-sample labels (clip names) for logging.
+
+    Returns:
+        ``(mask, resolved_indices)``. ``resolved_indices`` is the sorted list
+        of absolute positions to clamp; callers use it to fix up ``x1_known``
+        for short clips.
+    """
+    B = motion_lengths.shape[0]
+    resolved = sorted({
+        max(0, min(k if k >= 0 else max_T + k, max_T - 1))
+        for k in keep_indices
+    })
+    mask = torch.zeros((B, 1, 1, max_T), dtype=torch.bool, device=device)
+    for idx in resolved:
+        mask[:, 0, 0, idx] = True
+
+    for i in range(B):
+        T_i = int(motion_lengths[i].item())
+        out_of_gt = [idx for idx in resolved if idx >= T_i]
+        label = labels[i] if labels is not None else f"sample[{i}]"
+        note = (f" (slots {out_of_gt} ≥ T_i clamp to GT's last frame)"
+                if out_of_gt else "")
+        logger.info(
+            f"build_keep_mask: {label} → valid_length={T_i}, "
+            f"keep_indices={resolved}{note}"
+        )
+    return mask, resolved
+
+
+# ---------------------------------------------------------------------------
+# Replacement-style ODE sampler
+# ---------------------------------------------------------------------------
+
+
+def inbetween_sample_ode(
+    sample_model,
+    transport,
+    cond: dict,
+    x1_known: torch.Tensor,
+    keep_mask: torch.Tensor,
+    motion_shape,
+    *,
+    num_steps: int = 50,
+    device: torch.device,
+) -> torch.Tensor:
+    """Fixed-step Euler ODE with per-step replacement of the kept slice.
+
+    Mask-shape-agnostic: the sampler clamps whatever ``keep_mask`` selects,
+    so the same routine handles temporal in-betweening (``(B, 1, 1, T)``
+    mask), spatial motion editing (``(B, J, 1, 1)`` mask), or any
+    combination as long as the mask broadcasts to ``(B, J, D, T)``.
+
+    Args:
+        sample_model: denoising network (already CFG-wrapped if cfg > 1).
+        transport: the ``Transport`` instance from the ``Sampler`` (needed
+            for the integration interval ``[t0, t1]``).
+        cond: conditioning dict (tensors already on device). Forwarded to
+            ``sample_model`` as the ``cond=`` keyword at every step.
+        x1_known: ``(B, J, D, T)`` normalized ground-truth motion. Values
+            outside ``keep_mask`` are ignored.
+        keep_mask: bool tensor broadcastable to ``(B, J, D, T)``; True where
+            the GT is pinned. Common shapes:
+              * ``(B, 1, 1, T)`` — temporal in-betweening (keep frames).
+              * ``(B, J, 1, 1)`` — spatial motion editing (keep joints).
+        motion_shape: ``(B, J, D, T)`` — output shape (used to sample noise).
+        num_steps: number of Euler steps. Replacement needs a fixed-step
+            solver — the kept slice has to be re-pinned at each known ``t``,
+            which an adaptive solver's internal stages do not expose — so
+            this path does NOT use ``Sampler.sample_ode``'s default
+            ``dopri5``. The three application modes therefore integrate the
+            same ODE with a different (lower-order, fixed) discretization
+            than plain text-conditioned sampling does.
+        device: target device.
+
+    Returns:
+        ``(B, J, D, T)`` final sample. Positions selected by ``keep_mask``
+        equal ``x1_known`` (modulo the epsilon end-stop).
+    """
+    t0, t1 = transport.check_interval(
+        transport.train_eps,
+        transport.sample_eps,
+        sde=False, eval=True, reverse=False, last_step_size=0.0,
+    )
+
+    # Fixed noise — both the initial state and the per-step interpolant
+    # reuse the same eps so kept frames trace the exact training-time path
+    # x_t = (1-t) eps + t x_1.
+    eps = torch.randn(motion_shape, device=device)
+    x = eps.clone()
+
+    # Mask must broadcast to (B, J, D, T). The replacement math is identical
+    # whichever axes the mask collapses on — see inbetween (keep frames) vs.
+    # motion editing (keep joints) for the two common cases.
+    mask = keep_mask
+
+    def _replace(x_t, t_scalar):
+        t_blend = (1.0 - t_scalar) * eps + t_scalar * x1_known
+        return torch.where(mask, t_blend, x_t)
+
+    # Initial state: pin the kept frames to their t=t0 interpolant value.
+    x = _replace(x, t0)
+
+    ts = torch.linspace(t0, t1, num_steps + 1, device=device)
+
+    for i in range(num_steps):
+        t_cur = ts[i]
+        t_next = ts[i + 1]
+        dt = t_next - t_cur
+
+        t_batch = torch.full((x.size(0),), t_cur.item(), device=device, dtype=x.dtype)
+        v = sample_model(x, t_batch, cond=cond)
+        x = x + dt * v
+        x = _replace(x, t_next)
+
+    return x
+{
+ "experiment": {
+  "name": "uniml3d_60frames_graph_adaln",
+  "output_dir": "./outputs/uniml3d_60frames_graph_adaln"
+ },
+ "truebones": {
+  "type": "truebones",
+  "path": "dataset/features/truebones",
+  "objects_subset": "all"
+ },
+ "mixamo": {
+  "type": "mixamo",
+  "path": "dataset/features/mixamo"
+ },
+ "objaverse": {
+  "type": "objaverse",
+  "path": "dataset/features/objaverse",
+  "objects_num": -1,
+  "filter_object": false
+ },
+ "dataset": {
+  "dataset_list": [
+   "truebones",
+   "mixamo",
+   "objaverse"
+  ],
+  "topology_condition_type": "tpos",
+  "motion_repr": "unimate",
+  "max_motion_length": 60,
+  "max_joints": 71,
+  "min_joints": 5,
+  "max_depth": 20,
+  "feature_len": 12,
+  "use_dataset_stats": false,
+  "balanced_stats": false,
+  "tie_std": false,
+  "sampler_alpha": 0.5,
+  "sampler_dataset_alpha": null,
+  "sampler_dataset_weights": {
+   "truebones": 0.183,
+   "mixamo": 0.223,
+   "objaverse": 0.594
+  },
+  "test_split_ratio": 0.0,
+  "split_seed": 42,
+  "use_addition_aug": true,
+  "use_removal_aug": true,
+  "use_pooling_aug": true,
+  "use_perturbation_aug": true,
+  "ground_motion_height": true,
+  "realign_feature": true,
+  "generic_caption_prob": 0.35,
+  "detail_caption_prob": 0.25
+ },
+ "model": {
+  "attention": "graph",
+  "text_cond": "adaln",
+  "latent_dim": 512,
+  "ff_size": 2048,
+  "num_layers": 10,
+  "num_heads": 8,
+  "dropout": 0.0,
+  "use_spectral_rope": true,
+  "max_freqs": 8,
+  "use_signnet": true,
+  "cond_mode": "text",
+  "cond_mask_prob": 0.1,
+  "use_joint_name_emb": true,
+  "use_graph_emb": false,
+  "use_depth_emb": true,
+  "concat_parent_features": true,
+  "num_tpos_queries": 4,
+  "inject_tpos_to_adaln": true,
+  "use_graph_attn_bias": true,
+  "share_graph_attn_bias": false,
+  "gradient_checkpointing": false,
+  "text_encoder_type": "t5",
+  "text_encoder_version": "google/flan-t5-base"
+ },
+ "scheduler": {
+  "diffusion_steps": 100,
+  "timestep_respacing": "",
+  "rescale_timesteps": false,
+  "noise_schedule": "cosine",
+  "scale_beta": 1.0,
+  "predict_xstart": true,
+  "learn_sigma": false,
+  "sigma_small": true
+ },
+ "training": {
+  "batch_size": 16,
+  "num_workers": 8,
+  "seed": 10,
+  "diff_model": "flow",
+  "learning_rate": 0.0001,
+  "weight_decay": 1e-05,
+  "adam_beta1": 0.9,
+  "adam_beta2": 0.99,
+  "max_grad_norm": 1.0,
+  "gradient_accumulation_steps": 1,
+  "warmup_ratio": 0.03,
+  "min_lr_ratio": 0.05,
+  "num_epochs": null,
+  "num_steps": 150000,
+  "log_interval": 50,
+  "save_interval": 10000,
+  "lambda_geo": 0.5,
+  "lambda_smooth": 0.1,
+  "t_sampling": "logit_normal",
+  "t_logit_mean": 0.0,
+  "t_logit_std": 1.0,
+  "use_ema": true,
+  "ema_decay": 0.9999,
+  "balanced": true
+ },
+ "sampling": {
+  "model_path": null,
+  "output_dir": null,
+  "seed": 10,
+  "object_type": null,
+  "num_samples": 2,
+  "num_repetitions": 3,
+  "device": "cuda",
+  "cfg_scale": 3.0
+ }
+}2:"""M3: UniMate official motion features, one-sequence canonicalization, official
+3:normalization, and feature round-trip.
+96:    logp = out_log / "m3_features.log"
+108:    local_in = np.asarray(ik["local_rotations"], dtype=np.float64)  # WXYZ, raw tpos space
+112:    tpos_lr = np.asarray(ik["tpos_local_rotations"], dtype=np.float64)
+115:    log(f"IK motion poses={Tpose} joints={J} expected features={Tpose-1}")
+124:    cond_tpos_lr = np.asarray(entry["tpos_local_rotations"], dtype=np.float64)
+161:        rotations=Quaternions(local_in),
+195:    local_c = np.asarray(anim_c.rotations.qs, dtype=np.float64)  # WXYZ
+212:    # rebase local rotations vs T-pose (official dataset loader)
+217:    log(f"features shape={feats.shape} (expect ({Tpose-1}, {J}, 12))")
+219:        log("ERROR: unexpected feature shape")
+223:    log(f"features nan={n_nan} inf={n_inf}")
+263:    log(f"norm features nan={int(np.isnan(feats_norm).sum())} inf={int(np.isinf(feats_norm).sum())}")
+265:    np.save(out_int / "motion_features.npy", feats)
+266:    np.save(out_int / "motion_features_normalized.npy", feats_norm)
+271:        local_rotations=local_c,
+275:        feature_fk_tpos_offsets=offsets_fk,
+278:        tpos_local_rotations=tpos_lr,
+285:        n_feature_frames=np.array(feats.shape[0]),
+289:        local_rotation_space=np.array("canonical_world_after_align_initial_facing_not_tpos_rebased"),
+290:        feature_local_rotation_space=np.array("tpos_rebased_via_compute_rots_from_tpos"),
+293:    log("saved motion_features.npy, motion_features_normalized.npy, canonical_motion.npz")
+314:    log(f"Offset control (same features and canonical poses): {offset_diagnostics}")
+389:    # recovered root facing from feature channels (official recover)
+392:    # compare to facing[:-1] (features correspond to pose frames 0..T-2)
+397:    log(f"decoded root from features {face_feat_stats}")
+401:    rot_ang = quat_ang(rec_anim.rotations.qs[:, has_child], rebased.qs[:-1, has_child])
+411:    log(f"rotation recovery {rot_stats}")
+426:    feature_statistics = {
+428:        "n_feature_frames": int(feats.shape[0]),
+430:        "feature_shape": list(feats.shape),
+463:            "decoded_root_from_features": face_feat_stats,
+464:            "rotations": rot_stats,
+471:    write_json(out_int / "feature_statistics.json", feature_statistics)
+481:        "feature_shape": list(feats.shape),
+495:        feature_statistics=feature_statistics, denorm_err=denorm_err,
+508:    i_wr = names.index("Wrist_L") if "Wrist_L" in names else J - 1
+513:    for ax, j, title in [(axes[0,0], i_root, "Root X-Z"), (axes[0,1], i_wr, "Wrist_L X-Z")]:
+520:    for ax, j, title in [(axes[1,0], i_root, "Root Y"), (axes[1,1], i_wr, "Wrist_L Y")]:
+524:        ax.set_xlabel("feature frame"); ax.set_ylabel("Y"); ax.set_title(title)
+536:    ax.set_xlabel("feature frame"); ax.set_ylabel("meters in skeleton units (Euclidean)")
+549:    ax.set_xticklabels(names, rotation=90, fontsize=7)
+567:    residuals = g["feature_statistics"]["m2_residuals_carried"]
+604:    add("- **Scale：传入 scale_factor=1.0**。M2 已使用官方 cond 的 `offsets` / T-pose 单位。若再按直径缩放到 2.0，或再次乘上 cond 里已经用过的 0.956，会改变模型期望的骨长。这一点已写入 `feature_statistics.json`。")
+609:    add(json.dumps(g["feature_statistics"]["canonicalize"], indent=2, ensure_ascii=False))
+648:    add(json.dumps(g["feature_statistics"]["fk_offset_diagnostics"], indent=2))
+653:    add("    → official feature extraction (370 x 22 x 12)")
+673:        "decoded_root_from_features": g["face_feat_stats"],
+674:        "rotations": g["rot_stats"],
+680:    add("- `intermediate/m3/motion_features.npy`")
+681:    add("- `intermediate/m3/motion_features_normalized.npy`")
+682:    add("- `intermediate/m3/feature_statistics.json`")
+686:    add("- `logs/m3_features.log`、`logs/m3_status.json`")
+
+exec
+/bin/bash -lc "u=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+rg -n 'create_|load_|seed|motion_shape|device|stats' \""'$u/unimate/inference/sample.py"
+rg -n '"'def |torch.save|mkdir|open\\(' \""'$u/unimate/utils/logger.py"
+rg -n '"'def encode|def create_condition|class .*Dataset|def load_config' \""'$u/unimate"
+rg -n '"'Torso|torso|Root|Wrist' reports/M3_REPORT.md reports/IK_REPORT.md | head -35
+ls -lah \""'$u/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt"
+ls -la /home/felix/hf-cache/hub/models--google--flan-t5-base/snapshots' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 171ms:
+24:from accelerate.utils import set_seed
+29:from unimate.dataset.conditioning import create_sample_condition
+30:from unimate.dataset.factory import create_dataset, create_skeleton_dataset
+40:from unimate.models.factory import create_diffusion, create_model, create_transport
+42:from unimate.models.text_encoder.factory import create_text_encoder
+66:    seed: Optional[int] = None
+137:    # Dataset whose normalization stats apply to every asset that is not a
+139:    # the rig_preprocess summary.json's stats_dataset / reference / profile,
+140:    # else objaverse. Irrelevant for a run with one global stats pool.
+190:        diffusion = create_transport(training_config=config.training)
+193:        diffusion = create_diffusion(
+201:def _load_checkpoint(model, model_path: str, config: MainConfig):
+204:    model.load_state_dict(state_dict.get('model_state_dict', state_dict))
+213:        ema_model.load_state_dict(state_dict['ema_state_dict'])
+219:def _make_text_encoder(config: MainConfig, device: torch.device):
+222:    return create_text_encoder(
+225:        device=str(device),
+257:    same priority as :func:`create_sample_condition` — and verify the
+274:def _load_test_cases_from_dataset(dataset) -> List[TestCase]:
+498:            md.add_cond_object(name, asset.cond, asset.stats_dataset,
+577:    was generated for (cond file and key, joint order, canonical GLB, stats
+625:                                  'cfg_scale': cfg_scale, 'seed': args.seed, 'mode': mode})
+639:def _resolve_stats_path(exp_dir: str) -> Optional[str]:
+640:    """Return path to ``dataset_stats.npy`` in ``exp_dir``, or ``None``."""
+641:    candidate = os.path.join(exp_dir, "dataset_stats.npy")
+715:def _load_captions_map(path: str) -> Dict[str, str]:
+742:                      device: torch.device) -> torch.Tensor:
+761:        dtype=torch.long, device=device,
+773:    device: torch.device,
+782:    When ``args.inbetween`` is set, ``create_sample_condition`` returns the
+792:    # create_sample_condition pick a random clip of the same object_type,
+823:    use_cuda_sync = device.type == 'cuda'
+837:    captions_map: Dict[str, str] = _load_captions_map(captions_path)
+850:                # clip per case, so create_sample_condition's own sampling
+852:                gt_motion, cond = create_sample_condition(
+861:                    k: v.to(device) if torch.is_tensor(v) else v
+865:                motion_shape = (
+887:                        max_T, device,
+890:                        valid_lengths, keep_frame_indices, max_T, device,
+893:                    x1_known = gt_motion.to(device)
+919:                        device,
+921:                    x1_known = gt_motion.to(device)
+933:                        max_T, device,
+957:                    torch.cuda.synchronize(device)
+963:                    motion_shape=motion_shape,
+967:                    device=device,
+974:                    torch.cuda.synchronize(device)
+1053:    device: torch.device,
+1063:    once via ``create_sample_condition`` and the per-segment cond is built
+1079:    captions_map: Dict[str, str] = _load_captions_map(captions_path)
+1086:    motion_shape = (
+1099:                _, cond = create_sample_condition(
+1105:                    k: v.to(device) if torch.is_tensor(v) else v
+1122:                        enc['caption_emb']).to(device=device, dtype=dtype).unsqueeze(0)
+1125:                            device=device, dtype=dtype).unsqueeze(0)   # (1, T, D)
+1128:                            toks.shape[:2], dtype=torch.bool, device=device)
+1135:                    motion_shape=motion_shape,
+1142:                    device=device,
+1197:                   stats_path: Optional[str], device: torch.device):
+1205:        if stats_path is None:
+1207:                f"No dataset_stats.npy in {args.exp_dir}: stats are recomputed from the "
+1209:        dataset = create_dataset(dataset_config=config.dataset, model_config=config.model,
+1210:                                 inference=True, stats_path=stats_path)
+1211:        cases = _load_test_cases_from_dataset(dataset)
+1222:    if stats_path is None:
+1224:            f"No dataset_stats.npy in {args.exp_dir}: sampling needs the run's "
+1229:    dataset = create_skeleton_dataset(config.dataset, config.model, stats_path)
+1230:    encoder = _make_text_encoder(config, device)
+1292:    if args.seed is not None:
+1293:        set_seed(args.seed)
+1294:        logger.info(f"Set random seed to [{args.seed}]")
+1296:    device = torch.device(config.sampling.device)
+1297:    stats_path = _resolve_stats_path(args.exp_dir)
+1298:    # Test cases are encoded before the diffusion model moves to the device,
+1300:    dataset, cases, assets = _prepare_cases(args, config, cfg_scale, stats_path, device)
+1305:    model = create_model(
+1312:    _load_checkpoint(model, model_path, config)
+1314:    model.to(device)
+1329:        device=device,
+26:def zero_rank(func):
+28:    def wrapper(*args, **kwargs):
+49:    def __init__(self, file_name: str = "log", log_dir: str = None,
+87:    def debug(self, message):
+91:    def info(self, message):
+95:    def warning(self, message):
+99:    def error(self, message):
+103:    def critical(self, message):
+111:    def _resolve_level(level: str) -> int:
+124:        def format(self, record):
+143:def get_logger(file_name: Optional[str] = None,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/tools/precompute_text_emb.py:122:def encode_texts(texts, encoder, chunk_size, label):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:85:def create_condition(cond_dict, max_freqs=8):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:214:class MotionDataset(data.Dataset):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:1693:class SkeletonDataset(data.Dataset):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py:1866:class Mixture(data.Dataset):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/configs/schema.py:74:class DatasetConfig:
+reports/IK_REPORT.md:14:| Wrist 轨迹与有效 BBox 约束基本一致 | 是 | 相对估计目标的中位误差 0.0031，最大 0.0515；不可达帧比例 0.221 |
+reports/IK_REPORT.md:39:  "Wrist_R": 1.3639804008480638e-09,
+reports/IK_REPORT.md:40:  "Wrist_L": 1.1644708863833841e-08
+reports/IK_REPORT.md:50:- 操作手臂：角色左臂 `Scapula_L → Shoulder_L → Elbow_L → Wrist_L`。
+reports/IK_REPORT.md:68:  "s_height_midtorso_over_torsoY0": 2.214014530470262,
+reports/IK_REPORT.md:69:  "s_rootY_over_torsoY0": 1.96595248881168,
+reports/IK_REPORT.md:71:  "s_midtorso_midarm_sep": 0.9180381289478506,
+reports/IK_REPORT.md:72:  "torso_Y0_target": 0.4515536994866652,
+reports/IK_REPORT.md:73:  "torso_Y_span_target": 0.0074834558239421645,
+reports/IK_REPORT.md:82:  "sep_skel_midtorso_midarm": 0.24805951699030257,
+reports/IK_REPORT.md:85:  "s_attempt1_source": "mean(s_points, s_midtorso_midarm_sep)",
+reports/IK_REPORT.md:127:  "Wrist_L": {
+reports/IK_REPORT.md:133:  "Root_M": {
+reports/M3_REPORT.md:36:只做一次，不对每个 60 帧窗口重定 Facing 或 Root Origin。官方步骤：`align_initial_facing` → `align_root_xz_to_origin` → 缩放 → `align_root_to_ground`。
+reports/M3_REPORT.md:39:- **Root XZ**：用官方函数把整段相对这一次算出的初始 XZ 原点平移，不按窗口重新累计。
+reports/M3_REPORT.md:122:        "joint": "Wrist_L",
+reports/M3_REPORT.md:178:        "joint": "Wrist_L",
+reports/M3_REPORT.md:196:        "joint": "Wrist_R",
+reports/M3_REPORT.md:234:        "joint": "Wrist_L",
+reports/M3_REPORT.md:252:        "joint": "Wrist_R",
+-rwxrwxrwx 1 felix felix 1.2G Nov 21 22:03 /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt
+total 12
+drwxr-xr-x 3 felix felix 4096 Nov 21 22:46 .
+drwxr-xr-x 6 felix felix 4096 Nov 21 22:48 ..
+drwxr-xr-x 2 felix felix 4096 Nov 21 22:46 7bcac572ce56db69c1ea7c8af255c5d7c9672fc2
+
+exec
+/bin/bash -lc "u=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+sed -n '175,255p;470,510p;850,875p;1270,1322p' \""'$u/unimate/inference/sample.py"
+sed -n '"'1693,1865p' \""'$u/unimate/dataset/mixture/dataset.py"
+cat "$u/unimate/dataset/mixture/collate.py" | head -175
+sed -n '"'45,60p' reports/IK_REPORT.md
+rg -n 'feature.*\\[|ric|root_rot' \""'$u/unimate/utils/motion_utils.py" | head -35
+rg -n '"'sys.path' scripts/m3_features.py
+ls -lL /home/felix/hf-cache/hub/models--google--flan-t5-base/snapshots/*" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 20ms:
+    if not candidates:
+        raise FileNotFoundError(f"No checkpoint_step_*.pt files in {ckpt_dir!r}")
+
+    step_re = re.compile(r"checkpoint_step_(\d+)\.pt$")
+
+    def _step(p):
+        m = step_re.search(os.path.basename(p))
+        return int(m.group(1)) if m else -1
+
+    return config_path, max(candidates, key=_step)
+
+
+def _build_diffusion(config: MainConfig):
+    """Return ``(diffusion, gen_diffusion)`` based on ``training.diff_model``."""
+    if config.training.diff_model == 'flow':
+        diffusion = create_transport(training_config=config.training)
+        return diffusion, Sampler(diffusion)
+    if config.training.diff_model == 'diffusion':
+        diffusion = create_diffusion(
+            scheduler_config=config.scheduler,
+            training_config=config.training,
+        )
+        return diffusion, None
+    raise ValueError(f"Unknown diff_model: {config.training.diff_model!r}")
+
+
+def _load_checkpoint(model, model_path: str, config: MainConfig):
+    """Load weights into ``model`` in place; apply EMA shadow if available."""
+    state_dict = torch.load(model_path, map_location='cpu')
+    model.load_state_dict(state_dict.get('model_state_dict', state_dict))
+
+    if config.training.use_ema and 'ema_state_dict' in state_dict:
+        logger.info("Loading EMA weights into model parameters.")
+        ema_model = EMAModel(
+            parameters=model.parameters(),
+            decay=config.training.ema_decay,
+            use_ema_warmup=True,
+        )
+        ema_model.load_state_dict(state_dict['ema_state_dict'])
+        ema_model.copy_to(model.parameters())
+    else:
+        logger.info("Using standard model weights (no EMA).")
+
+
+def _make_text_encoder(config: MainConfig, device: torch.device):
+    # pool=False so a prompt yields its token sequence; ``_encode_prompt``
+    # derives the pooled vector from it, the same rule the data loader uses.
+    return create_text_encoder(
+        encoder_type=config.model.text_encoder_type,
+        encoder_version=config.model.text_encoder_version,
+        device=str(device),
+        pool=False,
+    )
+
+
+def _encode_prompt(encoder, text: str) -> CaptionEnc:
+    """Encode one prompt -> ``{'caption_emb': (D,), 'caption_tokens': (T, D)}``.
+
+    Padding is dropped by the attention mask, so the mean over the kept rows
+    is exactly the encoder's own pooled output — including for the empty
+    prompt, whose mask is all zeros and which therefore pools to the zero
+    vector the unconditional reference has always been.
+    """
+    with torch.no_grad():
+        inputs = encoder.tokenize(text)
+        hidden = encoder(inputs)                                   # (1, T, D)
+    tokens = sequences_from_hidden(hidden.detach().cpu(),
+                                   inputs['attention_mask'].cpu())[0]
+    return {'caption_emb': pool(tokens), 'caption_tokens': tokens}
+
+
+def _release_gpu():
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+
+def _resolve_clip_name(dataset, obj_type: str, clip_id: str) -> Optional[str]:
+    """Find the dataset key whose stem matches ``clip_id`` for ``obj_type``.
+
+    Motion-dict keys are filenames (typically with a ``.npz`` extension);
+        raise ValueError("No test case names a usable asset (see the warnings above).")
+    return kept, assets
+
+
+def _register_assets(dataset, assets: Dict[str, Asset], specs: List[CaseSpec],
+                     needs_gt: bool, config: MainConfig,
+                     cache_dirs: Tuple[str, ...] = ()) -> Dict[str, Asset]:
+    """Add the assets to a :class:`SkeletonDataset` (with the clips the cases
+    pin when *needs_gt*). Joint names come from the feature directories'
+    caches (*cache_dirs*: the run's, where present) before any is encoded.
+    Returns the assets that registered; one the model cannot take (too many
+    joints, not a canonical cond) is dropped with a warning."""
+    md = dataset.motion_dataset
+    md.merge_joint_name_cache(sorted({a.joint_cache_dir for a in assets.values()
+                                      if a.joint_cache_dir} | set(cache_dirs)))
+    clip_ids: Dict[str, set] = {}
+    for spec in specs:
+        if spec.clip:
+            clip_ids.setdefault(spec.asset.name, set()).add(spec.clip)
+    lo = config.dataset.min_joints
+    usable = {}
+    for name, asset in assets.items():
+        n_joints = len(asset.cond['parents'])
+        if n_joints < lo:
+            logger.warning(f"{name!r} has {n_joints} joints, fewer than the {lo} the run "
+                           f"trained on; expect weaker motion.")
+        clip_files = asset.clip_files(clip_ids.get(name, ())) if needs_gt else ()
+        try:
+            md.add_cond_object(name, asset.cond, asset.stats_dataset,
+                               motion_dir=asset.motion_dir, clip_files=clip_files,
+                               clip_key_prefix=asset.clip_key_prefix)
+        except ValueError as exc:
+            logger.warning(f"Asset {asset.source} not usable: {exc}")
+            continue
+        usable[name] = asset
+    if not usable:
+        raise ValueError("None of the test cases' assets can be sampled (see the warnings above).")
+    return usable
+
+
+def _encode_cases(specs: List[CaseSpec], dataset, encoder, args: InferenceArgs,
+                # clip per case, so create_sample_condition's own sampling
+                # (num_samples) never applies.
+                gt_motion, cond = create_sample_condition(
+                    config=config,
+                    data=dataset,
+                    test_case_captions=test_case_captions[chunk_start:chunk_end],
+                    # Only a pinned GT clip is cropped; a plain run's random
+                    # reference clip just supplies the skeleton.
+                    gt_start_frame=args.gt_start_frame if needs_gt else None,
+                )
+                cond = {
+                    k: v.to(device) if torch.is_tensor(v) else v
+                    for k, v in cond.items()
+                }
+                bsz = cond["n_joints"].shape[0]
+                motion_shape = (
+                    bsz,
+                    config.dataset.max_joints,
+                    config.dataset.feature_len,
+                    config.dataset.max_motion_length,
+                )
+
+                # Replacement-style sampling for in-betweening or motion
+                # editing. Both branches share the same GT-clamping sampler
+                # (only the mask differs); ``generate_samples`` routes on the
+                # presence of x1_known + keep_mask.
+        output_dir = os.path.join(base_output, "motion_expand")
+    else:
+        output_dir = base_output
+    os.makedirs(output_dir, exist_ok=True)
+
+    if args.inbetween:
+        keep_indices = parse_keep_frames(args.keep_frames)
+        ledger_path = os.path.join(output_dir, "inbetween_keep.json")
+        with open(ledger_path, "w") as f:
+            json.dump({"keep_frames": keep_indices}, f, indent=2)
+    elif args.motion_edit:
+        # Record the user-supplied names; the actual per-skeleton matches
+        # (and any misses) are logged by build_joint_keep_mask at run time.
+        keep_names = parse_keep_joints(args.keep_joints)
+        ledger_path = os.path.join(output_dir, "motion_edit_keep.json")
+        with open(ledger_path, "w") as f:
+            json.dump({"keep_joints": keep_names}, f, indent=2)
+    elif args.motion_expand:
+        ledger_path = os.path.join(output_dir, "motion_expand.json")
+        with open(ledger_path, "w") as f:
+            json.dump({"expand_overlap": args.expand_overlap}, f, indent=2)
+
+    if args.seed is not None:
+        set_seed(args.seed)
+        logger.info(f"Set random seed to [{args.seed}]")
+
+    device = torch.device(config.sampling.device)
+    stats_path = _resolve_stats_path(args.exp_dir)
+    # Test cases are encoded before the diffusion model moves to the device,
+    # so the text encoder and the model don't coexist on the GPU.
+    dataset, cases, assets = _prepare_cases(args, config, cfg_scale, stats_path, device)
+    manifest = SampleManifest(output_dir, args, model_path, cfg_scale,
+                              _mode(args, cfg_scale), assets)
+
+    logger.info("Creating model and diffusion...")
+    model = create_model(
+        dataset_config=config.dataset,
+        model_config=config.model,
+    )
+    diffusion, gen_diffusion = _build_diffusion(config)
+
+    logger.info(f"Loading checkpoints from [{model_path}]...")
+    _load_checkpoint(model, model_path, config)
+
+    model.to(device)
+    model.eval()
+
+    logger.info(f"Using cfg_scale={cfg_scale}")
+    sample_model = _wrap_for_cfg(model, cfg_scale)
+
+    run = _run_expansion_sampling if args.motion_expand else _run_sampling
+    run(
+        config=config,
+class SkeletonDataset(data.Dataset):
+    """A :class:`MotionDataset` that loads no feature directory, for sampling.
+
+    It holds a run's normalization stats (``stats_path``, required) and padded
+    widths, and nothing else until skeletons are added with
+    ``motion_dataset.add_cond_object`` (each with its rest pose and, for
+    in-betweening / motion editing, the clips it is given). Sampling then needs
+    no dataset on disk beyond what the skeletons themselves come from.
+    ``create_sample_condition`` takes it like a :class:`Mixture`.
+    """
+
+    def __init__(self, stats_path: str, max_motion_length: int, max_joints: int,
+                 max_depth: int, topology_condition_type: str = 'tpos',
+                 feature_len: int = 12, text_encoder_type: str = "t5",
+                 text_encoder_version: str = "t5-base", use_dataset_stats: bool = True,
+                 balanced_stats: bool = False, tie_std: bool = False, max_freqs: int = 8,
+                 ground_motion_height: bool = True, realign_feature: bool = True):
+        if not stats_path or not os.path.isfile(stats_path):
+            raise FileNotFoundError(f"Normalization stats {stats_path!r} not found.")
+        self.motion_dataset = MotionDataset(
+            data_dict={},
+            topology_condition_type=topology_condition_type,
+            max_motion_length=max_motion_length,
+            config_max_depth=max_depth,
+            feature_len=feature_len,
+            text_encoder_type=text_encoder_type,
+            text_encoder_version=text_encoder_version,
+            use_dataset_stats=use_dataset_stats,
+            balanced_stats=balanced_stats,
+            tie_std=tie_std,
+            max_freqs=max_freqs,
+            ground_motion_height=ground_motion_height,
+            realign_feature=realign_feature,
+            prebuilt_max_joints=max_joints,
+            prebuilt_max_depth=max_depth,
+            target_object_types=set(),
+            stats_path=stats_path,
+        )
+        self.max_joints = self.motion_dataset.max_joints
+        self.max_depth = self.motion_dataset.max_depth
+
+    def __getitem__(self, item):
+        return self.motion_dataset[item]
+
+    def __len__(self):
+        return len(self.motion_dataset)
+
+
+# ---------------------------------------------------------------------------
+# MixtureSampler — balanced sampling across skeleton types
+# ---------------------------------------------------------------------------
+
+class MixtureSampler(data.Sampler):
+    """Power-law balanced sampling across datasets and skeleton types.
+
+    Two levels. Dataset d with N_d motions gets total probability
+    ∝ N_d^(1-dataset_alpha); inside it, object type k with n_k motions gets a
+    share ∝ n_k^(1-alpha), split evenly over its motions.
+
+      alpha=0.0 : uniform per sample within the dataset (data-rich types dominate)
+      alpha=0.5 : square-root balanced (default — good compromise)
+      alpha=1.0 : uniform per type (ignores motion count entirely)
+      dataset_alpha=0.0 : each dataset keeps its natural share of the clips
+      dataset_alpha=1.0 : equal probability per dataset
+      dataset_weights={d: w}: explicit first level instead — dataset d gets
+          total probability w_d / sum(w) whatever its size (a dataset with no
+          training clips drops out and the rest are renormalized).
+      dataset_alpha=None: single level (default) —
+          object types pooled across all datasets. A dataset of one rig (Mixamo)
+          then counts as one type and falls below 1% of a UniML3D mixture.
+
+    With one dataset both levels coincide with the legacy behaviour.
+
+    This is a plain Sampler (not DistributedSampler) that yields all indices.
+    Accelerate's BatchSamplerShard handles per-rank sharding automatically.
+    Each epoch draws with a generator seeded from ``seed`` and the epoch — the
+    same on every rank, so the shards stay disjoint — so runs with different
+    seeds see different draw orders (seed 0 gives the epoch-only order).
+    """
+
+    def __init__(self, data_source, alpha: float = 0.5, dataset_alpha=None,
+                 dataset_weights=None, seed: int = 0):
+        super().__init__(data_source)
+
+        name_list = data_source.motion_dataset.train_name_list
+        motion_dict = data_source.motion_dataset.train_motion_dict
+        total_samples = len(name_list)
+
+        # Keyed by (dataset_type, object_type): nothing stops two datasets from
+        # using the same object-type name.
+        indices_by_object = defaultdict(list)
+        for i, name in enumerate(name_list):
+            m = motion_dict[name]
+            indices_by_object[(m['dataset_type'], m['object_type'])].append(i)
+        objects_by_dataset = defaultdict(list)
+        for key in indices_by_object:
+            objects_by_dataset[key[0]].append(key)
+
+        weights = np.zeros(total_samples)
+        if dataset_alpha is not None and dataset_weights is not None:
+            raise ValueError("Pass dataset_alpha or dataset_weights, not both")
+        if dataset_weights is not None:
+            missing = sorted(set(objects_by_dataset) - set(dataset_weights))
+            if missing:
+                raise ValueError(f"dataset_weights has no weight for {missing}")
+            absent = sorted(set(dataset_weights) - set(objects_by_dataset))
+            if absent:
+                logger.warning(f'MixtureSampler: no training clips in {absent}; '
+                               f'their weight is dropped and the rest renormalized')
+        if dataset_alpha is None and dataset_weights is None:
+            # w_i = n_k^(-alpha) for sample i in type k, giving type k total
+            # probability ∝ n_k * n_k^(-alpha) = n_k^(1-alpha).
+            for indices in indices_by_object.values():
+                weights[indices] = len(indices) ** (-alpha)
+        else:
+            for d_type, keys in objects_by_dataset.items():
+                n_d = sum(len(indices_by_object[k]) for k in keys)
+                d_share = (float(dataset_weights[d_type]) if dataset_weights is not None
+                           else n_d ** (1 - dataset_alpha))
+                type_mass = {k: len(indices_by_object[k]) ** (1 - alpha) for k in keys}
+                z = sum(type_mass.values())
+                for k in keys:
+                    indices = indices_by_object[k]
+                    weights[indices] = d_share * type_mass[k] / z / len(indices)
+
+        weights /= weights.sum()
+        dataset_probs = {d: sum(weights[indices_by_object[k]].sum() for k in keys)
+                         for d, keys in objects_by_dataset.items()}
+        level1 = (f'dataset_weights={dataset_weights}' if dataset_weights is not None
+                  else f'dataset_alpha={dataset_alpha}')
+        logger.info(f'MixtureSampler (alpha={alpha}, {level1}): '
+                    + ', '.join(f'{d} n={sum(len(indices_by_object[k]) for k in keys)} '
+                                f'p={dataset_probs[d]:.3f}'
+                                for d, keys in objects_by_dataset.items()))
+        type_probs = {
+            object_type: weights[indices].sum()
+            for object_type, indices in indices_by_object.items()
+        }
+        sorted_types = sorted(type_probs.items(), key=lambda x: x[1], reverse=True)
+        logger.info(f'MixtureSampler: {len(sorted_types)} object types')
+        for name, prob in sorted_types[:5]:
+            logger.info(f'  top: {name[1]} ({name[0]}) — n={len(indices_by_object[name])}, p={prob:.4f}')
+        if len(sorted_types) > 10:
+            logger.info('  ...')
+        for name, prob in sorted_types[-5:]:
+            logger.info(f'  bot: {name[1]} ({name[0]}) — n={len(indices_by_object[name])}, p={prob:.4f}')
+
+        self.weights = torch.as_tensor(weights, dtype=torch.double)
+        self.total_samples = total_samples
+        self.seed = seed
+        self.epoch = 0
+
+    def set_epoch(self, epoch):
+        self.epoch = epoch
+
+    def __iter__(self):
+        g = torch.Generator()
+        # Spread seeds apart so seed s at epoch e never replays seed s + 1;
+        # wrapped to 63 bits, which manual_seed accepts for any seed.
+        g.manual_seed((self.seed * 1_000_003 + self.epoch) % (1 << 63))
+        indices = torch.multinomial(
+            self.weights, self.total_samples, replacement=True, generator=g
+        ).tolist()
+        return iter(indices)
+
+    def __len__(self):
+        return self.total_samples
+
+
+# ---------------------------------------------------------------------------
+# Mixture — top-level dataset used by the dataloader factory
+# ---------------------------------------------------------------------------
+
+"""Collate function for the Mixture dataset.
+
+Assembles per-sample dicts (numpy arrays from ``MotionDataset.__getitem__``)
+into a padded ``(motion_tensor, cond_dict)`` batch. All joint-axis fields are
+zero-padded to ``max_joints`` and all time-axis fields to ``max_motion_length``.
+Optional fields (captions, split tags, ...) are only emitted when present on
+every sample (or, for ``caption_emb``, on any sample).
+"""
+
+import torch
+
+
+# ---------------------------------------------------------------------------
+# Temporal / spatial mask helpers
+# ---------------------------------------------------------------------------
+
+def lengths_to_mask(lengths, max_len):
+    """(B,) int lengths -> (B, max_len) bool mask."""
+    mask = torch.arange(max_len, device=lengths.device).expand(
+        len(lengths), max_len) < lengths.unsqueeze(1)
+    return mask
+
+
+# ---------------------------------------------------------------------------
+# Collate helpers
+# ---------------------------------------------------------------------------
+
+def create_padded_matrix(relation_np, max_joints, n_joints, dtype=torch.float32):
+    """Pad a (n_joints, n_joints) numpy matrix to (max_joints, max_joints) torch tensor."""
+    relation = torch.as_tensor(relation_np, dtype=dtype)
+    padded_relation = torch.zeros((max_joints, max_joints), dtype=dtype)
+    padded_relation[:n_joints, :n_joints] = relation
+    return padded_relation
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def _pad_joint_axis(batch, key, max_joints, tail_shape, dtype=torch.float32):
+    """Stack variable-joint numpy arrays into ``(B, max_joints, *tail_shape)``.
+
+    Each ``batch[i][key]`` has shape ``(n_joints_i, *tail_shape)`` and is
+    copied into the leading ``n_joints_i`` slots; trailing slots stay zero.
+    """
+    B = len(batch)
+    out = torch.zeros((B, max_joints, *tail_shape), dtype=dtype)
+    for i, data in enumerate(batch):
+        arr = data[key]
+        out[i, :arr.shape[0]] = torch.from_numpy(arr)
+    return out
+
+
+def _collect_scalar(batch, key, dtype=torch.long):
+    """Stack ``batch[i][key]`` (scalar) into a ``(B,)`` tensor."""
+    return torch.tensor([b[key] for b in batch], dtype=dtype)
+
+
+# ---------------------------------------------------------------------------
+# Collate
+# ---------------------------------------------------------------------------
+
+def mixture_batch_collate(batch):
+    """Collate per-sample dicts into ``(motion, cond)`` batched tensors."""
+    batch = [b for b in batch if b is not None]
+    if not batch:
+        return None, None
+
+    B = len(batch)
+    max_joints = batch[0]['max_joints']
+    n_feats = batch[0]['motion'].shape[-1]
+    max_len = batch[0]['motion'].shape[0]  # already padded to max_motion_length
+
+    # --- Required fields: sizes / indices ---
+    n_joints_list = torch.tensor(
+        [len(b['parents']) for b in batch], dtype=torch.long
+    )
+    motion_lengths = _collect_scalar(batch, 'motion_length')
+    crop_start_inds = _collect_scalar(batch, 'start_idx')
+    parents_list = [b['parents'] for b in batch]
+    edge_indexs_list = [torch.as_tensor(b['edge_indexs'], dtype=torch.long) for b in batch]
+
+    # --- Motion tensor: (B, J, D, T); per-sample (F, nj, D) -> (nj, D, F) ---
+    motion = torch.zeros((B, max_joints, n_feats, max_len))
+    for i, data in enumerate(batch):
+        nj = n_joints_list[i].item()
+        m = torch.from_numpy(data['motion']).float()         # (F, nj, D)
+        motion[i, :nj, :, :] = m.permute(1, 2, 0)            # (nj, D, F)
+
+    # --- Joint-axis padded fields (always present) ---
+    tpos_first_frame = _pad_joint_axis(batch, 'tpos_first_frame', max_joints, (n_feats,))
+    mean = _pad_joint_axis(batch, 'mean', max_joints, (n_feats,))
+    std = _pad_joint_axis(batch, 'std', max_joints, (n_feats,))
+    joint_depths = _pad_joint_axis(batch, 'joint_depths', max_joints, (), dtype=torch.long)
+
+    # std must default to 1 on padding slots so division in the model is safe
+    std_ones = torch.ones_like(std)
+    std_mask = (torch.arange(max_joints)[None, :] < n_joints_list[:, None]).unsqueeze(-1)
+    std = torch.where(std_mask, std, std_ones)
+
+    # --- Pairwise joint-joint matrices (NxN) ---
+    # Stored as torch.long since both are consumed as nn.Embedding indices.
+    joint_relations = torch.zeros((B, max_joints, max_joints), dtype=torch.long)
+    graph_dist = torch.zeros((B, max_joints, max_joints), dtype=torch.long)
+    for i, data in enumerate(batch):
+        nj = n_joints_list[i].item()
+        joint_relations[i] = create_padded_matrix(
+            data['joint_relations'], max_joints, nj, dtype=torch.long,
+        )
+        graph_dist[i] = create_padded_matrix(
+            data['joint_graph_dist'], max_joints, nj, dtype=torch.long,
+        )
+
+    # --- Optional fields (present on every / any sample) ---
+    has_spectral_feats = all('spectral_feats' in b for b in batch)
+    has_joint_names_emb = all('joint_names_emb' in b for b in batch)
+    has_offsets = all('offsets' in b for b in batch)
+    has_tpos_ff_parents = all('tpos_first_frame_parents' in b for b in batch)
+    has_caption_emb = any('caption_emb' in b for b in batch)
+
+    spectral_feats = None
+    if has_spectral_feats:
+        # spectral width (k) can vary across samples — pad both joints and k
+        max_freqs = max(b['spectral_feats'].shape[1] for b in batch)
+        spectral_feats = torch.zeros((B, max_joints, max_freqs))
+        for i, data in enumerate(batch):
+            ev = data['spectral_feats']                      # (nj, k_i)
+            spectral_feats[i, :ev.shape[0], :ev.shape[1]] = torch.from_numpy(ev)
+
+    joint_names_emb = (
+        _pad_joint_axis(
+            batch, 'joint_names_emb', max_joints,
+            (batch[0]['joint_names_emb'].shape[-1],),
+        )
+        if has_joint_names_emb else None
+    )
+    offsets = (
+        _pad_joint_axis(batch, 'offsets', max_joints, (3,))
+        if has_offsets else None
+    )
+    tpos_ff_parents = (
+        _pad_joint_axis(batch, 'tpos_first_frame_parents', max_joints, (n_feats,))
+        if has_tpos_ff_parents else None
+    )
+    caption_emb = None
+    caption_tokens = None
+    caption_mask = None
+    if has_caption_emb:
+        text_dim = next(b['caption_emb'].shape[-1] for b in batch if 'caption_emb' in b)
+        caption_emb = torch.zeros((B, text_dim))
+        # Token sequences for text_cond='cross_attn', right-padded to the
+        # batch's longest caption with a validity mask. Every row keeps at
+        # least one valid position: an all-masked row makes SDPA return NaN,
+        # and a caption-less sample must contribute zeros, not NaNs.
+        max_tok = max((b['caption_tokens'].shape[0]
+                       for b in batch if 'caption_tokens' in b), default=1)
+        caption_tokens = torch.zeros((B, max_tok, text_dim))
+        caption_mask = torch.zeros((B, max_tok), dtype=torch.bool)
+        caption_mask[:, 0] = True
+        for i, data in enumerate(batch):
+            if 'caption_emb' in data:
+                caption_emb[i] = torch.from_numpy(data['caption_emb'])
+            if 'caption_tokens' in data:
+                toks = torch.from_numpy(data['caption_tokens'])   # (T_i, D)
+                caption_tokens[i, :toks.shape[0]] = toks
+                caption_mask[i, :toks.shape[0]] = True
+
+    # --- Masks ---
+    joint_mask = lengths_to_mask(
+        n_joints_list, max_len=max_joints,
+    ).unsqueeze(1).unsqueeze(1)                              # (B, 1, 1, J)
+
+    lengths_mask = lengths_to_mask(
+        motion_lengths, max_len=max_len,
+    ).unsqueeze(1).unsqueeze(1)                              # (B, 1, 1, F)
+
+
+关节顺序以官方 `cond.npy` 的 `joint_names` 为准，**不是** `annotation_reviewed.json` 里的 index 顺序（两套顺序不同，混用会接错父子）。
+
+- Facing pair（已审）：`Shoulder_R` / `Shoulder_L`。T-pose 中 Hip_L 与 Shoulder_L 在 +X，角色左侧与 M1 目标系一致。
+- 左右依据人偶自身坐标系，不用画面左右（背面拍摄时画面右侧是角色左侧）。
+- 操作手臂：角色左臂 `Scapula_L → Shoulder_L → Elbow_L → Wrist_L`。
+- 躯干：Hips / Spine / Chest 对应躯干 BBox；本轮脊柱局部旋转保持 T-pose（prior），根节点 XZ 跟随缩放后的躯干中心，Y 锁定官方髋高（双脚初始站立）。
+- 双腿与未操作（右）臂：全程保持 T-pose 初始站立 / 初始姿态（prior）。
+
+完整映射见 `intermediate/m2/skeleton_mapping.json`。
+
+## 3. 尺度（估计，不是公制标定）
+
+M1 目标系是相对尺度。官方骨架骨长必须保持不变（M3 要用同一套 `offsets`）。因此把 BBox / 跟踪点约束相似变换到骨架单位，而不是缩放骨架。
+
+若干候选（全部实测）不一致：以躯干高度推出会得到约 2.2 的尺度，而以臂长 / 初始躯干-臂间距会得到约 0.5。高度尺度会把腕目标拉到远超 `Lu+Lf` 的范围；同时官方臂 BBox 长轴 0.806 已在 M0/M1 被说明是参考帧 PCA 刚体框，不能当成已核实的解剖臂长。躯干中心高度在 371 帧内几乎不变（span 约 0.007），锁定官方髋高**不会抹掉一段实测的躯干起伏**。
+262:    their chordal mean (the sum of the matrices projected back onto SO(3))
+348:def recover_unimate_joint_pos_from_ric(data):
+48:    """Put official UniMate package root on sys.path (read-only use)."""
+50:    if p not in sys.path:
+51:        sys.path.insert(0, p)
+total 970300
+-rwxr-xr-x 1 felix felix      1404 Nov 21 22:46 config.json
+-rwxr-xr-x 1 felix felix       147 Nov 21 22:46 generation_config.json
+-rwxr-xr-x 1 felix felix 990345061 Nov 21 22:46 model.safetensors
+-rwxr-xr-x 1 felix felix      2201 Nov 21 22:46 special_tokens_map.json
+-rwxr-xr-x 1 felix felix    791656 Nov 21 22:46 spiece.model
+-rwxr-xr-x 1 felix felix   2424064 Nov 21 22:46 tokenizer.json
+-rwxr-xr-x 1 felix felix      2537 Nov 21 22:46 tokenizer_config.json
+
+exec
+/bin/bash -lc "u=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+rg -n 'def add_cond_object|joint_name_cache|def .*config|from .* import' \""'$u/unimate/inference/sample.py" | head -45
+rg -n '"'def add_cond_object' \""'$u/unimate/dataset/mixture/dataset.py"
+sed -n '"'348,398p' \""'$u/unimate/utils/motion_utils.py"
+sed -n '"'115,130p' scripts/m3_features.py
+rg -n 'orientation|朝向|yaw|root_quat' reports/IK_REPORT.md scripts/m2_ik.py | head -35
+rg -n 'def .*config|class MainConfig' \""'$u/unimate/configs"
+ls -a /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/assets/tohsaka_rin/tohsaka_rin' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 58ms:
+18:from typing import Dict, List, Optional, Tuple
+24:from accelerate.utils import set_seed
+28:from unimate.configs.schema import MainConfig
+29:from unimate.dataset.conditioning import create_sample_condition
+30:from unimate.dataset.factory import create_dataset, create_skeleton_dataset
+31:from unimate.inference.motion_inbetweening import build_keep_mask, parse_keep_frames
+32:from unimate.inference.motion_editing import (
+37:from unimate.inference.assets import Asset, AssetResolver
+38:from unimate.inference.motion_expansion import expand_motion_chain
+39:from unimate.models.flow.transport import Sampler
+40:from unimate.models.factory import create_diffusion, create_model, create_transport
+41:from unimate.training.ema import EMAModel
+42:from unimate.models.text_encoder.factory import create_text_encoder
+43:from unimate.utils.logger import get_logger
+44:from unimate.inference.generate import generate_samples
+45:from unimate.utils.text_emb_cache import pool, sequences_from_hidden
+46:from unimate.utils.visualization import visualize_and_save_motions
+187:def _build_diffusion(config: MainConfig):
+201:def _load_checkpoint(model, model_path: str, config: MainConfig):
+219:def _make_text_encoder(config: MainConfig, device: torch.device):
+483:    md.merge_joint_name_cache(sorted({a.joint_cache_dir for a in assets.values()
+1196:def _prepare_cases(args: InferenceArgs, config: MainConfig, cfg_scale: float,
+770:    def add_cond_object(self, object_type, cond_entry, dataset_type, motion_dir=None,
+def recover_unimate_joint_pos_from_ric(data):
+    """Recover global joint positions from 12-dim features using RIFKE positions.
+
+    Inverts compute_rifke: un-rotates joint positions from the facing frame back to
+    world frame, then adds back the root XZ trajectory.
+
+    Args:
+        data: 12-dim features, shape (..., J, 12).
+
+    Returns:
+        Global positions, shape (..., J, 3).
+    """
+    r_rot_quat, r_pos = recover_unimate_root_quat_and_pos(data[..., 0, :])
+
+    positions = data[..., 1:, :3]
+    positions = np.repeat(-r_rot_quat[..., None, :], positions.shape[-2], axis=-2) * positions
+
+    positions[..., 0] += r_pos[..., 0:1]
+    positions[..., 2] += r_pos[..., 2:3]
+
+    positions = np.concatenate([r_pos[..., np.newaxis, :], positions], axis=-2)
+    return positions
+
+
+def recover_unimate_joint_pos_from_rot(data, parents, offsets):
+    """Recover global positions via FK from 12-dim rotation channels.
+
+    Reverses HML joint reordering, integrates the root trajectory from the
+    velocity channels, and runs FK via the Animation library.
+
+    Args:
+        data: 12-dim features (T, J, 12).
+        parents: Parent indices (J,).
+        offsets: Rest-pose bone offsets (J, 3).
+
+    Returns:
+        Global joint positions (T, J, 3).
+    """
+    _, r_pos = recover_unimate_root_quat_and_pos(data[:, 0])
+    bvh_rots = hml_rotations_to_bvh_quaternions(data[:, :, 3:9], parents)
+    return fk_global_positions(bvh_rots, parents, offsets, r_pos)
+
+
+def recover_unimate_anim_from_rot(data, parents, offsets):
+    """Recover an Animation object from 12-dim rotation channels.
+
+    Similar to ``recover_unimate_joint_pos_from_rot`` but returns the decoded
+    ``Animation`` (BVH-ordered local rotations, integrated root trajectory,
+    facing quaternions as orients) instead of running FK to positions — used
+    to re-apply generated motion to rigged characters.
+
+    log(f"IK motion poses={Tpose} joints={J} expected features={Tpose-1}")
+    if Tpose != 371:
+        log(f"NOTE: pose count is {Tpose}, not the brief's expected 371 (measured from file)")
+
+    # cond for face joints and scale_factor (already baked into offsets; do not re-apply)
+    cond = np.load(uni / "assets/tohsaka_rin/tohsaka_rin/cond.npy", allow_pickle=True).item()
+    entry = cond["Art_TohsakaRin_00_simplified"]
+    if not np.array_equal(parents, entry["parents"]) or names != list(entry["joint_names"]):
+        raise ValueError("M2 topology differs from the official condition")
+    cond_tpos_lr = np.asarray(entry["tpos_local_rotations"], dtype=np.float64)
+    if not np.array_equal(tpos_lr, cond_tpos_lr):
+        raise ValueError("M2 T-pose reference differs from the official condition")
+    # Match Mixture._precompute_object_type_meta: offsets in the rebased frame.
+    offsets_fk = offsets_from_positions(np.asarray(entry["tpos_first_frame"]), parents)
+    saved_tpos_offset_delta = float(np.max(np.abs(offsets_fk - entry["tpos_offsets"])))
+    raw_offset_delta = float(np.max(np.abs(offsets_fk[1:] - offsets[1:])))
+reports/IK_REPORT.md:156:- **假设**：角色左臂为操作臂；站立朝向保持 T-pose 的 +Z；`R_desk` 仍是近似。
+scripts/m2_ik.py:555:    # apply IK orientations
+scripts/m2_ik.py:984:    add("- **假设**：角色左臂为操作臂；站立朝向保持 T-pose 的 +Z；`R_desk` 仍是近似。")
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/configs/schema.py:391:class MainConfig:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/configs/schema.py:410:    def from_json(cls, config_path: Union[str, Path]) -> 'MainConfig':
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/configs/schema.py:478:    def to_json(self, config_path: Union[str, Path]):
+.
+..
+Art_TohsakaRin_00_simplified.glb
+annotation.json
+annotation_reviewed.json
+cond.npy
+preview.png
+summary.json
+
+exec
+/bin/bash -lc "u=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+sed -n '770,865p' \""'$u/unimate/dataset/mixture/dataset.py"
+rg -n '"'def compute_rifke|root.*:|root.*concat' \""'$u/unimate/utils/motion_utils.py" | head -45
+sed -n '"'123,145p' reports/IK_REPORT.md
+rg -n 'facing|root.*rot' scripts/m2_ik.py | head -20
+rg -n 'Quaternions.py' scripts/m3_features.py
+rg -n 'joint_names|name' intermediate/m2/skeleton_mapping.json | head -35" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+    def add_cond_object(self, object_type, cond_entry, dataset_type, motion_dir=None,
+                        clip_files=(), clip_key_prefix=''):
+        """Register an object type from its stage-4 cond entry, for sampling.
+
+        The skeleton is taken from *cond_entry* (an entry of a feature
+        directory's ``cond.npy``, or of ``data_process.rig_preprocess``'s); the
+        motion features are normalized with the stats of *dataset_type*
+        (see :meth:`resolve_stats_key`). It always gets one reference clip,
+        its rest pose (``<object_type>-rest_pose.npz``), which supplies the
+        skeleton to ``create_sample_condition`` like any clip and is no ground
+        truth. *clip_files* (file names in *motion_dir*, stage-4 feature NPZs
+        of this skeleton) are loaded as its real clips, keyed
+        ``<clip_key_prefix><file>``: the ground truth in-betweening and
+        motion editing hold. Returns the stats key used.
+        """
+        if object_type in self.cond_dict:
+            raise ValueError(f"Object type {object_type!r} is already loaded.")
+        if '-' in object_type:
+            raise ValueError(f"Object type {object_type!r} must not contain '-'.")
+        n_joints = len(cond_entry['parents'])
+        if n_joints > self.max_joints:
+            raise ValueError(
+                f"{object_type!r} has {n_joints} joints; the model is padded to "
+                f"max_joints={self.max_joints}.")
+        if n_joints < MIN_COND_JOINTS:
+            raise ValueError(f"{object_type!r} has {n_joints} joint(s); a skeleton needs "
+                             f"at least {MIN_COND_JOINTS}.")
+        tpos = np.asarray(cond_entry['tpos_first_frame'], dtype=np.float64)
+        extent = float(np.ptp(tpos, axis=0).max()) or 1.0
+        root_xz = float(np.abs(tpos[0, [0, 2]]).max())
+        if root_xz > ROOT_XZ_TOL * extent:
+            # The root stats of the X / Z channels sit at the std floor
+            # (every training T-pose has its root at the origin), so an
+            # off-centre root would reach the model hugely amplified.
+            raise ValueError(
+                f"{object_type!r}: the T-pose root is at XZ "
+                f"{tpos[0, [0, 2]].round(6).tolist()}, not the origin: not a stage-4 "
+                f"(canonical) cond entry.")
+        depth = int(np.max(cond_entry['joint_depths']))
+        if depth > self.max_depth:
+            logger.warning(f"{object_type!r}: joint depth {depth} exceeds the model's "
+                           f"max_depth={self.max_depth}; deeper joints share its embedding.")
+        stats_key = self.resolve_stats_key(dataset_type)
+        if root_xz > 0:
+            cond_entry = dict(cond_entry)
+            cond_entry['tpos_first_frame'] = tpos.copy()
+            cond_entry['tpos_first_frame'][0, [0, 2]] = 0.0
+
+        names = [n for n in model_joint_names(cond_entry, object_type)
+                 if n not in self._joint_name_emb]
+        if names:
+            encoded = self._batch_encode_unique(names, f'{object_type} joint names')
+            self._joint_name_emb.update(
+                {n: e if e.ndim == 1 else pool_tokens(e) for n, e in encoded.items()})
+            if self.text_encoder is not None and self._owns_text_encoder:
+                del self.text_encoder
+                self.text_encoder = None
+                self._owns_text_encoder = False
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+        meta = self._precompute_object_type_meta(object_type, cond_entry)
+
+        # The rest pose as a two-frame still clip: T-pose positions, T-pose
+        # local rotations (identity after the rebase), canonical facing.
+        parents = meta['condition']['parents']
+        positions = np.repeat(meta['condition']['tpos'][None], 2, axis=0)
+        local_rotations = np.repeat(meta['tpos_local_rotations'][None], 2, axis=0)
+        rebased = compute_rots_from_tpos(
+            Quaternions(local_rotations.copy()), Quaternions(local_rotations), parents)
+        facing = Quaternions(np.tile([1.0, 0.0, 0.0, 0.0], (2, 1)))
+        motion_feats = compute_unimate_motion_feats(positions, rebased, parents, facing)
+        valid, reason = _validate_motion(motion_feats, parents=parents,
+                                         offsets=meta['offsets'],
+                                         gt_global_positions=positions)
+        if not valid:
+            raise ValueError(f"{object_type!r}: rest-pose features invalid ({reason}).")
+
+        entry = {'motion': motion_feats, 'offsets': meta['offsets'],
+                 'object_type': object_type, 'joint_names_emb': meta['joint_names_emb'],
+                 'dataset_type': stats_key, 'caption': ''}
+        entry.update(meta['condition'])
+        rest_clip = f'{object_type}-rest_pose.npz'
+        _check_new_clip_key(self.train_motion_dict, rest_clip, dataset_type)
+        clips = {}
+        for fname in clip_files:
+            key = f'{clip_key_prefix}{fname}'
+            clip = self._load_motion_file(motion_dir, fname, stats_key, meta, {})
+            if clip is None:
+                continue
+            _check_new_clip_key(self.train_motion_dict, key, dataset_type)
+            clips[key] = clip
+        self.cond_dict[object_type] = cond_entry
+        self.cond_only_object_types.add(object_type)
+        self.cond_object_clips[object_type] = sorted(clips)
+        self.train_motion_dict[rest_clip] = entry
+        self.train_motion_dict.update(clips)
+5:(see :func:`compute_cont6d_params`). The root slot uses a special encoding:
+64:    # Non-root joints: propagate cumulative T-pose rotations down the chain
+77:                          root_facing_quat):
+92:        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+108:    velocity = root_facing_quat[1:] * velocity  # rotate into root-facing frame
+111:    r_velocity = root_facing_quat[1:] * -root_facing_quat[:-1]
+116:def compute_rifke(global_positions, root_facing_quat):
+124:        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+132:    positions = np.repeat(root_facing_quat[:, None], positions.shape[1], axis=1) * positions
+136:def compute_local_velocity(global_positions, root_facing_quat):
+144:        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+150:    velocity = np.repeat(root_facing_quat[1:, None], velocity.shape[1], axis=1) * velocity
+158:    root_facing_quat: Quaternions,
+168:        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+189:    The root facing quaternion (joint 0, channels 3:9) is the rotation that
+234:    root_6d = clip[:, 0, 3:9]
+288:def fk_global_positions(rotations_bvh, parents, offsets, root_positions):
+299:        root_positions: (T, 3) per-frame root world positions. Pass zeros to
+323:def recover_unimate_root_quat_and_pos(data):
+360:    r_rot_quat, r_pos = recover_unimate_root_quat_and_pos(data[..., 0, :])
+386:    _, r_pos = recover_unimate_root_quat_and_pos(data[:, 0])
+408:    r_rot_quat, r_pos = recover_unimate_root_quat_and_pos(data[:, 0])
+    "n_gt_30": 0,
+    "n_gt_60": 0,
+    "frames_gt_60": []
+  },
+  "Wrist_L": {
+    "max_deg": 0.0,
+    "n_gt_30": 0,
+    "n_gt_60": 0,
+    "frames_gt_60": []
+  },
+  "Root_M": {
+    "max_deg": 0.0,
+    "n_gt_30": 0,
+    "n_gt_60": 0,
+    "frames_gt_60": []
+  }
+}
+```
+
+## 6. 产物
+
+- `intermediate/m2/ik_motion.npz`（global_positions, local_rotations WXYZ 且**未经** `compute_rots_from_tpos` rebase，M3 再按官方流程处理）
+- `intermediate/m2/skeleton_mapping.json`、`ik_flags.json`
+98:  "joint_names": [
+122:  "clean_joint_names": [
+
+exec
+/bin/bash -lc 'u=/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+head -17 "$u/unimate/utils/motion_utils.py"
+sed -n '"'98,122p' intermediate/m2/skeleton_mapping.json
+sed -n '500,557p' scripts/m2_ik.py
+rg -n 'fps|30' reports/M3_REPORT.md reports/M1_REPORT.md | head
+rg -n 'cache|device=' \""'$u/unimate/dataset/mixture/dataset.py" | grep -E '"'write|save|device=|encoder' | head -30
+ls -l intermediate/smoke intermediate/m4" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ exited 2 in 0ms:
+"""Construction and recovery of the UniMate (12-dim) motion representation.
+
+Per joint: ``RIFKE_pos(3) | rotation_6d(6) | local_velocity(3)``. Rotations
+are T-pose-relative (see :func:`compute_rots_from_tpos`) and HML-reordered
+(see :func:`compute_cont6d_params`). The root slot uses a special encoding:
+position is ``[0, Y_height, 0]``, the 6D channels store the facing-direction
+quaternion, and velocity is ``[XZ_vel_x, Y_vel, XZ_vel_z]`` (the XZ
+trajectory is recovered via cumulative integration).
+"""
+
+import numpy as np
+
+from Quaternions import Quaternions
+
+from unimate.utils.rotation_conversions import matrix_to_quaternion_np, rotation_6d_to_matrix_np
+
+
+  "joint_names": [
+    "Root_M",
+    "Spine1_M",
+    "Hip_L",
+    "Hip_R",
+    "Spine2_M",
+    "Knee_L",
+    "Knee_R",
+    "Chest_M",
+    "Ankle_L",
+    "Ankle_R",
+    "Scapula_R",
+    "Scapula_L",
+    "Neck_M",
+    "Toes_L",
+    "Toes_R",
+    "Shoulder_R",
+    "Shoulder_L",
+    "Head_M",
+    "Elbow_R",
+    "Elbow_L",
+    "Wrist_R",
+    "Wrist_L"
+  ],
+  "clean_joint_names": [
+        cen = centers_s[t, p_arm]
+        end1, end2 = cen + axis_w * half, cen - axis_w * half
+        w_box = end1 if np.linalg.norm(end1 - sh) >= np.linalg.norm(end2 - sh) else end2
+        # Wrist proxy (estimate, not a joint observation):
+        # Use the Clean arm center C (official bbox or tpc replacement, already
+        # in the torso's target frame). A "mid-arm / 2C-S" extension was tried
+        # at s=0.497 and left 357/371 frames unreachable because t0 |C-S| is
+        # already 0.27 > 0.5*reach, so doubling overshoots. The official 0.81
+        # long axis is not used as an anatomical half-length. Pi3 points after
+        # approx R_desk remain diagnostic only.
+        if valid[t, p_arm] and np.isfinite(cen).all():
+            wrist_tgt[t] = cen
+            src = "clean_arm_center_proxy"
+            wconf = min(max(wconf, 0.25), 0.5)
+        elif w_pts is not None:
+            wrist_tgt[t] = w_pts
+            src = "points_distal_fallback"
+            wconf = min(wconf, 0.25)
+        else:
+            wrist_tgt[t] = sh
+            src = "shoulder_fallback"
+            wconf = min(wconf, 0.2)
+        wrist_src[t] = src
+        wrist_conf[t] = wconf
+
+        # pole: behind character (-Z) and slightly down from shoulder, plus previous elbow
+        pole = sh + np.array([0.0, -0.15, -0.6])
+        if prev_el is not None:
+            pole = 0.4 * pole + 0.6 * prev_el
+        el, wu, unrx, rerr = two_bone_ik(sh, wrist_tgt[t], len_u, len_f, pole, prev_el)
+        elbow_pos[t] = el
+        wrist_used[t] = wu
+        unreachable[t] = unrx
+        reach_err[t] = rerr
+        prev_el = el
+
+        # local rotations for Shoulder_L and Elbow_L via swing, keep scapula/wrist at tpose
+        # Need parent global rotations from current local (still T-pose except we will set these two)
+        # Compute parent frames from base_fk / tpose locals.
+        # Global rotation of each joint: accumulate.
+        # We'll compute R_global for all joints from current local (T-pose), then replace Shoulder_L and Elbow_L.
+
+    # compute base global rotations (T-pose locals, moving root)
+    def accumulate_global_R(local_q, parents):
+        T, J, _ = local_q.shape
+        Rg = np.zeros((T, J, 3, 3))
+        for t in range(T):
+            for j in range(J):
+                Rj = quat_wxyz_to_R(local_q[t, j])
+                p = int(parents[j])
+                Rg[t, j] = Rj if p < 0 else Rg[t, p] @ Rj
+        return Rg
+
+    Rg = accumulate_global_R(local, parents)
+
+    # apply IK orientations
+    for t in range(Tlen):
+        sh = base_fk[t, i_sh_l]
+reports/M3_REPORT.md:148:        "mean": 6.751356230828655e-19,
+reports/M3_REPORT.md:167:        "max": 9.813077866773595e-18
+reports/M3_REPORT.md:173:    "mean": 1.3818230518793945e-09,
+reports/M3_REPORT.md:187:        "max": 1.42976834460306e-08
+reports/M3_REPORT.md:192:        "mean": 6.623830613135224e-17,
+reports/M3_REPORT.md:216:        "mean": 4.013304944462075e-17,
+reports/M3_REPORT.md:229:    "mean": 1.3818230520334238e-09,
+reports/M3_REPORT.md:243:        "max": 1.42976834460306e-08
+reports/M3_REPORT.md:273:        "max": 5.1925927263190304e-17
+reports/M3_REPORT.md:278:        "mean": 4.067303440979528e-17,
+371:        joint_cache = load_caches(roots, 'joint', text_encoder_type,
+404:        """Build the text encoder on first use (i.e. on the first cache miss)."""
+408:            logger.info(f'Text cache incomplete; loading {encoder_type} encoder')
+412:                device='cuda' if torch.cuda.is_available() else 'cpu',
+582:        # same number the pooled encoder always returned. Only a cache MISS
+ls: cannot access 'intermediate/smoke': No such file or directory
+intermediate/m4:
+total 0
+
+codex
+Both checks passed under danger-full-access. CUDA sees the RTX 5060 Laptop GPU, and `nvidia-smi` showed 5% utilization, 2,960 MiB in use, and no listed processes. The official sampler supports channel-level masks and pads the 22-joint rig to 71 slots. I’ll use frames 155–214 inclusive.
+exec
+/bin/bash -lc "cat > logs/gpu_precheck.json <<'EOF'
+{
+  \"time\": \"2026-12-04T22:59:42+08:00\",
+  \"invocation\": \"danger-full-access\",
+  \"nvidia_smi_exit\": 0,
+  \"torch_cuda_exit\": 0,
+  \"cuda_available\": true,
+  \"gpu_name\": \"NVIDIA GeForce RTX 5060 Laptop GPU\",
+  \"memory_used_mib\": 2960,
+  \"memory_total_mib\": 8151,
+  \"utilization_pct\": 5,
+  \"process_table\": \"No running processes found\",
+  \"display_active\": true,
+  \"gate\": \"PROCEED\",
+  \"raw_log\": \"logs/nvidia_smi_pre_smoke.txt\"
+}
+EOF
+cat > scripts/run_smoke.sh <<'EOF'
+#"'!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")/.." || exit 1
+export TZ=Asia/Shanghai PYTHONDONTWRITEBYTECODE=1 HF_HOME=/home/felix/hf-cache
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export XDG_CACHE_HOME="$PWD/intermediate/smoke/cache"
+export TMPDIR="$PWD/intermediate/smoke/tmp"
+export CUDA_CACHE_DISABLE=1
+mkdir -p "$TMPDIR"
+{
+    echo "RUN_START $(date -Iseconds) external_inference.py"
+    /home/felix/miniconda3/envs/unimate/bin/python -u scripts/external_inference.py
+    result=$?
+    echo "RUN_END $(date -Iseconds) external_inference.py exit=$result"
+} > logs/smoke_runner.log 2>&1
+exit "$result"
+EOF
+cat > scripts/external_inference.py <<'"'EOF'
+\"\"\"One external-motion Smoke Test using the official UniMate sampler.\"\"\"
+
+import hashlib
+import inspect
+import json
+import sys
+import time
+import traceback
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCAL = Path(\"/mnt/d/Projects/SSH/ican/unimate/UniMate_Local\")
+OFFICIAL = LOCAL / \"UniMate\"
+EXP = OFFICIAL / \"outputs/unimate_uniml3d_f60_v3\"
+OUT = ROOT / \"intermediate/smoke\"
+PROMPT = \"An object raises its left arm and lowers it.\"
+SEED = 42
+TOL = 1e-5
+RIG = \"Art_TohsakaRin_00_simplified\"
+
+
+def write_json(path, data):
+    path.write_text(json.dumps(data, indent=2, allow_nan=False) + \"\\n\")
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def run(status):
+    sys.path.insert(0, str(OFFICIAL))
+    import numpy as np
+    import torch
+    from accelerate.utils import set_seed
+    from unimate.configs.schema import MainConfig
+    from unimate.dataset.conditioning import create_sample_condition
+    from unimate.dataset.factory import create_skeleton_dataset
+    from unimate.inference.generate import generate_samples
+    from unimate.inference.motion_inbetweening import inbetween_sample_ode
+    from unimate.inference.sample import (
+        _build_diffusion, _encode_prompt, _load_checkpoint, _make_text_encoder,
+        _release_gpu,
+    )
+    from unimate.models.factory import create_model
+
+    config = MainConfig.from_json(EXP / \"config.json\")
+    frames = config.dataset.max_motion_length
+    steps = inspect.signature(inbetween_sample_ode).parameters[\"num_steps\"].default
+    cfg = config.sampling.cfg_scale
+    if (frames, steps, cfg, config.training.diff_model) "'!= (60, 50, 3.0, "flow"):
+        raise ValueError("The official config or sampler differs from the requested settings")
+
+    source = ROOT / "intermediate/m3/motion_features_normalized.npy"
+    features = np.load(source, allow_pickle=False)
+    rig_path = LOCAL / "assets/tohsaka_rin/tohsaka_rin/cond.npy"
+    rig = np.load(rig_path, allow_pickle=True).item()[RIG]
+    names = list(rig["joint_names"])
+    if features.shape != (370, len(names), config.dataset.feature_len):
+        raise ValueError(f"Unexpected M3 shape {features.shape}")
+    with np.load(ROOT / "intermediate/m3/canonical_motion.npz") as canonical:
+        if canonical["joint_names"].tolist() != names:
+            raise ValueError("M3 and official condition joint order differ")
+        fps = float(canonical["fps"])
+    if fps != 30:
+        raise ValueError(f"Expected 30 FPS, got {fps}")
+
+    start = (len(features) - frames) // 2
+    end = start + frames
+    window = features[start:end]
+    shape = (1, config.dataset.max_joints, config.dataset.feature_len, frames)
+    x1 = np.zeros(shape, dtype=np.float32)
+    x1[0, :len(names)] = window.transpose(1, 2, 0)
+    if not np.isfinite(x1).all():
+        raise ValueError("External input contains nonfinite features")
+
+    # Root X/Z positions are structural zeros. Root facing and height are M2
+    # torso estimates. The spine'"'s local rotations are T-pose priors.
+    constraints = [
+        (\"Root_M\", [1, 3, 4, 5, 6, 7, 8], \"torso height and 6D facing estimate\"),
+        (\"Wrist_L\", [0, 1, 2], \"position from estimated Clean-arm-center proxy\"),
+    ]
+    mask = np.zeros(shape, dtype=bool)
+    inventory = []
+    for joint, channels, basis in constraints:
+        joint_index = names.index(joint)
+        mask[0, joint_index, channels, :] = True
+        inventory.append(dict(joint=joint, joint_index=joint_index,
+                              channels=channels, basis=basis))
+    write_json(OUT / \"constraint_inventory.json\", [
+        dict(window_frame=offset, feature_frame=index, kept=inventory,
+             kept_channels=int(mask[..., offset].sum()))
+        for offset, index in enumerate(range(start, end))
+    ])
+    np.save(OUT / \"x1_known_slice.npy\", window, allow_pickle=False)
+    np.save(OUT / \"x1_known.npy\", x1, allow_pickle=False)
+    np.save(OUT / \"keep_mask.npy\", mask, allow_pickle=False)
+    hashes = {\"m3_normalized_input\": sha256(source)}
+    for name in (\"x1_known_slice\", \"x1_known\", \"keep_mask\"):
+        hashes[name] = sha256(OUT / f\"{name}.npy\")
+    write_json(OUT / \"hashes.json\", hashes)
+    status.update(window_start=start, window_end=end - 1, fps=fps, cfg=cfg,
+                  ode=\"fixed-step Euler\", ode_steps=steps,
+                  input_shape=list(window.shape), tensor_shape=list(shape),
+                  kept_elements=int(mask.sum()), hashes=hashes)
+    print(f\"Window [{start}, {end}), FPS={fps}, shape={shape}, kept={mask.sum()}\")
+
+    checkpoint = EXP / \"checkpoints/checkpoint_step_150000.pt\"
+    stats = EXP / \"dataset_stats.npy\"
+    if not checkpoint.is_file() or not stats.is_file():
+        raise FileNotFoundError(f\"Required checkpoint or stats absent under {EXP}\")
+    device = torch.device(\"cuda:0\")
+    if torch.cuda.get_device_name(device) "'!= status["gpu_name"]:
+        raise RuntimeError("CUDA device differs from the GPU precheck")
+    torch.cuda.reset_peak_memory_stats(device)
+    status["gpu_work_started"] = True
+    set_seed(SEED)
+    dataset = create_skeleton_dataset(config.dataset, config.model, str(stats))
+    stats_key = dataset.motion_dataset.add_cond_object(RIG, rig, "objaverse")
+    if stats_key != "objaverse":
+        raise ValueError(f"Unexpected stats key: {stats_key}")
+    encoder = _make_text_encoder(config, device)
+    caption = _encode_prompt(encoder, PROMPT)
+    del encoder
+    _release_gpu()
+    reference, condition = create_sample_condition(
+        config, dataset, test_case_captions=[(RIG, PROMPT, caption)]
+    )
+    if tuple(reference.shape) != shape or condition["n_joints"].item() != len(names):
+        raise ValueError("Official condition and external tensor shapes differ")
+    condition = {key: value.to(device) if torch.is_tensor(value) else value
+                 for key, value in condition.items()}
+    diffusion, sampler = _build_diffusion(config)
+    model = create_model(config.dataset, config.model)
+    _load_checkpoint(model, str(checkpoint), config)
+    model.to(device).eval()
+
+    x1_tensor = torch.from_numpy(x1).to(device)
+    mask_tensor = torch.from_numpy(mask).to(device)
+    torch.cuda.synchronize(device)
+    inference_started = time.perf_counter()
+    status["generation_calls"] = 1
+    with torch.inference_mode():
+        generated = generate_samples(
+            model, condition, shape, config.training.diff_model, diffusion,
+            gen_diffusion=sampler, device=device, cfg_scale=cfg,
+            x1_known=x1_tensor, keep_mask=mask_tensor,
+        )
+    torch.cuda.synchronize(device)
+    status["generation_elapsed_s"] = time.perf_counter() - inference_started
+    status["output_device"] = str(generated.device)
+    output = generated.cpu().numpy()
+    np.save(OUT / "output_features.npy", output, allow_pickle=False)
+    hashes["output_features"] = sha256(OUT / "output_features.npy")
+    write_json(OUT / "hashes.json", hashes)
+    status.update(output_shape=list(output.shape),
+                  nan_count=int(np.isnan(output).sum()),
+                  inf_count=int(np.isinf(output).sum()))
+    status["has_nan_or_inf"] = bool(status["nan_count"] or status["inf_count"])
+    if output.shape != shape or not generated.is_cuda:
+        raise ValueError("Official output shape or device failed acceptance")
+    error = np.max(np.abs(output[mask] - x1[mask]))
+    status["official_kept_channel_abs_max"] = float(error) if np.isfinite(error) else None
+    if status["has_nan_or_inf"] or not np.isfinite(error) or error >= TOL:
+        raise ValueError(f"Output acceptance failed, kept-channel max error={error}")
+    status["status"] = "PASS"
+
+
+def main():
+    started = time.perf_counter()
+    precheck = json.loads((ROOT / "logs/gpu_precheck.json").read_text())
+    status = dict(stage="Smoke Test", status="BLOCKED", invocation=precheck["invocation"],
+                  cuda_available=precheck["cuda_available"], gpu_name=precheck["gpu_name"],
+                  nvidia_smi_summary=precheck, window_start=None, window_end=None,
+                  official_kept_channel_abs_max=None, kept_tol=TOL, has_nan_or_inf=None,
+                  seed=SEED, prompt=PROMPT, gpu_work_started=False,
+                  full_32_runs_started=False, generation_calls=0, peak_vram=None)
+    OUT.mkdir(parents=True, exist_ok=True)
+    try:
+        if precheck["gate"] != "PROCEED":
+            raise RuntimeError("GPU precheck did not authorize sampling")
+        run(status)
+    except Exception as exc:
+        traceback.print_exc()
+        status["error"] = f"{type(exc).__name__}: {exc}"
+        if status["generation_calls"]:
+            status["status"] = "FAIL"
+    finally:
+        if status["gpu_work_started"]:
+            import torch
+            status["peak_vram"] = dict(
+                source="torch.cuda", allocated_bytes=torch.cuda.max_memory_allocated(0),
+                reserved_bytes=torch.cuda.max_memory_reserved(0))
+        status["elapsed_s"] = time.perf_counter() - started
+        status["time"] = datetime.now().astimezone().isoformat(timespec="seconds")
+        write_json(ROOT / "logs/smoke_status.json", status)
+        print(json.dumps(status, indent=2))
+    return {"PASS": 0, "FAIL": 1, "BLOCKED": 2}[status["status"]]
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+EOF
+rg -n '"'joint_names=|fps=' scripts/m3_features.py
+rg -n 'TORCH_FORCE|weights_only' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ exited 1 in 0ms:
+276:        joint_names=np.array(names),
+283:        fps=np.array(30.0),
+
+exec
+/bin/bash -lc 'bash scripts/run_smoke.sh' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+exec
+/bin/bash -lc 'tail -30 logs/smoke_runner.log; ls -la intermediate/smoke' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+RUN_START 2026-12-04T23:01:16+08:00 external_inference.py
+total 0
+drwxrwxrwx 1 felix felix 512 Dec  4 23:01 .
+drwxrwxrwx 1 felix felix 512 Dec  4 23:01 ..
+drwxrwxrwx 1 felix felix 512 Dec  4 23:01 tmp
+
+exec
+/bin/bash -lc 'tail -75 logs/smoke_runner.log' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+RUN_START 2026-12-04T23:01:16+08:00 external_inference.py
+Window [155, 215), FPS=30.0, shape=(1, 71, 12, 60), kept=600
+[12/04/26 23:01:27] INFO     Skipping captions pre-encoding (inference mode).   
+                             (dataset.py)                                       
+                    INFO     Empty train split at inference; sampling will use  
+                             eval map. (dataset.py)                             
+                    INFO     Clip split: 0 train / 0 eval (ratio=0.000, seed=42)
+                             (dataset.py)                                       
+                    INFO     Using prebuilt max_joints=71 | max_depth=20        
+                             (skipping data scan). (dataset.py)                 
+                    INFO     MotionDataset loaded 0 train + 0 eval clips from 0 
+                             object types | max_joints=71 | max_depth=20        
+                             (dataset.py)                                       
+                    INFO     Loading saved dataset stats from                   
+                             /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniM
+                             ate/outputs/unimate_uniml3d_f60_v3/dataset_stats.np
+                             y (dataset.py)                                     
+                    INFO     Pre-encoding Art_TohsakaRin_00_simplified joint    
+                             names: 21 unique / 22 total (0 cached, 21 to       
+                             encode, chunk_size=256) (dataset.py)               
+                    INFO     Text cache incomplete; loading t5 encoder          
+                             (dataset.py)                                       
+[12/04/26 23:01:27] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/04/26 23:01:27] INFO     T5 autocast dtype: float32 (t5.py)                 
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 13/111 [00:00<00:00, 100.25it/s]Loading weights:  22%|██▏       | 24/111 [00:00<00:00, 102.98it/s]Loading weights:  34%|███▍      | 38/111 [00:00<00:00, 116.12it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 288.93it/s]
+Encoding Art_TohsakaRin_00_simplified joint names:   0%|          | 0/1 [00:00<?, ?it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.19it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.19it/s]
+
+exec
+/bin/bash -lc "tail -25 logs/smoke_runner.log
+ls -la intermediate/smoke
+rg -n 'stats_path|stats_key|scale_factor' intermediate/m3/feature_statistics.json
+bash -n scripts/run_smoke.sh" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+                             (skipping data scan). (dataset.py)                 
+                    INFO     MotionDataset loaded 0 train + 0 eval clips from 0 
+                             object types | max_joints=71 | max_depth=20        
+                             (dataset.py)                                       
+                    INFO     Loading saved dataset stats from                   
+                             /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniM
+                             ate/outputs/unimate_uniml3d_f60_v3/dataset_stats.np
+                             y (dataset.py)                                     
+                    INFO     Pre-encoding Art_TohsakaRin_00_simplified joint    
+                             names: 21 unique / 22 total (0 cached, 21 to       
+                             encode, chunk_size=256) (dataset.py)               
+                    INFO     Text cache incomplete; loading t5 encoder          
+                             (dataset.py)                                       
+[12/04/26 23:01:27] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/04/26 23:01:27] INFO     T5 autocast dtype: float32 (t5.py)                 
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 13/111 [00:00<00:00, 100.25it/s]Loading weights:  22%|██▏       | 24/111 [00:00<00:00, 102.98it/s]Loading weights:  34%|███▍      | 38/111 [00:00<00:00, 116.12it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 288.93it/s]
+Encoding Art_TohsakaRin_00_simplified joint names:   0%|          | 0/1 [00:00<?, ?it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.19it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.19it/s]
+[12/04/26 23:01:29] INFO     Registered 'Art_TohsakaRin_00_simplified' from its 
+                             cond entry (22 joints, 'objaverse' -> stats        
+                             'objaverse'). (dataset.py)                         
+[12/04/26 23:01:29] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/04/26 23:01:29] INFO     T5 autocast dtype: float32 (t5.py)                 
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 5837.69it/s]
+total 412
+drwxrwxrwx 1 felix felix    512 Dec  4 23:01 .
+drwxrwxrwx 1 felix felix    512 Dec  4 23:01 ..
+drwxrwxrwx 1 felix felix    512 Dec  4 23:01 cache
+-rwxrwxrwx 1 felix felix  33593 Dec  4 23:01 constraint_inventory.json
+-rwxrwxrwx 1 felix felix    349 Dec  4 23:01 hashes.json
+-rwxrwxrwx 1 felix felix  51248 Dec  4 23:01 keep_mask.npy
+drwxrwxrwx 1 felix felix    512 Dec  4 23:01 tmp
+-rwxrwxrwx 1 felix felix 204608 Dec  4 23:01 x1_known.npy
+-rwxrwxrwx 1 felix felix 126848 Dec  4 23:01 x1_known_slice.npy
+16:  "stats_path": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/dataset_stats.npy",
+18:  "stats_key_resolved": "objaverse",
+20:  "stats_keys_identical": true,
+32:    "steps": "align_initial_facing -> align_root_xz_to_origin -> scale_factor=1.0 -> align_root_to_ground, once on all pose frames",
+48:    "scale_factor_applied": 1.0,
+49:    "cond_scale_factor_not_reapplied": 0.956049069032627,
+
+exec
+/bin/bash -lc 'tail -32 logs/smoke_runner.log; find intermediate/smoke -type f' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+[12/04/26 23:01:27] INFO     Skipping captions pre-encoding (inference mode).   
+                             (dataset.py)                                       
+                    INFO     Empty train split at inference; sampling will use  
+                             eval map. (dataset.py)                             
+                    INFO     Clip split: 0 train / 0 eval (ratio=0.000, seed=42)
+                             (dataset.py)                                       
+                    INFO     Using prebuilt max_joints=71 | max_depth=20        
+                             (skipping data scan). (dataset.py)                 
+                    INFO     MotionDataset loaded 0 train + 0 eval clips from 0 
+                             object types | max_joints=71 | max_depth=20        
+                             (dataset.py)                                       
+                    INFO     Loading saved dataset stats from                   
+                             /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniM
+                             ate/outputs/unimate_uniml3d_f60_v3/dataset_stats.np
+                             y (dataset.py)                                     
+                    INFO     Pre-encoding Art_TohsakaRin_00_simplified joint    
+                             names: 21 unique / 22 total (0 cached, 21 to       
+                             encode, chunk_size=256) (dataset.py)               
+                    INFO     Text cache incomplete; loading t5 encoder          
+                             (dataset.py)                                       
+[12/04/26 23:01:27] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/04/26 23:01:27] INFO     T5 autocast dtype: float32 (t5.py)                 
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 13/111 [00:00<00:00, 100.25it/s]Loading weights:  22%|██▏       | 24/111 [00:00<00:00, 102.98it/s]Loading weights:  34%|███▍      | 38/111 [00:00<00:00, 116.12it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 288.93it/s]
+Encoding Art_TohsakaRin_00_simplified joint names:   0%|          | 0/1 [00:00<?, ?it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.19it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.19it/s]
+[12/04/26 23:01:29] INFO     Registered 'Art_TohsakaRin_00_simplified' from its 
+                             cond entry (22 joints, 'objaverse' -> stats        
+                             'objaverse'). (dataset.py)                         
+[12/04/26 23:01:29] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/04/26 23:01:29] INFO     T5 autocast dtype: float32 (t5.py)                 
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 5837.69it/s]
+intermediate/smoke/cache/matplotlib/fontlist-v390.json
+intermediate/smoke/constraint_inventory.json
+intermediate/smoke/hashes.json
+intermediate/smoke/keep_mask.npy
+intermediate/smoke/tmp/tmp8oubrilq/_remote_module_non_scriptable.py
+intermediate/smoke/x1_known.npy
+intermediate/smoke/x1_known_slice.npy
+
+ succeeded in 34088ms:
+exec
+/bin/bash -lc "cat > reports/SMOKE_REPORT.md <<'EOF'
+# Box2Unimate_A r01 Smoke Test
+
+## GPU gate
+
+The danger-full-access precheck ran from 22:59:37 to 22:59:42 Beijing time on 2026-12-04. Both commands exited 0. PyTorch returned CUDA available and identified the local NVIDIA GeForce RTX 5060 Laptop GPU. At the check, the display was active, 2,960 of 8,151 MiB were in use, utilization was 5%, and the process table printed “No running processes found.” The GPU gate allowed the Smoke Test. See [raw GPU log](../logs/nvidia_smi_pre_smoke.txt) and [precheck JSON](../logs/gpu_precheck.json).
+
+## Window and constraints
+
+The measured M3 sequence contained 370 feature frames. The config specified a 60-frame window, so the centered zero-based slice was **155–214 inclusive** (Python "'`[155:215]`). It ran at 30 FPS with batch size 1 and no temporal padding. The normalized M3 slice has shape `(60, 22, 12)` in frame/joint/channel order. The official model tensor and Boolean keep mask have shape `(1, 71, 12, 60)` in batch/joint/channel/frame order. The 22 real joints use the official `cond['"'joint_names']"'` order. The model input uses float32 and 49 zero-padded joint slots.
+
+Every frame has ten kept elements for a total of 600. `Root_M` keeps torso height (channel 1) and 6D facing (channels 3–8), both from the M2 torso representation. Root X/Z position slots are structural zeros in the official encoding. The spine'"'s local rotations are T-pose priors. "'`Wrist_L` keeps position channels 0–2 from the estimated Clean-arm-center proxy. The elbow, spine priors, unobserved joints, padded slots, and all velocity channels are free. Root X/Z travel is represented through velocity in this format and remains free. See the [per-frame constraint inventory](../intermediate/smoke/constraint_inventory.json).
+
+## Official inference path
+
+The independent entry uses official `create_skeleton_dataset` and `create_sample_condition` for rig and caption conditioning, `create_model` and the official checkpoint loader for UniML3D f60 v3 (`checkpoint_step_150000.pt`), and the official sampler factory and `generate_samples` for inference. The checkpoint config selects `create_transport`; `create_diffusion` is the factory branch for DDPM checkpoints. The external tensor comes directly from the normalized M3 slice. The official rest-pose reference supplies conditioning. The official `inbetween_sample_ode` receives the channel mask and uses fixed-step Euler with 50 steps. CFG is 3.0 and the seed is 42. Prompt: “An object raises its left arm and lowers it.”
+
+The official stats key is `objaverse`. The condition offsets already contain the approximately 0.956 scale factor. M3 canonicalization used scale factor 1.0.
+
+## M2 residuals carried forward
+
+- The wrist is an estimated Clean-arm-center proxy. The elbow comes from two-bone IK. Neither is a measured MoCap joint.
+- The scale estimate is 0.496558. The height-based estimate of about 2.21 was unused.
+- 82 of 371 frames were slightly clamped to the summed upper-arm and forearm length. Maximum reach error was approximately 0.0514.
+- Legs and the right arm stayed at T-pose in M2. Skinned preview is deferred to M6.
+- Label 0 is desk, label 1 torso, and label 2 character-left arm in the back view. Bbox0 maps to label 1 and bbox1 maps to label 2.
+EOF
+tail -15 logs/smoke_runner.log' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+  },
+  "generation_elapsed_s": 10.39985167399999,
+  "output_device": "cuda:0",
+  "output_shape": [
+    1,
+    71,
+    12,
+    60
+  ],
+  "nan_count": 0,
+  "inf_count": 0,
+  "elapsed_s": 32.306693912,
+  "time": "2026-12-04T23:01:50+08:00"
+}
+RUN_END 2026-12-04T23:01:53+08:00 external_inference.py exit=0
+
+exec
+/bin/bash -lc "cat logs/smoke_status.json; rg -n 'EMA|standard' logs/smoke_runner.log; find intermediate/smoke -type f" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+{
+  "stage": "Smoke Test",
+  "status": "PASS",
+  "invocation": "danger-full-access",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "nvidia_smi_summary": {
+    "time": "2026-12-04T22:59:42+08:00",
+    "invocation": "danger-full-access",
+    "nvidia_smi_exit": 0,
+    "torch_cuda_exit": 0,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "memory_used_mib": 2960,
+    "memory_total_mib": 8151,
+    "utilization_pct": 5,
+    "process_table": "No running processes found",
+    "display_active": true,
+    "gate": "PROCEED",
+    "raw_log": "logs/nvidia_smi_pre_smoke.txt"
+  },
+  "window_start": 155,
+  "window_end": 214,
+  "official_kept_channel_abs_max": 0.0,
+  "kept_tol": 1e-05,
+  "has_nan_or_inf": false,
+  "seed": 42,
+  "prompt": "An object raises its left arm and lowers it.",
+  "gpu_work_started": true,
+  "full_32_runs_started": false,
+  "generation_calls": 1,
+  "peak_vram": {
+    "source": "torch.cuda",
+    "allocated_bytes": 454288896,
+    "reserved_bytes": 538968064
+  },
+  "fps": 30.0,
+  "cfg": 3.0,
+  "ode": "fixed-step Euler",
+  "ode_steps": 50,
+  "input_shape": [
+    60,
+    22,
+    12
+  ],
+  "tensor_shape": [
+    1,
+    71,
+    12,
+    60
+  ],
+  "kept_elements": 600,
+  "hashes": {
+    "m3_normalized_input": "83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840",
+    "x1_known_slice": "aca75282cbd11acb0f0d81b4a059143304ae4e2f2c61c6b4b14e4520b1650c83",
+    "x1_known": "bfefcff5f0e51a31de1c8e5e07a47a6d218a39d50c62c516fa7cdd74a286a6de",
+    "keep_mask": "4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75",
+    "output_features": "9ec427aedc9e556dd231270d00d431005eeaef1b29f99087a0a58b620ba34b5a"
+  },
+  "generation_elapsed_s": 10.39985167399999,
+  "output_device": "cuda:0",
+  "output_shape": [
+    1,
+    71,
+    12,
+    60
+  ],
+  "nan_count": 0,
+  "inf_count": 0,
+  "elapsed_s": 32.306693912,
+  "time": "2026-12-04T23:01:50+08:00"
+}
+35:[12/04/26 23:01:39] INFO     Loading EMA weights into model parameters.         
+intermediate/smoke/cache/matplotlib/fontlist-v390.json
+intermediate/smoke/constraint_inventory.json
+intermediate/smoke/hashes.json
+intermediate/smoke/keep_mask.npy
+intermediate/smoke/output_features.npy
+intermediate/smoke/x1_known.npy
+intermediate/smoke/x1_known_slice.npy
+
+codex
+The single CUDA generation finished. All 600 kept values matched exactly, and the output contained no NaN or Inf. I’ll verify the saved arrays and hashes before closing the Smoke Test.
+exec
+/bin/bash -lc "export PYTHONDONTWRITEBYTECODE=1 TZ=Asia/Shanghai
+/home/felix/miniconda3/envs/unimate/bin/python - <<'PY'
+import hashlib
+import json
+from pathlib import Path
+import numpy as np
+
+p = Path(\"intermediate/smoke\")
+status = json.loads(Path(\"logs/smoke_status.json\").read_text())
+source = Path(\"intermediate/m3/motion_features_normalized.npy\")
+window = np.load(p / \"x1_known_slice.npy\")
+x1 = np.load(p / \"x1_known.npy\")
+mask = np.load(p / \"keep_mask.npy\")
+output = np.load(p / \"output_features.npy\")
+assert np.array_equal(window, np.load(source)[155:215])
+assert output.shape == mask.shape == x1.shape == (1, 71, 12, 60)
+assert np.array_equal(x1[0, :22], window.transpose(1, 2, 0).astype(np.float32))
+assert not x1[:, 22:].any()
+expected = np.zeros_like(mask)
+expected[0, 0, [1, 3, 4, 5, 6, 7, 8], :] = True
+expected[0, 21, :3, :] = True
+assert np.array_equal(mask, expected)
+inventory = json.loads((p / \"constraint_inventory.json\").read_text())
+for index, frame in enumerate(inventory, 155):
+    assert frame[\"feature_frame\"] == index and frame[\"kept_channels\"] == 10
+assert len(inventory) == 60
+assert np.isfinite(output).all() and np.array_equal(output[mask], x1[mask])
+assert np.any(output[:, :22][~mask[:, :22]] "'!= x1[:, :22][~mask[:, :22]])
+assert status["status"] == "PASS" and status["generation_calls"] == 1 and not status["full_32_runs_started"]
+hashes = json.loads((p / "hashes.json").read_text())
+assert hashes == status["hashes"]
+for name, expected in hashes.items():
+    path = source if name == "m3_normalized_input" else p / f"{name}.npy"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == expected
+assert Path("logs/smoke_runner.log").read_text().splitlines()[-1].endswith("exit=0")
+print("Verified saved slice, tensor layout, mask, inventory, output, and SHA-256 ledger.")
+PY
+cat >> reports/SMOKE_REPORT.md <<'"'EOF'
+
+## Result — PASS
+
+One generation ran on "'`cuda:0` with checkpoint EMA weights and returned shape `(1, 71, 12, 60)`. The raw sampler output contained **0 NaN and 0 Inf**. The maximum absolute error across all 600 kept values was **0.0** in normalized space, below the preregistered threshold of `1e-5`. Saved-array verification reproduced the exact match and confirmed that unconstrained values on real joints changed.
+
+Generation took **10.40 s** with CUDA synchronization. The Python runner measured **32.31 s** overall. The shell logged start at 23:01:16 and end at 23:01:53 Beijing time. PyTorch reported peak allocated VRAM of **433.24 MiB** (454,288,896 bytes) and peak reserved VRAM of **514 MiB** (538,968,064 bytes) for this process.
+
+| File | SHA-256 |
+|---|---|
+| M3 normalized feature sequence | `83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840` |
+| Normalized window slice | `aca75282cbd11acb0f0d81b4a059143304ae4e2f2c61c6b4b14e4520b1650c83` |
+| Model input tensor | `bfefcff5f0e51a31de1c8e5e07a47a6d218a39d50c62c516fa7cdd74a286a6de` |
+| Keep mask | `4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75` |
+| Output tensor | `9ec427aedc9e556dd231270d00d431005eeaef1b29f99087a0a58b620ba34b5a` |
+
+The precheck commands and Smoke runner all exited 0. The full 32 inference runs were **not started**. See the [status JSON](../logs/smoke_status.json), [runner log](../logs/smoke_runner.log), and [hash ledger](../intermediate/smoke/hashes.json).
+EOF
+cat > reports/CODEX_SMOKE_NOTE.md <<'"'EOF'
+# Codex Smoke Test implementation note
+
+The danger-full-access GPU precheck allowed one local RTX 5060 Laptop GPU Smoke generation. The Smoke Test passed, and the full 32 inference runs were not started.
+
+| Command | Exit |
+|---|---:|
+| "'`nvidia-smi` | 0 |
+| `/home/felix/miniconda3/envs/unimate/bin/python -c "import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"` | 0 |
+| `bash scripts/run_smoke.sh` | 0 |
+| `/home/felix/miniconda3/envs/unimate/bin/python -u scripts/external_inference.py` (by wrapper) | 0 |
+
+The precheck and wrapper used Beijing timestamps, the `unimate` Python, disabled bytecode output, and offline HF/Transformers settings with `HF_HOME=/home/felix/hf-cache`. The wrapper directed temporary and XDG cache files into `intermediate/smoke/`. The official Flan-T5 loader used local weights. The independent runner used the centered M3 window, built a channel-level mask, invoked the official flow sampler once, and checked the raw GPU output against the saved input.
+
+## Files written
+
+- `scripts/external_inference.py`, `scripts/run_smoke.sh`
+- `logs/nvidia_smi_pre_smoke.txt`, `logs/gpu_precheck.json`, `logs/smoke_runner.log`, `logs/smoke_status.json`
+- `reports/SMOKE_REPORT.md`, `reports/CODEX_SMOKE_NOTE.md`
+- `intermediate/smoke/x1_known_slice.npy`, `intermediate/smoke/x1_known.npy`, `intermediate/smoke/keep_mask.npy`, `intermediate/smoke/output_features.npy`, `intermediate/smoke/constraint_inventory.json`, `intermediate/smoke/hashes.json`
+- Runtime cache at `intermediate/smoke/cache/matplotlib/fontlist-v390.json`
+
+The prior sandbox-blocked attempt remains archived at `logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/`.
+EOF
+awk '"'BEGIN {print 454288896/1048576,538968064/1048576}'" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 126ms:
+Verified saved slice, tensor layout, mask, inventory, output, and SHA-256 ledger.
+433.244 514
+
+codex
+**Smoke Test PASS.** One generation ran on the local NVIDIA GeForce RTX 5060 Laptop GPU under `danger-full-access`. Both `nvidia-smi` and the PyTorch CUDA check exited `0`. The precheck showed 2,960 of 8,151 MiB in use, 5% utilization, and no running processes listed.
+
+The run used feature frames **155–214 inclusive** at 30 FPS. The official CUDA output had shape `(1, 71, 12, 60)` with **zero NaN and zero Inf**. The maximum absolute error across all 600 kept values was **0.0** in normalized space, below the `1e-5` threshold. The wrist constraint used the estimated Clean-arm-center proxy.
+
+Generation took **10.40 s**. PyTorch measured peak VRAM of **433.24 MiB allocated** and **514 MiB reserved**. The Python runner and shell wrapper both exited `0`. **The full 32 inference runs were not started.**
+
+- Reports: [SMOKE_REPORT.md](reports/SMOKE_REPORT.md), [CODEX_SMOKE_NOTE.md](reports/CODEX_SMOKE_NOTE.md)
+- Logs: [GPU raw log](logs/nvidia_smi_pre_smoke.txt), [GPU precheck JSON](logs/gpu_precheck.json), [Smoke runner log](logs/smoke_runner.log), [Smoke status JSON](logs/smoke_status.json)
+- Scripts: [external_inference.py](scripts/external_inference.py), [run_smoke.sh](scripts/run_smoke.sh)
+- Artifacts: [M3 window slice](intermediate/smoke/x1_known_slice.npy), [model input](intermediate/smoke/x1_known.npy), [keep mask](intermediate/smoke/keep_mask.npy), [output features](intermediate/smoke/output_features.npy), [per-frame constraint inventory](intermediate/smoke/constraint_inventory.json), [SHA-256 ledger](intermediate/smoke/hashes.json)
+tokens used
+52,790
+**Smoke Test PASS.** One generation ran on the local NVIDIA GeForce RTX 5060 Laptop GPU under `danger-full-access`. Both `nvidia-smi` and the PyTorch CUDA check exited `0`. The precheck showed 2,960 of 8,151 MiB in use, 5% utilization, and no running processes listed.
+
+The run used feature frames **155–214 inclusive** at 30 FPS. The official CUDA output had shape `(1, 71, 12, 60)` with **zero NaN and zero Inf**. The maximum absolute error across all 600 kept values was **0.0** in normalized space, below the `1e-5` threshold. The wrist constraint used the estimated Clean-arm-center proxy.
+
+Generation took **10.40 s**. PyTorch measured peak VRAM of **433.24 MiB allocated** and **514 MiB reserved**. The Python runner and shell wrapper both exited `0`. **The full 32 inference runs were not started.**
+
+- Reports: [SMOKE_REPORT.md](reports/SMOKE_REPORT.md), [CODEX_SMOKE_NOTE.md](reports/CODEX_SMOKE_NOTE.md)
+- Logs: [GPU raw log](logs/nvidia_smi_pre_smoke.txt), [GPU precheck JSON](logs/gpu_precheck.json), [Smoke runner log](logs/smoke_runner.log), [Smoke status JSON](logs/smoke_status.json)
+- Scripts: [external_inference.py](scripts/external_inference.py), [run_smoke.sh](scripts/run_smoke.sh)
+- Artifacts: [M3 window slice](intermediate/smoke/x1_known_slice.npy), [model input](intermediate/smoke/x1_known.npy), [keep mask](intermediate/smoke/keep_mask.npy), [output features](intermediate/smoke/output_features.npy), [per-frame constraint inventory](intermediate/smoke/constraint_inventory.json), [SHA-256 ledger](intermediate/smoke/hashes.json)
+CODEX_PROCESS_EXIT=0
+RUN_END 2026-12-04 23:02:48 CST exit=0
+WROTE_AFTER /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/snapshot_after_20261204-225916.txt
+=== protected tree snapshot diff (should be empty or metadata-only if clocks unchanged) ===
+PROTECTED_TREES_UNCHANGED

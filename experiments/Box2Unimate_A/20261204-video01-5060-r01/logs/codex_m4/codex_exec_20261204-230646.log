@@ -1,0 +1,2900 @@
+RUN_START 2026-12-04 23:06:46 CST
+codex=/home/felix/.local/bin/codex
+codex_version=codex-cli 0.174.0
+cwd_will_be=/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+prompt=/mnt/c/Users/felix/AppData/Local/Temp/codex_m4_prompt.md
+sandbox_mode=danger-full-access
+forbidden_flags=none (no --dangerously-bypass-approvals-and-sandbox / --yolo / --auto)
+ARCHIVE_PRESENT /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/pre_fullaccess_blocked_20261204-224912
+ARCHIVE_PRESENT /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m3/pre_codex_first_m3_run
+WROTE_BEFORE /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m4/snapshot_before_20261204-230646.txt
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a24198-0367-7ca3-82a9-d32a75f36b46
+--------
+user
+You are the implementer for Box2Unimate_A M4 formal inference on the same r01 run, after a verified Smoke Test PASS. Follow this prompt exactly.
+
+# Working root (the only place you may write)
+
+/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/
+
+Windows equivalent: D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261204-video01-5060-r01\
+
+This session uses official Codex full access (`-s danger-full-access`). That does NOT authorize writes outside this experiment directory. Do not modify original DancingBox or UniMate workspaces, weights, or existing experiment results. Read official sources only. Do not use --add-dir.
+
+Do not delete or redo M0–M3 or the verified Smoke artifacts, and do not overwrite these archives:
+- logs/codex_m3/pre_codex_first_m3_run/
+- logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/
+- intermediate/m2/attempt1_s1p06/ and intermediate/m2/attempt2_s0497_2CS/
+You may extend scripts/external_inference.py and add new M4 scripts, reports, logs, and intermediates. Do not treat the Smoke window as a substitute for the full 32 runs.
+
+# Already done (not end-to-end success)
+
+- M0–M2 done; M3 Feature Round-trip verified PASS; features at intermediate/m3/motion_features_normalized.npy, shape (370, 22, 12), stats key objaverse.
+- Smoke Test PASS under danger-full-access (verified): one Dense-style mid window, feature frames 155–214 inclusive, official tensor shape (1, 71, 12, 60), seed 42, CFG 3.0, 50-step official fixed-step Euler, kept-channel abs max 0.0, no NaN/Inf, runner exit=0. Official generate_samples + local Flan-T5 + EMA checkpoint were used. Smoke artifacts are in intermediate/smoke/ and reports/SMOKE_REPORT.md.
+- M2 residuals MUST stay visible: wrist is an estimated Clean-arm-center proxy; elbow is two-bone IK; s=0.496558 is an estimate; 82/371 frames slightly clamped (max reach error ~0.0514); legs and right arm stay at T-pose.
+- Joint order is cond['joint_names']. Label 0=desk, 1=torso, 2=left arm. Official cond scale_factor is already baked; do not re-apply.
+
+# THIS TASK SCOPE
+
+1. Re-check nvidia-smi and torch CUDA first (local RTX 5060 only). Save logs/nvidia_smi_pre_m4.txt and logs/gpu_precheck_m4.json with Beijing timestamps. If the GPU is not visible, or a competing compute job must be avoided, STOP, do not kill other processes, status BLOCKED, do not start the 32 runs.
+2. If the GPU is usable, implement and run the formal M4 experiment:
+   - Dense × seed 42 and 43
+   - Sparse × seed 42 and 43
+   - Each mode × seed covers the FULL feature sequence as 8 windows (32 official UniMate generations total)
+   - Linear Baseline using the SAME keyframes as Sparse (position linear interpolation; Smoothstep contrast if useful; same IK bone-length constraints). Linear is a baseline, not one of the 32 model runs.
+3. Do NOT start M5 stitching, M6 export, M7 metrics pack, or M8 in this task. Stop after M4 formal runs, reports, and per-window artifacts are written. If any of the 32 official generations fails, do not mark M4 as PASS, do not skip the failed window, do not change seeds, and do not start later stages.
+
+# Windows (measure; do not treat the brief table as a fact until measured)
+
+Feature length is 370 (indices 0..369). Read max_motion_length from the official config (measured 60 in Smoke). Intended schedule: window size 60, overlap 15, stride 45, 8 windows. Last window is expected to be short and to need padding of 5 frames. Padding must continue the last valid frame and must NOT be treated as a real observation. Every window uses the same whole-sequence canonical frame already used in M3. Do not re-align root facing or re-accumulate root translation per window.
+
+Record the actual start/end and padding of each window from the files you write.
+
+# Masks
+
+Dense and Sparse MUST use different keep masks. Save a per-window, per-mode constraint inventory and mask hash.
+
+Dense: torso reliable position/orientation (as in the passing Smoke policy: Root_M height + 6D facing; do not invent fake GT for unobserved spine/legs/right arm); Wrist_L position channels on ALL frames in the window (still label wrist as Clean-arm-center proxy); elbow NOT kept as observation; velocity only if a real usable observation exists (Smoke left velocity free — stay consistent unless you measure a justified official reason to change, and document it).
+
+Sparse: same torso constraints; Wrist_L position only every 8 frames at 30 FPS, plus necessary window-boundary anchor frames; remaining time free for UniMate. Use the same Sparse keyframes for the Linear baseline.
+
+x1_known must be normalized UniMate features, not 3D joint positions. keep_mask must match the official motion tensor layout (Smoke used (1, 71, 12, 60)).
+
+# Official inference (reuse, do not reimplement)
+
+Reuse official create_model, create_transport / official sampler factory, create_sample_condition, generate_samples, inbetween_sample_ode. Load official checkpoint_step_150000.pt and config from the official UniMate outputs directory READ-ONLY (do not copy-modify weights). Offline: HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1, HF_HOME=/home/felix/hf-cache. conda unimate: /home/felix/miniconda3/envs/unimate/bin/python.
+
+Parameters (confirm from config and the run):
+- CFG 3.0, official fixed-step Euler, 50 steps, batch 1, FPS 30, window 60
+- Seeds 42 and 43 only. Do not change a seed after a failure.
+- Device: local RTX 5060. Serial only.
+- Prompt: "An object raises its left arm and lowers it."
+
+# Recording (required for every official generation)
+
+- Per-window wall time
+- Total time
+- Peak GPU memory (torch and/or nvidia-smi)
+- Seed, prompt, ODE params
+- Input feature hash, mask hash, output feature hash
+- Tensor shape, NaN/Inf, kept-channel abs max in normalized space (target < 1e-5; if a run exceeds it, that run is a failure, do not loosen the criterion)
+- Process exit codes in raw logs, Beijing timestamps
+
+Do not hide a failure by shrinking windows, skipping failed windows, changing seeds, or dropping joints/frames.
+
+# Deliverables
+
+- reports/M4_REPORT.md (Chinese is fine): GPU findings, window schedule as measured, Dense vs Sparse mask policy, Linear baseline method, 32-run table with times/VRAM/hashes/kept errors, any failures, M2 residuals, PASS/FAIL/BLOCKED, statement of whether all 32 completed.
+- reports/CODEX_M4_NOTE.md: commands, exit codes, files touched.
+- logs/m4_status.json
+- logs/m4_runner.log (or one log per mode/seed, plus a master log) with RUN_START/RUN_END/exit
+- Per-run artifacts under intermediate/m4/ (features, masks, inventories, hashes). Do not overwrite intermediate/smoke/.
+- Linear baseline artifacts clearly separated.
+- Extend scripts as needed under scripts/ only.
+
+# Last message
+
+State: GPU visibility under danger-full-access; how many of the 32 official generations completed; whether any failed; kept-channel error range; Linear baseline status; M4 PASS/FAIL/BLOCKED; whether M5+ was correctly not started; paths; process exit codes.
+
+Do not self-declare overall experiment acceptance.
+
+codex
+I’ll check GPU visibility and active compute processes first, then record the results before deciding whether M4 can start.
+exec
+/bin/bash -lc "pwd
+nvidia-smi
+/home/felix/miniconda3/envs/unimate/bin/python -B -c 'import torch; print(torch.__version__,torch.cuda.is_available()); print([torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())])'
+rg --files -g 'AGENTS.md' -g '*smoke*' -g '*SMOKE*' -g 'external_inference.py' -g 'config*' -g '"'!*.npy'"'" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 3779ms:
+/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+Fri Dec  4 23:07:02 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.65.06              KMD Version: 616.56        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5060 ...    On  |   00000000:01:00.0  On |                  N/A |
+| N/A   59C    P4             20W /   88W |    2934MiB /   8151MiB |      7%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2.8.0+cu128 True
+['NVIDIA GeForce RTX 5060 Laptop GPU']
+logs/smoke_runner.log
+logs/nvidia_smi_pre_smoke.txt
+logs/smoke_status.json
+scripts/run_smoke.sh
+scripts/external_inference.py
+reports/SMOKE_REPORT.md
+reports/CODEX_SMOKE_NOTE.md
+references/unimate_meta/config.json
+logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/SMOKE_REPORT.md
+logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/nvidia_smi_pre_smoke.txt
+logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/CODEX_SMOKE_NOTE.md
+logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/smoke_runner.log
+logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/smoke_status.json
+
+exec
+/bin/bash -lc "TZ=Asia/Shanghai date -Iseconds > logs/nvidia_smi_pre_m4.txt
+nvidia-smi >> logs/nvidia_smi_pre_m4.txt
+nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv >> logs/nvidia_smi_pre_m4.txt
+/home/felix/miniconda3/envs/unimate/bin/python -B - <<'PY'
+import datetime,json,subprocess,torch
+from pathlib import Path
+from zoneinfo import ZoneInfo
+p=subprocess.run(['nvidia-smi','--query-compute-apps=pid,process_name,used_memory','--format=csv,noheader'],capture_output=True,text=True)
+available=torch.cuda.is_available()
+data=dict(timestamp=datetime.datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(), torch_version=torch.__version__, cuda=available, devices=[torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())], compute_query_exit=p.returncode, compute_processes=p.stdout.strip(), compute_query_stderr=p.stderr.strip(), vram_free_total_bytes=torch.cuda.mem_get_info(0) if available else None)
+Path('logs/gpu_precheck_m4.json').write_text(json.dumps(data,indent=2)+'\\n')
+print(data)
+PY
+for f in /AGENTS.md /mnt/AGENTS.md /mnt/d/AGENTS.md /mnt/d/Projects/AGENTS.md /mnt/d/Projects/SSH/AGENTS.md /mnt/d/Projects/SSH/ican/AGENTS.md ../../AGENTS.md ../AGENTS.md AGENTS.md scripts/AGENTS.md; do if test -f \""'$f"; then cat "$f"; fi; done
+cat scripts/external_inference.py scripts/run_smoke.sh reports/SMOKE_REPORT.md
+ls scripts intermediate/m2 intermediate/m3' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 1951ms:
+{'timestamp': '2026-12-04T23:07:17.180532+08:00', 'torch_version': '2.8.0+cu128', 'cuda': True, 'devices': ['NVIDIA GeForce RTX 5060 Laptop GPU'], 'compute_query_exit': 0, 'compute_processes': '', 'compute_query_stderr': '', 'vram_free_total_bytes': (7374635008, 8518041600)}
+"""One external-motion Smoke Test using the official UniMate sampler."""
+
+import hashlib
+import inspect
+import json
+import sys
+import time
+import traceback
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCAL = Path("/mnt/d/Projects/SSH/ican/unimate/UniMate_Local")
+OFFICIAL = LOCAL / "UniMate"
+EXP = OFFICIAL / "outputs/unimate_uniml3d_f60_v3"
+OUT = ROOT / "intermediate/smoke"
+PROMPT = "An object raises its left arm and lowers it."
+SEED = 42
+TOL = 1e-5
+RIG = "Art_TohsakaRin_00_simplified"
+
+
+def write_json(path, data):
+    path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def run(status):
+    sys.path.insert(0, str(OFFICIAL))
+    import numpy as np
+    import torch
+    from accelerate.utils import set_seed
+    from unimate.configs.schema import MainConfig
+    from unimate.dataset.conditioning import create_sample_condition
+    from unimate.dataset.factory import create_skeleton_dataset
+    from unimate.inference.generate import generate_samples
+    from unimate.inference.motion_inbetweening import inbetween_sample_ode
+    from unimate.inference.sample import (
+        _build_diffusion, _encode_prompt, _load_checkpoint, _make_text_encoder,
+        _release_gpu,
+    )
+    from unimate.models.factory import create_model
+
+    config = MainConfig.from_json(EXP / "config.json")
+    frames = config.dataset.max_motion_length
+    steps = inspect.signature(inbetween_sample_ode).parameters["num_steps"].default
+    cfg = config.sampling.cfg_scale
+    if (frames, steps, cfg, config.training.diff_model) != (60, 50, 3.0, "flow"):
+        raise ValueError("The official config or sampler differs from the requested settings")
+
+    source = ROOT / "intermediate/m3/motion_features_normalized.npy"
+    features = np.load(source, allow_pickle=False)
+    rig_path = LOCAL / "assets/tohsaka_rin/tohsaka_rin/cond.npy"
+    rig = np.load(rig_path, allow_pickle=True).item()[RIG]
+    names = list(rig["joint_names"])
+    if features.shape != (370, len(names), config.dataset.feature_len):
+        raise ValueError(f"Unexpected M3 shape {features.shape}")
+    with np.load(ROOT / "intermediate/m3/canonical_motion.npz") as canonical:
+        if canonical["joint_names"].tolist() != names:
+            raise ValueError("M3 and official condition joint order differ")
+        fps = float(canonical["fps"])
+    if fps != 30:
+        raise ValueError(f"Expected 30 FPS, got {fps}")
+
+    start = (len(features) - frames) // 2
+    end = start + frames
+    window = features[start:end]
+    shape = (1, config.dataset.max_joints, config.dataset.feature_len, frames)
+    x1 = np.zeros(shape, dtype=np.float32)
+    x1[0, :len(names)] = window.transpose(1, 2, 0)
+    if not np.isfinite(x1).all():
+        raise ValueError("External input contains nonfinite features")
+
+    # Root X/Z positions are structural zeros. Root facing and height are M2
+    # torso estimates. The spine's local rotations are T-pose priors.
+    constraints = [
+        ("Root_M", [1, 3, 4, 5, 6, 7, 8], "torso height and 6D facing estimate"),
+        ("Wrist_L", [0, 1, 2], "position from estimated Clean-arm-center proxy"),
+    ]
+    mask = np.zeros(shape, dtype=bool)
+    inventory = []
+    for joint, channels, basis in constraints:
+        joint_index = names.index(joint)
+        mask[0, joint_index, channels, :] = True
+        inventory.append(dict(joint=joint, joint_index=joint_index,
+                              channels=channels, basis=basis))
+    write_json(OUT / "constraint_inventory.json", [
+        dict(window_frame=offset, feature_frame=index, kept=inventory,
+             kept_channels=int(mask[..., offset].sum()))
+        for offset, index in enumerate(range(start, end))
+    ])
+    np.save(OUT / "x1_known_slice.npy", window, allow_pickle=False)
+    np.save(OUT / "x1_known.npy", x1, allow_pickle=False)
+    np.save(OUT / "keep_mask.npy", mask, allow_pickle=False)
+    hashes = {"m3_normalized_input": sha256(source)}
+    for name in ("x1_known_slice", "x1_known", "keep_mask"):
+        hashes[name] = sha256(OUT / f"{name}.npy")
+    write_json(OUT / "hashes.json", hashes)
+    status.update(window_start=start, window_end=end - 1, fps=fps, cfg=cfg,
+                  ode="fixed-step Euler", ode_steps=steps,
+                  input_shape=list(window.shape), tensor_shape=list(shape),
+                  kept_elements=int(mask.sum()), hashes=hashes)
+    print(f"Window [{start}, {end}), FPS={fps}, shape={shape}, kept={mask.sum()}")
+
+    checkpoint = EXP / "checkpoints/checkpoint_step_150000.pt"
+    stats = EXP / "dataset_stats.npy"
+    if not checkpoint.is_file() or not stats.is_file():
+        raise FileNotFoundError(f"Required checkpoint or stats absent under {EXP}")
+    device = torch.device("cuda:0")
+    if torch.cuda.get_device_name(device) != status["gpu_name"]:
+        raise RuntimeError("CUDA device differs from the GPU precheck")
+    torch.cuda.reset_peak_memory_stats(device)
+    status["gpu_work_started"] = True
+    set_seed(SEED)
+    dataset = create_skeleton_dataset(config.dataset, config.model, str(stats))
+    stats_key = dataset.motion_dataset.add_cond_object(RIG, rig, "objaverse")
+    if stats_key != "objaverse":
+        raise ValueError(f"Unexpected stats key: {stats_key}")
+    encoder = _make_text_encoder(config, device)
+    caption = _encode_prompt(encoder, PROMPT)
+    del encoder
+    _release_gpu()
+    reference, condition = create_sample_condition(
+        config, dataset, test_case_captions=[(RIG, PROMPT, caption)]
+    )
+    if tuple(reference.shape) != shape or condition["n_joints"].item() != len(names):
+        raise ValueError("Official condition and external tensor shapes differ")
+    condition = {key: value.to(device) if torch.is_tensor(value) else value
+                 for key, value in condition.items()}
+    diffusion, sampler = _build_diffusion(config)
+    model = create_model(config.dataset, config.model)
+    _load_checkpoint(model, str(checkpoint), config)
+    model.to(device).eval()
+
+    x1_tensor = torch.from_numpy(x1).to(device)
+    mask_tensor = torch.from_numpy(mask).to(device)
+    torch.cuda.synchronize(device)
+    inference_started = time.perf_counter()
+    status["generation_calls"] = 1
+    with torch.inference_mode():
+        generated = generate_samples(
+            model, condition, shape, config.training.diff_model, diffusion,
+            gen_diffusion=sampler, device=device, cfg_scale=cfg,
+            x1_known=x1_tensor, keep_mask=mask_tensor,
+        )
+    torch.cuda.synchronize(device)
+    status["generation_elapsed_s"] = time.perf_counter() - inference_started
+    status["output_device"] = str(generated.device)
+    output = generated.cpu().numpy()
+    np.save(OUT / "output_features.npy", output, allow_pickle=False)
+    hashes["output_features"] = sha256(OUT / "output_features.npy")
+    write_json(OUT / "hashes.json", hashes)
+    status.update(output_shape=list(output.shape),
+                  nan_count=int(np.isnan(output).sum()),
+                  inf_count=int(np.isinf(output).sum()))
+    status["has_nan_or_inf"] = bool(status["nan_count"] or status["inf_count"])
+    if output.shape != shape or not generated.is_cuda:
+        raise ValueError("Official output shape or device failed acceptance")
+    error = np.max(np.abs(output[mask] - x1[mask]))
+    status["official_kept_channel_abs_max"] = float(error) if np.isfinite(error) else None
+    if status["has_nan_or_inf"] or not np.isfinite(error) or error >= TOL:
+        raise ValueError(f"Output acceptance failed, kept-channel max error={error}")
+    status["status"] = "PASS"
+
+
+def main():
+    started = time.perf_counter()
+    precheck = json.loads((ROOT / "logs/gpu_precheck.json").read_text())
+    status = dict(stage="Smoke Test", status="BLOCKED", invocation=precheck["invocation"],
+                  cuda_available=precheck["cuda_available"], gpu_name=precheck["gpu_name"],
+                  nvidia_smi_summary=precheck, window_start=None, window_end=None,
+                  official_kept_channel_abs_max=None, kept_tol=TOL, has_nan_or_inf=None,
+                  seed=SEED, prompt=PROMPT, gpu_work_started=False,
+                  full_32_runs_started=False, generation_calls=0, peak_vram=None)
+    OUT.mkdir(parents=True, exist_ok=True)
+    try:
+        if precheck["gate"] != "PROCEED":
+            raise RuntimeError("GPU precheck did not authorize sampling")
+        run(status)
+    except Exception as exc:
+        traceback.print_exc()
+        status["error"] = f"{type(exc).__name__}: {exc}"
+        if status["generation_calls"]:
+            status["status"] = "FAIL"
+    finally:
+        if status["gpu_work_started"]:
+            import torch
+            status["peak_vram"] = dict(
+                source="torch.cuda", allocated_bytes=torch.cuda.max_memory_allocated(0),
+                reserved_bytes=torch.cuda.max_memory_reserved(0))
+        status["elapsed_s"] = time.perf_counter() - started
+        status["time"] = datetime.now().astimezone().isoformat(timespec="seconds")
+        write_json(ROOT / "logs/smoke_status.json", status)
+        print(json.dumps(status, indent=2))
+    return {"PASS": 0, "FAIL": 1, "BLOCKED": 2}[status["status"]]
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")/.." || exit 1
+export TZ=Asia/Shanghai PYTHONDONTWRITEBYTECODE=1 HF_HOME=/home/felix/hf-cache
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export XDG_CACHE_HOME="$PWD/intermediate/smoke/cache"
+export TMPDIR="$PWD/intermediate/smoke/tmp"
+export CUDA_CACHE_DISABLE=1
+mkdir -p "$TMPDIR"
+{
+    echo "RUN_START $(date -Iseconds) external_inference.py"
+    /home/felix/miniconda3/envs/unimate/bin/python -u scripts/external_inference.py
+    result=$?
+    echo "RUN_END $(date -Iseconds) external_inference.py exit=$result"
+} > logs/smoke_runner.log 2>&1
+exit "$result"
+# Box2Unimate_A r01 Smoke Test
+
+## GPU gate
+
+The danger-full-access precheck ran from 22:59:37 to 22:59:42 Beijing time on 2026-12-04. Both commands exited 0. PyTorch returned CUDA available and identified the local NVIDIA GeForce RTX 5060 Laptop GPU. At the check, the display was active, 2,960 of 8,151 MiB were in use, utilization was 5%, and the process table printed “No running processes found.” The GPU gate allowed the Smoke Test. See [raw GPU log](../logs/nvidia_smi_pre_smoke.txt) and [precheck JSON](../logs/gpu_precheck.json).
+
+## Window and constraints
+
+The measured M3 sequence contained 370 feature frames. The config specified a 60-frame window, so the centered zero-based slice was **155–214 inclusive** (Python `[155:215]`). It ran at 30 FPS with batch size 1 and no temporal padding. The normalized M3 slice has shape `(60, 22, 12)` in frame/joint/channel order. The official model tensor and Boolean keep mask have shape `(1, 71, 12, 60)` in batch/joint/channel/frame order. The 22 real joints use the official `cond['joint_names']` order. The model input uses float32 and 49 zero-padded joint slots.
+
+Every frame has ten kept elements for a total of 600. `Root_M` keeps torso height (channel 1) and 6D facing (channels 3–8), both from the M2 torso representation. Root X/Z position slots are structural zeros in the official encoding. The spine's local rotations are T-pose priors. `Wrist_L` keeps position channels 0–2 from the estimated Clean-arm-center proxy. The elbow, spine priors, unobserved joints, padded slots, and all velocity channels are free. Root X/Z travel is represented through velocity in this format and remains free. See the [per-frame constraint inventory](../intermediate/smoke/constraint_inventory.json).
+
+## Official inference path
+
+The independent entry uses official `create_skeleton_dataset` and `create_sample_condition` for rig and caption conditioning, `create_model` and the official checkpoint loader for UniML3D f60 v3 (`checkpoint_step_150000.pt`), and the official sampler factory and `generate_samples` for inference. The checkpoint config selects `create_transport`; `create_diffusion` is the factory branch for DDPM checkpoints. The external tensor comes directly from the normalized M3 slice. The official rest-pose reference supplies conditioning. The official `inbetween_sample_ode` receives the channel mask and uses fixed-step Euler with 50 steps. CFG is 3.0 and the seed is 42. Prompt: “An object raises its left arm and lowers it.”
+
+The official stats key is `objaverse`. The condition offsets already contain the approximately 0.956 scale factor. M3 canonicalization used scale factor 1.0.
+
+## M2 residuals carried forward
+
+- The wrist is an estimated Clean-arm-center proxy. The elbow comes from two-bone IK. Neither is a measured MoCap joint.
+- The scale estimate is 0.496558. The height-based estimate of about 2.21 was unused.
+- 82 of 371 frames were slightly clamped to the summed upper-arm and forearm length. Maximum reach error was approximately 0.0514.
+- Legs and the right arm stayed at T-pose in M2. Skinned preview is deferred to M6.
+- Label 0 is desk, label 1 torso, and label 2 character-left arm in the back view. Bbox0 maps to label 1 and bbox1 maps to label 2.
+
+## Result — PASS
+
+One generation ran on `cuda:0` with checkpoint EMA weights and returned shape `(1, 71, 12, 60)`. The raw sampler output contained **0 NaN and 0 Inf**. The maximum absolute error across all 600 kept values was **0.0** in normalized space, below the preregistered threshold of `1e-5`. Saved-array verification reproduced the exact match and confirmed that unconstrained values on real joints changed.
+
+Generation took **10.40 s** with CUDA synchronization. The Python runner measured **32.31 s** overall. The shell logged start at 23:01:16 and end at 23:01:53 Beijing time. PyTorch reported peak allocated VRAM of **433.24 MiB** (454,288,896 bytes) and peak reserved VRAM of **514 MiB** (538,968,064 bytes) for this process.
+
+| File | SHA-256 |
+|---|---|
+| M3 normalized feature sequence | `83cbd5821b63809cc2964915372e6d4e4d63d981cf0f0701e2b1456804349840` |
+| Normalized window slice | `aca75282cbd11acb0f0d81b4a059143304ae4e2f2c61c6b4b14e4520b1650c83` |
+| Model input tensor | `bfefcff5f0e51a31de1c8e5e07a47a6d218a39d50c62c516fa7cdd74a286a6de` |
+| Keep mask | `4f3cdeb7749cb0658fbbf3e27ca269a6f7be5fd1a2ffafce31a25247fdd8fd75` |
+| Output tensor | `9ec427aedc9e556dd231270d00d431005eeaef1b29f99087a0a58b620ba34b5a` |
+
+The precheck commands and Smoke runner all exited 0. The full 32 inference runs were **not started**. See the [status JSON](../logs/smoke_status.json), [runner log](../logs/smoke_runner.log), and [hash ledger](../intermediate/smoke/hashes.json).
+intermediate/m2:
+attempt1_s1p06
+attempt2_s0497_2CS
+ik_flags.json
+ik_motion.npz
+skeleton_mapping.json
+
+intermediate/m3:
+canonical_motion.npz
+feature_statistics.json
+motion_features.npy
+motion_features_normalized.npy
+normalization_arrays.npz
+
+scripts:
+external_inference.py
+fix_m0_overlays.py
+m0_audit.py
+m1_geometry.py
+m2_ik.py
+m3_features.py
+run_smoke.sh
+
+exec
+/bin/bash -lc "rg -n 'def |wrist|elbow|np.savez' scripts/m2_ik.py scripts/m3_features.py
+rg -n 'def |num_steps|euler' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/{generate,motion_inbetweening,sample}.py
+ls -ld intermediate/m4 logs/*m4* reports/*M4*" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ exited 2 in 0ms:
+scripts/m3_features.py:28:def now_bj() -> str:
+scripts/m3_features.py:32:def write_json(path: Path, obj: Any) -> None:
+scripts/m3_features.py:33:    def _conv(o):
+scripts/m3_features.py:47:def add_unimate_path(unimate_pkg: Path) -> None:
+scripts/m3_features.py:54:def bone_lengths(pos: np.ndarray, parents: np.ndarray) -> np.ndarray:
+scripts/m3_features.py:64:def main() -> int:
+scripts/m3_features.py:98:    def log(msg: str) -> None:
+scripts/m3_features.py:135:        "wrist_source_counts": dict(zip(*np.unique(ik["wrist_source"], return_counts=True))),
+scripts/m3_features.py:136:        "wrist_is_estimated_proxy": True,
+scripts/m3_features.py:137:        "elbow_is_two_bone_ik": True,
+scripts/m3_features.py:268:    np.savez_compressed(
+scripts/m3_features.py:292:    np.savez_compressed(out_int / "normalization_arrays.npz", mean=mean, std=std)
+scripts/m3_features.py:319:    def summarize_err(err, names, parents):
+scripts/m3_features.py:375:    def quat_ang(a, b):
+scripts/m3_features.py:502:def finish_m3(g: dict) -> int:
+scripts/m3_features.py:511:    # plots: root and wrist XY / Y time, error curves
+scripts/m3_features.py:559:    def add(s=""):
+scripts/m2_ik.py:35:def now_bj() -> str:
+scripts/m2_ik.py:39:def write_json(path: Path, obj: Any) -> None:
+scripts/m2_ik.py:40:    def _conv(o):
+scripts/m2_ik.py:54:def load_npy_flex(path: Path):
+scripts/m2_ik.py:61:def quat_wxyz_to_R(q: np.ndarray) -> np.ndarray:
+scripts/m2_ik.py:68:def R_to_quat_wxyz(R: np.ndarray) -> np.ndarray:
+scripts/m2_ik.py:77:def align_quat_seq(quats: np.ndarray) -> np.ndarray:
+scripts/m2_ik.py:85:def rot_from_to(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+scripts/m2_ik.py:109:def two_bone_ik(
+scripts/m2_ik.py:111:    wrist_tgt: np.ndarray,
+scripts/m2_ik.py:115:    prev_elbow: Optional[np.ndarray] = None,
+scripts/m2_ik.py:117:    """Analytic two-bone IK. Returns elbow, wrist_used, unreachable, reach_error."""
+scripts/m2_ik.py:119:    w = np.asarray(wrist_tgt, dtype=np.float64)
+scripts/m2_ik.py:157:    elbow = s + d_dir * along + lateral * off
+scripts/m2_ik.py:158:    if prev_elbow is not None:
+scripts/m2_ik.py:159:        elbow_alt = s + d_dir * along - lateral * off
+scripts/m2_ik.py:160:        if np.linalg.norm(elbow_alt - prev_elbow) + 1e-9 < np.linalg.norm(elbow - prev_elbow):
+scripts/m2_ik.py:161:            elbow = elbow_alt
+scripts/m2_ik.py:162:    return elbow, w_used, unreachable, float(reach_err)
+scripts/m2_ik.py:165:def fk_global(local_wxyz: np.ndarray, parents: np.ndarray, offsets: np.ndarray, root_pos: np.ndarray) -> np.ndarray:
+scripts/m2_ik.py:180:def bone_lengths_from_pos(pos: np.ndarray, parents: np.ndarray) -> np.ndarray:
+scripts/m2_ik.py:191:def main() -> int:
+scripts/m2_ik.py:209:    def log(msg: str) -> None:
+scripts/m2_ik.py:278:    def xform_desk_to_target(P):
+scripts/m2_ik.py:282:    def xform_pi3_to_target(P):
+scripts/m2_ik.py:309:        "skel_arm_shoulder_to_wrist": skel_arm,
+scripts/m2_ik.py:349:    # not used: it would inflate wrist travel well beyond Lu+Lf, and the official
+scripts/m2_ik.py:355:    # unreachable (median |wrist_tgt-shoulder|≈0.86 vs reach 0.40). Diagnosis:
+scripts/m2_ik.py:359:    #     so "points_distal" was not a reliable wrist. Height scale ~2.21 is worse.
+scripts/m2_ik.py:385:    def to_skel(P):
+scripts/m2_ik.py:458:    wrist_tgt = np.zeros((Tlen, 3))
+scripts/m2_ik.py:459:    wrist_src = [""] * Tlen  # "points_distal" | "bbox_distal" | "bbox_center_fallback"
+scripts/m2_ik.py:460:    elbow_pos = np.zeros((Tlen, 3))
+scripts/m2_ik.py:461:    wrist_used = np.zeros((Tlen, 3))
+scripts/m2_ik.py:464:    wrist_conf = np.zeros(Tlen)
+scripts/m2_ik.py:473:        # wrist target
+scripts/m2_ik.py:511:            wrist_tgt[t] = cen
+scripts/m2_ik.py:515:            wrist_tgt[t] = w_pts
+scripts/m2_ik.py:519:            wrist_tgt[t] = sh
+scripts/m2_ik.py:522:        wrist_src[t] = src
+scripts/m2_ik.py:523:        wrist_conf[t] = wconf
+scripts/m2_ik.py:525:        # pole: behind character (-Z) and slightly down from shoulder, plus previous elbow
+scripts/m2_ik.py:529:        el, wu, unrx, rerr = two_bone_ik(sh, wrist_tgt[t], len_u, len_f, pole, prev_el)
+scripts/m2_ik.py:530:        elbow_pos[t] = el
+scripts/m2_ik.py:531:        wrist_used[t] = wu
+scripts/m2_ik.py:536:        # local rotations for Shoulder_L and Elbow_L via swing, keep scapula/wrist at tpose
+scripts/m2_ik.py:543:    def accumulate_global_R(local_q, parents):
+scripts/m2_ik.py:558:        el = elbow_pos[t]
+scripts/m2_ik.py:559:        wr = wrist_used[t]
+scripts/m2_ik.py:576:        # update Rg for children if needed (wrist stays tpose local)
+scripts/m2_ik.py:584:        # wrist is estimated (from points/bbox), not observed as a joint
+scripts/m2_ik.py:586:        confidence[t, i_sh_l] = 0.35 * wrist_conf[t] + 0.15
+scripts/m2_ik.py:587:        confidence[t, i_el_l] = 0.25 * wrist_conf[t] + 0.10  # inferred
+scripts/m2_ik.py:588:        confidence[t, i_wr_l] = 0.6 * wrist_conf[t]
+scripts/m2_ik.py:596:    def smooth_quats(q, sigma=1.0):
+scripts/m2_ik.py:636:    # wrist vs target
+scripts/m2_ik.py:637:    wr_err = np.linalg.norm(pos[:, i_wr_l] - wrist_tgt, axis=1)
+scripts/m2_ik.py:638:    wr_err_used = np.linalg.norm(pos[:, i_wr_l] - wrist_used, axis=1)
+scripts/m2_ik.py:639:    log(f"wrist vs target: mean={wr_err.mean():.4f} max={wr_err.max():.4f} median={np.median(wr_err):.4f}")
+scripts/m2_ik.py:640:    log(f"wrist vs used (after clamp): mean={wr_err_used.mean():.4f} max={wr_err_used.max():.4f}")
+scripts/m2_ik.py:644:    def ang_deg(q0, q1):
+scripts/m2_ik.py:660:    np.savez_compressed(
+scripts/m2_ik.py:674:        wrist_target=wrist_tgt,
+scripts/m2_ik.py:675:        wrist_used=wrist_used,
+scripts/m2_ik.py:676:        elbow_ik=elbow_pos,
+scripts/m2_ik.py:677:        wrist_source=np.array(wrist_src),
+scripts/m2_ik.py:678:        wrist_conf=wrist_conf,
+scripts/m2_ik.py:690:        "wrist_source_counts": {k: int(sum(1 for x in wrist_src if x==k)) for k in sorted(set(wrist_src))},
+scripts/m2_ik.py:694:        "wrist_err_to_target": {"mean": float(wr_err.mean()), "max": float(wr_err.max()), "median": float(np.median(wr_err))},
+scripts/m2_ik.py:695:        "wrist_err_to_used": {"mean": float(wr_err_used.mean()), "max": float(wr_err_used.max())},
+scripts/m2_ik.py:705:        wrist_tgt=wrist_tgt, wrist_used=wrist_used, elbow_pos=elbow_pos, wrist_src=wrist_src,
+scripts/m2_ik.py:717:def _draw_skel(ax, pos_t, parents, highlight=None, colors=None):
+scripts/m2_ik.py:728:def finish_m2(g: dict) -> int:
+scripts/m2_ik.py:738:    # wrist / elbow trajectories
+scripts/m2_ik.py:740:    ax.plot(g["wrist_tgt"][:, 0], g["wrist_tgt"][:, 1], color="0.6", ls="--", label="wrist target (est.)")
+scripts/m2_ik.py:756:    ax.plot(g["wrist_tgt"][:, 0], g["wrist_tgt"][:, 2], color="0.6", ls="--", label="wrist target")
+scripts/m2_ik.py:770:        a.plot(g["wrist_tgt"][:, j], color="0.5", ls="--", label="target")
+scripts/m2_ik.py:771:        a.plot(pos[:, i_wr_l, j], color="#2ca02c", label="IK wrist")
+scripts/m2_ik.py:776:    fig.savefig(out_vis / "m2_wrist_timeseries.png", dpi=140)
+scripts/m2_ik.py:780:    ax.plot(g["wr_err"], label="|IK wrist - target|")
+scripts/m2_ik.py:786:    fig.savefig(out_vis / "m2_wrist_error.png", dpi=140)
+scripts/m2_ik.py:796:        ax.scatter([g["wrist_tgt"][t, 0]], [g["wrist_tgt"][t, 2]], [g["wrist_tgt"][t, 1]],
+scripts/m2_ik.py:797:                   c="magenta", s=30, marker="x", label="wrist tgt")
+scripts/m2_ik.py:798:        ax.set_title(f"t={t} ({t/30.0:.1f}s) src={g['wrist_src'][t]}")
+scripts/m2_ik.py:812:        ax.scatter([g["wrist_tgt"][t, 0]], [g["wrist_tgt"][t, 2]], [g["wrist_tgt"][t, 1]],
+scripts/m2_ik.py:831:        ax.scatter([g["wrist_tgt"][t, 0]], [g["wrist_tgt"][t, 2]], [g["wrist_tgt"][t, 1]],
+scripts/m2_ik.py:836:        ax.set_title(f"t={t} / {Tlen-1}  {t/30.0:.2f}s  {g['wrist_src'][t]}")
+scripts/m2_ik.py:870:    # wrist consistent with valid bbox constraints: median error not huge vs reach
+scripts/m2_ik.py:893:        "wrist_median_err": wr_med, "wrist_consistency_ok": wr_ok,
+scripts/m2_ik.py:899:    def add(s=""):
+scripts/m2_ik.py:958:    for x in g["wrist_src"]:
+scripts/m2_ik.py:976:    add("- `visualizations/m2_ik_arm_xy.png`、`m2_ik_arm_xz.png`、`m2_wrist_timeseries.png`、`m2_wrist_error.png`")
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/generate.py:25:    def __init__(self, model, cfg_scale=1.0):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/generate.py:33:    def forward(self, x, timesteps, cond=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/generate.py:40:def generate_samples(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/motion_inbetweening.py:33:def parse_keep_frames(spec: str) -> List[int]:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/motion_inbetweening.py:63:def build_keep_mask(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/motion_inbetweening.py:119:def inbetween_sample_ode(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/motion_inbetweening.py:127:    num_steps: int = 50,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/motion_inbetweening.py:150:        num_steps: number of Euler steps. Replacement needs a fixed-step
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/motion_inbetweening.py:180:    def _replace(x_t, t_scalar):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/motion_inbetweening.py:187:    ts = torch.linspace(t0, t1, num_steps + 1, device=device)
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/motion_inbetweening.py:189:    for i in range(num_steps):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:151:    def __init__(self, model):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:155:    def forward(self, x, timesteps, cond=None):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:164:def _resolve_exp_paths(exp_dir: str, model_path: Optional[str]) -> Tuple[str, str]:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:180:    def _step(p):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:187:def _build_diffusion(config: MainConfig):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:201:def _load_checkpoint(model, model_path: str, config: MainConfig):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:219:def _make_text_encoder(config: MainConfig, device: torch.device):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:230:def _encode_prompt(encoder, text: str) -> CaptionEnc:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:246:def _release_gpu():
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:252:def _resolve_clip_name(dataset, obj_type: str, clip_id: str) -> Optional[str]:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:274:def _load_test_cases_from_dataset(dataset) -> List[TestCase]:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:364:    def case_id(self) -> str:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:368:def _slug(text: str, max_len: int = 48) -> str:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:379:def _cases_from_json(path: str, needs_gt: bool) -> List[CaseSpec]:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:410:def _parse_cases(args: InferenceArgs, cfg_scale: float) -> Optional[List[CaseSpec]]:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:434:def _resolve_cases(specs: List[CaseSpec], resolver: AssetResolver
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:474:def _register_assets(dataset, assets: Dict[str, Asset], specs: List[CaseSpec],
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:510:def _encode_cases(specs: List[CaseSpec], dataset, encoder, args: InferenceArgs,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:597:    def __init__(self, output_dir: str, args: InferenceArgs, model_path: str,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:627:    def add(self, npy_name: str, case_id: str, asset: str, prompt: str, kind: str = 'sample'):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:632:    def save(self):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:639:def _resolve_stats_path(exp_dir: str) -> Optional[str]:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:650:def _validate_cfg_inputs(cfg_scale: float, args: InferenceArgs):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:715:def _load_captions_map(path: str) -> Dict[str, str]:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:728:def _wrap_for_cfg(model, cfg_scale: float):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:741:def _gt_valid_lengths(dataset, clip_names, gt_offset: int, max_T: int,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:765:def _run_sampling(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:1045:def _run_expansion_sampling(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:1186:def _mode(args: InferenceArgs, cfg_scale: float) -> str:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:1196:def _prepare_cases(args: InferenceArgs, config: MainConfig, cfg_scale: float,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py:1245:def main(args: InferenceArgs):
+ls: cannot access 'reports/*M4*': No such file or directory
+drwxrwxrwx 1 felix felix  512 Dec  4 21:29 intermediate/m4
+drwxrwxrwx 1 felix felix  512 Dec  4 23:06 logs/codex_m4
+-rwxrwxrwx 1 felix felix  314 Dec  4 23:07 logs/gpu_precheck_m4.json
+-rwxrwxrwx 1 felix felix 1756 Dec  4 23:07 logs/nvidia_smi_pre_m4.txt
+
+exec
+/bin/bash -lc "sed -n '40,145p' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/generate.py
+sed -n '255,285p' scripts/m3_features.py
+sed -n '525,534p;660,680p' scripts/m2_ik.py
+ls -la intermediate/m4 logs/codex_m4
+cat logs/smoke_status.json | head -30" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+def generate_samples(
+    model,
+    cond,
+    motion_shape,
+    diff_model,
+    diffusion,
+    gen_diffusion=None,
+    device=None,
+    cfg_scale=1.0,
+    x1_known=None,
+    keep_mask=None,
+):
+    """Run the generative model to produce motion samples.
+
+    Shared between training-time visualization and standalone inference.
+
+    Args:
+        model: The denoising network (unwrapped, in eval mode).
+        cond: Conditioning dict (tensors already on device).
+        motion_shape: Tuple (B, J, D, T) for the output motion.
+        diff_model: ``"flow"`` or ``"diffusion"``.
+        diffusion: The diffusion schedule (Gaussian DDPM or flow transport).
+        gen_diffusion: ``Sampler`` wrapper for flow transport (required when
+            ``diff_model == "flow"``).
+        device: Target device for noise tensor. Inferred from model if None.
+        cfg_scale: Classifier-free guidance scale (1.0 = no guidance).
+        x1_known: optional ``(B, J, D, T)`` normalized clean motion for
+            in-betweening. When set, ``keep_mask`` must also be set, and
+            ``diff_model`` must be ``"flow"``.
+        keep_mask: optional ``(B, 1, 1, T)`` bool mask — True for frames
+            held fixed at ``x1_known`` during sampling.
+
+    Returns:
+        samples: Tensor of shape ``motion_shape``.
+    """
+    if device is None:
+        device = next(model.parameters()).device
+
+    # Optional classifier-free guidance wrapper. The cfg_scale is logged once
+    # by the caller (sample.py); skip a per-chunk log here to avoid flooding
+    # the output during multi-rep / multi-chunk runs.
+    if cfg_scale > 1.0:
+        sample_model = ClassifierFreeSampleModel(model, cfg_scale=cfg_scale)
+    else:
+        sample_model = model
+
+    inbetween = x1_known is not None or keep_mask is not None
+    if inbetween:
+        if x1_known is None or keep_mask is None:
+            raise ValueError("x1_known and keep_mask must both be set for in-betweening.")
+        if diff_model != "flow":
+            raise NotImplementedError(
+                "In-betweening currently supports diff_model='flow' only."
+            )
+        # Imported lazily so non-inbetween code paths don't pull torchdiffeq
+        # dependencies twice or fail on import errors here.
+        from unimate.inference.motion_inbetweening import inbetween_sample_ode
+        assert gen_diffusion is not None, "gen_diffusion (Sampler) required for flow sampling"
+        return inbetween_sample_ode(
+            sample_model=sample_model,
+            transport=gen_diffusion.transport,
+            cond=cond,
+            x1_known=x1_known,
+            keep_mask=keep_mask,
+            motion_shape=motion_shape,
+            device=device,
+        )
+
+    model_kwargs = dict(cond=cond)
+    noise = torch.randn(motion_shape, device=device)
+
+    if diff_model == "flow":
+        assert gen_diffusion is not None, "gen_diffusion (Sampler) required for flow sampling"
+        model_fn = gen_diffusion.sample_ode()
+        samples = model_fn(noise, sample_model, **model_kwargs)[-1]
+    elif diff_model == "diffusion":
+        samples = diffusion.p_sample_loop(
+            model=sample_model,
+            shape=motion_shape,
+            noise=noise,
+            clip_denoised=False,
+            model_kwargs=model_kwargs,
+            progress=False,
+        )
+    else:
+        raise ValueError(f"Unknown diff_model: {diff_model!r}")
+
+    return samples
+    mean[0, :], std[0, :] = st["mean_root"], st["std_root"]
+    mean[1:, :], std[1:, :] = st["mean_local"], st["std_local"]
+    feats_norm = apply_normalization(feats, mean, std)
+    # invert check
+    feats_denorm = feats_norm * std[None, :, :] + mean[None, :, :]
+    denorm_err = float(np.max(np.abs(feats_denorm - feats)))
+    log(f"stats requested={requested_type} resolved={stats_key} ({resolve_why}) keys_identical={keys_identical}")
+    log(f"normalize invert maxerr={denorm_err:.3e}")
+    log(f"norm features nan={int(np.isnan(feats_norm).sum())} inf={int(np.isinf(feats_norm).sum())}")
+
+    np.save(out_int / "motion_features.npy", feats)
+    np.save(out_int / "motion_features_normalized.npy", feats_norm)
+    # also save canonical pose for later stages
+    np.savez_compressed(
+        out_int / "canonical_motion.npz",
+        global_positions=pos_c,
+        local_rotations=local_c,
+        parents=parents,
+        offsets=offsets_c,
+        offsets_original=offsets,
+        feature_fk_tpos_offsets=offsets_fk,
+        joint_names=np.array(names),
+        root_facing_quat=facing_qs,
+        tpos_local_rotations=tpos_lr,
+        root_pose_init_xz=np.asarray(root_pose_init_xz),
+        ground_height=np.array(ground_height, dtype=np.float64),
+        canonicalize_scale_factor=np.array(1.0),
+        quaternion_order=np.array("WXYZ"),
+        fps=np.array(30.0),
+        n_pose_frames=np.array(Tpose),
+        n_feature_frames=np.array(feats.shape[0]),
+        # pole: behind character (-Z) and slightly down from shoulder, plus previous elbow
+        pole = sh + np.array([0.0, -0.15, -0.6])
+        if prev_el is not None:
+            pole = 0.4 * pole + 0.6 * prev_el
+        el, wu, unrx, rerr = two_bone_ik(sh, wrist_tgt[t], len_u, len_f, pole, prev_el)
+        elbow_pos[t] = el
+        wrist_used[t] = wu
+        unreachable[t] = unrx
+        reach_err[t] = rerr
+        prev_el = el
+    np.savez_compressed(
+        out_int / "ik_motion.npz",
+        global_positions=pos,
+        local_rotations=local,  # WXYZ, parent-relative, RAW tpos space (not rebased)
+        parents=parents,
+        joint_names=np.array(names),
+        clean_joint_names=np.array(clean_names),
+        confidence=confidence,
+        observed_mask=observed_mask,
+        inferred_mask=inferred_mask,
+        prior_mask=prior_mask,
+        root_positions=root_pos,
+        offsets=offsets,
+        tpos_local_rotations=tpos_lr,
+        wrist_target=wrist_tgt,
+        wrist_used=wrist_used,
+        elbow_ik=elbow_pos,
+        wrist_source=np.array(wrist_src),
+        wrist_conf=wrist_conf,
+        unreachable=unreachable,
+        reach_error=reach_err,
+intermediate/m4:
+total 0
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 .
+drwxrwxrwx 1 felix felix 512 Dec  4 23:01 ..
+
+logs/codex_m4:
+total 88
+drwxrwxrwx 1 felix felix   512 Dec  4 23:06 .
+drwxrwxrwx 1 felix felix   512 Dec  4 23:07 ..
+-rwxrwxrwx 1 felix felix 43283 Dec  4 23:07 codex_exec_20261204-230646.log
+-rwxrwxrwx 1 felix felix     0 Dec  4 23:06 codex_last_message_20261204-230646.txt
+-rwxrwxrwx 1 felix felix 40343 Dec  4 23:06 snapshot_before_20261204-230646.txt
+{
+  "stage": "Smoke Test",
+  "status": "PASS",
+  "invocation": "danger-full-access",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "nvidia_smi_summary": {
+    "time": "2026-12-04T22:59:42+08:00",
+    "invocation": "danger-full-access",
+    "nvidia_smi_exit": 0,
+    "torch_cuda_exit": 0,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "memory_used_mib": 2960,
+    "memory_total_mib": 8151,
+    "utilization_pct": 5,
+    "process_table": "No running processes found",
+    "display_active": true,
+    "gate": "PROCEED",
+    "raw_log": "logs/nvidia_smi_pre_smoke.txt"
+  },
+  "window_start": 155,
+  "window_end": 214,
+  "official_kept_channel_abs_max": 0.0,
+  "kept_tol": 1e-05,
+  "has_nan_or_inf": false,
+  "seed": 42,
+  "prompt": "An object raises its left arm and lowers it.",
+  "gpu_work_started": true,
+  "full_32_runs_started": false,
+
+codex
+PyTorch sees the local RTX 5060 Laptop GPU, and `nvidia-smi` reported no active compute processes. I’ll use global frame multiples of eight for Sparse, add each window’s first and last valid frames as wrist anchors, and leave the padded frames unobserved. The Linear baseline will use those same per-window anchors.
+exec
+/bin/bash -lc "sed -n '1,36p;109,162p' scripts/m2_ik.py
+sed -n '119,205p' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/motion_inbetweening.py
+rg -n 'len_u =|len_f =' scripts/m2_ik.py
+cat logs/nvidia_smi_pre_m4.txt" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+#!/usr/bin/env python3
+"""M2: BBox-to-skeleton mapping and two-bone IK for the operated (left) arm.
+
+Writes only under --exp. Does not modify DancingBox / UniMate sources or weights.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import numpy as np
+from scipy.spatial.transform import Rotation
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+import imageio.v2 as imageio
+
+from Animation import Animation, positions_global
+from Quaternions import Quaternions
+
+ZONE = "Beijing time (Asia/Shanghai, UTC+8)"
+
+# Official cond joint order (not annotation.json index order).
+# Left arm chain: Chest_M -> Scapula_L -> Shoulder_L -> Elbow_L -> Wrist_L
+# Character +X is left (Hip_L / Shoulder_L have +X in T-pose).
+
+
+def now_bj() -> str:
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S") + " " + ZONE
+def two_bone_ik(
+    shoulder: np.ndarray,
+    wrist_tgt: np.ndarray,
+    len_u: float,
+    len_f: float,
+    pole: np.ndarray,
+    prev_elbow: Optional[np.ndarray] = None,
+) -> Tuple[np.ndarray, np.ndarray, bool, float]:
+    """Analytic two-bone IK. Returns elbow, wrist_used, unreachable, reach_error."""
+    s = np.asarray(shoulder, dtype=np.float64)
+    w = np.asarray(wrist_tgt, dtype=np.float64)
+    d_vec = w - s
+    d = float(np.linalg.norm(d_vec))
+    unreachable = False
+    reach_err = 0.0
+    min_d = abs(len_u - len_f) + 1e-4
+    max_d = len_u + len_f - 1e-4
+    if d < 1e-8:
+        d_dir = np.array([1.0, 0, 0])
+        reach_err = min_d
+        d = min_d
+        unreachable = True
+    else:
+        d_dir = d_vec / d
+    if d > max_d:
+        reach_err = d - (len_u + len_f)
+        d = max_d
+        unreachable = True
+        w_used = s + d_dir * d
+    elif d < min_d:
+        reach_err = (abs(len_u - len_f) if d < abs(len_u - len_f) else 0.0) - d
+        reach_err = abs(len_u - len_f) - d
+        d = min_d
+        unreachable = True
+        w_used = s + d_dir * d
+    else:
+        w_used = w
+    cos_s = float(np.clip((len_u ** 2 + d ** 2 - len_f ** 2) / (2.0 * len_u * d), -1.0, 1.0))
+    along = len_u * cos_s
+    off = len_u * math.sqrt(max(0.0, 1.0 - cos_s ** 2))
+    pole_v = np.asarray(pole, dtype=np.float64) - s
+    lateral = pole_v - np.dot(pole_v, d_dir) * d_dir
+    if np.linalg.norm(lateral) < 1e-8:
+        up = np.array([0.0, 1.0, 0.0])
+        lateral = np.cross(d_dir, up)
+        if np.linalg.norm(lateral) < 1e-8:
+            lateral = np.cross(d_dir, np.array([1.0, 0.0, 0.0]))
+    lateral = lateral / np.linalg.norm(lateral)
+    elbow = s + d_dir * along + lateral * off
+    if prev_elbow is not None:
+        elbow_alt = s + d_dir * along - lateral * off
+        if np.linalg.norm(elbow_alt - prev_elbow) + 1e-9 < np.linalg.norm(elbow - prev_elbow):
+            elbow = elbow_alt
+    return elbow, w_used, unreachable, float(reach_err)
+def inbetween_sample_ode(
+    sample_model,
+    transport,
+    cond: dict,
+    x1_known: torch.Tensor,
+    keep_mask: torch.Tensor,
+    motion_shape,
+    *,
+    num_steps: int = 50,
+    device: torch.device,
+) -> torch.Tensor:
+    """Fixed-step Euler ODE with per-step replacement of the kept slice.
+
+    Mask-shape-agnostic: the sampler clamps whatever ``keep_mask`` selects,
+    so the same routine handles temporal in-betweening (``(B, 1, 1, T)``
+    mask), spatial motion editing (``(B, J, 1, 1)`` mask), or any
+    combination as long as the mask broadcasts to ``(B, J, D, T)``.
+
+    Args:
+        sample_model: denoising network (already CFG-wrapped if cfg > 1).
+        transport: the ``Transport`` instance from the ``Sampler`` (needed
+            for the integration interval ``[t0, t1]``).
+        cond: conditioning dict (tensors already on device). Forwarded to
+            ``sample_model`` as the ``cond=`` keyword at every step.
+        x1_known: ``(B, J, D, T)`` normalized ground-truth motion. Values
+            outside ``keep_mask`` are ignored.
+        keep_mask: bool tensor broadcastable to ``(B, J, D, T)``; True where
+            the GT is pinned. Common shapes:
+              * ``(B, 1, 1, T)`` — temporal in-betweening (keep frames).
+              * ``(B, J, 1, 1)`` — spatial motion editing (keep joints).
+        motion_shape: ``(B, J, D, T)`` — output shape (used to sample noise).
+        num_steps: number of Euler steps. Replacement needs a fixed-step
+            solver — the kept slice has to be re-pinned at each known ``t``,
+            which an adaptive solver's internal stages do not expose — so
+            this path does NOT use ``Sampler.sample_ode``'s default
+            ``dopri5``. The three application modes therefore integrate the
+            same ODE with a different (lower-order, fixed) discretization
+            than plain text-conditioned sampling does.
+        device: target device.
+
+    Returns:
+        ``(B, J, D, T)`` final sample. Positions selected by ``keep_mask``
+        equal ``x1_known`` (modulo the epsilon end-stop).
+    """
+    t0, t1 = transport.check_interval(
+        transport.train_eps,
+        transport.sample_eps,
+        sde=False, eval=True, reverse=False, last_step_size=0.0,
+    )
+
+    # Fixed noise — both the initial state and the per-step interpolant
+    # reuse the same eps so kept frames trace the exact training-time path
+    # x_t = (1-t) eps + t x_1.
+    eps = torch.randn(motion_shape, device=device)
+    x = eps.clone()
+
+    # Mask must broadcast to (B, J, D, T). The replacement math is identical
+    # whichever axes the mask collapses on — see inbetween (keep frames) vs.
+    # motion editing (keep joints) for the two common cases.
+    mask = keep_mask
+
+    def _replace(x_t, t_scalar):
+        t_blend = (1.0 - t_scalar) * eps + t_scalar * x1_known
+        return torch.where(mask, t_blend, x_t)
+
+    # Initial state: pin the kept frames to their t=t0 interpolant value.
+    x = _replace(x, t0)
+
+    ts = torch.linspace(t0, t1, num_steps + 1, device=device)
+
+    for i in range(num_steps):
+        t_cur = ts[i]
+        t_next = ts[i + 1]
+        dt = t_next - t_cur
+
+        t_batch = torch.full((x.size(0),), t_cur.item(), device=device, dtype=x.dtype)
+        v = sample_model(x, t_batch, cond=cond)
+        x = x + dt * v
+        x = _replace(x, t_next)
+
+    return x
+247:    len_u = float(np.linalg.norm(offsets[i_el_l]))  # Shoulder_L -> Elbow_L
+248:    len_f = float(np.linalg.norm(offsets[i_wr_l]))  # Elbow_L -> Wrist_L
+2026-12-04T23:07:15+08:00
+Fri Dec  4 23:07:15 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.65.06              KMD Version: 616.56        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5060 ...    On  |   00000000:01:00.0  On |                  N/A |
+| N/A   60C    P4             15W /   76W |    2943MiB /   8151MiB |      6%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+pid, process_name, used_gpu_memory [MiB]
+
+exec
+/bin/bash -lc "rg -n 'PYTHONPATH|DancingBox|Animation' reports/*M[23]* scripts/m3_features.py | head -35
+find /mnt/d/Projects/SSH/ican -name Animation.py -print -quit
+sed -n '187,250p' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/inference/sample.py" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 500ms:
+scripts/m3_features.py:5:Writes only under --exp. Does not modify UniMate / DancingBox sources or weights.
+scripts/m3_features.py:76:    from Animation import Animation, offsets_from_positions, positions_global
+scripts/m3_features.py:157:    # Build official Animation from M2 local rots + offsets + root translation
+scripts/m3_features.py:160:    anim = Animation(
+scripts/m3_features.py:566:    add("- 原始 DancingBox / UniMate 工作区、权重与已有实验结果未被修改。只读官方函数与 `dataset_stats.npy` / `cond.npy`。")
+scripts/m3_features.py:590:    add("1. 由 M2 的局部旋转（WXYZ，T-pose 空间）和官方 `offsets` 构造 `Animation`，FK 与存盘全局坐标对齐。")
+reports/M3_REPORT.md:6:- 原始 DancingBox / UniMate 工作区、权重与已有实验结果未被修改。只读官方函数与 `dataset_stats.npy` / `cond.npy`。
+reports/M3_REPORT.md:26:1. 由 M2 的局部旋转（WXYZ，T-pose 空间）和官方 `offsets` 构造 `Animation`，FK 与存盘全局坐标对齐。
+reports/CODEX_M3_NOTE.md:6:`fk_max=2.1468009786529407e-08`. FK through the recovered Animation matched
+/mnt/d/Projects/SSH/ican/dancingbox/DancingBox/tools/visualization/Animation.py
+def _build_diffusion(config: MainConfig):
+    """Return ``(diffusion, gen_diffusion)`` based on ``training.diff_model``."""
+    if config.training.diff_model == 'flow':
+        diffusion = create_transport(training_config=config.training)
+        return diffusion, Sampler(diffusion)
+    if config.training.diff_model == 'diffusion':
+        diffusion = create_diffusion(
+            scheduler_config=config.scheduler,
+            training_config=config.training,
+        )
+        return diffusion, None
+    raise ValueError(f"Unknown diff_model: {config.training.diff_model!r}")
+
+
+def _load_checkpoint(model, model_path: str, config: MainConfig):
+    """Load weights into ``model`` in place; apply EMA shadow if available."""
+    state_dict = torch.load(model_path, map_location='cpu')
+    model.load_state_dict(state_dict.get('model_state_dict', state_dict))
+
+    if config.training.use_ema and 'ema_state_dict' in state_dict:
+        logger.info("Loading EMA weights into model parameters.")
+        ema_model = EMAModel(
+            parameters=model.parameters(),
+            decay=config.training.ema_decay,
+            use_ema_warmup=True,
+        )
+        ema_model.load_state_dict(state_dict['ema_state_dict'])
+        ema_model.copy_to(model.parameters())
+    else:
+        logger.info("Using standard model weights (no EMA).")
+
+
+def _make_text_encoder(config: MainConfig, device: torch.device):
+    # pool=False so a prompt yields its token sequence; ``_encode_prompt``
+    # derives the pooled vector from it, the same rule the data loader uses.
+    return create_text_encoder(
+        encoder_type=config.model.text_encoder_type,
+        encoder_version=config.model.text_encoder_version,
+        device=str(device),
+        pool=False,
+    )
+
+
+def _encode_prompt(encoder, text: str) -> CaptionEnc:
+    """Encode one prompt -> ``{'caption_emb': (D,), 'caption_tokens': (T, D)}``.
+
+    Padding is dropped by the attention mask, so the mean over the kept rows
+    is exactly the encoder's own pooled output — including for the empty
+    prompt, whose mask is all zeros and which therefore pools to the zero
+    vector the unconditional reference has always been.
+    """
+    with torch.no_grad():
+        inputs = encoder.tokenize(text)
+        hidden = encoder(inputs)                                   # (1, T, D)
+    tokens = sequences_from_hidden(hidden.detach().cpu(),
+                                   inputs['attention_mask'].cpu())[0]
+    return {'caption_emb': pool(tokens), 'caption_tokens': tokens}
+
+
+def _release_gpu():
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+
+exec
+/bin/bash -lc "sed -n '47,80p' scripts/m3_features.py
+rg --files /mnt/d/Projects/SSH/ican/unimate/UniMate_Local | rg '/(Animation|Quaternions).py"'$'"'" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ exited 1 in 264ms:
+def add_unimate_path(unimate_pkg: Path) -> None:
+    """Put official UniMate package root on sys.path (read-only use)."""
+    p = str(unimate_pkg)
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+
+def bone_lengths(pos: np.ndarray, parents: np.ndarray) -> np.ndarray:
+    T, J, _ = pos.shape
+    out = np.full((T, J), np.nan)
+    for j, p in enumerate(parents):
+        if int(p) < 0:
+            continue
+        out[:, j] = np.linalg.norm(pos[:, j] - pos[:, int(p)], axis=1)
+    return out
+
+
+def main() -> int:
+    t0 = time.time()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--exp", required=True)
+    ap.add_argument("--unimate", default="/mnt/d/Projects/SSH/ican/unimate/UniMate_Local")
+    args = ap.parse_args()
+    exp = Path(args.exp).resolve()
+    uni = Path(args.unimate)
+    uni_pkg = uni / "UniMate"
+    add_unimate_path(uni_pkg)
+
+    # Official imports (read-only)
+    from Animation import Animation, offsets_from_positions, positions_global
+    from Quaternions import Quaternions
+    from data_process.utils.skeleton import (
+        get_root_facing_quat, align_initial_facing,
+        align_root_xz_to_origin, align_root_to_ground, canonicalize_anim,
+
+exec
+/bin/bash -lc "cat > scripts/run_m4.sh <<'SH'
+#"'!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")/.." || exit 1
+export TZ=Asia/Shanghai PYTHONDONTWRITEBYTECODE=1 HF_HOME=/home/felix/hf-cache
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 CUDA_CACHE_DISABLE=1
+export XDG_CACHE_HOME="$PWD/intermediate/m4/cache"
+export TMPDIR="$PWD/intermediate/m4/tmp"
+mkdir -p "$TMPDIR" || exit 1
+set -o noclobber
+{
+    echo "RUN_START $(date -Iseconds) m4_inference.py"
+    /home/felix/miniconda3/envs/unimate/bin/python -u scripts/m4_inference.py
+    result=$?
+    echo "RUN_END $(date -Iseconds) m4_inference.py exit=$result"
+    exit "$result"
+} > logs/m4_runner.log 2>&1
+SH
+cat > scripts/m4_inference.py <<'"'PY'
+\"\"\"Formal M4 sampling. Each generation is serialized in one CUDA process.\"\"\"
+
+import inspect
+import json
+import subprocess
+import sys
+import time
+import traceback
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import numpy as np
+
+from external_inference import EXP, LOCAL, OFFICIAL, PROMPT, RIG, ROOT, TOL, sha256, write_json
+
+OUT = ROOT / \"intermediate/m4\"
+STATUS = ROOT / \"logs/m4_status.json\"
+SEEDS = (42, 43)
+MODES = (\"dense\", \"sparse\")
+
+
+def now():
+    return datetime.now(ZoneInfo(\"Asia/Shanghai\")).isoformat(timespec=\"milliseconds\")
+
+
+def peak(torch):
+    return dict(allocated_bytes=torch.cuda.max_memory_allocated(0),
+                reserved_bytes=torch.cuda.max_memory_reserved(0))
+
+
+def prepare_windows(features, names, shape, source):
+    frames = shape[-1]
+    stride = frames - 15
+    root = names.index(\"Root_M\")
+    wrist = names.index(\"Wrist_L\")
+    torso_channels = [1, 3, 4, 5, 6, 7, 8]
+    source_hash = sha256(source)
+    windows = []
+    coverage = set()
+    for index, start in enumerate(range(0, len(features), stride)):
+        valid = features[start:start + frames]
+        end = start + len(valid) - 1
+        real_frames = np.arange(start, end + 1)
+        keys = np.unique(np.r_[start, real_frames[real_frames % 8 == 0], end])
+        x1 = np.zeros(shape, dtype=np.float32)
+        padded = np.pad(valid, ((0, frames - len(valid)), (0, 0), (0, 0)), mode=\"edge\")
+        x1[0, :len(names)] = padded.transpose(1, 2, 0)
+        if not np.isfinite(x1).all():
+            raise ValueError(\"Nonfinite normalized input\")
+        for mode in MODES:
+            folder = OUT / \"inputs\" / mode / f\"window_{index + 1:02d}\"
+            folder.mkdir(parents=True)
+            wrist_frames = real_frames if mode == \"dense\" else keys
+            mask = np.zeros(shape, dtype=bool)
+            mask[0, root, torso_channels, :len(valid)] = True
+            mask[0, wrist, :3, wrist_frames - start] = True
+            np.save(folder / \"x1_known.npy\", x1, allow_pickle=False)
+            np.save(folder / \"keep_mask.npy\", mask, allow_pickle=False)
+            saved_input = np.load(folder / \"x1_known.npy\", allow_pickle=False)
+            saved_mask = np.load(folder / \"keep_mask.npy\", allow_pickle=False)
+            observed = np.flatnonzero(saved_mask[0, root, 1])
+            if (not np.array_equal(saved_input, x1)
+                    or not np.array_equal(saved_mask, mask)
+                    or not np.array_equal(observed, np.arange(len(valid)))
+                    or saved_mask[..., len(valid):].any()):
+                raise ValueError(f\"Invalid saved inputs at {folder}\")
+            hashes = dict(m3_normalized_input=source_hash,
+                          x1_known=sha256(folder / \"x1_known.npy\"),
+                          keep_mask=sha256(folder / \"keep_mask.npy\"))
+            inventory = dict(
+                window=index + 1, mode=mode, start=start + int(observed[0]),
+                end=start + int(observed[-1]), padding=shape[-1] - len(observed),
+                valid_frames=len(observed), shape=list(saved_input.shape),
+                constraints=[
+                    dict(joint=\"Root_M\", joint_index=root, channels=torso_channels,
+                         basis=\"M2 torso height and 6D facing\", feature_frames=real_frames.tolist()),
+                    dict(joint=\"Wrist_L\", joint_index=wrist, channels=[0, 1, 2],
+                         basis=\"Estimated Clean-arm-center proxy\", feature_frames=wrist_frames.tolist()),
+                ],
+                kept_elements=int(saved_mask.sum()), hashes=hashes,
+                directory=str(folder.relative_to(ROOT)),
+                frames=[
+                    dict(window_frame=k, feature_frame=start + k if k < len(valid) else None,
+                         input_source_frame=min(start + k, end),
+                         kept_channels=int(saved_mask[..., k].sum()))
+                    for k in range(frames)
+                ],
+            )
+            write_json(folder / \"constraint_inventory.json\", inventory)
+            windows.append(inventory)
+        coverage.update(real_frames.tolist())
+        if end == len(features) - 1:
+            break
+    if len(windows) "'!= 16 or coverage != set(range(len(features))):
+        raise ValueError("Expected eight windows per mode with complete real-frame coverage")
+    for dense, sparse in zip(windows[::2], windows[1::2]):
+        if dense["hashes"]["keep_mask"] == sparse["hashes"]["keep_mask"]:
+            raise ValueError("Dense and Sparse masks must differ")
+    return windows
+
+
+def run_one(torch, generate_samples, model, condition, diffusion, sampler, config,
+            device, window, seed, status):
+    folder = OUT / window["mode"] / f"seed_{seed}" / f"window_{window['"'window']:02d}\"
+    folder.mkdir(parents=True)
+    run = dict(mode=window[\"mode\"], seed=seed, window=window[\"window\"], start=window[\"start\"],
+               end=window[\"end\"], padding=window[\"padding\"], prompt=PROMPT,
+               sampling=status[\"sampling\"], start_time=now(), status=\"FAIL\",
+               directory=str(folder.relative_to(ROOT)), generation_called=False)
+    status[\"runs\"].append(run)
+    label = f\"{run['mode']} seed={seed} window={run['window']:02d}\"
+    print(f\"RUN_START {run['start_time']} {label}\")
+    started = time.perf_counter()
+    torch.cuda.reset_peak_memory_stats(device)
+    try:
+        inputs = ROOT / window[\"directory\"]
+        x1 = np.load(inputs / \"x1_known.npy\", allow_pickle=False)
+        mask = np.load(inputs / \"keep_mask.npy\", allow_pickle=False)
+        np.save(folder / \"x1_known.npy\", x1, allow_pickle=False)
+        np.save(folder / \"keep_mask.npy\", mask, allow_pickle=False)
+        write_json(folder / \"constraint_inventory.json\", window)
+        hashes = dict(window[\"hashes\"])
+        for name in (\"x1_known\", \"keep_mask\"):
+            if sha256(folder / f\"{name}.npy\") "'!= hashes[name]:
+                raise ValueError(f"Input hash mismatch: {name}")
+        run.update(hashes=hashes, tensor_shape=list(x1.shape))
+        write_json(folder / "hashes.json", hashes)
+        x1_tensor = torch.from_numpy(x1).to(device)
+        mask_tensor = torch.from_numpy(mask).to(device)
+
+        from accelerate.utils import set_seed
+        set_seed(seed)
+        torch.cuda.synchronize(device)
+        generation_started = time.perf_counter()
+        run["generation_called"] = True
+        with torch.inference_mode():
+            result = generate_samples(
+                model, condition, x1.shape, config.training.diff_model, diffusion,
+                gen_diffusion=sampler, device=device, cfg_scale=config.sampling.cfg_scale,
+                x1_known=x1_tensor, keep_mask=mask_tensor,
+            )
+        torch.cuda.synchronize(device)
+        run["generation_elapsed_s"] = time.perf_counter() - generation_started
+        output = result.cpu().numpy()
+        np.save(folder / "output_features.npy", output, allow_pickle=False)
+        hashes["output_features"] = sha256(folder / "output_features.npy")
+        write_json(folder / "hashes.json", hashes)
+        run.update(output_shape=list(output.shape), output_device=str(result.device),
+                   nan_count=int(np.isnan(output).sum()), inf_count=int(np.isinf(output).sum()))
+        if output.shape != x1.shape or result.device != device:
+            raise ValueError("Official output shape or device mismatch")
+        error = float(np.max(np.abs(output[mask] - x1[mask])))
+        run["kept_abs_max"] = error if np.isfinite(error) else None
+        if run["nan_count"] or run["inf_count"] or not np.isfinite(error) or error >= TOL:
+            raise ValueError(f"Output verification failed with kept-channel error {error}")
+        run["status"] = "PASS"
+    except Exception as exc:
+        run["error"] = f"{type(exc).__name__}: {exc}"
+        raise
+    finally:
+        run.update(end_time=now(), elapsed_s=time.perf_counter() - started, peak_vram=peak(torch))
+        write_json(folder / "run.json", run)
+        write_json(STATUS, status)
+        print(f"RUN_END {run['"'end_time']} {label} status={run['status']} \"
+              f\"elapsed_s={run['elapsed_s']:.3f} kept_abs_max={run.get('kept_abs_max')}\")
+
+
+def gpu_gate(status, torch):
+    precheck = json.loads((ROOT / \"logs/gpu_precheck_m4.json\").read_text())
+    query = subprocess.run(
+        [\"nvidia-smi\", \"--query-compute-apps=pid,process_name,used_memory\", \"--format=csv,noheader\"],
+        capture_output=True, text=True,
+    )
+    names = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+    status[\"gpu\"] = dict(precheck=precheck, gate_time=now(), devices=names,
+                         compute_query_exit=query.returncode,
+                         compute_processes=query.stdout.strip(), stderr=query.stderr.strip())
+    return (precheck[\"cuda\"] and not precheck[\"compute_query_exit\"]
+            and not precheck[\"compute_processes\"] and torch.cuda.is_available()
+            and names == precheck[\"devices\"] and len(names) == 1 and \"RTX 5060\" in names[0]
+            and not query.returncode and not query.stdout.strip())
+
+
+def run_experiment(status, torch):
+    sys.path.insert(0, str(OFFICIAL))
+    from unimate.configs.schema import MainConfig
+    from unimate.dataset.conditioning import create_sample_condition
+    from unimate.dataset.factory import create_skeleton_dataset
+    from unimate.inference.generate import generate_samples
+    from unimate.inference.motion_inbetweening import inbetween_sample_ode
+    from unimate.inference.sample import (
+        _build_diffusion, _encode_prompt, _load_checkpoint, _make_text_encoder, _release_gpu,
+    )
+    from unimate.models.factory import create_model
+    from m4_linear import linear_baseline
+
+    config_path = EXP / \"config.json\"
+    config = MainConfig.from_json(config_path)
+    steps = inspect.signature(inbetween_sample_ode).parameters[\"num_steps\"].default
+    frames = config.dataset.max_motion_length
+    if (frames, steps, config.sampling.cfg_scale, config.training.diff_model) "'!= (60, 50, 3.0, "flow"):
+        raise ValueError("Official config or sampler differs from M4 settings")
+    source = ROOT / "intermediate/m3/motion_features_normalized.npy"
+    features = np.load(source, allow_pickle=False)
+    rig_path = LOCAL / "assets/tohsaka_rin/tohsaka_rin/cond.npy"
+    rig = np.load(rig_path, allow_pickle=True).item()[RIG]
+    names = list(rig["joint_names"])
+    with np.load(ROOT / "intermediate/m3/canonical_motion.npz") as motion:
+        fps = float(motion["fps"])
+        if motion["joint_names"].tolist() != names:
+            raise ValueError("Official cond and canonical M3 joint order differ")
+    shape = (1, config.dataset.max_joints, config.dataset.feature_len, frames)
+    if fps != 30 or shape != (1, 71, 12, 60) or features.shape != (370, 22, 12):
+        raise ValueError("Unexpected M3, FPS or official model dimensions")
+
+    checkpoint = EXP / "checkpoints/checkpoint_step_150000.pt"
+    stats = EXP / "dataset_stats.npy"
+    status["sampling"] = dict(cfg=3.0, ode="fixed-step Euler", steps=steps, batch=1,
+                              fps=fps, window=frames, overlap=15, stride=frames - 15,
+                              shape=list(shape), config=str(config_path), checkpoint=str(checkpoint),
+                              stats_key="objaverse", prompt=PROMPT,
+                              seed_policy="Reset the specified seed before each window")
+    windows = prepare_windows(features, names, shape, source)
+    status["windows"] = windows
+    status["linear_baseline"] = linear_baseline(ROOT, OUT, windows, features, names)
+    write_json(STATUS, status)
+
+    device = torch.device("cuda:0")
+    torch.cuda.reset_peak_memory_stats(device)
+    dataset = create_skeleton_dataset(config.dataset, config.model, str(stats))
+    if dataset.motion_dataset.add_cond_object(RIG, rig, "objaverse") != "objaverse":
+        raise ValueError("Unexpected official stats key")
+    encoder = _make_text_encoder(config, device)
+    caption = _encode_prompt(encoder, PROMPT)
+    del encoder
+    _release_gpu()
+    reference, condition = create_sample_condition(
+        config, dataset, test_case_captions=[(RIG, PROMPT, caption)]
+    )
+    if tuple(reference.shape) != shape or condition["n_joints"].item() != len(names):
+        raise ValueError("Official condition shape mismatch")
+    condition = {key: val.to(device) if torch.is_tensor(val) else val for key, val in condition.items()}
+    diffusion, sampler = _build_diffusion(config)
+    model = create_model(config.dataset, config.model)
+    _load_checkpoint(model, str(checkpoint), config)
+    model.to(device).eval()
+    torch.cuda.synchronize(device)
+    status["setup_peak_vram"] = peak(torch)
+
+    for mode in MODES:
+        for seed in SEEDS:
+            for window in windows:
+                if window["mode"] == mode:
+                    run_one(torch, generate_samples, model, condition, diffusion, sampler,
+                            config, device, window, seed, status)
+
+
+def main():
+    import torch
+
+    started = time.perf_counter()
+    status = dict(stage="M4", status="RUNNING", start_time=now(), expected_runs=32,
+                  runs=[], linear_baseline={"status": "NOT_STARTED"}, m5_plus_started=False,
+                  kept_tolerance=TOL)
+    try:
+        if not gpu_gate(status, torch):
+            status.update(status="BLOCKED", error="GPU visibility or competing compute gate failed")
+        else:
+            write_json(STATUS, status)
+            run_experiment(status, torch)
+            if len(status["runs"]) != status["expected_runs"]:
+                raise ValueError("Official run count differs from the M4 plan")
+            status["status"] = "PASS"
+    except Exception as exc:
+        traceback.print_exc()
+        status.update(status="FAIL", error=f"{type(exc).__name__}: {exc}")
+    finally:
+        completed = sum(run["status"] == "PASS" for run in status["runs"])
+        attempted_generations = sum(run["generation_called"] for run in status["runs"])
+        status.update(end_time=now(), total_elapsed_s=time.perf_counter() - started,
+                      completed_runs=completed, generation_calls=attempted_generations,
+                      failed_runs=len(status["runs"]) - completed,
+                      all_32_completed=completed == 32,
+                      process_exit={"PASS": 0, "FAIL": 1, "BLOCKED": 2}[status["status"]])
+        write_json(STATUS, status)
+    return status["process_exit"]
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+PY
+ls -l /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/{Animation,Quaternions}.py
+' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ exited 2 in 0ms:
+ls: cannot access '/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/Animation.py': No such file or directory
+ls: cannot access '/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/Quaternions.py': No such file or directory
+
+exec
+/bin/bash -lc "sed -n '175,245p' scripts/m3_features.py
+ls -l /mnt/d/Projects/SSH/ican/dancingbox/DancingBox/tools/visualization/{Animation,Quaternions}.py
+cat logs/gpu_precheck_m4.json
+find /mnt/d/Projects/SSH/ican/unimate/UniMate_Local -iname '*animation*' | head" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 1139ms:
+    # change official bone lengths the model expects.
+    rotated = align_initial_facing(anim, face_idxs, body_axis=body_axis)
+    centered, root_pose_init_xz = align_root_xz_to_origin(rotated, root_pose_init_xz=None)
+    # skip scale (identity)
+    grounded, ground_height = align_root_to_ground(centered, ground_height=None)
+    # Also record what canonicalize_anim would have done if scale_factor=1.0
+    # (facing, xz, *1.0, ground) — should match grounded.
+    canon_official, xz2, gh2, sf2 = canonicalize_anim(
+        anim, face_idxs, body_axis=body_axis,
+        root_pose_init_xz=None, ground_height=None,
+        scale_method="diameter", scale_factor=1.0,
+    )
+    pos_c = positions_global(grounded)
+    pos_c2 = positions_global(canon_official)
+    log(f"canonicalize scale_factor passed=1.0 returned={sf2}")
+    log(f"root_pose_init_xz={np.asarray(root_pose_init_xz)} ground_height={ground_height}")
+    log(f"|manual official steps - canonicalize_anim(scale=1)| max={np.max(np.abs(pos_c-pos_c2)):.3e}")
+    # use canonicalize_anim result as the canonical sequence
+    anim_c = canon_official
+    pos_c = pos_c2
+    local_c = np.asarray(anim_c.rotations.qs, dtype=np.float64)  # WXYZ
+    offsets_c = np.asarray(anim_c.offsets, dtype=np.float64)
+    # offsets[0] may have been rotated by align_initial_facing; non-root offsets should match
+    off_nr = float(np.max(np.abs(offsets_c[1:] - offsets[1:])))
+    log(f"non-root offset change after canonicalize max={off_nr:.3e} (expect ~0 if scale=1)")
+    log(f"root offset {offsets_c[0]} was {offsets[0]}")
+    log(f"canon pos root t0={pos_c[0,0]} Ymin={pos_c[:,:,1].min():.6f} joint={names[int(np.argmin(pos_c[:,:,1].reshape(-1)) % J) if False else int(np.unravel_index(np.argmin(pos_c[:,:,1]), pos_c[:,:,1].shape)[1])]}")
+
+    # per-frame facing on the already-canonical sequence (official extract_clip_feats)
+    facing = get_root_facing_quat(pos_c, face_idxs, body_axis=body_axis)
+    facing_qs = np.asarray(facing.qs, dtype=np.float64)
+    # After align_initial_facing, frame 0 should face +Z ≈ identity facing quat
+    q0 = facing_qs[0]
+    # identity is [1,0,0,0] or [-1,0,0,0]
+    ident_dot = abs(float(q0[0]))  # |w| if almost identity
+    log(f"frame0 facing quat={q0} |w|={ident_dot:.6f} (identity => face +Z)")
+
+    # rebase local rotations vs T-pose (official dataset loader)
+    tpos_q = np.broadcast_to(cond_tpos_lr[None], local_c.shape).copy()
+    rebased = compute_rots_from_tpos(Quaternions(tpos_q), Quaternions(local_c), parents)
+    feats = compute_unimate_motion_feats(pos_c, rebased, parents, facing)
+    feats = np.asarray(feats, dtype=np.float64)  # (T-1, J, 12)
+    log(f"features shape={feats.shape} (expect ({Tpose-1}, {J}, 12))")
+    if feats.shape != (Tpose - 1, J, 12):
+        log("ERROR: unexpected feature shape")
+
+    n_nan = int(np.isnan(feats).sum())
+    n_inf = int(np.isinf(feats).sum())
+    log(f"features nan={n_nan} inf={n_inf}")
+
+    # ----- official normalization -----
+    stats_path = uni_pkg / "outputs" / "unimate_uniml3d_f60_v3" / "dataset_stats.npy"
+    stats_all = np.load(stats_path, allow_pickle=True).item()
+    summary = json.loads((uni / "assets/tohsaka_rin/tohsaka_rin/summary.json").read_text(encoding="utf-8"))
+    requested_type = str(summary.get("stats_dataset") or summary.get("profile") or "general")
+    # Official resolve_stats_key logic (duplicated here without needing a Mixture instance)
+    if requested_type in stats_all:
+        stats_key = requested_type
+        resolve_why = "exact key"
+    elif STATS_FALLBACK.get(requested_type) in stats_all:
+        stats_key = STATS_FALLBACK[requested_type]
+        resolve_why = f"STATS_FALLBACK[{requested_type!r}]"
+    else:
+        entries = list(stats_all.values())
+        arrays = ("mean_root", "std_root", "mean_local", "std_local")
+        same = all(all(np.array_equal(e[k], entries[0][k]) for k in arrays) for e in entries)
+        if same:
+            stats_key = next(iter(stats_all))
+            resolve_why = "all dataset_stats keys are identical; using first"
+        else:
+            raise ValueError(f"No stats for {requested_type}; have {sorted(stats_all)}")
+-rwxrwxrwx 1 felix felix 11564 Mar 20  2026 /mnt/d/Projects/SSH/ican/dancingbox/DancingBox/tools/visualization/Animation.py
+-rwxrwxrwx 1 felix felix 16717 Mar 20  2026 /mnt/d/Projects/SSH/ican/dancingbox/DancingBox/tools/visualization/Quaternions.py
+{
+  "timestamp": "2026-12-04T23:07:17.180532+08:00",
+  "torch_version": "2.8.0+cu128",
+  "cuda": true,
+  "devices": [
+    "NVIDIA GeForce RTX 5060 Laptop GPU"
+  ],
+  "compute_query_exit": 0,
+  "compute_processes": "",
+  "compute_query_stderr": "",
+  "vram_free_total_bytes": [
+    7374635008,
+    8518041600
+  ]
+}
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/eagle/animations
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Cow/graze/samples/animations
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Cow/turn_around/samples/animations
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Cow/walk_forward/samples/animations
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Horse/rear_up/samples/animations
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Horse/trot_forward/samples/animations
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Horse/walk_forward/samples/animations
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Llama/raise_head/samples/animations
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Llama/turn_around/samples/animations
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/artifacts/farm_animals/Llama/walk_forward/samples/animations
+
+exec
+/bin/bash -lc "rg -n 'def compute_unimate_motion_feats' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate
+rg -n 'PYTHONPATH|Animation.py' logs/codex_m3 reports/CODEX_M3_NOTE.md | cut -c 1-230 | head -30" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 260ms:
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py:154:def compute_unimate_motion_feats(
+
+exec
+/bin/bash -lc "sed -n '154,235p' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py
+rg -n 'sys.path|compute_unimate_motion_feats' scripts/m3_features.py" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+def compute_unimate_motion_feats(
+    global_positions: np.ndarray,
+    local_rotations: Quaternions,
+    parents: np.ndarray,
+    root_facing_quat: Quaternions,
+):
+    """Extract 12-dim UniMate motion features.
+
+    Per joint: RIFKE_pos(3) | rotation_6d(6) | local_velocity(3).
+
+    Args:
+        global_positions: Global joint positions (T, J, 3).
+        local_rotations: Parent-relative joint rotations (T, J) as Quaternions.
+        parents: Parent joint indices (J,).
+        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+
+    Returns:
+        Motion features (F-1, J, 12).
+    """
+    cont_6d_params, _, _ = compute_cont6d_params(
+        global_positions, local_rotations, parents, root_facing_quat)
+
+    positions = compute_rifke(global_positions, root_facing_quat)  # (T, J, 3)
+    local_vel = compute_local_velocity(global_positions, root_facing_quat)  # (T-1, J, 3)
+
+    return np.concatenate([positions[:-1], cont_6d_params[:-1], local_vel], axis=-1)  # (T-1, J, 12)
+
+
+# ---------------------------------------------------------------------------
+# 2. Clip alignment
+# ---------------------------------------------------------------------------
+
+def realign_unimate_clip(clip_feats, parents):
+    """Re-align a clip so the root facing at frame 0 is identity (faces Z+).
+
+    The root facing quaternion (joint 0, channels 3:9) is the rotation that
+    maps the current facing direction to Z+, not the facing direction itself.
+    To make frame 0 identity, we right-multiply by the inverse of the
+    first-frame facing quat: ``q_t * q_0^{-1}``.
+
+    Direct children of the root store the root's local rotation (HML
+    reordering). These need the facing rotation applied: ``q_0 * q_child``.
+
+    RIFKE positions and velocities are per-frame root-relative and invariant
+    to global Y rotation, so only the 6D rotation channels need adjustment.
+
+    Args:
+        clip_feats: Clip motion features (T, J, 12).
+        parents: Parent index list (J,).
+
+    Returns:
+        Re-aligned clip features (T, J, 12).
+    """
+    q0 = Quaternions(matrix_to_quaternion_np(
+        rotation_6d_to_matrix_np(clip_feats[0, 0, 3:9][None])))[0]
+    return rotate_unimate_facing(clip_feats, parents, q0)
+
+
+def rotate_unimate_facing(clip_feats, parents, q):
+    """Re-express a clip in a world frame rotated by the facing quaternion ``q``.
+
+    Root facing (joint 0) becomes ``q_t * q^{-1}`` and the slots of the
+    root's direct children (which hold the root's world rotation, HML
+    reordering) become ``q * q_child``. RIFKE positions and local velocities
+    are expressed in the per-frame facing frame and do not change.
+
+    ``rotate_unimate_facing(clip, parents, q0)`` with ``q0`` the frame-0
+    facing is :func:`realign_unimate_clip`; applying ``-q0`` afterwards
+    restores the original frame.
+
+    Args:
+        clip_feats: Clip motion features (T, J, 12).
+        parents: Parent index list (J,).
+        q: Facing rotation as a single-element ``Quaternions``.
+
+    Returns:
+        Rotated clip features (T, J, 12).
+    """
+    clip = clip_feats.copy()
+
+    root_6d = clip[:, 0, 3:9]
+    q_root = Quaternions(matrix_to_quaternion_np(rotation_6d_to_matrix_np(root_6d)))
+48:    """Put official UniMate package root on sys.path (read-only use)."""
+50:    if p not in sys.path:
+51:        sys.path.insert(0, p)
+83:        compute_rots_from_tpos, compute_unimate_motion_feats,
+215:    feats = compute_unimate_motion_feats(pos_c, rebased, parents, facing)
+594:    add("5. `compute_unimate_motion_feats` 得到每关节 12D：RIFKE(3) + 6D rot(6) + local vel(3)，形状 (T−1, J, 12)。")
+
+exec
+/bin/bash -lc "cat > scripts/m4_linear.py <<'PY'
+\"\"\"Window-local linear position baseline on the formal Sparse anchors.\"\"\"
+
+import sys
+
+import numpy as np
+
+from external_inference import sha256, write_json
+
+
+def linear_baseline(root, out, windows, features, names):
+    # M2 imports the legacy animation helpers from DancingBox.
+    bending_helpers = root.parents[3] / \"dancingbox/DancingBox/tools/visualization\"
+    sys.path.append(str(bending_helpers))
+    from m2_ik import two_bone_ik
+
+    base = out / \"linear_baseline\"
+    base.mkdir()
+    m3 = root / \"intermediate/m3\"
+    shoulder, elbow, wrist = [names.index(joint) for joint in (\"Shoulder_L\", \"Elbow_L\", \"Wrist_L\")]
+    with np.load(m3 / \"canonical_motion.npz\", allow_pickle=False) as canonical:
+        positions = canonical[\"global_positions\"][:len(features)]
+        offsets = canonical[\"offsets\"]
+    upper, forearm = np.linalg.norm(offsets[[elbow, wrist]], axis=1)
+    with np.load(root / \"intermediate/m2/ik_motion.npz\", allow_pickle=False) as m2:
+        np.testing.assert_allclose([upper, forearm], np.linalg.norm(m2[\"offsets\"][[elbow, wrist]], axis=1),
+                                   rtol=0, atol=1e-7)
+
+    entries = []
+    for window in windows:
+        if window[\"mode\"] "'!= "sparse":
+            continue
+        frames = np.arange(window["start"], window["end"] + 1)
+        keys = np.array(window["constraints"][1]["feature_frames"])
+        folder = base / f"window_{window['"'window']:02d}\"
+        folder.mkdir()
+        target = np.stack([np.interp(frames, keys, axis) for axis in positions[keys, wrist].T], axis=1)
+        pose = positions[frames].copy()
+        clamped = np.zeros(len(frames), dtype=bool)
+        reach_error = np.zeros(len(frames))
+        previous = None
+        for i, (anchor, goal) in enumerate(zip(pose[:, shoulder], target)):
+            pole = anchor + np.array([0.0, -0.15, -0.6])
+            if previous is not None:
+                pole = 0.4 * pole + 0.6 * previous
+            bend, endpoint, clamped[i], reach_error[i] = two_bone_ik(
+                anchor, goal, upper, forearm, pole, previous,
+            )
+            pose[i, elbow] = previous = bend
+            pose[i, wrist] = endpoint
+        lengths = np.linalg.norm(pose[:, [elbow, wrist]] - pose[:, [shoulder, elbow]], axis=-1)
+        bone_error = float(np.max(np.abs(lengths - [upper, forearm])))
+        key_error = float(np.max(np.linalg.norm(pose[keys - frames[0], wrist] - positions[keys, wrist], axis=1)))
+        if not np.isfinite(pose).all() or bone_error > 1e-7 or key_error > 2e-4:
+            raise ValueError(f\"Linear baseline validation failed for window {window['window']}\")
+        file = folder / \"positions.npz\"
+        np.savez_compressed(file, feature_frames=frames, keyframes=keys,
+                            global_positions=pose, joint_names=np.array(names),
+                            wrist_linear_target=target, clamped=clamped, reach_error=reach_error,
+                            observed_wrist_keyframe_positions=positions[keys, wrist])
+        entry = dict(window=window[\"window\"], start=int(frames[0]), end=int(frames[-1]),
+                     keyframes=keys.tolist(), sparse_mask_hash=window[\"hashes\"][\"keep_mask\"],
+                     clamped_frames=int(clamped.sum()), bone_abs_max=bone_error,
+                     keyframe_wrist_distance_max=key_error,
+                     target_projection_distance_max=float(np.linalg.norm(pose[:, wrist] - target, axis=1).max()),
+                     file=str(file.relative_to(root)), sha256=sha256(file))
+        write_json(folder / \"baseline.json\", entry)
+        entries.append(entry)
+    result = dict(status=\"PASS\", upper_arm_length=float(upper), forearm_length=float(forearm),
+                  windows=entries)
+    write_json(base / \"summary.json\", result)
+    return result
+PY
+bash scripts/run_m4.sh" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+exec
+/bin/bash -lc 'tail -25 logs/m4_runner.log
+ls intermediate/m4/linear_baseline
+realpath . ../../..' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+RUN_START 2026-12-04T23:09:23+08:00 m4_inference.py
+ls: cannot access 'intermediate/m4/linear_baseline': No such file or directory
+/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+/mnt/d/Projects/SSH/ican
+
+exec
+/bin/bash -lc "tail -35 logs/m4_runner.log
+ls intermediate/m4
+rg -n 'sys.path|Animation' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/__init__.py
+/home/felix/miniconda3/envs/unimate/bin/python -B -c 'import importlib.util; print(importlib.util.find_spec(\"Animation\"))'" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+RUN_START 2026-12-04T23:09:23+08:00 m4_inference.py
+cache
+inputs
+tmp
+ModuleSpec(name='Animation', loader=<_frozen_importlib_external.SourceFileLoader object at 0x7e5914aa8790>, origin='/home/felix/miniconda3/envs/unimate/lib/python3.10/site-packages/Animation.py')
+
+exec
+/bin/bash -lc "tail -35 logs/m4_runner.log
+ls intermediate/m4/linear_baseline
+cat logs/m4_status.json | head -65
+rg -n 'def apply_normalization|def compute_rifke|def create_sample_condition' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 20ms:
+RUN_START 2026-12-04T23:09:23+08:00 m4_inference.py
+[12/04/26 23:09:32] INFO     Skipping captions pre-encoding (inference mode).   
+                             (dataset.py)                                       
+                    INFO     Empty train split at inference; sampling will use  
+                             eval map. (dataset.py)                             
+                    INFO     Clip split: 0 train / 0 eval (ratio=0.000, seed=42)
+                             (dataset.py)                                       
+                    INFO     Using prebuilt max_joints=71 | max_depth=20        
+                             (skipping data scan). (dataset.py)                 
+                    INFO     MotionDataset loaded 0 train + 0 eval clips from 0 
+                             object types | max_joints=71 | max_depth=20        
+                             (dataset.py)                                       
+                    INFO     Loading saved dataset stats from                   
+                             /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniM
+                             ate/outputs/unimate_uniml3d_f60_v3/dataset_stats.np
+                             y (dataset.py)                                     
+                    INFO     Pre-encoding Art_TohsakaRin_00_simplified joint    
+                             names: 21 unique / 22 total (0 cached, 21 to       
+                             encode, chunk_size=256) (dataset.py)               
+                    INFO     Text cache incomplete; loading t5 encoder          
+                             (dataset.py)                                       
+[12/04/26 23:09:32] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/04/26 23:09:32] INFO     T5 autocast dtype: float32 (t5.py)                 
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 21/111 [00:00<00:00, 206.27it/s]Loading weights:  38%|███▊      | 42/111 [00:00<00:00, 147.77it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 353.12it/s]
+Encoding Art_TohsakaRin_00_simplified joint names:   0%|          | 0/1 [00:00<?, ?it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.10it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.10it/s]
+[12/04/26 23:09:34] INFO     Registered 'Art_TohsakaRin_00_simplified' from its 
+                             cond entry (22 joints, 'objaverse' -> stats        
+                             'objaverse'). (dataset.py)                         
+[12/04/26 23:09:34] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/04/26 23:09:34] INFO     T5 autocast dtype: float32 (t5.py)                 
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 3376.59it/s]
+summary.json
+window_01
+window_02
+window_03
+window_04
+window_05
+window_06
+window_07
+window_08
+{
+  "stage": "M4",
+  "status": "RUNNING",
+  "start_time": "2026-12-04T23:09:24.297+08:00",
+  "expected_runs": 32,
+  "runs": [],
+  "linear_baseline": {
+    "status": "PASS",
+    "upper_arm_length": 0.2177792561045357,
+    "forearm_length": 0.1825825066291142,
+    "windows": [
+      {
+        "window": 1,
+        "start": 0,
+        "end": 59,
+        "keyframes": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          59
+        ],
+        "sparse_mask_hash": "3837609bc676edf67268e30c76853bf198b185b7a753f471c933df55787fc950",
+        "clamped_frames": 10,
+        "bone_abs_max": 2.220446049250313e-16,
+        "keyframe_wrist_distance_max": 2.924845084205073e-08,
+        "target_projection_distance_max": 0.00017506311102692462,
+        "file": "intermediate/m4/linear_baseline/window_01/positions.npz",
+        "sha256": "02cb8182f608592b4e41603f7a01cf2fdbde40ca0591f863508f11bf0fce0564"
+      },
+      {
+        "window": 2,
+        "start": 45,
+        "end": 104,
+        "keyframes": [
+          45,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88,
+          96,
+          104
+        ],
+        "sparse_mask_hash": "8b0f953b7fc16a3972c8f9a2a913816fb102eb7ad243a0d945a0c86e838c942d",
+        "clamped_frames": 11,
+        "bone_abs_max": 1.942890293094024e-16,
+        "keyframe_wrist_distance_max": 2.0627342696698063e-05,
+        "target_projection_distance_max": 0.00017506311102692462,
+        "file": "intermediate/m4/linear_baseline/window_02/positions.npz",
+        "sha256": "8e2a904f94f7c9a9876f61328d6b21ba15f2f54d6adaae43e85f0c3695cf0a7e"
+      },
+      {
+        "window": 3,
+        "start": 90,
+        "end": 149,
+        "keyframes": [
+          90,
+          96,
+          104,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py:116:def compute_rifke(global_positions, root_facing_quat):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/transforms.py:94:def apply_normalization(motion, mean, std):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/conditioning.py:37:def create_sample_condition(
+
+exec
+/bin/bash -lc "rg -n 'text_cache|save\\(|mkdir\\(' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/dataset.py | head -50
+tail -9 logs/m4_runner.log
+find intermediate/m4/cache -maxdepth 3 -type f | head
+ls -l scripts/m4* scripts/run_m4.sh
+sed -n '37,115p' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/conditioning.py" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+rg: /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/dataset.py: IO error for operation on /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/dataset.py: No such file or directory (os error 2)
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 21/111 [00:00<00:00, 206.27it/s]Loading weights:  38%|███▊      | 42/111 [00:00<00:00, 147.77it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 353.12it/s]
+Encoding Art_TohsakaRin_00_simplified joint names:   0%|          | 0/1 [00:00<?, ?it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.10it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.10it/s]
+[12/04/26 23:09:34] INFO     Registered 'Art_TohsakaRin_00_simplified' from its 
+                             cond entry (22 joints, 'objaverse' -> stats        
+                             'objaverse'). (dataset.py)                         
+[12/04/26 23:09:34] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/04/26 23:09:34] INFO     T5 autocast dtype: float32 (t5.py)                 
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 3376.59it/s]
+intermediate/m4/cache/matplotlib/fontlist-v390.json
+-rwxrwxrwx 1 felix felix 14499 Dec  4 23:08 scripts/m4_inference.py
+-rwxrwxrwx 1 felix felix  3783 Dec  4 23:09 scripts/m4_linear.py
+-rwxrwxrwx 1 felix felix   608 Dec  4 23:08 scripts/run_m4.sh
+def create_sample_condition(
+    config: MainConfig,
+    data,
+    num_samples: int = 3,
+    object_types: Optional[List[str]] = None,
+    test_case_captions: Optional[List[Tuple]] = None,
+    gt_start_frame: Optional[int] = None,
+):
+    """Build a conditioning batch for sampling / visualization / inference.
+
+    Modes (in priority order):
+      1. ``test_case_captions`` — list of
+         ``(object_type, caption, caption_enc[, clip_name])``, where
+         ``caption_enc`` is ``{'caption_emb': (D,)[, 'caption_tokens':
+         (T, D)]}``. One reference
+         clip per entry provides the target skeleton; the clip's own caption
+         is replaced by the user-supplied text + embedding. If a 4th element
+         ``clip_name`` is provided, that exact clip is used (resolved against
+         train then eval motion dicts); otherwise a random clip is picked.
+         The explicit-clip variant is required for motion in-betweening so
+         the generated batch lines up with the GT being clamped at sample
+         time. Used by ``unimate/inference/sample.py``.
+      2. ``object_types`` — pick one train clip and/or one eval clip per
+         listed object_type (each emitted only when its map has clips).
+      3. default — auto-sample ``num_samples`` types per dataset, routed by
+         split mode so visualization always covers both train and eval:
+           * ``'object_type'`` (truebones, objaverse): pick ``num_samples``
+             train types + ``num_samples`` eval types, one random clip each.
+           * ``'clip'`` (mixamo): pick ``num_samples`` types and emit one
+             train + one eval clip per picked type (eval skipped when
+             ``eval_map`` is empty for that type).
+
+    Args:
+        gt_start_frame: when set, the GT clip is cropped starting at this
+            absolute frame index instead of the default random ('tpos') /
+            zero ('first_frame') start. If fewer than
+            ``max_motion_length`` frames remain, the crop is trimmed and the
+            tail is zero-padded. ``cond["motion_length"]`` does NOT report
+            that: it is deliberately pinned to ``max_motion_length`` so the
+            model generates (and attends over) the whole padded window. The
+            caller tracks the real length separately — see
+            ``sample._gt_valid_lengths`` — and trims outputs at save time.
+    """
+    dataset = _resolve_dataset(data)
+    md = dataset.motion_dataset
+
+    topology_cond_type = config.dataset.topology_condition_type
+
+    train_map = md.train_object_motions_map
+    eval_map = md.eval_object_motions_map
+    split_mode = md.split_mode_by_dataset
+
+    def _pick(pool, n):
+        if not pool:
+            return []
+        return random.sample(pool, n) if len(pool) >= n else random.choices(pool, k=n)
+
+    # selection: (object_type, clip_name, split_tag) tuples consumed by the
+    # batch-building loop below. caption overrides keyed by *selection index*
+    # so multiple test cases can share the same reference clip without
+    # overwriting each other's caption.
+    selection = []
+    caption_override_by_idx: Dict[int, Tuple[str, np.ndarray]] = {}
+
+    if test_case_captions is not None:
+        # Reference clip provides topology only; the user override supplies
+        # the caption. Prefer a train clip; fall back to eval for held-out
+        # types. When a 4th tuple element is given, use that exact clip
+        # (in-betweening / motion editing pin a specific GT motion).
+        for entry in test_case_captions:
+            if len(entry) == 4:
+                obj_type, caption, caption_enc, explicit_clip = entry
+            else:
+                obj_type, caption, caption_enc = entry
+                explicit_clip = None
+
+            train_clips = train_map.get(obj_type, [])
+            eval_clips = eval_map.get(obj_type, [])
+
+
+exec
+/bin/bash -lc "tail -12 logs/m4_runner.log
+sed -n '94,110p' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/transforms.py
+rg --files /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate | rg '/dataset.py"'$'"'" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 21/111 [00:00<00:00, 206.27it/s]Loading weights:  38%|███▊      | 42/111 [00:00<00:00, 147.77it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 353.12it/s]
+Encoding Art_TohsakaRin_00_simplified joint names:   0%|          | 0/1 [00:00<?, ?it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.10it/s]Encoding Art_TohsakaRin_00_simplified joint names: 100%|██████████| 1/1 [00:00<00:00,  1.10it/s]
+[12/04/26 23:09:34] INFO     Registered 'Art_TohsakaRin_00_simplified' from its 
+                             cond entry (22 joints, 'objaverse' -> stats        
+                             'objaverse'). (dataset.py)                         
+[12/04/26 23:09:34] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/04/26 23:09:34] INFO     T5 autocast dtype: float32 (t5.py)                 
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]Loading weights: 100%|██████████| 111/111 [00:00<00:00, 3376.59it/s]
+[12/04/26 23:09:47] INFO     Loading EMA weights into model parameters.         
+                             (sample.py)                                        
+RUN_START 2026-12-04T23:09:47.595+08:00 dense seed=42 window=01
+def apply_normalization(motion, mean, std):
+    """Normalize motion and replace NaN with zero.
+
+    Assumes ``std`` is strictly positive (enforced upstream by a variance
+    floor in ``_calculate_dataset_stats``), so no epsilon is added here —
+    keeping the forward op exact lets denormalization invert it cleanly.
+    """
+    if motion.ndim == 3:
+        motion = (motion - mean[None, :]) / std[None, :]
+    elif motion.ndim == 2:
+        motion = (motion - mean) / std
+    else:
+        raise ValueError("Motion data must be 2D or 3D.")
+    return np.nan_to_num(motion)
+
+
+# ---------------------------------------------------------------------------
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py
+
+exec
+/bin/bash -lc "sed -i '/"'^import sys$/d; /# M2 imports the legacy animation helpers from DancingBox'"\\./d; /    bending_helpers = /d; /    sys.path.append(str(bending_helpers))/d' scripts/m4_linear.py
+cat > scripts/m4_report.py <<'PY'
+\"\"\"Verify saved M4 inputs and outputs, then write the formal report.\"\"\"
+
+import json
+import re
+import traceback
+
+import numpy as np
+
+from external_inference import ROOT, TOL, sha256, write_json
+
+LOGS = ROOT / \"logs\"
+REPORTS = ROOT / \"reports\"
+MODES = (\"dense\", \"sparse\")
+SEEDS = (42, 43)
+MIB = 1024**2
+
+
+def load_json(path):
+    return json.loads(path.read_text())
+
+
+def verify(status, raw):
+    runs = status[\"runs\"]
+    if status[\"status\"] == \"BLOCKED\":
+        assert not runs and \"window=\" not in raw
+        return
+
+    source = ROOT / \"intermediate/m3/motion_features_normalized.npy\"
+    features = np.load(source, allow_pickle=False)
+    source_hash = sha256(source)
+    with np.load(ROOT / \"intermediate/m3/canonical_motion.npz\", allow_pickle=False) as motion:
+        names = list(motion[\"joint_names\"])
+        canonical_positions = motion[\"global_positions\"]
+    root, shoulder, elbow, wrist = map(names.index, (\"Root_M\", \"Shoulder_L\", \"Elbow_L\", \"Wrist_L\"))
+    covered = set()
+    windows = {(w[\"mode\"], w[\"window\"]): w for w in status.get(\"windows\", [])}
+    for (mode, i), entry in windows.items():
+        directory = ROOT / entry[\"directory\"]
+        x1 = np.load(directory / \"x1_known.npy\", allow_pickle=False)
+        mask = np.load(directory / \"keep_mask.npy\", allow_pickle=False)
+        assert load_json(directory / \"constraint_inventory.json\") == entry
+        assert x1.dtype == np.float32 and mask.dtype == np.bool_
+        assert x1.shape == mask.shape == (1, 71, 12, 60)
+        start, end = entry[\"start\"], entry[\"end\"]
+        frames = np.arange(start, end + 1)
+        valid = int(mask[0, root, 1].sum())
+        assert start == (i - 1) * 45 and valid == len(frames) and entry[\"padding\"] == 60 - valid
+        assert np.array_equal(x1[0, :22, :, :valid], features[frames].astype(np.float32).transpose(1, 2, 0))
+        assert not x1[:, 22:].any()
+        assert np.array_equal(x1[..., valid:], np.repeat(x1[..., valid - 1:valid], 60 - valid, axis=-1))
+        keys = frames if mode == \"dense\" else np.unique(np.r_[start, frames[frames % 8 == 0], end])
+        expected = np.zeros_like(mask)
+        expected[0, root, [1, 3, 4, 5, 6, 7, 8], :valid] = True
+        expected[0, wrist, :3, keys - start] = True
+        assert np.array_equal(expected, mask)
+        assert entry[\"constraints\"][1][\"feature_frames\"] == keys.tolist()
+        assert entry[\"kept_elements\"] == int(mask.sum())
+        hashes = entry[\"hashes\"]
+        assert hashes[\"m3_normalized_input\"] == source_hash
+        assert hashes[\"x1_known\"] == sha256(directory / \"x1_known.npy\")
+        assert hashes[\"keep_mask\"] == sha256(directory / \"keep_mask.npy\")
+        other_mode = \"sparse\" if mode == \"dense\" else \"dense\"
+        assert hashes[\"keep_mask\"] "'!= windows[other_mode, i]["hashes"]["keep_mask"]
+        covered.update(frames.tolist())
+    if windows:
+        assert len(windows) == 16 and covered == set(range(len(features)))
+
+    baseline = status["linear_baseline"]
+    if baseline["status"] == "PASS":
+        assert len(baseline["windows"]) == 8
+        for entry in baseline["windows"]:
+            sparse = windows["sparse", entry["window"]]
+            base_file = ROOT / entry["file"]
+            assert entry["sparse_mask_hash"] == sparse["hashes"]["keep_mask"]
+            assert sha256(base_file) == entry["sha256"]
+            with np.load(base_file, allow_pickle=False) as saved:
+                pose, keys = saved["global_positions"], saved["keyframes"]
+                frames = saved["feature_frames"]
+                assert np.isfinite(pose).all()
+                assert frames.tolist() == list(range(sparse["start"], sparse["end"] + 1))
+                assert keys.tolist() == sparse["constraints"][1]["feature_frames"] == entry["keyframes"]
+                key_positions = canonical_positions[keys, wrist]
+                assert np.array_equal(saved["observed_wrist_keyframe_positions"], key_positions)
+                expected_target = np.stack([np.interp(frames, keys, axis) for axis in key_positions.T], axis=1)
+                assert np.array_equal(saved["wrist_linear_target"], expected_target)
+                length = np.linalg.norm(pose[:, [elbow, wrist]] - pose[:, [shoulder, elbow]], axis=-1)
+                np.testing.assert_allclose(length, np.broadcast_to(
+                    [baseline["upper_arm_length"], baseline["forearm_length"]], length.shape),
+                    rtol=0, atol=1e-7)
+
+    expected_runs = [(mode, seed, i) for mode in MODES for seed in SEEDS for i in range(1, 9)]
+    assert [(r["mode"], r["seed"], r["window"]) for r in runs] == expected_runs[:len(runs)]
+    for run in runs:
+        label = f"{run['"'mode']} seed={run['seed']} window={run['window']:02d}\"
+        assert f\"RUN_START {run['start_time']} {label}\" in raw
+        assert f\"RUN_END {run['end_time']} {label} status={run['status']}\" in raw
+        folder = ROOT / run[\"directory\"]
+        assert load_json(folder / \"run.json\") == run
+        if run[\"status\"] "'!= "PASS":
+            continue
+        hashes = load_json(folder / "hashes.json")
+        assert hashes == run["hashes"]
+        window = windows[run["mode"], run["window"]]
+        assert load_json(folder / "constraint_inventory.json") == window
+        for key in ("x1_known", "keep_mask", "output_features"):
+            assert hashes[key] == sha256(folder / f"{key}.npy")
+            if key in window["hashes"]:
+                assert hashes[key] == window["hashes"][key]
+        x1, mask, output = [np.load(folder / f"{key}.npy", allow_pickle=False)
+                            for key in ("x1_known", "keep_mask", "output_features")]
+        assert output.shape == x1.shape == mask.shape == (1, 71, 12, 60)
+        assert np.isfinite(output).all() and run["nan_count"] == run["inf_count"] == 0
+        error = float(np.max(np.abs(output[mask] - x1[mask])))
+        assert error == run["kept_abs_max"] and error < TOL
+    if status["status"] == "PASS":
+        assert len(runs) == status["completed_runs"] == status["generation_calls"] == 32
+        assert status["all_32_completed"] and not status["failed_runs"]
+
+
+def window_table(windows):
+    lines = [
+        "| Window | Start | End | Valid | Pad | Dense wrist frames | Sparse wrist frames | Dense kept scalars | Sparse kept scalars |",
+        "|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for dense, sparse in zip(windows[::2], windows[1::2]):
+        counts = [len(w["constraints"][1]["feature_frames"]) for w in (dense, sparse)]
+        fields = [dense[k] for k in ("window", "start", "end", "valid_frames", "padding")]
+        fields += counts + [dense["kept_elements"], sparse["kept_elements"]]
+        lines.append("| " + " | ".join(map(str, fields)) + " |")
+    return "'"\\n\".join(lines)
+
+
+def run_table(runs):
+    lines = [
+        \"| Mode | Seed | Window | Result | Generation s | Window s | VRAM MiB allocated / reserved | NaN / Inf | Kept abs max | Input SHA-256 | Mask SHA-256 | Output SHA-256 |\",
+        \"|---|---:|---:|---|---:|---:|---:|---:|---:|---|---|---|\",
+    ]
+    by_id = {(r[\"mode\"], r[\"seed\"], r[\"window\"]): r for r in runs}
+    for mode in MODES:
+        for seed in SEEDS:
+            for index in range(1, 9):
+                r = by_id.get((mode, seed, index))
+                if not r:
+                    lines.append(f\"| {mode} | {seed} | {index} | Not started | — | — | — | — | — | — | — | — |\")
+                    continue
+                vr = r[\"peak_vram\"]
+                hashes = [r.get(\"hashes\", {}).get(key, \"—\")
+                          for key in (\"x1_known\", \"keep_mask\", \"output_features\")]
+                error = format(r[\"kept_abs_max\"], \".3g\") if r.get(\"kept_abs_max\") is not None else \"—\"
+                timing = f\"{r['generation_elapsed_s']:.2f}\" if \"generation_elapsed_s\" in r else \"—\"
+                lines.append(f\"| {mode} | {seed} | {index} | {r['status']} | {timing} | {r['elapsed_s']:.2f} | \"
+                             f\"{vr['allocated_bytes']/MIB:.2f} / {vr['reserved_bytes']/MIB:.2f} | \"
+                             f\"{r.get('nan_count', '—')} / {r.get('inf_count', '—')} | {error} | \"
+                             f\"{' | '.join(hashes)} |\")
+    return \"\\n\".join(lines)
+
+
+def report(status):
+    pre = load_json(LOGS / \"gpu_precheck_m4.json\")
+    baseline = status[\"linear_baseline\"]
+    runs = status[\"runs\"]
+    errors = [r[\"kept_abs_max\"] for r in runs if r.get(\"kept_abs_max\") is not None]
+    lines = [
+        \"# Box2Unimate_A r01 M4 formal inference\", \"\",
+        f\"**M4 {status['status']}.** {status['completed_runs']}/32 official generations completed and passed runner checks. \"
+        f\"{status['failed_runs']} failed. All 32 completed = **{status['all_32_completed']}**. \"
+        f\"Linear baseline **{baseline['status']}**. M5–M8 were not started.\", \"\",
+        \"## GPU and execution\", \"\",
+        f\"The Beijing precheck at {pre['timestamp']} under danger-full-access reported \"
+        f\"PyTorch {pre['torch_version']}, CUDA available = {pre['cuda']}, and devices {pre['devices']}. \"
+        f\"The compute query exited {pre['compute_query_exit']} with output {pre['compute_processes'] or '(empty)'}. \"
+        \"The raw precheck recorded 2,943/8,151 MiB in use, 6% utilization, and no running processes. \"
+        \"The runner repeated the compute-process query before setup. \"
+        \"[GPU precheck](../logs/gpu_precheck_m4.json) · [nvidia-smi](../logs/nvidia_smi_pre_m4.txt)\", \"\",
+        \"The official path used create_model, the official EMA checkpoint loader, create_sample_condition, \"
+        \"the sampler factory (create_transport and Sampler), and generate_samples with inbetween_sample_ode. \"
+        \"Batch was 1, stats key objaverse, window 60, CFG 3.0, and FPS 30. The in-betweening path used \"
+        \"50 fixed-step Euler steps. Each serial window reset its assigned seed to 42 or 43 before sampling. \"
+        'Prompt was “An object raises its left arm and lowers it.”', \"\",
+        f\"Runner elapsed {status['total_elapsed_s']:.2f} s including setup and baseline. \"
+        f\"The master log records Python process exit {status['process_exit']}. \"
+        f\"Saved-file verification **{status['artifact_verification']}**. \"
+        \"[Runner log](../logs/m4_runner.log) · [Status](../logs/m4_status.json)\", \"\",
+        \"## Measured windows and constraints\", \"\",
+        \"Indices are zero-based and inclusive. Saved inputs use (1, 71, 12, 60) in batch, joint, \"
+        \"channel, time order and cond['joint_names'] for the 22 real joints. Each window slices \"
+        \"the whole-sequence M3 canonical features with stride 45 and overlap 15. Root facing and \"
+        \"translation use the whole-sequence coordinate frame. Input padding repeats the last valid \"
+        \"frame and has zero kept channels and no observation index. The raw official output retains \"
+        \"all 60 slots. The final five slots of window 8 are generated padding.\", \"\",
+        \"Both modes keep Root_M height (1) and 6D facing (3–8) on valid frames. Dense keeps Wrist_L \"
+        \"position (0–2) on every valid frame. Sparse keeps it at global multiples of eight and \"
+        \"at each window’s first and last valid frame. Extra boundary anchors are local to the \"
+        \"window, including in overlaps. The wrist is an estimated Clean-arm-center proxy. \"
+        \"Elbow, spine, legs, right arm, velocities, and padded slots are free. Condition offsets \"
+        \"already contain the rig scale factor from upstream.\", \"\",
+        window_table(status.get(\"windows\", [])), \"\", \"## Linear baseline\", \"\",
+    ]
+    if baseline[\"status\"] == \"PASS\":
+        w = baseline[\"windows\"]
+        lines.extend([
+            \"Each window linearly interpolates the same Sparse wrist keyframes in canonical \"
+            \"global coordinates. It uses the M3 shoulder trajectory and M2 two-bone IK with \"
+            \"the same reach limits and previous-elbow pole rule. Pole history starts at each window boundary. \"
+            \"Each file contains valid frames only, including both the interpolated wrist target and \"
+            \"the IK-adjusted pose. Other joints carry the M3 positions.\", \"\",
+            f\"Arm lengths were {baseline['upper_arm_length']:.9f} and {baseline['forearm_length']:.9f}. \"
+            f\"Maximum bone-length error was {max(x['bone_abs_max'] for x in w):.3g}. \"
+            f\"The maximum IK wrist adjustment at Sparse anchors was \"
+            f\"{max(x['keyframe_wrist_distance_max'] for x in w):.3g} in canonical units. \"
+            f\"The maximum adjustment over all valid window slots was \"
+            f\"{max(x['target_projection_distance_max'] for x in w):.3g}. \"
+            f\"The IK reach margin caused {sum(x['clamped_frames'] for x in w)} clamped window slots \"
+            \"including overlap. [Baseline summary](../intermediate/m4/linear_baseline/summary.json)\", \"\",
+        ])
+    lines.extend([\"## Official generations\", \"\",
+                  \"Generation time is CUDA-synchronized sampler time. Window time includes artifact I/O. \"
+                  \"VRAM is the PyTorch per-window peak. Hashes identify the saved normalized model \"
+                  \"input, Boolean mask and original official output.\", \"\",
+                  run_table(runs), \"\"])
+    if errors:
+        lines.append(f\"Normalized kept-channel error range was **{min(errors):.3g} to {max(errors):.3g}** \"
+                     f\"with the strict threshold < {TOL:g}. Total synchronized generation time was \"
+                     f\"{sum(r.get('generation_elapsed_s', 0) for r in runs):.2f} s.\")
+    if \"setup_peak_vram\" in status:
+        setup = status[\"setup_peak_vram\"]
+        lines.append(f\"Setup peak was {setup['allocated_bytes']/MIB:.2f} MiB allocated \"
+                     f\"and {setup['reserved_bytes']/MIB:.2f} MiB reserved.\")
+    for key in (\"error\", \"verification_error\"):
+        if key in status:
+            lines.append(f\"Recorded error — {status[key]}\")
+    lines.extend([\"\", \"## M2 residuals\", \"\",
+                  \"The wrist is an estimated Clean-arm-center proxy and the elbow is inferred by \"
+                  \"two-bone IK. Scale s=0.496558 is an estimate. In M2, 82 of 371 frames were \"
+                  \"slightly clamped, with a maximum reach error of about 0.0514. Legs and the \"
+                  \"right arm stayed at T-pose. Label 0 is desk, label 1 torso, and label 2 left arm. \"
+                  \"[M2 report](M2_REPORT.md)\", \"\"])
+    return \"\\n\".join(lines)
+
+
+def main():
+    path = LOGS / \"m4_status.json\"
+    status = load_json(path)
+    if status[\"status\"] == \"RUNNING\":
+        raise RuntimeError(\"Wait for the runner process to exit before verifying results\")
+    raw = (LOGS / \"m4_runner.log\").read_text()
+    observed_exit = re.findall(r\""'^RUN_END ('"\\S+) m4_inference.py exit=(\\d+)"'$", raw, re.M)
+    try:
+        assert len(observed_exit) == 1 and int(observed_exit[0][1]) == status["process_exit"]
+        verify(status, raw)
+    except (AssertionError, ValueError, OSError, KeyError) as exc:
+        traceback.print_exc()
+        status.update(runner_status=status.get("runner_status", status["status"]), status="FAIL",
+                      artifact_verification="FAIL", verification_error=str(exc) or "See verifier traceback")
+    else:
+        status["artifact_verification"] = "PASS"
+    write_json(path, status)
+    (REPORTS / "M4_REPORT.md").write_text(report(status))
+    print(f"M4 {status['"'status']}, official {status['completed_runs']}/32, \"
+          f\"verification {status['artifact_verification']}, process exit {status['process_exit']}\")
+    return int(status[\"artifact_verification\"] "'!= "PASS")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+PY
+tail -10 logs/m4_runner.log' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+RUN_END 2026-12-04T23:11:48.001+08:00 dense seed=43 window=03 status=PASS elapsed_s=9.720 kept_abs_max=0.0
+RUN_START 2026-12-04T23:11:48.016+08:00 dense seed=43 window=04
+RUN_END 2026-12-04T23:11:57.922+08:00 dense seed=43 window=04 status=PASS elapsed_s=9.905 kept_abs_max=0.0
+RUN_START 2026-12-04T23:11:57.936+08:00 dense seed=43 window=05
+RUN_END 2026-12-04T23:12:08.225+08:00 dense seed=43 window=05 status=PASS elapsed_s=10.288 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:08.243+08:00 dense seed=43 window=06
+RUN_END 2026-12-04T23:12:20.417+08:00 dense seed=43 window=06 status=PASS elapsed_s=10.230 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:20.431+08:00 dense seed=43 window=07
+RUN_END 2026-12-04T23:12:30.492+08:00 dense seed=43 window=07 status=PASS elapsed_s=10.060 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:30.509+08:00 dense seed=43 window=08
+
+codex
+The first 15 official windows passed with zero kept-channel error. The saved inputs confirm that window 8 covers frames 315–369 and repeats frame 369 across five unobserved padding slots. All eight Linear baseline windows are saved.
+exec
+/bin/bash -lc "rg -n 'text_cache|save\\(|mkdir\\(' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py | head -50
+ls reports
+du -sh intermediate/m4
+bash -n scripts/run_m4.sh
+/home/felix/miniconda3/envs/unimate/bin/python -B - <<'PY'
+import ast
+from pathlib import Path
+for path in sorted(Path('scripts').glob('m4_*.py')):
+    ast.parse(path.read_text(), filename=str(path))
+    print(path)
+PY
+tail -6 logs/m4_runner.log" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 362ms:
+1688:            np.save(f, self.dataset_stats, allow_pickle=True)
+AUDIT_REPORT.md
+CODEX_M3_NOTE.md
+CODEX_SMOKE_NOTE.md
+IK_REPORT.md
+M0_AUDIT_REPORT.md
+M1_REPORT.md
+M3_REPORT.md
+SMOKE_REPORT.md
+bbox_audit.csv
+source_manifest.json
+12M	intermediate/m4
+scripts/m4_inference.py
+scripts/m4_linear.py
+scripts/m4_report.py
+RUN_END 2026-12-04T23:12:20.417+08:00 dense seed=43 window=06 status=PASS elapsed_s=10.230 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:20.431+08:00 dense seed=43 window=07
+RUN_END 2026-12-04T23:12:30.492+08:00 dense seed=43 window=07 status=PASS elapsed_s=10.060 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:30.509+08:00 dense seed=43 window=08
+RUN_END 2026-12-04T23:12:40.823+08:00 dense seed=43 window=08 status=PASS elapsed_s=10.313 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:40.858+08:00 sparse seed=42 window=01
+
+exec
+/bin/bash -lc "sed -i 's/(M2_REPORT\\.md)/(IK_REPORT.md)/' scripts/m4_report.py
+sed -n '110,140p' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py
+sed -n '1,36p' reports/IK_REPORT.md
+rg -n 'def |save\\(|mkdir\\(' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/{conditioning,factory}.py | head -30
+ls -ld intermediate/m{5,6,7,8} reports/*M[5-8]*" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ exited 2 in 0ms:
+    # Root angular velocity (T-1, 4)
+    r_velocity = root_facing_quat[1:] * -root_facing_quat[:-1]
+
+    return cont_6d_params_reordered, r_velocity, velocity
+
+
+def compute_rifke(global_positions, root_facing_quat):
+    """Compute Root-Invariant Forward Kinematics (RIFKE) positions.
+
+    Subtracts root XZ from all joints (making root XZ always zero), then
+    rotates into the root-facing frame. Y (height) is kept as absolute value.
+
+    Args:
+        global_positions: Global joint positions (T, J, 3).
+        root_facing_quat: Per-frame root facing quaternion (T,) as Quaternions.
+
+    Returns:
+        RIFKE positions (T, J, 3).
+    """
+    positions = global_positions.copy()
+    positions[..., 0] -= positions[:, 0:1, 0]
+    positions[..., 2] -= positions[:, 0:1, 2]
+    positions = np.repeat(root_facing_quat[:, None], positions.shape[1], axis=1) * positions
+    return positions
+
+
+def compute_local_velocity(global_positions, root_facing_quat):
+    """Compute per-joint local velocity in the root-facing frame.
+
+    For each frame, the global position difference is rotated into the
+    root coordinate system of the *destination* frame.
+# M2 REPORT — BBox-to-Skeleton Mapping 与 Two-Bone IK
+
+- 生成时间：2026-12-04 22:31:48 Beijing time (Asia/Shanghai, UTC+8)
+- 实验目录：`/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01`
+- 本阶段耗时：22.7 s
+- 原始 DancingBox / UniMate 工作区、权重与已有实验结果未被修改。本阶段只读 `cond.npy` 与 `annotation_reviewed.json`。
+
+## 1. 验收条款
+
+| 条款 | 结论 | 说明 |
+|---|---|---|
+| 骨骼长度不随时间变化 | 是 | 各关节相对 rest offset 的最大绝对偏差见下；FK 使用官方 `offsets` + `Animation.positions_global` |
+| 关节没有明显反向翻转 | 是 | 操作臂局部旋转相邻帧 >60° 次数见第 5 节 |
+| Wrist 轨迹与有效 BBox 约束基本一致 | 是 | 相对估计目标的中位误差 0.0031，最大 0.0515；不可达帧比例 0.221 |
+| 原始数据与 IK 推断可以区分 | 是 | `observed_mask` / `inferred_mask` / `prior_mask`；肘与腕不得称为 MoCap 观测 |
+
+骨长最大偏差：
+```json
+{
+  "Spine1_M": 8.136619156218217e-11,
+  "Hip_L": 7.224494613655708e-11,
+  "Hip_R": 7.030501181226612e-11,
+  "Spine2_M": 8.136613605103094e-11,
+  "Knee_L": 4.176565204794258e-10,
+  "Knee_R": 1.5299809530411324e-08,
+  "Chest_M": 8.136627482890901e-11,
+  "Ankle_L": 3.5574543311156503e-10,
+  "Ankle_R": 1.5856549573367573e-08,
+  "Scapula_R": 1.7649344485892726e-10,
+  "Scapula_L": 1.5290609056695104e-10,
+  "Neck_M": 2.2136928401472744e-10,
+  "Toes_L": 1.7972209831462749e-09,
+  "Toes_R": 2.1782902426270567e-09,
+  "Shoulder_R": 6.370719229931154e-10,
+  "Shoulder_L": 2.208066229858474e-09,
+  "Head_M": 2.246056118870854e-11,
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/conditioning.py:28:def _resolve_dataset(data):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/conditioning.py:37:def create_sample_condition(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/conditioning.py:89:    def _pick(pool, n):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/factory.py:11:def create_dataset(
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/factory.py:94:def create_skeleton_dataset(dataset_config, model_config, stats_path: str):
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/factory.py:126:def create_train_dataloader(
+ls: cannot access 'intermediate/m8': No such file or directory
+ls: cannot access 'reports/*M[5-8]*': No such file or directory
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 intermediate/m5
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 intermediate/m6
+drwxrwxrwx 1 felix felix 512 Dec  4 21:29 intermediate/m7
+
+exec
+/bin/bash -lc 'tail -8 logs/m4_runner.log
+find intermediate/m5 intermediate/m6 intermediate/m7 -type f -print
+find intermediate/m4 -maxdepth 2 -type d | sort
+cat logs/nvidia_smi_pre_m4.txt | head -18' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+RUN_END 2026-12-04T23:12:20.417+08:00 dense seed=43 window=06 status=PASS elapsed_s=10.230 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:20.431+08:00 dense seed=43 window=07
+RUN_END 2026-12-04T23:12:30.492+08:00 dense seed=43 window=07 status=PASS elapsed_s=10.060 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:30.509+08:00 dense seed=43 window=08
+RUN_END 2026-12-04T23:12:40.823+08:00 dense seed=43 window=08 status=PASS elapsed_s=10.313 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:40.858+08:00 sparse seed=42 window=01
+RUN_END 2026-12-04T23:12:53.411+08:00 sparse seed=42 window=01 status=PASS elapsed_s=10.727 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:53.427+08:00 sparse seed=42 window=02
+intermediate/m4
+intermediate/m4/cache
+intermediate/m4/cache/matplotlib
+intermediate/m4/dense
+intermediate/m4/dense/seed_42
+intermediate/m4/dense/seed_43
+intermediate/m4/inputs
+intermediate/m4/inputs/dense
+intermediate/m4/inputs/sparse
+intermediate/m4/linear_baseline
+intermediate/m4/linear_baseline/window_01
+intermediate/m4/linear_baseline/window_02
+intermediate/m4/linear_baseline/window_03
+intermediate/m4/linear_baseline/window_04
+intermediate/m4/linear_baseline/window_05
+intermediate/m4/linear_baseline/window_06
+intermediate/m4/linear_baseline/window_07
+intermediate/m4/linear_baseline/window_08
+intermediate/m4/sparse
+intermediate/m4/sparse/seed_42
+intermediate/m4/tmp
+intermediate/m4/tmp/tmpkmoeiw8v
+2026-12-04T23:07:15+08:00
+Fri Dec  4 23:07:15 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.65.06              KMD Version: 616.56        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5060 ...    On  |   00000000:01:00.0  On |                  N/A |
+| N/A   60C    P4             15W /   76W |    2943MiB /   8151MiB |      6%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+
+exec
+/bin/bash -lc "head -22 logs/codex_m4/snapshot_before_20261204-230646.txt
+rg -n 'wandb|tensorboard|cache|save' /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py | head -25
+tail -5 logs/m4_runner.log" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+SNAPSHOT_TIME 2026-12-04 23:06:46 CST
+=== experiment files (name size mtime sha256 for regular files under 50MB; size-only if larger) ===
+143908  2026-12-04 21:44:43.254171700 +0800  8a3ef6823a633bdb74818b7dbf506b1ada958b25d9301e075cf60e7654394765  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/bbox_audit.csv
+119605  2026-12-04 22:04:29.907519200 +0800  e7b2a1dd931774dd2ee85bc5e08022799350e20514253bd76cc19429532a66f5  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/bbox_geometry_raw.npz
+4064726  2026-12-03 19:42:34.000000000 +0800  4f7131e774c6e61c88de0c19237c7d1d26a7bb9fdcdd9277e2ad94149462d544  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps/00000.npy
+6858666  2026-12-03 19:42:35.000000000 +0800  1c504551b867adb909851305a080c99f017191f6e6c518de135a71a4e7ed8ed7  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps/00000.ply
+4064726  2026-12-03 19:42:35.000000000 +0800  616a1c4121648340771a5c6f866998e833359aa79f08df8ee4740f550823b924  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps/00001.npy
+6858666  2026-12-03 19:42:35.000000000 +0800  be2f9dbde192d3b6afb2e18677cd462513311f8c99ceeca3d5c772b07d3cc739  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps/00001.ply
+4064726  2026-12-03 19:43:04.000000000 +0800  a0c1caea9c438f792af12b5fa3635463fcd5516d7e48c0b8f7e725e2f65b2d55  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps/00093.npy
+6858666  2026-12-03 19:43:04.000000000 +0800  2c7cf3a569d9354819d83da2f63b4af3bb441429380b603a0aad33f4b3113387  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps/00093.ply
+4064726  2026-12-03 19:43:20.000000000 +0800  43fb4a79c3878cd7361b1adb9f51c5ba81753c3889d03371ca869e4d363ed5b0  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps/00147.npy
+6858666  2026-12-03 19:43:21.000000000 +0800  10fce38b3defcf0da1700c302cd1698cb8670cfc84354da482dc866820846314  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps/00147.ply
+4064726  2026-12-03 19:43:29.000000000 +0800  26dc55fe50f84d4cb2709e3bfe9b6f74d20eb707998154f69009efe2359c6216  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps/00173.npy
+6858666  2026-12-03 19:43:29.000000000 +0800  e8852beb43a9a5a889dccee3df548331a88411f6a4416a67d0ebf187e543339d  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps/00173.ply
+4064726  2026-12-03 19:43:32.000000000 +0800  8aa8a0dd514d9e6e50b16dd0452c077081394ef643dd088d2efb9875d741fe6a  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps/00185.npy
+6858666  2026-12-03 19:43:33.000000000 +0800  d1b27f5eeb00abfc8421f35da8637f16f869711488302118764780d5c2780058  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps/00185.ply
+1820197  2026-12-03 19:43:53.000000000 +0800  1e993bb6403da2a3610192ca4fb000346bb734070fa9af75102bac73a2400db0  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps_segmented/000000.ply
+1880920  2026-12-03 19:43:53.000000000 +0800  f9b74cf1e30ad852410b7c69002485b48ec1d8254c5da1a1f588061669ced762  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps_segmented/000001.ply
+1906219  2026-12-03 19:44:11.000000000 +0800  1212ceac3ad70d7bf366bbbc3f65c68bfd85d852e5eeec2f74ae1c5f045d2510  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps_segmented/000093.ply
+1868122  2026-12-03 19:44:22.000000000 +0800  24d1540cbeb24891626630ffa65b282f3c0300d2e452e71698cbc4e11bbe90ff  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps_segmented/000147.ply
+1962595  2026-12-03 19:44:27.000000000 +0800  fc27a5bcd6273c012d1e4ad21d1176708eae55ea5d3d752805f375179f7d0026  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps_segmented/000173.ply
+1951039  2026-12-03 19:44:29.000000000 +0800  229861fbbaf2030617336d56b5042f1a13743a7d77cb0c1422bcff85d44072b2  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m0/extracted_point_maps/working_dir_camera_video_01/point_maps_segmented/000185.ply
+42:from unimate.utils.text_emb_cache import load_cache, load_caches, pool as pool_tokens
+170:    two must agree or the cached embeddings will not cover what is looked up.
+282:            # the saved values keeps the tensor dim matched to the checkpoint.
+354:        Anything already in a feature directory's text-embedding cache (see
+357:        cache keeps it off the GPU entirely.
+371:        joint_cache = load_caches(roots, 'joint', text_encoder_type,
+373:        self._preencode_joint_names(data_dict, joint_cache)
+376:        # keys, separate caches. Passing the texts drops any cached entry
+401:                torch.cuda.empty_cache()
+404:        """Build the text encoder on first use (i.e. on the first cache miss)."""
+408:            logger.info(f'Text cache incomplete; loading {encoder_type} encoder')
+478:                             cache=None):
+498:        cache = cache or {}
+499:        out = {t: cache[t] for t in unique if t in cache}
+504:                f'— all from the text-embedding cache'
+510:            f'({len(out)} cached, {len(todo)} to encode, chunk_size={chunk_size})'
+521:                # Drop padding so the stored rows match the cache's ragged
+526:    def _preencode_joint_names(self, data_dict, cache=None):
+539:        # One vector per joint. The cache already stores joint names pooled
+545:                all_names, 'joint names', cache=cache).items()
+548:    def _preencode_captions(self, data_dict, field, cache_kind, label):
+565:        cache = {
+568:            for clip, tokens in load_cache(
+569:                info.get('root_dir'), cache_kind, enc_type, enc_version,
+576:        todo = {k: c for k, c in caption_by_clip.items() if k not in cache}
+RUN_START 2026-12-04T23:12:30.509+08:00 dense seed=43 window=08
+RUN_END 2026-12-04T23:12:40.823+08:00 dense seed=43 window=08 status=PASS elapsed_s=10.313 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:40.858+08:00 sparse seed=42 window=01
+RUN_END 2026-12-04T23:12:53.411+08:00 sparse seed=42 window=01 status=PASS elapsed_s=10.727 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:53.427+08:00 sparse seed=42 window=02
+
+exec
+/bin/bash -lc "rg -n '"'^===|LARGE|checkpoint_step_150000|pre_codex_first_m3_run|pre_fullaccess_blocked'"' logs/codex_m4/snapshot_before_20261204-230646.txt | tail -24
+ls -ld .git
+tail -5 logs/m4_runner.log" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+2:=== experiment files (name size mtime sha256 for regular files under 50MB; size-only if larger) ===
+61:10615  2026-12-04 22:38:52.000000000 +0800  3467a540a1469255cb5702b0176833c40832a42cca3ed2c2ca6150f8a609958f  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m3/pre_codex_first_m3_run/M3_REPORT.md
+62:7256  2026-12-04 22:38:51.000000000 +0800  c7fe0ee00ad6b98ff9866521d7af4c6e5a3ceb5a0a5dc646ffb8cb985a1bb8bf  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m3/pre_codex_first_m3_run/feature_statistics.json
+63:4274  2026-12-04 22:38:52.000000000 +0800  2362d644eef09547543eb8fc47564efa973fde8f6e4a4ccbd2aec70180ad9b82  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m3/pre_codex_first_m3_run/m3_features.log
+64:4401  2026-12-04 22:38:53.000000000 +0800  a98c61bddd0d9b62ee22f7e8d5f4a3d29559c2f3106bd779a6f96bcc3797fcb1  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m3/pre_codex_first_m3_run/m3_features_runner.log
+65:455  2026-12-04 22:38:51.000000000 +0800  f2affae3d206363f6d7451c0375c0b46c70c2bdb207a553337c492b5b989d7d6  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m3/pre_codex_first_m3_run/m3_status.json
+70:885  2026-12-04 22:49:54.000000000 +0800  65e4c06d80a6dc8592dd58004cefa9c643ee02412244579902aa382240694cd1  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/CODEX_SMOKE_NOTE.md
+71:1653  2026-12-04 22:49:54.000000000 +0800  05e3070884534d6b876a74706910161083aaf952936eb67e423a483260a39987  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/SMOKE_REPORT.md
+72:578  2026-12-04 22:49:54.000000000 +0800  eb6887ba6e337505f51ccd0085cc829f8a851504cbc5248a77000be24eb30b9d  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/gpu_precheck.json
+73:1114  2026-12-04 22:49:29.000000000 +0800  c26bef041ab9a85f76b6411650c6eb85b570128dc41f642f7f0cb50703c99379  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/nvidia_smi_pre_smoke.txt
+74:98  2026-12-04 22:49:54.000000000 +0800  e04b34cc001fa0b8355765dbbd9244800f949a6b5b7d225f53ad5c8dcf074e29  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/smoke_runner.log
+75:884  2026-12-04 22:49:54.000000000 +0800  813cc34c66a0ff41f6451acb0dce14d5ce7a11034afb9c42679e09a98f8b7ba4  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_smoke/pre_fullaccess_blocked_20261204-224912/smoke_status.json
+169:=== protected trees (metadata only; must remain unchanged) ===
+176:/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt  size=1185836040  mtime=2026-11-21 22:03:25.631598200 +0800  inode=8162774325541899
+182:=== git status in experiment dir (may not be a repo) ===
+ls: cannot access '.git': No such file or directory
+RUN_START 2026-12-04T23:12:40.858+08:00 sparse seed=42 window=01
+RUN_END 2026-12-04T23:12:53.411+08:00 sparse seed=42 window=01 status=PASS elapsed_s=10.727 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:53.427+08:00 sparse seed=42 window=02
+RUN_END 2026-12-04T23:13:03.521+08:00 sparse seed=42 window=02 status=PASS elapsed_s=10.094 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:03.539+08:00 sparse seed=42 window=03
+
+exec
+/bin/bash -lc "sed -n '153,185p' logs/codex_m4/snapshot_before_20261204-230646.txt
+ls -la intermediate/m2/attempt*" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+153246  2026-12-04 22:31:24.863246500 +0800  8ff020853390034ee1b84d634ebd1af5d3234d22b26663a970faf2eb4470279a  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_ik_arm_xz.png
+91557  2026-12-04 22:31:25.830981700 +0800  7834d0bf0f146c13133a96fd7ea41af5904aa386f424f9e01d053df5f34d6162  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_ik_frame_0000.png
+93129  2026-12-04 22:31:25.933155600 +0800  63597c40e814acf66283ff26d07db9c2f50f298a5ef25913978c72fdcb381079  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_ik_frame_0090.png
+92547  2026-12-04 22:31:26.036184200 +0800  c1914b8bc441a68ddc7c4370679b9d1eb61fd7128c8720ea2cb5207ae208dce5  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_ik_frame_0180.png
+92306  2026-12-04 22:31:26.169483200 +0800  7a4301aa2f21f36d55e2373c312d0b4317e9b7e8162cd968b7a0fceb10932a09  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_ik_frame_0294.png
+92775  2026-12-04 22:31:26.269551100 +0800  a4ef09380633db14083e4be6a8af75c6c3a111a98a1b9d25935dcd6157446ca4  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_ik_frame_0334.png
+92523  2026-12-04 22:31:26.366274900 +0800  f7e036003d9a627b1857ea3e7433259024cbfe063a0bc55bac56936d00e6204b  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_ik_frame_0370.png
+388602  2026-12-04 22:31:25.720029400 +0800  a135982691af9994dc716767da01aab3555ad2251550cbf5dbffe1881a5f77e4  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_ik_keyframes.png
+229470  2026-12-04 22:31:47.367125200 +0800  88aa124345a9c44014193533c0408104aaa3fa4c2715f4e9fa9ee9922e2cf23d  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_ik_skeleton.mp4
+92760  2026-12-04 22:31:25.168616000 +0800  bf896bbd2013af3b8b20b9e6f237a0cfc5c00b1079bc1a4bafbf837635fbdb9f  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_wrist_error.png
+196367  2026-12-04 22:31:25.077836400 +0800  8f875ae3d48cd011abaf423e4b7a253ba6150e8ad60c84771cf180eedbb327b4  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m2_wrist_timeseries.png
+51806  2026-12-04 22:43:27.703988600 +0800  35c1897063b7202919cc4fefef21ac5002dad65e7c224f85d7bf96cb009aeda9  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m3_roundtrip_error.png
+40184  2026-12-04 22:43:27.858721000 +0800  1f4e53b53d23f4d900a3fcec9c16e31aa40a27f9779392438fb3238a0ca8ab1d  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m3_roundtrip_per_joint.png
+234870  2026-12-04 22:43:27.596900000 +0800  9223207f2e9df719b834e3b70978d1d33d2cbc10fc5985ea12f28d2fddd086fc  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/m3_roundtrip_trajectories.png
+15130104  2026-12-04 22:08:55.785959800 +0800  1c6c00f787131c9bf6b4c16bbb9fb78cd79d3b2ff364cf6e178a805f06969eab  /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/visualizations/mask_track_overlay.mp4
+
+=== protected trees (metadata only; must remain unchanged) ===
+/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/bboxs.npy  size=71552  mtime=2026-12-03 19:46:01.000000000 +0800  inode=844424931239074
+be4bb0e306c3224093d86f5aef456ef7f70dc1efd0eb27f0293a709817fbba69  /mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/bboxs.npy
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/assets/tohsaka_rin/tohsaka_rin/cond.npy  size=8365  mtime=2026-11-21 22:12:46.891213200 +0800  inode=3377699721461432
+78bcc0f81e8830eaa0b04e6d11ecb4aad9c4b7734de9adce31e2350c4c59a84c  /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/assets/tohsaka_rin/tohsaka_rin/cond.npy
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/dataset_stats.npy  size=950  mtime=2026-11-21 22:19:01.765355600 +0800  inode=2533274791785585
+0ff2b9ef3ea9a15b024ab0670e55f659478251501e5596f9011d5bca4cf67773  /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/dataset_stats.npy
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt  size=1185836040  mtime=2026-11-21 22:03:25.631598200 +0800  inode=8162774325541899
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py  size=16732  mtime=2026-11-21 17:20:15.913365600 +0800  inode=3096224744750434
+382a5659db329046b392834564a4ea2f21a65f9a0f32076a9d8a2e8b601901fd  /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py
+/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py  size=99415  mtime=2026-11-21 17:20:15.903370200 +0800  inode=3096224744750379
+ac3232bb81eaa1774b2ecf20596dc2aca91755e1ead39654ee84811daead3d1d  /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/unimate/dataset/mixture/dataset.py
+
+=== git status in experiment dir (may not be a repo) ===
+NOT_A_GIT_REPO /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01 (using find+sha256 snapshot instead)
+intermediate/m2/attempt1_s1p06:
+total 228
+drwxrwxrwx 1 felix felix    512 Dec  4 22:29 .
+drwxrwxrwx 1 felix felix    512 Dec  4 22:31 ..
+-rwxrwxrwx 1 felix felix   7377 Dec  4 22:29 IK_REPORT_attempt1.md
+-rwxrwxrwx 1 felix felix   2931 Dec  4 22:29 ik_flags.json
+-rwxrwxrwx 1 felix felix 201218 Dec  4 22:29 ik_motion.npz
+-rwxrwxrwx 1 felix felix   4573 Dec  4 22:29 m2_ik_runner_attempt1.log
+-rwxrwxrwx 1 felix felix    360 Dec  4 22:29 m2_status.json
+-rwxrwxrwx 1 felix felix   4507 Dec  4 22:29 skeleton_mapping.json
+
+intermediate/m2/attempt2_s0497_2CS:
+total 220
+drwxrwxrwx 1 felix felix    512 Dec  4 22:31 .
+drwxrwxrwx 1 felix felix    512 Dec  4 22:31 ..
+-rwxrwxrwx 1 felix felix   8367 Dec  4 22:31 IK_REPORT_attempt2.md
+-rwxrwxrwx 1 felix felix   3239 Dec  4 22:31 ik_flags.json
+-rwxrwxrwx 1 felix felix 200298 Dec  4 22:31 ik_motion.npz
+-rwxrwxrwx 1 felix felix    373 Dec  4 22:31 m2_status.json
+-rwxrwxrwx 1 felix felix   4891 Dec  4 22:31 skeleton_mapping.json
+
+exec
+/bin/bash -lc "TZ=Asia/Shanghai /home/felix/miniconda3/envs/unimate/bin/python -B - <<'PY' > logs/m4_preservation_check.log 2>&1
+from datetime import datetime
+from hashlib import sha256
+from pathlib import Path
+import re
+import subprocess
+
+print(f\"CHECK_START {datetime.now().astimezone().isoformat()}\")
+root = Path.cwd()
+snapshot = root / \"logs/codex_m4/snapshot_before_20261204-230646.txt\"
+counts = dict(experiment_hashes=0, external_hashes=0, external_metadata=0)
+for line in snapshot.read_text().splitlines():
+    if match := re.fullmatch(r\"(\\d+)  .*?  ([a-f0-9]{64})  (/.+)\", line):
+        size, expected, file = match.groups()
+        path = Path(file)
+        if path.is_relative_to(root / \"logs/codex_m4\"):
+            continue
+        assert path.stat().st_size == int(size), path
+        assert sha256(path.read_bytes()).hexdigest() == expected, path
+        counts[\"experiment_hashes\"] += 1
+    elif match := re.fullmatch(r\"([a-f0-9]{64})  (/.+)\", line):
+        expected, file = match.groups()
+        path = Path(file)
+        assert sha256(path.read_bytes()).hexdigest() == expected, path
+        counts[\"external_hashes\"] += 1
+    elif match := re.fullmatch(r\"(/.+)  size=(\\d+)  mtime=(.+)  inode=(\\d+)\", line):
+        file, size, mtime, inode = match.groups()
+        observed = subprocess.check_output([\"stat\", \"-c\", \"%s|%y|%i\", file], text=True).strip()
+        assert observed == f\"{size}|{mtime}|{inode}\", file
+        counts[\"external_metadata\"] += 1
+assert all(counts.values()), counts
+print(counts)
+print(f\"CHECK_END {datetime.now().astimezone().isoformat()} exit=0\")
+PY
+rc="'$?
+cat logs/m4_preservation_check.log
+exit "$rc"' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 2340ms:
+CHECK_START 2026-12-04T23:13:22.732685+08:00
+{'experiment_hashes': 165, 'external_hashes': 5, 'external_metadata': 6}
+CHECK_END 2026-12-04T23:13:25.154021+08:00 exit=0
+
+exec
+/bin/bash -lc "cat logs/m4_preservation_check.log
+tail -8 logs/m4_runner.log
+/home/felix/miniconda3/envs/unimate/bin/python -B - <<'PY'
+import numpy as np
+from pathlib import Path
+with np.load(Path('intermediate/m3/canonical_motion.npz')) as f:
+    print(list(zip(f['joint_names'],f['parents'])))
+PY" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 115ms:
+CHECK_START 2026-12-04T23:13:22.732685+08:00
+{'experiment_hashes': 165, 'external_hashes': 5, 'external_metadata': 6}
+CHECK_END 2026-12-04T23:13:25.154021+08:00 exit=0
+RUN_END 2026-12-04T23:12:53.411+08:00 sparse seed=42 window=01 status=PASS elapsed_s=10.727 kept_abs_max=0.0
+RUN_START 2026-12-04T23:12:53.427+08:00 sparse seed=42 window=02
+RUN_END 2026-12-04T23:13:03.521+08:00 sparse seed=42 window=02 status=PASS elapsed_s=10.094 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:03.539+08:00 sparse seed=42 window=03
+RUN_END 2026-12-04T23:13:13.778+08:00 sparse seed=42 window=03 status=PASS elapsed_s=10.237 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:13.789+08:00 sparse seed=42 window=04
+RUN_END 2026-12-04T23:13:26.362+08:00 sparse seed=42 window=04 status=PASS elapsed_s=10.796 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:26.379+08:00 sparse seed=42 window=05
+[(np.str_('Root_M'), np.int64(-1)), (np.str_('Spine1_M'), np.int64(0)), (np.str_('Hip_L'), np.int64(0)), (np.str_('Hip_R'), np.int64(0)), (np.str_('Spine2_M'), np.int64(1)), (np.str_('Knee_L'), np.int64(2)), (np.str_('Knee_R'), np.int64(3)), (np.str_('Chest_M'), np.int64(4)), (np.str_('Ankle_L'), np.int64(5)), (np.str_('Ankle_R'), np.int64(6)), (np.str_('Scapula_R'), np.int64(7)), (np.str_('Scapula_L'), np.int64(7)), (np.str_('Neck_M'), np.int64(7)), (np.str_('Toes_L'), np.int64(8)), (np.str_('Toes_R'), np.int64(9)), (np.str_('Shoulder_R'), np.int64(10)), (np.str_('Shoulder_L'), np.int64(11)), (np.str_('Head_M'), np.int64(12)), (np.str_('Elbow_R'), np.int64(15)), (np.str_('Elbow_L'), np.int64(16)), (np.str_('Wrist_R'), np.int64(18)), (np.str_('Wrist_L'), np.int64(19))]
+
+exec
+/bin/bash -lc "/home/felix/miniconda3/envs/unimate/bin/python -B - <<'PY'
+import json
+from pathlib import Path
+s=json.loads(Path('logs/m4_status.json').read_text())
+print('status',s['status'],'validated official windows',sum(r['status']=='PASS' for r in s['runs']))
+for d in s.get('windows',[])[::2]:
+    print(d['window'],d['start'],d['end'],d['padding'])
+b=s['linear_baseline']
+print('Baseline',b['status'],max(w['bone_abs_max'] for w in b['windows']),
+      max(w['keyframe_wrist_distance_max'] for w in b['windows']))
+PY
+tail -4 logs/m4_runner.log" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+status RUNNING validated official windows 21
+1 0 59 0
+2 45 104 0
+3 90 149 0
+4 135 194 0
+5 180 239 0
+6 225 284 0
+7 270 329 0
+8 315 369 5
+Baseline PASS 2.498001805406602e-16 2.0627342696698063e-05
+RUN_END 2026-12-04T23:13:26.362+08:00 sparse seed=42 window=04 status=PASS elapsed_s=10.796 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:26.379+08:00 sparse seed=42 window=05
+RUN_END 2026-12-04T23:13:36.495+08:00 sparse seed=42 window=05 status=PASS elapsed_s=10.115 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:36.514+08:00 sparse seed=42 window=06
+
+apply patch
+patch: completed
+/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/scripts/m4_report.py
+diff --git a/scripts/m4_report.py b/scripts/m4_report.py
+index d850ce5bf53668eb6f4f10dec35b6c7ee2bedf01..aad5848381838b2f99307644dda94f34bc0d7b2a
+--- a/scripts/m4_report.py
++++ b/scripts/m4_report.py
+@@ -226,6 +226,10 @@
+         setup = status["setup_peak_vram"]
+         lines.append(f"Setup peak was {setup['allocated_bytes']/MIB:.2f} MiB allocated "
+                      f"and {setup['reserved_bytes']/MIB:.2f} MiB reserved.")
++    if "peak_vram" in status:
++        peak = status["peak_vram"]
++        lines.append(f"Overall PyTorch peak was {peak['allocated_bytes']/MIB:.2f} MiB allocated "
++                     f"and {peak['reserved_bytes']/MIB:.2f} MiB reserved.")
+     for key in ("error", "verification_error"):
+         if key in status:
+             lines.append(f"Recorded error — {status[key]}")
+@@ -254,6 +258,15 @@
+                       artifact_verification="FAIL", verification_error=str(exc) or "See verifier traceback")
+     else:
+         status["artifact_verification"] = "PASS"
++    peaks = [run["peak_vram"] for run in status["runs"]]
++    if "setup_peak_vram" in status:
++        peaks.append(status["setup_peak_vram"])
++    if peaks:
++        status["peak_vram"] = {
++            key: max(peak[key] for peak in peaks) for key in ("allocated_bytes", "reserved_bytes")
++        }
++    errors = [run["kept_abs_max"] for run in status["runs"] if run.get("kept_abs_max") is not None]
++    status["kept_abs_max_range"] = [min(errors), max(errors)] if errors else None
+     write_json(path, status)
+     (REPORTS / "M4_REPORT.md").write_text(report(status))
+     print(f"M4 {status['status']}, official {status['completed_runs']}/32, "
+
+exec
+/bin/bash -lc 'tail -6 logs/m4_runner.log
+date -Iseconds
+find intermediate/m4/dense intermediate/m4/sparse -name output_features.npy | wc -l' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+RUN_END 2026-12-04T23:13:36.495+08:00 sparse seed=42 window=05 status=PASS elapsed_s=10.115 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:36.514+08:00 sparse seed=42 window=06
+RUN_END 2026-12-04T23:13:46.611+08:00 sparse seed=42 window=06 status=PASS elapsed_s=10.096 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:46.625+08:00 sparse seed=42 window=07
+RUN_END 2026-12-04T23:13:57.312+08:00 sparse seed=42 window=07 status=PASS elapsed_s=10.686 kept_abs_max=0.0
+RUN_START 2026-12-04T23:13:57.335+08:00 sparse seed=42 window=08
+2026-12-04T23:14:07+08:00
+23
+
+exec
+/bin/bash -lc "cat > reports/CODEX_M4_NOTE.md <<'MD'
+# Codex M4 execution note
+
+## Commands and records
+
+| Command or check | Exit | Record |
+|---|---:|---|
+| nvidia-smi | 0 | [Beijing precheck](../logs/nvidia_smi_pre_m4.txt) |
+| nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader | 0 | [GPU precheck JSON](../logs/gpu_precheck_m4.json) |
+| /home/felix/miniconda3/envs/unimate/bin/python -B with torch.cuda.is_available(), get_device_name() and mem_get_info() | 0 | [GPU precheck JSON](../logs/gpu_precheck_m4.json) |
+| bash -n scripts/run_m4.sh and Python ast.parse for the M4 modules | 0 | Shell and Python syntax checks |
+| Python snapshot comparison with SHA-256 and stat -c | 0 | [Preservation check](../logs/m4_preservation_check.log) |
+
+## Implementation and files
+
+- [run_m4.sh](../scripts/run_m4.sh) sets the Beijing timezone, disables Python bytecode and the CUDA disk cache, places scratch and general cache paths under intermediate/m4, and launches the unimate Python process. Hugging Face and Transformers use offline mode with HF_HOME=/home/felix/hf-cache.
+- [m4_inference.py](../scripts/m4_inference.py) reads the official UniMate config, checkpoint, stats and rig data. It loads the model once and uses official conditioning and the official sampler for every window in Dense/42, Dense/43, Sparse/42, Sparse/43 order.
+- [m4_linear.py](../scripts/m4_linear.py) reuses M2 two-bone IK and saves each Linear window under intermediate/m4/linear_baseline. The environment already supplies the legacy Animation and Quaternions imports that M2 needs. A redundant fallback import path was removed from the source while the already-loaded runner continued.
+- [m4_report.py](../scripts/m4_report.py) independently verifies the saved window slices, masks, hashes, output tensors, baseline interpolation and arm lengths, and master log markers. It updates [m4_status.json](../logs/m4_status.json) and writes [M4_REPORT.md](M4_REPORT.md).
+- The runner wrote intermediate/m4/inputs/{dense,sparse}/window_01–08 and intermediate/m4/{dense,sparse}/seed_{42,43}/window_01–08. Each run directory has the normalized model input, Boolean mask, inventory, SHA-256 ledger, raw output and run JSON. Linear files have their own position arrays and inventories.
+- The new M4 logs are nvidia_smi_pre_m4.txt, gpu_precheck_m4.json, m4_status.json, m4_runner.log, m4_preservation_check.log and m4_verification.log. The new reports are M4_REPORT.md and this note.
+- The snapshot comparison matched 165 existing experiment file hashes, five external hashes and six external metadata records. It covered the M0–M3 files, Smoke files and named archives listed in the snapshot. The checkpoint was checked by size, mtime and inode.
+MD
+tail -5 logs/m4_runner.log" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+RUN_START 2026-12-04T23:13:57.335+08:00 sparse seed=42 window=08
+RUN_END 2026-12-04T23:14:10.722+08:00 sparse seed=42 window=08 status=PASS elapsed_s=10.799 kept_abs_max=0.0
+RUN_START 2026-12-04T23:14:10.744+08:00 sparse seed=43 window=01
+RUN_END 2026-12-04T23:14:21.319+08:00 sparse seed=43 window=01 status=PASS elapsed_s=10.575 kept_abs_max=0.0
+RUN_START 2026-12-04T23:14:21.350+08:00 sparse seed=43 window=02
+
+codex
+25 of 32 generations have passed with zero kept-channel error. Both Dense seeds and Sparse seed 42 are complete. The preservation check matched the recorded hashes for the existing experiment files and the recorded metadata for the official checkpoint.
+exec
+/bin/bash -lc 'PYTHONPATH="$PWD/scripts" /home/felix/miniconda3/envs/unimate/bin/python -B - <<'"'PY'
+from m4_report import LOGS,load_json,verify
+status=load_json(LOGS/'m4_status.json')
+verify(status,(LOGS/'m4_runner.log').read_text())
+print(f'Intermediate verification passed for {len(status[\"runs\"])} official window files.')
+PY
+tail -3 logs/m4_runner.log" in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 2585ms:
+Intermediate verification passed for 26 official window files.
+RUN_START 2026-12-04T23:14:21.350+08:00 sparse seed=43 window=02
+RUN_END 2026-12-04T23:14:31.590+08:00 sparse seed=43 window=02 status=PASS elapsed_s=10.238 kept_abs_max=0.0
+RUN_START 2026-12-04T23:14:31.615+08:00 sparse seed=43 window=03
+
+exec
+/bin/bash -lc 'tail -7 logs/m4_runner.log
+date -Iseconds' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 0ms:
+RUN_START 2026-12-04T23:14:42.168+08:00 sparse seed=43 window=04
+RUN_END 2026-12-04T23:14:54.944+08:00 sparse seed=43 window=04 status=PASS elapsed_s=10.669 kept_abs_max=0.0
+RUN_START 2026-12-04T23:14:54.957+08:00 sparse seed=43 window=05
+RUN_END 2026-12-04T23:15:05.269+08:00 sparse seed=43 window=05 status=PASS elapsed_s=10.312 kept_abs_max=0.0
+RUN_START 2026-12-04T23:15:05.284+08:00 sparse seed=43 window=06
+RUN_END 2026-12-04T23:15:15.839+08:00 sparse seed=43 window=06 status=PASS elapsed_s=10.555 kept_abs_max=0.0
+RUN_START 2026-12-04T23:15:15.858+08:00 sparse seed=43 window=07
+2026-12-04T23:15:25+08:00
+
+ succeeded in 357254ms:
+codex
+The runner exited 0 after all 32 generations. I’m checking the saved tensors, hashes, and baseline artifacts before recording the final M4 result.
+exec
+/bin/bash -lc "export TZ=Asia/Shanghai
+{
+    printf 'CHECK_START %s\\n' \""'$(date -Iseconds)"
+    /home/felix/miniconda3/envs/unimate/bin/python -B scripts/m4_report.py
+    verification_exit=$?
+    printf '"'CHECK_END %s exit=%s\\n' \""'$(date -Iseconds)" "$verification_exit"
+} > logs/m4_verification.log 2>&1
+cat logs/m4_verification.log
+/home/felix/miniconda3/envs/unimate/bin/python -B - "$verification_exit" <<'"'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+status = json.loads(Path(\"logs/m4_status.json\").read_text())
+runner_log = Path(\"logs/m4_runner.log\").read_text()
+start = re.search(r\""'^RUN_START ('"\\S+) m4_inference.py"'$", runner_log, re.M).group(1)
+end, process_exit = re.search(r"''^RUN_END ('"\\S+) m4_inference.py exit=(\\d+)"'$", runner_log, re.M).groups()
+with Path("reports/CODEX_M4_NOTE.md").open("a") as note:
+    note.write(f"""
+## Final process exits
+
+| Command | Exit | Record |
+|---|---:|---|
+| bash scripts/run_m4.sh → /home/felix/miniconda3/envs/unimate/bin/python -u scripts/m4_inference.py | {process_exit} | [Master runner log](../logs/m4_runner.log) |
+| TZ=Asia/Shanghai /home/felix/miniconda3/envs/unimate/bin/python -B scripts/m4_report.py | {sys.argv[1]} | [Verification log](../logs/m4_verification.log) |
+
+The one serial runner process started at {start} and ended at {end} Beijing time.
+The per-window RUN_START and RUN_END records carry their individual outcomes.
+M4 is {status['"'status']}. The runner completed {status['completed_runs']}/32 official generations with {status['failed_runs']} failures.
+M5–M8 were not started.
+\"\"\")
+print({key: status[key] for key in (\"status\",\"completed_runs\",\"failed_runs\",\"total_elapsed_s\",\"kept_abs_max_range\",\"peak_vram\",\"artifact_verification\",\"process_exit\")})
+print(\"Report official rows\", len(re.findall(r\""'^'"\\| (?:dense|sparse) \\| \\d{2} \\|\", Path(\"reports/M4_REPORT.md\").read_text(), re.M)))
+PY
+tail -4 logs/m4_runner.log
+find intermediate/m5 intermediate/m6 intermediate/m7 -type f -print
+exit \""'$verification_exit"' in /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01
+ succeeded in 1888ms:
+CHECK_START 2026-12-04T23:15:55+08:00
+M4 PASS, official 32/32, verification PASS, process exit 0
+CHECK_END 2026-12-04T23:15:57+08:00 exit=0
+{'status': 'PASS', 'completed_runs': 32, 'failed_runs': 0, 'total_elapsed_s': 354.24755695700003, 'kept_abs_max_range': [0.0, 0.0], 'peak_vram': {'allocated_bytes': 454288896, 'reserved_bytes': 538968064}, 'artifact_verification': 'PASS', 'process_exit': 0}
+Report official rows 32
+RUN_END 2026-12-04T23:15:26.646+08:00 sparse seed=43 window=07 status=PASS elapsed_s=10.787 kept_abs_max=0.0
+RUN_START 2026-12-04T23:15:26.663+08:00 sparse seed=43 window=08
+RUN_END 2026-12-04T23:15:40.574+08:00 sparse seed=43 window=08 status=PASS elapsed_s=11.374 kept_abs_max=0.0
+RUN_END 2026-12-04T23:15:42+08:00 m4_inference.py exit=0
+
+codex
+**M4 PASS.** Under `danger-full-access`, `nvidia-smi` and PyTorch CUDA both detected the local RTX 5060 Laptop GPU. The precheck found no competing compute process.
+
+- **Official UniMate generations:** 32/32 completed and passed. Zero failures, zero NaN or Inf values, and a normalized kept-channel error range of **0.0–0.0**. The runner took **354.25 s**, with peak PyTorch VRAM of **433.24 MiB allocated / 514 MiB reserved**.
+- **Windows:** All 370 feature frames were covered. The final window used frames 315–369 and five repeated input padding frames with no kept channels.
+- **Linear baseline:** Passed all eight windows using the same Sparse anchors and the M2 two-bone IK constraints. The largest IK adjustment at a wrist anchor was **2.06 × 10⁻⁵** in canonical position units.
+- **Process exits:** GPU prechecks, the formal runner, and saved-artifact verification all exited **0**. M5–M8 were not started.
+
+[ M4 report](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/M4_REPORT.md) · [Execution note](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/CODEX_M4_NOTE.md) · [Status JSON](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m4_status.json) · [Runner log](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m4_runner.log) · [Per-window artifacts](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m4)
+tokens used
+77,608
+**M4 PASS.** Under `danger-full-access`, `nvidia-smi` and PyTorch CUDA both detected the local RTX 5060 Laptop GPU. The precheck found no competing compute process.
+
+- **Official UniMate generations:** 32/32 completed and passed. Zero failures, zero NaN or Inf values, and a normalized kept-channel error range of **0.0–0.0**. The runner took **354.25 s**, with peak PyTorch VRAM of **433.24 MiB allocated / 514 MiB reserved**.
+- **Windows:** All 370 feature frames were covered. The final window used frames 315–369 and five repeated input padding frames with no kept channels.
+- **Linear baseline:** Passed all eight windows using the same Sparse anchors and the M2 two-bone IK constraints. The largest IK adjustment at a wrist anchor was **2.06 × 10⁻⁵** in canonical position units.
+- **Process exits:** GPU prechecks, the formal runner, and saved-artifact verification all exited **0**. M5–M8 were not started.
+
+[ M4 report](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/M4_REPORT.md) · [Execution note](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/CODEX_M4_NOTE.md) · [Status JSON](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m4_status.json) · [Runner log](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/m4_runner.log) · [Per-window artifacts](/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m4)
+CODEX_PROCESS_EXIT=0
+RUN_END 2026-12-04 23:16:10 CST exit=0
+WROTE_AFTER /mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261204-video01-5060-r01/logs/codex_m4/snapshot_after_20261204-230646.txt
+=== protected tree snapshot diff ===
+PROTECTED_TREES_UNCHANGED

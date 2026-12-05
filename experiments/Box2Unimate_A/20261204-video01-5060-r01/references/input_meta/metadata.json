@@ -1,0 +1,22 @@
+{
+  "video_id": "video_01",
+  "original_filename": "VID_20261203_183137.mp4",
+  "original_sha256": "e7b65892530d6c2871764dd9009730e1f3e0d09036c6b575bfcd30bac234f422",
+  "original_bytes": 25800976,
+  "codec": "hevc",
+  "stored_resolution": [1920, 1080],
+  "display_resolution": [1080, 1920],
+  "rotation_metadata_degrees": -90,
+  "fps": 30.0,
+  "frames": 371,
+  "duration_seconds": 12.366667,
+  "pixel_format": "yuv420p",
+  "processed_filename": "processed_h264.mp4",
+  "processed_bytes": 19323760,
+  "processed_sha256": "d7b88a64c07897921aabf212275d05bae4dec943e23531712b52ddbd6c5050ef",
+  "processed_codec": "h264",
+  "processing": "Decode display rotation, H.264 CRF 18, no resizing, no frame sampling, audio removed",
+  "frame_mapping": "identity: processed frame i = original frame i; timestamp_seconds = i / 30; i = 0..370",
+  "motion": "Wooden mannequin left arm raised and lowered; torso and legs mostly fixed on stand",
+  "quality": "Fixed camera, complete mannequin and table visible, strong hand occlusion during manipulation"
+}

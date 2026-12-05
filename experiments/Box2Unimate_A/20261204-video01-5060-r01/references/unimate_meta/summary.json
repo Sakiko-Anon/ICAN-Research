@@ -1,0 +1,44 @@
+{
+  "name": "Art_TohsakaRin_00_simplified",
+  "profile": "general",
+  "inputs": [
+    "/root/autodl-tmp/rin/Art_TohsakaRin_00_simplified.fbx"
+  ],
+  "annotate": "file",
+  "profile_auto": true,
+  "annotation": "/root/autodl-tmp/rin/tohsaka_rin/annotation.json",
+  "animated": false,
+  "n_joints_export": 22,
+  "rig_glb": null,
+  "stats_dataset": "general",
+  "dropped_translation": {
+    "max_share_of_extent": 0.0,
+    "clip": null,
+    "joint": null
+  },
+  "face_pair": {
+    "r_hip": {
+      "raw": "Shoulder_R",
+      "clean": "Right Upper Arm"
+    },
+    "l_hip": {
+      "raw": "Shoulder_L",
+      "clean": "Left Upper Arm"
+    },
+    "source": "reviewed"
+  },
+  "annotation_notes": [
+    "annotation from /root/autodl-tmp/rin/tohsaka_rin/annotation.json"
+  ],
+  "n_joints": 22,
+  "model_joint_limit": {
+    "max_joints": 71,
+    "source": "released UniML3D models",
+    "fits": true
+  },
+  "n_clips": 0,
+  "cond": "/root/autodl-tmp/rin/tohsaka_rin/cond.npy",
+  "canonical_glb": "/root/autodl-tmp/rin/tohsaka_rin/Art_TohsakaRin_00_simplified.glb",
+  "notes": [],
+  "preview": "/root/autodl-tmp/rin/tohsaka_rin/preview.png"
+}

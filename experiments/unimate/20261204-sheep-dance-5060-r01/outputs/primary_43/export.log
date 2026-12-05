@@ -1,0 +1,165 @@
+============================================================
+MANIFEST     = /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples   (4 motion(s))
+OUTPUT_DIR   = /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated
+============================================================
+# [1/4] Sheep-generic_dance-rep_0-0  (char=/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/Sheep.glb, cond=/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy, dataset_type=general)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+2026-12-04 11:19:51.050 | INFO     | __main__:<module>:434 - Using character mesh: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/Sheep.glb
+2026-12-04 11:19:51.051 | INFO     | __main__:<module>:435 - Using cond file: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+2026-12-04 11:19:51.156 | INFO     | data_process.utils.blender_rig:load_file:79 - Imported: ['Armature', 'Icosphere', 'Sheep']
+2026-12-04 11:19:51.169 | INFO     | __main__:animate_character:366 - Canonical asset: motion kept in the canonical frame and scale
+2026-12-04 11:19:52.246 | INFO     | __main__:build_anim_from_npy:163 - Recovering animation using FK mode
+2026-12-04 11:19:52.251 | INFO     | data_process.utils.skeleton:motion_axis_alignment:674 - Rig bone axes differ from the motion's on 14 bone(s) (['FrontLeg.L', 'FrontLeg.R', 'BackLeg.L', 'BackLeg.R']...): keys re-expressed in the rig's axes (rest skeletons agree within 2.0e-07)
+2026-12-04 11:19:52.325 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-generic_dance-rep_0-0.glb
+2026-12-04 11:19:52.729 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-generic_dance-rep_0-0.fbx
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+03:19:52 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+03:19:52 | INFO: Starting glTF 2.0 export
+03:19:52 | INFO: Extracting primitive: Cylinder
+03:19:52 | INFO: Primitives created: 2
+03:19:52 | INFO: Finished glTF 2.0 export in 0.048248291015625 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-generic_dance-rep_0-0.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.5056 sec.
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+
+Blender quit
+# [2/4] Sheep-head_tap-rep_0-0  (char=/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/Sheep.glb, cond=/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy, dataset_type=general)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+2026-12-04 11:19:54.779 | INFO     | __main__:<module>:434 - Using character mesh: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/Sheep.glb
+2026-12-04 11:19:54.780 | INFO     | __main__:<module>:435 - Using cond file: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+2026-12-04 11:19:54.916 | INFO     | data_process.utils.blender_rig:load_file:79 - Imported: ['Armature', 'Icosphere', 'Sheep']
+2026-12-04 11:19:54.933 | INFO     | __main__:animate_character:366 - Canonical asset: motion kept in the canonical frame and scale
+2026-12-04 11:19:56.036 | INFO     | __main__:build_anim_from_npy:163 - Recovering animation using FK mode
+2026-12-04 11:19:56.042 | INFO     | data_process.utils.skeleton:motion_axis_alignment:674 - Rig bone axes differ from the motion's on 14 bone(s) (['FrontLeg.L', 'FrontLeg.R', 'BackLeg.L', 'BackLeg.R']...): keys re-expressed in the rig's axes (rest skeletons agree within 2.0e-07)
+2026-12-04 11:19:56.118 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-head_tap-rep_0-0.glb
+2026-12-04 11:19:56.352 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-head_tap-rep_0-0.fbx
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+03:19:56 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+03:19:56 | INFO: Starting glTF 2.0 export
+03:19:56 | INFO: Extracting primitive: Cylinder
+03:19:56 | INFO: Primitives created: 2
+03:19:56 | INFO: Finished glTF 2.0 export in 0.05094456672668457 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-head_tap-rep_0-0.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.5243 sec.
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+
+Blender quit
+# [3/4] Sheep-side_step-rep_0-0  (char=/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/Sheep.glb, cond=/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy, dataset_type=general)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+2026-12-04 11:19:59.057 | INFO     | __main__:<module>:434 - Using character mesh: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/Sheep.glb
+2026-12-04 11:19:59.057 | INFO     | __main__:<module>:435 - Using cond file: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+2026-12-04 11:19:59.159 | INFO     | data_process.utils.blender_rig:load_file:79 - Imported: ['Armature', 'Icosphere', 'Sheep']
+2026-12-04 11:19:59.165 | INFO     | __main__:animate_character:366 - Canonical asset: motion kept in the canonical frame and scale
+2026-12-04 11:20:00.078 | INFO     | __main__:build_anim_from_npy:163 - Recovering animation using FK mode
+2026-12-04 11:20:00.084 | INFO     | data_process.utils.skeleton:motion_axis_alignment:674 - Rig bone axes differ from the motion's on 14 bone(s) (['FrontLeg.L', 'FrontLeg.R', 'BackLeg.L', 'BackLeg.R']...): keys re-expressed in the rig's axes (rest skeletons agree within 2.0e-07)
+2026-12-04 11:20:00.150 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-side_step-rep_0-0.glb
+2026-12-04 11:20:00.352 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-side_step-rep_0-0.fbx
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+03:20:00 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+03:20:00 | INFO: Starting glTF 2.0 export
+03:20:00 | INFO: Extracting primitive: Cylinder
+03:20:00 | INFO: Primitives created: 2
+03:20:00 | INFO: Finished glTF 2.0 export in 0.0424199104309082 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-side_step-rep_0-0.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.4967 sec.
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+
+Blender quit
+# [4/4] Sheep-two_hops_quarter_turn-rep_0-0  (char=/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/Sheep.glb, cond=/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy, dataset_type=general)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+2026-12-04 11:20:02.069 | INFO     | __main__:<module>:434 - Using character mesh: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/Sheep.glb
+2026-12-04 11:20:02.069 | INFO     | __main__:<module>:435 - Using cond file: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-farm-rig-5060-r01/inputs/SheepChain/cond.npy
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+2026-12-04 11:20:02.153 | INFO     | data_process.utils.blender_rig:load_file:79 - Imported: ['Armature', 'Icosphere', 'Sheep']
+2026-12-04 11:20:02.165 | INFO     | __main__:animate_character:366 - Canonical asset: motion kept in the canonical frame and scale
+2026-12-04 11:20:03.064 | INFO     | __main__:build_anim_from_npy:163 - Recovering animation using FK mode
+2026-12-04 11:20:03.069 | INFO     | data_process.utils.skeleton:motion_axis_alignment:674 - Rig bone axes differ from the motion's on 14 bone(s) (['FrontLeg.L', 'FrontLeg.R', 'BackLeg.L', 'BackLeg.R']...): keys re-expressed in the rig's axes (rest skeletons agree within 2.0e-07)
+2026-12-04 11:20:03.140 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-two_hops_quarter_turn-rep_0-0.glb
+2026-12-04 11:20:03.381 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-two_hops_quarter_turn-rep_0-0.fbx
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.01s
+03:20:03 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+03:20:03 | INFO: Starting glTF 2.0 export
+03:20:03 | INFO: Extracting primitive: Cylinder
+03:20:03 | INFO: Primitives created: 2
+03:20:03 | INFO: Finished glTF 2.0 export in 0.04868054389953613 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated/Sheep-two_hops_quarter_turn-rep_0-0.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.5051 sec.
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+
+Blender quit
+BATCH DONE — 4 motion(s) animated into /mnt/d/Projects/SSH/ican/experiments/unimate/20261204-sheep-dance-5060-r01/outputs/primary_43/samples/animated

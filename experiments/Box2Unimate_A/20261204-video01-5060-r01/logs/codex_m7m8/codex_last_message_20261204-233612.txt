@@ -1,0 +1,17 @@
+**M7 PASS. M8 PASS.** All eight M7 gates and all ten M8 checks passed on the preserved r01 run. Both stages used CPU only.
+
+- **Observed.** The observations are torso and left-arm BBox geometry. All 371 input frames have time mappings, and the Raw and Clean BBox files and anomaly records are present.
+- **Estimated.** The Clean arm-center wrist proxy, IK elbow, and scale are estimates. M2 clamped 82 of 371 frames, with a maximum reach error of 0.05142. IK bone-length error was 1.59e-8 against a 1e-6 tolerance. Anatomical joint-limit violations are marked N/A because no calibrated limits were available.
+- **Generated.** For the full 371-pose comparison against the pre-clamp wrist proxy, Linear’s maximum error on fixed-bone FK was **0.23417**, versus **0.28124–0.60216** across the four UniMate sequences. On the weighted track, both Dense seeds had lower maximum error than Linear (**0.05150 vs 0.12209**), while both Sparse seeds had higher error. Against the separate M5 encoded IK target, weighted wrist error peaked at **8.94e-12**, fixed-bone FK error reached **0.57240** in Sparse 43 and carried into M6, and weighted bone-length deviation reached **0.24615**. Normalized kept-channel error was **0**. The comparison did not presuppose a winner.
+
+The required files are present:
+
+| Stage | Deliverables |
+|---|---|
+| M7 | [metrics.csv](metrics.csv), [M7 report](reports/M7_REPORT.md), [status](logs/m7_status.json), [runner log](logs/m7_runner.log), [execution note](reports/CODEX_M7_NOTE.md) |
+| M8 | [Chinese final report](reports/FINAL_REPORT.md), [commands](commands.md), [manifest](RUN_MANIFEST.json), [checksums](SHA256SUMS.txt), [failure record](FAILURES.md), [verifier](scripts/verify_all.py), [status](logs/m8_status.json), [runner log](logs/m8_runner.log), [verification log](logs/verify_all.log), [execution note](reports/CODEX_M8_NOTE.md) |
+| Entry points | [Bash](scripts/run_all.sh), [PowerShell](run_box2unimate_a.ps1) |
+
+All three M7 runs exited **0**. The initial M8 verifier exited **1** and its Bash wrapper exited **2**. The corrected verifier and Bash entry point exited **0**, including the final replay with the expanded checksum inventory. The PowerShell wrapper was written and remains untested on Windows.
+
+The original DancingBox and UniMate trees were read-only. The pre-M7 snapshot check passed for the protected r01 artifacts. **Overall experiment acceptance remains with the reviewer.**

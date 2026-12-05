@@ -1,0 +1,11 @@
+SKIP completed jump_raw_42
+SKIP completed jump_raw_43
+RUN jump_aligned_42 case=jump mode=aligned seed=42
+RUN jump_aligned_43 case=jump mode=aligned seed=43
+SKIP completed bow_raw_42
+SKIP completed bow_raw_43
+RUN bow_aligned_42 case=bow mode=aligned seed=42
+RUN bow_aligned_43 case=bow mode=aligned seed=43
+RUN jump_cf_aligned_42 case=jump_cf mode=aligned seed=42
+RUN bow_cf_aligned_42 case=bow_cf mode=aligned seed=42
+ALL_MODEL_RUNS_COMPLETED

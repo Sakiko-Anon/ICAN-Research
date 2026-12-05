@@ -1,0 +1,280 @@
+{
+  "n_pose_frames": 371,
+  "n_feature_frames": 370,
+  "n_joints": 22,
+  "feature_shape": [
+    370,
+    22,
+    12
+  ],
+  "normalized_shape": [
+    370,
+    22,
+    12
+  ],
+  "quaternion_order": "WXYZ",
+  "stats_path": "/mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/dataset_stats.npy",
+  "stats_requested": "general",
+  "stats_key_resolved": "objaverse",
+  "stats_resolve_why": "STATS_FALLBACK['general']",
+  "stats_keys_identical": true,
+  "mean_shape": [
+    22,
+    12
+  ],
+  "std_shape": [
+    22,
+    12
+  ],
+  "normalization": "(motion - mean) / std via official apply_normalization; root uses mean_root/std_root, other joints mean_local/std_local",
+  "denormalize_invert_maxerr": 1.1102230246251565e-16,
+  "canonicalize": {
+    "steps": "align_initial_facing -> align_root_xz_to_origin -> scale_factor=1.0 -> align_root_to_ground, once on all pose frames",
+    "face_joint_idxs": [
+      15,
+      16
+    ],
+    "face_joint_names": [
+      "Shoulder_R",
+      "Shoulder_L"
+    ],
+    "body_axis": false,
+    "root_pose_init_xz": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ground_height": -6.938893903907228e-17,
+    "scale_factor_applied": 1.0,
+    "cond_scale_factor_not_reapplied": 0.956049069032627,
+    "reason_scale_1": "IK already uses official cond offsets / tpos units. Re-fitting diameter or re-applying 0.956 would change bone lengths."
+  },
+  "roundtrip": {
+    "official_validate_motion": {
+      "valid": true,
+      "reason": "",
+      "recovery_tol": 0.0001
+    },
+    "ric_vs_gt": {
+      "max": 2.7755575615628914e-17,
+      "mean": 1.1628820920355476e-18,
+      "median": 0.0,
+      "max_component": 2.7755575615628914e-17,
+      "worst_joints": [
+        {
+          "joint": "Wrist_L",
+          "index": 21,
+          "mean": 1.0420061960428254e-18,
+          "max": 2.7755575615628914e-17
+        },
+        {
+          "joint": "Elbow_L",
+          "index": 19,
+          "mean": 1.2987180384242194e-18,
+          "max": 1.962615573354719e-17
+        },
+        {
+          "joint": "Toes_R",
+          "index": 14,
+          "mean": 1.895340024233612e-18,
+          "max": 1.5515838457795457e-17
+        },
+        {
+          "joint": "Knee_L",
+          "index": 5,
+          "mean": 5.3655068187557605e-18,
+          "max": 1.3877787807814457e-17
+        },
+        {
+          "joint": "Ankle_L",
+          "index": 8,
+          "mean": 6.751356230828655e-19,
+          "max": 1.3877787807814457e-17
+        },
+        {
+          "joint": "Shoulder_R",
+          "index": 15,
+          "mean": 1.0127034346242983e-18,
+          "max": 1.3877787807814457e-17
+        },
+        {
+          "joint": "Shoulder_L",
+          "index": 16,
+          "mean": 8.6267329616143925e-19,
+          "max": 1.3877787807814457e-17
+        },
+        {
+          "joint": "Toes_L",
+          "index": 13,
+          "mean": 5.6625336082424424e-18,
+          "max": 9.813077866773595e-18
+        }
+      ]
+    },
+    "fk_vs_gt": {
+      "max": 2.6168890334671673e-08,
+      "mean": 1.3818230518793945e-09,
+      "median": 2.7755575615628914e-17,
+      "max_component": 2.1468009786529407e-08,
+      "worst_joints": [
+        {
+          "joint": "Wrist_L",
+          "index": 21,
+          "mean": 1.8539575438687353e-08,
+          "max": 2.6168890334671673e-08
+        },
+        {
+          "joint": "Elbow_L",
+          "index": 19,
+          "mean": 1.1860531209455166e-08,
+          "max": 1.42976834460306e-08
+        },
+        {
+          "joint": "Toes_L",
+          "index": 13,
+          "mean": 6.623830613135224e-17,
+          "max": 7.632783294297951e-17
+        },
+        {
+          "joint": "Wrist_R",
+          "index": 20,
+          "mean": 4.3365475623263635e-17,
+          "max": 6.938893903907228e-17
+        },
+        {
+          "joint": "Elbow_R",
+          "index": 18,
+          "mean": 2.4925996521176657e-17,
+          "max": 5.721958498152797e-17
+        },
+        {
+          "joint": "Ankle_L",
+          "index": 8,
+          "mean": 4.6865664502335575e-17,
+          "max": 5.551115123125783e-17
+        },
+        {
+          "joint": "Head_M",
+          "index": 17,
+          "mean": 4.013304944462075e-17,
+          "max": 4.862063511799957e-17
+        },
+        {
+          "joint": "Shoulder_R",
+          "index": 15,
+          "mean": 3.8143541387221645e-17,
+          "max": 4.718958039861916e-17
+        }
+      ]
+    },
+    "ric_vs_fk": {
+      "max": 2.6168890334671673e-08,
+      "mean": 1.3818230520334238e-09,
+      "median": 2.7755575615628914e-17,
+      "max_component": 2.1468009786529407e-08,
+      "worst_joints": [
+        {
+          "joint": "Wrist_L",
+          "index": 21,
+          "mean": 1.853957543853486e-08,
+          "max": 2.6168890334671673e-08
+        },
+        {
+          "joint": "Elbow_L",
+          "index": 19,
+          "mean": 1.1860531209480784e-08,
+          "max": 1.42976834460306e-08
+        },
+        {
+          "joint": "Toes_L",
+          "index": 13,
+          "mean": 6.742979247887813e-17,
+          "max": 8.326672684688674e-17
+        },
+        {
+          "joint": "Wrist_R",
+          "index": 20,
+          "mean": 4.317449536695292e-17,
+          "max": 6.938893903907228e-17
+        },
+        {
+          "joint": "Elbow_R",
+          "index": 18,
+          "mean": 2.5099354668393154e-17,
+          "max": 5.721958498152797e-17
+        },
+        {
+          "joint": "Ankle_L",
+          "index": 8,
+          "mean": 4.6869291342211174e-17,
+          "max": 5.594315114139762e-17
+        },
+        {
+          "joint": "Toes_R",
+          "index": 14,
+          "mean": 4.573400935446953e-17,
+          "max": 5.1925927263190304e-17
+        },
+        {
+          "joint": "Head_M",
+          "index": 17,
+          "mean": 4.067303440979528e-17,
+          "max": 4.862063511799957e-17
+        }
+      ]
+    },
+    "ric_component_abs_max": 2.7755575615628914e-17,
+    "fk_component_abs_max": 2.1468009786529407e-08,
+    "root": {
+      "ric_vs_gt_max": 2.168404344971009e-19,
+      "fk_vs_gt_max": 2.168404344971009e-19,
+      "ric_vs_fk_max": 0.0
+    },
+    "bone_lengths": {
+      "gt_vs_rest_max": 1.2615662514647852e-08,
+      "ric_vs_rest_max": 1.2615662514647852e-08,
+      "fk_vs_rest_max": 1.3877787807814457e-16,
+      "ric_vs_gt_max": 5.551115123125783e-17,
+      "fk_vs_gt_max": 1.2615662570159003e-08
+    },
+    "facing": {
+      "ric_vs_gt_max_deg": 0.0,
+      "fk_vs_gt_max_deg": 0.0,
+      "ric_vs_gt_mean_deg": 0.0,
+      "fk_vs_gt_mean_deg": 0.0,
+      "frame0_facing_w": 1.0
+    },
+    "decoded_root_from_features": {
+      "decoded_root_facing_vs_get_root_facing_max_deg": 0.0,
+      "decoded_root_pos_vs_gt_max": 2.168404344971009e-19
+    },
+    "rotations": {
+      "nonleaf_joint_count": 17,
+      "recovered_vs_rebased_nonleaf_max_deg": 2.4148365394514667e-06,
+      "animation_fk_vs_position_fk_component_max": 0.0,
+      "animation_fk_vs_gt_component_max": 2.1468009786529407e-08,
+      "note": "HML inverse restores BVH joint order; leaves decode to identity."
+    }
+  },
+  "fk_offset_diagnostics": {
+    "derived_vs_cond_tpos_offsets_max": 0.0,
+    "derived_vs_raw_non_root_offsets_max": 0.4052148865229153,
+    "raw_offset_fk_component_max": 1.195001197711627,
+    "raw_offset_fk_euclidean_max": 1.3790513774696158
+  },
+  "m2_residuals_carried": {
+    "wrist_source_counts": {
+      "clean_arm_center_proxy": 371
+    },
+    "wrist_is_estimated_proxy": true,
+    "elbow_is_two_bone_ik": true,
+    "scale_s_estimate": 0.496558285189238,
+    "unused_height_scale_estimate": 2.214014530470262,
+    "clamped_frames": 82,
+    "pose_frames": 371,
+    "max_reach_error": 0.051419329444180095,
+    "skinned_preview": false
+  },
+  "status": "PASS",
+  "time": "2026-12-04 22:43:27 Beijing time (Asia/Shanghai, UTC+8)"
+}

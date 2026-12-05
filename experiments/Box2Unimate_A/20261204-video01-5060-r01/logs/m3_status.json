@@ -1,0 +1,18 @@
+{
+  "stage": "M3",
+  "status": "PASS",
+  "time": "2026-12-04 22:43:27 Beijing time (Asia/Shanghai, UTC+8)",
+  "official_validate_motion": true,
+  "reason": "",
+  "ric_component_abs_max": 2.7755575615628914e-17,
+  "fk_component_abs_max": 2.1468009786529407e-08,
+  "recovery_tol": 0.0001,
+  "feature_shape": [
+    370,
+    22,
+    12
+  ],
+  "stats_key": "objaverse",
+  "official_roundtrip_gate_passed": true,
+  "gpu_work_started": false
+}
