@@ -67,7 +67,8 @@ wsl -d Ubuntu-22.04 -- env PYTHONDONTWRITEBYTECODE=1 $py -u "$exp/scripts/verify
 
 ```powershell
 python tools/archive_manifest.py $exp --write --check
-python tools/feishu_sync.py --dry-run --check-remote --only 20261209-video01-arm-split-5060-r02 --archive-ref origin/codex/video01-arm-split-5060-r02
-python tools/feishu_sync.py --only 20261209-video01-arm-split-5060-r02 --archive-ref origin/codex/video01-arm-split-5060-r02
-python tools/feishu_sync.py --dry-run --check-remote --only 20261209-video01-arm-split-5060-r02 --archive-ref origin/codex/video01-arm-split-5060-r02
+python tools/feishu_sync.py --directory $exp --dry-run --check-remote --only 20261209-video01-arm-split-5060-r02 --archive-ref origin/codex/video01-arm-split-5060-r02
+python tools/feishu_sync.py --directory $exp --only 20261209-video01-arm-split-5060-r02 --archive-ref origin/codex/video01-arm-split-5060-r02
+python tools/feishu_sync.py --directory $exp --dry-run --check-remote --only 20261209-video01-arm-split-5060-r02 --archive-ref origin/codex/video01-arm-split-5060-r02
 ```
+默认从总目录预览时，既有 xbot 档案的运行状态 `PASS` 先触发同步工具校验并中止。本轮改为直接扫描 r02 目录，远端预览只新增 r02 一条。
