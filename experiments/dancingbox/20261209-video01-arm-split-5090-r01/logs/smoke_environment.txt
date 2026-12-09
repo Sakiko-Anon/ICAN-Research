@@ -1,0 +1,7 @@
+2026-12-09T14:56:12+08:00
+7ee5a5216f51eccf762f752cc315e75ed97ddab4
+28d612e0f66365b0f6f1b2dca4d90828319a07b00cba3a30f6fc37d09afc6500  /mnt/d/Projects/SSH/ican/dancingbox/DancingBox/step1_bbox/sam2/testSAM2.py
+2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318  /mnt/d/Projects/SSH/ican/dancingbox/DancingBox/step1_bbox/sam2/checkpoints/sam2.1_hiera_large.pt
+3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]
+2.14.1+cu130 13.0
+NVIDIA GeForce RTX 5060 Laptop GPU

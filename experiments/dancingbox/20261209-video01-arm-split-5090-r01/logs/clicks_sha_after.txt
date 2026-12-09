@@ -1,0 +1,1 @@
+9a084672649adf42ae1b57138887421c3d39e545c143d6e39c16fed8d6894f2e  ../../../dancingbox/results_5090/camera_tests/video_01/input/clicks.json

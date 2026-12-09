@@ -1,0 +1,8 @@
+# hashes recorded 2026-12-09 14:50:41 CST (Asia/Shanghai)
+processed_h264.mp4 sha256=d7b88a64c07897921aabf212275d05bae4dec943e23531712b52ddbd6c5050ef expected=d7b88a64c07897921aabf212275d05bae4dec943e23531712b52ddbd6c5050ef match=YES
+clicks.json sha256=9a084672649adf42ae1b57138887421c3d39e545c143d6e39c16fed8d6894f2e (before any experiment writes; original input path)
+annotation_base.png sha256=18416bfdd7f5ffcba9c21813bbac4ed6dc055bab67a8c9021f7db5f55d58d5ee
+working_dir.tar.gz local_sha256=f01a393ae01ba86ca14b95c9b488412712da656e39fe74a2272105d72747e3b1
+working_dir.tar.gz.sha256 file content listed remote path /root/autodl-tmp/... digest=f01a393ae01ba86ca14b95c9b488412712da656e39fe74a2272105d72747e3b1
+working_dir.tar.gz local_recompute_match=YES
+clicks_original_sha_after_setup=9a084672649adf42ae1b57138887421c3d39e545c143d6e39c16fed8d6894f2e

@@ -1,0 +1,157 @@
+{
+  "video_segments_path": "intermediate/work_B/video_segments.npy",
+  "note": "testSAM2 writes video_segments from raw threshold (logits>0); point_maps_segmented uses keep_largest_cc on logits before thresholding-equivalent mask_logits>0",
+  "frames": {
+    "0": {
+      "0": {
+        "thr_area": 54817,
+        "cc_area": 54622,
+        "identical": false,
+        "thr_minus_cc": 195,
+        "seg_npy_exists": true
+      },
+      "1": {
+        "thr_area": 9477,
+        "cc_area": 9380,
+        "identical": false,
+        "thr_minus_cc": 97,
+        "seg_npy_exists": true
+      },
+      "2": {
+        "thr_area": 1196,
+        "cc_area": 1195,
+        "identical": false,
+        "thr_minus_cc": 1,
+        "seg_npy_exists": true
+      },
+      "3": {
+        "thr_area": 970,
+        "cc_area": 968,
+        "identical": false,
+        "thr_minus_cc": 2,
+        "seg_npy_exists": true
+      }
+    },
+    "27": {
+      "0": {
+        "thr_area": 47312,
+        "cc_area": 47312,
+        "identical": true,
+        "thr_minus_cc": 0,
+        "seg_npy_exists": true
+      },
+      "1": {
+        "thr_area": 7672,
+        "cc_area": 7672,
+        "identical": true,
+        "thr_minus_cc": 0,
+        "seg_npy_exists": true
+      },
+      "2": {
+        "thr_area": 1028,
+        "cc_area": 1028,
+        "identical": true,
+        "thr_minus_cc": 0,
+        "seg_npy_exists": true
+      },
+      "3": {
+        "thr_area": 0,
+        "cc_area": 0,
+        "identical": true,
+        "thr_minus_cc": 0,
+        "seg_npy_exists": true
+      }
+    },
+    "44": {
+      "0": {
+        "thr_area": 60415,
+        "cc_area": 60415,
+        "identical": true,
+        "thr_minus_cc": 0,
+        "seg_npy_exists": true
+      },
+      "1": {
+        "thr_area": 7729,
+        "cc_area": 7729,
+        "identical": true,
+        "thr_minus_cc": 0,
+        "seg_npy_exists": true
+      },
+      "2": {
+        "thr_area": 1465,
+        "cc_area": 1465,
+        "identical": true,
+        "thr_minus_cc": 0,
+        "seg_npy_exists": true
+      },
+      "3": {
+        "thr_area": 2530,
+        "cc_area": 2314,
+        "identical": false,
+        "thr_minus_cc": 216,
+        "seg_npy_exists": true
+      }
+    },
+    "53": {
+      "0": {
+        "thr_area": 60138,
+        "cc_area": 60138,
+        "identical": true,
+        "thr_minus_cc": 0,
+        "seg_npy_exists": true
+      },
+      "1": {
+        "thr_area": 7720,
+        "cc_area": 7720,
+        "identical": true,
+        "thr_minus_cc": 0,
+        "seg_npy_exists": true
+      },
+      "2": {
+        "thr_area": 1534,
+        "cc_area": 1534,
+        "identical": true,
+        "thr_minus_cc": 0,
+        "seg_npy_exists": true
+      },
+      "3": {
+        "thr_area": 2836,
+        "cc_area": 1563,
+        "identical": false,
+        "thr_minus_cc": 1273,
+        "seg_npy_exists": true
+      }
+    },
+    "67": {
+      "0": {
+        "thr_area": 60260,
+        "cc_area": 60260,
+        "identical": true,
+        "thr_minus_cc": 0,
+        "seg_npy_exists": true
+      },
+      "1": {
+        "thr_area": 7560,
+        "cc_area": 7560,
+        "identical": true,
+        "thr_minus_cc": 0,
+        "seg_npy_exists": true
+      },
+      "2": {
+        "thr_area": 2831,
+        "cc_area": 1596,
+        "identical": false,
+        "thr_minus_cc": 1235,
+        "seg_npy_exists": true
+      },
+      "3": {
+        "thr_area": 2718,
+        "cc_area": 1563,
+        "identical": false,
+        "thr_minus_cc": 1155,
+        "seg_npy_exists": true
+      }
+    }
+  },
+  "all_checked_frames_thr_equals_cc": false
+}

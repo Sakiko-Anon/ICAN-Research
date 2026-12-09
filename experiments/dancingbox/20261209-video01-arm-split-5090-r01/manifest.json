@@ -1,0 +1,17 @@
+{
+  "run_id": "20261209-video01-arm-split-5090-r01",
+  "project": "dancingbox",
+  "task_id": "ENG-8",
+  "date": "2026-12-09",
+  "status": "运行完成",
+  "summary": "本机冒烟 PARTIAL。A/B 各运行 68 帧且退出码均为 0。B 首帧分段通过，传播中前臂连续 16 帧为空、双段掩膜有 32 帧重叠。正式验收待复核。",
+  "execution": {
+    "code_revision": "7ee5a5216f51eccf762f752cc315e75ed97ddab4",
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "checkpoint_sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+    "mocap_frame_range": [0, 67],
+    "seed": null
+  },
+  "evidence": "logs/SMOKE_SUMMARY.md",
+  "artifact_index": "outputs/README.md"
+}

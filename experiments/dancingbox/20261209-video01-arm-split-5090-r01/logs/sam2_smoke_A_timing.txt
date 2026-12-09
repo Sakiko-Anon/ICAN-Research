@@ -1,0 +1,8 @@
+group=A
+exit_code=0
+elapsed_sec=71
+peak_gpu_mib=5136
+n_images=68
+n_seg_png=68
+n_seg_npy=204
+video_segments=YES
