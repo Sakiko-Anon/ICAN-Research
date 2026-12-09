@@ -1,0 +1,69 @@
+mocap,source,original_frame,timestamp_seconds,upper_visibility,forearm_visibility,evidence
+0,0,0,0.000000000,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+1,2,2,0.066666667,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+2,4,4,0.133333333,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+3,6,6,0.200000000,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+4,8,8,0.266666667,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+5,10,10,0.333333333,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+6,12,12,0.400000000,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+7,14,14,0.466666667,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+8,16,16,0.533333333,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+9,18,18,0.600000000,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+10,20,20,0.666666667,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+11,22,22,0.733333333,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+12,24,24,0.800000000,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+13,26,26,0.866666667,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+14,28,28,0.933333333,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+15,30,30,1.000000000,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+16,32,32,1.066666667,VISIBLE,PARTIAL,Thumb moves over elbow-side forearm; part of shaft remains separable below thumb.
+17,34,34,1.133333333,VISIBLE,PARTIAL,Thumb moves over elbow-side forearm; part of shaft remains separable below thumb.
+18,36,36,1.200000000,VISIBLE,PARTIAL,Thumb moves over elbow-side forearm; part of shaft remains separable below thumb.
+19,38,38,1.266666667,VISIBLE,PARTIAL,Thumb moves over elbow-side forearm; part of shaft remains separable below thumb.
+20,40,40,1.333333333,VISIBLE,UNCERTAIN,Small tan strip below thumb could include distal forearm or wooden wrist/palm; no reliable forearm interior.
+21,42,42,1.400000000,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+22,44,44,1.466666667,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+23,46,46,1.533333333,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+24,48,48,1.600000000,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+25,50,50,1.666666667,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+26,52,52,1.733333333,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+27,54,54,1.800000000,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+28,56,56,1.866666667,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+29,58,58,1.933333333,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+30,60,60,2.000000000,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+31,62,62,2.066666667,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+32,64,64,2.133333333,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+33,66,66,2.200000000,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+34,68,68,2.266666667,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+35,70,70,2.333333333,VISIBLE,OCCLUDED,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+36,72,72,2.400000000,VISIBLE,OCCLUDED,As upper arm lifts the hand still covers the forearm shaft; historical return of an ID3 mask does not establish physical visibility.
+37,74,74,2.466666667,VISIBLE,OCCLUDED,As upper arm lifts the hand still covers the forearm shaft; historical return of an ID3 mask does not establish physical visibility.
+38,76,76,2.533333333,VISIBLE,UNCERTAIN,Elbow collar becomes visible; it is unclear whether the light sliver contains forearm shaft.
+39,78,78,2.600000000,VISIBLE,PARTIAL,Short proximal forearm and narrow distal wooden strip emerge on opposite sides of thumb; poor anchor.
+40,80,80,2.666666667,VISIBLE,PARTIAL,Elbow seam and contiguous proximal forearm are visible; operator still covers part of shaft before wrist/palm.
+41,82,82,2.733333333,VISIBLE,PARTIAL,Elbow seam and contiguous proximal forearm are visible; operator still covers part of shaft before wrist/palm.
+42,84,84,2.800000000,VISIBLE,PARTIAL,Elbow seam and contiguous proximal forearm are visible; operator still covers part of shaft before wrist/palm.
+43,86,86,2.866666667,VISIBLE,PARTIAL,Elbow seam and contiguous proximal forearm are visible; operator still covers part of shaft before wrist/palm.
+44,88,88,2.933333333,VISIBLE,PARTIAL,Elbow seam and contiguous proximal forearm are visible; operator still covers part of shaft before wrist/palm.
+45,90,90,3.000000000,VISIBLE,PARTIAL,Elbow seam and contiguous proximal forearm are visible; operator still covers part of shaft before wrist/palm.
+46,92,92,3.066666667,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+47,94,94,3.133333333,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+48,96,96,3.200000000,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+49,98,98,3.266666667,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+50,100,100,3.333333333,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+51,102,102,3.400000000,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+52,104,104,3.466666667,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+53,106,106,3.533333333,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+54,108,108,3.600000000,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+55,110,110,3.666666667,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+56,112,112,3.733333333,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+57,114,114,3.800000000,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+58,116,116,3.866666667,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+59,118,118,3.933333333,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+60,120,120,4.000000000,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+61,122,122,4.066666667,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+62,124,124,4.133333333,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+63,126,126,4.200000000,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+64,128,128,4.266666667,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+65,130,130,4.333333333,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+66,132,132,4.400000000,VISIBLE,PARTIAL,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+67,134,134,4.466666667,VISIBLE,PARTIAL,Upper shaft and elbow band visible; thumb conceals proximal forearm and distal shaft reappears at a steep angle.

@@ -1,0 +1,18 @@
+2026-12-09T19:08:18+08:00
+/home/felix/miniconda3/envs/s1bbox/bin/python /mnt/d/Projects/SSH/ican/experiments/dancingbox/20261209-video01-arm-split-5060-r02/scripts/run_sam2.py B_v03b /mnt/d/Projects/SSH/ican/experiments/dancingbox/20261209-video01-arm-split-5060-r02/outputs/B_v03b/smoke --smoke 
+torch=2.14.1+cu130 cuda=13.0 gpu=NVIDIA GeForce RTX 5060 Laptop GPU sam2=/mnt/d/Projects/SSH/ican/dancingbox/DancingBox/step1_bbox/sam2/sam2/__init__.py
+init_state(self, video_path, offload_video_to_cpu=False, offload_state_to_cpu=False, async_loading_frames=False)
+add_new_points_or_box(self, inference_state, frame_idx, obj_id, points=None, labels=None, clear_old_points=True, normalize_coords=True, box=None)
+propagate_in_video(self, inference_state, start_frame_idx=None, max_frame_num_to_track=None, reverse=False)
+reset_state(self, inference_state)
+config=configs/sam2.1/sam2.1_hiera_l.yaml checkpoint=/mnt/d/Projects/SSH/ican/dancingbox/DancingBox/step1_bbox/sam2/checkpoints/sam2.1_hiera_large.pt input=/mnt/d/Projects/SSH/ican/experiments/dancingbox/20261209-video01-arm-split-5090-r01/intermediate/pi3_shared/images_processed seed=0
+frame loading (JPEG):   0%|          | 0/68 [00:00<?, ?it/s]frame loading (JPEG):   6%|▌         | 4/68 [00:00<00:01, 33.21it/s]frame loading (JPEG):  12%|█▏        | 8/68 [00:00<00:01, 36.43it/s]frame loading (JPEG):  18%|█▊        | 12/68 [00:00<00:01, 37.89it/s]frame loading (JPEG):  25%|██▌       | 17/68 [00:00<00:01, 39.26it/s]frame loading (JPEG):  31%|███       | 21/68 [00:00<00:01, 38.69it/s]frame loading (JPEG):  37%|███▋      | 25/68 [00:00<00:01, 38.82it/s]frame loading (JPEG):  43%|████▎     | 29/68 [00:00<00:01, 38.89it/s]frame loading (JPEG):  50%|█████     | 34/68 [00:00<00:00, 39.81it/s]frame loading (JPEG):  57%|█████▋    | 39/68 [00:00<00:00, 40.52it/s]frame loading (JPEG):  65%|██████▍   | 44/68 [00:01<00:00, 40.98it/s]frame loading (JPEG):  72%|███████▏  | 49/68 [00:01<00:00, 41.03it/s]frame loading (JPEG):  79%|███████▉  | 54/68 [00:01<00:00, 41.32it/s]frame loading (JPEG):  87%|████████▋ | 59/68 [00:01<00:00, 41.05it/s]frame loading (JPEG):  94%|█████████▍| 64/68 [00:01<00:00, 41.58it/s]frame loading (JPEG): 100%|██████████| 68/68 [00:01<00:00, 40.27it/s]
+click frame=40 object_ids=['0', '1', '2', '3'] areas={0: 56205, 1: 36486, 2: 1120, 3: 614}
+propagate in video:   0%|          | 0/3 [00:00<?, ?it/s]propagate in video:  67%|██████▋   | 2/3 [00:00<00:00,  9.11it/s]propagate in video: 100%|██████████| 3/3 [00:00<00:00,  6.23it/s]propagate in video: 100%|██████████| 3/3 [00:00<00:00,  6.65it/s]
+anchor committed frame=40 id=0 preview_area=56205 propagated_area=56205 xor=0
+anchor committed frame=40 id=1 preview_area=36486 propagated_area=36486 xor=0
+anchor committed frame=40 id=2 preview_area=1120 propagated_area=1120 xor=0
+anchor committed frame=40 id=3 preview_area=614 propagated_area=614 xor=0
+{"version": "B_v03b", "smoke": true, "frames": [40, 41, 42], "elapsed_seconds": 15.911, "peak_allocated_mib": 2177.94, "peak_reserved_mib": 2292.0}
+EXIT=0
+2026-12-09T19:08:40+08:00

@@ -1,0 +1,5 @@
+B_v03a: checked both mask representations, 136 point slices and both 68-frame overlay sequences
+B_v03b: checked both mask representations, 136 point slices and both 68-frame overlay sequences
+B_v03c: checked both mask representations, 136 point slices and both 68-frame overlay sequences
+B_v03b independently reproduced, NPZ SHA256=7c1f32308ed5cc669a1e6fd858297df99364f5897401d85f5fe04a2f972fa362
+Verified source inventory unchanged after evaluation: 2274 files

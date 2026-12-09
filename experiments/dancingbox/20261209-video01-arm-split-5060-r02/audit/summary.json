@@ -1,0 +1,554 @@
+{
+  "B_v01": {
+    "threshold": {
+      "forearm_empty": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "upper_empty": [],
+      "forearm_empty_by_visibility": {
+        "UNCERTAIN": 1,
+        "OCCLUDED": 15
+      },
+      "forearm_nonempty_when_occluded": [
+        36,
+        37
+      ],
+      "upper_visible_nonempty_n": 68,
+      "forearm_visible_nonempty_n": 49,
+      "forearm_visible_n": 49,
+      "major_overlap_all_n": 32,
+      "major_overlap_post_n": 28,
+      "any_overlap_all_n": 32,
+      "peak_overlap_post_px": 2805,
+      "peak_overlap_all_px": 2805,
+      "post_geometry_valid_n": 0,
+      "post_n": 28,
+      "post_first_streak": 0,
+      "post_longest_streak": 0,
+      "post_forearm_median_outside_a_frac": 0.0010960000000000002,
+      "post_probe_separate_n": 0,
+      "post_probe_clean_n": 0,
+      "post_probe_n": 9
+    },
+    "largest_cc": {
+      "forearm_empty": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "upper_empty": [],
+      "forearm_empty_by_visibility": {
+        "UNCERTAIN": 1,
+        "OCCLUDED": 15
+      },
+      "forearm_nonempty_when_occluded": [
+        36,
+        37
+      ],
+      "upper_visible_nonempty_n": 68,
+      "forearm_visible_nonempty_n": 49,
+      "forearm_visible_n": 49,
+      "major_overlap_all_n": 31,
+      "major_overlap_post_n": 27,
+      "any_overlap_all_n": 31,
+      "peak_overlap_post_px": 1620,
+      "peak_overlap_all_px": 1620,
+      "post_geometry_valid_n": 1,
+      "post_n": 28,
+      "post_first_streak": 0,
+      "post_longest_streak": 1,
+      "post_forearm_median_outside_a_frac": 0.001167,
+      "post_probe_separate_n": 0,
+      "post_probe_clean_n": 0,
+      "post_probe_n": 9
+    }
+  },
+  "B_v02a": {
+    "threshold": {
+      "forearm_empty": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "upper_empty": [],
+      "forearm_empty_by_visibility": {
+        "UNCERTAIN": 1,
+        "OCCLUDED": 15
+      },
+      "forearm_nonempty_when_occluded": [
+        36,
+        37
+      ],
+      "upper_visible_nonempty_n": 68,
+      "forearm_visible_nonempty_n": 49,
+      "forearm_visible_n": 49,
+      "major_overlap_all_n": 32,
+      "major_overlap_post_n": 28,
+      "any_overlap_all_n": 32,
+      "peak_overlap_post_px": 2893,
+      "peak_overlap_all_px": 2893,
+      "post_geometry_valid_n": 0,
+      "post_n": 28,
+      "post_first_streak": 0,
+      "post_longest_streak": 0,
+      "post_forearm_median_outside_a_frac": 0.001403,
+      "post_probe_separate_n": 0,
+      "post_probe_clean_n": 0,
+      "post_probe_n": 9
+    },
+    "largest_cc": {
+      "forearm_empty": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "upper_empty": [],
+      "forearm_empty_by_visibility": {
+        "UNCERTAIN": 1,
+        "OCCLUDED": 15
+      },
+      "forearm_nonempty_when_occluded": [
+        36,
+        37
+      ],
+      "upper_visible_nonempty_n": 68,
+      "forearm_visible_nonempty_n": 49,
+      "forearm_visible_n": 49,
+      "major_overlap_all_n": 30,
+      "major_overlap_post_n": 26,
+      "any_overlap_all_n": 30,
+      "peak_overlap_post_px": 1629,
+      "peak_overlap_all_px": 1629,
+      "post_geometry_valid_n": 2,
+      "post_n": 28,
+      "post_first_streak": 0,
+      "post_longest_streak": 2,
+      "post_forearm_median_outside_a_frac": 0.001538,
+      "post_probe_separate_n": 0,
+      "post_probe_clean_n": 0,
+      "post_probe_n": 9
+    }
+  },
+  "B_v02b": {
+    "threshold": {
+      "forearm_empty": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "upper_empty": [],
+      "forearm_empty_by_visibility": {
+        "UNCERTAIN": 1,
+        "OCCLUDED": 16
+      },
+      "forearm_nonempty_when_occluded": [
+        37
+      ],
+      "upper_visible_nonempty_n": 68,
+      "forearm_visible_nonempty_n": 49,
+      "forearm_visible_n": 49,
+      "major_overlap_all_n": 31,
+      "major_overlap_post_n": 28,
+      "any_overlap_all_n": 31,
+      "peak_overlap_post_px": 2885,
+      "peak_overlap_all_px": 2885,
+      "post_geometry_valid_n": 0,
+      "post_n": 28,
+      "post_first_streak": 0,
+      "post_longest_streak": 0,
+      "post_forearm_median_outside_a_frac": 0.0010465,
+      "post_probe_separate_n": 0,
+      "post_probe_clean_n": 0,
+      "post_probe_n": 9
+    },
+    "largest_cc": {
+      "forearm_empty": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "upper_empty": [],
+      "forearm_empty_by_visibility": {
+        "UNCERTAIN": 1,
+        "OCCLUDED": 16
+      },
+      "forearm_nonempty_when_occluded": [
+        37
+      ],
+      "upper_visible_nonempty_n": 68,
+      "forearm_visible_nonempty_n": 49,
+      "forearm_visible_n": 49,
+      "major_overlap_all_n": 29,
+      "major_overlap_post_n": 26,
+      "any_overlap_all_n": 29,
+      "peak_overlap_post_px": 1629,
+      "peak_overlap_all_px": 1629,
+      "post_geometry_valid_n": 2,
+      "post_n": 28,
+      "post_first_streak": 0,
+      "post_longest_streak": 2,
+      "post_forearm_median_outside_a_frac": 0.0012745,
+      "post_probe_separate_n": 0,
+      "post_probe_clean_n": 0,
+      "post_probe_n": 9
+    }
+  },
+  "B_v03a": {
+    "threshold": {
+      "forearm_empty": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "upper_empty": [],
+      "forearm_empty_by_visibility": {
+        "UNCERTAIN": 1,
+        "OCCLUDED": 15
+      },
+      "forearm_nonempty_when_occluded": [
+        36,
+        37
+      ],
+      "upper_visible_nonempty_n": 68,
+      "forearm_visible_nonempty_n": 49,
+      "forearm_visible_n": 49,
+      "major_overlap_all_n": 10,
+      "major_overlap_post_n": 6,
+      "any_overlap_all_n": 15,
+      "peak_overlap_post_px": 665,
+      "peak_overlap_all_px": 1315,
+      "post_geometry_valid_n": 22,
+      "post_n": 28,
+      "post_first_streak": 7,
+      "post_longest_streak": 15,
+      "post_forearm_median_outside_a_frac": 0.0073535,
+      "post_probe_separate_n": 7,
+      "post_probe_clean_n": 3,
+      "post_probe_n": 9
+    },
+    "largest_cc": {
+      "forearm_empty": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "upper_empty": [],
+      "forearm_empty_by_visibility": {
+        "UNCERTAIN": 1,
+        "OCCLUDED": 15
+      },
+      "forearm_nonempty_when_occluded": [
+        36,
+        37
+      ],
+      "upper_visible_nonempty_n": 68,
+      "forearm_visible_nonempty_n": 49,
+      "forearm_visible_n": 49,
+      "major_overlap_all_n": 10,
+      "major_overlap_post_n": 6,
+      "any_overlap_all_n": 14,
+      "peak_overlap_post_px": 622,
+      "peak_overlap_all_px": 1301,
+      "post_geometry_valid_n": 22,
+      "post_n": 28,
+      "post_first_streak": 7,
+      "post_longest_streak": 15,
+      "post_forearm_median_outside_a_frac": 1.0,
+      "post_probe_separate_n": 7,
+      "post_probe_clean_n": 3,
+      "post_probe_n": 9
+    }
+  },
+  "B_v03b": {
+    "threshold": {
+      "forearm_empty": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "upper_empty": [],
+      "forearm_empty_by_visibility": {
+        "UNCERTAIN": 1,
+        "OCCLUDED": 15
+      },
+      "forearm_nonempty_when_occluded": [
+        36,
+        37
+      ],
+      "upper_visible_nonempty_n": 68,
+      "forearm_visible_nonempty_n": 49,
+      "forearm_visible_n": 49,
+      "major_overlap_all_n": 4,
+      "major_overlap_post_n": 0,
+      "any_overlap_all_n": 8,
+      "peak_overlap_post_px": 80,
+      "peak_overlap_all_px": 1315,
+      "post_geometry_valid_n": 28,
+      "post_n": 28,
+      "post_first_streak": 28,
+      "post_longest_streak": 28,
+      "post_forearm_median_outside_a_frac": 0.0046485,
+      "post_probe_separate_n": 9,
+      "post_probe_clean_n": 3,
+      "post_probe_n": 9
+    },
+    "largest_cc": {
+      "forearm_empty": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "upper_empty": [],
+      "forearm_empty_by_visibility": {
+        "UNCERTAIN": 1,
+        "OCCLUDED": 15
+      },
+      "forearm_nonempty_when_occluded": [
+        36,
+        37
+      ],
+      "upper_visible_nonempty_n": 68,
+      "forearm_visible_nonempty_n": 49,
+      "forearm_visible_n": 49,
+      "major_overlap_all_n": 4,
+      "major_overlap_post_n": 0,
+      "any_overlap_all_n": 7,
+      "peak_overlap_post_px": 80,
+      "peak_overlap_all_px": 1301,
+      "post_geometry_valid_n": 28,
+      "post_n": 28,
+      "post_first_streak": 28,
+      "post_longest_streak": 28,
+      "post_forearm_median_outside_a_frac": 1.0,
+      "post_probe_separate_n": 9,
+      "post_probe_clean_n": 3,
+      "post_probe_n": 9
+    }
+  },
+  "B_v03c": {
+    "threshold": {
+      "forearm_empty": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "upper_empty": [],
+      "forearm_empty_by_visibility": {
+        "UNCERTAIN": 1,
+        "OCCLUDED": 15
+      },
+      "forearm_nonempty_when_occluded": [
+        36,
+        37
+      ],
+      "upper_visible_nonempty_n": 68,
+      "forearm_visible_nonempty_n": 49,
+      "forearm_visible_n": 49,
+      "major_overlap_all_n": 4,
+      "major_overlap_post_n": 0,
+      "any_overlap_all_n": 8,
+      "peak_overlap_post_px": 80,
+      "peak_overlap_all_px": 1315,
+      "post_geometry_valid_n": 28,
+      "post_n": 28,
+      "post_first_streak": 28,
+      "post_longest_streak": 28,
+      "post_forearm_median_outside_a_frac": 0.006011,
+      "post_probe_separate_n": 9,
+      "post_probe_clean_n": 3,
+      "post_probe_n": 9
+    },
+    "largest_cc": {
+      "forearm_empty": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "upper_empty": [],
+      "forearm_empty_by_visibility": {
+        "UNCERTAIN": 1,
+        "OCCLUDED": 15
+      },
+      "forearm_nonempty_when_occluded": [
+        36,
+        37
+      ],
+      "upper_visible_nonempty_n": 68,
+      "forearm_visible_nonempty_n": 49,
+      "forearm_visible_n": 49,
+      "major_overlap_all_n": 4,
+      "major_overlap_post_n": 0,
+      "any_overlap_all_n": 7,
+      "peak_overlap_post_px": 80,
+      "peak_overlap_all_px": 1301,
+      "post_geometry_valid_n": 28,
+      "post_n": 28,
+      "post_first_streak": 28,
+      "post_longest_streak": 28,
+      "post_forearm_median_outside_a_frac": 1.0,
+      "post_probe_separate_n": 9,
+      "post_probe_clean_n": 3,
+      "post_probe_n": 9
+    }
+  }
+}

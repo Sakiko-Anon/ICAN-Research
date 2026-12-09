@@ -1,0 +1,7 @@
+# RGB review crops can contain the operator and desktop labels.
+overlays/**/*_rgb.png
+overlays/audit/grid_*.png
+overlays/audit/raw_*.png
+overlays/audit/visibility_*.png
+overlays/audit/key_raw.png
+overlays/**/frames/

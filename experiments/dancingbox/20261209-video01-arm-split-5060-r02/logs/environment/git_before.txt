@@ -1,0 +1,6 @@
+2026-12-09T19:08:17.4485694+08:00
+ICAN HEAD
+e644a5fa6573af2b339555ff0bc3eebe2c50760a
+Tracked status before GPU
+Untracked paths count (includes pre-existing r01 artifacts)
+1490

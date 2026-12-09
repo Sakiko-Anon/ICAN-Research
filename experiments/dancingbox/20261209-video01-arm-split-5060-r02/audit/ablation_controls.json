@@ -1,0 +1,22 @@
+{
+  "b_c_prefix_identical_0_52": true,
+  "b_c_historical_prefix_identical_0_39": true,
+  "a_vs_historical_prefix_xor_px_by_object": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "a_pre_correction_vs_historical_m40_xor_px_by_object": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "a_vs_b_anchor_xor_px_by_object": [
+    3437,
+    29048,
+    204,
+    57
+  ]
+}

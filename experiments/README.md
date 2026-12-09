@@ -8,7 +8,7 @@
 
 ---
 
-## 一、正式实验档案（13 轮标准目录 + 1 个搭建基线）
+## 一、正式实验档案（14 轮标准目录 + 1 个搭建基线）
 
 ### 1. UniMate（骨架拓扑修复、长序列扩展与稀疏关键帧插帧消融，7 轮）
 
@@ -42,6 +42,14 @@
 | `20261205-full-setup-5060-r03` | Zoo / Obj / Wild 三类官方样例端到端推理与 2000×400 五栏成片渲染 | 运行完成（Jaguar 相对路径未载入贴图呈粉色） | 34/52/60 帧五栏成片完整解码；精度待独立复核 | [目录](MoCapAnything_V2_setup/20261205-full-setup-5060-r03/) · [README](MoCapAnything_V2_setup/20261205-full-setup-5060-r03/README.md) · [报告](MoCapAnything_V2_setup/20261205-full-setup-5060-r03/REPORT_zh.md) · [manifest](MoCapAnything_V2_setup/20261205-full-setup-5060-r03/manifest.json) | [云盘目录](https://gcntfe9jqoe9.feishu.cn/drive/folder/NhNLfN2gplXtOrdM20jcPHLdnuf) · [关键帧](MoCapAnything_V2_setup/20261205-full-setup-5060-r03/outputs/preview_keyframes.jpg) |
 | `20261205-local-delivery-5060-r04` | 恢复角色漫反射贴图绝对路径 + 本机 Gradio Web Demo 与 NPY/BVH/GLB 下载包验证 | 运行完成（全部通过） | Jaguar 恢复豹纹五栏成片；15 FPS 预览与 ~30 FPS BVH 跨方法须对齐时间轴 | [目录](MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/) · [README](MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/README.md) · [报告](MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/REPORT_zh.md) · [manifest](MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/manifest.json) | [云盘目录](https://gcntfe9jqoe9.feishu.cn/drive/folder/NyC8f6PpblVV00dtLrJcKNQjnAg) · [预览图](MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/outputs/zoo/Jaguar-preview.png) |
 | `20261205-dance-5060-r05` | FFmpeg `-fps_mode` 兼容包装复验 Dance Anything（`n2.mp4` 到 Jaguar 带音轨成片） | 运行完成（SAM2 90 帧跟踪 + AAC 音轨解码通过） | 音视频技术链路通过；动作迁移质量留待独立评估 | [目录](MoCapAnything_V2_setup/20261205-dance-5060-r05/) · [README](MoCapAnything_V2_setup/20261205-dance-5060-r05/README.md) · [报告](MoCapAnything_V2_setup/20261205-dance-5060-r05/REPORT_zh.md) · [manifest](MoCapAnything_V2_setup/20261205-dance-5060-r05/manifest.json) | [云盘目录](https://gcntfe9jqoe9.feishu.cn/drive/folder/CJoEfCpDUlLtevdjis0cp0d3nRe) · [关键帧](MoCapAnything_V2_setup/20261205-dance-5060-r05/outputs/dance/dance_Jaguar_keyframes.jpg) |
+
+---
+
+### 4. DancingBox（左臂部件遮挡恢复，1 轮）
+
+| 实验 ID | 实验目标与主题 | 技术链路 | 研究结果与边界 | 实验入口 |
+|---|---|---|---|---|
+| `20261209-video01-arm-split-5060-r02` | video01 左上臂和前臂的 SAM2 多关键帧提示与状态重建 | 本机 RTX 5060 完成三个版本各 68 帧，B_v03b 独立复测哈希一致 | PARTIAL。B_v03b 在 M40–67 无主要双段重叠，M47 起仍有木掌污染，暂缓 CoTracker3。 | [目录](dancingbox/20261209-video01-arm-split-5060-r02/) · [中文报告](dancingbox/20261209-video01-arm-split-5060-r02/REPORT_zh.md) · [三版对照](dancingbox/20261209-video01-arm-split-5060-r02/overlays/comparisons/r02_threshold_masks.png) · [manifest](dancingbox/20261209-video01-arm-split-5060-r02/manifest.json) |
 
 ---
 

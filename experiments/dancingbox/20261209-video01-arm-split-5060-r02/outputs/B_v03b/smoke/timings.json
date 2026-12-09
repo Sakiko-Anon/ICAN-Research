@@ -1,0 +1,12 @@
+{
+  "version": "B_v03b",
+  "smoke": true,
+  "frames": [
+    40,
+    41,
+    42
+  ],
+  "elapsed_seconds": 15.911,
+  "peak_allocated_mib": 2177.94,
+  "peak_reserved_mib": 2292.0
+}

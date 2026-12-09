@@ -1,0 +1,52 @@
+mocap,role,x,y,note
+0,upper,297,171,Upper shaft core
+0,forearm,326,219,Forearm shaft core
+0,palm,343,258,Tapered wooden palm
+19,upper,299,170,Upper shaft core
+19,forearm,318,224,Exposed narrow lower shaft at left of thumb
+19,hand,338,206,Operator thumb
+27,upper,300,173,Upper shaft core
+27,hand,332,212,Operator thumb covers forearm
+36,upper,315,165,Wooden upper shaft
+36,hand,355,203,Operator thumb
+38,upper,324,156,Wooden upper shaft
+38,hand,385,174,Operator thumb
+39,upper,332,150,Wooden upper shaft
+39,forearm,382,151,Small exposed proximal shaft just beyond elbow band
+39,hand,417,165,Operator thumb
+40,upper,327,145,Wooden upper shaft
+40,forearm,392,136,Visible shaft to right of elbow band
+40,hand,430,153,Operator thumb
+40,palm,482,135,Tapered wood beyond wrist
+42,upper,330,143,Wooden upper shaft
+42,forearm,395,127,Wooden forearm
+42,hand,440,143,Operator thumb
+44,upper,326,132,Wooden upper shaft
+44,forearm,393,109,Wooden forearm on elbow side of thumb
+44,hand,432,119,Operator thumb
+44,palm,483,86,Tapered wooden palm
+53,upper,322,130,Wooden upper shaft
+53,forearm,407,91,Exposed distal forearm segment above operator thumb
+53,hand,386,116,Operator thumb
+53,palm,455,72,Tapered wooden palm
+58,upper,324,129,Wooden upper shaft
+62,upper,326,132,Wooden upper shaft
+67,upper,325,147,Wooden upper shaft
+67,forearm,382,107,Exposed forearm on distal side of thumb
+67,hand,389,126,Operator thumb
+67,palm,409,76,Tapered wooden palm
+
+47,upper,324,130,Upper shaft before elbow
+47,forearm,417,89,Short exposed forearm before wrist
+47,hand,389,112,Operator thumb
+47,palm,467,72,Tapered wooden palm
+50,upper,321,130,Upper shaft before elbow
+50,forearm,404,88,Exposed distal forearm before wrist
+50,hand,375,111,Operator thumb
+50,palm,455,69,Tapered wooden palm
+58,forearm,405,85,Short exposed forearm before wrist
+58,hand,380,112,Operator thumb
+58,palm,458,61,Tapered wooden palm
+62,forearm,400,85,Short exposed forearm before wrist
+62,hand,388,105,Operator thumb
+62,palm,447,63,Tapered wooden palm

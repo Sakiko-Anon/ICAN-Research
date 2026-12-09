@@ -1,0 +1,601 @@
+mocap,role,x,y,note,version,mask_type,source,id2,id3
+0,upper,297,171,Upper shaft core,B_v01,threshold,0,1,0
+0,forearm,326,219,Forearm shaft core,B_v01,threshold,0,0,1
+0,palm,343,258,Tapered wooden palm,B_v01,threshold,0,0,0
+19,upper,299,170,Upper shaft core,B_v01,threshold,38,1,0
+19,forearm,318,224,Exposed narrow lower shaft at left of thumb,B_v01,threshold,38,0,1
+19,hand,338,206,Operator thumb,B_v01,threshold,38,0,0
+27,upper,300,173,Upper shaft core,B_v01,threshold,54,1,0
+27,hand,332,212,Operator thumb covers forearm,B_v01,threshold,54,0,0
+36,upper,315,165,Wooden upper shaft,B_v01,threshold,72,1,1
+36,hand,355,203,Operator thumb,B_v01,threshold,72,0,0
+38,upper,324,156,Wooden upper shaft,B_v01,threshold,76,1,1
+38,hand,385,174,Operator thumb,B_v01,threshold,76,0,0
+39,upper,332,150,Wooden upper shaft,B_v01,threshold,78,1,1
+39,forearm,382,151,Small exposed proximal shaft just beyond elbow band,B_v01,threshold,78,0,1
+39,hand,417,165,Operator thumb,B_v01,threshold,78,0,0
+40,upper,327,145,Wooden upper shaft,B_v01,threshold,80,1,1
+40,forearm,392,136,Visible shaft to right of elbow band,B_v01,threshold,80,0,0
+40,hand,430,153,Operator thumb,B_v01,threshold,80,0,0
+40,palm,482,135,Tapered wood beyond wrist,B_v01,threshold,80,0,0
+42,upper,330,143,Wooden upper shaft,B_v01,threshold,84,1,1
+42,forearm,395,127,Wooden forearm,B_v01,threshold,84,0,0
+42,hand,440,143,Operator thumb,B_v01,threshold,84,0,0
+44,upper,326,132,Wooden upper shaft,B_v01,threshold,88,1,1
+44,forearm,393,109,Wooden forearm on elbow side of thumb,B_v01,threshold,88,0,1
+44,hand,432,119,Operator thumb,B_v01,threshold,88,0,0
+44,palm,483,86,Tapered wooden palm,B_v01,threshold,88,0,0
+53,upper,322,130,Wooden upper shaft,B_v01,threshold,106,1,1
+53,forearm,407,91,Exposed distal forearm segment above operator thumb,B_v01,threshold,106,0,1
+53,hand,386,116,Operator thumb,B_v01,threshold,106,0,0
+53,palm,455,72,Tapered wooden palm,B_v01,threshold,106,0,1
+58,upper,324,129,Wooden upper shaft,B_v01,threshold,116,1,1
+58,forearm,405,85,Short exposed forearm before wrist,B_v01,threshold,116,0,1
+58,hand,380,112,Operator thumb,B_v01,threshold,116,0,0
+58,palm,458,61,Tapered wooden palm,B_v01,threshold,116,0,1
+62,upper,326,132,Wooden upper shaft,B_v01,threshold,124,1,1
+62,forearm,400,85,Short exposed forearm before wrist,B_v01,threshold,124,0,1
+62,hand,388,105,Operator thumb,B_v01,threshold,124,0,0
+62,palm,447,63,Tapered wooden palm,B_v01,threshold,124,0,1
+67,upper,325,147,Wooden upper shaft,B_v01,threshold,134,1,1
+67,forearm,382,107,Exposed forearm on distal side of thumb,B_v01,threshold,134,1,1
+67,hand,389,126,Operator thumb,B_v01,threshold,134,0,0
+67,palm,409,76,Tapered wooden palm,B_v01,threshold,134,1,1
+47,upper,324,130,Upper shaft before elbow,B_v01,threshold,94,1,1
+47,forearm,417,89,Short exposed forearm before wrist,B_v01,threshold,94,0,1
+47,hand,389,112,Operator thumb,B_v01,threshold,94,0,0
+47,palm,467,72,Tapered wooden palm,B_v01,threshold,94,0,1
+50,upper,321,130,Upper shaft before elbow,B_v01,threshold,100,1,1
+50,forearm,404,88,Exposed distal forearm before wrist,B_v01,threshold,100,0,1
+50,hand,375,111,Operator thumb,B_v01,threshold,100,0,0
+50,palm,455,69,Tapered wooden palm,B_v01,threshold,100,0,1
+0,upper,297,171,Upper shaft core,B_v01,largest_cc,0,1,0
+0,forearm,326,219,Forearm shaft core,B_v01,largest_cc,0,0,1
+0,palm,343,258,Tapered wooden palm,B_v01,largest_cc,0,0,0
+19,upper,299,170,Upper shaft core,B_v01,largest_cc,38,1,0
+19,forearm,318,224,Exposed narrow lower shaft at left of thumb,B_v01,largest_cc,38,0,1
+19,hand,338,206,Operator thumb,B_v01,largest_cc,38,0,0
+27,upper,300,173,Upper shaft core,B_v01,largest_cc,54,1,0
+27,hand,332,212,Operator thumb covers forearm,B_v01,largest_cc,54,0,0
+36,upper,315,165,Wooden upper shaft,B_v01,largest_cc,72,1,1
+36,hand,355,203,Operator thumb,B_v01,largest_cc,72,0,0
+38,upper,324,156,Wooden upper shaft,B_v01,largest_cc,76,1,1
+38,hand,385,174,Operator thumb,B_v01,largest_cc,76,0,0
+39,upper,332,150,Wooden upper shaft,B_v01,largest_cc,78,1,1
+39,forearm,382,151,Small exposed proximal shaft just beyond elbow band,B_v01,largest_cc,78,0,1
+39,hand,417,165,Operator thumb,B_v01,largest_cc,78,0,0
+40,upper,327,145,Wooden upper shaft,B_v01,largest_cc,80,1,1
+40,forearm,392,136,Visible shaft to right of elbow band,B_v01,largest_cc,80,0,0
+40,hand,430,153,Operator thumb,B_v01,largest_cc,80,0,0
+40,palm,482,135,Tapered wood beyond wrist,B_v01,largest_cc,80,0,0
+42,upper,330,143,Wooden upper shaft,B_v01,largest_cc,84,1,1
+42,forearm,395,127,Wooden forearm,B_v01,largest_cc,84,0,0
+42,hand,440,143,Operator thumb,B_v01,largest_cc,84,0,0
+44,upper,326,132,Wooden upper shaft,B_v01,largest_cc,88,1,1
+44,forearm,393,109,Wooden forearm on elbow side of thumb,B_v01,largest_cc,88,0,1
+44,hand,432,119,Operator thumb,B_v01,largest_cc,88,0,0
+44,palm,483,86,Tapered wooden palm,B_v01,largest_cc,88,0,0
+53,upper,322,130,Wooden upper shaft,B_v01,largest_cc,106,1,1
+53,forearm,407,91,Exposed distal forearm segment above operator thumb,B_v01,largest_cc,106,0,0
+53,hand,386,116,Operator thumb,B_v01,largest_cc,106,0,0
+53,palm,455,72,Tapered wooden palm,B_v01,largest_cc,106,0,0
+58,upper,324,129,Wooden upper shaft,B_v01,largest_cc,116,1,1
+58,forearm,405,85,Short exposed forearm before wrist,B_v01,largest_cc,116,0,0
+58,hand,380,112,Operator thumb,B_v01,largest_cc,116,0,0
+58,palm,458,61,Tapered wooden palm,B_v01,largest_cc,116,0,0
+62,upper,326,132,Wooden upper shaft,B_v01,largest_cc,124,1,1
+62,forearm,400,85,Short exposed forearm before wrist,B_v01,largest_cc,124,0,0
+62,hand,388,105,Operator thumb,B_v01,largest_cc,124,0,0
+62,palm,447,63,Tapered wooden palm,B_v01,largest_cc,124,0,0
+67,upper,325,147,Wooden upper shaft,B_v01,largest_cc,134,1,1
+67,forearm,382,107,Exposed forearm on distal side of thumb,B_v01,largest_cc,134,0,0
+67,hand,389,126,Operator thumb,B_v01,largest_cc,134,0,0
+67,palm,409,76,Tapered wooden palm,B_v01,largest_cc,134,0,0
+47,upper,324,130,Upper shaft before elbow,B_v01,largest_cc,94,1,1
+47,forearm,417,89,Short exposed forearm before wrist,B_v01,largest_cc,94,0,0
+47,hand,389,112,Operator thumb,B_v01,largest_cc,94,0,0
+47,palm,467,72,Tapered wooden palm,B_v01,largest_cc,94,0,0
+50,upper,321,130,Upper shaft before elbow,B_v01,largest_cc,100,1,1
+50,forearm,404,88,Exposed distal forearm before wrist,B_v01,largest_cc,100,0,0
+50,hand,375,111,Operator thumb,B_v01,largest_cc,100,0,0
+50,palm,455,69,Tapered wooden palm,B_v01,largest_cc,100,0,0
+0,upper,297,171,Upper shaft core,B_v02a,threshold,0,1,0
+0,forearm,326,219,Forearm shaft core,B_v02a,threshold,0,0,1
+0,palm,343,258,Tapered wooden palm,B_v02a,threshold,0,0,0
+19,upper,299,170,Upper shaft core,B_v02a,threshold,38,1,0
+19,forearm,318,224,Exposed narrow lower shaft at left of thumb,B_v02a,threshold,38,0,1
+19,hand,338,206,Operator thumb,B_v02a,threshold,38,0,0
+27,upper,300,173,Upper shaft core,B_v02a,threshold,54,1,0
+27,hand,332,212,Operator thumb covers forearm,B_v02a,threshold,54,0,0
+36,upper,315,165,Wooden upper shaft,B_v02a,threshold,72,1,1
+36,hand,355,203,Operator thumb,B_v02a,threshold,72,0,0
+38,upper,324,156,Wooden upper shaft,B_v02a,threshold,76,1,1
+38,hand,385,174,Operator thumb,B_v02a,threshold,76,0,0
+39,upper,332,150,Wooden upper shaft,B_v02a,threshold,78,1,1
+39,forearm,382,151,Small exposed proximal shaft just beyond elbow band,B_v02a,threshold,78,0,1
+39,hand,417,165,Operator thumb,B_v02a,threshold,78,0,0
+40,upper,327,145,Wooden upper shaft,B_v02a,threshold,80,1,1
+40,forearm,392,136,Visible shaft to right of elbow band,B_v02a,threshold,80,0,0
+40,hand,430,153,Operator thumb,B_v02a,threshold,80,0,0
+40,palm,482,135,Tapered wood beyond wrist,B_v02a,threshold,80,0,0
+42,upper,330,143,Wooden upper shaft,B_v02a,threshold,84,1,1
+42,forearm,395,127,Wooden forearm,B_v02a,threshold,84,0,0
+42,hand,440,143,Operator thumb,B_v02a,threshold,84,0,0
+44,upper,326,132,Wooden upper shaft,B_v02a,threshold,88,1,1
+44,forearm,393,109,Wooden forearm on elbow side of thumb,B_v02a,threshold,88,0,1
+44,hand,432,119,Operator thumb,B_v02a,threshold,88,0,0
+44,palm,483,86,Tapered wooden palm,B_v02a,threshold,88,0,0
+53,upper,322,130,Wooden upper shaft,B_v02a,threshold,106,1,1
+53,forearm,407,91,Exposed distal forearm segment above operator thumb,B_v02a,threshold,106,0,1
+53,hand,386,116,Operator thumb,B_v02a,threshold,106,0,0
+53,palm,455,72,Tapered wooden palm,B_v02a,threshold,106,0,1
+58,upper,324,129,Wooden upper shaft,B_v02a,threshold,116,1,1
+58,forearm,405,85,Short exposed forearm before wrist,B_v02a,threshold,116,1,1
+58,hand,380,112,Operator thumb,B_v02a,threshold,116,0,0
+58,palm,458,61,Tapered wooden palm,B_v02a,threshold,116,1,1
+62,upper,326,132,Wooden upper shaft,B_v02a,threshold,124,1,1
+62,forearm,400,85,Short exposed forearm before wrist,B_v02a,threshold,124,1,1
+62,hand,388,105,Operator thumb,B_v02a,threshold,124,0,0
+62,palm,447,63,Tapered wooden palm,B_v02a,threshold,124,1,1
+67,upper,325,147,Wooden upper shaft,B_v02a,threshold,134,1,1
+67,forearm,382,107,Exposed forearm on distal side of thumb,B_v02a,threshold,134,1,1
+67,hand,389,126,Operator thumb,B_v02a,threshold,134,0,0
+67,palm,409,76,Tapered wooden palm,B_v02a,threshold,134,1,1
+47,upper,324,130,Upper shaft before elbow,B_v02a,threshold,94,1,1
+47,forearm,417,89,Short exposed forearm before wrist,B_v02a,threshold,94,0,1
+47,hand,389,112,Operator thumb,B_v02a,threshold,94,0,0
+47,palm,467,72,Tapered wooden palm,B_v02a,threshold,94,0,1
+50,upper,321,130,Upper shaft before elbow,B_v02a,threshold,100,1,1
+50,forearm,404,88,Exposed distal forearm before wrist,B_v02a,threshold,100,0,1
+50,hand,375,111,Operator thumb,B_v02a,threshold,100,0,0
+50,palm,455,69,Tapered wooden palm,B_v02a,threshold,100,0,1
+0,upper,297,171,Upper shaft core,B_v02a,largest_cc,0,1,0
+0,forearm,326,219,Forearm shaft core,B_v02a,largest_cc,0,0,1
+0,palm,343,258,Tapered wooden palm,B_v02a,largest_cc,0,0,0
+19,upper,299,170,Upper shaft core,B_v02a,largest_cc,38,1,0
+19,forearm,318,224,Exposed narrow lower shaft at left of thumb,B_v02a,largest_cc,38,0,1
+19,hand,338,206,Operator thumb,B_v02a,largest_cc,38,0,0
+27,upper,300,173,Upper shaft core,B_v02a,largest_cc,54,1,0
+27,hand,332,212,Operator thumb covers forearm,B_v02a,largest_cc,54,0,0
+36,upper,315,165,Wooden upper shaft,B_v02a,largest_cc,72,1,1
+36,hand,355,203,Operator thumb,B_v02a,largest_cc,72,0,0
+38,upper,324,156,Wooden upper shaft,B_v02a,largest_cc,76,1,1
+38,hand,385,174,Operator thumb,B_v02a,largest_cc,76,0,0
+39,upper,332,150,Wooden upper shaft,B_v02a,largest_cc,78,1,1
+39,forearm,382,151,Small exposed proximal shaft just beyond elbow band,B_v02a,largest_cc,78,0,1
+39,hand,417,165,Operator thumb,B_v02a,largest_cc,78,0,0
+40,upper,327,145,Wooden upper shaft,B_v02a,largest_cc,80,1,1
+40,forearm,392,136,Visible shaft to right of elbow band,B_v02a,largest_cc,80,0,0
+40,hand,430,153,Operator thumb,B_v02a,largest_cc,80,0,0
+40,palm,482,135,Tapered wood beyond wrist,B_v02a,largest_cc,80,0,0
+42,upper,330,143,Wooden upper shaft,B_v02a,largest_cc,84,1,1
+42,forearm,395,127,Wooden forearm,B_v02a,largest_cc,84,0,0
+42,hand,440,143,Operator thumb,B_v02a,largest_cc,84,0,0
+44,upper,326,132,Wooden upper shaft,B_v02a,largest_cc,88,1,1
+44,forearm,393,109,Wooden forearm on elbow side of thumb,B_v02a,largest_cc,88,0,1
+44,hand,432,119,Operator thumb,B_v02a,largest_cc,88,0,0
+44,palm,483,86,Tapered wooden palm,B_v02a,largest_cc,88,0,0
+53,upper,322,130,Wooden upper shaft,B_v02a,largest_cc,106,1,1
+53,forearm,407,91,Exposed distal forearm segment above operator thumb,B_v02a,largest_cc,106,0,0
+53,hand,386,116,Operator thumb,B_v02a,largest_cc,106,0,0
+53,palm,455,72,Tapered wooden palm,B_v02a,largest_cc,106,0,0
+58,upper,324,129,Wooden upper shaft,B_v02a,largest_cc,116,1,1
+58,forearm,405,85,Short exposed forearm before wrist,B_v02a,largest_cc,116,0,0
+58,hand,380,112,Operator thumb,B_v02a,largest_cc,116,0,0
+58,palm,458,61,Tapered wooden palm,B_v02a,largest_cc,116,0,0
+62,upper,326,132,Wooden upper shaft,B_v02a,largest_cc,124,1,1
+62,forearm,400,85,Short exposed forearm before wrist,B_v02a,largest_cc,124,0,0
+62,hand,388,105,Operator thumb,B_v02a,largest_cc,124,0,0
+62,palm,447,63,Tapered wooden palm,B_v02a,largest_cc,124,0,0
+67,upper,325,147,Wooden upper shaft,B_v02a,largest_cc,134,1,1
+67,forearm,382,107,Exposed forearm on distal side of thumb,B_v02a,largest_cc,134,0,0
+67,hand,389,126,Operator thumb,B_v02a,largest_cc,134,0,0
+67,palm,409,76,Tapered wooden palm,B_v02a,largest_cc,134,0,0
+47,upper,324,130,Upper shaft before elbow,B_v02a,largest_cc,94,1,1
+47,forearm,417,89,Short exposed forearm before wrist,B_v02a,largest_cc,94,0,0
+47,hand,389,112,Operator thumb,B_v02a,largest_cc,94,0,0
+47,palm,467,72,Tapered wooden palm,B_v02a,largest_cc,94,0,0
+50,upper,321,130,Upper shaft before elbow,B_v02a,largest_cc,100,1,1
+50,forearm,404,88,Exposed distal forearm before wrist,B_v02a,largest_cc,100,0,0
+50,hand,375,111,Operator thumb,B_v02a,largest_cc,100,0,0
+50,palm,455,69,Tapered wooden palm,B_v02a,largest_cc,100,0,0
+0,upper,297,171,Upper shaft core,B_v02b,threshold,0,1,0
+0,forearm,326,219,Forearm shaft core,B_v02b,threshold,0,0,1
+0,palm,343,258,Tapered wooden palm,B_v02b,threshold,0,0,0
+19,upper,299,170,Upper shaft core,B_v02b,threshold,38,1,0
+19,forearm,318,224,Exposed narrow lower shaft at left of thumb,B_v02b,threshold,38,0,1
+19,hand,338,206,Operator thumb,B_v02b,threshold,38,0,0
+27,upper,300,173,Upper shaft core,B_v02b,threshold,54,1,0
+27,hand,332,212,Operator thumb covers forearm,B_v02b,threshold,54,0,0
+36,upper,315,165,Wooden upper shaft,B_v02b,threshold,72,1,0
+36,hand,355,203,Operator thumb,B_v02b,threshold,72,0,0
+38,upper,324,156,Wooden upper shaft,B_v02b,threshold,76,1,1
+38,hand,385,174,Operator thumb,B_v02b,threshold,76,0,0
+39,upper,332,150,Wooden upper shaft,B_v02b,threshold,78,1,1
+39,forearm,382,151,Small exposed proximal shaft just beyond elbow band,B_v02b,threshold,78,0,1
+39,hand,417,165,Operator thumb,B_v02b,threshold,78,0,0
+40,upper,327,145,Wooden upper shaft,B_v02b,threshold,80,1,1
+40,forearm,392,136,Visible shaft to right of elbow band,B_v02b,threshold,80,0,0
+40,hand,430,153,Operator thumb,B_v02b,threshold,80,0,0
+40,palm,482,135,Tapered wood beyond wrist,B_v02b,threshold,80,0,0
+42,upper,330,143,Wooden upper shaft,B_v02b,threshold,84,1,1
+42,forearm,395,127,Wooden forearm,B_v02b,threshold,84,0,0
+42,hand,440,143,Operator thumb,B_v02b,threshold,84,0,0
+44,upper,326,132,Wooden upper shaft,B_v02b,threshold,88,1,1
+44,forearm,393,109,Wooden forearm on elbow side of thumb,B_v02b,threshold,88,0,1
+44,hand,432,119,Operator thumb,B_v02b,threshold,88,0,0
+44,palm,483,86,Tapered wooden palm,B_v02b,threshold,88,0,0
+53,upper,322,130,Wooden upper shaft,B_v02b,threshold,106,1,1
+53,forearm,407,91,Exposed distal forearm segment above operator thumb,B_v02b,threshold,106,0,1
+53,hand,386,116,Operator thumb,B_v02b,threshold,106,0,0
+53,palm,455,72,Tapered wooden palm,B_v02b,threshold,106,0,1
+58,upper,324,129,Wooden upper shaft,B_v02b,threshold,116,1,1
+58,forearm,405,85,Short exposed forearm before wrist,B_v02b,threshold,116,1,1
+58,hand,380,112,Operator thumb,B_v02b,threshold,116,0,0
+58,palm,458,61,Tapered wooden palm,B_v02b,threshold,116,1,1
+62,upper,326,132,Wooden upper shaft,B_v02b,threshold,124,1,1
+62,forearm,400,85,Short exposed forearm before wrist,B_v02b,threshold,124,1,1
+62,hand,388,105,Operator thumb,B_v02b,threshold,124,0,0
+62,palm,447,63,Tapered wooden palm,B_v02b,threshold,124,1,1
+67,upper,325,147,Wooden upper shaft,B_v02b,threshold,134,1,1
+67,forearm,382,107,Exposed forearm on distal side of thumb,B_v02b,threshold,134,1,1
+67,hand,389,126,Operator thumb,B_v02b,threshold,134,0,0
+67,palm,409,76,Tapered wooden palm,B_v02b,threshold,134,1,1
+47,upper,324,130,Upper shaft before elbow,B_v02b,threshold,94,1,1
+47,forearm,417,89,Short exposed forearm before wrist,B_v02b,threshold,94,0,1
+47,hand,389,112,Operator thumb,B_v02b,threshold,94,0,0
+47,palm,467,72,Tapered wooden palm,B_v02b,threshold,94,0,1
+50,upper,321,130,Upper shaft before elbow,B_v02b,threshold,100,1,1
+50,forearm,404,88,Exposed distal forearm before wrist,B_v02b,threshold,100,0,1
+50,hand,375,111,Operator thumb,B_v02b,threshold,100,0,0
+50,palm,455,69,Tapered wooden palm,B_v02b,threshold,100,0,1
+0,upper,297,171,Upper shaft core,B_v02b,largest_cc,0,1,0
+0,forearm,326,219,Forearm shaft core,B_v02b,largest_cc,0,0,1
+0,palm,343,258,Tapered wooden palm,B_v02b,largest_cc,0,0,0
+19,upper,299,170,Upper shaft core,B_v02b,largest_cc,38,1,0
+19,forearm,318,224,Exposed narrow lower shaft at left of thumb,B_v02b,largest_cc,38,0,1
+19,hand,338,206,Operator thumb,B_v02b,largest_cc,38,0,0
+27,upper,300,173,Upper shaft core,B_v02b,largest_cc,54,1,0
+27,hand,332,212,Operator thumb covers forearm,B_v02b,largest_cc,54,0,0
+36,upper,315,165,Wooden upper shaft,B_v02b,largest_cc,72,1,0
+36,hand,355,203,Operator thumb,B_v02b,largest_cc,72,0,0
+38,upper,324,156,Wooden upper shaft,B_v02b,largest_cc,76,1,1
+38,hand,385,174,Operator thumb,B_v02b,largest_cc,76,0,0
+39,upper,332,150,Wooden upper shaft,B_v02b,largest_cc,78,1,1
+39,forearm,382,151,Small exposed proximal shaft just beyond elbow band,B_v02b,largest_cc,78,0,1
+39,hand,417,165,Operator thumb,B_v02b,largest_cc,78,0,0
+40,upper,327,145,Wooden upper shaft,B_v02b,largest_cc,80,1,1
+40,forearm,392,136,Visible shaft to right of elbow band,B_v02b,largest_cc,80,0,0
+40,hand,430,153,Operator thumb,B_v02b,largest_cc,80,0,0
+40,palm,482,135,Tapered wood beyond wrist,B_v02b,largest_cc,80,0,0
+42,upper,330,143,Wooden upper shaft,B_v02b,largest_cc,84,1,1
+42,forearm,395,127,Wooden forearm,B_v02b,largest_cc,84,0,0
+42,hand,440,143,Operator thumb,B_v02b,largest_cc,84,0,0
+44,upper,326,132,Wooden upper shaft,B_v02b,largest_cc,88,1,1
+44,forearm,393,109,Wooden forearm on elbow side of thumb,B_v02b,largest_cc,88,0,1
+44,hand,432,119,Operator thumb,B_v02b,largest_cc,88,0,0
+44,palm,483,86,Tapered wooden palm,B_v02b,largest_cc,88,0,0
+53,upper,322,130,Wooden upper shaft,B_v02b,largest_cc,106,1,1
+53,forearm,407,91,Exposed distal forearm segment above operator thumb,B_v02b,largest_cc,106,0,0
+53,hand,386,116,Operator thumb,B_v02b,largest_cc,106,0,0
+53,palm,455,72,Tapered wooden palm,B_v02b,largest_cc,106,0,0
+58,upper,324,129,Wooden upper shaft,B_v02b,largest_cc,116,1,1
+58,forearm,405,85,Short exposed forearm before wrist,B_v02b,largest_cc,116,0,0
+58,hand,380,112,Operator thumb,B_v02b,largest_cc,116,0,0
+58,palm,458,61,Tapered wooden palm,B_v02b,largest_cc,116,0,0
+62,upper,326,132,Wooden upper shaft,B_v02b,largest_cc,124,1,1
+62,forearm,400,85,Short exposed forearm before wrist,B_v02b,largest_cc,124,0,0
+62,hand,388,105,Operator thumb,B_v02b,largest_cc,124,0,0
+62,palm,447,63,Tapered wooden palm,B_v02b,largest_cc,124,0,0
+67,upper,325,147,Wooden upper shaft,B_v02b,largest_cc,134,1,1
+67,forearm,382,107,Exposed forearm on distal side of thumb,B_v02b,largest_cc,134,0,0
+67,hand,389,126,Operator thumb,B_v02b,largest_cc,134,0,0
+67,palm,409,76,Tapered wooden palm,B_v02b,largest_cc,134,0,0
+47,upper,324,130,Upper shaft before elbow,B_v02b,largest_cc,94,1,1
+47,forearm,417,89,Short exposed forearm before wrist,B_v02b,largest_cc,94,0,0
+47,hand,389,112,Operator thumb,B_v02b,largest_cc,94,0,0
+47,palm,467,72,Tapered wooden palm,B_v02b,largest_cc,94,0,0
+50,upper,321,130,Upper shaft before elbow,B_v02b,largest_cc,100,1,1
+50,forearm,404,88,Exposed distal forearm before wrist,B_v02b,largest_cc,100,0,0
+50,hand,375,111,Operator thumb,B_v02b,largest_cc,100,0,0
+50,palm,455,69,Tapered wooden palm,B_v02b,largest_cc,100,0,0
+0,upper,297,171,Upper shaft core,B_v03a,threshold,0,1,0
+0,forearm,326,219,Forearm shaft core,B_v03a,threshold,0,0,1
+0,palm,343,258,Tapered wooden palm,B_v03a,threshold,0,0,0
+19,upper,299,170,Upper shaft core,B_v03a,threshold,38,1,0
+19,forearm,318,224,Exposed narrow lower shaft at left of thumb,B_v03a,threshold,38,0,1
+19,hand,338,206,Operator thumb,B_v03a,threshold,38,0,0
+27,upper,300,173,Upper shaft core,B_v03a,threshold,54,1,0
+27,hand,332,212,Operator thumb covers forearm,B_v03a,threshold,54,0,0
+36,upper,315,165,Wooden upper shaft,B_v03a,threshold,72,1,1
+36,hand,355,203,Operator thumb,B_v03a,threshold,72,0,0
+38,upper,324,156,Wooden upper shaft,B_v03a,threshold,76,1,1
+38,hand,385,174,Operator thumb,B_v03a,threshold,76,0,0
+39,upper,332,150,Wooden upper shaft,B_v03a,threshold,78,1,1
+39,forearm,382,151,Small exposed proximal shaft just beyond elbow band,B_v03a,threshold,78,0,1
+39,hand,417,165,Operator thumb,B_v03a,threshold,78,0,0
+40,upper,327,145,Wooden upper shaft,B_v03a,threshold,80,1,0
+40,forearm,392,136,Visible shaft to right of elbow band,B_v03a,threshold,80,0,1
+40,hand,430,153,Operator thumb,B_v03a,threshold,80,0,0
+40,palm,482,135,Tapered wood beyond wrist,B_v03a,threshold,80,0,0
+42,upper,330,143,Wooden upper shaft,B_v03a,threshold,84,1,0
+42,forearm,395,127,Wooden forearm,B_v03a,threshold,84,0,1
+42,hand,440,143,Operator thumb,B_v03a,threshold,84,0,0
+44,upper,326,132,Wooden upper shaft,B_v03a,threshold,88,1,0
+44,forearm,393,109,Wooden forearm on elbow side of thumb,B_v03a,threshold,88,0,1
+44,hand,432,119,Operator thumb,B_v03a,threshold,88,0,0
+44,palm,483,86,Tapered wooden palm,B_v03a,threshold,88,0,0
+53,upper,322,130,Wooden upper shaft,B_v03a,threshold,106,1,0
+53,forearm,407,91,Exposed distal forearm segment above operator thumb,B_v03a,threshold,106,0,1
+53,hand,386,116,Operator thumb,B_v03a,threshold,106,0,0
+53,palm,455,72,Tapered wooden palm,B_v03a,threshold,106,0,1
+58,upper,324,129,Wooden upper shaft,B_v03a,threshold,116,1,0
+58,forearm,405,85,Short exposed forearm before wrist,B_v03a,threshold,116,0,1
+58,hand,380,112,Operator thumb,B_v03a,threshold,116,0,0
+58,palm,458,61,Tapered wooden palm,B_v03a,threshold,116,0,1
+62,upper,326,132,Wooden upper shaft,B_v03a,threshold,124,1,0
+62,forearm,400,85,Short exposed forearm before wrist,B_v03a,threshold,124,0,1
+62,hand,388,105,Operator thumb,B_v03a,threshold,124,0,0
+62,palm,447,63,Tapered wooden palm,B_v03a,threshold,124,0,1
+67,upper,325,147,Wooden upper shaft,B_v03a,threshold,134,1,0
+67,forearm,382,107,Exposed forearm on distal side of thumb,B_v03a,threshold,134,0,1
+67,hand,389,126,Operator thumb,B_v03a,threshold,134,0,0
+67,palm,409,76,Tapered wooden palm,B_v03a,threshold,134,0,1
+47,upper,324,130,Upper shaft before elbow,B_v03a,threshold,94,1,0
+47,forearm,417,89,Short exposed forearm before wrist,B_v03a,threshold,94,0,0
+47,hand,389,112,Operator thumb,B_v03a,threshold,94,0,0
+47,palm,467,72,Tapered wooden palm,B_v03a,threshold,94,0,0
+50,upper,321,130,Upper shaft before elbow,B_v03a,threshold,100,1,0
+50,forearm,404,88,Exposed distal forearm before wrist,B_v03a,threshold,100,0,0
+50,hand,375,111,Operator thumb,B_v03a,threshold,100,0,0
+50,palm,455,69,Tapered wooden palm,B_v03a,threshold,100,0,0
+0,upper,297,171,Upper shaft core,B_v03a,largest_cc,0,1,0
+0,forearm,326,219,Forearm shaft core,B_v03a,largest_cc,0,0,1
+0,palm,343,258,Tapered wooden palm,B_v03a,largest_cc,0,0,0
+19,upper,299,170,Upper shaft core,B_v03a,largest_cc,38,1,0
+19,forearm,318,224,Exposed narrow lower shaft at left of thumb,B_v03a,largest_cc,38,0,1
+19,hand,338,206,Operator thumb,B_v03a,largest_cc,38,0,0
+27,upper,300,173,Upper shaft core,B_v03a,largest_cc,54,1,0
+27,hand,332,212,Operator thumb covers forearm,B_v03a,largest_cc,54,0,0
+36,upper,315,165,Wooden upper shaft,B_v03a,largest_cc,72,1,1
+36,hand,355,203,Operator thumb,B_v03a,largest_cc,72,0,0
+38,upper,324,156,Wooden upper shaft,B_v03a,largest_cc,76,1,1
+38,hand,385,174,Operator thumb,B_v03a,largest_cc,76,0,0
+39,upper,332,150,Wooden upper shaft,B_v03a,largest_cc,78,1,1
+39,forearm,382,151,Small exposed proximal shaft just beyond elbow band,B_v03a,largest_cc,78,0,1
+39,hand,417,165,Operator thumb,B_v03a,largest_cc,78,0,0
+40,upper,327,145,Wooden upper shaft,B_v03a,largest_cc,80,1,0
+40,forearm,392,136,Visible shaft to right of elbow band,B_v03a,largest_cc,80,0,1
+40,hand,430,153,Operator thumb,B_v03a,largest_cc,80,0,0
+40,palm,482,135,Tapered wood beyond wrist,B_v03a,largest_cc,80,0,0
+42,upper,330,143,Wooden upper shaft,B_v03a,largest_cc,84,1,0
+42,forearm,395,127,Wooden forearm,B_v03a,largest_cc,84,0,1
+42,hand,440,143,Operator thumb,B_v03a,largest_cc,84,0,0
+44,upper,326,132,Wooden upper shaft,B_v03a,largest_cc,88,1,0
+44,forearm,393,109,Wooden forearm on elbow side of thumb,B_v03a,largest_cc,88,0,1
+44,hand,432,119,Operator thumb,B_v03a,largest_cc,88,0,0
+44,palm,483,86,Tapered wooden palm,B_v03a,largest_cc,88,0,0
+53,upper,322,130,Wooden upper shaft,B_v03a,largest_cc,106,1,0
+53,forearm,407,91,Exposed distal forearm segment above operator thumb,B_v03a,largest_cc,106,0,1
+53,hand,386,116,Operator thumb,B_v03a,largest_cc,106,0,0
+53,palm,455,72,Tapered wooden palm,B_v03a,largest_cc,106,0,1
+58,upper,324,129,Wooden upper shaft,B_v03a,largest_cc,116,1,0
+58,forearm,405,85,Short exposed forearm before wrist,B_v03a,largest_cc,116,0,1
+58,hand,380,112,Operator thumb,B_v03a,largest_cc,116,0,0
+58,palm,458,61,Tapered wooden palm,B_v03a,largest_cc,116,0,1
+62,upper,326,132,Wooden upper shaft,B_v03a,largest_cc,124,1,0
+62,forearm,400,85,Short exposed forearm before wrist,B_v03a,largest_cc,124,0,1
+62,hand,388,105,Operator thumb,B_v03a,largest_cc,124,0,0
+62,palm,447,63,Tapered wooden palm,B_v03a,largest_cc,124,0,1
+67,upper,325,147,Wooden upper shaft,B_v03a,largest_cc,134,1,0
+67,forearm,382,107,Exposed forearm on distal side of thumb,B_v03a,largest_cc,134,0,1
+67,hand,389,126,Operator thumb,B_v03a,largest_cc,134,0,0
+67,palm,409,76,Tapered wooden palm,B_v03a,largest_cc,134,0,1
+47,upper,324,130,Upper shaft before elbow,B_v03a,largest_cc,94,1,0
+47,forearm,417,89,Short exposed forearm before wrist,B_v03a,largest_cc,94,0,0
+47,hand,389,112,Operator thumb,B_v03a,largest_cc,94,0,0
+47,palm,467,72,Tapered wooden palm,B_v03a,largest_cc,94,0,0
+50,upper,321,130,Upper shaft before elbow,B_v03a,largest_cc,100,1,0
+50,forearm,404,88,Exposed distal forearm before wrist,B_v03a,largest_cc,100,0,0
+50,hand,375,111,Operator thumb,B_v03a,largest_cc,100,0,0
+50,palm,455,69,Tapered wooden palm,B_v03a,largest_cc,100,0,0
+0,upper,297,171,Upper shaft core,B_v03b,threshold,0,1,0
+0,forearm,326,219,Forearm shaft core,B_v03b,threshold,0,0,1
+0,palm,343,258,Tapered wooden palm,B_v03b,threshold,0,0,0
+19,upper,299,170,Upper shaft core,B_v03b,threshold,38,1,0
+19,forearm,318,224,Exposed narrow lower shaft at left of thumb,B_v03b,threshold,38,0,1
+19,hand,338,206,Operator thumb,B_v03b,threshold,38,0,0
+27,upper,300,173,Upper shaft core,B_v03b,threshold,54,1,0
+27,hand,332,212,Operator thumb covers forearm,B_v03b,threshold,54,0,0
+36,upper,315,165,Wooden upper shaft,B_v03b,threshold,72,1,1
+36,hand,355,203,Operator thumb,B_v03b,threshold,72,0,0
+38,upper,324,156,Wooden upper shaft,B_v03b,threshold,76,1,1
+38,hand,385,174,Operator thumb,B_v03b,threshold,76,0,0
+39,upper,332,150,Wooden upper shaft,B_v03b,threshold,78,1,1
+39,forearm,382,151,Small exposed proximal shaft just beyond elbow band,B_v03b,threshold,78,0,1
+39,hand,417,165,Operator thumb,B_v03b,threshold,78,0,0
+40,upper,327,145,Wooden upper shaft,B_v03b,threshold,80,1,0
+40,forearm,392,136,Visible shaft to right of elbow band,B_v03b,threshold,80,0,1
+40,hand,430,153,Operator thumb,B_v03b,threshold,80,0,0
+40,palm,482,135,Tapered wood beyond wrist,B_v03b,threshold,80,0,0
+42,upper,330,143,Wooden upper shaft,B_v03b,threshold,84,1,0
+42,forearm,395,127,Wooden forearm,B_v03b,threshold,84,0,1
+42,hand,440,143,Operator thumb,B_v03b,threshold,84,0,0
+44,upper,326,132,Wooden upper shaft,B_v03b,threshold,88,1,0
+44,forearm,393,109,Wooden forearm on elbow side of thumb,B_v03b,threshold,88,0,1
+44,hand,432,119,Operator thumb,B_v03b,threshold,88,0,0
+44,palm,483,86,Tapered wooden palm,B_v03b,threshold,88,0,0
+53,upper,322,130,Wooden upper shaft,B_v03b,threshold,106,1,0
+53,forearm,407,91,Exposed distal forearm segment above operator thumb,B_v03b,threshold,106,0,1
+53,hand,386,116,Operator thumb,B_v03b,threshold,106,0,0
+53,palm,455,72,Tapered wooden palm,B_v03b,threshold,106,0,1
+58,upper,324,129,Wooden upper shaft,B_v03b,threshold,116,1,0
+58,forearm,405,85,Short exposed forearm before wrist,B_v03b,threshold,116,0,1
+58,hand,380,112,Operator thumb,B_v03b,threshold,116,0,0
+58,palm,458,61,Tapered wooden palm,B_v03b,threshold,116,0,1
+62,upper,326,132,Wooden upper shaft,B_v03b,threshold,124,1,0
+62,forearm,400,85,Short exposed forearm before wrist,B_v03b,threshold,124,0,1
+62,hand,388,105,Operator thumb,B_v03b,threshold,124,0,0
+62,palm,447,63,Tapered wooden palm,B_v03b,threshold,124,0,1
+67,upper,325,147,Wooden upper shaft,B_v03b,threshold,134,1,0
+67,forearm,382,107,Exposed forearm on distal side of thumb,B_v03b,threshold,134,0,1
+67,hand,389,126,Operator thumb,B_v03b,threshold,134,0,0
+67,palm,409,76,Tapered wooden palm,B_v03b,threshold,134,0,1
+47,upper,324,130,Upper shaft before elbow,B_v03b,threshold,94,1,0
+47,forearm,417,89,Short exposed forearm before wrist,B_v03b,threshold,94,0,1
+47,hand,389,112,Operator thumb,B_v03b,threshold,94,0,0
+47,palm,467,72,Tapered wooden palm,B_v03b,threshold,94,0,1
+50,upper,321,130,Upper shaft before elbow,B_v03b,threshold,100,1,0
+50,forearm,404,88,Exposed distal forearm before wrist,B_v03b,threshold,100,0,1
+50,hand,375,111,Operator thumb,B_v03b,threshold,100,0,0
+50,palm,455,69,Tapered wooden palm,B_v03b,threshold,100,0,1
+0,upper,297,171,Upper shaft core,B_v03b,largest_cc,0,1,0
+0,forearm,326,219,Forearm shaft core,B_v03b,largest_cc,0,0,1
+0,palm,343,258,Tapered wooden palm,B_v03b,largest_cc,0,0,0
+19,upper,299,170,Upper shaft core,B_v03b,largest_cc,38,1,0
+19,forearm,318,224,Exposed narrow lower shaft at left of thumb,B_v03b,largest_cc,38,0,1
+19,hand,338,206,Operator thumb,B_v03b,largest_cc,38,0,0
+27,upper,300,173,Upper shaft core,B_v03b,largest_cc,54,1,0
+27,hand,332,212,Operator thumb covers forearm,B_v03b,largest_cc,54,0,0
+36,upper,315,165,Wooden upper shaft,B_v03b,largest_cc,72,1,1
+36,hand,355,203,Operator thumb,B_v03b,largest_cc,72,0,0
+38,upper,324,156,Wooden upper shaft,B_v03b,largest_cc,76,1,1
+38,hand,385,174,Operator thumb,B_v03b,largest_cc,76,0,0
+39,upper,332,150,Wooden upper shaft,B_v03b,largest_cc,78,1,1
+39,forearm,382,151,Small exposed proximal shaft just beyond elbow band,B_v03b,largest_cc,78,0,1
+39,hand,417,165,Operator thumb,B_v03b,largest_cc,78,0,0
+40,upper,327,145,Wooden upper shaft,B_v03b,largest_cc,80,1,0
+40,forearm,392,136,Visible shaft to right of elbow band,B_v03b,largest_cc,80,0,1
+40,hand,430,153,Operator thumb,B_v03b,largest_cc,80,0,0
+40,palm,482,135,Tapered wood beyond wrist,B_v03b,largest_cc,80,0,0
+42,upper,330,143,Wooden upper shaft,B_v03b,largest_cc,84,1,0
+42,forearm,395,127,Wooden forearm,B_v03b,largest_cc,84,0,1
+42,hand,440,143,Operator thumb,B_v03b,largest_cc,84,0,0
+44,upper,326,132,Wooden upper shaft,B_v03b,largest_cc,88,1,0
+44,forearm,393,109,Wooden forearm on elbow side of thumb,B_v03b,largest_cc,88,0,1
+44,hand,432,119,Operator thumb,B_v03b,largest_cc,88,0,0
+44,palm,483,86,Tapered wooden palm,B_v03b,largest_cc,88,0,0
+53,upper,322,130,Wooden upper shaft,B_v03b,largest_cc,106,1,0
+53,forearm,407,91,Exposed distal forearm segment above operator thumb,B_v03b,largest_cc,106,0,1
+53,hand,386,116,Operator thumb,B_v03b,largest_cc,106,0,0
+53,palm,455,72,Tapered wooden palm,B_v03b,largest_cc,106,0,1
+58,upper,324,129,Wooden upper shaft,B_v03b,largest_cc,116,1,0
+58,forearm,405,85,Short exposed forearm before wrist,B_v03b,largest_cc,116,0,1
+58,hand,380,112,Operator thumb,B_v03b,largest_cc,116,0,0
+58,palm,458,61,Tapered wooden palm,B_v03b,largest_cc,116,0,1
+62,upper,326,132,Wooden upper shaft,B_v03b,largest_cc,124,1,0
+62,forearm,400,85,Short exposed forearm before wrist,B_v03b,largest_cc,124,0,1
+62,hand,388,105,Operator thumb,B_v03b,largest_cc,124,0,0
+62,palm,447,63,Tapered wooden palm,B_v03b,largest_cc,124,0,1
+67,upper,325,147,Wooden upper shaft,B_v03b,largest_cc,134,1,0
+67,forearm,382,107,Exposed forearm on distal side of thumb,B_v03b,largest_cc,134,0,1
+67,hand,389,126,Operator thumb,B_v03b,largest_cc,134,0,0
+67,palm,409,76,Tapered wooden palm,B_v03b,largest_cc,134,0,1
+47,upper,324,130,Upper shaft before elbow,B_v03b,largest_cc,94,1,0
+47,forearm,417,89,Short exposed forearm before wrist,B_v03b,largest_cc,94,0,1
+47,hand,389,112,Operator thumb,B_v03b,largest_cc,94,0,0
+47,palm,467,72,Tapered wooden palm,B_v03b,largest_cc,94,0,1
+50,upper,321,130,Upper shaft before elbow,B_v03b,largest_cc,100,1,0
+50,forearm,404,88,Exposed distal forearm before wrist,B_v03b,largest_cc,100,0,1
+50,hand,375,111,Operator thumb,B_v03b,largest_cc,100,0,0
+50,palm,455,69,Tapered wooden palm,B_v03b,largest_cc,100,0,1
+0,upper,297,171,Upper shaft core,B_v03c,threshold,0,1,0
+0,forearm,326,219,Forearm shaft core,B_v03c,threshold,0,0,1
+0,palm,343,258,Tapered wooden palm,B_v03c,threshold,0,0,0
+19,upper,299,170,Upper shaft core,B_v03c,threshold,38,1,0
+19,forearm,318,224,Exposed narrow lower shaft at left of thumb,B_v03c,threshold,38,0,1
+19,hand,338,206,Operator thumb,B_v03c,threshold,38,0,0
+27,upper,300,173,Upper shaft core,B_v03c,threshold,54,1,0
+27,hand,332,212,Operator thumb covers forearm,B_v03c,threshold,54,0,0
+36,upper,315,165,Wooden upper shaft,B_v03c,threshold,72,1,1
+36,hand,355,203,Operator thumb,B_v03c,threshold,72,0,0
+38,upper,324,156,Wooden upper shaft,B_v03c,threshold,76,1,1
+38,hand,385,174,Operator thumb,B_v03c,threshold,76,0,0
+39,upper,332,150,Wooden upper shaft,B_v03c,threshold,78,1,1
+39,forearm,382,151,Small exposed proximal shaft just beyond elbow band,B_v03c,threshold,78,0,1
+39,hand,417,165,Operator thumb,B_v03c,threshold,78,0,0
+40,upper,327,145,Wooden upper shaft,B_v03c,threshold,80,1,0
+40,forearm,392,136,Visible shaft to right of elbow band,B_v03c,threshold,80,0,1
+40,hand,430,153,Operator thumb,B_v03c,threshold,80,0,0
+40,palm,482,135,Tapered wood beyond wrist,B_v03c,threshold,80,0,0
+42,upper,330,143,Wooden upper shaft,B_v03c,threshold,84,1,0
+42,forearm,395,127,Wooden forearm,B_v03c,threshold,84,0,1
+42,hand,440,143,Operator thumb,B_v03c,threshold,84,0,0
+44,upper,326,132,Wooden upper shaft,B_v03c,threshold,88,1,0
+44,forearm,393,109,Wooden forearm on elbow side of thumb,B_v03c,threshold,88,0,1
+44,hand,432,119,Operator thumb,B_v03c,threshold,88,0,0
+44,palm,483,86,Tapered wooden palm,B_v03c,threshold,88,0,0
+53,upper,322,130,Wooden upper shaft,B_v03c,threshold,106,1,0
+53,forearm,407,91,Exposed distal forearm segment above operator thumb,B_v03c,threshold,106,0,1
+53,hand,386,116,Operator thumb,B_v03c,threshold,106,0,0
+53,palm,455,72,Tapered wooden palm,B_v03c,threshold,106,0,1
+58,upper,324,129,Wooden upper shaft,B_v03c,threshold,116,1,0
+58,forearm,405,85,Short exposed forearm before wrist,B_v03c,threshold,116,0,1
+58,hand,380,112,Operator thumb,B_v03c,threshold,116,0,0
+58,palm,458,61,Tapered wooden palm,B_v03c,threshold,116,0,1
+62,upper,326,132,Wooden upper shaft,B_v03c,threshold,124,1,0
+62,forearm,400,85,Short exposed forearm before wrist,B_v03c,threshold,124,0,1
+62,hand,388,105,Operator thumb,B_v03c,threshold,124,0,0
+62,palm,447,63,Tapered wooden palm,B_v03c,threshold,124,0,1
+67,upper,325,147,Wooden upper shaft,B_v03c,threshold,134,1,0
+67,forearm,382,107,Exposed forearm on distal side of thumb,B_v03c,threshold,134,0,1
+67,hand,389,126,Operator thumb,B_v03c,threshold,134,0,0
+67,palm,409,76,Tapered wooden palm,B_v03c,threshold,134,0,1
+47,upper,324,130,Upper shaft before elbow,B_v03c,threshold,94,1,0
+47,forearm,417,89,Short exposed forearm before wrist,B_v03c,threshold,94,0,1
+47,hand,389,112,Operator thumb,B_v03c,threshold,94,0,0
+47,palm,467,72,Tapered wooden palm,B_v03c,threshold,94,0,1
+50,upper,321,130,Upper shaft before elbow,B_v03c,threshold,100,1,0
+50,forearm,404,88,Exposed distal forearm before wrist,B_v03c,threshold,100,0,1
+50,hand,375,111,Operator thumb,B_v03c,threshold,100,0,0
+50,palm,455,69,Tapered wooden palm,B_v03c,threshold,100,0,1
+0,upper,297,171,Upper shaft core,B_v03c,largest_cc,0,1,0
+0,forearm,326,219,Forearm shaft core,B_v03c,largest_cc,0,0,1
+0,palm,343,258,Tapered wooden palm,B_v03c,largest_cc,0,0,0
+19,upper,299,170,Upper shaft core,B_v03c,largest_cc,38,1,0
+19,forearm,318,224,Exposed narrow lower shaft at left of thumb,B_v03c,largest_cc,38,0,1
+19,hand,338,206,Operator thumb,B_v03c,largest_cc,38,0,0
+27,upper,300,173,Upper shaft core,B_v03c,largest_cc,54,1,0
+27,hand,332,212,Operator thumb covers forearm,B_v03c,largest_cc,54,0,0
+36,upper,315,165,Wooden upper shaft,B_v03c,largest_cc,72,1,1
+36,hand,355,203,Operator thumb,B_v03c,largest_cc,72,0,0
+38,upper,324,156,Wooden upper shaft,B_v03c,largest_cc,76,1,1
+38,hand,385,174,Operator thumb,B_v03c,largest_cc,76,0,0
+39,upper,332,150,Wooden upper shaft,B_v03c,largest_cc,78,1,1
+39,forearm,382,151,Small exposed proximal shaft just beyond elbow band,B_v03c,largest_cc,78,0,1
+39,hand,417,165,Operator thumb,B_v03c,largest_cc,78,0,0
+40,upper,327,145,Wooden upper shaft,B_v03c,largest_cc,80,1,0
+40,forearm,392,136,Visible shaft to right of elbow band,B_v03c,largest_cc,80,0,1
+40,hand,430,153,Operator thumb,B_v03c,largest_cc,80,0,0
+40,palm,482,135,Tapered wood beyond wrist,B_v03c,largest_cc,80,0,0
+42,upper,330,143,Wooden upper shaft,B_v03c,largest_cc,84,1,0
+42,forearm,395,127,Wooden forearm,B_v03c,largest_cc,84,0,1
+42,hand,440,143,Operator thumb,B_v03c,largest_cc,84,0,0
+44,upper,326,132,Wooden upper shaft,B_v03c,largest_cc,88,1,0
+44,forearm,393,109,Wooden forearm on elbow side of thumb,B_v03c,largest_cc,88,0,1
+44,hand,432,119,Operator thumb,B_v03c,largest_cc,88,0,0
+44,palm,483,86,Tapered wooden palm,B_v03c,largest_cc,88,0,0
+53,upper,322,130,Wooden upper shaft,B_v03c,largest_cc,106,1,0
+53,forearm,407,91,Exposed distal forearm segment above operator thumb,B_v03c,largest_cc,106,0,1
+53,hand,386,116,Operator thumb,B_v03c,largest_cc,106,0,0
+53,palm,455,72,Tapered wooden palm,B_v03c,largest_cc,106,0,1
+58,upper,324,129,Wooden upper shaft,B_v03c,largest_cc,116,1,0
+58,forearm,405,85,Short exposed forearm before wrist,B_v03c,largest_cc,116,0,1
+58,hand,380,112,Operator thumb,B_v03c,largest_cc,116,0,0
+58,palm,458,61,Tapered wooden palm,B_v03c,largest_cc,116,0,1
+62,upper,326,132,Wooden upper shaft,B_v03c,largest_cc,124,1,0
+62,forearm,400,85,Short exposed forearm before wrist,B_v03c,largest_cc,124,0,1
+62,hand,388,105,Operator thumb,B_v03c,largest_cc,124,0,0
+62,palm,447,63,Tapered wooden palm,B_v03c,largest_cc,124,0,1
+67,upper,325,147,Wooden upper shaft,B_v03c,largest_cc,134,1,0
+67,forearm,382,107,Exposed forearm on distal side of thumb,B_v03c,largest_cc,134,0,1
+67,hand,389,126,Operator thumb,B_v03c,largest_cc,134,0,0
+67,palm,409,76,Tapered wooden palm,B_v03c,largest_cc,134,0,1
+47,upper,324,130,Upper shaft before elbow,B_v03c,largest_cc,94,1,0
+47,forearm,417,89,Short exposed forearm before wrist,B_v03c,largest_cc,94,0,1
+47,hand,389,112,Operator thumb,B_v03c,largest_cc,94,0,0
+47,palm,467,72,Tapered wooden palm,B_v03c,largest_cc,94,0,1
+50,upper,321,130,Upper shaft before elbow,B_v03c,largest_cc,100,1,0
+50,forearm,404,88,Exposed distal forearm before wrist,B_v03c,largest_cc,100,0,1
+50,hand,375,111,Operator thumb,B_v03c,largest_cc,100,0,0
+50,palm,455,69,Tapered wooden palm,B_v03c,largest_cc,100,0,1

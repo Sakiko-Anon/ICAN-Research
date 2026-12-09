@@ -1,0 +1,11 @@
+mocap_start,mocap_end,forearm_visibility,upper_visibility,observation
+0,15,VISIBLE,VISIBLE,Wooden forearm shaft is unobstructed; operator approaches after M10.
+16,19,PARTIAL,VISIBLE,Thumb moves over elbow-side forearm; part of shaft remains separable below thumb.
+20,20,UNCERTAIN,VISIBLE,Small tan strip below thumb could include distal forearm or wooden wrist/palm; no reliable forearm interior.
+21,35,OCCLUDED,VISIBLE,Fingers cover the elbow-to-wrist shaft; upper shaft remains visible and wood/bright edges behind grip do not identify forearm pixels.
+36,37,OCCLUDED,VISIBLE,As upper arm lifts the hand still covers the forearm shaft; historical return of an ID3 mask does not establish physical visibility.
+38,38,UNCERTAIN,VISIBLE,Elbow collar becomes visible; it is unclear whether the light sliver contains forearm shaft.
+39,39,PARTIAL,VISIBLE,Short proximal forearm and narrow distal wooden strip emerge on opposite sides of thumb; poor anchor.
+40,45,PARTIAL,VISIBLE,Elbow seam and contiguous proximal forearm are visible; operator still covers part of shaft before wrist/palm.
+46,66,PARTIAL,VISIBLE,Thumb slides toward the elbow and covers part of forearm. Distal shaft and tapered wooden palm can often be differentiated; exact elbow boundary is hidden on several frames.
+67,67,PARTIAL,VISIBLE,Upper shaft and elbow band visible; thumb conceals proximal forearm and distal shaft reappears at a steep angle.

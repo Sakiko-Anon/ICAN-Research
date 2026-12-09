@@ -1,0 +1,4 @@
+# Preserve the exact archived bytes recorded by SHA256.
+* -text
+*.sh text eol=lf
+logs/** whitespace=-blank-at-eol,cr-at-eol

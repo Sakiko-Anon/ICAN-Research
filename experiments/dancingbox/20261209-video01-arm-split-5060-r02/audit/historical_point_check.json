@@ -1,0 +1,18 @@
+{
+  "A_v01": {
+    "ply_vertex_counts_matched": 68,
+    "object_xyz_and_confidence_arrays_matched": 204
+  },
+  "B_v01": {
+    "ply_vertex_counts_matched": 68,
+    "object_xyz_and_confidence_arrays_matched": 272
+  },
+  "B_v02a": {
+    "ply_vertex_counts_matched": 68,
+    "object_xyz_and_confidence_arrays_matched": 272
+  },
+  "B_v02b": {
+    "ply_vertex_counts_matched": 68,
+    "object_xyz_and_confidence_arrays_matched": 272
+  }
+}

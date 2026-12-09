@@ -1,0 +1,66 @@
+{
+  "experiment_id": "20261209-video01-arm-split-5060-r02",
+  "title": "DancingBox 左臂分段 SAM2 遮挡恢复与多关键帧传播修复",
+  "module": "DancingBox",
+  "owner": "Master",
+  "date": "2026-12-09",
+  "base_commit": "e644a5fa6573af2b339555ff0bc3eebe2c50760a",
+  "environment": {
+    "platform": "WSL2 Ubuntu 22.04.5",
+    "gpu": "RTX 5060 Laptop 8151 MiB",
+    "conda": "s1bbox",
+    "python": "3.10.22",
+    "torch": "2.14.1+cu130"
+  },
+  "scope": {
+    "mocap_first": 0,
+    "mocap_last": 67,
+    "sampling_step": 2,
+    "mocap_fps": 15,
+    "source_fps": 30,
+    "width": 504,
+    "height": 504
+  },
+  "model": {
+    "arch": "SAM2.1 Hiera Large",
+    "config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+    "checkpoint": "dancingbox/DancingBox/step1_bbox/sam2/checkpoints/sam2.1_hiera_large.pt",
+    "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+    "precision": "BF16 autocast with TF32",
+    "seed": 0,
+    "apply_postprocessing": true,
+    "add_all_frames_to_correct_as_cond": true,
+    "clear_non_cond_mem_around_input": false,
+    "non_overlap_masks": false,
+    "non_overlap_masks_for_mem_enc": false,
+    "offload_video_to_cpu": false,
+    "offload_state_to_cpu": false,
+    "mask_threshold": 0,
+    "connectivity": 8
+  },
+  "timeline": {
+    "recovery_anchor": {
+      "mocap": 40,
+      "source": 80
+    },
+    "mid_anchor": {
+      "mocap": 53,
+      "source": 106
+    }
+  },
+  "baselines": [
+    "A_v01",
+    "B_v01",
+    "B_v02a",
+    "B_v02b"
+  ],
+  "history": "20261209-video01-arm-split-5090-r01",
+  "task": {
+    "local": "ENG-8",
+    "feishu_related": "T-001",
+    "research_question": "RQ-001"
+  },
+  "reproduction": "scripts/run_local.sh",
+  "acceptance": "PARTIAL",
+  "cotracker3_executed": false
+}
