@@ -240,9 +240,9 @@
     },
     {
       "path": "COMMANDS.md",
-      "size_bytes": 2286,
+      "size_bytes": 2316,
       "storage": "github",
-      "sha256": "893777ee75d002adac1648991011d5513af5ae5d313a405d958398089623281e"
+      "sha256": "5903127682a0c1f315352b12b855a14e0d69cce34ef5cda0fbdbeee59e05efbc"
     },
     {
       "path": "comparison/action_timing.csv",
@@ -326,9 +326,9 @@
     },
     {
       "path": "FAILURE_ANALYSIS.md",
-      "size_bytes": 1863,
+      "size_bytes": 2051,
       "storage": "github",
-      "sha256": "adca1b2096bc9b01b76cd93d6da2caafe806316be845873d27aabe13f451f6d1"
+      "sha256": "c9e4b733b8bc1c26b79d8743a4342fc290adb886df45a4785513ba3e25338c66"
     },
     {
       "path": "input_quality/arm_chain_visualization.mp4",
@@ -557,7 +557,7 @@
       "path": "SHA256SUMS.txt",
       "size_bytes": 7827,
       "storage": "github",
-      "sha256": "8fc54b6909d1617de8da515b718b2492169f4c188ed7d22983238e209e058458"
+      "sha256": "19197e13951ea205894339b186d7e8d70146de57942728a3f630d3d50a544c64"
     },
     {
       "path": "source_audit/coordinate_audit.md",
@@ -636,9 +636,9 @@
   ],
   "file_summary": {
     "total_files": 84,
-    "total_bytes": 29699442,
+    "total_bytes": 29699660,
     "github_files": 71,
-    "github_bytes": 6181169,
+    "github_bytes": 6181387,
     "local_only_files": 13,
     "local_only_bytes": 23518273,
     "large_github_files": []

@@ -26,7 +26,7 @@
 
     $id = '20261210-video01-fidelity-diagnosis-r01'
     $ref = 'origin/codex/video01-fidelity-diagnosis-r01'
-    python tools/feishu_sync.py --dry-run --check-remote --only $id --archive-ref $ref
-    python tools/feishu_sync.py --only $id --archive-ref $ref
+    python tools/feishu_sync.py --directory $d --dry-run --check-remote --only $id --archive-ref $ref
+    python tools/feishu_sync.py --directory $d --only $id --archive-ref $ref
 
 同步完成后回读对应实验记录，核对实验 ID、运行状态、GitHub 报告和云盘档案。源片画面与角色二进制保存在团队云盘及原档案。

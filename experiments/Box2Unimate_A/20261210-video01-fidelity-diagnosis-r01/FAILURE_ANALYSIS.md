@@ -17,3 +17,4 @@
 - 条件滑窗首窗复用冻结原窗，无独立 window_000.npz。查阅历史执行程序后使用原窗回读。两次失败保存在 model_smoke_attempt01.log 和 model_smoke_attempt02.log。
 - PowerShell 读取动作时序 CSV 时列名大小写冲突。秒列已改为 peak_wrist_y_time_sec，指标重新生成。
 - 验证曾直接比较 Blender Z-up 与模型 Y-up，然后误读 GLB 首键需要从时间零开始。改用已知轴变换和 370/30 s 的实际键跨度，重验通过，见 verify_attempt01.log 和 verify_attempt02.log。GLB 首键为 1/30 s，MP4 按 S0 从时间零播放。
+- 飞书预览初次扫描整个实验树，邻近历史运行的 execution 为字符串，仓库同步脚本解析中止。将目录限定到本轮后重试，历史档案无需改动。
