@@ -1,0 +1,17 @@
+official-rig input FK difference vs adapter world BU 1.3935184626223673e-06
+Traceback (most recent call last):
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-fidelity-diagnosis-r01\scripts\model_audit.py", line 388, in <module>
+    main(args.smoke)
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-fidelity-diagnosis-r01\scripts\model_audit.py", line 161, in main
+    win, keep, entries = condition_metrics(tag, branch, names, mean, std, valid, smoke)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-fidelity-diagnosis-r01\scripts\model_audit.py", line 65, in condition_metrics
+    raw = nload(path)
+          ^^^^^^^^^^^
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-fidelity-diagnosis-r01\scripts\common.py", line 61, in nload
+    with np.load(path) as data:
+         ^^^^^^^^^^^^^
+  File "C:\Users\felix\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\lib\_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Projects\\SSH\\ican\\experiments\\Box2Unimate_A\\20261210-video01-unimate-stitch-r01\\conditioned_sliding\\dense_42\\window_000.npz'

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-fidelity-diagnosis-r01\scripts\verify.py", line 141, in <module>
+    main()
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-fidelity-diagnosis-r01\scripts\verify.py", line 62, in main
+    assert maximum < .001
+           ^^^^^^^^^^^^^^
+AssertionError

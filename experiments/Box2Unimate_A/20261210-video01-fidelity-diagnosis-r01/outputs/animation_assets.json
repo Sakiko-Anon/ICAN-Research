@@ -1,0 +1,652 @@
+{
+  "fixed_ik": {
+    "motion": {
+      "glb": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/fixed_ik/motion.glb",
+        "bytes": 1845328,
+        "sha256": "75e5b8377dec750d4c3be65eb40acc319e31db85b05f5f93ae44aa2eb910186c"
+      },
+      "fbx": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/fixed_ik/motion.fbx",
+        "bytes": 3094972,
+        "sha256": "4936cc14a66a44d17296cbc425ef685e490f49bc3af0ac5771bb103f15ffdc33"
+      },
+      "npz": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/fixed_ik/motion.npz",
+        "bytes": 1101385,
+        "sha256": "ad3e6c1a431018f7413429acc0c4c2b81f66c82084639ff2f534659348d9bf9a"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/fixed_ik/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "339a291fa0a47cd75d02b11675db2ad4d8cad35e9991b725eda1b6576894574b"
+        },
+        "max_fk_position_delta_BU": 2.1280284192308614e-06,
+        "valid_wrist_proxy_RMS_BU": 4.140004513967316e-07
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/fixed_ik/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "156c4e8fdb03aecca9977daf26dcb0a1307184e7ea8e4f2c6dc7b61543aaafc9"
+        },
+        "max_fk_position_delta_BU": 2.790931257230917e-06,
+        "valid_wrist_proxy_RMS_BU": 9.83305033052697e-07
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 3,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667,
+    "verified_identical_delivery": [
+      {
+        "path": "experiments/Box2Unimate_A/20261210-video01-fidelity-diagnosis-r01/artifacts/IK/motion.glb",
+        "bytes": 1845328,
+        "sha256": "75e5b8377dec750d4c3be65eb40acc319e31db85b05f5f93ae44aa2eb910186c"
+      },
+      {
+        "path": "experiments/Box2Unimate_A/20261210-video01-fidelity-diagnosis-r01/artifacts/IK/motion.fbx",
+        "bytes": 3094972,
+        "sha256": "4936cc14a66a44d17296cbc425ef685e490f49bc3af0ac5771bb103f15ffdc33"
+      },
+      {
+        "path": "experiments/Box2Unimate_A/20261210-video01-fidelity-diagnosis-r01/artifacts/IK/motion.mp4",
+        "bytes": 124076,
+        "sha256": "17f9bed16f0f1fd1573c49f2d0f8e30fdda7c3312fd21c896d4bf3b9fb9c4126"
+      }
+    ]
+  },
+  "linear_fixed_ik": {
+    "motion": {
+      "glb": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/linear_fixed_ik/motion.glb",
+        "bytes": 1845328,
+        "sha256": "0f899324b4bb7e6c34e754c93df89dcebb47f9cbc659d9c51c6413f05c1645f3"
+      },
+      "fbx": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/linear_fixed_ik/motion.fbx",
+        "bytes": 3094652,
+        "sha256": "867c9d7fd5dc06dae26b6ff7f474860da1def85a483927950d181802e1adb13d"
+      },
+      "npz": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/linear_fixed_ik/motion.npz",
+        "bytes": 1101385,
+        "sha256": "c51a15194969c2cba46e09e3c90fa30972185e1a867875d540ec83be10937e6d"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/linear_fixed_ik/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "532b7cbd6d8a93203d56194f602453257f5d98e70f062bd5bef53e72a7c11e43"
+        },
+        "max_fk_position_delta_BU": 2.1280284192308614e-06,
+        "valid_wrist_proxy_RMS_BU": 0.011063308008570912
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/linear_fixed_ik/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "6bd945188ae780c2f6b83a9c0c33133d8fe4bd5018f012061c94f1f095dddfa4"
+        },
+        "max_fk_position_delta_BU": 2.790931257230917e-06,
+        "valid_wrist_proxy_RMS_BU": 0.011063473931226812
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 3,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667,
+    "verified_identical_delivery": [
+      {
+        "path": "experiments/Box2Unimate_A/20261210-video01-fidelity-diagnosis-r01/artifacts/Linear/motion.glb",
+        "bytes": 1845328,
+        "sha256": "0f899324b4bb7e6c34e754c93df89dcebb47f9cbc659d9c51c6413f05c1645f3"
+      },
+      {
+        "path": "experiments/Box2Unimate_A/20261210-video01-fidelity-diagnosis-r01/artifacts/Linear/motion.fbx",
+        "bytes": 3094652,
+        "sha256": "867c9d7fd5dc06dae26b6ff7f474860da1def85a483927950d181802e1adb13d"
+      },
+      {
+        "path": "experiments/Box2Unimate_A/20261210-video01-fidelity-diagnosis-r01/artifacts/Linear/motion.mp4",
+        "bytes": 127356,
+        "sha256": "65473ad4d811f73859913fe53699a7975e5f91adfd8de4933a3228c836f0ae5f"
+      }
+    ]
+  },
+  "dense_42": {
+    "motion": {
+      "glb": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/motion.glb",
+        "bytes": 2065452,
+        "sha256": "fc2ee5f4d13649c5581665622c9a3921dbd4d436636aede6798967260d893afc"
+      },
+      "fbx": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/motion.fbx",
+        "bytes": 3250700,
+        "sha256": "48ac2d6a2c5aec71f051ea09394d894ac6cdf7e4d58ddd1cd52bfa6af0a2c7b1"
+      },
+      "npz": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/motion.npz",
+        "bytes": 1090968,
+        "sha256": "c549dc3117c8c5cfbf1c5295875aeb120e23ebc87fa988f125e5682b3b446ac2"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "9b881d8df6649a333267675eb9263669b99cfa1aadd040b0e4b544602b8ae4c6"
+        },
+        "max_fk_position_delta_BU": 2.0962656484391714e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7626262215595686
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "5960b45f5df95e0372d97cffcee4b7fd59bd318ea7c1bc24b95956ffb0020dbc"
+        },
+        "max_fk_position_delta_BU": 3.5654306835648814e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7626265496276368
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 40,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667
+  },
+  "dense_43": {
+    "motion": {
+      "glb": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/motion.glb",
+        "bytes": 2065444,
+        "sha256": "f5312b5a5dd3647d1d8b998a75201631395b3a277394f05420ac36b5af04038e"
+      },
+      "fbx": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/motion.fbx",
+        "bytes": 3249548,
+        "sha256": "908795b4422d107ed78748042df231aefd85b0ddf74861af45eb44eb3cb58d1a"
+      },
+      "npz": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/motion.npz",
+        "bytes": 1090968,
+        "sha256": "506c49f2e2fb7db5961ef50ad36b1438c65f5399a25e5c72c1970faeb04650f9"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "cc35319b50f01bf87907fadb6c9da016e9f67ca574118731c681283edc3c8859"
+        },
+        "max_fk_position_delta_BU": 1.8112519285663356e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7484444528885426
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "fdf816859027634fbf1c5086371198e844f4a85895b6b2666bca5cba68e2b2ad"
+        },
+        "max_fk_position_delta_BU": 2.640804842371839e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7484448715087751
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 40,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667
+  },
+  "sparse_42": {
+    "motion": {
+      "glb": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/motion.glb",
+        "bytes": 2065448,
+        "sha256": "4e54ea08d595b3200948fc541a997059cfd8dd4406055b7f17f7795f9e528155"
+      },
+      "fbx": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/motion.fbx",
+        "bytes": 3250108,
+        "sha256": "d141f1b7d8cdb7ba4d3791e37ce7124a37bd72788be73a152aea4038a5a10578"
+      },
+      "npz": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/motion.npz",
+        "bytes": 1090968,
+        "sha256": "b0e0ec53f4a6fe8515f682b99d8c91c5727524dec23c61777fe9e21fe20eb5e2"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "6e234f5a84d2fbe18c64386e0a209fb0c34385d123d70eddf4be142a16805b8d"
+        },
+        "max_fk_position_delta_BU": 2.0913365264531376e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7818952244439488
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "003463ab89ee4ba2907928ec152e26d6930b587f933036b39855d4cb08353c01"
+        },
+        "max_fk_position_delta_BU": 3.496984491801442e-06,
+        "valid_wrist_proxy_RMS_BU": 0.781896013573608
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 40,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667
+  },
+  "sparse_43": {
+    "motion": {
+      "glb": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/motion.glb",
+        "bytes": 2065448,
+        "sha256": "1e96476e21b573b4efea1cc79ddc029a080e11a4f4148f1347c8ff48dcbf6d40"
+      },
+      "fbx": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/motion.fbx",
+        "bytes": 3249132,
+        "sha256": "38dde313b17e5fd9959525120ab2f97f25bb6d93eed202788c6c0c2d423c49d9"
+      },
+      "npz": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/motion.npz",
+        "bytes": 1090968,
+        "sha256": "a9dd22422c36afbdaeae2001627dc7fc3947c0f12568eb38af2d220dbd9e2111"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "544cd579632a0d904471941b952776129aba5f2032ced0d562a8d6e9ce017cf0"
+        },
+        "max_fk_position_delta_BU": 1.7356874955705155e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7644334162007378
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "8f4a45decadec2cf11ebf9c19a14d6f9a17cd10a15b1edc9d2376b111088856e"
+        },
+        "max_fk_position_delta_BU": 2.8800658967387988e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7644340274112856
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 40,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667
+  },
+  "overlap_blend_dense_42": {
+    "motion": {
+      "glb": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_42/motion.glb",
+        "bytes": 2065452,
+        "sha256": "e32453a1db9ff6378781312034bb3f4eeac0ce46a8743b31146326e1116cbc79"
+      },
+      "fbx": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_42/motion.fbx",
+        "bytes": 3251116,
+        "sha256": "16cd12222fa7fb233a283eb0552265a6a7c6f9d898fba5be6cfd21ff3b562342"
+      },
+      "npz": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_42/motion.npz",
+        "bytes": 4647261,
+        "sha256": "7a5775d16932d5fcc51b7fe93aff647ea705cdb2800995b772cf1bc1d1d5c988"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_42/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "deddd5e7cb47b905d122a9b19c275d3875b86e569c8b9995b09996c439fa8463"
+        },
+        "max_fk_position_delta_BU": 2.1905767888964466e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7605941100739007
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_42/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "02205c943dc154e92ef11d373dc0ba5a6c1295e8f958ec8a1303d45ce857ca87"
+        },
+        "max_fk_position_delta_BU": 3.418445149320278e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7605944546345685
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 40,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667
+  },
+  "overlap_blend_dense_43": {
+    "motion": {
+      "glb": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_43/motion.glb",
+        "bytes": 2065444,
+        "sha256": "e8486ab655f16b043afbe4aa5f6f92a323f93b4e46c479678b7f618c5e42f5e8"
+      },
+      "fbx": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_43/motion.fbx",
+        "bytes": 3249340,
+        "sha256": "7cfef455a80324b57b4a6c92f3a94973c757ed5ca09f5c614b3433a37622ed4d"
+      },
+      "npz": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_43/motion.npz",
+        "bytes": 4645702,
+        "sha256": "665da65bd1d340584b4bedce014a473d8ae6a0520bd093a118ee7812e12da417"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_43/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "cf52aafae45dc41b3ddd1bdb0aa58cba8d66b94a50dcc7d78a6e331c8ad5abfc"
+        },
+        "max_fk_position_delta_BU": 1.8112519285663356e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7564724085046303
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_43/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "d83fa8cff3591bbec7976e0e81c445865dc13671e2e626fa3af45f20898faf36"
+        },
+        "max_fk_position_delta_BU": 2.681204944465418e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7564728744265514
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 40,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667
+  },
+  "overlap_blend_sparse_42": {
+    "motion": {
+      "glb": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_42/motion.glb",
+        "bytes": 2065448,
+        "sha256": "1a93674827be31fe527a360367c3dc0fb0885dc489dd25f729f61cc5430757ae"
+      },
+      "fbx": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_42/motion.fbx",
+        "bytes": 3250508,
+        "sha256": "5a90dc2dbf696277c68b368112b16c985bb2e464af85c2953d4262980a958ddd"
+      },
+      "npz": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_42/motion.npz",
+        "bytes": 4646975,
+        "sha256": "a580272dabd6d17f1c7b39e0a91ddf58529d6156edaf8af48f1a67d4421afd21"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_42/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "242cfde6690da0cb0a4e4558fbbf9f01021fab467cafa1a86f00f79719599907"
+        },
+        "max_fk_position_delta_BU": 2.0913365264531376e-06,
+        "valid_wrist_proxy_RMS_BU": 0.780129953071475
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_42/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "c5546737019f44bf52222d59a9be5bd10d9378dadc9d8c56b5a97cf6a4b04f61"
+        },
+        "max_fk_position_delta_BU": 3.174658810296754e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7801307291158951
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 40,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667
+  },
+  "overlap_blend_sparse_43": {
+    "motion": {
+      "glb": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_43/motion.glb",
+        "bytes": 2065448,
+        "sha256": "15460c88fee700e8d65319cdf4b2c115280c35e5695f55d226f3d09f7b550f3b"
+      },
+      "fbx": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_43/motion.fbx",
+        "bytes": 3248876,
+        "sha256": "fe4e5d270dfdc0acfb92def890d6f70b9ecb191ba7ccf8c2ada2c2ffac1770a6"
+      },
+      "npz": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_43/motion.npz",
+        "bytes": 4645615,
+        "sha256": "1826700ce4672298da121709dec52bf158d4813361768a0470125506a43c733b"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_43/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "add497976fda04ad8af9fc345a87a3c77b4e7d05a96ac34e0eaf91f52a8e5d43"
+        },
+        "max_fk_position_delta_BU": 1.7356874955705155e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7728368984681256
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_43/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "14d195dfd935647657d136de15d8f1153b8c925ff10be6bf57a8a186cddd10ef"
+        },
+        "max_fk_position_delta_BU": 2.8800658967387988e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7728375169817474
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 40,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667
+  },
+  "conditioned_sliding_dense_42": {
+    "motion": {
+      "glb": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/motion.glb",
+        "bytes": 2065440,
+        "sha256": "aba052aaa3b00301ba699826d6e7525859d4ae817bc630a15bff88d068b203d8"
+      },
+      "fbx": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/motion.fbx",
+        "bytes": 3247228,
+        "sha256": "7c27bb412774de149dec4846bdce6c4c0136ca42f1d641b690296a119293a3c3"
+      },
+      "npz": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/motion.npz",
+        "bytes": 4648080,
+        "sha256": "22f37ef332c9cb326a01d681dd6e4d676fbb83f4e8c1d8b1a3139f5099b19361"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "6c8af6b26ec8c8c673a9a596cf7c41389535bd8a7e42a0d58f19cc98e8d090c7"
+        },
+        "max_fk_position_delta_BU": 2.1462617522772066e-06,
+        "valid_wrist_proxy_RMS_BU": 0.789538637722983
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "3912522773622ff7945f2e10034fc220111d1afe0adbf950690b140d6470e9fa"
+        },
+        "max_fk_position_delta_BU": 3.0002259137050304e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7895391155985332
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 40,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667
+  },
+  "conditioned_sliding_dense_43": {
+    "motion": {
+      "glb": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/motion.glb",
+        "bytes": 2065456,
+        "sha256": "308dc38950a9baf331e60646f7ba1bf70d6b19ba7c19f261d760a9082c1263a9"
+      },
+      "fbx": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/motion.fbx",
+        "bytes": 3248524,
+        "sha256": "3edbab62e72898c1567174be17bff31c79cfce9cc4a60ae6f504eee3387f60a2"
+      },
+      "npz": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/motion.npz",
+        "bytes": 4644801,
+        "sha256": "50d41974b06a1ada52dbe7020f673feddf641a7690fd0c5d088eeb67c672ced9"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "d0d339ed6878f0bb15d0a12be01649bbdfc90e2cf2edcc09b68d5d62cd480f63"
+        },
+        "max_fk_position_delta_BU": 1.9207020138517375e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7445663557695269
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "62e7d9bd03ea44961062226e12a70d2c8530f1618853d4c9dcc5a59701eae70c"
+        },
+        "max_fk_position_delta_BU": 2.7723558050456708e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7445669078086943
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 40,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667
+  },
+  "conditioned_sliding_sparse_42": {
+    "motion": {
+      "glb": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/motion.glb",
+        "bytes": 2065452,
+        "sha256": "f16f45cfeaa4ba6d7b92f5d02dd315a8463fcc484ac4c207e926bcb48bcb23b5"
+      },
+      "fbx": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/motion.fbx",
+        "bytes": 3247132,
+        "sha256": "b4cb81ebcf4968d865b7a544b2128f227cf9b24f7039d11f5fd3dd1b114db160"
+      },
+      "npz": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/motion.npz",
+        "bytes": 4647503,
+        "sha256": "b3a68ccf9c3ca74a36266533395e2e4e3a9721928e69487cac5e42ecec7c6a98"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "9e9763f3adb74bdf4c3d30156720b04c3adfc912df758d49414187ed79f7f95f"
+        },
+        "max_fk_position_delta_BU": 1.8950842270459549e-06,
+        "valid_wrist_proxy_RMS_BU": 0.8071292634264688
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "fb7cb00cbb0dcc9f95c1c197d17d92297db02d2c4bb2855f31c05abd8e485bc8"
+        },
+        "max_fk_position_delta_BU": 3.3242323146073705e-06,
+        "valid_wrist_proxy_RMS_BU": 0.8071298194596666
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 40,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667
+  },
+  "conditioned_sliding_sparse_43": {
+    "motion": {
+      "glb": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/motion.glb",
+        "bytes": 2065448,
+        "sha256": "817c2f39d9c147a5eb51f96fb81946e66b0d79b4b8c993df69411ad8b8ed2640"
+      },
+      "fbx": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/motion.fbx",
+        "bytes": 3249004,
+        "sha256": "68efdfd0a70bc0bee76ca65a33bae8e8d2c189ee1a98841760e9501ceb42bc77"
+      },
+      "npz": {
+        "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/motion.npz",
+        "bytes": 4644255,
+        "sha256": "7417caa08f00cf4a7f7b363a20bd4f8a9af73755827a03d8a36c195cc2b1cd66"
+      }
+    },
+    "historical_blender_readback": {
+      "glb": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/readback_glb.npz",
+          "bytes": 1099263,
+          "sha256": "fc199c5816871232fa73df9f5d8c519ec1a2a0a9f014602191cb1f418312fc24"
+        },
+        "max_fk_position_delta_BU": 2.1250919819125207e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7625460670869715
+      },
+      "fbx": {
+        "file": {
+          "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/readback_fbx.npz",
+          "bytes": 1099263,
+          "sha256": "a58b6959b1e64bd07b5053b021cebd7f9e65798ee37bac7ec83bf87e85833f7f"
+        },
+        "max_fk_position_delta_BU": 2.5460791365276157e-06,
+        "valid_wrist_proxy_RMS_BU": 0.7625466482209845
+      }
+    },
+    "glb_skin_count": 1,
+    "glb_joint_count": 52,
+    "glb_tracks_with_371_keys": 40,
+    "glb_first_key_s": 0.03333333333333333,
+    "glb_last_key_s": 12.366666666666667
+  }
+}

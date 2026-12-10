@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-fidelity-diagnosis-r01\scripts\model_audit.py", line 387, in <module>
+    main(args.smoke)
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-fidelity-diagnosis-r01\scripts\model_audit.py", line 156, in main
+    np.testing.assert_allclose(fit_ref_fk[:-1] / scale, ref[:-1], atol=1e-6)
+  File "C:\Users\felix\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\testing\_private\utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "C:\Users\felix\AppData\Local\Programs\Python\Python311\Lib\site-packages\numpy\testing\_private\utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Not equal to tolerance rtol=1e-07, atol=1e-06
+
+Mismatched elements: 370 / 57720 (0.641%)
+First 5 mismatches are at indices:
+ [0, 51, 1]: 1.454219193247955 (ACTUAL), 1.4542177997294925 (DESIRED)
+ [1, 51, 1]: 1.4547410216071957 (ACTUAL), 1.4547396280887335 (DESIRED)
+ [2, 51, 1]: 1.455262849966437 (ACTUAL), 1.4552614564479747 (DESIRED)
+ [3, 51, 1]: 1.4621107009427665 (ACTUAL), 1.4621093074243048 (DESIRED)
+ [4, 51, 1]: 1.4689585519190973 (ACTUAL), 1.4689571584006351 (DESIRED)
+Max absolute difference among violations: 1.39351846e-06
+Max relative difference among violations: 9.67314566e-07
+ ACTUAL: array([[[ 0.000000e+00,  1.056354e+00,  0.000000e+00],
+        [-5.027484e-08,  1.158170e+00,  1.315197e-03],
+        [-8.207784e-02,  9.888374e-01, -1.599555e-02],...
+ DESIRED: array([[[ 1.902424e-17,  1.056354e+00, -7.285839e-17],
+        [-5.065513e-08,  1.158170e+00,  1.315204e-03],
+        [-8.207787e-02,  9.888373e-01, -1.599557e-02],...

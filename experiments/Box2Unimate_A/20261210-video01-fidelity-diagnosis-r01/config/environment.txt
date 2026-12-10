@@ -1,0 +1,10 @@
+Python 3.11.9
+numpy 2.4.2
+scipy 1.17.1
+Pillow 13.0.0
+matplotlib 3.11.2
+ffmpeg version 9.0-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 9.0-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers
+Initial workspace code SHA: 4edee187f4e59a751c7b7d6ad56bc10adf7a3a15
+Historical UniMate SHA: b78c7807df7cf4231d4e67f8d0ece29c5e11025b
+This run used CPU only. Archived Blender readback verified using X-Bot Y-up to Blender Z-up axis transform.

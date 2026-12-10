@@ -1,0 +1,59 @@
+{
+  "videos": [
+    {
+      "path": "source_audit/keyframe_comparison.mp4",
+      "codec_name": "h264",
+      "width": 1056,
+      "height": 432,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "nb_read_frames": "371",
+      "full_decode": "PASS",
+      "sha256": "7e0cf8a4f4d8cd4b79c5c8cc96daca144a9e2655f21d79c28779f487748a7282"
+    },
+    {
+      "path": "input_quality/arm_chain_visualization.mp4",
+      "codec_name": "h264",
+      "width": 792,
+      "height": 432,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "nb_read_frames": "371",
+      "full_decode": "PASS",
+      "sha256": "0b9127d6e909f77fc52a86436de931bdaca75d717c15692c74722c585cf427f9"
+    },
+    {
+      "path": "comparison/fidelity_overview.mp4",
+      "codec_name": "h264",
+      "width": 1648,
+      "height": 664,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "nb_read_frames": "371",
+      "full_decode": "PASS",
+      "sha256": "798f58ae1d91ca5bad60a48b4bf7a77599ab4569953d3b53c4ff134f7b2dd80e"
+    },
+    {
+      "path": "artifacts/IK/motion.mp4",
+      "codec_name": "h264",
+      "width": 480,
+      "height": 540,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "nb_read_frames": "371",
+      "full_decode": "PASS",
+      "sha256": "17f9bed16f0f1fd1573c49f2d0f8e30fdda7c3312fd21c896d4bf3b9fb9c4126"
+    },
+    {
+      "path": "artifacts/Linear/motion.mp4",
+      "codec_name": "h264",
+      "width": 480,
+      "height": 540,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1",
+      "nb_read_frames": "371",
+      "full_decode": "PASS",
+      "sha256": "65473ad4d811f73859913fe53699a7975e5f91adfd8de4933a3228c836f0ae5f"
+    }
+  ]
+}

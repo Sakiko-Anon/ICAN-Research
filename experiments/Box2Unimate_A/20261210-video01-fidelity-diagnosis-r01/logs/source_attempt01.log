@@ -1,0 +1,9 @@
+determinants 1.0 0.999999999998 1.0 camera p95 max 0.8569724534405612
+Traceback (most recent call last):
+mirror check {'frames': [0, 105, 370], 'direct_rgb_mae': [0.4851273148148148, 0.6928472222222222, 0.7107233796296296], 'mirrored_rgb_mae': [59.16835648148148, 60.19693287037037, 57.70294560185185]}
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-fidelity-diagnosis-r01\scripts\source_audit.py", line 288, in <module>
+    main(cli.parse_args().smoke)
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-fidelity-diagnosis-r01\scripts\source_audit.py", line 227, in main
+    axes = np.array([unit(clean30[s, 1, 4]-clean30[s, 1, 0])])[0]
+                     ^^^^
+NameError: name 'unit' is not defined

@@ -1,0 +1,4 @@
+2026-12-10 Asia/Shanghai
+Branch at preflight: codex/video01-arm-split-5060-r02
+HEAD at preflight: 4edee187f4e59a751c7b7d6ad56bc10adf7a3a15
+No tracked modifications or staged changes. Both 20261210 historical baseline directories and other workspace files were untracked. This experiment conditions its replay on frozen files and hashes, including the historical scripts read from those directories. Archive branch is created from origin/main with only this experiment.

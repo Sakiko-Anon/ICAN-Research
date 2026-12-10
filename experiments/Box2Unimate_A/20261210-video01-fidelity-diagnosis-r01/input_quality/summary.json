@@ -1,0 +1,55 @@
+{
+  "observations": {
+    "0": {
+      "status_counts": {
+        "OBSERVED": 184,
+        "UNCERTAIN": 2
+      },
+      "clean_source_counts": {
+        "INTERPOLATED": 2,
+        "OBSERVED": 184
+      },
+      "raw_adjacent_evaluable": 181,
+      "raw_center_jump_threshold_Pi3": 0.018085566471234042,
+      "raw_center_jump_count": 7,
+      "max_clean_center_step_Pi3": 0.030012471475541678
+    },
+    "1": {
+      "status_counts": {
+        "OBSERVED": 134,
+        "UNCERTAIN": 52
+      },
+      "clean_source_counts": {
+        "INTERPOLATED": 52,
+        "OBSERVED": 134
+      },
+      "raw_adjacent_evaluable": 129,
+      "raw_center_jump_threshold_Pi3": 0.029934994870886203,
+      "raw_center_jump_count": 3,
+      "max_clean_center_step_Pi3": 0.04780874895731773
+    }
+  },
+  "poses_supported": 263,
+  "even_supported": 134,
+  "odd_supported": 129,
+  "poses_clamped": 0,
+  "max_ik_error_BU": 4.449557262054371e-16,
+  "max_bone_error_BU": 2.220446049250313e-16,
+  "lengths_BU": [
+    0.27841520309460066,
+    0.28328832984015956
+  ],
+  "source_manifest_entries": [
+    "raw",
+    "clean",
+    "flags",
+    "loader",
+    "condition",
+    "condition_audit",
+    "reviewed_proxy",
+    "xbot",
+    "video",
+    "dancingbox_checkpoint",
+    "unimate_checkpoint"
+  ]
+}
