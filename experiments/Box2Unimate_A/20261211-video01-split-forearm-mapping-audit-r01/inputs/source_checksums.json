@@ -1,0 +1,14 @@
+{
+  "experiments/Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/outputs/dense_42_comparison.mp4": "564bbe341d4527aeefd0a2d525e64b17bf3738f94e349ad89440baf4a065b3dd",
+  "experiments/Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/inputs/motion.npz": "38c079c0adcc7f0480aa2a3f5fee4465a0cbad9a98f7e19c59ff73ef3f75d41f",
+  "experiments/Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/inputs/conditions.npz": "098af60975eed30f4ff40e16a7e0a51bc696591712262fa33691da3c2d5ee2ed",
+  "experiments/Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/scripts/prepare_split.py": "2e11ee80ae344bb3d4fa736eb1e05786088160b5c84853c897dede9e9452950d",
+  "experiments/Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/scripts/render.py": "6a4d4f40baedb29ebe68a2c0e270b059c38ac7266e08dced5a3c09f4d0a6a8d3",
+  "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/inputs/frozen_tensor.npz": "a04b0daf347d21894eabb0f9a694dabcc00779cec1280caee10fe45732416df3",
+  "experiments/dancingbox/20261210-video01-arm-split-full-5060-r01/bbox/bboxs_observation_supported.npy": "8c7fc130aeec9aadfa287e1f8b280888e1023fa883b89ffc7155b93713748859",
+  "experiments/dancingbox/20261210-video01-arm-split-full-5060-r01/audit/frame_metrics.csv": "58e6717bbed3506fba66a83db2c2f885c6e7cde39348d97056789bac469e8506",
+  "unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py": "382a5659db329046b392834564a4ea2f21a65f9a0f32076a9d8a2e8b601901fd",
+  "experiments/Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/hard_cut/dense_42/motion.npz": "f1e0b6cea2e7d78a4203ab6584987a48cedbae2604750a93203067ea743e56a8",
+  "experiments/Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/overlap_blend/dense_42/motion.npz": "3b8dda18989624356250153576a406e5f7eb8b8eeeb9d7c9c7b7005739b3a1d8",
+  "experiments/Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/conditioned_sliding/dense_42/motion.npz": "5890af427fc467535a7b2810fd3b2703d6b70f64cfa881d9e56919812c592910"
+}

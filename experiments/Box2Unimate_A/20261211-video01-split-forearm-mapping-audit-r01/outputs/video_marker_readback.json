@@ -1,0 +1,239 @@
+[
+  {
+    "S": 33,
+    "predicted_panel_pixels": [
+      145.297693025046,
+      247.70566237750268
+    ],
+    "marker_pixels_in_all_seven_panels": [
+      [
+        145.0,
+        247.0
+      ],
+      [
+        145.0,
+        247.0
+      ],
+      [
+        145.0,
+        247.0
+      ],
+      [
+        145.0,
+        247.0
+      ],
+      [
+        145.0,
+        247.0
+      ],
+      [
+        145.0,
+        247.0
+      ],
+      [
+        145.0,
+        247.0
+      ]
+    ]
+  },
+  {
+    "S": 34,
+    "predicted_panel_pixels": [
+      145.12405919665673,
+      244.08010701680303
+    ],
+    "marker_pixels_in_all_seven_panels": [
+      [
+        145.0,
+        244.0
+      ],
+      [
+        145.0,
+        244.0
+      ],
+      [
+        145.0,
+        244.0
+      ],
+      [
+        145.0,
+        244.0
+      ],
+      [
+        145.0,
+        244.0
+      ],
+      [
+        145.0,
+        244.0
+      ],
+      [
+        145.0,
+        244.0
+      ]
+    ]
+  },
+  {
+    "S": 35,
+    "predicted_panel_pixels": null,
+    "marker_pixels_in_all_seven_panels": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "S": 79,
+    "predicted_panel_pixels": null,
+    "marker_pixels_in_all_seven_panels": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "S": 80,
+    "predicted_panel_pixels": [
+      104.08875350294525,
+      207.05607067730165
+    ],
+    "marker_pixels_in_all_seven_panels": [
+      [
+        104.0,
+        207.0
+      ],
+      [
+        104.0,
+        207.0
+      ],
+      [
+        104.0,
+        207.0
+      ],
+      [
+        104.0,
+        207.0
+      ],
+      [
+        104.0,
+        207.0
+      ],
+      [
+        104.0,
+        207.0
+      ],
+      [
+        104.0,
+        207.0
+      ]
+    ]
+  },
+  {
+    "S": 105,
+    "predicted_panel_pixels": null,
+    "marker_pixels_in_all_seven_panels": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "S": 195,
+    "predicted_panel_pixels": [
+      117.99878556122502,
+      218.1221082935835
+    ],
+    "marker_pixels_in_all_seven_panels": [
+      [
+        117.0,
+        218.0
+      ],
+      [
+        117.0,
+        218.0
+      ],
+      [
+        117.0,
+        218.0
+      ],
+      [
+        117.5,
+        218.0
+      ],
+      [
+        117.0,
+        218.0
+      ],
+      [
+        117.5,
+        218.0
+      ],
+      [
+        117.0,
+        218.0
+      ]
+    ]
+  },
+  {
+    "S": 230,
+    "predicted_panel_pixels": [
+      108.61710555167787,
+      229.36039320007023
+    ],
+    "marker_pixels_in_all_seven_panels": [
+      [
+        108.0,
+        229.0
+      ],
+      [
+        108.0,
+        229.0
+      ],
+      [
+        108.0,
+        229.0
+      ],
+      [
+        108.0,
+        229.0
+      ],
+      [
+        108.0,
+        229.0
+      ],
+      [
+        108.0,
+        229.0
+      ],
+      [
+        108.0,
+        229.0
+      ]
+    ]
+  },
+  {
+    "S": 231,
+    "predicted_panel_pixels": null,
+    "marker_pixels_in_all_seven_panels": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+]
