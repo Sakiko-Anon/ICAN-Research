@@ -12,9 +12,9 @@
   "files": [
     {
       "path": ".gitattributes",
-      "size_bytes": 20,
+      "size_bytes": 19,
       "storage": "github",
-      "sha256": "d711b6ba64c7208f3059111e2a74a2453348584bef1fec237198ad08befe28b9"
+      "sha256": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c"
     },
     {
       "path": "COMMANDS.md",
@@ -126,9 +126,9 @@
     },
     {
       "path": "REPORT_zh.md",
-      "size_bytes": 5997,
+      "size_bytes": 6026,
       "storage": "github",
-      "sha256": "b77b18a446250ded3a835b995ef4aed7e23a2b05b8d9ae0b3f2048b17a2d3ceb"
+      "sha256": "1645de8f840957926a0837952a7d8b3903dfef9160d4f6d7318079f15cb3e4bc"
     },
     {
       "path": "run.json",
@@ -151,9 +151,9 @@
   ],
   "file_summary": {
     "total_files": 23,
-    "total_bytes": 429783,
+    "total_bytes": 429811,
     "github_files": 22,
-    "github_bytes": 242080,
+    "github_bytes": 242108,
     "local_only_files": 1,
     "local_only_bytes": 187703,
     "large_github_files": []

@@ -16,7 +16,7 @@ p_{\mathrm{pink}}=p_{\mathrm{shoulder}}
 - **连续支撑区也有方向波动。** 108 个相邻双支撑步的代理步长 P95 为 **0.0607 BU**。最大一步是 S33 → S34 的 **0.0800 BU、3.63 像素**，前臂主轴转动约 **19.8°**，肩锚仅移动 **0.00071 BU**。固定骨长把轴向波动传到了腕端。S34 和 S80 两次估计的前臂轴相差 **116.9°**，中间缺失使实际动作变化和观测恢复的各自影响无法量化。
 - **全片仅 115/371 帧显示粉色点，分七段。** 奇数帧只有两侧样本均具双段支撑才插值。S231 起持续缺少支撑。抽取九帧核对原 MP4 的 RGB 像素，七个骨架栏内的标记位置与参考投影一致，S35、S79、S105、S231 均无粉色点。
 
-[逐次移动与缺帧跨度](outputs/marker_transitions.csv) · [原视频像素回读](outputs/video_marker_readback.json) · [B1 上游质量报告](../../dancingbox/20261210-video01-arm-split-full-5060-r01/REPORT_zh.md)
+[逐次移动与缺帧跨度](outputs/marker_transitions.csv) · [原视频像素回读](outputs/video_marker_readback.json) · [B1 质量记录与原复跑输入溯源](../20261211-video01-arm-split-unimate-stitch-5060-r01/inputs/source_manifest.json)
 
 ## 前臂方向在哪里丢失
 
