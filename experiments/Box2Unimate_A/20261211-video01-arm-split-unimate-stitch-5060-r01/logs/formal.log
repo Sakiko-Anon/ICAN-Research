@@ -1,0 +1,109 @@
+[12/11/26 13:37:58] INFO     Skipping captions pre-encoding (inference mode).
+                             (dataset.py)
+                    INFO     Empty train split at inference; sampling will use
+                             eval map. (dataset.py)
+                    INFO     Clip split: 0 train / 0 eval (ratio=0.000, seed=42)
+                             (dataset.py)
+                    INFO     Using prebuilt max_joints=71 | max_depth=20
+                             (skipping data scan). (dataset.py)
+                    INFO     MotionDataset loaded 0 train + 0 eval clips from 0
+                             object types | max_joints=71 | max_depth=20
+                             (dataset.py)
+                    INFO     Loading saved dataset stats from
+                             /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniM
+                             ate/outputs/unimate_uniml3d_f60_v3/dataset_stats.np
+                             y (dataset.py)
+                    INFO     Pre-encoding XBot52 joint names: 30 unique / 52
+                             total (0 cached, 30 to encode, chunk_size=256)
+                             (dataset.py)
+                    INFO     Text cache incomplete; loading t5 encoder
+                             (dataset.py)
+[12/11/26 13:37:58] INFO     Creating T5 text encoder: google/flan-t5-base
+                             (pool=False) (factory.py)
+[12/11/26 13:37:58] INFO     T5 autocast dtype: float32 (t5.py)
+
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 111/111 [00:00<00:00, 5132.32it/s]
+
+Encoding XBot52 joint names:   0%|          | 0/1 [00:00<?, ?it/s]
+Encoding XBot52 joint names: 100%|██████████| 1/1 [00:00<00:00,  1.49it/s]
+Encoding XBot52 joint names: 100%|██████████| 1/1 [00:00<00:00,  1.49it/s]
+[12/11/26 13:37:59] INFO     Registered 'XBot52' from its cond entry (52 joints,
+                             'mixamo' -> stats 'mixamo'). (dataset.py)
+[12/11/26 13:37:59] INFO     Creating T5 text encoder: google/flan-t5-base
+                             (pool=False) (factory.py)
+[12/11/26 13:37:59] INFO     T5 autocast dtype: float32 (t5.py)
+
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 111/111 [00:00<00:00, 3484.03it/s]
+[12/11/26 13:38:11] INFO     Loading EMA weights into model parameters.
+                             (sample.py)
+READY (1, 71, 12, 60) 2.8.0+cu128 NVIDIA GeForce RTX 5060 Laptop GPU
+dense_42 hard 0 keep 0.0
+dense_42 hard 45 keep 0.0
+dense_42 hard 90 keep 0.0
+dense_42 hard 135 keep 0.0
+dense_42 hard 180 keep 0.0
+dense_42 hard 225 keep 0.0
+dense_42 hard 270 keep 0.0
+dense_42 hard 315 keep 0.0
+dense_42 fk 45 keep 0.0 overlap FK max BU 2.243061886620242e-08 exit wrist BU 0.0015518195251300064
+dense_42 fk 90 keep 0.0 overlap FK max BU 1.90518444676109e-08 exit wrist BU 0.12836296766835542
+dense_42 fk 135 keep 0.0 overlap FK max BU 2.2297767111147972e-08 exit wrist BU 0.019828532571673895
+dense_42 fk 180 keep 0.0 overlap FK max BU 1.585134014601115e-08 exit wrist BU 0.004409441923359155
+dense_42 fk 225 keep 0.0 overlap FK max BU 2.2518399768679192e-08 exit wrist BU 0.031611113756240324
+dense_42 fk 270 keep 0.0 overlap FK max BU 1.903047157642064e-08 exit wrist BU 0.019571701885807556
+dense_42 fk 315 keep 0.0 overlap FK max BU 2.8620943394085183e-08 exit wrist BU 0.02576233758662066
+EXTERNAL SERIES COMPLETE (371, 52, 3) keep abs max 0.0
+GROUP COMPLETE dense_42 formal
+dense_43 hard 0 keep 0.0
+dense_43 hard 45 keep 0.0
+dense_43 hard 90 keep 0.0
+dense_43 hard 135 keep 0.0
+dense_43 hard 180 keep 0.0
+dense_43 hard 225 keep 0.0
+dense_43 hard 270 keep 0.0
+dense_43 hard 315 keep 0.0
+dense_43 fk 45 keep 0.0 overlap FK max BU 2.6973835731009042e-08 exit wrist BU 0.02759249018961294
+dense_43 fk 90 keep 0.0 overlap FK max BU 2.4494683943727155e-08 exit wrist BU 0.02999300893569652
+dense_43 fk 135 keep 0.0 overlap FK max BU 2.5823251249218897e-08 exit wrist BU 0.016120663064195514
+dense_43 fk 180 keep 0.0 overlap FK max BU 1.7608641856370103e-08 exit wrist BU 0.01738426578100022
+dense_43 fk 225 keep 0.0 overlap FK max BU 1.975014797975302e-08 exit wrist BU 0.04634842848647284
+dense_43 fk 270 keep 0.0 overlap FK max BU 2.3244516406474983e-08 exit wrist BU 0.08967913404092791
+dense_43 fk 315 keep 0.0 overlap FK max BU 2.2429108198678642e-08 exit wrist BU 0.056387463254039025
+EXTERNAL SERIES COMPLETE (371, 52, 3) keep abs max 0.0
+GROUP COMPLETE dense_43 formal
+sparse_42 hard 0 keep 0.0
+sparse_42 hard 45 keep 0.0
+sparse_42 hard 90 keep 0.0
+sparse_42 hard 135 keep 0.0
+sparse_42 hard 180 keep 0.0
+sparse_42 hard 225 keep 0.0
+sparse_42 hard 270 keep 0.0
+sparse_42 hard 315 keep 0.0
+sparse_42 fk 45 keep 0.0 overlap FK max BU 2.0678764856453112e-08 exit wrist BU 0.0010187771053867902
+sparse_42 fk 90 keep 0.0 overlap FK max BU 2.198292956108408e-08 exit wrist BU 0.1272366958471935
+sparse_42 fk 135 keep 0.0 overlap FK max BU 2.780544339766144e-08 exit wrist BU 0.01946054644570043
+sparse_42 fk 180 keep 0.0 overlap FK max BU 2.048732054363861e-08 exit wrist BU 0.008851767216911765
+sparse_42 fk 225 keep 0.0 overlap FK max BU 2.0697246381088675e-08 exit wrist BU 0.03248350862546736
+sparse_42 fk 270 keep 0.0 overlap FK max BU 2.1808010155005973e-08 exit wrist BU 0.019918502316325727
+sparse_42 fk 315 keep 0.0 overlap FK max BU 2.9663576378448948e-08 exit wrist BU 0.025815981129621756
+EXTERNAL SERIES COMPLETE (371, 52, 3) keep abs max 0.0
+GROUP COMPLETE sparse_42 formal
+sparse_43 hard 0 keep 0.0
+sparse_43 hard 45 keep 0.0
+sparse_43 hard 90 keep 0.0
+sparse_43 hard 135 keep 0.0
+sparse_43 hard 180 keep 0.0
+sparse_43 hard 225 keep 0.0
+sparse_43 hard 270 keep 0.0
+sparse_43 hard 315 keep 0.0
+sparse_43 fk 45 keep 0.0 overlap FK max BU 2.3908252523074528e-08 exit wrist BU 0.02681133554606512
+sparse_43 fk 90 keep 0.0 overlap FK max BU 2.7068107641220077e-08 exit wrist BU 0.030315404096111956
+sparse_43 fk 135 keep 0.0 overlap FK max BU 2.7156207277924935e-08 exit wrist BU 0.015883458662349127
+sparse_43 fk 180 keep 0.0 overlap FK max BU 2.1343881151617946e-08 exit wrist BU 0.02177530942611154
+sparse_43 fk 225 keep 0.0 overlap FK max BU 2.2242338025475158e-08 exit wrist BU 0.04341927807413979
+sparse_43 fk 270 keep 0.0 overlap FK max BU 2.6648041601580065e-08 exit wrist BU 0.09016577182868976
+sparse_43 fk 315 keep 0.0 overlap FK max BU 2.3284864945272096e-08 exit wrist BU 0.05636658998585989
+EXTERNAL SERIES COMPLETE (371, 52, 3) keep abs max 0.0
+GROUP COMPLETE sparse_43 formal

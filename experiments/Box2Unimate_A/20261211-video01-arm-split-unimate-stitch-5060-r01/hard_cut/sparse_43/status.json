@@ -1,0 +1,16 @@
+{
+  "tag": "sparse_43",
+  "max_sampler_keep": 0.0,
+  "starts": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+  ],
+  "peak_allocated_bytes": 445453312,
+  "peak_reserved_bytes": 501219328
+}

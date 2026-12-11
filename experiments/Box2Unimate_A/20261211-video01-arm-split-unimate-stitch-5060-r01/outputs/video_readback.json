@@ -1,0 +1,30 @@
+{
+  "dense_42_comparison.mp4": {
+    "codec_name": "h264",
+    "width": 1760,
+    "height": 438,
+    "avg_frame_rate": "30/1",
+    "nb_read_frames": "371"
+  },
+  "dense_43_comparison.mp4": {
+    "codec_name": "h264",
+    "width": 1760,
+    "height": 438,
+    "avg_frame_rate": "30/1",
+    "nb_read_frames": "371"
+  },
+  "sparse_42_comparison.mp4": {
+    "codec_name": "h264",
+    "width": 1760,
+    "height": 438,
+    "avg_frame_rate": "30/1",
+    "nb_read_frames": "371"
+  },
+  "sparse_43_comparison.mp4": {
+    "codec_name": "h264",
+    "width": 1760,
+    "height": 438,
+    "avg_frame_rate": "30/1",
+    "nb_read_frames": "371"
+  }
+}

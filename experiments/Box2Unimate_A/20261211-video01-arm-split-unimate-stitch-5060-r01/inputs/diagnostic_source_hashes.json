@@ -1,0 +1,18 @@
+{
+  "experiments/Box2Unimate_A/20261210-video01-fidelity-diagnosis-r01/source_audit/transform_matrices.json": "edaf9e0ace9a3068e218b399eabf8da57e17b43071a2a9fc39aaaa141ce7a14c",
+  "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/comparison/keyframes/source_labels.csv": "92cb3bf8ca06046effe7105af3e0f7eb0eddae8a70786ff4d6316485183bd094",
+  "experiments/dancingbox/20261210-video01-arm-split-full-5060-r01/masks/B1.npz": "10b189bee729c38cdc8640ef11f134257e7762556a0690af6595c82a3f55d7bc",
+  "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sample_52.py": "d61765e733398f1ff5a22f7c047f2d23d8e32a5a589e466eec947e8a048ec073",
+  "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/motion.npz": "c549dc3117c8c5cfbf1c5295875aeb120e23ebc87fa988f125e5682b3b446ac2",
+  "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/motion.npz": "506c49f2e2fb7db5961ef50ad36b1438c65f5399a25e5c72c1970faeb04650f9",
+  "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/motion.npz": "b0e0ec53f4a6fe8515f682b99d8c91c5727524dec23c61777fe9e21fe20eb5e2",
+  "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/motion.npz": "a9dd22422c36afbdaeae2001627dc7fc3947c0f12568eb38af2d220dbd9e2111",
+  "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_42/motion.npz": "7a5775d16932d5fcc51b7fe93aff647ea705cdb2800995b772cf1bc1d1d5c988",
+  "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_43/motion.npz": "665da65bd1d340584b4bedce014a473d8ae6a0520bd093a118ee7812e12da417",
+  "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_42/motion.npz": "a580272dabd6d17f1c7b39e0a91ddf58529d6156edaf8af48f1a67d4421afd21",
+  "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_43/motion.npz": "1826700ce4672298da121709dec52bf158d4813361768a0470125506a43c733b",
+  "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/motion.npz": "22f37ef332c9cb326a01d681dd6e4d676fbb83f4e8c1d8b1a3139f5099b19361",
+  "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/motion.npz": "50d41974b06a1ada52dbe7020f673feddf641a7690fd0c5d088eeb67c672ced9",
+  "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/motion.npz": "b3a68ccf9c3ca74a36266533395e2e4e3a9721928e69487cac5e42ecec7c6a98",
+  "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/motion.npz": "7417caa08f00cf4a7f7b363a20bd4f8a9af73755827a03d8a36c195cc2b1cd66"
+}

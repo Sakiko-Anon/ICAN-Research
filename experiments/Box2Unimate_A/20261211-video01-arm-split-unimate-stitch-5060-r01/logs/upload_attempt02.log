@@ -1,0 +1,21 @@
+sparse_43_hard_cut_windows.zip https://gcntfe9jqoe9.feishu.cn/file/E8oSbWyDooDWjCxgs8wcaR3vn0f
+dense_43_hard_cut_windows.zip https://gcntfe9jqoe9.feishu.cn/file/HMOTbwI4roKB2Ox10iGcevWOnDc
+sparse_42_hard_cut_windows.zip https://gcntfe9jqoe9.feishu.cn/file/Uv1DbuSZlob7JNxyOBFcfX0GnEf
+dense_42_hard_cut_windows.zip https://gcntfe9jqoe9.feishu.cn/file/DKnpbVfWGo1n3GxnOpJcKsfMnzc
+sparse_43_conditioned_sliding_windows.zip https://gcntfe9jqoe9.feishu.cn/file/IDEObUsKzo5craxoJOican5rnpc
+dense_43_conditioned_sliding_windows.zip https://gcntfe9jqoe9.feishu.cn/file/QnHAbYY7go3ZRPxnjsRcr7Monxf
+sparse_42_conditioned_sliding_windows.zip https://gcntfe9jqoe9.feishu.cn/file/K0N3bVTkOo8EI4xqkLAciWiondf
+dense_42_conditioned_sliding_windows.zip https://gcntfe9jqoe9.feishu.cn/file/K5swbhRz6ouG9xxyFt5c7IlDn9c
+{
+  "ok": false,
+  "identity": "user",
+  "error": {
+    "type": "api",
+    "subtype": "quota_exceeded",
+    "code": 1061043,
+    "message": "file size beyond limit.",
+    "hint": "reduce the request volume or free quota, then retry after the relevant quota resets",
+    "log_id": "20261211135303D5EE8E093EF2DDBCB91D",
+    "troubleshooter": "排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20261211135303D5EE8E093EF2DDBCB91D&code=1061043&method_id=6944991842538815489"
+  }
+}

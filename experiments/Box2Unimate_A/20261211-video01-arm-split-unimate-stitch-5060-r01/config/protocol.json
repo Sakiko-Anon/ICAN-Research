@@ -1,0 +1,44 @@
+{
+  "experiment": "20261211-video01-arm-split-unimate-stitch-5060-r01",
+  "baseline": "20261210-video01-unimate-stitch-r01",
+  "code_sha": "4edee187f4e59a751c7b7d6ad56bc10adf7a3a15",
+  "upstream_sha": "b78c7807df7cf4231d4e67f8d0ece29c5e11025b",
+  "seeds": [
+    42,
+    43
+  ],
+  "modes": [
+    "dense",
+    "sparse"
+  ],
+  "joints": 52,
+  "features": 370,
+  "poses": 371,
+  "fps": 30,
+  "window": 60,
+  "overlap": 15,
+  "steps": 50,
+  "solver": "Euler",
+  "cfg": 3.0,
+  "stats": "mixamo",
+  "prompt": "a person raises their left arm and then lowers it",
+  "checkpoint_sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6",
+  "acceptance": {
+    "wrist_reduction_min": 0.8,
+    "wrist_hard_non_seam_p95_multiplier": 3.0,
+    "wrist_proxy_valid_rms_increase_max": 0.05,
+    "export_euclidean_BU_lt": 0.001,
+    "fixed_bone_length_BU_lt": 1E-05,
+    "hard_condition_normalized_abs_lt": 1E-05,
+    "offline_non_overlap_FK_BU_lt": 1E-05,
+    "offline_non_overlap_rotation_deg_lt": 0.001
+  },
+  "started_local": "2026-12-11T13:36:06.8715723+08:00",
+  "input_run": "20261210-video01-arm-split-full-5060-r01",
+  "input": "bbox/bboxs_observation_supported.npy",
+  "task_id": "T-004",
+  "research_question": "RQ-004",
+  "controls": "same root anchors, checkpoint, prompt, initial seeds, scheduler, canvas, and fusion implementation; external wrist support and values change",
+  "missing": "paired observation only; odd requires both neighbors, no gap fill as observation",
+  "reference": "signed major axes from both observed boxes, frozen rig lengths and shoulder/root; model conditions use wrist xyz only"
+}
