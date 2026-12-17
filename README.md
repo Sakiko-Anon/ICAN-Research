@@ -26,6 +26,7 @@ cd ICAN-Research
 python tools/feishu_sync.py --dry-run
 ```
 
+- **看全貌**：先读 [项目阶段性进展与未来研究规划（2026-12-17）](docs/ICAN_Progress_and_Research_Plan_20261217.md)（通俗梳理项目初衷、34 项实验教训、当前阶段、后续方向与论文思路）。
 - **查实验**：看 [实验总索引](experiments/README.md)（含全部 34 项实验的链路状态、质量结论、报告链接和代表性预览图）。
 - **跑新实验**：先看 [新实验与复跑规范](experiments/RUN_TEMPLATE.md) 和 [环境、依赖与快速预检](docs/environment.md)，再参考 [阶段规划（2026-12-08，仅计划非成果）](docs/ICAN_Experiment_Plan_20261208.md)。
 - **协作与同步**：看 [协作指南](CONTRIBUTING.md)、[飞书同步工具说明](tools/README.md) 和 [AGENTS.md](AGENTS.md)。
