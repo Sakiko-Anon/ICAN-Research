@@ -1,0 +1,65 @@
+2026-12-10 15:58:44.073 | INFO     | data_process.rig_preprocess.pipeline:preprocess:349 - profile: general (auto)
+2026-12-10 15:58:44.156 | INFO     | data_process.motion_export.export_general:export_asset:154 - Processing asset: /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/XBot52.fbx
+2026-12-10 15:58:44.377 | INFO     | data_process.utils.blender_export:load_scene:1148 - Using armature: Armature, bones=52
+2026-12-10 15:58:44.377 | INFO     | data_process.utils.blender_export:load_scene:1153 - Using mesh: Beta_Surface, vertices=14232
+2026-12-10 15:58:44.377 | INFO     | data_process.motion_export.export_general:export_asset:168 - Total actions to export: 0
+2026-12-10 15:58:44.377 | INFO     | data_process.motion_export.export_general:export_asset:170 - No actions in /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/XBot52.fbx; skipping.
+2026-12-10 15:58:44.613 | INFO     | data_process.utils.blender_export:load_scene:1148 - Using armature: Armature, bones=52
+2026-12-10 15:58:44.613 | INFO     | data_process.utils.blender_export:load_scene:1153 - Using mesh: Beta_Surface, vertices=14232
+2026-12-10 15:58:44.621 | INFO     | data_process.utils.blender_export:prune_secondary_roots:548 - Only one or no root bone found. Skipping prune_secondary_roots.
+2026-12-10 15:58:44.665 | INFO     | data_process.utils.blender_export:prune_skeleton_shared:926 - Pruning summary: {'leaf': 0, 'root_promoted': 0, 'passthrough': 0}, final joints: 52
+2026-12-10 15:58:44.782 | INFO     | data_process.utils.blender_export:save_motion:1287 - Saved motion data: /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export/motions/XBot52-rest_pose.npz
+2026-12-10 15:58:44.820 | INFO     | data_process.rig_preprocess.export:export_static:131 - 'XBot52' has no animation: exported its rest pose as 'XBot52-rest_pose' (52 joints, motion-free pruning)
+2026-12-10 15:58:45.108 | INFO     | data_process.utils.blender_export:load_scene:1148 - Using armature: Armature, bones=52
+2026-12-10 15:58:45.108 | INFO     | data_process.utils.blender_export:load_scene:1153 - Using mesh: Beta_Surface, vertices=14232
+2026-12-10 15:58:45.176 | INFO     | data_process.utils.processed_assets:pbr_from_fbx_phong:244 - FBX materials: metallic reset to 0 on 1, gloss map(s) inverted to roughness: []
+2026-12-10 15:58:45.367 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export/rigs/.XBot52.partial.glb
+2026-12-10 15:58:45.385 | INFO     | data_process.utils.processed_assets:export_asset_glb:730 - Saved processed GLB /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export/rigs/XBot52.glb (52 joints, 0 material image(s))
+2026-12-10 15:58:45.456 | INFO     | data_process.rig_preprocess.pipeline:preprocess:521 - [annotate] annotation from /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/annotation.json
+2026-12-10 15:58:45.623 | INFO     | data_process.feature_extraction.extract_features:main:925 - Loaded metadata from /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export: clean_joint_names=1, face_joint_names=1, joint_names=1
+2026-12-10 15:58:45.627 | INFO     | data_process.feature_extraction.extract_features:resolve_extra_captions:306 - No motion_captions_generic.json in /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export; no captions_generic.json this run
+2026-12-10 15:58:45.633 | INFO     | data_process.feature_extraction.extract_features:resolve_extra_captions:306 - No motion_captions_detail.json in /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export; no captions_detail.json this run
+2026-12-10 15:58:45.648 | INFO     | data_process.feature_extraction.extract_features:_resolve_skip_list_path:269 - No filtered_clips.txt in /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export; skipping that filter step
+2026-12-10 15:58:45.649 | INFO     | data_process.feature_extraction.extract_features:discover_object_types:400 - Found 1 motion files, 1 object types
+2026-12-10 15:58:45.654 | INFO     | data_process.feature_extraction.extract_features:_resolve_skip_list_path:269 - No filtered_objects.txt in /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export; skipping that filter step
+2026-12-10 15:58:45.654 | INFO     | data_process.feature_extraction.extract_features:discover_object_types:411 - No filtered_objects file found (--filtered_objects='auto'); processing all 1 object types
+2026-12-10 15:58:45.659 | INFO     | data_process.feature_extraction.extract_features:_resolve_skip_list_path:269 - No clip_trims.txt in /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export; skipping that filter step
+2026-12-10 15:58:45.665 | INFO     | data_process.feature_extraction.extract_features:_resolve_skip_list_path:269 - No activity_keep.txt in /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export; skipping that filter step
+
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+07:58:45 | ERROR: Draco mesh compression is not available because library could not be found at /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+07:58:45 | INFO: Starting glTF 2.0 export
+07:58:45 | INFO: Extracting primitive: Beta_Joints
+07:58:45 | INFO: Primitives created: 1
+07:58:45 | INFO: Extracting primitive: Beta_Surface
+07:58:45 | INFO: Primitives created: 1
+07:58:45 | INFO: Finished glTF 2.0 export in 0.16361331939697266 s
+
+Metadata consistency OK across ['clean_joint_names', 'face_joint_names', 'joint_names']: 1 object types
+Processing objects:   0%|          | 0/1 [00:00<?, ?obj/s]2026-12-10 15:58:46.107 | INFO     | data_process.utils.motion_features:process_object:868 - [XBot52] n_joints=52 fps=30 scale=0.0084 files=1
+2026-12-10 15:58:46.119 | INFO     | data_process.utils.motion_features:process_object:912 - [XBot52] saved 0 clips (0 frames), filtered 1
+
+Processing objects: 100%|鈻堚枅鈻堚枅鈻堚枅鈻堚枅鈻堚枅| 1/1 [00:00<00:00,  2.18obj/s]
+Processing objects: 100%|鈻堚枅鈻堚枅鈻堚枅鈻堚枅鈻堚枅| 1/1 [00:00<00:00,  2.18obj/s]
+2026-12-10 15:58:46.266 | INFO     | data_process.feature_extraction.extract_features:main:997 - Dataset processing complete.
+2026-12-10 15:58:46.514 | INFO     | data_process.utils.blender_rig:load_file:79 - Imported: ['Armature', 'Beta_Joints', 'Beta_Surface', 'Icosphere']
+2026-12-10 15:58:46.544 | INFO     | data_process.mesh_animation.canonical_rig:bake_canonical_asset:95 - Dropped 1 non-skinned scene object(s): ['Icosphere']
+2026-12-10 15:58:46.807 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/canonical_assets/.XBot52.partial.glb
+2026-12-10 15:58:46.846 | INFO     | data_process.feature_extraction.canonical_assets:bake_canonical_assets:328 - Canonical GLBs in /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/canonical_assets: {'baked': 1, 'up_to_date': 0, 'no_source': 0, 'stale_removed': 0, 'refused': 0, 'failed': 0} (1 asset(s); 'no_source' = no /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export/rigs/<asset>.glb)
+2026-12-10 15:58:47.315 | INFO     | data_process.rig_preprocess.pipeline:preprocess:631 - 'XBot52': 52 joints -> /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/cond.npy, /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/XBot52.glb
+2026-12-10 15:58:47.315 | INFO     | data_process.rig_preprocess.pipeline:preprocess:635 - Check /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/preview.png, then sample: python -m unimate.inference.sample --exp_dir <run> --asset /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52 --prompt "..."
+Saved 1 filtered clips to filtered_clips.json
+Total clips: 0, Frames: 0, Duration: 0.0m (@30 fps), Max joints: 0
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+07:58:46 | ERROR: Draco mesh compression is not available because library could not be found at /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+07:58:46 | INFO: Starting glTF 2.0 export
+07:58:46 | INFO: Extracting primitive: Beta_Joints
+07:58:46 | INFO: Primitives created: 1
+07:58:46 | INFO: Extracting primitive: Beta_Surface
+07:58:46 | INFO: Primitives created: 1
+07:58:46 | INFO: Finished glTF 2.0 export in 0.22571969032287598 s
+
+Error: Not freed memory blocks: 85117, total unfreed memory 26.804859 MB

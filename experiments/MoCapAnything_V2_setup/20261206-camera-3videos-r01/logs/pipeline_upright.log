@@ -1,0 +1,14 @@
+PIPE_START Mon Dec  7 01:49:39 CST 2026
+SMOKE run EXIT=0 Mon Dec  7 01:50:31 CST 2026
+SMOKE verify=PASS
+video01 START Mon Dec  7 01:50:31 CST 2026
+video01 run EXIT=0 Mon Dec  7 01:59:07 CST 2026
+video01 verify=PASS peak_vram_sampled_mib=7835 Mon Dec  7 01:59:08 CST 2026
+video02 START Mon Dec  7 01:59:08 CST 2026
+video02 run EXIT=0 Mon Dec  7 02:10:03 CST 2026
+video02 verify=PASS peak_vram_sampled_mib=7825 Mon Dec  7 02:10:04 CST 2026
+video03 START Mon Dec  7 02:10:04 CST 2026
+video03 run EXIT=0 Mon Dec  7 02:17:12 CST 2026
+video03 verify=PASS peak_vram_sampled_mib= Mon Dec  7 02:17:14 CST 2026
+GPU_DONE Mon Dec  7 02:17:14 CST 2026
+CODEX3_DONE Mon Dec  7 02:41:06 CST 2026

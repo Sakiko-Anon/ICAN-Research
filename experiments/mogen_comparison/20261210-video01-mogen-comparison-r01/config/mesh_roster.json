@@ -1,0 +1,6 @@
+{
+  "DancingBox": "dancingbox/stitched/xbot/xbot_verified.glb",
+  "linear_fixed_ik": "box2unimate_a/linear_fixed_ik/motion.glb",
+  "dense_42": "box2unimate_a/dense_42/motion.glb",
+  "sparse_42": "box2unimate_a/sparse_42/motion.glb"
+}

@@ -1,0 +1,78 @@
+BlenderMCP: cannot start server in background mode (blender -b) - commands would never execute
+BlenderMCP: run Blender with a GUI, or use a virtual display: xvfb-run -a blender
+BlenderMCP addon registered
+BlenderMCP server stopped
+BlenderMCP addon unregistered
+FBX version: 7400
+{'pair': 'rank01_w0_8_w1_3', 'format': 'fbx', 'asset': 'stitched/xbot/xbot.fbx', 'sha256': 'fd48b3a508a2eb0fdedc712b279b1629b72a47822cbbc2a2981dcafbda63d65f', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 1.9008181952359647e-06, 'status': 'PASS'}
+16:07:53 | INFO: Data are loaded, start creating Blender stuff
+16:07:53 | INFO: Blender create Mesh node Beta_Joints
+16:07:53 | INFO: Blender create Mesh node Beta_Surface
+16:07:53 | INFO: glTF import finished in 0.18s
+{'pair': 'rank01_w0_8_w1_3', 'format': 'glb', 'asset': 'stitched/xbot/xbot_verified.glb', 'sha256': '29c3179beef50c74a13ccc69e61b393ed7915bdea3566362f598538e7af50723', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 2.2706266566592827e-05, 'status': 'PASS'}
+FBX version: 7400
+{'pair': 'rank02_w0_1_w1_4', 'format': 'fbx', 'asset': 'paired/rank02_w0_1_w1_4/assets/xbot.fbx', 'sha256': '3fc40ebec1a8512a84e677da034d4a51af56ad54dfdabbb5181d2d22129d6c7e', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 1.863062335024808e-06, 'status': 'PASS'}
+16:07:53 | INFO: Data are loaded, start creating Blender stuff
+16:07:53 | INFO: Blender create Mesh node Beta_Joints
+16:07:54 | INFO: Blender create Mesh node Beta_Surface
+16:07:54 | INFO: glTF import finished in 0.14s
+{'pair': 'rank02_w0_1_w1_4', 'format': 'glb', 'asset': 'paired/rank02_w0_1_w1_4/assets/xbot.glb', 'sha256': '1dc833c231bc232a3b2825696ca7206acac0aef694bd855ada23400bd3596c0b', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 2.259877407579925e-05, 'status': 'PASS'}
+FBX version: 7400
+{'pair': 'rank03_w0_2_w1_1', 'format': 'fbx', 'asset': 'paired/rank03_w0_2_w1_1/assets/xbot.fbx', 'sha256': '619fb0aa241e95385dcf695e99cf1eecb65d00be488a0645c8e580eb131fa8ef', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 1.982362049614301e-06, 'status': 'PASS'}
+16:07:54 | INFO: Data are loaded, start creating Blender stuff
+16:07:54 | INFO: Blender create Mesh node Beta_Joints
+16:07:54 | INFO: Blender create Mesh node Beta_Surface
+16:07:54 | INFO: glTF import finished in 0.16s
+{'pair': 'rank03_w0_2_w1_1', 'format': 'glb', 'asset': 'paired/rank03_w0_2_w1_1/assets/xbot.glb', 'sha256': '919685bc3313356da8da612b3555ff7bbc415b0b934bc017b706ce24bbcb3dfb', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 2.317194405371821e-05, 'status': 'PASS'}
+FBX version: 7400
+{'pair': 'rank04_w0_5_w1_8', 'format': 'fbx', 'asset': 'paired/rank04_w0_5_w1_8/assets/xbot.fbx', 'sha256': 'a8f571b1ddee82c25db64ec5b4860fe3e969a0027f93cb285cc320ff4d2f81f0', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 1.9037509166741306e-06, 'status': 'PASS'}
+16:07:55 | INFO: Data are loaded, start creating Blender stuff
+16:07:55 | INFO: Blender create Mesh node Beta_Joints
+16:07:55 | INFO: Blender create Mesh node Beta_Surface
+16:07:55 | INFO: glTF import finished in 0.15s
+{'pair': 'rank04_w0_5_w1_8', 'format': 'glb', 'asset': 'paired/rank04_w0_5_w1_8/assets/xbot.glb', 'sha256': 'b2421e24f1fdd704541d10e3ba53e42874d955e8d401936499407e23c55edd4b', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 2.335697034159957e-05, 'status': 'PASS'}
+FBX version: 7400
+{'pair': 'rank05_w0_0_w1_2', 'format': 'fbx', 'asset': 'paired/rank05_w0_0_w1_2/assets/xbot.fbx', 'sha256': '7f982806fbdb0b47ba67c3da86a0ec6371b4bb20343042032abd553609751825', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 1.9224230555141137e-06, 'status': 'PASS'}
+16:07:55 | INFO: Data are loaded, start creating Blender stuff
+16:07:55 | INFO: Blender create Mesh node Beta_Joints
+16:07:55 | INFO: Blender create Mesh node Beta_Surface
+16:07:56 | INFO: glTF import finished in 0.16s
+{'pair': 'rank05_w0_0_w1_2', 'format': 'glb', 'asset': 'paired/rank05_w0_0_w1_2/assets/xbot.glb', 'sha256': 'f1cae5367be53dc18f772f2ffa1cd797acfbac2f2083655f474acb5ea17bdbdc', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 2.5351132307861077e-05, 'status': 'PASS'}
+FBX version: 7400
+{'pair': 'rank06_w0_7_w1_7', 'format': 'fbx', 'asset': 'median_assets/xbot.fbx', 'sha256': '32c3d1c1e30c17e1e119cb1a8e2e44c74908832c09b22b34e475005c798814b3', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 1.8496807248376984e-06, 'status': 'PASS'}
+16:07:56 | INFO: Data are loaded, start creating Blender stuff
+16:07:56 | INFO: Blender create Mesh node Beta_Joints
+16:07:56 | INFO: Blender create Mesh node Beta_Surface
+16:07:56 | INFO: glTF import finished in 0.13s
+{'pair': 'rank06_w0_7_w1_7', 'format': 'glb', 'asset': 'median_assets/xbot.glb', 'sha256': 'a9bcc9f53ec78313662dbd8fc8b014522170ea13a979d28249665bbe2cf1465b', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 2.3418767333213813e-05, 'status': 'PASS'}
+FBX version: 7400
+{'pair': 'rank07_w0_9_w1_9', 'format': 'fbx', 'asset': 'paired/rank07_w0_9_w1_9/assets/xbot.fbx', 'sha256': 'd4f9e5ef382f09bc3dd11a496c46d902d7d0c59a8e518def7d82de1569d80432', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 2.3351122806289194e-06, 'status': 'PASS'}
+16:07:57 | INFO: Data are loaded, start creating Blender stuff
+16:07:57 | INFO: Blender create Mesh node Beta_Joints
+16:07:57 | INFO: Blender create Mesh node Beta_Surface
+16:07:57 | INFO: glTF import finished in 0.13s
+{'pair': 'rank07_w0_9_w1_9', 'format': 'glb', 'asset': 'paired/rank07_w0_9_w1_9/assets/xbot.glb', 'sha256': '861da071dfeb55d0544fb142f22fd704b8907ebb0b918e80bd1a9238cff8caa0', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 2.3029314362697463e-05, 'status': 'PASS'}
+FBX version: 7400
+{'pair': 'rank08_w0_6_w1_6', 'format': 'fbx', 'asset': 'paired/rank08_w0_6_w1_6/assets/xbot.fbx', 'sha256': '6ec264dc1a3f7b6b681b3374d4e820630304c7a8cbc39a096e9ceaf03a039540', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 2.328684895274394e-06, 'status': 'PASS'}
+16:07:57 | INFO: Data are loaded, start creating Blender stuff
+16:07:57 | INFO: Blender create Mesh node Beta_Joints
+16:07:57 | INFO: Blender create Mesh node Beta_Surface
+16:07:57 | INFO: glTF import finished in 0.15s
+{'pair': 'rank08_w0_6_w1_6', 'format': 'glb', 'asset': 'paired/rank08_w0_6_w1_6/assets/xbot.glb', 'sha256': '4fb38f2b936dac024a0f078504d7558eca0d28dec9b43e8cfcbd56ce88d84076', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 2.393153511011475e-05, 'status': 'PASS'}
+FBX version: 7400
+{'pair': 'rank09_w0_4_w1_0', 'format': 'fbx', 'asset': 'paired/rank09_w0_4_w1_0/assets/xbot.fbx', 'sha256': 'd2813ba2fa39d9e6f80343d4bd7ad976608c96817f938c333ebe7f8e20e3e1d0', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 1.704881048525055e-06, 'status': 'PASS'}
+16:07:58 | INFO: Data are loaded, start creating Blender stuff
+16:07:58 | INFO: Blender create Mesh node Beta_Joints
+16:07:58 | INFO: Blender create Mesh node Beta_Surface
+16:07:58 | INFO: glTF import finished in 0.16s
+{'pair': 'rank09_w0_4_w1_0', 'format': 'glb', 'asset': 'paired/rank09_w0_4_w1_0/assets/xbot.glb', 'sha256': '60102649804d613afa07f173b3adf0dd426fecba28352a77d7cbe436a99062f6', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 2.4272326695676958e-05, 'status': 'PASS'}
+FBX version: 7400
+{'pair': 'rank10_w0_3_w1_5', 'format': 'fbx', 'asset': 'paired/rank10_w0_3_w1_5/assets/xbot.fbx', 'sha256': 'dce38d75f6c8e884968e1c954273ec015ac38999236fd8b1f485d15508c3c422', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 2.062257756514186e-06, 'status': 'PASS'}
+16:07:58 | INFO: Data are loaded, start creating Blender stuff
+16:07:58 | INFO: Blender create Mesh node Beta_Joints
+16:07:58 | INFO: Blender create Mesh node Beta_Surface
+16:07:59 | INFO: glTF import finished in 0.14s
+{'pair': 'rank10_w0_3_w1_5', 'format': 'glb', 'asset': 'paired/rank10_w0_3_w1_5/assets/xbot.glb', 'sha256': '7857df9de2b138e6f1bd46f236cfbd663fb57bfe89bed5668bf374e5b447fcfe', 'frames': 371, 'fps': 30, 'positive_weight_joints': 52, 'same_set': True, 'max_joint_head_delta': 2.6084471231132955e-05, 'status': 'PASS'}
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+
+Blender quit

@@ -1,0 +1,157 @@
+{
+  "mask_variant": "B1",
+  "torso_mask_source": "previous full whole-arm experiment corrected ID1 reference; r03 B1 auxiliary ID1 not accepted as torso",
+  "shape": [
+    186,
+    3,
+    8,
+    3
+  ],
+  "frame_rate": 15,
+  "mapping": "S=2M",
+  "objects": [
+    "torso",
+    "left_upper_arm",
+    "left_forearm"
+  ],
+  "possible_candidate_frames": [
+    186,
+    163,
+    140
+  ],
+  "observation_supported": [
+    186,
+    100,
+    46
+  ],
+  "both_arm_links_supported": 46,
+  "both_arm_links_supported_M": [
+    [
+      0,
+      17
+    ],
+    [
+      40,
+      43
+    ],
+    [
+      45,
+      46
+    ],
+    [
+      94,
+      115
+    ]
+  ],
+  "invalid_intervals": {
+    "torso": [],
+    "left_upper_arm": [
+      [
+        34,
+        34
+      ],
+      [
+        36,
+        39
+      ],
+      [
+        47,
+        53
+      ],
+      [
+        56,
+        56
+      ],
+      [
+        63,
+        63
+      ],
+      [
+        65,
+        66
+      ],
+      [
+        68,
+        72
+      ],
+      [
+        75,
+        80
+      ],
+      [
+        88,
+        88
+      ],
+      [
+        116,
+        132
+      ],
+      [
+        135,
+        135
+      ],
+      [
+        146,
+        185
+      ]
+    ],
+    "left_forearm": [
+      [
+        18,
+        39
+      ],
+      [
+        44,
+        44
+      ],
+      [
+        47,
+        93
+      ],
+      [
+        116,
+        185
+      ]
+    ]
+  },
+  "quality_status_counts": {
+    "torso": {
+      "OBSERVATION_SUPPORTED": 186,
+      "UNCERTAIN": 0,
+      "OCCLUDED": 0
+    },
+    "left_upper_arm": {
+      "OBSERVATION_SUPPORTED": 100,
+      "UNCERTAIN": 86,
+      "OCCLUDED": 0
+    },
+    "left_forearm": {
+      "OBSERVATION_SUPPORTED": 46,
+      "UNCERTAIN": 123,
+      "OCCLUDED": 17
+    }
+  },
+  "raw_major_overlap_frames": 51,
+  "raw_peak_overlap_px": 3007,
+  "candidate_center_step_max": [
+    0.030012471475541647,
+    0.09602105920303608,
+    0.22525799535595187
+  ],
+  "accepted_tracking_point_counts": [
+    [
+      137,
+      189
+    ],
+    [
+      0,
+      45
+    ],
+    [
+      0,
+      19
+    ]
+  ],
+  "registration_pairs": 407,
+  "quality": "PARTIAL if missing segments; no independent metric truth, no downstream generation"
+}

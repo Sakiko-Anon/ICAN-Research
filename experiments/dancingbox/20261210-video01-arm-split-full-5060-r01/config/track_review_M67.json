@@ -1,0 +1,9 @@
+{
+  "mask_variant": "B1",
+  "scope": "diagnostic with acceptance gating",
+  "anchors": {
+    "67": [
+      2
+    ]
+  }
+}

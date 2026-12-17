@@ -1,0 +1,104 @@
+[
+  {
+    "run": "dense_42",
+    "frames": 371,
+    "valid_wrist": 263,
+    "rms_proxy": 0.7626262215595686,
+    "p95_proxy": 0.9368905597517004,
+    "max_proxy": 0.9835709263837306,
+    "wrist_axis_peak_to_peak": [
+      0.6294796653091908,
+      0.4867612272500992,
+      0.7302998900413513
+    ],
+    "wrist_step_p95": 0.041991398474785765,
+    "wrist_seam_step_max": 0.7853434635749156,
+    "format": "GLB Blender world head Z-up",
+    "units": "Blender units; proxy not GT"
+  },
+  {
+    "run": "dense_43",
+    "frames": 371,
+    "valid_wrist": 263,
+    "rms_proxy": 0.7484444528885426,
+    "p95_proxy": 0.9233783970514154,
+    "max_proxy": 0.9465875446261471,
+    "wrist_axis_peak_to_peak": [
+      0.7320201601833105,
+      0.4205631762742996,
+      0.45719772577285767
+    ],
+    "wrist_step_p95": 0.025559673128183358,
+    "wrist_seam_step_max": 0.49585147082430037,
+    "format": "GLB Blender world head Z-up",
+    "units": "Blender units; proxy not GT"
+  },
+  {
+    "run": "fixed_ik",
+    "frames": 371,
+    "valid_wrist": 263,
+    "rms_proxy": 4.140004513967316e-07,
+    "p95_proxy": 6.651024845558154e-07,
+    "max_proxy": 8.157741258079105e-07,
+    "wrist_axis_peak_to_peak": [
+      0.3424396812915802,
+      0.3442048132419586,
+      0.31618237495422363
+    ],
+    "wrist_step_p95": 0.017085830000313836,
+    "wrist_seam_step_max": 0.033468867760782936,
+    "format": "GLB Blender world head Z-up",
+    "units": "Blender units; proxy not GT"
+  },
+  {
+    "run": "linear_fixed_ik",
+    "frames": 371,
+    "valid_wrist": 263,
+    "rms_proxy": 0.011063308008570912,
+    "p95_proxy": 0.02317300591194871,
+    "max_proxy": 0.04853699558247893,
+    "wrist_axis_peak_to_peak": [
+      0.33897876739501953,
+      0.3335823565721512,
+      0.3144038915634155
+    ],
+    "wrist_step_p95": 0.010694768239353536,
+    "wrist_seam_step_max": 0.017164374838016083,
+    "format": "GLB Blender world head Z-up",
+    "units": "Blender units; proxy not GT"
+  },
+  {
+    "run": "sparse_42",
+    "frames": 371,
+    "valid_wrist": 263,
+    "rms_proxy": 0.7818952244439488,
+    "p95_proxy": 0.9548834152209659,
+    "max_proxy": 0.994292956199953,
+    "wrist_axis_peak_to_peak": [
+      0.6622048318386078,
+      0.505517914891243,
+      0.7311647534370422
+    ],
+    "wrist_step_p95": 0.04180942531297417,
+    "wrist_seam_step_max": 0.7874057899061965,
+    "format": "GLB Blender world head Z-up",
+    "units": "Blender units; proxy not GT"
+  },
+  {
+    "run": "sparse_43",
+    "frames": 371,
+    "valid_wrist": 263,
+    "rms_proxy": 0.7644334162007378,
+    "p95_proxy": 0.9438237475081027,
+    "max_proxy": 0.9649056380378578,
+    "wrist_axis_peak_to_peak": [
+      0.7362153399735689,
+      0.40347495675086975,
+      0.4700465798377991
+    ],
+    "wrist_step_p95": 0.029059257997063093,
+    "wrist_seam_step_max": 0.5300279182542138,
+    "format": "GLB Blender world head Z-up",
+    "units": "Blender units; proxy not GT"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "dense_42_hard": "D:\\Projects\\SSH\\ican\\experiments\\mogen_comparison\\20261210-video01-mogen-comparison-r01\\box2unimate_a\\dense_42\\motion.glb",
+  "dense_42_blend": "D:\\Projects\\SSH\\ican\\experiments\\Box2Unimate_A\\20261210-video01-unimate-stitch-r01\\overlap_blend\\dense_42\\motion.glb",
+  "dense_42_sliding": "D:\\Projects\\SSH\\ican\\experiments\\Box2Unimate_A\\20261210-video01-unimate-stitch-r01\\conditioned_sliding\\dense_42\\motion.glb",
+  "dense_43_hard": "D:\\Projects\\SSH\\ican\\experiments\\mogen_comparison\\20261210-video01-mogen-comparison-r01\\box2unimate_a\\dense_43\\motion.glb",
+  "dense_43_blend": "D:\\Projects\\SSH\\ican\\experiments\\Box2Unimate_A\\20261210-video01-unimate-stitch-r01\\overlap_blend\\dense_43\\motion.glb",
+  "dense_43_sliding": "D:\\Projects\\SSH\\ican\\experiments\\Box2Unimate_A\\20261210-video01-unimate-stitch-r01\\conditioned_sliding\\dense_43\\motion.glb",
+  "sparse_42_hard": "D:\\Projects\\SSH\\ican\\experiments\\mogen_comparison\\20261210-video01-mogen-comparison-r01\\box2unimate_a\\sparse_42\\motion.glb",
+  "sparse_42_blend": "D:\\Projects\\SSH\\ican\\experiments\\Box2Unimate_A\\20261210-video01-unimate-stitch-r01\\overlap_blend\\sparse_42\\motion.glb",
+  "sparse_42_sliding": "D:\\Projects\\SSH\\ican\\experiments\\Box2Unimate_A\\20261210-video01-unimate-stitch-r01\\conditioned_sliding\\sparse_42\\motion.glb",
+  "sparse_43_hard": "D:\\Projects\\SSH\\ican\\experiments\\mogen_comparison\\20261210-video01-mogen-comparison-r01\\box2unimate_a\\sparse_43\\motion.glb",
+  "sparse_43_blend": "D:\\Projects\\SSH\\ican\\experiments\\Box2Unimate_A\\20261210-video01-unimate-stitch-r01\\overlap_blend\\sparse_43\\motion.glb",
+  "sparse_43_sliding": "D:\\Projects\\SSH\\ican\\experiments\\Box2Unimate_A\\20261210-video01-unimate-stitch-r01\\conditioned_sliding\\sparse_43\\motion.glb"
+}

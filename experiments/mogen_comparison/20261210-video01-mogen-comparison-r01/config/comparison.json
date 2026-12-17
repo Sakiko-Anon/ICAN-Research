@@ -1,0 +1,57 @@
+{
+  "protocol": "intended before full output review",
+  "source_fps": 30,
+  "source_frames": 371,
+  "output_fps": 30,
+  "output_frames": 371,
+  "mogen_native_fps": 20,
+  "mogen_windows": [
+    [
+      0,
+      196
+    ],
+    [
+      166,
+      248
+    ]
+  ],
+  "unimate_windows": [
+    [
+      0,
+      60
+    ],
+    [
+      45,
+      105
+    ],
+    [
+      90,
+      150
+    ],
+    [
+      135,
+      195
+    ],
+    [
+      180,
+      240
+    ],
+    [
+      225,
+      285
+    ],
+    [
+      270,
+      330
+    ],
+    [
+      315,
+      370
+    ]
+  ],
+  "point_span_seconds": 12.333333333333334,
+  "media_span_seconds": 12.366666666666667,
+  "blender_threshold": 0.001,
+  "ground_truth": "uncalibrated human-judged RGB 2D only; wrist proxy is not joint ground truth",
+  "primary": "compare the two Dense seeds against distribution of all ten A candidates; report best, both middle order statistics, tails; Sparse/IK separate"
+}

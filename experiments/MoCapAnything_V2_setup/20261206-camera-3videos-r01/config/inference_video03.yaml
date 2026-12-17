@@ -1,0 +1,83 @@
+### 20261206-camera-3videos-r01 inference.yaml ###
+name: "MAV2 Camera 3Videos R01 Mannequin22"
+
+runtime:
+  device: "cuda"
+  dtype: "float16"
+  seed: 42
+
+weights:
+  video2pose_ckpt_root: "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/checkpoints"
+  rmbg_weights_dir: "briaai/RMBG-1.4"
+  ckpt_name: "video2pos2rot_epoch60.pt"
+
+experiment:
+  exp: ""
+
+model:
+  target: models.v2.video2pose2rot.model.Video2Pose2RotModel
+  params:
+    v2p_cfg:
+      target: models.v2.video2pose.model.RefGuidedVideo2PoseModel
+      params:
+        q_dim: 256
+        num_layers: 8
+        num_heads: 8
+        ref_layers: 4
+        img_dim: 1024
+        num_joints: 150
+        use_graph_ref_outer: false
+        use_graph_ref_inner: true
+        use_graph_temporal_outer: false
+        use_graph_temporal_inner: true
+        use_joint_embed: true
+    p2r_cfg:
+      target: models.v2.pose2rot.model.Pose2RotMemoryRestModel
+      params:
+        q_dim: 256
+        rest_layers: 4
+        pose_layers: 4
+        memory_layers: 4
+        decoder_layers: 8
+        num_heads: 8
+        joint_embed_dim: 768
+        temporal_window: 2
+        temporal_dropout: 0.1
+        decoder_cond_mode: add
+        pose_rest_film: true
+        memory_rest_film: true
+        decoder_rest_film: true
+        pose_use_graph: true
+        use_grad_checkpoint: false
+        decoder_use_cross_layers: 6
+  attention_kwargs:
+    seq_len: 32
+    selfatt_temporal_layer_flag: []
+    selfatt_temporal: true
+    crossatt2_temporal: true
+    selfatt_slidwindow: 5
+    crossatt2_slidwindow: 5
+
+data:
+  base_dir: "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo"
+  character_dir: "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/characters_face_zplus"
+  memory_pkl_path: ""
+  scale_dict_path: "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/cache/__mesh2pose1002_species_scale_cache.pkl"
+  bvh_roots:
+    - "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/bvh"
+  image_roots:
+    - "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/videos_video03"
+  retarget:
+    toggle: false
+    ref_seq: ""
+    ref_idx: 0
+  wild_flag: true
+  wild_mode: true
+  max_pts: 1024
+
+output:
+  blender_path: "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/blender_mocapanything.sh"
+  save_dir: "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video03"
+  fps: 30
+  export_gt_mesh: false
+  export_gt_video: false

@@ -1,0 +1,12 @@
+{
+  "baseline": "r02 B_v03b",
+  "initialization_M": 40,
+  "reverse_to_M": 39,
+  "forward_to_M": 42,
+  "independent_states": true,
+  "uncertain_not_inferred": [
+    38
+  ],
+  "scope": "scratch output only; historical masks unchanged",
+  "clicks": "r02/config/clicks_B_v03b.json anchors[1]"
+}

@@ -1,0 +1,1 @@
+DINO_LOCAL_FAIL AttributeError 'NoneType' object has no attribute 'endswith'

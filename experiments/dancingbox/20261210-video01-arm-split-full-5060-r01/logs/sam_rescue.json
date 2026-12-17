@@ -1,0 +1,151 @@
+{
+  "frames": 186,
+  "shape": [
+    186,
+    4,
+    504,
+    504
+  ],
+  "first_M": 0,
+  "seconds": 83.63862109399997,
+  "allocated_peak_mib": 1850.08935546875,
+  "reserved_peak_mib": 2030.0,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "out_sha256": "57684800c965260592202fda7d640252a7e4650b6e936b0073e7357a2708e51f",
+  "anchors": [
+    {
+      "M": 0,
+      "id": 0,
+      "preview_pixels": 54817,
+      "propagated_pixels": 54817,
+      "xor": 0
+    },
+    {
+      "M": 0,
+      "id": 1,
+      "preview_pixels": 9477,
+      "propagated_pixels": 9477,
+      "xor": 0
+    },
+    {
+      "M": 0,
+      "id": 2,
+      "preview_pixels": 1196,
+      "propagated_pixels": 1196,
+      "xor": 0
+    },
+    {
+      "M": 0,
+      "id": 3,
+      "preview_pixels": 970,
+      "propagated_pixels": 970,
+      "xor": 0
+    },
+    {
+      "M": 40,
+      "id": 0,
+      "preview_pixels": 56205,
+      "propagated_pixels": 56205,
+      "xor": 0
+    },
+    {
+      "M": 40,
+      "id": 1,
+      "preview_pixels": 36486,
+      "propagated_pixels": 36486,
+      "xor": 0
+    },
+    {
+      "M": 40,
+      "id": 2,
+      "preview_pixels": 1120,
+      "propagated_pixels": 1120,
+      "xor": 0
+    },
+    {
+      "M": 40,
+      "id": 3,
+      "preview_pixels": 614,
+      "propagated_pixels": 614,
+      "xor": 0
+    },
+    {
+      "M": 46,
+      "id": 3,
+      "preview_pixels": 696,
+      "propagated_pixels": 696,
+      "xor": 0
+    },
+    {
+      "M": 84,
+      "id": 2,
+      "preview_pixels": 1267,
+      "propagated_pixels": 1267,
+      "xor": 0
+    },
+    {
+      "M": 84,
+      "id": 3,
+      "preview_pixels": 614,
+      "propagated_pixels": 614,
+      "xor": 0
+    },
+    {
+      "M": 104,
+      "id": 2,
+      "preview_pixels": 1332,
+      "propagated_pixels": 1332,
+      "xor": 0
+    },
+    {
+      "M": 104,
+      "id": 3,
+      "preview_pixels": 664,
+      "propagated_pixels": 664,
+      "xor": 0
+    },
+    {
+      "M": 124,
+      "id": 2,
+      "preview_pixels": 1269,
+      "propagated_pixels": 1269,
+      "xor": 0
+    },
+    {
+      "M": 124,
+      "id": 3,
+      "preview_pixels": 480,
+      "propagated_pixels": 480,
+      "xor": 0
+    },
+    {
+      "M": 159,
+      "id": 3,
+      "preview_pixels": 665,
+      "propagated_pixels": 665,
+      "xor": 0
+    },
+    {
+      "M": 159,
+      "id": 2,
+      "preview_pixels": 1844,
+      "propagated_pixels": 1844,
+      "xor": 0
+    },
+    {
+      "M": 175,
+      "id": 2,
+      "preview_pixels": 1834,
+      "propagated_pixels": 1834,
+      "xor": 0
+    },
+    {
+      "M": 175,
+      "id": 3,
+      "preview_pixels": 1395,
+      "propagated_pixels": 1395,
+      "xor": 0
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "prompt": "a person raises their left arm and then lowers it",
+  "checkpoint": "dancingbox/DancingBox/step2_motion/ckpt/model.pt",
+  "sha256": "a26c94636a11dafe056e20129180bdcb6fcc0b7ea7402e90abd8f741c49d7581",
+  "candidates_per_window": 10,
+  "repetitions": 1,
+  "seed": 10,
+  "diffusion_steps": 1000,
+  "native_fps": 20,
+  "torso_idx": 0,
+  "target_height": 1.3,
+  "y_offset": 0.2,
+  "camera_rot_x": -10,
+  "actual_arguments": [
+    "dancingbox/w0/settings.json",
+    "dancingbox/w1/settings.json"
+  ],
+  "pairing": "100 disjoint-candidate edge costs, Hungarian minimum-cost matching; keep all 10 pairs"
+}

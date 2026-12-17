@@ -1,0 +1,187 @@
+M,S,torso,left_arm,torso_pixels,left_arm_pixels,overlap_pixels,reason
+0,0,VISIBLE,VISIBLE,9477,3670,97,visible_identity_on_contact_sheet; not dense human GT
+1,2,VISIBLE,VISIBLE,9471,3696,0,visible_identity_on_contact_sheet; not dense human GT
+2,4,VISIBLE,VISIBLE,9345,3729,0,visible_identity_on_contact_sheet; not dense human GT
+3,6,VISIBLE,VISIBLE,9430,3750,0,visible_identity_on_contact_sheet; not dense human GT
+4,8,VISIBLE,VISIBLE,9467,3759,0,visible_identity_on_contact_sheet; not dense human GT
+5,10,VISIBLE,VISIBLE,9440,3734,0,visible_identity_on_contact_sheet; not dense human GT
+6,12,VISIBLE,VISIBLE,9470,3736,0,visible_identity_on_contact_sheet; not dense human GT
+7,14,VISIBLE,VISIBLE,9474,3751,0,visible_identity_on_contact_sheet; not dense human GT
+8,16,VISIBLE,VISIBLE,9469,3745,0,visible_identity_on_contact_sheet; not dense human GT
+9,18,VISIBLE,VISIBLE,9475,3718,0,visible_identity_on_contact_sheet; not dense human GT
+10,20,VISIBLE,VISIBLE,9479,3755,0,visible_identity_on_contact_sheet; not dense human GT
+11,22,VISIBLE,VISIBLE,9480,3754,0,visible_identity_on_contact_sheet; not dense human GT
+12,24,VISIBLE,VISIBLE,9427,3737,0,visible_identity_on_contact_sheet; not dense human GT
+13,26,VISIBLE,VISIBLE,9185,3738,0,visible_identity_on_contact_sheet; not dense human GT
+14,28,VISIBLE,VISIBLE,8851,3672,0,visible_identity_on_contact_sheet; not dense human GT
+15,30,VISIBLE,VISIBLE,8794,3718,0,visible_identity_on_contact_sheet; not dense human GT
+16,32,VISIBLE,VISIBLE,8462,3632,0,visible_identity_on_contact_sheet; not dense human GT
+17,34,VISIBLE,VISIBLE,7916,3110,0,visible_identity_on_contact_sheet; not dense human GT
+18,36,VISIBLE,VISIBLE,7600,2791,0,visible_identity_on_contact_sheet; not dense human GT
+19,38,VISIBLE,UNCERTAIN,7609,2641,0,visible proximal arm but held distal arm cannot be verified from RGB
+20,40,VISIBLE,UNCERTAIN,7615,2053,0,visible proximal arm but held distal arm cannot be verified from RGB
+21,42,VISIBLE,UNCERTAIN,7725,1720,0,visible proximal arm but held distal arm cannot be verified from RGB
+22,44,VISIBLE,UNCERTAIN,7633,1648,0,visible proximal arm but held distal arm cannot be verified from RGB
+23,46,VISIBLE,UNCERTAIN,7614,1635,0,visible proximal arm but held distal arm cannot be verified from RGB
+24,48,VISIBLE,UNCERTAIN,7641,1632,0,visible proximal arm but held distal arm cannot be verified from RGB
+25,50,VISIBLE,UNCERTAIN,7667,1634,0,visible proximal arm but held distal arm cannot be verified from RGB
+26,52,VISIBLE,UNCERTAIN,7684,1623,0,visible proximal arm but held distal arm cannot be verified from RGB
+27,54,VISIBLE,UNCERTAIN,7672,1618,0,visible proximal arm but held distal arm cannot be verified from RGB
+28,56,VISIBLE,UNCERTAIN,7653,1641,0,visible proximal arm but held distal arm cannot be verified from RGB
+29,58,VISIBLE,UNCERTAIN,7651,1639,0,visible proximal arm but held distal arm cannot be verified from RGB
+30,60,VISIBLE,UNCERTAIN,7713,1639,0,visible proximal arm but held distal arm cannot be verified from RGB
+31,62,VISIBLE,UNCERTAIN,7631,1648,0,visible proximal arm but held distal arm cannot be verified from RGB
+32,64,VISIBLE,UNCERTAIN,7639,1611,0,visible proximal arm but held distal arm cannot be verified from RGB
+33,66,VISIBLE,UNCERTAIN,7529,1595,0,visible proximal arm but held distal arm cannot be verified from RGB
+34,68,VISIBLE,UNCERTAIN,7547,1604,0,visible proximal arm but held distal arm cannot be verified from RGB
+35,70,VISIBLE,UNCERTAIN,7534,1607,0,visible proximal arm but held distal arm cannot be verified from RGB
+36,72,VISIBLE,UNCERTAIN,7547,1652,0,visible proximal arm but held distal arm cannot be verified from RGB
+37,74,VISIBLE,UNCERTAIN,7588,1739,0,visible proximal arm but held distal arm cannot be verified from RGB
+38,76,VISIBLE,UNCERTAIN,7620,1884,0,visible proximal arm but held distal arm cannot be verified from RGB
+39,78,VISIBLE,UNCERTAIN,7626,2741,0,visible proximal arm but held distal arm cannot be verified from RGB
+40,80,VISIBLE,VISIBLE,7610,3590,0,visible_identity_on_contact_sheet; not dense human GT
+41,82,VISIBLE,VISIBLE,7636,3583,0,visible_identity_on_contact_sheet; not dense human GT
+42,84,VISIBLE,VISIBLE,7647,3547,0,visible_identity_on_contact_sheet; not dense human GT
+43,86,VISIBLE,VISIBLE,7664,3726,0,visible_identity_on_contact_sheet; not dense human GT
+44,88,VISIBLE,VISIBLE,7729,3955,0,visible_identity_on_contact_sheet; not dense human GT
+45,90,VISIBLE,VISIBLE,7739,3967,0,visible_identity_on_contact_sheet; not dense human GT
+46,92,VISIBLE,VISIBLE,7783,3840,0,visible_identity_on_contact_sheet; not dense human GT
+47,94,VISIBLE,VISIBLE,7785,3772,0,visible_identity_on_contact_sheet; not dense human GT
+48,96,VISIBLE,VISIBLE,7810,3650,0,visible_identity_on_contact_sheet; not dense human GT
+49,98,VISIBLE,VISIBLE,7789,3636,0,visible_identity_on_contact_sheet; not dense human GT
+50,100,VISIBLE,VISIBLE,7699,3619,0,visible_identity_on_contact_sheet; not dense human GT
+51,102,VISIBLE,VISIBLE,7760,3586,0,visible_identity_on_contact_sheet; not dense human GT
+52,104,VISIBLE,VISIBLE,7728,3580,0,visible_identity_on_contact_sheet; not dense human GT
+53,106,VISIBLE,VISIBLE,7720,3595,0,visible_identity_on_contact_sheet; not dense human GT
+54,108,VISIBLE,VISIBLE,7789,3671,0,visible_identity_on_contact_sheet; not dense human GT
+55,110,VISIBLE,VISIBLE,7767,3590,0,visible_identity_on_contact_sheet; not dense human GT
+56,112,VISIBLE,VISIBLE,7766,3600,0,visible_identity_on_contact_sheet; not dense human GT
+57,114,VISIBLE,VISIBLE,7754,3568,0,visible_identity_on_contact_sheet; not dense human GT
+58,116,VISIBLE,VISIBLE,7752,3592,0,visible_identity_on_contact_sheet; not dense human GT
+59,118,VISIBLE,VISIBLE,7765,3636,0,visible_identity_on_contact_sheet; not dense human GT
+60,120,VISIBLE,VISIBLE,7716,3610,0,visible_identity_on_contact_sheet; not dense human GT
+61,122,VISIBLE,VISIBLE,7656,3577,0,visible_identity_on_contact_sheet; not dense human GT
+62,124,VISIBLE,VISIBLE,7647,3576,0,visible_identity_on_contact_sheet; not dense human GT
+63,126,VISIBLE,VISIBLE,7584,3553,0,visible_identity_on_contact_sheet; not dense human GT
+64,128,VISIBLE,VISIBLE,7645,3453,0,visible_identity_on_contact_sheet; not dense human GT
+65,130,VISIBLE,VISIBLE,7637,3518,0,visible_identity_on_contact_sheet; not dense human GT
+66,132,VISIBLE,VISIBLE,7603,3491,0,visible_identity_on_contact_sheet; not dense human GT
+67,134,VISIBLE,VISIBLE,7560,3494,0,visible_identity_on_contact_sheet; not dense human GT
+68,136,VISIBLE,VISIBLE,7486,3510,0,visible_identity_on_contact_sheet; not dense human GT
+69,138,VISIBLE,VISIBLE,7490,3500,0,visible_identity_on_contact_sheet; not dense human GT
+70,140,VISIBLE,VISIBLE,7479,3271,0,visible_identity_on_contact_sheet; not dense human GT
+71,142,VISIBLE,UNCERTAIN,7488,3307,0,folded arm and fingers overlap prior to distal recovery correction
+72,144,VISIBLE,UNCERTAIN,7531,3220,0,folded arm and fingers overlap prior to distal recovery correction
+73,146,VISIBLE,UNCERTAIN,7517,3089,0,folded arm and fingers overlap prior to distal recovery correction
+74,148,VISIBLE,UNCERTAIN,7301,3035,0,folded arm and fingers overlap prior to distal recovery correction
+75,150,VISIBLE,UNCERTAIN,7581,3035,0,folded arm and fingers overlap prior to distal recovery correction
+76,152,VISIBLE,UNCERTAIN,7538,3031,0,folded arm and fingers overlap prior to distal recovery correction
+77,154,VISIBLE,UNCERTAIN,7563,3058,0,folded arm and fingers overlap prior to distal recovery correction
+78,156,VISIBLE,UNCERTAIN,7528,2966,0,folded arm and fingers overlap prior to distal recovery correction
+79,158,VISIBLE,UNCERTAIN,7510,3068,0,folded arm and fingers overlap prior to distal recovery correction
+80,160,VISIBLE,UNCERTAIN,7573,3077,0,folded arm and fingers overlap prior to distal recovery correction
+81,162,VISIBLE,UNCERTAIN,7644,3056,0,folded arm and fingers overlap prior to distal recovery correction
+82,164,VISIBLE,UNCERTAIN,7624,3075,0,folded arm and fingers overlap prior to distal recovery correction
+83,166,VISIBLE,UNCERTAIN,7570,3103,0,folded arm and fingers overlap prior to distal recovery correction
+84,168,VISIBLE,VISIBLE,7667,3122,0,visible_identity_on_contact_sheet; not dense human GT
+85,170,VISIBLE,VISIBLE,7893,3153,0,visible_identity_on_contact_sheet; not dense human GT
+86,172,VISIBLE,VISIBLE,8199,3138,0,visible_identity_on_contact_sheet; not dense human GT
+87,174,VISIBLE,VISIBLE,8534,3164,0,visible_identity_on_contact_sheet; not dense human GT
+88,176,VISIBLE,VISIBLE,8577,3172,0,visible_identity_on_contact_sheet; not dense human GT
+89,178,VISIBLE,VISIBLE,8552,3191,0,visible_identity_on_contact_sheet; not dense human GT
+90,180,VISIBLE,VISIBLE,8537,3205,0,visible_identity_on_contact_sheet; not dense human GT
+91,182,VISIBLE,VISIBLE,8534,3313,0,visible_identity_on_contact_sheet; not dense human GT
+92,184,VISIBLE,VISIBLE,8515,3347,0,visible_identity_on_contact_sheet; not dense human GT
+93,186,VISIBLE,VISIBLE,8548,3324,0,visible_identity_on_contact_sheet; not dense human GT
+94,188,VISIBLE,VISIBLE,8552,3334,0,visible_identity_on_contact_sheet; not dense human GT
+95,190,VISIBLE,VISIBLE,8545,3309,0,visible_identity_on_contact_sheet; not dense human GT
+96,192,VISIBLE,VISIBLE,8519,3322,0,visible_identity_on_contact_sheet; not dense human GT
+97,194,VISIBLE,VISIBLE,8535,3298,0,visible_identity_on_contact_sheet; not dense human GT
+98,196,VISIBLE,VISIBLE,8501,3300,0,visible_identity_on_contact_sheet; not dense human GT
+99,198,VISIBLE,VISIBLE,8484,3281,0,visible_identity_on_contact_sheet; not dense human GT
+100,200,VISIBLE,VISIBLE,8484,3321,0,visible_identity_on_contact_sheet; not dense human GT
+101,202,VISIBLE,VISIBLE,8458,3300,0,visible_identity_on_contact_sheet; not dense human GT
+102,204,VISIBLE,VISIBLE,8468,3296,0,visible_identity_on_contact_sheet; not dense human GT
+103,206,VISIBLE,VISIBLE,8477,3266,0,visible_identity_on_contact_sheet; not dense human GT
+104,208,VISIBLE,VISIBLE,8512,3263,0,visible_identity_on_contact_sheet; not dense human GT
+105,210,VISIBLE,VISIBLE,8510,3282,0,visible_identity_on_contact_sheet; not dense human GT
+106,212,VISIBLE,VISIBLE,8464,3315,0,visible_identity_on_contact_sheet; not dense human GT
+107,214,VISIBLE,VISIBLE,8473,3313,0,visible_identity_on_contact_sheet; not dense human GT
+108,216,VISIBLE,VISIBLE,8469,3309,0,visible_identity_on_contact_sheet; not dense human GT
+109,218,VISIBLE,VISIBLE,8460,3361,0,visible_identity_on_contact_sheet; not dense human GT
+110,220,VISIBLE,VISIBLE,8398,3385,0,visible_identity_on_contact_sheet; not dense human GT
+111,222,VISIBLE,VISIBLE,8381,3398,0,visible_identity_on_contact_sheet; not dense human GT
+112,224,VISIBLE,VISIBLE,8332,3413,0,visible_identity_on_contact_sheet; not dense human GT
+113,226,VISIBLE,VISIBLE,8422,3418,0,visible_identity_on_contact_sheet; not dense human GT
+114,228,VISIBLE,VISIBLE,8433,3424,0,visible_identity_on_contact_sheet; not dense human GT
+115,230,VISIBLE,VISIBLE,8432,3530,0,visible_identity_on_contact_sheet; not dense human GT
+116,232,VISIBLE,VISIBLE,8422,3567,0,visible_identity_on_contact_sheet; not dense human GT
+117,234,VISIBLE,VISIBLE,8501,3497,0,visible_identity_on_contact_sheet; not dense human GT
+118,236,VISIBLE,VISIBLE,8448,3469,0,visible_identity_on_contact_sheet; not dense human GT
+119,238,VISIBLE,VISIBLE,8463,3555,0,visible_identity_on_contact_sheet; not dense human GT
+120,240,VISIBLE,VISIBLE,8521,3228,0,visible_identity_on_contact_sheet; not dense human GT
+121,242,VISIBLE,VISIBLE,8503,3188,0,visible_identity_on_contact_sheet; not dense human GT
+122,244,VISIBLE,VISIBLE,8458,3099,0,visible_identity_on_contact_sheet; not dense human GT
+123,246,VISIBLE,VISIBLE,8435,3086,0,visible_identity_on_contact_sheet; not dense human GT
+124,248,VISIBLE,VISIBLE,8425,3097,0,visible_identity_on_contact_sheet; not dense human GT
+125,250,VISIBLE,VISIBLE,8435,3108,0,visible_identity_on_contact_sheet; not dense human GT
+126,252,VISIBLE,VISIBLE,8424,3110,0,visible_identity_on_contact_sheet; not dense human GT
+127,254,VISIBLE,VISIBLE,8427,3155,0,visible_identity_on_contact_sheet; not dense human GT
+128,256,VISIBLE,VISIBLE,8445,3170,0,visible_identity_on_contact_sheet; not dense human GT
+129,258,VISIBLE,VISIBLE,8412,3311,0,visible_identity_on_contact_sheet; not dense human GT
+130,260,VISIBLE,VISIBLE,8430,3285,0,visible_identity_on_contact_sheet; not dense human GT
+131,262,VISIBLE,VISIBLE,8428,3329,0,visible_identity_on_contact_sheet; not dense human GT
+132,264,VISIBLE,VISIBLE,8375,3385,0,visible_identity_on_contact_sheet; not dense human GT
+133,266,VISIBLE,VISIBLE,8293,3403,0,visible_identity_on_contact_sheet; not dense human GT
+134,268,VISIBLE,VISIBLE,8238,3493,0,visible_identity_on_contact_sheet; not dense human GT
+135,270,VISIBLE,VISIBLE,8223,3618,0,visible_identity_on_contact_sheet; not dense human GT
+136,272,VISIBLE,VISIBLE,8266,3871,0,visible_identity_on_contact_sheet; not dense human GT
+137,274,VISIBLE,VISIBLE,8288,3798,0,visible_identity_on_contact_sheet; not dense human GT
+138,276,VISIBLE,VISIBLE,8301,3710,0,visible_identity_on_contact_sheet; not dense human GT
+139,278,VISIBLE,VISIBLE,8309,3525,0,visible_identity_on_contact_sheet; not dense human GT
+140,280,VISIBLE,UNCERTAIN,8267,3516,0,operator hand heavily occludes distal arm
+141,282,VISIBLE,UNCERTAIN,8230,3449,0,operator hand heavily occludes distal arm
+142,284,VISIBLE,UNCERTAIN,8128,3058,0,operator hand heavily occludes distal arm
+143,286,VISIBLE,UNCERTAIN,8106,2700,0,operator hand heavily occludes distal arm
+144,288,VISIBLE,UNCERTAIN,8163,2151,0,operator hand heavily occludes distal arm
+145,290,VISIBLE,UNCERTAIN,8155,1633,0,operator hand heavily occludes distal arm
+146,292,VISIBLE,UNCERTAIN,8182,1369,0,operator hand heavily occludes distal arm
+147,294,VISIBLE,UNCERTAIN,8126,789,0,operator hand heavily occludes distal arm
+148,296,VISIBLE,UNCERTAIN,7938,950,0,operator hand heavily occludes distal arm
+149,298,VISIBLE,UNCERTAIN,8178,1310,0,operator hand heavily occludes distal arm
+150,300,VISIBLE,UNCERTAIN,8190,1719,0,operator hand heavily occludes distal arm
+151,302,VISIBLE,UNCERTAIN,8092,2030,0,operator hand heavily occludes distal arm
+152,304,VISIBLE,UNCERTAIN,8156,2404,0,"post-run geometry uncertainty: M152-154 recovery, M153 shared-track 3D step 0.12656 with only 4.42 px 2D; 42 percent extent collapse, uncalibrated"
+153,306,VISIBLE,UNCERTAIN,8240,2646,0,"post-run geometry uncertainty: M152-154 recovery, M153 shared-track 3D step 0.12656 with only 4.42 px 2D; 42 percent extent collapse, uncalibrated"
+154,308,VISIBLE,UNCERTAIN,8272,2753,0,"post-run geometry uncertainty: M152-154 recovery, M153 shared-track 3D step 0.12656 with only 4.42 px 2D; 42 percent extent collapse, uncalibrated"
+155,310,VISIBLE,VISIBLE,8231,2719,0,visible_identity_on_contact_sheet; not dense human GT
+156,312,VISIBLE,VISIBLE,8213,2686,0,visible_identity_on_contact_sheet; not dense human GT
+157,314,VISIBLE,VISIBLE,8190,2656,0,visible_identity_on_contact_sheet; not dense human GT
+158,316,VISIBLE,VISIBLE,8261,2617,0,visible_identity_on_contact_sheet; not dense human GT
+159,318,VISIBLE,VISIBLE,8233,2645,0,visible_identity_on_contact_sheet; not dense human GT
+160,320,VISIBLE,VISIBLE,8269,2676,0,visible_identity_on_contact_sheet; not dense human GT
+161,322,VISIBLE,VISIBLE,8300,2671,0,visible_identity_on_contact_sheet; not dense human GT
+162,324,VISIBLE,VISIBLE,8256,2691,0,visible_identity_on_contact_sheet; not dense human GT
+163,326,VISIBLE,VISIBLE,7848,2672,0,visible_identity_on_contact_sheet; not dense human GT
+164,328,VISIBLE,VISIBLE,7821,2631,0,visible_identity_on_contact_sheet; not dense human GT
+165,330,VISIBLE,UNCERTAIN,8266,2657,0,distal occlusion or reappearance; historical abrupt jump review
+166,332,VISIBLE,UNCERTAIN,8291,2675,0,distal occlusion or reappearance; historical abrupt jump review
+167,334,VISIBLE,UNCERTAIN,8329,3397,0,distal occlusion or reappearance; historical abrupt jump review
+168,336,VISIBLE,VISIBLE,8389,3497,0,visible_identity_on_contact_sheet; not dense human GT
+169,338,VISIBLE,VISIBLE,8483,3436,0,visible_identity_on_contact_sheet; not dense human GT
+170,340,VISIBLE,VISIBLE,8405,3448,0,visible_identity_on_contact_sheet; not dense human GT
+171,342,VISIBLE,VISIBLE,8504,3367,0,visible_identity_on_contact_sheet; not dense human GT
+172,344,VISIBLE,VISIBLE,8735,3458,0,visible_identity_on_contact_sheet; not dense human GT
+173,346,VISIBLE,VISIBLE,9574,3430,0,visible_identity_on_contact_sheet; not dense human GT
+174,348,VISIBLE,VISIBLE,9642,3381,0,visible_identity_on_contact_sheet; not dense human GT
+175,350,VISIBLE,VISIBLE,9612,3422,0,visible_identity_on_contact_sheet; not dense human GT
+176,352,VISIBLE,VISIBLE,9627,3449,0,visible_identity_on_contact_sheet; not dense human GT
+177,354,VISIBLE,VISIBLE,9607,3467,0,visible_identity_on_contact_sheet; not dense human GT
+178,356,VISIBLE,VISIBLE,9576,3420,0,visible_identity_on_contact_sheet; not dense human GT
+179,358,VISIBLE,VISIBLE,9617,3368,0,visible_identity_on_contact_sheet; not dense human GT
+180,360,VISIBLE,VISIBLE,9624,3372,0,visible_identity_on_contact_sheet; not dense human GT
+181,362,VISIBLE,VISIBLE,9641,3454,0,visible_identity_on_contact_sheet; not dense human GT
+182,364,VISIBLE,VISIBLE,9572,3426,0,visible_identity_on_contact_sheet; not dense human GT
+183,366,VISIBLE,VISIBLE,9568,3452,0,visible_identity_on_contact_sheet; not dense human GT
+184,368,VISIBLE,VISIBLE,9646,3462,0,visible_identity_on_contact_sheet; not dense human GT
+185,370,VISIBLE,VISIBLE,9668,3451,0,visible_identity_on_contact_sheet; not dense human GT

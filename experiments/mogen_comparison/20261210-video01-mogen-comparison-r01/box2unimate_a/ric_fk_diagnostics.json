@@ -1,0 +1,130 @@
+{
+  "dense_42": {
+    "ric_abs_rms_proxy": 0.14558772465601252,
+    "fk_abs_rms_proxy": 0.762625158082351,
+    "ric_root_rel_rms_proxy": 0.0004926293730281466,
+    "fk_root_rel_rms_proxy": 0.7260335849163614,
+    "ric_fk_wrist_rms": 0.7260400036927737,
+    "source_valid_count": 263,
+    "masked_frame_count": 262,
+    "max_exact_condition_error": 0.0,
+    "valid_root_horizontal_rms": 0.14558600340610237,
+    "root_height_abs_max": 0.0020078823154987546,
+    "pelvis_vs_facing_delta_rotation_deg_p95": 7.678225898448372,
+    "pelvis_vs_facing_delta_yaw_max": 7.525008455192862,
+    "fk_bone_length_max": 4.371503159461554e-16,
+    "fk_start_end_wrist_proxy": [
+      0.7102756638926325,
+      0.34278958875540033
+    ],
+    "ric_start_end_wrist_proxy": [
+      2.640443441443649e-08,
+      0.15588447197928496
+    ],
+    "source_start_end_valid": [
+      true,
+      true
+    ],
+    "masked_ric_root_rel_rms_proxy": 2.3331404491341712e-08,
+    "masked_fk_root_rel_rms_proxy": 0.7271731675137952,
+    "modeled_root_height_abs_max": 1.7923516004714202e-08,
+    "terminal_pose_provenance": "held final rotation and height; integrate last root XZ velocity; no terminal feature anchor",
+    "readback_bone_length_max": 5.004814180864514e-07
+  },
+  "dense_43": {
+    "ric_abs_rms_proxy": 0.1411954194076679,
+    "fk_abs_rms_proxy": 0.7484437218085542,
+    "ric_root_rel_rms_proxy": 0.0004926293730281412,
+    "fk_root_rel_rms_proxy": 0.7555122448103961,
+    "ric_fk_wrist_rms": 0.7555152060202168,
+    "source_valid_count": 263,
+    "masked_frame_count": 262,
+    "max_exact_condition_error": 0.0,
+    "valid_root_horizontal_rms": 0.14116175793570548,
+    "root_height_abs_max": 0.0020078823154987546,
+    "pelvis_vs_facing_delta_rotation_deg_p95": 20.810220979462095,
+    "pelvis_vs_facing_delta_yaw_max": 28.2919082616683,
+    "fk_bone_length_max": 3.885780586188048e-16,
+    "fk_start_end_wrist_proxy": [
+      0.6195962330819316,
+      0.29383054767508326
+    ],
+    "ric_start_end_wrist_proxy": [
+      2.640443441443649e-08,
+      0.1631980941500145
+    ],
+    "source_start_end_valid": [
+      true,
+      true
+    ],
+    "masked_ric_root_rel_rms_proxy": 2.3331404488864836e-08,
+    "masked_fk_root_rel_rms_proxy": 0.7567657696024489,
+    "modeled_root_height_abs_max": 1.7923516004714202e-08,
+    "terminal_pose_provenance": "held final rotation and height; integrate last root XZ velocity; no terminal feature anchor",
+    "readback_bone_length_max": 4.685040920771044e-07
+  },
+  "sparse_42": {
+    "ric_abs_rms_proxy": 0.6969547354781536,
+    "fk_abs_rms_proxy": 0.7818946239398854,
+    "ric_root_rel_rms_proxy": 0.6629697940986834,
+    "fk_root_rel_rms_proxy": 0.7449298998173167,
+    "ric_fk_wrist_rms": 0.316247073425776,
+    "source_valid_count": 263,
+    "masked_frame_count": 47,
+    "max_exact_condition_error": 0.0,
+    "valid_root_horizontal_rms": 0.14382907015675933,
+    "root_height_abs_max": 0.0020078823154987546,
+    "pelvis_vs_facing_delta_rotation_deg_p95": 8.071117164597009,
+    "pelvis_vs_facing_delta_yaw_max": 7.645778153632023,
+    "fk_bone_length_max": 4.3021142204224816e-16,
+    "fk_start_end_wrist_proxy": [
+      0.7306558115307787,
+      0.3511759333122389
+    ],
+    "ric_start_end_wrist_proxy": [
+      2.640443441443649e-08,
+      0.15207434728373131
+    ],
+    "source_start_end_valid": [
+      true,
+      true
+    ],
+    "masked_ric_root_rel_rms_proxy": 2.4828519345898946e-08,
+    "masked_fk_root_rel_rms_proxy": 0.740804891621627,
+    "modeled_root_height_abs_max": 1.7923516004714202e-08,
+    "terminal_pose_provenance": "held final rotation and height; integrate last root XZ velocity; no terminal feature anchor",
+    "readback_bone_length_max": 8.142460070775792e-07
+  },
+  "sparse_43": {
+    "ric_abs_rms_proxy": 0.6893218458013115,
+    "fk_abs_rms_proxy": 0.7644328766145138,
+    "ric_root_rel_rms_proxy": 0.694955847785015,
+    "fk_root_rel_rms_proxy": 0.7735069909134011,
+    "ric_fk_wrist_rms": 0.3239340896590621,
+    "source_valid_count": 263,
+    "masked_frame_count": 47,
+    "max_exact_condition_error": 0.0,
+    "valid_root_horizontal_rms": 0.1451975660487477,
+    "root_height_abs_max": 0.0020078823154987546,
+    "pelvis_vs_facing_delta_rotation_deg_p95": 20.950679044154864,
+    "pelvis_vs_facing_delta_yaw_max": 28.264137873338132,
+    "fk_bone_length_max": 3.608224830031759e-16,
+    "fk_start_end_wrist_proxy": [
+      0.6498745238488028,
+      0.2929353791594007
+    ],
+    "ric_start_end_wrist_proxy": [
+      2.640443441443649e-08,
+      0.1557268134949755
+    ],
+    "source_start_end_valid": [
+      true,
+      true
+    ],
+    "masked_ric_root_rel_rms_proxy": 2.4828519348805086e-08,
+    "masked_fk_root_rel_rms_proxy": 0.7593271570431789,
+    "modeled_root_height_abs_max": 1.7923516004714202e-08,
+    "terminal_pose_provenance": "held final rotation and height; integrate last root XZ velocity; no terminal feature anchor",
+    "readback_bone_length_max": 4.7140317083194105e-07
+  }
+}

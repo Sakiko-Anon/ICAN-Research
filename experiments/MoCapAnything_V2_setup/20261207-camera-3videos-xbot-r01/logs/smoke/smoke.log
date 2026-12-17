@@ -1,0 +1,70 @@
+SMOKE_START Mon Dec  7 10:34:42 CST 2026
+12/07/2026 10:34:49 - INFO - utils.logger - Using device: cuda
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+12/07/2026 10:35:01 - INFO - utils.logger - Loaded checkpoint: /mnt/d/Projects/SSH/ican/MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt
+12/07/2026 10:35:01 - INFO - utils.logger - [videos_smoke] found 1 videos (shard 0/1)
+12/07/2026 10:35:03 - INFO - utils.logger - [videos_smoke] XBot#smoke32: 32 frames -> 推理
+/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+12/07/2026 10:35:10 - WARNING - utils.logger - [CHECK] MOCAP_SKIP_CLEAN=1; skip destructive clean for /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32
+/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/torch/nn/modules/loss.py:132: UserWarning: Using a target size (torch.Size([1, 2, 150, 3])) that is different to the input size (torch.Size([1, 32, 150, 3])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  return F.l1_loss(input, target, reduction=self.reduction)
+12/07/2026 10:35:11 - WARNING - utils.logger - [EVALMETRIC fail] XBot#smoke32: The size of tensor a (32) must match the size of tensor b (2) at non-singleton dimension 1
+12/07/2026 10:35:11 - INFO - utils.logger - [Inference] Completed inference for XBot#smoke32
+12/07/2026 10:35:11 - INFO - utils.logger - [Complete] Saved pose predictions to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32
+12/07/2026 10:35:11 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/07/2026 10:35:11 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 30 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/XBot_XBot_pose_compare_image.mp4'
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/XBot_XBot_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:01.07, start: 0.000000, bitrate: 2154 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 2145 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/XBot_XBot_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:01.07, start: 0.000000, bitrate: 777 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 767 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+[in#2 @ 0x5cf420950680] Error opening input: No such file or directory
+Error opening input file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/XBot_XBot_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[Info] Extracted image_embed shape: (32, 257, 1024)
+[INFO] Using skeleton structure: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/preprocessing/work/zoo/bvh/XBot#XBot-Motion/y0.bvh, valid joints=150, valid chains=13
+[DONE] Saved image view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/XBot_XBot_pose_compare_image.mp4
+[WARN] ffmpeg concatenation failed: Command '['/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2', '-y', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/XBot_XBot_pose_compare_image.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/XBot_XBot_pose_compare_camera.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/XBot_XBot_pose_compare_front.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/XBot_XBot_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/XBot_XBot_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (WILD mode)
+Detected species: XBot
+--- Paths configured ---
+Template BVH path:   /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/preprocessing/work/zoo/characters_face_zplus/XBot/XBot_ffs.bvh
+Base mesh path:      /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/preprocessing/work/zoo/characters_face_zplus/XBot/base_mesh.obj
+Skin weight path:    /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/preprocessing/work/zoo/characters_face_zplus/XBot/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/XBot_XBot_rot6d_pred.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/XBot_XBot_rot6d_pred.bvh
+exporting mesh:   0%|          | 0/32 [00:00<?, ?it/s]exporting mesh:   3%|▎         | 1/32 [00:00<00:12,  2.50it/s]exporting mesh:   6%|▋         | 2/32 [00:00<00:09,  3.11it/s]exporting mesh:   9%|▉         | 3/32 [00:00<00:09,  3.11it/s]exporting mesh:  12%|█▎        | 4/32 [00:01<00:09,  3.10it/s]exporting mesh:  16%|█▌        | 5/32 [00:01<00:08,  3.02it/s]exporting mesh:  19%|█▉        | 6/32 [00:01<00:08,  3.25it/s]exporting mesh:  22%|██▏       | 7/32 [00:02<00:08,  2.92it/s]exporting mesh:  25%|██▌       | 8/32 [00:02<00:07,  3.11it/s]exporting mesh:  28%|██▊       | 9/32 [00:02<00:07,  3.24it/s]exporting mesh:  31%|███▏      | 10/32 [00:03<00:06,  3.49it/s]exporting mesh:  34%|███▍      | 11/32 [00:03<00:05,  3.64it/s]exporting mesh:  38%|███▊      | 12/32 [00:03<00:05,  3.35it/s]exporting mesh:  41%|████      | 13/32 [00:04<00:05,  3.43it/s]exporting mesh:  44%|████▍     | 14/32 [00:04<00:05,  3.50it/s]exporting mesh:  47%|████▋     | 15/32 [00:04<00:04,  3.64it/s]exporting mesh:  50%|█████     | 16/32 [00:04<00:04,  3.61it/s]exporting mesh:  53%|█████▎    | 17/32 [00:05<00:04,  3.65it/s]exporting mesh:  56%|█████▋    | 18/32 [00:05<00:03,  3.66it/s]exporting mesh:  59%|█████▉    | 19/32 [00:05<00:03,  3.28it/s]exporting mesh:  62%|██████▎   | 20/32 [00:06<00:03,  3.25it/s]exporting mesh:  66%|██████▌   | 21/32 [00:06<00:03,  3.13it/s]exporting mesh:  69%|██████▉   | 22/32 [00:06<00:03,  3.18it/s]exporting mesh:  72%|███████▏  | 23/32 [00:07<00:02,  3.12it/s]exporting mesh:  75%|███████▌  | 24/32 [00:07<00:02,  3.04it/s]exporting mesh:  78%|███████▊  | 25/32 [00:07<00:02,  2.71it/s]exporting mesh:  81%|████████▏ | 26/32 [00:08<00:02,  2.80it/s]exporting mesh:  84%|████████▍ | 27/32 [00:08<00:01,  3.03it/s]exporting mesh:  88%|████████▊ | 28/32 [00:08<00:01,  3.08it/s]exporting mesh:  91%|█████████ | 29/32 [00:09<00:00,  3.08it/s]exporting mesh:  94%|█████████▍| 30/32 [00:09<00:00,  3.21it/s]exporting mesh:  97%|█████████▋| 31/32 [00:09<00:00,  3.09it/s]exporting mesh: 100%|██████████| 32/32 [00:09<00:00,  3.21it/s]exporting mesh: 100%|██████████| 32/32 [00:09<00:00,  3.20it/s]
+12/07/2026 10:35:25 - WARNING - utils.logger - [render skip] XBot: Blender render failed (Command '['/mnt/d/Projects/SSH/ican/MoCapAnything_V2/blender_mocapanything.sh', '-P', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/utils/blender_mesh_utils.py', '-b', '--', '--folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/camera/mesh', '--scene', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/blank.blend', '--out-folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/camera/images', '--use-mtl', '--character-folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/preprocessing/work/zoo/characters_face_zplus/XBot', '--camera-traj', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_smoke/videos_smoke/XBot#smoke32/camera/camera_trajectory.npy', '--samples', '32', '--fast', '--resolution', '480']' returned non-zero exit status 127.); pose/BVH outputs are already saved — check BLENDER_BIN if you want the mesh render.
+12/07/2026 10:35:25 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000
+12/07/2026 10:35:25 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000
+12/07/2026 10:35:25 - INFO - utils.logger - [DONE] 成功 1 / 失败 0
+SMOKE_END Mon Dec  7 10:35:27 CST 2026 EXIT=0

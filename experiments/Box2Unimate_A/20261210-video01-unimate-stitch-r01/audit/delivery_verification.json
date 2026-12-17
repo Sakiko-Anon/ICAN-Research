@@ -1,0 +1,11 @@
+{
+  "execution_pass": 8,
+  "offline_continuity_pass": 2,
+  "conditioned_continuity_pass": 0,
+  "relative_proxy_retention_pass": 8,
+  "decoded_videos": 16,
+  "keyframes": 64,
+  "figures": 9,
+  "all_formal_GLB_FBX_pairs_valid": true,
+  "markdown_links_verified_except_pending_manifest": true
+}

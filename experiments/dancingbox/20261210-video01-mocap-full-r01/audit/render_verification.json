@@ -1,0 +1,21 @@
+{
+  "affine_mapping_mean_absolute_pixel_difference": {
+    "0": 4.320052017720669,
+    "78": 3.858287142017301,
+    "94": 3.9700766880826404,
+    "294": 3.6357001133786846,
+    "334": 3.9595563534055596,
+    "370": 2.752509028302679
+  },
+  "source_overlay": {
+    "frames": 371,
+    "fps": 30,
+    "masks_only_at_even_source_frames": true
+  },
+  "bbox_preview": {
+    "frames": 186,
+    "fps": 15,
+    "colors": "green torso/red left arm/gray fill"
+  },
+  "reprojection": "No calibrated projection; source panels show exact mask affine, and geometry is separate orthographic view."
+}

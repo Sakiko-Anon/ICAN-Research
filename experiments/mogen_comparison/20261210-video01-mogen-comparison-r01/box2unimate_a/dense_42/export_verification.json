@@ -1,0 +1,11 @@
+{
+  "frames": 371,
+  "joints": 52,
+  "errors": {
+    "glb": 1.9457430521841816e-06,
+    "fbx": 2.945317323542975e-06
+  },
+  "canonical_rest_max": 1.123379828588352e-06,
+  "tolerance": 0.001,
+  "pass_roundtrip": true
+}

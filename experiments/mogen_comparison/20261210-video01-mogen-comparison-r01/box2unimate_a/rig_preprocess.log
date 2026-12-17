@@ -1,0 +1,233 @@
+2026-12-10 15:58:13.040 | INFO     | data_process.rig_preprocess.pipeline:preprocess:349 - profile: general (auto)
+2026-12-10 15:58:13.147 | INFO     | data_process.motion_export.export_general:export_asset:154 - Processing asset: /mnt/d/Projects/SSH/ican/provided_models/X-Bot/X Bot.fbx
+2026-12-10 15:58:13.466 | INFO     | data_process.utils.blender_export:load_scene:1148 - Using armature: Armature, bones=65
+2026-12-10 15:58:13.466 | INFO     | data_process.utils.blender_export:load_scene:1153 - Using mesh: Beta_Surface, vertices=14232
+2026-12-10 15:58:13.466 | INFO     | data_process.utils.blender_export:discover_pose_actions:221 - Found action: Armature|mixamo.com|Layer0, frames=[1,2]
+2026-12-10 15:58:13.466 | INFO     | data_process.motion_export.export_general:export_asset:168 - Total actions to export: 1
+2026-12-10 15:58:13.473 | INFO     | data_process.utils.blender_export:prune_secondary_roots:548 - Only one or no root bone found. Skipping prune_secondary_roots.
+2026-12-10 15:58:13.529 | INFO     | data_process.utils.blender_export:_pass_prune_leaves:816 - Pruning leaf bones: ['mixamorig:HeadTop_End', 'mixamorig:RightHandThumb4', 'mixamorig:RightHandIndex4', 'mixamorig:RightHandMiddle4', 'mixamorig:RightHandRing4', 'mixamorig:RightHandPinky4', 'mixamorig:LeftHandThumb4', 'mixamorig:LeftHandIndex4', 'mixamorig:LeftHandMiddle4', 'mixamorig:LeftHandRing4', 'mixamorig:LeftHandPinky4', 'mixamorig:RightToe_End', 'mixamorig:LeftToe_End']
+2026-12-10 15:58:13.535 | INFO     | data_process.utils.blender_export:prune_skeleton_shared:926 - Pruning summary: {'leaf': 13, 'root_promoted': 0, 'passthrough': 0}, final joints: 52
+2026-12-10 15:58:13.727 | INFO     | data_process.utils.blender_export:save_rest_pose_vis:1239 - Saved rest pose visualization: /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/official_rig/work/export/tpose/X_Bot.png
+2026-12-10 15:58:13.728 | INFO     | data_process.motion_export.export_general:export_asset:214 - Skipping 'Armature|mixamo.com|Layer0': only 2 frames (min=5)
+2026-12-10 15:58:13.738 | INFO     | data_process.motion_export.export_general:export_asset:241 - Saved 0 clip(s) for 'X_Bot'
+2026-12-10 15:58:13.981 | INFO     | data_process.utils.blender_export:load_scene:1148 - Using armature: Armature, bones=65
+2026-12-10 15:58:13.981 | INFO     | data_process.utils.blender_export:load_scene:1153 - Using mesh: Beta_Surface, vertices=14232
+2026-12-10 15:58:13.988 | INFO     | data_process.utils.blender_export:prune_secondary_roots:548 - Only one or no root bone found. Skipping prune_secondary_roots.
+2026-12-10 15:58:14.030 | INFO     | data_process.utils.blender_export:prune_skeleton_shared:926 - Pruning summary: {'leaf': 0, 'root_promoted': 0, 'passthrough': 0}, final joints: 65
+2026-12-10 15:58:14.111 | INFO     | data_process.utils.blender_export:save_motion:1287 - Saved motion data: /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/official_rig/work/export/motions/X_Bot-rest_pose.npz
+2026-12-10 15:58:14.140 | INFO     | data_process.rig_preprocess.export:export_static:131 - 'X_Bot' has no animation: exported its rest pose as 'X_Bot-rest_pose' (65 joints, motion-free pruning)
+FBX version: 7700
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+FBX version: 7700
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+FBX version: 7700
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+2026-12-10 15:58:14.387 | INFO     | data_process.utils.blender_export:load_scene:1148 - Using armature: Armature, bones=65
+2026-12-10 15:58:14.388 | INFO     | data_process.utils.blender_export:load_scene:1153 - Using mesh: Beta_Surface, vertices=14232
+2026-12-10 15:58:14.441 | INFO     | data_process.utils.processed_assets:pbr_from_fbx_phong:244 - FBX materials: metallic reset to 0 on 1, gloss map(s) inverted to roughness: []
+2026-12-10 15:58:14.662 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/official_rig/work/export/rigs/.X_Bot.partial.glb
+2026-12-10 15:58:14.676 | INFO     | data_process.utils.processed_assets:export_asset_glb:730 - Saved processed GLB /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/official_rig/work/export/rigs/X_Bot.glb (65 joints, 0 material image(s))
+2026-12-10 15:58:14.837 | INFO     | data_process.rig_preprocess.annotate:annotate:261 - [annotate] sources: joint names rule, face pair rule
+2026-12-10 15:58:15.291 | INFO     | data_process.rig_preprocess.pipeline:_stop_for_review:299 - 'X_Bot': annotation ready for review, 0 of 65 joints flagged. Read /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/official_rig/REVIEW.md, edit /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/official_rig/annotation.json, then continue:
+  python -m data_process.rig_preprocess run --input '/mnt/d/Projects/SSH/ican/provided_models/X-Bot/X Bot.fbx' --output_dir /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/official_rig --profile general --annotation /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/official_rig/annotation.json
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+07:58:14 | ERROR: Draco mesh compression is not available because library could not be found at /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+07:58:14 | INFO: Starting glTF 2.0 export
+07:58:14 | INFO: Extracting primitive: Beta_Joints
+07:58:14 | INFO: Primitives created: 1
+07:58:14 | INFO: Extracting primitive: Beta_Surface
+07:58:14 | INFO: Primitives created: 1
+07:58:14 | INFO: Finished glTF 2.0 export in 0.1701815128326416 s
+
+Error: Not freed memory blocks: 78459, total unfreed memory 21.771164 MB

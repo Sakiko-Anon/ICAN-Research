@@ -26,9 +26,10 @@ MODULES = {
     "mocapanything_v2": "MoCapAnything V2",
     "mocapanything_v2_setup": "MoCapAnything V2",
     "mocapanything v2": "MoCapAnything V2",
+    "mogen_comparison": "Box2UniMate_A",
 }
 REPORTS = (
-    "REPORT_zh.md", "REPORT.md", "reports/FINAL_REPORT.md",
+    "REPORT_zh.md", "REPORT.md", "SETUP_REPORT.md", "reports/FINAL_REPORT.md",
     "kimi-followup/REPORT_zh.md", "delivery/SETUP_REPORT.md",
 )
 MANIFESTS = (
@@ -135,8 +136,14 @@ def run_fields(directory, module, archive_sha):
     title, summary = report_excerpt(report or plan)
     experiment_id = std_info.get("run_id") or info.get("run_id") or info.get("run") or directory.name
     validation = info.get("validation") or {}
+    if not isinstance(validation, dict):
+        validation = {}
     execution = info.get("execution") or std_info.get("execution") or {}
+    if not isinstance(execution, dict):
+        execution = {}
     status = meta.get("status") or std_info.get("status")
+    if status not in STATUSES:
+        status = None
     exit_code = directory / "logs/exit-code.txt"
     if status is None:
         if exit_code.is_file():

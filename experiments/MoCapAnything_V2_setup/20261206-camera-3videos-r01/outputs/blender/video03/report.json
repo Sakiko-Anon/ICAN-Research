@@ -1,0 +1,72 @@
+{
+  "scope": "full clip",
+  "frames": 362,
+  "fps": 30,
+  "mapped_bone_count": 22,
+  "mapped_bones": [
+    "Root_M",
+    "Spine1_M",
+    "Spine2_M",
+    "Chest_M",
+    "Scapula_R",
+    "Shoulder_R",
+    "Elbow_R",
+    "Wrist_R",
+    "Scapula_L",
+    "Shoulder_L",
+    "Elbow_L",
+    "Wrist_L",
+    "Neck_M",
+    "Head_M",
+    "Hip_L",
+    "Knee_L",
+    "Ankle_L",
+    "Toes_L",
+    "Hip_R",
+    "Knee_R",
+    "Ankle_R",
+    "Toes_R"
+  ],
+  "unmapped_bvh_bones": [],
+  "unmapped_fbx_bones": [],
+  "root_translation_scale": 99.9907960328765,
+  "restored_texture_files": [
+    "Avatar_TohsakaRin_00_Body_Color_L.png",
+    "Avatar_TohsakaRin_00_Body_Normal_L.png",
+    "Avatar_TohsakaRin_00_EyeSpecular_Color.png",
+    "Avatar_TohsakaRin_00_Face_Color.png",
+    "Avatar_TohsakaRin_00_Hair_Color.png",
+    "Avatar_TohsakaRin_00_Weapon_Color.png",
+    "Avatar_TohsakaRin_00_Weapon_Normal.png"
+  ],
+  "texture_source_fbx": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbx",
+  "unresolved_texture_files": [],
+  "skinned_mesh_count": 5,
+  "bvh": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/Mannequin22_Mannequin22_rot6d_pred.bvh",
+  "fbx": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/Mannequin22.fbx",
+  "out_blend": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender/video03/video03_character.blend",
+  "out_fbx": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender/video03/video03_character.fbx",
+  "fbx_roundtrip": {
+    "action_range": [
+      1.0,
+      362.0
+    ],
+    "bones": 22,
+    "skinned_meshes": 5,
+    "varying_curves": 68,
+    "keys_per_curve": [
+      362,
+      362
+    ]
+  },
+  "render": {
+    "status": "encoded",
+    "path": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender/video03/video03_character.mp4",
+    "engine": "CYCLES",
+    "device": "CPU",
+    "resolution": "540x960",
+    "samples": 4,
+    "elapsed_seconds": 393.1950157629999,
+    "mean_seconds_per_frame": 1.0861740766933698
+  }
+}

@@ -1,0 +1,48 @@
+16:01:55 | INFO: Data are loaded, start creating Blender stuff
+16:01:55 | INFO: Blender create Mesh node Beta_Joints
+16:01:55 | INFO: Blender create Mesh node Beta_Surface
+16:01:55 | INFO: glTF import finished in 0.11s
+INFO Draco mesh compression is available, use library at C:\Program Files\Blender Foundation\Blender 4.5\4.5\scripts\addons_core\io_scene_gltf2\extern_draco.dll
+16:02:30 | INFO: Starting glTF 2.0 export
+16:02:30 | INFO: Extracting primitive: Beta_Joints
+16:02:30 | INFO: Primitives created: 1
+16:02:30 | INFO: Extracting primitive: Beta_Surface
+16:02:30 | INFO: Primitives created: 1
+16:02:31 | INFO: Finished glTF 2.0 export in 1.3161399364471436 s
+
+
+FBX export starting... 'D:\\Projects\\SSH\\ican\\experiments\\mogen_comparison\\20261210-video01-mogen-comparison-r01\\box2unimate_a\\fixed_ik\\motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.7525 sec.
+16:02:32 | INFO: Data are loaded, start creating Blender stuff
+16:02:32 | INFO: Blender create Mesh node Beta_Joints
+16:02:32 | INFO: Blender create Mesh node Beta_Surface
+16:02:32 | INFO: glTF import finished in 0.15s
+FBX version: 7400
+{'frames': 371, 'joints': 52, 'errors': {'glb': 1.2158436721372546e-06, 'fbx': 1.4745480651536844e-06}, 'canonical_rest_max': 8.598116584801459e-07, 'tolerance': 0.001, 'pass_roundtrip': True}
+16:02:33 | INFO: Data are loaded, start creating Blender stuff
+16:02:33 | INFO: Blender create Mesh node Beta_Joints
+16:02:33 | INFO: Blender create Mesh node Beta_Surface
+16:02:33 | INFO: glTF import finished in 0.13s
+16:03:04 | INFO: Starting glTF 2.0 export
+16:03:04 | INFO: Extracting primitive: Beta_Joints
+16:03:04 | INFO: Primitives created: 1
+16:03:04 | INFO: Extracting primitive: Beta_Surface
+16:03:04 | INFO: Primitives created: 1
+16:03:06 | INFO: Finished glTF 2.0 export in 1.9744594097137451 s
+
+
+FBX export starting... 'D:\\Projects\\SSH\\ican\\experiments\\mogen_comparison\\20261210-video01-mogen-comparison-r01\\box2unimate_a\\linear_fixed_ik\\motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.9227 sec.
+16:03:07 | INFO: Data are loaded, start creating Blender stuff
+16:03:07 | INFO: Blender create Mesh node Beta_Joints
+16:03:07 | INFO: Blender create Mesh node Beta_Surface
+16:03:07 | INFO: glTF import finished in 0.18s
+FBX version: 7400
+{'frames': 371, 'joints': 52, 'errors': {'glb': 1.3778992242538233e-06, 'fbx': 1.4745480651536844e-06}, 'canonical_rest_max': 8.598116584801459e-07, 'tolerance': 0.001, 'pass_roundtrip': True}
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+
+Blender quit

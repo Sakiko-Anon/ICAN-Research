@@ -1,0 +1,91 @@
+{
+  "rig": "XBot",
+  "num_joints": 52,
+  "num_edges": 51,
+  "videos": {
+    "video01": {
+      "expected_frames": 371,
+      "pose_frames": 371,
+      "rot_frames": 371,
+      "pose_finite": true,
+      "rot_finite": true,
+      "head_below_hips_frames": 0,
+      "mean_joint_vel": 1.4757912158966064,
+      "max_joint_vel": 38.404693603515625,
+      "mean_joint_jerk": 2755.859619140625,
+      "max_bone_len_std": 0.08863861113786697,
+      "mean_bone_len_std": 0.02818708485174997,
+      "blender_mapped_bones": 52,
+      "blender_fbx_roundtrip": {
+        "action_range": [
+          1.0,
+          371.0
+        ],
+        "bones": 65,
+        "skinned_meshes": 2,
+        "varying_curves": 400,
+        "keys_per_curve": [
+          371,
+          371
+        ]
+      },
+      "blender_render_elapsed_s": 339.3237203939998
+    },
+    "video02": {
+      "expected_frames": 411,
+      "pose_frames": 411,
+      "rot_frames": 411,
+      "pose_finite": true,
+      "rot_finite": true,
+      "head_below_hips_frames": 0,
+      "mean_joint_vel": 0.7678411602973938,
+      "max_joint_vel": 11.172872543334961,
+      "mean_joint_jerk": 1209.5147705078125,
+      "max_bone_len_std": 0.062008827924728394,
+      "mean_bone_len_std": 0.02052524130718381,
+      "blender_mapped_bones": 52,
+      "blender_fbx_roundtrip": {
+        "action_range": [
+          1.0,
+          411.0
+        ],
+        "bones": 65,
+        "skinned_meshes": 2,
+        "varying_curves": 400,
+        "keys_per_curve": [
+          411,
+          411
+        ]
+      },
+      "blender_render_elapsed_s": 393.7802902989997
+    },
+    "video03": {
+      "expected_frames": 362,
+      "pose_frames": 362,
+      "rot_frames": 362,
+      "pose_finite": true,
+      "rot_finite": true,
+      "head_below_hips_frames": 0,
+      "mean_joint_vel": 1.7837761640548706,
+      "max_joint_vel": 16.686620712280273,
+      "mean_joint_jerk": 3052.032470703125,
+      "max_bone_len_std": 0.06930859386920929,
+      "mean_bone_len_std": 0.032066556990292726,
+      "blender_mapped_bones": 52,
+      "blender_fbx_roundtrip": {
+        "action_range": [
+          1.0,
+          362.0
+        ],
+        "bones": 65,
+        "skinned_meshes": 2,
+        "varying_curves": 400,
+        "keys_per_curve": [
+          362,
+          362
+        ]
+      },
+      "blender_render_elapsed_s": 320.83649980000064
+    }
+  }
+}

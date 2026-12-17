@@ -1,0 +1,24 @@
+{
+  "id": "03",
+  "src": "/mnt/d/Projects/SSH/ican/dancingbox/Assets/Camera/VID_20261203_183359.mp4",
+  "src_sha256": "2e4dd60570c24f985f429397b9451ea89564da4910238985dccbd40e1ed80f60",
+  "src_frames_probe": 362,
+  "src_wh_fps": [
+    1920,
+    1080,
+    30.0
+  ],
+  "normalized": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/inputs/normalized/03_VID_20261203_183359.mp4",
+  "norm_sha256": "e42e1eda37e28d444a72b090c38a1fc78b2f7f8c003070c6e3fc177b957a5594",
+  "norm_frames": 362,
+  "norm_wh_fps": [
+    1080,
+    1920,
+    30.0
+  ],
+  "expected_frames": 362,
+  "action": "both arms then legs",
+  "transform": "ffmpeg -noautorotate -vf transpose=2 (compensate store rotate -90); no intended scale/fps/trim",
+  "frame_mapping": "1:1 source_frame_i -> normalized_frame_i",
+  "rotate_metadata_notes": "see probe log"
+}

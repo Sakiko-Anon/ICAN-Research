@@ -1,0 +1,781 @@
+{
+ "format": "rig_preprocess-annotation/1",
+ "asset": "X_Bot",
+ "notes": [],
+ "face_pair": {
+  "right": "mixamorig:RightUpLeg",
+  "left": "mixamorig:LeftUpLeg",
+  "body_axis": false,
+  "source": "thigh",
+  "check": false
+ },
+ "face_pair_alternatives": [
+  [
+   "mixamorig:RightUpLeg",
+   "mixamorig:LeftUpLeg",
+   "Thigh"
+  ],
+  [
+   "mixamorig:RightShoulder",
+   "mixamorig:LeftShoulder",
+   "Shoulder"
+  ],
+  [
+   "mixamorig:RightArm",
+   "mixamorig:LeftArm",
+   "Upper Arm"
+  ],
+  [
+   "mixamorig:RightForeArm",
+   "mixamorig:LeftForeArm",
+   "Forearm"
+  ],
+  [
+   "mixamorig:RightLeg",
+   "mixamorig:LeftLeg",
+   "Shin"
+  ],
+  [
+   "mixamorig:RightHand",
+   "mixamorig:LeftHand",
+   "Hand"
+  ],
+  [
+   "mixamorig:RightFoot",
+   "mixamorig:LeftFoot",
+   "Foot"
+  ],
+  [
+   "mixamorig:RightToeBase",
+   "mixamorig:LeftToeBase",
+   "Toe"
+  ],
+  [
+   "mixamorig:RightHandThumb1",
+   "mixamorig:LeftHandThumb1",
+   "Thumb Finger"
+  ],
+  [
+   "mixamorig:RightHandIndex1",
+   "mixamorig:LeftHandIndex1",
+   "Index Finger"
+  ],
+  [
+   "mixamorig:RightHandMiddle1",
+   "mixamorig:LeftHandMiddle1",
+   "Middle Finger"
+  ],
+  [
+   "mixamorig:RightHandRing1",
+   "mixamorig:LeftHandRing1",
+   "Ring Finger"
+  ],
+  [
+   "mixamorig:RightHandPinky1",
+   "mixamorig:LeftHandPinky1",
+   "Pinky Finger"
+  ],
+  [
+   "mixamorig:RightToe_End",
+   "mixamorig:LeftToe_End",
+   "Toe End"
+  ]
+ ],
+ "n_flagged": 0,
+ "joints": [
+  {
+   "index": 0,
+   "raw": "mixamorig:Hips",
+   "parent": null,
+   "label": "Hips",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 1,
+   "raw": "mixamorig:Spine",
+   "parent": "mixamorig:Hips",
+   "label": "Spine",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 2,
+   "raw": "mixamorig:Spine1",
+   "parent": "mixamorig:Spine",
+   "label": "Spine",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 3,
+   "raw": "mixamorig:Spine2",
+   "parent": "mixamorig:Spine1",
+   "label": "Spine",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 4,
+   "raw": "mixamorig:Neck",
+   "parent": "mixamorig:Spine2",
+   "label": "Neck",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 5,
+   "raw": "mixamorig:Head",
+   "parent": "mixamorig:Neck",
+   "label": "Head",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 6,
+   "raw": "mixamorig:HeadTop_End",
+   "parent": "mixamorig:Head",
+   "label": "Head End",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 7,
+   "raw": "mixamorig:RightShoulder",
+   "parent": "mixamorig:Spine2",
+   "label": "Right Shoulder",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 8,
+   "raw": "mixamorig:RightArm",
+   "parent": "mixamorig:RightShoulder",
+   "label": "Right Upper Arm",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 9,
+   "raw": "mixamorig:RightForeArm",
+   "parent": "mixamorig:RightArm",
+   "label": "Right Forearm",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 10,
+   "raw": "mixamorig:RightHand",
+   "parent": "mixamorig:RightForeArm",
+   "label": "Right Hand",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 11,
+   "raw": "mixamorig:RightHandThumb1",
+   "parent": "mixamorig:RightHand",
+   "label": "Right Thumb Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 12,
+   "raw": "mixamorig:RightHandThumb2",
+   "parent": "mixamorig:RightHandThumb1",
+   "label": "Right Thumb Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 13,
+   "raw": "mixamorig:RightHandThumb3",
+   "parent": "mixamorig:RightHandThumb2",
+   "label": "Right Thumb Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 14,
+   "raw": "mixamorig:RightHandThumb4",
+   "parent": "mixamorig:RightHandThumb3",
+   "label": "Right Thumb Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 15,
+   "raw": "mixamorig:RightHandIndex1",
+   "parent": "mixamorig:RightHand",
+   "label": "Right Index Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 16,
+   "raw": "mixamorig:RightHandIndex2",
+   "parent": "mixamorig:RightHandIndex1",
+   "label": "Right Index Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 17,
+   "raw": "mixamorig:RightHandIndex3",
+   "parent": "mixamorig:RightHandIndex2",
+   "label": "Right Index Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 18,
+   "raw": "mixamorig:RightHandIndex4",
+   "parent": "mixamorig:RightHandIndex3",
+   "label": "Right Index Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 19,
+   "raw": "mixamorig:RightHandMiddle1",
+   "parent": "mixamorig:RightHand",
+   "label": "Right Middle Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 20,
+   "raw": "mixamorig:RightHandMiddle2",
+   "parent": "mixamorig:RightHandMiddle1",
+   "label": "Right Middle Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 21,
+   "raw": "mixamorig:RightHandMiddle3",
+   "parent": "mixamorig:RightHandMiddle2",
+   "label": "Right Middle Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 22,
+   "raw": "mixamorig:RightHandMiddle4",
+   "parent": "mixamorig:RightHandMiddle3",
+   "label": "Right Middle Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 23,
+   "raw": "mixamorig:RightHandRing1",
+   "parent": "mixamorig:RightHand",
+   "label": "Right Ring Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 24,
+   "raw": "mixamorig:RightHandRing2",
+   "parent": "mixamorig:RightHandRing1",
+   "label": "Right Ring Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 25,
+   "raw": "mixamorig:RightHandRing3",
+   "parent": "mixamorig:RightHandRing2",
+   "label": "Right Ring Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 26,
+   "raw": "mixamorig:RightHandRing4",
+   "parent": "mixamorig:RightHandRing3",
+   "label": "Right Ring Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 27,
+   "raw": "mixamorig:RightHandPinky1",
+   "parent": "mixamorig:RightHand",
+   "label": "Right Pinky Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 28,
+   "raw": "mixamorig:RightHandPinky2",
+   "parent": "mixamorig:RightHandPinky1",
+   "label": "Right Pinky Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 29,
+   "raw": "mixamorig:RightHandPinky3",
+   "parent": "mixamorig:RightHandPinky2",
+   "label": "Right Pinky Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 30,
+   "raw": "mixamorig:RightHandPinky4",
+   "parent": "mixamorig:RightHandPinky3",
+   "label": "Right Pinky Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 31,
+   "raw": "mixamorig:LeftShoulder",
+   "parent": "mixamorig:Spine2",
+   "label": "Left Shoulder",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 32,
+   "raw": "mixamorig:LeftArm",
+   "parent": "mixamorig:LeftShoulder",
+   "label": "Left Upper Arm",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 33,
+   "raw": "mixamorig:LeftForeArm",
+   "parent": "mixamorig:LeftArm",
+   "label": "Left Forearm",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 34,
+   "raw": "mixamorig:LeftHand",
+   "parent": "mixamorig:LeftForeArm",
+   "label": "Left Hand",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 35,
+   "raw": "mixamorig:LeftHandThumb1",
+   "parent": "mixamorig:LeftHand",
+   "label": "Left Thumb Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 36,
+   "raw": "mixamorig:LeftHandThumb2",
+   "parent": "mixamorig:LeftHandThumb1",
+   "label": "Left Thumb Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 37,
+   "raw": "mixamorig:LeftHandThumb3",
+   "parent": "mixamorig:LeftHandThumb2",
+   "label": "Left Thumb Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 38,
+   "raw": "mixamorig:LeftHandThumb4",
+   "parent": "mixamorig:LeftHandThumb3",
+   "label": "Left Thumb Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 39,
+   "raw": "mixamorig:LeftHandIndex1",
+   "parent": "mixamorig:LeftHand",
+   "label": "Left Index Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 40,
+   "raw": "mixamorig:LeftHandIndex2",
+   "parent": "mixamorig:LeftHandIndex1",
+   "label": "Left Index Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 41,
+   "raw": "mixamorig:LeftHandIndex3",
+   "parent": "mixamorig:LeftHandIndex2",
+   "label": "Left Index Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 42,
+   "raw": "mixamorig:LeftHandIndex4",
+   "parent": "mixamorig:LeftHandIndex3",
+   "label": "Left Index Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 43,
+   "raw": "mixamorig:LeftHandMiddle1",
+   "parent": "mixamorig:LeftHand",
+   "label": "Left Middle Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 44,
+   "raw": "mixamorig:LeftHandMiddle2",
+   "parent": "mixamorig:LeftHandMiddle1",
+   "label": "Left Middle Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 45,
+   "raw": "mixamorig:LeftHandMiddle3",
+   "parent": "mixamorig:LeftHandMiddle2",
+   "label": "Left Middle Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 46,
+   "raw": "mixamorig:LeftHandMiddle4",
+   "parent": "mixamorig:LeftHandMiddle3",
+   "label": "Left Middle Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 47,
+   "raw": "mixamorig:LeftHandRing1",
+   "parent": "mixamorig:LeftHand",
+   "label": "Left Ring Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 48,
+   "raw": "mixamorig:LeftHandRing2",
+   "parent": "mixamorig:LeftHandRing1",
+   "label": "Left Ring Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 49,
+   "raw": "mixamorig:LeftHandRing3",
+   "parent": "mixamorig:LeftHandRing2",
+   "label": "Left Ring Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 50,
+   "raw": "mixamorig:LeftHandRing4",
+   "parent": "mixamorig:LeftHandRing3",
+   "label": "Left Ring Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 51,
+   "raw": "mixamorig:LeftHandPinky1",
+   "parent": "mixamorig:LeftHand",
+   "label": "Left Pinky Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 52,
+   "raw": "mixamorig:LeftHandPinky2",
+   "parent": "mixamorig:LeftHandPinky1",
+   "label": "Left Pinky Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 53,
+   "raw": "mixamorig:LeftHandPinky3",
+   "parent": "mixamorig:LeftHandPinky2",
+   "label": "Left Pinky Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 54,
+   "raw": "mixamorig:LeftHandPinky4",
+   "parent": "mixamorig:LeftHandPinky3",
+   "label": "Left Pinky Finger",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 55,
+   "raw": "mixamorig:RightUpLeg",
+   "parent": "mixamorig:Hips",
+   "label": "Right Thigh",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 56,
+   "raw": "mixamorig:RightLeg",
+   "parent": "mixamorig:RightUpLeg",
+   "label": "Right Shin",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 57,
+   "raw": "mixamorig:RightFoot",
+   "parent": "mixamorig:RightLeg",
+   "label": "Right Foot",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 58,
+   "raw": "mixamorig:RightToeBase",
+   "parent": "mixamorig:RightFoot",
+   "label": "Right Toe",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 59,
+   "raw": "mixamorig:RightToe_End",
+   "parent": "mixamorig:RightToeBase",
+   "label": "Right Toe End",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 60,
+   "raw": "mixamorig:LeftUpLeg",
+   "parent": "mixamorig:Hips",
+   "label": "Left Thigh",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 61,
+   "raw": "mixamorig:LeftLeg",
+   "parent": "mixamorig:LeftUpLeg",
+   "label": "Left Shin",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 62,
+   "raw": "mixamorig:LeftFoot",
+   "parent": "mixamorig:LeftLeg",
+   "label": "Left Foot",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 63,
+   "raw": "mixamorig:LeftToeBase",
+   "parent": "mixamorig:LeftFoot",
+   "label": "Left Toe",
+   "source": "template",
+   "check": false
+  },
+  {
+   "index": 64,
+   "raw": "mixamorig:LeftToe_End",
+   "parent": "mixamorig:LeftToeBase",
+   "label": "Left Toe End",
+   "source": "template",
+   "check": false
+  }
+ ],
+ "vocabulary": {
+  "format": "[Left |Right ][Qualifier ]Part[ End], e.g. 'Left Front Leg', 'Right Index Finger End'. Qualifier: Front, Back, Middle, Rear, Hind, Inner, Outer, Upper, Lower. No numbers: every joint of a chain takes the same label (Spine, Spine, Spine; Tail, Tail), its last joint 'End' ('Tail End'). 'Bone' only for a joint that is no body part.",
+  "parts": [
+   "Abdomen",
+   "Anal Fin",
+   "Ankle",
+   "Antenna",
+   "Appendage",
+   "Arm",
+   "Back Claw",
+   "Back Hip",
+   "Back Paw",
+   "Bag",
+   "Barbel",
+   "Base",
+   "Belly",
+   "Belt",
+   "Body",
+   "Bone",
+   "Branch",
+   "Cannon",
+   "Cape",
+   "Caudal Fin",
+   "Center",
+   "Chain",
+   "Cheek",
+   "Chest",
+   "Chin",
+   "Claw",
+   "Cloth",
+   "Collar",
+   "Crest",
+   "Door",
+   "Dorsal Fin",
+   "Dorsal Plate",
+   "Ear",
+   "Elbow",
+   "Elbow Back",
+   "End",
+   "Eye",
+   "Eyeball",
+   "Eyebrow",
+   "Eyelid",
+   "Fang",
+   "Feather",
+   "Fetlock",
+   "Fin",
+   "Finger",
+   "Foot",
+   "Forearm",
+   "Forearm Twist",
+   "Front Hoof",
+   "Front Leg",
+   "Front Leg End",
+   "Front Paw",
+   "Front Shoulder",
+   "Fur",
+   "Gill",
+   "Hair",
+   "Halter",
+   "Hand",
+   "Hand Claw",
+   "Handle",
+   "Hat",
+   "Head",
+   "Head End",
+   "Heel",
+   "Hind Leg",
+   "Hind Leg End",
+   "Hip",
+   "Hips",
+   "Hoof",
+   "Horn",
+   "IK Chain",
+   "Index Finger",
+   "Inner Claw",
+   "Inner Finger",
+   "Inner Hand Claw",
+   "Inner Toe",
+   "Jaw",
+   "Jiggle",
+   "Knee",
+   "Large Mandible",
+   "Leaf",
+   "Leg",
+   "Lever",
+   "Lid",
+   "Lip",
+   "Lower Body",
+   "Lower Eyelid",
+   "Lower Front Lip",
+   "Lower Jaw",
+   "Lower Left Lip",
+   "Lower Lip",
+   "Lower Mandible",
+   "Lower Right Lip",
+   "Mandible",
+   "Mane",
+   "Metacarpus",
+   "Middle Claw",
+   "Middle Finger",
+   "Middle Hand Claw",
+   "Middle Leg",
+   "Middle Leg End",
+   "Middle Toe",
+   "Mouth",
+   "Muzzle",
+   "Neck",
+   "Neck Muscle",
+   "Nose",
+   "Outer Claw",
+   "Outer Finger",
+   "Outer Hand Claw",
+   "Outer Toe",
+   "Palm",
+   "Pastern",
+   "Paw",
+   "Pectoral Fin",
+   "Pelvic Fin",
+   "Pelvis",
+   "Petal",
+   "Phalanges",
+   "Pincer",
+   "Pinky Finger",
+   "Prop",
+   "Propeller",
+   "Rear Hoof",
+   "Reins",
+   "Ribcage",
+   "Ring Finger",
+   "Root",
+   "Rope",
+   "Scapula",
+   "Scarf",
+   "Shell",
+   "Shield",
+   "Shin",
+   "Shin Twist",
+   "Shoulder",
+   "Skirt",
+   "Skull",
+   "Skull Base",
+   "Spine",
+   "Stem",
+   "Stinger",
+   "Strap",
+   "Tail",
+   "Tail Twist",
+   "Tentacle",
+   "Thigh",
+   "Thigh Muscle",
+   "Thigh Twist",
+   "Thumb Finger",
+   "Toe",
+   "Toe End",
+   "Tongue",
+   "Twist",
+   "Upper Arm",
+   "Upper Arm Twist",
+   "Upper Body",
+   "Upper Eyelid",
+   "Upper Jaw",
+   "Upper Left Lip",
+   "Upper Lip",
+   "Upper Right Lip",
+   "Waist",
+   "Weapon",
+   "Wheel",
+   "Whisker",
+   "Wing",
+   "Wrist",
+   "Wrist Back"
+  ]
+ }
+}

@@ -1,0 +1,2388 @@
+CODEX_MV_START Mon Dec  7 01:37:30 CST 2026
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a24c6e-a9f9-7391-a839-ac9bb69837ad
+--------
+user
+# Codex 任务 2：MAV2 R01 —— 统一时间轴对比视频、指标表、manifest
+
+时间 Asia/Shanghai。实施者 Codex。前一个 Codex 任务（Blender 角色动画 + compare_dancingbox）已结束，其产物只读使用。
+
+EXP=/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+只允许写入：$EXP/comparisons/、$EXP/metrics/、$EXP/manifest.json、$EXP/scripts/metrics/、$EXP/logs/codex/。
+严禁写入/修改：原始视频、/mnt/d/Projects/SSH/ican/dancingbox（只读）、unimate、experiments/Box2Unimate_A、20261205-dance-5060-r05、MoCapAnything_V2 仓库、$EXP/outputs/**（只读）、$EXP/config、$EXP/patches、$EXP/*.md。
+不得运行 MoCapAnything 推理；不得 GPU 渲染；不截断帧；不编造数字；wild 模式无 GT，不得报 MPJPE 或引用 [EVALMETRIC]/MPJPE 0.0。
+
+## 输入
+- 标准化视频：$EXP/inputs/normalized/（371/411/362 帧，1080×1920，30fps）
+- MAV2：$EXP/outputs/mav2_raw_video0N/videos_video0N/Mannequin22#video0N/{*_pose_pred.npy,*_rot6d_pred.npy,*_rot6d_pred.bvh,*_pose_compare_{camera,side,image}.mp4}
+- 角色动画：$EXP/outputs/blender/video0N/{video0N_character.mp4,report.json}
+- 对照诊断：$EXP/outputs/compare/video0N/compare.json
+- DancingBox：/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_0N/comparison/comparison_video_0N.mp4 等（只读）
+- 推理日志：$EXP/logs/video0N/infer.log（起止时间、`frames -> 推理`、`EXIT`）；`vram_before.txt`/`vram_after.txt`；SETUP_REPORT.md 中的整卡采样峰值（video01 7817 MiB、video03 7857 MiB；video02 若无采样就写“未采样”）
+
+## 交付
+1. `comparisons/video0N/timeline_4way.mp4`：同一 30fps 时间轴纵向或 2×2 拼接：原始标准化视频 | DancingBox 现有对照视频 | MAV2 骨架（image 或 camera 视图） | MAV2 角色动画。全部帧，统一缩放，每格加标签。帧数不一致时按原始帧索引对齐并在 README 说明（不得静默丢帧）。用 imageio-ffmpeg 自带 ffmpeg（CPU）。
+2. `comparisons/video0N/keyframes_contact.png`：每段≥10 帧代表帧（起始、动作开始、峰值、回落、遮挡严重、结束；按四肢运动幅度曲线选帧，写明选帧依据），四路并排。另存 `keyframes.json`（帧号与选择理由）。注意：这**不是**人工关节标注，人工标注未执行，需在 README 写明。
+3. `metrics/metrics.csv`（每视频一行）：frame_coverage（处理帧/原始帧）、joint_count（有效 22）、nan_count、inf_count、bone_len_var_mean/max、speed_p95、accel_p95、jerk_p95、root_drift（根关节相对首帧的最大/末帧位移，原生坐标单位，注明单位未标定）、inference_wall_time_s（日志起止）、peak_vram_sampled_mib、character_render_frames。`metrics/joint_metrics.csv`（每视频×关节）。`metrics/review_notes.md`：如何算的。
+4. `manifest.json`：列出关键产物（输入标准化视频、configs、patch diff、三段 npy/bvh/预览 mp4、blender blend/fbx/mp4、compare json/md、comparisons、metrics、日志、报告）路径、字节数、SHA-256；权重只记录路径与 SHA-256（`f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f`，请复算核对），不要复制。
+5. `logs/codex/metrics_video_NOTES.md`：做了什么、命令、问题、未完成项。
+
+完成后输出简短总结。
+codex
+我先核对只读输入、帧数和日志，再在指定目录生成四路视频、指标与清单。
+exec
+/bin/bash -lc "pwd; git status --short; ls -la; ls ../../..; rg --files --hidden -g '"'!*.git*'"' | head -180" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 4945ms:
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+?? ../../../dancingbox/blender_check_bvh.py
+?? ../../../dancingbox/check_weights_remote.sh
+?? ../../../dancingbox/dbg_bvh.py
+?? ../../../dancingbox/diag_mogen_remote.sh
+?? ../../../dancingbox/diag_npy_remote.sh
+?? ../../../dancingbox/dl_pi3.sh
+?? ../../../dancingbox/dl_pi3_parallel.sh
+?? ../../../dancingbox/dl_sam2.sh
+?? ../../../dancingbox/do_upload_p2.sh
+?? ../../../dancingbox/download_many.py
+?? ../../../dancingbox/download_weights_remote.sh
+?? ../../../dancingbox/extract_frames.sh
+?? ../../../dancingbox/fix_s2motion_remote.sh
+?? ../../../dancingbox/historical-diagnostics/
+?? ../../../dancingbox/inspect_model.py
+?? ../../../dancingbox/install_ckpts.sh
+?? ../../../dancingbox/install_s1bbox.sh
+?? ../../../dancingbox/install_s1bbox_remote.sh
+?? ../../../dancingbox/install_s2motion_deps.sh
+?? ../../../dancingbox/install_s2motion_remote.sh
+?? ../../../dancingbox/make_grid.sh
+?? ../../../dancingbox/make_grids2.sh
+?? ../../../dancingbox/mk_grids_remote.sh
+?? ../../../dancingbox/p2_compare.sh
+?? ../../../dancingbox/p2_compare2.sh
+?? ../../../dancingbox/p2_gpu_check.sh
+?? ../../../dancingbox/p2_mocap.sh
+?? ../../../dancingbox/p2_mogen.sh
+?? ../../../dancingbox/p2_retarget.sh
+?? ../../../dancingbox/parallel_download.py
+?? ../../../dancingbox/parallel_upload.py
+?? ../../../dancingbox/remote_bg.py
+?? ../../../dancingbox/remote_download.py
+?? ../../../dancingbox/remote_exec.py
+?? ../../../dancingbox/remote_fetch.py
+?? ../../../dancingbox/remote_upload.py
+?? ../../../dancingbox/remote_wait.py
+?? ../../../dancingbox/requirements_s2motion.txt
+?? ../../../dancingbox/retarget_bvh.py
+?? ../../../dancingbox/retarget_bvh_v1_delta.py
+?? ../../../dancingbox/run_bvh.sh
+?? ../../../dancingbox/run_cnew.sh
+?? ../../../dancingbox/run_cold.sh
+?? ../../../dancingbox/run_cpscripts.sh
+?? ../../../dancingbox/run_dlgrids.sh
+?? ../../../dancingbox/run_e2e_bvh.sh
+?? ../../../dancingbox/run_e2e_mogen.sh
+?? ../../../dancingbox/run_final_up.sh
+?? ../../../dancingbox/run_fix1.sh
+?? ../../../dancingbox/run_fixed.sh
+?? ../../../dancingbox/run_frames.sh
+?? ../../../dancingbox/run_grid.sh
+?? ../../../dancingbox/run_ls.sh
+?? ../../../dancingbox/run_mocap_bbox.sh
+?? ../../../dancingbox/run_mocap_cotracker.sh
+?? ../../../dancingbox/run_mocap_pi3.sh
+?? ../../../dancingbox/run_mocap_sam2.sh
+?? ../../../dancingbox/run_mogen_test.sh
+?? ../../../dancingbox/run_srcrender.sh
+?? ../../../dancingbox/run_upv2.sh
+?? ../../../dancingbox/run_v2.sh
+?? ../../../dancingbox/sitecustomize.py
+?? ../../../dancingbox/smoke_remote_grid.png
+?? ../../../dancingbox/sync_results.sh
+?? ../../../dancingbox/test_cotracker.sh
+?? ../../../dancingbox/test_plot.sh
+?? ../../../dancingbox/test_sam2.sh
+?? ../../../dancingbox/upload_many.py
+?? ../../../dancingbox/upload_weights.sh
+?? ../../../dancingbox/upload_weights_par.sh
+?? ../../../docs/Box2Unimate_A_r01_POSTMORTEM_AND_ROADMAP.md
+?? ./
+?? ../../../unimate/UniMate_Local/scripts/
+?? ../../../unimate/UniMate_Local/tools/
+total 76
+drwxrwxrwx 1 felix felix   512 Dec  7 01:04 .
+drwxrwxrwx 1 felix felix   512 Dec  6 23:00 ..
+-rwxrwxrwx 1 felix felix  2866 Dec  7 00:26 COMMANDS.md
+-rwxrwxrwx 1 felix felix  5868 Dec  7 01:04 MANIFEST_SHA256.txt
+-rwxrwxrwx 1 felix felix  1197 Dec  7 00:18 OOM_INCIDENT_video01.md
+-rwxrwxrwx 1 felix felix  1260 Dec  6 23:39 README.md
+-rwxrwxrwx 1 felix felix  5737 Dec  7 00:26 SETUP_REPORT.md
+-rwxrwxrwx 1 felix felix 21410 Dec  6 23:11 TASK.md
+-rwxrwxrwx 1 felix felix  6786 Dec  6 23:07 TASK_DISPATCH.md
+-rwxrwxrwx 1 felix felix 14349 Dec  6 23:07 TASK_MASTER_BRIEF.md
+drwxrwxrwx 1 felix felix   512 Dec  6 23:00 comparisons
+drwxrwxrwx 1 felix felix   512 Dec  6 23:55 config
+drwxrwxrwx 1 felix felix   512 Dec  7 00:26 host_changes
+drwxrwxrwx 1 felix felix   512 Dec  6 23:14 inputs
+drwxrwxrwx 1 felix felix   512 Dec  7 01:10 logs
+drwxrwxrwx 1 felix felix   512 Dec  6 23:00 metrics
+drwxrwxrwx 1 felix felix   512 Dec  7 01:12 outputs
+drwxrwxrwx 1 felix felix   512 Dec  6 23:14 patches
+drwxrwxrwx 1 felix felix   512 Dec  6 23:24 preprocessing
+drwxrwxrwx 1 felix felix   512 Dec  6 23:22 rig
+drwxrwxrwx 1 felix felix   512 Dec  7 01:37 scripts
+drwxrwxrwx 1 felix felix   512 Dec  6 23:00 tmp
+AGENTS.md
+Application
+Application_V2_QA_20261124
+CONTRIBUTING.md
+MoCapAnything_V2
+README.md
+dancingbox
+docs
+experiments
+provided_models
+tools
+unimate
+TASK.md
+SETUP_REPORT.md
+TASK_DISPATCH.md
+TASK_MASTER_BRIEF.md
+README.md
+MANIFEST_SHA256.txt
+COMMANDS.md
+rig/RIG_AUDIT_superhero.json
+rig/RIG_AUDIT_box2.json
+rig/RIG_AUDIT.md
+scripts/watch_jobs.py
+scripts/verify_smoke.py
+scripts/verify_full_video.py
+scripts/test_dino.py
+scripts/summarize_rig.py
+scripts/setup_custom_rig.sh
+scripts/run_video03.sh
+scripts/run_video02.sh
+scripts/run_video01.sh
+scripts/run_smoke2.sh
+scripts/run_smoke.sh
+scripts/run_rig_audit2.sh
+scripts/run_rig_audit.sh
+scripts/run_preprocess2.sh
+scripts/run_preprocess.sh
+scripts/run_full_serial.sh
+scripts/run_codex.sh
+scripts/resume_from_stage6.sh
+scripts/render_one_ref_frame_win.py
+scripts/render_one_ref_frame.py
+scripts/probe_joints.py
+scripts/probe_fbx.py
+scripts/prepare_full_videos.py
+scripts/poll_v01.sh
+scripts/patch_inference.py
+scripts/normalize_inputs.py
+patches/video2pose2rot.py.diff
+config/inference_video03.yaml
+config/inference_video02.yaml
+config/inference_video01.yaml
+config/inference_smoke.yaml
+config/inference.yaml
+host_changes/wslconfig.orig
+host_changes/wslconfig.new
+logs/video03/vram_before.txt
+logs/video03/vram_after.txt
+logs/video03/verification.json
+logs/video03/infer.log
+inputs/input_manifest.json
+inputs/input_manifest.csv
+scripts/launch_codex.sh
+scripts/inspect_extract.py
+scripts/fix_configs.py
+scripts/fast_ref_features.sh
+scripts/export_mannequin22_v2.py
+scripts/export_mannequin22.py
+scripts/encode_ref.sh
+scripts/dl_dinov2.py
+scripts/copy_rigs.py
+patches/inference/video2pose2rot.py.upstream.bak
+patches/inference/video2pose2rot.py
+logs/video02/vram_before.txt
+logs/video02/vram_after.txt
+logs/video02/verification.json
+logs/video02/infer.log
+inputs/frame_mapping/03_mapping.json
+inputs/frame_mapping/02_mapping.json
+inputs/frame_mapping/01_mapping.json
+scripts/compare/compare_dancingbox.py
+scripts/CODEX_BRIEF.md
+scripts/bootstrap_inputs.sh
+scripts/blender_rig_audit.py
+logs/video01/vram_before.txt
+logs/video01/vram_after.txt
+logs/video01/verification.json
+logs/video01/run.pid
+logs/video01/nohup_retry2.log
+logs/video01/nohup.log
+logs/video01/infer_killed_7p6g_20261207-0011.log
+logs/video01/infer_cuda_device_not_ready_20261207-0021.log
+logs/video01/infer.log
+logs/smoke/vram_before.txt
+logs/smoke/vram_after.txt
+logs/smoke/verification.json
+logs/smoke/smoke.pid
+logs/smoke/smoke.log
+logs/smoke/nohup_smoke2.log
+logs/smoke/nohup_smoke.log
+logs/serial_02_03.log
+inputs/contact_sheets/03_mid.png
+inputs/contact_sheets/03_last.png
+inputs/contact_sheets/03_frame0.png
+inputs/contact_sheets/02_mid.png
+inputs/contact_sheets/02_last.png
+inputs/contact_sheets/02_frame0.png
+inputs/contact_sheets/01_mid.png
+inputs/contact_sheets/01_last.png
+inputs/contact_sheets/01_frame0.png
+scripts/blender/run_bvh_to_character.sh
+scripts/blender/bvh_to_character.py
+scripts/audit_clean.py
+logs/codex/video03_qa.png
+logs/codex/video03_console.log
+logs/codex/video02_qa.png
+logs/codex/video02_console.log
+logs/codex/video01_texture_probe.log
+logs/codex/video01_qa.png
+logs/codex/video01_console.log
+logs/codex/verify_deliverables.py
+logs/codex/verification_errors.log
+logs/codex/verification.jsonl
+logs/codex/smoke_texture_failure.log
+logs/codex/smoke_console.log
+logs/codex/raw_inputs_sha256_check.log
+logs/codex/orchestrate.log
+logs/codex/metrics_video.log
+logs/codex/feishu_preview.log
+logs/codex/DELIVERABLES_SHA256.txt
+logs/codex/compare.log
+logs/codex/codex_exec.log
+logs/codex/CODEX_BRIEF_blender_compare.md
+logs/codex/CODEX_BRIEF_2_metrics_video.md
+logs/codex/codex.pid
+logs/codex/blender_compare_NOTES.md
+logs/codex/blender_compare_attempt1_noproxy.log
+logs/codex/blender_compare.log
+logs/preprocessing/nohup_resume.log
+logs/preprocessing/nohup_outer.log
+logs/preprocessing/nohup2.log
+logs/preprocessing/fast_ref_features.log
+logs/preprocessing/encode_ref.log
+logs/output_counts.txt
+logs/preprocessing/resume.pid
+logs/preprocessing/preprocess2.pid
+logs/preprocessing/preprocess.pid
+logs/preprocessing/run_preprocess.log
+logs/preprocessing/resume_stage6plus.log
+logs/preprocessing/run_preprocess2.log
+preprocessing/work/zoo/video_fast_work/logs/blender_worker_003.log
+preprocessing/work/zoo/video_fast_work/logs/blender_worker_002.log
+preprocessing/work/zoo/video_fast_work/logs/blender_worker_001.log
+preprocessing/work/zoo/video_fast_work/logs/blender_worker_000.log
+logs/blender/video03.log
+logs/blender/video02.log
+logs/blender/video01.log
+logs/blender/smoke.log
+logs/environment/probe_03.log
+logs/environment/probe_02.log
+logs/environment/probe_01.log
+logs/environment/normalize_03.log
+logs/environment/normalize_02.log
+logs/environment/normalize_01.log
+logs/environment/fbx_inventory.txt
+logs/environment/env_snapshot.txt
+logs/environment/dino_local_test.log
+logs/environment/dinov2_download.log
+logs/environment/clean_audit_excerpt.txt
+outputs/blender_smoke_test/report.json
+preprocessing/work/zoo/video_fast_work/job_files/worker_003.tsv
+preprocessing/work/zoo/video_fast_work/job_files/worker_002.tsv
+preprocessing/work/zoo/video_fast_work/job_files/worker_001.tsv
+preprocessing/work/zoo/video_fast_work/job_files/worker_000.tsv
+outputs/compare/video03/overlay_data.json
+outputs/compare/video03/compare.md
+outputs/compare/video03/compare.json
+preprocessing/work/zoo/characters_face_zplus/Mannequin22/symmetry_info.json
+outputs/blender/video03/report.json
+OOM_INCIDENT_video01.md
+outputs/blender/video01/report.json
+outputs/compare/SUMMARY.md
+outputs/compare/video02/overlay_data.json
+outputs/compare/video02/compare.md
+outputs/compare/video02/compare.json
+outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/side/blender.log
+outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/camera/blender.log
+outputs/compare/smoke/overlay_data.json
+outputs/compare/smoke/compare.md
+outputs/compare/smoke/compare.json
+outputs/blender/video02/report.json
+outputs/compare/video01/overlay_data.json
+
+exec
+/bin/bash -lc "cat ../../../README.md ../../../experiments/RUN_TEMPLATE.md README.md; ls -la comparisons metrics scripts/metrics; cat logs/codex/metrics_video.log; rg -n -i 'weight|7817|7857|采样|sha' SETUP_REPORT.md config/inference_video01.yaml; for i in 01 02 03; do head -5 logs/video"'$i/infer.log; tail -5 logs/video$i/infer.log; done; ls inputs/normalized; ls ../../../dancingbox/results_5090/camera_tests/video_01/comparison; head -60 outputs/blender/video01/report.json' in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 10ms:
+# ICAN 科研协作工作区
+
+ICAN 研究如何用实体骨骼代理驱动可编辑的三维角色动画，并评估快慢、幅度、接触等动作意图能否跨骨架保留。研究路线从连续视频或显式关键姿态提取运动条件，经过部件几何、功能链映射和目标骨架约束，再进行动作生成、导出与评价。项目问题、分工和研究验收在飞书维护，代码、版本与实验依据在这里归档。
+
+[飞书科研工作台](https://gcntfe9jqoe9.feishu.cn/docx/CWpRdesdJo0I6ixtFLAcleKKnYf) · [科研知识库](https://gcntfe9jqoe9.feishu.cn/wiki/Atppw5f6bi8X8YkBtoBc3K0dn7b) · [任务与实验](https://gcntfe9jqoe9.feishu.cn/base/GjbQbGa9NaQ9L4sBNF1cvpK0nQf) · [新成员入门](docs/onboarding.md)
+
+## 研究模块与阶段证据
+
+| 模块 | 分工与已有记录 |
+| --- | --- |
+| [DancingBox](dancingbox/EXPERIMENTS.md) | 单目部件 BBox 与 BBox 条件动作生成。已有官方样例和自录三段对照，独立参考和异常跳变仍待复核。 |
+| [UniMate](unimate/EXPERIMENTS.md) | 骨架预处理、动作补间及长序列扩展。已归档官方样例、农场资产、绵羊根高对照与长序列扩展。扩展实验最长 310 帧并完成 Blender 回读，仍观察到滑步和局部变速。 |
+| [Box2UniMate_A](experiments/Box2Unimate_A/20261204-video01-5060-r01/reports/FINAL_REPORT.md) | 将 BBox 几何适配成 UniMate 条件。已有一条 371 帧长序列的 Dense、Sparse 与 Linear 对照。正式导出的固定骨长轨存在腕部代理误差，仍需独立腕肘基准。 |
+| [MoCapAnything V2](experiments/MoCapAnything_V2_setup/20261205-local-delivery-5060-r04/REPORT_zh.md) | 任意骨架动捕对照。本机 CUDA 已跑通 Zoo、Obj 和 Wild 样例。Jaguar BVH 已在 Blender 回读，五栏预览恢复官方纹理。 |
+
+## 从这里开始
+
+```bash
+git clone https://github.com/Sakiko-Anon/ICAN-Research.git
+cd ICAN-Research
+python tools/feishu_sync.py --dry-run
+```
+
+- [环境、依赖与快速预检](docs/environment.md)给出上游固定版本、安装入口和实验所需资料。仓库里的同步工具和本地预览只需要 Python 3.10+、Git，连接飞书时再准备 Lark CLI 与个人授权。
+- [实验总览](experiments/README.md)、[现有复跑规范](experiments/RUN_TEMPLATE.md)和[历史复跑入口](experiments/migration-20261203/README.md)提供实验 ID、报告、参数和产物位置。复跑前核对历史命令的绝对路径和输出目标。
+- [协作指南](CONTRIBUTING.md)说明 Git 提交、飞书同步和组会流程。[AGENTS.md](AGENTS.md)供 Coding Agent 使用。
+- [平台搭建与验收](docs/platform-acceptance.md)与[完整实验档案验收](docs/archive-acceptance.md)记录实际验证和成员邀请事项。
+
+## 目录
+
+| 路径 | 内容 |
+| --- | --- |
+| [experiments/](experiments/) | 现有实验目录、配置、命令、证据、脚本和复跑入口 |
+| [dancingbox/](dancingbox/) 与 [unimate/](unimate/) | 模块索引、历史技术档案和可共享的辅助代码。既有本机第三方代码路径见环境文档。 |
+| [tools/](tools/) | 手动飞书同步 |
+| [docs/](docs/) | 环境、成员入门和平台验收 |
+
+原始工作区的申报书、购买或下载的素材、模型权重、离线环境、原视频及整套动画发布包通过组内受控位置获取。实验档案中的源路径和校验值用于定位和核对，部分历史路径在完整工作区中才存在。
+# 新实验与复跑规范
+
+1. 复制对应项目的 `_template` 到 `YYYYMMDD-任务-设备-r01`。远程工作也创建唯一 run ID，使本地汇总与远端结果能一一对应。输入源、仓库和共享权重保持原位。
+2. 在 `config/`、`run.json` 与 `manifest.json` 记录基线 ID、源素材路径/校验值、代码版本、设备、权重（来源、版本、SHA256，不重复复制权重）、prompt、seed、帧数、输入/输出 FPS、抽帧间隔和本轮脚本。大文件放入团队飞书云盘并在 GitHub 保留下载链接、大小、SHA256 与说明。
+3. **开跑前检查写入位置**：先看脚本副本的工作目录、输出、日志、临时目录和恢复目录是否都指向本轮。不要直接运行写死路径的旧脚本，不要以原结果目录作为临时目录。先做一个小样本，再批跑。
+4. 保存实际命令（`COMMANDS.md`）、退出码、峰值显存、失败尝试和有研究价值的中间结果（`intermediate/`）；同一配置重跑使用独立编号，不覆盖原文件。不归档可重新生成的缓存、重复文件及临时文件。
+5. 完成后撰写 `REPORT_zh.md` 与 `README.md`，分别记录**技术链路**与**动作质量**结论。UniMate 查语义、重导入、滑步/浮空；DancingBox 查 BBox 无效帧或跳变、约束响应、角色绑定和对比时间轴；MoCapAnything V2 查解码帧数、BVH/GLB 回读、贴图与时间轴对齐。挑代表成功样本与失败样本并附 GitHub 原生 Markdown 预览图。
+6. 完成后更新 `manifest.json`、检查 `git status`（不未经检查提交大型二进制），提交并推送 GitHub，再运行 `python tools/feishu_sync.py` 同步飞书多维表格。
+
+## 标准实验目录结构
+
+每轮正式实验目录至少包含以下结构（已有历史命名与有效产物保留，不强行删改）：
+
+```text
+<run-id>/
+  README.md        # 实验概览、目标、状态、环境、流程、阶段结果、最终产物、预览与复现入口
+  REPORT_zh.md     # 完整实验报告
+  COMMANDS.md      # 运行命令与复现步骤
+  manifest.json    # 实验元数据、权重校验、大文件云盘索引及完整文件清单
+  run.json         #（兼容既有规范的运行配置）
+  config/          # 配置、环境锁定、参数与权重校验信息
+  inputs/          # 输入数据或输入数据溯源索引
+  logs/            # 完整运行日志、阶段耗时、退出码及诊断信息
+  intermediate/    # 各阶段中间产物或大文件索引
+  outputs/         # 最终模型、动画、视频、评价结果与预览图
+  scripts/         # 本轮实际执行脚本副本
+```
+# 20261206-camera-3videos-r01 · MoCapAnything V2 三视频对照
+
+- 实验编号：20261206-MAV2-Camera-3Videos-R01
+- 负责人：双叶 · Engineer
+- 状态：进行中（预处理/推理）
+- 本机：`D:\Projects\SSH\ican\experiments\MoCapAnything_V2_setup\20261206-camera-3videos-r01\`
+
+## 阶段看板（进行中更新）
+
+| 阶段 | 状态 | 证据 |
+|---|---|---|
+| 环境 | PASS | `logs/environment/`，conda `mocapanything_v2`，RTX 5060，权重 SHA 已知 |
+| 输入标准化 | PASS | `inputs/normalized/` 371/411/362，1080×1920 |
+| 骨架审计 | PASS | `rig/RIG_AUDIT.md`，选用 Box2Unimate 22 关节 Mannequin22 |
+| Custom Rig 预处理 | PARTIAL/进行中 | `preprocessing/work/zoo/` 已有 species_info / scale_cache / bvh；渲染与 DINOv2 参考特征进行中 |
+| 短序列冒烟 | NOT RUN | 等待预处理完成 |
+| 三视频完整推理 | NOT RUN | |
+| Blender 角色动画 | NOT RUN | |
+| DancingBox 对照 | NOT RUN | |
+| 文档/manifest | PARTIAL | TASK.md 已写 |
+
+## 关键硬约束落实
+
+- 主入口：`inference.video2pose2rot` + `video2pos2rot_epoch60.pt`
+- 已在实验副本修补 `MAX_SEQ_LEN=512`，默认 `MOCAP_SKIP_CLEAN=1`
+- Diff：`patches/video2pose2rot.py.diff`
+- 禁止静默截断；完整帧数必须核验
+comparisons:
+total 0
+drwxrwxrwx 1 felix felix 512 Dec  6 23:00 .
+drwxrwxrwx 1 felix felix 512 Dec  7 01:04 ..
+drwxrwxrwx 1 felix felix 512 Dec  6 23:00 video01
+drwxrwxrwx 1 felix felix 512 Dec  6 23:00 video02
+drwxrwxrwx 1 felix felix 512 Dec  6 23:00 video03
+
+metrics:
+total 0
+drwxrwxrwx 1 felix felix 512 Dec  6 23:00 .
+drwxrwxrwx 1 felix felix 512 Dec  7 01:04 ..
+
+scripts/metrics:
+total 0
+drwxrwxrwx 1 felix felix 512 Dec  7 01:37 .
+drwxrwxrwx 1 felix felix 512 Dec  7 01:37 ..
+CODEX_MV_START Mon Dec  7 01:37:30 CST 2026
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a24c6e-a9f9-7391-a839-ac9bb69837ad
+--------
+user
+# Codex 任务 2：MAV2 R01 —— 统一时间轴对比视频、指标表、manifest
+
+时间 Asia/Shanghai。实施者 Codex。前一个 Codex 任务（Blender 角色动画 + compare_dancingbox）已结束，其产物只读使用。
+
+EXP=/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+只允许写入：$EXP/comparisons/、$EXP/metrics/、$EXP/manifest.json、$EXP/scripts/metrics/、$EXP/logs/codex/。
+严禁写入/修改：原始视频、/mnt/d/Projects/SSH/ican/dancingbox（只读）、unimate、experiments/Box2Unimate_A、20261205-dance-5060-r05、MoCapAnything_V2 仓库、$EXP/outputs/**（只读）、$EXP/config、$EXP/patches、$EXP/*.md。
+不得运行 MoCapAnything 推理；不得 GPU 渲染；不截断帧；不编造数字；wild 模式无 GT，不得报 MPJPE 或引用 [EVALMETRIC]/MPJPE 0.0。
+
+## 输入
+- 标准化视频：$EXP/inputs/normalized/（371/411/362 帧，1080×1920，30fps）
+- MAV2：$EXP/outputs/mav2_raw_video0N/videos_video0N/Mannequin22#video0N/{*_pose_pred.npy,*_rot6d_pred.npy,*_rot6d_pred.bvh,*_pose_compare_{camera,side,image}.mp4}
+- 角色动画：$EXP/outputs/blender/video0N/{video0N_character.mp4,report.json}
+- 对照诊断：$EXP/outputs/compare/video0N/compare.json
+- DancingBox：/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_0N/comparison/comparison_video_0N.mp4 等（只读）
+- 推理日志：$EXP/logs/video0N/infer.log（起止时间、`frames -> 推理`、`EXIT`）；`vram_before.txt`/`vram_after.txt`；SETUP_REPORT.md 中的整卡采样峰值（video01 7817 MiB、video03 7857 MiB；video02 若无采样就写“未采样”）
+
+## 交付
+1. `comparisons/video0N/timeline_4way.mp4`：同一 30fps 时间轴纵向或 2×2 拼接：原始标准化视频 | DancingBox 现有对照视频 | MAV2 骨架（image 或 camera 视图） | MAV2 角色动画。全部帧，统一缩放，每格加标签。帧数不一致时按原始帧索引对齐并在 README 说明（不得静默丢帧）。用 imageio-ffmpeg 自带 ffmpeg（CPU）。
+2. `comparisons/video0N/keyframes_contact.png`：每段≥10 帧代表帧（起始、动作开始、峰值、回落、遮挡严重、结束；按四肢运动幅度曲线选帧，写明选帧依据），四路并排。另存 `keyframes.json`（帧号与选择理由）。注意：这**不是**人工关节标注，人工标注未执行，需在 README 写明。
+3. `metrics/metrics.csv`（每视频一行）：frame_coverage（处理帧/原始帧）、joint_count（有效 22）、nan_count、inf_count、bone_len_var_mean/max、speed_p95、accel_p95、jerk_p95、root_drift（根关节相对首帧的最大/末帧位移，原生坐标单位，注明单位未标定）、inference_wall_time_s（日志起止）、peak_vram_sampled_mib、character_render_frames。`metrics/joint_metrics.csv`（每视频×关节）。`metrics/review_notes.md`：如何算的。
+4. `manifest.json`：列出关键产物（输入标准化视频、configs、patch diff、三段 npy/bvh/预览 mp4、blender blend/fbx/mp4、compare json/md、comparisons、metrics、日志、报告）路径、字节数、SHA-256；权重只记录路径与 SHA-256（`f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f`，请复算核对），不要复制。
+5. `logs/codex/metrics_video_NOTES.md`：做了什么、命令、问题、未完成项。
+
+完成后输出简短总结。
+codex
+我先核对只读输入、帧数和日志，再在指定目录生成四路视频、指标与清单。
+exec
+/bin/bash -lc "pwd; git status --short; ls -la; ls ../../..; rg --files --hidden -g '"'!*.git*'"' | head -180" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 4945ms:
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+?? ../../../dancingbox/blender_check_bvh.py
+?? ../../../dancingbox/check_weights_remote.sh
+?? ../../../dancingbox/dbg_bvh.py
+?? ../../../dancingbox/diag_mogen_remote.sh
+?? ../../../dancingbox/diag_npy_remote.sh
+?? ../../../dancingbox/dl_pi3.sh
+?? ../../../dancingbox/dl_pi3_parallel.sh
+?? ../../../dancingbox/dl_sam2.sh
+?? ../../../dancingbox/do_upload_p2.sh
+?? ../../../dancingbox/download_many.py
+?? ../../../dancingbox/download_weights_remote.sh
+?? ../../../dancingbox/extract_frames.sh
+?? ../../../dancingbox/fix_s2motion_remote.sh
+?? ../../../dancingbox/historical-diagnostics/
+?? ../../../dancingbox/inspect_model.py
+?? ../../../dancingbox/install_ckpts.sh
+?? ../../../dancingbox/install_s1bbox.sh
+?? ../../../dancingbox/install_s1bbox_remote.sh
+?? ../../../dancingbox/install_s2motion_deps.sh
+?? ../../../dancingbox/install_s2motion_remote.sh
+?? ../../../dancingbox/make_grid.sh
+?? ../../../dancingbox/make_grids2.sh
+?? ../../../dancingbox/mk_grids_remote.sh
+?? ../../../dancingbox/p2_compare.sh
+?? ../../../dancingbox/p2_compare2.sh
+?? ../../../dancingbox/p2_gpu_check.sh
+?? ../../../dancingbox/p2_mocap.sh
+?? ../../../dancingbox/p2_mogen.sh
+?? ../../../dancingbox/p2_retarget.sh
+?? ../../../dancingbox/parallel_download.py
+?? ../../../dancingbox/parallel_upload.py
+?? ../../../dancingbox/remote_bg.py
+?? ../../../dancingbox/remote_download.py
+?? ../../../dancingbox/remote_exec.py
+?? ../../../dancingbox/remote_fetch.py
+?? ../../../dancingbox/remote_upload.py
+?? ../../../dancingbox/remote_wait.py
+?? ../../../dancingbox/requirements_s2motion.txt
+?? ../../../dancingbox/retarget_bvh.py
+?? ../../../dancingbox/retarget_bvh_v1_delta.py
+?? ../../../dancingbox/run_bvh.sh
+?? ../../../dancingbox/run_cnew.sh
+?? ../../../dancingbox/run_cold.sh
+?? ../../../dancingbox/run_cpscripts.sh
+?? ../../../dancingbox/run_dlgrids.sh
+?? ../../../dancingbox/run_e2e_bvh.sh
+?? ../../../dancingbox/run_e2e_mogen.sh
+?? ../../../dancingbox/run_final_up.sh
+?? ../../../dancingbox/run_fix1.sh
+?? ../../../dancingbox/run_fixed.sh
+?? ../../../dancingbox/run_frames.sh
+?? ../../../dancingbox/run_grid.sh
+?? ../../../dancingbox/run_ls.sh
+?? ../../../dancingbox/run_mocap_bbox.sh
+?? ../../../dancingbox/run_mocap_cotracker.sh
+?? ../../../dancingbox/run_mocap_pi3.sh
+?? ../../../dancingbox/run_mocap_sam2.sh
+?? ../../../dancingbox/run_mogen_test.sh
+?? ../../../dancingbox/run_srcrender.sh
+?? ../../../dancingbox/run_upv2.sh
+?? ../../../dancingbox/run_v2.sh
+?? ../../../dancingbox/sitecustomize.py
+?? ../../../dancingbox/smoke_remote_grid.png
+?? ../../../dancingbox/sync_results.sh
+?? ../../../dancingbox/test_cotracker.sh
+?? ../../../dancingbox/test_plot.sh
+?? ../../../dancingbox/test_sam2.sh
+?? ../../../dancingbox/upload_many.py
+?? ../../../dancingbox/upload_weights.sh
+?? ../../../dancingbox/upload_weights_par.sh
+?? ../../../docs/Box2Unimate_A_r01_POSTMORTEM_AND_ROADMAP.md
+?? ./
+?? ../../../unimate/UniMate_Local/scripts/
+?? ../../../unimate/UniMate_Local/tools/
+total 76
+drwxrwxrwx 1 felix felix   512 Dec  7 01:04 .
+drwxrwxrwx 1 felix felix   512 Dec  6 23:00 ..
+-rwxrwxrwx 1 felix felix  2866 Dec  7 00:26 COMMANDS.md
+-rwxrwxrwx 1 felix felix  5868 Dec  7 01:04 MANIFEST_SHA256.txt
+-rwxrwxrwx 1 felix felix  1197 Dec  7 00:18 OOM_INCIDENT_video01.md
+-rwxrwxrwx 1 felix felix  1260 Dec  6 23:39 README.md
+-rwxrwxrwx 1 felix felix  5737 Dec  7 00:26 SETUP_REPORT.md
+-rwxrwxrwx 1 felix felix 21410 Dec  6 23:11 TASK.md
+-rwxrwxrwx 1 felix felix  6786 Dec  6 23:07 TASK_DISPATCH.md
+-rwxrwxrwx 1 felix felix 14349 Dec  6 23:07 TASK_MASTER_BRIEF.md
+drwxrwxrwx 1 felix felix   512 Dec  6 23:00 comparisons
+drwxrwxrwx 1 felix felix   512 Dec  6 23:55 config
+drwxrwxrwx 1 felix felix   512 Dec  7 00:26 host_changes
+drwxrwxrwx 1 felix felix   512 Dec  6 23:14 inputs
+drwxrwxrwx 1 felix felix   512 Dec  7 01:10 logs
+drwxrwxrwx 1 felix felix   512 Dec  6 23:00 metrics
+drwxrwxrwx 1 felix felix   512 Dec  7 01:12 outputs
+drwxrwxrwx 1 felix felix   512 Dec  6 23:14 patches
+drwxrwxrwx 1 felix felix   512 Dec  6 23:24 preprocessing
+drwxrwxrwx 1 felix felix   512 Dec  6 23:22 rig
+drwxrwxrwx 1 felix felix   512 Dec  7 01:37 scripts
+drwxrwxrwx 1 felix felix   512 Dec  6 23:00 tmp
+AGENTS.md
+Application
+Application_V2_QA_20261124
+CONTRIBUTING.md
+MoCapAnything_V2
+README.md
+dancingbox
+docs
+experiments
+provided_models
+tools
+unimate
+TASK.md
+SETUP_REPORT.md
+TASK_DISPATCH.md
+TASK_MASTER_BRIEF.md
+README.md
+MANIFEST_SHA256.txt
+COMMANDS.md
+rig/RIG_AUDIT_superhero.json
+rig/RIG_AUDIT_box2.json
+rig/RIG_AUDIT.md
+scripts/watch_jobs.py
+scripts/verify_smoke.py
+scripts/verify_full_video.py
+scripts/test_dino.py
+scripts/summarize_rig.py
+scripts/setup_custom_rig.sh
+scripts/run_video03.sh
+scripts/run_video02.sh
+scripts/run_video01.sh
+scripts/run_smoke2.sh
+scripts/run_smoke.sh
+scripts/run_rig_audit2.sh
+scripts/run_rig_audit.sh
+scripts/run_preprocess2.sh
+scripts/run_preprocess.sh
+scripts/run_full_serial.sh
+scripts/run_codex.sh
+scripts/resume_from_stage6.sh
+scripts/render_one_ref_frame_win.py
+scripts/render_one_ref_frame.py
+scripts/probe_joints.py
+scripts/probe_fbx.py
+scripts/prepare_full_videos.py
+scripts/poll_v01.sh
+scripts/patch_inference.py
+scripts/normalize_inputs.py
+patches/video2pose2rot.py.diff
+config/inference_video03.yaml
+config/inference_video02.yaml
+config/inference_video01.yaml
+config/inference_smoke.yaml
+config/inference.yaml
+host_changes/wslconfig.orig
+host_changes/wslconfig.new
+logs/video03/vram_before.txt
+logs/video03/vram_after.txt
+logs/video03/verification.json
+logs/video03/infer.log
+inputs/input_manifest.json
+inputs/input_manifest.csv
+scripts/launch_codex.sh
+scripts/inspect_extract.py
+scripts/fix_configs.py
+scripts/fast_ref_features.sh
+scripts/export_mannequin22_v2.py
+scripts/export_mannequin22.py
+scripts/encode_ref.sh
+scripts/dl_dinov2.py
+scripts/copy_rigs.py
+patches/inference/video2pose2rot.py.upstream.bak
+patches/inference/video2pose2rot.py
+logs/video02/vram_before.txt
+logs/video02/vram_after.txt
+logs/video02/verification.json
+logs/video02/infer.log
+inputs/frame_mapping/03_mapping.json
+inputs/frame_mapping/02_mapping.json
+inputs/frame_mapping/01_mapping.json
+scripts/compare/compare_dancingbox.py
+scripts/CODEX_BRIEF.md
+scripts/bootstrap_inputs.sh
+scripts/blender_rig_audit.py
+logs/video01/vram_before.txt
+logs/video01/vram_after.txt
+logs/video01/verification.json
+logs/video01/run.pid
+logs/video01/nohup_retry2.log
+logs/video01/nohup.log
+logs/video01/infer_killed_7p6g_20261207-0011.log
+logs/video01/infer_cuda_device_not_ready_20261207-0021.log
+logs/video01/infer.log
+logs/smoke/vram_before.txt
+logs/smoke/vram_after.txt
+logs/smoke/verification.json
+logs/smoke/smoke.pid
+logs/smoke/smoke.log
+logs/smoke/nohup_smoke2.log
+logs/smoke/nohup_smoke.log
+logs/serial_02_03.log
+inputs/contact_sheets/03_mid.png
+inputs/contact_sheets/03_last.png
+inputs/contact_sheets/03_frame0.png
+inputs/contact_sheets/02_mid.png
+inputs/contact_sheets/02_last.png
+inputs/contact_sheets/02_frame0.png
+inputs/contact_sheets/01_mid.png
+inputs/contact_sheets/01_last.png
+inputs/contact_sheets/01_frame0.png
+scripts/blender/run_bvh_to_character.sh
+scripts/blender/bvh_to_character.py
+scripts/audit_clean.py
+logs/codex/video03_qa.png
+logs/codex/video03_console.log
+logs/codex/video02_qa.png
+logs/codex/video02_console.log
+logs/codex/video01_texture_probe.log
+logs/codex/video01_qa.png
+logs/codex/video01_console.log
+logs/codex/verify_deliverables.py
+logs/codex/verification_errors.log
+logs/codex/verification.jsonl
+logs/codex/smoke_texture_failure.log
+logs/codex/smoke_console.log
+logs/codex/raw_inputs_sha256_check.log
+logs/codex/orchestrate.log
+logs/codex/metrics_video.log
+logs/codex/feishu_preview.log
+logs/codex/DELIVERABLES_SHA256.txt
+logs/codex/compare.log
+logs/codex/codex_exec.log
+logs/codex/CODEX_BRIEF_blender_compare.md
+logs/codex/CODEX_BRIEF_2_metrics_video.md
+logs/codex/codex.pid
+logs/codex/blender_compare_NOTES.md
+logs/codex/blender_compare_attempt1_noproxy.log
+logs/codex/blender_compare.log
+logs/preprocessing/nohup_resume.log
+logs/preprocessing/nohup_outer.log
+logs/preprocessing/nohup2.log
+logs/preprocessing/fast_ref_features.log
+logs/preprocessing/encode_ref.log
+logs/output_counts.txt
+logs/preprocessing/resume.pid
+logs/preprocessing/preprocess2.pid
+logs/preprocessing/preprocess.pid
+logs/preprocessing/run_preprocess.log
+logs/preprocessing/resume_stage6plus.log
+logs/preprocessing/run_preprocess2.log
+preprocessing/work/zoo/video_fast_work/logs/blender_worker_003.log
+preprocessing/work/zoo/video_fast_work/logs/blender_worker_002.log
+preprocessing/work/zoo/video_fast_work/logs/blender_worker_001.log
+preprocessing/work/zoo/video_fast_work/logs/blender_worker_000.log
+logs/blender/video03.log
+logs/blender/video02.log
+logs/blender/video01.log
+logs/blender/smoke.log
+logs/environment/probe_03.log
+logs/environment/probe_02.log
+logs/environment/probe_01.log
+logs/environment/normalize_03.log
+logs/environment/normalize_02.log
+logs/environment/normalize_01.log
+logs/environment/fbx_inventory.txt
+logs/environment/env_snapshot.txt
+logs/environment/dino_local_test.log
+logs/environment/dinov2_download.log
+logs/environment/clean_audit_excerpt.txt
+outputs/blender_smoke_test/report.json
+preprocessing/work/zoo/video_fast_work/job_files/worker_003.tsv
+preprocessing/work/zoo/video_fast_work/job_files/worker_002.tsv
+preprocessing/work/zoo/video_fast_work/job_files/worker_001.tsv
+preprocessing/work/zoo/video_fast_work/job_files/worker_000.tsv
+outputs/compare/video03/overlay_data.json
+outputs/compare/video03/compare.md
+outputs/compare/video03/compare.json
+preprocessing/work/zoo/characters_face_zplus/Mannequin22/symmetry_info.json
+outputs/blender/video03/report.json
+OOM_INCIDENT_video01.md
+outputs/blender/video01/report.json
+outputs/compare/SUMMARY.md
+outputs/compare/video02/overlay_data.json
+outputs/compare/video02/compare.md
+outputs/compare/video02/compare.json
+outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/side/blender.log
+outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/camera/blender.log
+outputs/compare/smoke/overlay_data.json
+outputs/compare/smoke/compare.md
+outputs/compare/smoke/compare.json
+outputs/blender/video02/report.json
+outputs/compare/video01/overlay_data.json
+
+SETUP_REPORT.md:3:时间均为 Asia/Shanghai（UTC+8）。本文件随实验推进更新；以下为续跑时点 2026-12-07 00:06 的已核事实。
+SETUP_REPORT.md:11:- 主权重：`checkpoints/video2pos2rot_epoch60.pt`，SHA-256 `f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f`
+SETUP_REPORT.md:36:- 参考特征快路径：1 帧 PNG + `preprocess_image_only` → `npz_train_image_only/.../y0.npz`，`image_embed` shape `(1,257,1024)`（与官方 demo「仅需第 0 帧参考特征」一致）
+SETUP_REPORT.md:42:- 结束：2026-12-06 23:52:34 Asia/Shanghai，EXIT=0，verification `PASS`（pose/rot/bvh 均为 32 帧）
+SETUP_REPORT.md:66:| WSL 内存上限 | `C:\Users\felix\.wslconfig` | 原文件备份 `C:\Users\felix\.wslconfig.bak-20261207-mav2`（原 mtime 2026-08-25 17:27，SHA-256 `7db26b3e…d555`）；新文件 SHA-256 `7972ec25…bf15`。回滚：用备份覆盖后 `wsl --shutdown` |
+config/inference_video01.yaml:9:weights:
+config/inference_video01.yaml:11:  rmbg_weights_dir: "briaai/RMBG-1.4"
+FULL_video01_RETRY2_START Mon Dec  7 00:27:08 CST 2026
+WSL_MEM 11Gi
+12/07/2026 00:27:17 - INFO - utils.logger - Using device: cuda
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /briaai/RMBG-1.4/resolve/main/config.json (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)')))"), '(Request ID: fb943774-f28d-4ad5-8853-ff0d79f96013)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+12/07/2026 00:27:20 - WARNING - huggingface_hub.utils._http - '(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /briaai/RMBG-1.4/resolve/main/config.json (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)')))"), '(Request ID: fb943774-f28d-4ad5-8853-ff0d79f96013)')' thrown while requesting HEAD https://huggingface.co/briaai/RMBG-1.4/resolve/main/config.json
+12/07/2026 00:36:13 - WARNING - utils.logger - [render skip] Mannequin22: Blender render failed (Command '['/mnt/d/Projects/SSH/ican/MoCapAnything_V2/blender_mocapanything.sh', '-P', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/utils/blender_mesh_utils.py', '-b', '--', '--folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/camera/mesh', '--scene', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/blank.blend', '--out-folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/camera/images', '--use-mtl', '--character-folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/characters_face_zplus/Mannequin22', '--camera-traj', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/camera/camera_trajectory.npy', '--samples', '32', '--fast', '--resolution', '480']' returned non-zero exit status 127.); pose/BVH outputs are already saved — check BLENDER_BIN if you want the mesh render.
+12/07/2026 00:36:15 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000
+12/07/2026 00:36:15 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000
+12/07/2026 00:36:16 - INFO - utils.logger - [DONE] 成功 1 / 失败 0
+FULL_video01_END Mon Dec  7 00:36:28 CST 2026 EXIT=0
+FULL_video02_START Mon Dec  7 00:37:48 CST 2026
+WSL_MEM 11Gi
+12/07/2026 00:37:55 - INFO - utils.logger - Using device: cuda
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+12/07/2026 00:38:07 - INFO - utils.logger - Loaded checkpoint: /mnt/d/Projects/SSH/ican/MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt
+12/07/2026 00:50:04 - WARNING - utils.logger - [render skip] Mannequin22: Blender render failed (Command '['/mnt/d/Projects/SSH/ican/MoCapAnything_V2/blender_mocapanything.sh', '-P', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/utils/blender_mesh_utils.py', '-b', '--', '--folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/camera/mesh', '--scene', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/blank.blend', '--out-folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/camera/images', '--use-mtl', '--character-folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/characters_face_zplus/Mannequin22', '--camera-traj', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/camera/camera_trajectory.npy', '--samples', '32', '--fast', '--resolution', '480']' returned non-zero exit status 127.); pose/BVH outputs are already saved — check BLENDER_BIN if you want the mesh render.
+12/07/2026 00:50:06 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000
+12/07/2026 00:50:06 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000
+12/07/2026 00:50:06 - INFO - utils.logger - [DONE] 成功 1 / 失败 0
+FULL_video02_END Mon Dec  7 00:50:20 CST 2026 EXIT=0
+FULL_video03_START Mon Dec  7 00:50:24 CST 2026
+WSL_MEM 11Gi
+12/07/2026 00:50:36 - INFO - utils.logger - Using device: cuda
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+12/07/2026 00:50:53 - INFO - utils.logger - Loaded checkpoint: /mnt/d/Projects/SSH/ican/MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt
+12/07/2026 01:01:57 - WARNING - utils.logger - [render skip] Mannequin22: Blender render failed (Command '['/mnt/d/Projects/SSH/ican/MoCapAnything_V2/blender_mocapanything.sh', '-P', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/utils/blender_mesh_utils.py', '-b', '--', '--folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/camera/mesh', '--scene', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/blank.blend', '--out-folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/camera/images', '--use-mtl', '--character-folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/characters_face_zplus/Mannequin22', '--camera-traj', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/camera/camera_trajectory.npy', '--samples', '32', '--fast', '--resolution', '480']' returned non-zero exit status 127.); pose/BVH outputs are already saved — check BLENDER_BIN if you want the mesh render.
+12/07/2026 01:01:58 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000
+12/07/2026 01:01:58 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000
+12/07/2026 01:01:59 - INFO - utils.logger - [DONE] 成功 1 / 失败 0
+FULL_video03_END Mon Dec  7 01:02:09 CST 2026 EXIT=0
+01_VID_20261203_183137.mp4
+02_VID_20261203_183244.mp4
+03_VID_20261203_183359.mp4
+comparison_video_01.decode.log
+comparison_video_01.ffmpeg.log
+comparison_video_01.filter.txt
+comparison_video_01.mp4
+frame_004s.png
+{
+  "scope": "full clip",
+  "frames": 371,
+  "fps": 30,
+  "mapped_bone_count": 22,
+  "mapped_bones": [
+    "Root_M",
+    "Spine1_M",
+    "Spine2_M",
+    "Chest_M",
+    "Scapula_R",
+    "Shoulder_R",
+    "Elbow_R",
+    "Wrist_R",
+    "Scapula_L",
+    "Shoulder_L",
+    "Elbow_L",
+    "Wrist_L",
+    "Neck_M",
+    "Head_M",
+    "Hip_L",
+    "Knee_L",
+    "Ankle_L",
+    "Toes_L",
+    "Hip_R",
+    "Knee_R",
+    "Ankle_R",
+    "Toes_R"
+  ],
+  "unmapped_bvh_bones": [],
+  "unmapped_fbx_bones": [],
+  "root_translation_scale": 99.9907960328765,
+  "restored_texture_files": [
+    "Avatar_TohsakaRin_00_Body_Color_L.png",
+    "Avatar_TohsakaRin_00_Body_Normal_L.png",
+    "Avatar_TohsakaRin_00_EyeSpecular_Color.png",
+    "Avatar_TohsakaRin_00_Face_Color.png",
+    "Avatar_TohsakaRin_00_Hair_Color.png",
+    "Avatar_TohsakaRin_00_Weapon_Color.png",
+    "Avatar_TohsakaRin_00_Weapon_Normal.png"
+  ],
+  "texture_source_fbx": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbx",
+  "unresolved_texture_files": [],
+  "skinned_mesh_count": 5,
+  "bvh": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_rot6d_pred.bvh",
+  "fbx": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/Mannequin22.fbx",
+  "out_blend": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender/video01/video01_character.blend",
+  "out_fbx": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender/video01/video01_character.fbx",
+  "fbx_roundtrip": {
+    "action_range": [
+      1.0,
+      371.0
+    ],
+    "bones": 22,
+    "skinned_meshes": 5,
+    "varying_curves": 68,
+    "keys_per_curve": [
+      371,
+      371
+    ]
+
+exec
+/bin/bash -lc "tail -25 logs/codex/metrics_video.log; python -B -c 'import imageio_ffmpeg,numpy,PIL; print(imageio_ffmpeg.get_ffmpeg_exe())'; command -v ffprobe; ls ~/miniconda3/envs; rg -n '7817|7857|未采样|frames ->' SETUP_REPORT.md logs/video*/infer.log; head -55 outputs/compare/video01/compare.json; cat ../../../dancingbox/results_5090/camera_tests/video_0{1,2,3}/comparison/*.filter.txt; ls -l ../../../MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt; rg -n 'pose_pred|parents' scripts/compare/compare_dancingbox.py; ls outputs/mav2_raw_video01/videos_video01/*/" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 85ms:
+    "Avatar_TohsakaRin_00_Face_Color.png",
+    "Avatar_TohsakaRin_00_Hair_Color.png",
+    "Avatar_TohsakaRin_00_Weapon_Color.png",
+    "Avatar_TohsakaRin_00_Weapon_Normal.png"
+  ],
+  "texture_source_fbx": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbx",
+  "unresolved_texture_files": [],
+  "skinned_mesh_count": 5,
+  "bvh": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_rot6d_pred.bvh",
+  "fbx": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/Mannequin22.fbx",
+  "out_blend": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender/video01/video01_character.blend",
+  "out_fbx": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender/video01/video01_character.fbx",
+  "fbx_roundtrip": {
+    "action_range": [
+      1.0,
+      371.0
+    ],
+    "bones": 22,
+    "skinned_meshes": 5,
+    "varying_curves": 68,
+    "keys_per_curve": [
+      371,
+      371
+    ]
+
+/bin/bash: line 1: python: command not found
+mocapanything_v2
+s1bbox
+s2motion
+unimate
+SETUP_REPORT.md:50:- 2026-12-07 00:04:48 启动 video01：日志确认 `Mannequin22#video01: 371 frames -> 推理`，ckpt `video2pos2rot_epoch60.pt`
+logs/video03/infer.log:7:12/07/2026 00:51:12 - INFO - utils.logger - [videos_video03] Mannequin22#video03: 362 frames -> 推理
+logs/video01/infer.log:11:12/07/2026 00:27:54 - INFO - utils.logger - [videos_video01] Mannequin22#video01: 371 frames -> 推理
+logs/video02/infer.log:7:12/07/2026 00:38:26 - INFO - utils.logger - [videos_video02] Mannequin22#video02: 411 frames -> 推理
+{
+  "video": "video01",
+  "scope": "完整视频",
+  "evaluation_limit": "wild 模式无 GT。MAV2 与 DancingBox 的诊断量分别描述各自输出，不能据此评价 3D 精度。",
+  "sources": {
+    "pose": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_pose_pred.npy",
+    "bvh": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_rot6d_pred.bvh",
+    "species_info": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/species_info_dict.npy",
+    "bbox": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/bboxs.npy",
+    "mocap_frame_mapping": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/mocap_frame_mapping.csv",
+    "input_frame_mapping": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/frame_mapping.csv",
+    "dancingbox_input_metadata": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/metadata.json",
+    "mav2_input_metadata": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/inputs/frame_mapping/01_mapping.json",
+    "diagnostics": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/diagnostics.json",
+    "validation": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/validation.json",
+    "camera_report": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/CAMERA_TEST_REPORT.md"
+  },
+  "timeline": {
+    "aligned": true,
+    "source_sha256_matches": true,
+    "mav2_original_sha256": "e7b65892530d6c2871764dd9009730e1f3e0d09036c6b575bfcd30bac234f422",
+    "dancingbox_original_sha256": "e7b65892530d6c2871764dd9009730e1f3e0d09036c6b575bfcd30bac234f422",
+    "expected_mav2_frames": 371,
+    "mav2_pose_frames": 371,
+    "mav2_bvh_frames": 371,
+    "mav2_bvh_frame_time_seconds": 0.033333,
+    "source_fps": 30,
+    "dancingbox_source_frames": 371,
+    "dancingbox_comparison_video_frames": 371,
+    "dancingbox_mocap_samples_full_clip": 186,
+    "dancingbox_sampling_interval": 2,
+    "dancingbox_mocap_fps": 15.0,
+    "shared_original_frames_0based": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+[0:v]scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=text='video_01 Input 30fps':x=10:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.65[v0];
+[1:v]setpts=PTS*1.333333333,fps=30,scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=text='DancingBox Skeleton':x=10:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.65[v1];
+[2:v]setpts=PTS*1.333333333,fps=30,scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=text='CesiumMan':x=10:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.65[v2];
+[3:v]setpts=PTS*1.333333333,fps=30,scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=text='UBC Superhero':x=10:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.65[v3];
+[v0][v1][v2][v3]xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0:shortest=1[out][0:v]scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=text='video_02 Input 30fps':x=10:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.65[v0];
+[1:v]setpts=PTS*1.333333333,fps=30,scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=text='DancingBox Skeleton':x=10:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.65[v1];
+[2:v]setpts=PTS*1.333333333,fps=30,scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=text='CesiumMan':x=10:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.65[v2];
+[3:v]setpts=PTS*1.333333333,fps=30,scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=text='UBC Superhero':x=10:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.65[v3];
+[v0][v1][v2][v3]xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0:shortest=1[out][0:v]scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=text='video_03 Input 30fps':x=10:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.65[v0];
+[1:v]setpts=PTS*0.666666667,fps=30,scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=text='DancingBox Skeleton':x=10:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.65[v1];
+[2:v]setpts=PTS*0.666666667,fps=30,scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=text='CesiumMan':x=10:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.65[v2];
+[3:v]setpts=PTS*0.666666667,fps=30,scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=text='UBC Superhero':x=10:y=10:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.65[v3];
+[v0][v1][v2][v3]xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0:shortest=1[out]-rwxrwxrwx 1 felix felix 463907650 Dec  5 09:52 ../../../MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt
+11:EXP = Path(__file__).resolve().parents[2]
+12:DB = EXP.parents[2] / "dancingbox/results_5090/camera_tests"
+37:    parents = {}
+42:            parents[name] = stack[-1] if stack else None
+53:    return parents, frames, float(timing[1])
+64:def motion_metrics(raw, names, parents):
+78:        "units": "Native pose_pred units (no metric calibration). Derivatives use 30 fps.",
+91:    for name, parent in parents.items():
+145:    pose_path, bvh_path = (Path(str(prefix) + suffix) for suffix in ("_pose_pred.npy", "_rot6d_pred.bvh"))
+149:    parents, bvh_frames, bvh_dt = bvh_info(bvh_path)
+150:    if names != list(parents) or len(names) != 22:
+155:    metrics, coordinates = motion_metrics(raw, names, parents)
+228:    out.mkdir(parents=True, exist_ok=True)
+231:        "scope": scope, "joint_order": names, "parents": parents,
+Mannequin22_Mannequin22_pose_compare_camera.mp4
+Mannequin22_Mannequin22_pose_compare_image.mp4
+Mannequin22_Mannequin22_pose_compare_side.mp4
+Mannequin22_Mannequin22_pose_pred.npy
+Mannequin22_Mannequin22_rot6d_pred.bvh
+Mannequin22_Mannequin22_rot6d_pred.npy
+camera
+
+exec
+/bin/bash -lc "sed -n '20,112p;140,162p' scripts/compare/compare_dancingbox.py; rg -ni '7817|7857|peak|task.id' SETUP_REPORT.md TASK*.md logs/video*/vram*.txt; ~/miniconda3/envs/mocapanything_v2/bin/python -B -c 'import imageio_ffmpeg,numpy,PIL; print(imageio_ffmpeg.get_ffmpeg_exe())'; git rev-parse HEAD; cat tools/README.md 2>/dev/null; rg -n '\"(aligned|dancingbox_comparison_video_frames|shared_original_frames_0based|.*occl.*)\"' outputs/compare/video*/compare.json; ls -l outputs/blender/video*/" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 371ms:
+
+def write_json(path, data):
+    def clean(value):
+        if isinstance(value, float) and not np.isfinite(value):
+            return None
+        if isinstance(value, list):
+            return [clean(item) for item in value]
+        if isinstance(value, dict):
+            return {key: clean(item) for key, item in value.items()}
+        return value
+    path.write_text(json.dumps(clean(data), indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+                    encoding="utf-8")
+
+
+def bvh_info(path):
+    hierarchy, motion = path.read_text(encoding="utf-8").split("MOTION", 1)
+    tokens = re.findall(r"[^\s{}]+|[{}]", hierarchy)
+    parents = {}
+    stack = []
+    for index, token in enumerate(tokens):
+        if token in ("ROOT", "JOINT"):
+            name = tokens[index + 1]
+            parents[name] = stack[-1] if stack else None
+        elif token == "{":
+            stack.append(tokens[index - 1])
+        elif token == "}":
+            stack.pop()
+    frames = int(re.search(r"Frames:\s*(\d+)", motion)[1])
+    timing = re.search(r"Frame Time:\s*([0-9.eE+-]+)", motion)
+    rows = np.loadtxt(motion[timing.end():].splitlines(), ndmin=2)
+    channels = sum(map(int, re.findall(r"CHANNELS\s+(\d+)", hierarchy)))
+    if rows.shape != (frames, channels) or not np.isfinite(rows).all():
+        raise ValueError(f"Invalid BVH motion rows in {path}")
+    return parents, frames, float(timing[1])
+
+
+def stats(values):
+    valid = values[np.isfinite(values)]
+    if not valid.size:
+        return {"mean": None, "p95": None, "max": None}
+    return {"mean": float(valid.mean()), "p95": float(np.percentile(valid, 95)),
+            "max": float(valid.max())}
+
+
+def motion_metrics(raw, names, parents):
+    count = len(names)
+    pose = raw[:, :count].astype(np.float64)
+    joint = {name: pose[:, i] for i, name in enumerate(names)}
+    finite = np.isfinite(pose)
+    coordinates = np.where(finite, pose, np.nan)
+    result = {
+        "pose_shape_with_padding": list(raw.shape),
+        "analyzed_joints": count,
+        "ignored_padding_joints": raw.shape[1] - count,
+        "nan_count": int(np.isnan(pose).sum()),
+        "inf_count": int(np.isinf(pose).sum()),
+        "nonfinite_frames_0based": np.flatnonzero(~finite.all(axis=(1, 2))).tolist(),
+        "joint_order": names,
+        "units": "Native pose_pred units (no metric calibration). Derivatives use 30 fps.",
+        "derivatives": {},
+        "bone_length": {},
+        "limb_displacement": {},
+    }
+    for order, name in enumerate(("speed", "acceleration", "jitter_jerk"), start=1):
+        values = np.linalg.norm(np.diff(coordinates, n=order, axis=0), axis=2) * FPS ** order
+        result["derivatives"][name] = {
+            "definition": f"Norm of order-{order} backward finite difference, units/s^{order}",
+            "first_defined_frame_0based": order,
+            "summary": stats(values),
+            "per_frame_per_joint": [[None] * count for _ in range(min(order, len(pose)))] + values.tolist(),
+        }
+    for name, parent in parents.items():
+        if parent is None:
+            continue
+        lengths = np.linalg.norm(joint[name] - joint[parent], axis=1)
+        valid = lengths[np.isfinite(lengths)]
+        result["bone_length"][name] = {
+            "parent": parent, "valid_frames": int(valid.size),
+            "mean": float(valid.mean()) if valid.size else None,
+            "variance_population": float(valid.var()) if valid.size else None,
+        }
+    for side, side_name in (("L", "left"), ("R", "right")):
+        for limb, tip, anchor in (("arm", "Wrist", "Shoulder"), ("leg", "Ankle", "Hip")):
+            tip_name, anchor_name = f"{tip}_{side}", f"{anchor}_{side}"
+            relative = joint[tip_name] - joint[anchor_name]
+            values = np.linalg.norm(relative - relative[0], axis=1)
+            result["limb_displacement"][f"{side_name}_{limb}"] = {
+                "definition": f"Change in {anchor_name} → {tip_name} vector from frame 0, Euclidean norm",
+                "summary": stats(values),
+                "per_frame": values.tolist(),
+            }
+    return result, coordinates
+
+    if args.smoke and (args.vid, args.expected_frames) != ("video01", 32):
+        parser.error("--smoke requires video01 32")
+    vid, expected = args.vid, args.expected_frames
+    tag, subject = ("smoke", "smoke32") if args.smoke else (vid, vid)
+    prefix = EXP / f"outputs/mav2_raw_{tag}/videos_{tag}/Mannequin22#{subject}/Mannequin22_Mannequin22"
+    pose_path, bvh_path = (Path(str(prefix) + suffix) for suffix in ("_pose_pred.npy", "_rot6d_pred.bvh"))
+    py_species = EXP / "preprocessing/work/zoo/species_info_dict.npy"
+    # Trusted local preprocessing artifact contains a pickled dictionary.
+    names = list(np.load(py_species, allow_pickle=True).item()["Mannequin22"]["joints_name"])
+    parents, bvh_frames, bvh_dt = bvh_info(bvh_path)
+    if names != list(parents) or len(names) != 22:
+        raise ValueError("BVH and Mannequin22 species joint orders differ")
+    raw = np.load(pose_path, allow_pickle=False)
+    if raw.ndim != 3 or raw.shape[1] < len(names) or raw.shape[2] != 3:
+        raise ValueError(f"Invalid pose shape {raw.shape}")
+    metrics, coordinates = motion_metrics(raw, names, parents)
+
+    db_vid = f"video_{vid[-2:]}"
+    folder = DB / db_vid
+    diag_path = folder / "mocap/diagnostics.json"
+    map_path = folder / "mocap/mocap_frame_mapping.csv"
+    input_map_path = folder / "input/frame_mapping.csv"
+    db_metadata_path = folder / "input/metadata.json"
+TASK.md:311:| Peak VRAM | 显存峰值 |
+TASK_MASTER_BRIEF.md:304:| Peak VRAM | 显存峰值 |
+/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2
+7ee5a5216f51eccf762f752cc315e75ed97ddab4
+outputs/compare/video03/compare.json:19:    "aligned": true,
+outputs/compare/video03/compare.json:29:    "dancingbox_comparison_video_frames": 362,
+outputs/compare/video03/compare.json:33:    "shared_original_frames_0based": [
+outputs/compare/video01/compare.json:19:    "aligned": true,
+outputs/compare/video01/compare.json:29:    "dancingbox_comparison_video_frames": 371,
+outputs/compare/video01/compare.json:33:    "shared_original_frames_0based": [
+outputs/compare/video02/compare.json:19:    "aligned": true,
+outputs/compare/video02/compare.json:29:    "dancingbox_comparison_video_frames": 411,
+outputs/compare/video02/compare.json:33:    "shared_original_frames_0based": [
+outputs/blender/video01/:
+total 71804
+-rwxrwxrwx 1 felix felix     2332 Dec  7 01:21 report.json
+-rwxrwxrwx 1 felix felix 55236028 Dec  7 01:14 video01_character.blend
+-rwxrwxrwx 1 felix felix 17240860 Dec  7 01:14 video01_character.fbx
+-rwxrwxrwx 1 felix felix  1039421 Dec  7 01:21 video01_character.mp4
+
+outputs/blender/video02/:
+total 72240
+-rwxrwxrwx 1 felix felix     2331 Dec  7 01:29 report.json
+-rwxrwxrwx 1 felix felix 55498108 Dec  7 01:21 video02_character.blend
+-rwxrwxrwx 1 felix felix 17382124 Dec  7 01:21 video02_character.fbx
+-rwxrwxrwx 1 felix felix  1082667 Dec  7 01:29 video02_character.mp4
+
+outputs/blender/video03/:
+total 71592
+-rwxrwxrwx 1 felix felix     2331 Dec  7 01:36 report.json
+-rwxrwxrwx 1 felix felix 55177060 Dec  7 01:29 video03_character.blend
+-rwxrwxrwx 1 felix felix 17211004 Dec  7 01:29 video03_character.fbx
+-rwxrwxrwx 1 felix felix   916125 Dec  7 01:36 video03_character.mp4
+
+exec
+/bin/bash -lc "rg -n -i '7817|7857|occlu|invalid|遮挡' logs/serial_02_03.log logs/codex/blender_compare_NOTES.md outputs/compare/video*/compare.md SETUP_REPORT.md; ls -l logs/video*/vram*; cat logs/video*/vram*.txt; ls /usr/share/fonts/truetype/dejavu; head -4 ../../../dancingbox/results_5090/camera_tests/video_01/input/frame_mapping.csv; head -25 inputs/frame_mapping/01_mapping.json; cat ../../../tools/README.md | head -65; rg -n '20261206-MAV2-Camera' TASK*.md ../../../experiments/README.md" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 0ms:
+outputs/compare/video01/compare.md:10:- DancingBox 全片原报告观测：无 NaN/Inf、无全零帧；左臂中心最大跳变 1.127 m，遮挡及漂移明显。
+-rwxrwxrwx 1 felix felix 13 Dec  7 00:36 logs/video01/vram_after.txt
+-rwxrwxrwx 1 felix felix 13 Dec  7 00:27 logs/video01/vram_before.txt
+-rwxrwxrwx 1 felix felix 13 Dec  7 00:50 logs/video02/vram_after.txt
+-rwxrwxrwx 1 felix felix 13 Dec  7 00:37 logs/video02/vram_before.txt
+-rwxrwxrwx 1 felix felix 13 Dec  7 01:02 logs/video03/vram_after.txt
+-rwxrwxrwx 1 felix felix 13 Dec  7 00:50 logs/video03/vram_before.txt
+779 MiB, 5 %
+860 MiB, 5 %
+684 MiB, 4 %
+874 MiB, 7 %
+577 MiB, 9 %
+753 MiB, 3 %
+DejaVuMathTeXGyre.ttf
+DejaVuSans-Bold.ttf
+DejaVuSans-BoldOblique.ttf
+DejaVuSans-ExtraLight.ttf
+DejaVuSans-Oblique.ttf
+DejaVuSans.ttf
+DejaVuSansCondensed-Bold.ttf
+DejaVuSansCondensed-BoldOblique.ttf
+DejaVuSansCondensed-Oblique.ttf
+DejaVuSansCondensed.ttf
+DejaVuSansMono-Bold.ttf
+DejaVuSansMono-BoldOblique.ttf
+DejaVuSansMono-Oblique.ttf
+DejaVuSansMono.ttf
+DejaVuSerif-Bold.ttf
+DejaVuSerif-BoldItalic.ttf
+DejaVuSerif-Italic.ttf
+DejaVuSerif.ttf
+DejaVuSerifCondensed-Bold.ttf
+DejaVuSerifCondensed-BoldItalic.ttf
+DejaVuSerifCondensed-Italic.ttf
+DejaVuSerifCondensed.ttf
+processed_frame,original_frame,timestamp_seconds
+0,0,0.000000000
+1,1,0.033333333
+2,2,0.066666667
+{
+  "id": "01",
+  "src": "/mnt/d/Projects/SSH/ican/dancingbox/Assets/Camera/VID_20261203_183137.mp4",
+  "src_sha256": "e7b65892530d6c2871764dd9009730e1f3e0d09036c6b575bfcd30bac234f422",
+  "src_frames_probe": 371,
+  "src_wh_fps": [
+    1920,
+    1080,
+    30.0
+  ],
+  "normalized": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/inputs/normalized/01_VID_20261203_183137.mp4",
+  "norm_sha256": "d2477fe7c1f723da101ba6341c1d4e2c1231b2ed0fdff5ed12375f13ef26b77d",
+  "norm_frames": 371,
+  "norm_wh_fps": [
+    1080,
+    1920,
+    30.0
+  ],
+  "expected_frames": 371,
+  "action": "left arm up/down",
+  "transform": "ffmpeg -noautorotate -vf transpose=2 (compensate store rotate -90); no intended scale/fps/trim",
+  "frame_mapping": "1:1 source_frame_i -> normalized_frame_i",
+  "rotate_metadata_notes": "see probe log"
+}# 飞书实验同步
+
+工具使用 Python 3.10+ 标准库与官方 Lark CLI。先确认个人的 `research` profile 已获目标多维表格读写权限。Windows npm 安装版会自动选用原生可执行文件，也可以用 `--cli` 指定路径。
+
+```bash
+python tools/archive_manifest.py --all --write --check
+python tools/feishu_sync.py --dry-run
+python tools/feishu_sync.py --dry-run --check-remote --only 20261204-motion-expansion-5060-r01
+python tools/feishu_sync.py --only 20261204-motion-expansion-5060-r01
+python tools/feishu_sync.py
+```
+
+`tools/archive_manifest.py` 用于刷新并校验每轮正式实验的 `manifest.json`（统计 GitHub 与云盘/本机文件清单、检查标准目录项、拦截 ≥ 5 MB 待入库大文件）。
+
+`--dry-run` 默认只扫描本地。加 `--check-remote` 可读取 Base 并预览新增、更新或无变化。无参数同步全部能识别的实验。可用 `--directory` 指定实验根目录、模块目录或单轮目录，可多次使用 `--only`。
+
+默认读取历史 `runs.json` 和正式实验目录。优先读取标准 `manifest.json`，并兼容 `run.json`、`RUN_MANIFEST.json`、`REPORT_zh.md`、`PLAN.md` 等档案。在需要声明执行状态或团队存储链接时，可在 `manifest.json`（`status`、`feishu_drive.folder_url`、`primary_preview`）或原 `run.json` 的 `feishu_sync` 对象里填写。同一轮的报告与指标继续留在原档案。
+
+- 先把报告和索引推送到科研仓库。默认用本地 `origin/main` 的已提交版本生成固定 GitHub 地址。工作区版本和该提交不一致时，相关链接留待下一次同步。参数 `--archive-ref` 可选择已经推送的引用。
+- 以 `实验 ID` 匹配记录。预览或同步遇到重复 ID 会报错，方便成员先核对。跨机器首次登记请由实验负责人执行，Lark CLI 的记录写入按 record ID 进行，首次创建跨机器没有原子唯一约束。
+- 写入范围为档案摘要、已知运行状态、GitHub 报告和产物索引。已有实验名称、模块、代码版本、源路径和实验日期只补空值。新建且运行完成的实验进入待验收，此后的验收状态、假设状态、研究结论、复核人、飞书报告及关联字段由成员编辑。
+- 验证失败时可修正后重试。超时后先做在线预览，核对飞书是否已有该 ID。若终端以 Hermes 启动且 CLI 自动选择了另一套运行环境，请在普通终端中使用已授权的独立 `research` profile。
+TASK_DISPATCH.md:4:- 实验编号：20261206-MAV2-Camera-3Videos-R01
+TASK_DISPATCH.md:12:- Master 全文任务书：`/workspace/research-team/tasks/briefs/20261206-MAV2-Camera-3Videos-R01-master-brief.md`
+TASK.md:1:# TASK.md — 20261206-MAV2-Camera-3Videos-R01
+TASK.md:10:**实验编号：** 20261206-MAV2-Camera-3Videos-R01
+TASK.md:499:- 实验编号：20261206-MAV2-Camera-3Videos-R01
+TASK.md:507:- Master 全文任务书：`/workspace/research-team/tasks/briefs/20261206-MAV2-Camera-3Videos-R01-master-brief.md`
+TASK_MASTER_BRIEF.md:3:**实验编号：** 20261206-MAV2-Camera-3Videos-R01
+
+exec
+/bin/bash -lc "~/miniconda3/envs/mocapanything_v2/bin/python -B - <<'PY'
+import imageio_ffmpeg as f
+from pathlib import Path
+for p in [*Path('inputs/normalized').glob('*.mp4'),*Path('outputs').glob('mav2_raw_video*/videos*/*/*image.mp4'),*Path('outputs/blender').glob('video*/*.mp4'),*Path('../../../dancingbox/results_5090/camera_tests').glob('video_*/comparison/*.mp4')]:
+ g=f.read_frames(str(p)); m=next(g); print(p.name,m['size'],m['fps'],m['duration']); g.close()
+PY
+sed -n '1,40p' outputs/compare/video{01,02,03}/compare.md; command -v lark-cli" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+exec
+/bin/bash -lc "sha256sum ../../../MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt; rg -n --max-count 2 '7817|7857' -g '*.md' -g '*.txt' -g '*.log' -g '"'!infer*'"' -g '"'!metrics_video.log'"' -g '"'!codex_exec.log'"' -g '"'!orchestrate.log'"'" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 1117ms:
+The frame size for reading (1920, 1080) is different from the source frame size (1080, 1920).
+The frame size for reading (1920, 1080) is different from the source frame size (1080, 1920).
+The frame size for reading (1920, 1080) is different from the source frame size (1080, 1920).
+01_VID_20261203_183137.mp4 (1920, 1080) 30.0 12.37
+02_VID_20261203_183244.mp4 (1920, 1080) 30.0 13.7
+03_VID_20261203_183359.mp4 (1920, 1080) 30.0 12.07
+Mannequin22_Mannequin22_pose_compare_image.mp4 (400, 400) 30.0 12.37
+Mannequin22_Mannequin22_pose_compare_image.mp4 (400, 400) 30.0 13.7
+Mannequin22_Mannequin22_pose_compare_image.mp4 (400, 400) 30.0 12.07
+video01_character.mp4 (540, 960) 30.0 12.37
+video02_character.mp4 (540, 960) 30.0 13.7
+video03_character.mp4 (540, 960) 30.0 12.07
+comparison_video_01.mp4 (1280, 720) 30.0 12.37
+comparison_video_02.mp4 (1280, 720) 30.0 13.7
+comparison_video_03.mp4 (1280, 720) 30.0 12.07
+# video01 对照
+
+完整视频
+
+wild 模式无 GT。MAV2 与 DancingBox 的诊断量分别描述各自输出，不能据此评价 3D 精度。
+
+- MAV2 pose / BVH / 预期均按 30 fps 对照，分别为 371 / 371 / 371 帧。
+- 两套归档的原视频 SHA-256 一致。
+- DancingBox 原视频与对照视频 371 / 371 帧。MoCap 全片 186 个采样点（间隔 2，15 fps），共有 186 个采样点落在 MAV2 范围内。时间轴核验 通过。
+- DancingBox 全片原报告观测：无 NaN/Inf、无全零帧；左臂中心最大跳变 1.127 m，遮挡及漂移明显。
+- MAV2 的 22 个有效关节共有 0 个 NaN、0 个 Inf。
+
+## DancingBox 重叠范围内的 bbox 诊断
+
+| 部件索引 | 置零样本 | 最大中心步长（归档坐标） | 到达原始帧（0 起始） | 经过置零样本 |
+| --- | ---: | ---: | ---: | --- |
+| 0 | 0 | 0.0224487 | 346 | False |
+| 1 | 0 | 1.12674 | 294 | False |
+
+## MAV2 逐帧诊断
+
+速度、加速度和 jitter（jerk，三阶差分）使用 pose 原生坐标，按 30 fps 换算。骨长采用每条父子关节边的跨帧总体方差。四肢曲线采用相对肩或髋的末端向量相对第 0 帧的位移。
+
+- speed 全有效帧关节 P95：3.92531。
+- acceleration 全有效帧关节 P95：152.376。
+- jitter_jerk 全有效帧关节 P95：7391.82。
+
+逐关节、逐帧数组、骨长方差及四肢曲线见 [compare.json](compare.json)。两侧三维坐标和原始帧映射见 [overlay_data.json](overlay_data.json)，叠到源画面需要额外的投影标定。
+# video02 对照
+
+完整视频
+
+wild 模式无 GT。MAV2 与 DancingBox 的诊断量分别描述各自输出，不能据此评价 3D 精度。
+
+- MAV2 pose / BVH / 预期均按 30 fps 对照，分别为 411 / 411 / 411 帧。
+- 两套归档的原视频 SHA-256 一致。
+- DancingBox 原视频与对照视频 411 / 411 帧。MoCap 全片 206 个采样点（间隔 2，15 fps），共有 206 个采样点落在 MAV2 范围内。时间轴核验 通过。
+- DancingBox 全片原报告观测：无 NaN/Inf、无全零帧；腿部仅 2 帧置零，最大跳变 0.278 m，三段中最好。
+- MAV2 的 22 个有效关节共有 0 个 NaN、0 个 Inf。
+
+/mnt/d/software/nodejs/node_global/lark-cli
+
+ succeeded in 5747ms:
+f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f  ../../../MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt
+logs/codex/CODEX_BRIEF_2_metrics_video.md:16:- 推理日志：$EXP/logs/video0N/infer.log（起止时间、`frames -> 推理`、`EXIT`）；`vram_before.txt`/`vram_after.txt`；SETUP_REPORT.md 中的整卡采样峰值（video01 7817 MiB、video03 7857 MiB；video02 若无采样就写“未采样”）
+logs/codex/blender_compare.log:3443:  -7.23818800e+00  1.78177322e+02]] root-up [ 0.98719263  0.99348269 -0.99921283] pose head-root vertical [ 0.49751788  0.5067643  -0.42025933] root-up negative frames 17
+
+exec
+/bin/bash -lc "cat outputs/compare/video03/compare.md; sed -n '190,255p' scripts/compare/compare_dancingbox.py; ls logs/environment/*normalize*; head -25 logs/environment/normalize_01.log; rg -n '7817|7857' logs --glob '"'!*.json*'"' --glob '"'!blender_compare.log'"' --glob '"'!metrics_video.log'"'" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 25ms:
+# video03 对照
+
+完整视频
+
+wild 模式无 GT。MAV2 与 DancingBox 的诊断量分别描述各自输出，不能据此评价 3D 精度。
+
+- MAV2 pose / BVH / 预期均按 30 fps 对照，分别为 362 / 362 / 362 帧。
+- 两套归档的原视频 SHA-256 一致。
+- DancingBox 原视频与对照视频 362 / 362 帧。MoCap 全片 362 个采样点（间隔 1，30 fps），共有 362 个采样点落在 MAV2 范围内。时间轴核验 通过。
+- DancingBox 全片原报告观测：无 NaN/Inf；双臂分别 271、281 帧置零；腿部掩膜含支架底座。
+- MAV2 的 22 个有效关节共有 0 个 NaN、0 个 Inf。
+
+## DancingBox 重叠范围内的 bbox 诊断
+
+| 部件索引 | 置零样本 | 最大中心步长（归档坐标） | 到达原始帧（0 起始） | 经过置零样本 |
+| --- | ---: | ---: | ---: | --- |
+| 0 | 0 | 0.0365284 | 189 | False |
+| 1 | 271 | 0.300826 | 84 | True |
+| 2 | 281 | 1.07757 | 81 | True |
+| 3 | 0 | 0.0671231 | 198 | False |
+| 4 | 0 | 0.145772 | 329 | False |
+
+## MAV2 逐帧诊断
+
+速度、加速度和 jitter（jerk，三阶差分）使用 pose 原生坐标，按 30 fps 换算。骨长采用每条父子关节边的跨帧总体方差。四肢曲线采用相对肩或髋的末端向量相对第 0 帧的位移。
+
+- speed 全有效帧关节 P95：4.70555。
+- acceleration 全有效帧关节 P95：178.489。
+- jitter_jerk 全有效帧关节 P95：8810.66。
+
+逐关节、逐帧数组、骨长方差及四肢曲线见 [compare.json](compare.json)。两侧三维坐标和原始帧映射见 [overlay_data.json](overlay_data.json)，叠到源画面需要额外的投影标定。
+        len(raw) == bvh_frames == expected and np.isclose(bvh_dt, 1 / FPS, rtol=0.001)
+        and matching_sha and db_metadata["fps"] == FPS
+        and original_count == db_metadata["frames"] == comparison_frames and (args.smoke or original_count == expected)
+        and np.array_equal(mapped, np.arange(0, original_count, diag["sampling_interval"]))
+        and np.allclose([float(row["timestamp_seconds"]) for row in mapping], mapped / FPS, atol=1e-7)
+    )
+    scope = "冒烟测试，仅覆盖 video01 前 32 帧" if args.smoke else "完整视频"
+    report = {
+        "video": vid, "scope": scope, "evaluation_limit": WILD,
+        "sources": {key: str(path) for key, path in {
+            "pose": pose_path, "bvh": bvh_path, "species_info": py_species, "bbox": bbox_path,
+            "mocap_frame_mapping": map_path, "input_frame_mapping": input_map_path,
+            "dancingbox_input_metadata": db_metadata_path, "mav2_input_metadata": mav2_metadata_path,
+            "diagnostics": diag_path, "validation": DB / "validation.json",
+            "camera_report": camera_report,
+        }.items()},
+        "timeline": {
+            "aligned": aligned, "source_sha256_matches": matching_sha,
+            "mav2_original_sha256": mav2_metadata["src_sha256"],
+            "dancingbox_original_sha256": db_metadata["original_sha256"],
+            "expected_mav2_frames": expected, "mav2_pose_frames": len(raw),
+            "mav2_bvh_frames": bvh_frames, "mav2_bvh_frame_time_seconds": bvh_dt,
+            "source_fps": FPS, "dancingbox_source_frames": original_count,
+            "dancingbox_comparison_video_frames": comparison_frames,
+            "dancingbox_mocap_samples_full_clip": len(mapping),
+            "dancingbox_sampling_interval": diag["sampling_interval"],
+            "dancingbox_mocap_fps": diag["mocap_fps"],
+            "shared_original_frames_0based": mapped[overlap].tolist(),
+        },
+        "dancingbox": {
+            "camera_report_observations_full_clip": archived_note,
+            "archived_diagnostics_full_clip": diag,
+            "recomputed_bbox_within_overlap": bbox_window(bboxes, mapped, overlap),
+            "center_step_definition": "Euclidean distance between consecutive sampled bbox centers, including zero transitions.",
+        },
+        "mav2": metrics,
+    }
+    out = EXP / "outputs/compare" / ("smoke" if args.smoke else vid)
+    out.mkdir(parents=True, exist_ok=True)
+    write_json(out / "compare.json", report)
+    write_json(out / "overlay_data.json", {
+        "scope": scope, "joint_order": names, "parents": parents,
+        "coordinate_note": "MAV2 raw pose coordinates and DancingBox native bbox coordinates. "
+                           "2D overlay requires method-specific projection and camera calibration.",
+        "frames_0based": list(range(len(raw))), "times_seconds": (np.arange(len(raw)) / FPS).tolist(),
+        "mav2_pose_xyz": coordinates.tolist(), "dancingbox_original_frames_0based": mapped[overlap].tolist(),
+        "dancingbox_bbox_corners_xyz": bboxes[overlap].tolist(),
+    })
+    lines = [
+        f"# {vid} 对照", "", scope, "", WILD, "",
+        f"- MAV2 pose / BVH / 预期均按 30 fps 对照，分别为 {len(raw)} / {bvh_frames} / {expected} 帧。",
+        f"- 两套归档的原视频 SHA-256 {'一致' if matching_sha else '不一致'}。",
+        f"- DancingBox 原视频与对照视频 {original_count} / {comparison_frames} 帧。"
+        f"MoCap 全片 {len(mapping)} 个采样点（间隔 {diag['sampling_interval']}，{diag['mocap_fps']:g} fps），"
+        f"共有 {overlap.sum()} 个采样点落在 MAV2 范围内。时间轴核验 {'通过' if aligned else '失败'}。",
+        f"- DancingBox 全片原报告观测：{archived_note}。",
+        f"- MAV2 的 {len(names)} 个有效关节共有 {metrics['nan_count']} 个 NaN、{metrics['inf_count']} 个 Inf。", "",
+        "## DancingBox 重叠范围内的 bbox 诊断", "",
+        "| 部件索引 | 置零样本 | 最大中心步长（归档坐标） | 到达原始帧（0 起始） | 经过置零样本 |",
+        "| --- | ---: | ---: | ---: | --- |",
+    ]
+    for part, value in report["dancingbox"]["recomputed_bbox_within_overlap"]["parts"].items():
+        maximum = value["center_step"]["max"]
+        lines.append(f"| {part} | {value['zero_bbox_count']} | "
+                     f"{format(maximum, '.6g') if maximum is not None else '—'} | "
+                     f"{value['max_step_original_frame_0based']} | {value['max_step_touches_zero_bbox']} |")
+logs/environment/normalize_01.log
+logs/environment/normalize_02.log
+logs/environment/normalize_03.log
+
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+[in#0 @ 0x5ead87838280] Skipping unhandled metadata com.video.file.type of type 67
+[in#0 @ 0x5ead87838280] Skipping unhandled metadata com.xiaomi.camera.videoDebugInfo.firstFrameTimestamp of type 65
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/dancingbox/Assets/Camera/VID_20261203_183137.mp4':
+  Metadata:
+    major_brand     : mp42
+    minor_version   : 0
+    compatible_brands: isommp42
+    creation_time   : 2026-12-03T10:31:50.000000Z
+    location        : +31.7730+117.1995/
+    location-eng    : +31.7730+117.1995/
+    com.android.version: 17
+    com.android.manufacturer: Xiaomi
+    com.android.model: 2602BRT18C
+    com.xiaomi.product.marketname: REDMI Turbo 5 Max
+logs/codex/CODEX_BRIEF_2_metrics_video.md:16:- 推理日志：$EXP/logs/video0N/infer.log（起止时间、`frames -> 推理`、`EXIT`）；`vram_before.txt`/`vram_after.txt`；SETUP_REPORT.md 中的整卡采样峰值（video01 7817 MiB、video03 7857 MiB；video02 若无采样就写“未采样”）
+
+exec
+/bin/bash -lc 'F=$(find ~/miniconda3/envs/mocapanything_v2/lib -name '"'ffmpeg-linux*' | head -1); for p in inputs/normalized/*.mp4; do \""'$F" -hide_banner -i "$p" 2>&1 | rg '"'Stream #|rotation'; done; cat outputs/compare/video02/compare.md | head -21; sed -n '1,42p' TASK.md; rg -n 'status|experiment_id' ../../../tools/feishu_sync.py | head -25; ls -a comparisons/video0*" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 50ms:
+  Stream #0:0[0x1](eng): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920, 12019 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+      Display Matrix: rotation of -90.00 degrees
+  Stream #0:0[0x1](eng): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920, 12322 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+      Display Matrix: rotation of -90.00 degrees
+  Stream #0:0[0x1](eng): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920, 11984 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+      Display Matrix: rotation of -90.00 degrees
+# video02 对照
+
+完整视频
+
+wild 模式无 GT。MAV2 与 DancingBox 的诊断量分别描述各自输出，不能据此评价 3D 精度。
+
+- MAV2 pose / BVH / 预期均按 30 fps 对照，分别为 411 / 411 / 411 帧。
+- 两套归档的原视频 SHA-256 一致。
+- DancingBox 原视频与对照视频 411 / 411 帧。MoCap 全片 206 个采样点（间隔 2，15 fps），共有 206 个采样点落在 MAV2 范围内。时间轴核验 通过。
+- DancingBox 全片原报告观测：无 NaN/Inf、无全零帧；腿部仅 2 帧置零，最大跳变 0.278 m，三段中最好。
+- MAV2 的 22 个有效关节共有 0 个 NaN、0 个 Inf。
+
+## DancingBox 重叠范围内的 bbox 诊断
+
+| 部件索引 | 置零样本 | 最大中心步长（归档坐标） | 到达原始帧（0 起始） | 经过置零样本 |
+| --- | ---: | ---: | ---: | --- |
+| 0 | 0 | 0.0163984 | 390 | False |
+| 1 | 2 | 0.278277 | 306 | True |
+
+## MAV2 逐帧诊断
+
+# TASK.md — 20261206-MAV2-Camera-3Videos-R01
+
+负责人：双叶 · Engineer（唯一）。审核人：芙莉莲（由小此指派；勿自行联系）。
+下达：2026-12-06 22:56 Asia/Shanghai。状态：in_progress。
+
+## Master 全文任务书
+
+# MoCapAnything V2 三视频完整测试任务书
+
+**实验编号：** 20261206-MAV2-Camera-3Videos-R01
+
+**实验目标：** 使用 MoCapAnything V2 对 DancingBox 已测试的三段木质人偶视频进行完整 MoCap 和角色动画生成，评估其在实物骨骼代理捕捉任务中的表现，并与现有 DancingBox 结果对照。
+
+> 来源：Master 于 2026-12-06 22:56 北京时间在 小此 对话中下达的完整任务书。以下为原文，执行以这份为准。
+
+## 一、任务背景与目标
+
+此前 DancingBox 的 MoCap 存在明显问题：
+
+- 视频 01：左臂跟踪漂移，BBox 中心最大跳变约 1.127 m。
+- 视频 02：腿部捕捉相对稳定，但仍有少量缺失帧。
+- 视频 03：双臂跟踪严重失效，分别有 271、281 帧 BBox 置零。
+
+本轮引入 MoCapAnything V2，验证其能否从原始 RGB 视频直接预测三维关节位置和旋转，减少 BBox 中心映射及 IK 推断带来的误差。
+
+本轮是独立 MoCap Baseline 实验：
+
+**视频 → MoCapAnything V2 → 3D Joint Positions → Joint Rotations → BVH → Blender 角色动画**
+
+暂不接入 UniMate，不训练模型，不修改预训练模型结构。
+
+## 二、输入数据
+
+原始视频目录：
+
+`D:\Projects\SSH\ican\dancingbox\Assets\Camera`
+
+必须处理以下三个视频，不得遗漏：
+
+| 编号 | 文件名 | 帧数 | 时长 | 动作 |
+|---|---|---:|---:|---|
+| 01 | VID_20261203_183137.mp4 | 371 | 12.367 s | 木质人偶左臂抬起、放下 |
+115:def validate_https_url(url, experiment_id):
+120:        raise SyncError(f"{experiment_id} 的链接须为团队可访问的 HTTPS 链接：{url}")
+136:    experiment_id = std_info.get("run_id") or info.get("run_id") or info.get("run") or directory.name
+139:    status = meta.get("status") or std_info.get("status")
+141:    if status is None:
+143:            status = "运行完成" if int(exit_code.read_text(encoding="ascii").strip()) == 0 else "运行受阻"
+145:            status = "未执行"
+146:    if status is not None and status not in STATUSES:
+147:        raise SyncError(f"{experiment_id} 的运行状态无法识别：{status}")
+148:    if not isinstance(experiment_id, str) or not experiment_id.strip():
+153:    drive_url = validate_https_url(drive_meta.get("folder_url") or meta.get("artifacts_url"), experiment_id)
+166:        preview_url = validate_https_url(drive_meta["primary_preview_url"], experiment_id)
+182:    if not run_date and RUN_ID.fullmatch(experiment_id):
+183:        run_date = f"{experiment_id[:4]}-{experiment_id[4:6]}-{experiment_id[6:8]}"
+185:        "实验 ID": experiment_id.strip(),
+186:        "实验名称": meta.get("title") or std_info.get("title") or title or experiment_id,
+189:        "运行状态": [status] if status else None,
+292:            experiment_id = (record.get("实验 ID") or "").strip()
+293:            if not experiment_id:
+295:            if experiment_id in records:
+296:                raise SyncError(f"飞书已有重复实验 ID：{experiment_id}。请先核对此 ID 的记录。")
+297:            records[experiment_id] = record_id, record
+343:    for experiment_id, fields in experiments.items():
+344:        record_id, current = records.get(experiment_id, (None, {}))
+355:            if not record_id and experiment_id in list_records(args, {"实验 ID"}):
+comparisons/video01:
+.
+..
+
+comparisons/video02:
+.
+..
+
+comparisons/video03:
+.
+..
+
+codex
+标准化视频的像素已转正，但仍带有旧的旋转标签。我会关闭 FFmpeg 自动旋转，并用逐帧解码核验四路帧数。DancingBox 的成片按原始帧索引接入，保留其内部跟踪采样方式。
+exec
+/bin/bash -lc "cat > scripts/metrics/build_review.py <<'PY'
+\"\"\"Build CPU-only MAV2 R01 review artifacts from archived outputs.\"\"\"
+import argparse
+import csv
+from contextlib import ExitStack
+from datetime import datetime
+from hashlib import file_digest
+from itertools import zip_longest
+import json
+from pathlib import Path
+import re
+import subprocess
+from zoneinfo import ZoneInfo
+
+import imageio_ffmpeg
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+EXP = Path(__file__).resolve().parents[2]
+REPO = EXP.parents[2]
+DB = REPO / 'dancingbox/results_5090/camera_tests'
+FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+FPS = 30
+W, H, LABEL = 640, 480, 36
+TILE = (W, H + LABEL)
+LABELS = ('Normalized source', 'DancingBox comparison', 'MAV2 skeleton / image', 'MAV2 character')
+FONT = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 19)
+COUNTS = (371, 411, 362)
+PEAKS = (7817, '未采样', 7857)
+WEIGHT = REPO / 'MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt'
+EXPECTED_SHA = 'f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f'
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def write_json(path, obj):
+    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + '\\n', encoding='utf-8')
+
+
+def write_csv(path, rows):
+    with path.open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def digest(path):
+    import hashlib
+    sha = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            sha.update(chunk)
+    return sha.hexdigest()
+
+
+def clip(number):
+    vid = f'video{number:02d}'
+    suffix = vid[-2:]
+    raw = EXP / f'outputs/mav2_raw_{vid}/videos_{vid}/Mannequin22#{vid}'
+    db = DB / f'video_{suffix}'
+    mapping_path = EXP / f'inputs/frame_mapping/{suffix}_mapping.json'
+    mapping = read_json(mapping_path)
+    source = EXP / 'inputs/normalized' / Path(mapping['normalized']).name
+    compare = EXP / f'outputs/compare/{vid}/compare.json'
+    character = EXP / f'outputs/blender/{vid}/{vid}_character.mp4'
+    db_video = db / f'comparison/comparison_video_{suffix}.mp4'
+    prefix = raw / 'Mannequin22_Mannequin22'
+    paths = [source, db_video, Path(f'{prefix}_pose_compare_image.mp4'), character]
+    return vid, paths, prefix, db, mapping, compare
+
+
+def report_metrics(vid, prefix, diagnostic, expected, rendered, peak):
+    raw = np.load(f'{prefix}_pose_pred.npy', allow_pickle=False)
+    rot = np.load(f'{prefix}_rot6d_pred.npy', allow_pickle=False)
+    names = diagnostic['mav2']['joint_order']
+    bvh = Path(f'{prefix}_rot6d_pred.bvh').read_text()
+    hierarchy, motion = bvh.split('MOTION', 1)
+    edges = {}
+    last = None
+    stack = []
+    for line in hierarchy.splitlines():
+        line = line.strip()
+        if line.startswith(('ROOT ', 'JOINT ')):
+            last = line.split()[1]
+            edges[last] = stack[-1] if stack else None
+        elif line == 'End Site':
+            last = None
+        elif line == '{':
+            stack.append(last)
+        elif line == '}':
+            stack.pop()
+    bvh_count = int(re.search(r'Frames:\\s*(\\d+)', motion)[1])
+    bvh_rows = len(motion.strip().splitlines()) - 2
+    assert list(edges) == names and len(names) == 22
+    assert raw.ndim == 3 and raw.shape[1] >= 22 and raw.shape[2] == 3
+    assert len(raw) == len(rot) == bvh_count == bvh_rows == expected
+    pose = raw[:, :22].astype(np.float64)
+    xyz = np.where(np.isfinite(pose), pose, np.nan)
+    derivatives = {
+        key: np.linalg.norm(np.diff(xyz, n=order, axis=0), axis=2) * FPS ** order
+        for order, key in enumerate(('speed_p95', 'accel_p95', 'jerk_p95'), start=1)
+    }
+
+    def p95(values):
+        valid = values[np.isfinite(values)]
+        return float(np.percentile(valid, 95)) if valid.size else None
+
+    joints = []
+    variances = []
+    for index, (name, parent) in enumerate(edges.items()):
+        lengths = (np.linalg.norm(xyz[:, index] - xyz[:, names.index(parent)], axis=1)
+                   if parent else np.array([]))
+        lengths = lengths[np.isfinite(lengths)]
+        variance = float(lengths.var()) if lengths.size else None
+        if variance is not None:
+            variances.append(variance)
+        joints.append(dict(video=vid, joint_index_0based=index, joint=name, parent=parent,
+                           valid_frames=int(np.isfinite(xyz[:, index]).all(axis=1).sum()),
+                           nan_count=int(np.isnan(pose[:, index]).sum()),
+                           inf_count=int(np.isinf(pose[:, index]).sum()),
+                           bone_valid_frames=len(lengths),
+                           bone_len_mean=float(lengths.mean()) if lengths.size else None,
+                           bone_len_var=variance,
+                           **{key: p95(values[:, index]) for key, values in derivatives.items()}))
+    root = np.linalg.norm(xyz[:, 0] - xyz[0, 0], axis=1)
+    valid_root = root[np.isfinite(root)]
+    log = (EXP / f'logs/{vid}/infer.log').read_text()
+    begin = re.findall(r'"'^FULL_'"\\S+_START (.+) CST (\\d{4})"'$'"', log, re.M)
+    end = re.findall(r'"'^FULL_'"\\S+_END (.+) CST (\\d{4}) EXIT=(\\d+)"'$'"', log, re.M)
+    assert len(begin) == len(end) == 1 and end[0][2] == '0'
+    assert re.findall(r'(\\d+) frames -> 推理', log) == [str(expected)]
+    times = [datetime.strptime(f'{day} {year}', '%a %b %d %H:%M:%S %Y')
+             .replace(tzinfo=ZoneInfo('Asia/Shanghai')) for day, year, *_ in (begin[0], end[0])]
+    metrics = dict(video=vid, frame_coverage=f'{len(raw)}/{expected}', joint_count=len(names),
+                   nan_count=int(np.isnan(pose).sum()), inf_count=int(np.isinf(pose).sum()),
+                   bone_len_var_mean=float(np.mean(variances)) if variances else None,
+                   bone_len_var_max=max(variances, default=None),
+                   **{key: p95(values) for key, values in derivatives.items()},
+                   root_drift_max=float(valid_root.max()) if valid_root.size else None,
+                   root_drift_end=float(root[-1]) if np.isfinite(root[-1]) else None,
+                   inference_wall_time_s=int((times[1] - times[0]).total_seconds()),
+                   peak_vram_sampled_mib=peak, character_render_frames=rendered)
+    return xyz, names, metrics, joints
+
+
+def select_frames(pose, names, diagnostic, db):
+    vectors = np.stack([
+        pose[:, names.index(f'{tip}_{side}')] - pose[:, names.index(f'{anchor}_{side}')]
+        for side in ('L', 'R') for tip, anchor in (('Wrist', 'Shoulder'), ('Ankle', 'Hip'))
+    ], axis=1)
+    amplitude = np.sqrt(np.mean(np.sum((vectors - vectors[0]) ** 2, axis=2), axis=1))
+    if not np.isfinite(amplitude).all():
+        raise ValueError('Nonfinite limb-amplitude sample')
+    smooth = np.convolve(np.pad(amplitude, (4, 4), mode='edge'), np.ones(9) / 9, mode='valid')
+    selected = {}
+
+    def add(index, reason):
+        selected.setdefault(int(index), []).append(reason)
+
+    peak = int(np.argmax(smooth))
+    add(0, '起始帧')
+    add(len(pose) - 1, '结束帧')
+    add(peak, '四肢幅度平滑曲线全局峰值')
+    if peak > 1:
+        rising = np.flatnonzero(smooth[:peak + 1] >= 0.15 * smooth[peak])
+        add(rising[0], '动作开始候选：峰前首次达到全片峰值的 15%')
+    falling = np.flatnonzero(smooth[peak + 1:] <= 0.75 * smooth[peak])
+    if falling.size:
+        add(peak + 1 + falling[0], '回落：主峰后首次降至峰值的 75% 或以下')
+    elif peak < len(pose) - 1:
+        add(peak + 1 + np.argmin(smooth[peak + 1:]), '回落候选：主峰后的最低幅度')
+    for window in np.array_split(np.arange(1, len(pose) - 1), 8):
+        add(window[np.argmax(smooth[window])], '全片八个连续区间之一的幅度最高点')
+    slopes = np.abs(np.diff(smooth, prepend=smooth[0]))
+    for window in np.array_split(np.arange(1, len(pose) - 1), 4):
+        add(window[np.argmax(slopes[window])], '全片四个连续区间之一的幅度变化最快点')
+
+    evidence = diagnostic['dancingbox']['recomputed_bbox_within_overlap']['parts']
+    frames = np.array(diagnostic['timeline']['shared_original_frames_0based'])
+    bbox = np.load(db / 'mocap/bboxs.npy', allow_pickle=False)
+    zeros = (bbox == 0).reshape(len(frames), bbox.shape[1], -1).all(axis=2).sum(axis=1)
+    if np.any(zeros):
+        candidates = frames[zeros == zeros.max()]
+        add(candidates[np.argmax(smooth[candidates])],
+            f'遮挡或跟踪失效候选：DancingBox 同帧最多 {zeros.max()} 个部件框置零，取其中四肢幅度最大帧')
+    jump = max(evidence.values(), key=lambda part: part['center_step']['max'])
+    add(jump['max_step_original_frame_0based'],
+        '遮挡或跟踪失效候选：现有 DancingBox 诊断的最大部件框中心跳变到达帧')
+
+    # Reviewed source-image examples supplement the automated diagnostic candidates.
+    visual = read_json(EXP / 'scripts/metrics/visibility_review.json')
+    for frame, reason in visual.get(db.name, {}).items():
+        add(int(frame), reason)
+    assert len(selected) >= 10
+    return [dict(frame_0based=i, time_seconds=i / FPS, reasons=selected[i],
+                 limb_amplitude_native=float(amplitude[i]), smoothed_amplitude_native=float(smooth[i]))
+            for i in sorted(selected)]
+
+
+def decode(path, stack, limit=None):
+    filt = (f'scale={W}:{H}:force_original_aspect_ratio=decrease:force_divisible_by=2,'
+            f'pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1')
+    command = [FFMPEG, '-hide_banner', '-loglevel', 'info', '-nostdin', '-xerror',
+               '-noautorotate', '-threads', '3', '-i', str(path), '-map', '0:v:0',
+               '-an', '-sn', '-dn', '-filter_threads', '1', '-vf', filt, '-fps_mode', 'passthrough']
+    if limit:
+        command += ['-frames:v', str(limit)]
+    log = stack.enter_context((EXP / f'logs/codex/metrics_decode_{path.stem}.log').open('w+'))
+    print('DECODE', json.dumps(command), flush=True)
+    proc = stack.enter_context(subprocess.Popen(command + ['-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'],
+                                                stdout=subprocess.PIPE, stderr=log))
+    while frame := proc.stdout.read(W * H * 3):
+        if len(frame) "'!= W * H * 3:
+            raise ValueError(f'"'Incomplete RGB frame in {path}')
+        yield Image.frombytes('RGB', (W, H), frame)
+    if proc.wait():
+        raise ValueError(f'FFmpeg decode failed: {path}')
+    log.seek(0)
+    source_stream = next(line for line in log if 'Stream #' in line and 'Video:' in line)
+    if not re.search(r'\\b30(?:\\.0+)? fps\\b', source_stream):
+        raise ValueError(f'Expected 30 fps in {path}: {source_stream}')
+
+
+def compose(vid, paths, selections, expected, smoke=False):
+    out = EXP / 'comparisons' / vid
+    ws, hs = TILE
+    target = EXP / 'logs/codex/metrics_smoke.mp4' if smoke else out / 'timeline_4way.mp4'
+    picked = {frame['frame_0based']: frame for frame in selections}
+    cells = []
+    counts = [0] * len(paths)
+    limit = 12 if smoke else None
+    with ExitStack() as stack:
+        writer = imageio_ffmpeg.write_frames(str(target), (ws * 2, hs * 2), fps=FPS, codec='libx264',
+                                             macro_block_size=1, ffmpeg_log_level='warning',
+                                             output_params=['-preset', 'fast', '-crf', '18', '-threads', '4',
+                                                            '-movflags', '+faststart'])
+        next(writer)
+        stack.callback(writer.close)
+        streams = [decode(path, stack, limit) for path in paths]
+        for index, frames in enumerate(zip_longest(*streams)):
+            canvas = Image.new('RGB', (ws * 2, hs * 2), '#15181d')
+            draw = ImageDraw.Draw(canvas)
+            for slot, image in enumerate(frames):
+                x, y = slot % 2 * ws, slot // 2 * hs
+                name = LABELS[slot]
+                if image is None:
+                    name += ' / MISSING FRAME'
+                else:
+                    counts[slot] += 1
+                    canvas.paste(image, (x, y + LABEL))
+                draw.text((x + 10, y + 7), name, font=FONT, fill='#f2f4f8')
+            draw.text((ws - 87, 7), f'{index:04d}', font=FONT, fill='#bdc8d6')
+            writer.send(canvas.tobytes())
+            if not smoke and index in picked:
+                row = Image.new('RGB', (ws * 4, hs), '#15181d')
+                for slot in range(4):
+                    x, y = slot % 2 * ws, slot // 2 * hs
+                    row.paste(canvas.crop((x, y, x + ws, y + hs)), (slot * ws, 0))
+                cells.append((index, row))
+    decoded, duration = imageio_ffmpeg.count_frames_and_secs(str(target))
+    assert counts[0] == (limit or expected) and decoded == max(counts)
+    assert abs(duration - decoded / FPS) <= 0.02
+    print(vid, 'decoded input counts', counts, 'output', decoded, flush=True)
+    if smoke:
+        return
+    assert len(cells) == len(selections)
+    contact = Image.new('RGB', (ws * 4, (hs + LABEL) * len(cells)), '#252c36')
+    draw = ImageDraw.Draw(contact)
+    for row_index, (index, row) in enumerate(cells):
+        y = row_index * (hs + LABEL)
+        draw.text((10, y + 7), f'{vid}  /  frame {index:04d}  /  {index/FPS:.3f} s',
+                  font=FONT, fill='#f2f4f8')
+        contact.paste(row, (0, y + LABEL))
+    contact.save(out / 'keyframes_contact.png')
+    write_json(out / 'keyframes.json', dict(video=vid, fps=FPS, frame_index_base=0,
+                                           amplitude_definition='RMS change from frame 0 of wrist-minus-shoulder and ankle-minus-hip vectors, both sides; centered 9-frame mean, edge replication.',
+                                           frames=selections))
+    return counts, decoded
+PY
+sed -i '/from hashlib import file_digest/d' scripts/metrics/build_review.py
+printf '{}\\n' > scripts/metrics/visibility_review.json
+cat >> scripts/metrics/build_review.py <<'PY'
+
+
+def index_artifacts():
+    actual = digest(WEIGHT)
+    if actual "'!= EXPECTED_SHA:
+        raise ValueError(f'"'Checkpoint checksum mismatch: {actual}')
+    paths = set()
+    for pattern in ('config/*.yaml', 'patches/*.diff', '*.md', 'MANIFEST_SHA256.txt',
+                    'inputs/input_manifest.*', 'inputs/frame_mapping/*.json',
+                    'outputs/compare/SUMMARY.md', 'scripts/metrics/*.*', 'metrics/*.*',
+                    'comparisons/README.md', 'comparisons/video*/*.*', 'logs/blender/video0*.log',
+                    'logs/codex/metrics_video_NOTES.md', 'logs/codex/blender_compare_NOTES.md'):
+        paths.update(EXP.glob(pattern))
+    for number in range(1, 4):
+        vid, media, prefix, db, _, compare = clip(number)
+        paths.update(media)
+        paths.update(prefix.parent.glob(f'{prefix.name}_*'))
+        paths.update(media[-1].parent.glob('*.*'))
+        paths.update(compare.parent.glob('*.*'))
+        paths.update((EXP / 'logs' / vid).glob('*.log'))
+        paths.update((EXP / 'logs' / vid).glob('vram_*.txt'))
+        paths.add(EXP / 'logs' / vid / 'verification.json')
+        paths.update(db / name for name in ('comparison/' + media[1].stem + '.filter.txt',
+                                            'input/frame_mapping.csv', 'input/metadata.json',
+                                            'mocap/bboxs.npy', 'mocap/diagnostics.json'))
+    paths.add(DB / 'CAMERA_TEST_REPORT.md')
+    paths.add(EXP / 'preprocessing/work/zoo/species_info_dict.npy')
+    files = [dict(path=str(path.relative_to(EXP) if path.is_relative_to(EXP) else path.resolve()),
+                  bytes=path.stat().st_size, sha256=digest(path)) for path in sorted(paths)]
+    write_json(EXP / 'manifest.json', dict(
+        run_id='20261206-MAV2-Camera-3Videos-R01', title='MoCapAnything V2 三视频统一时间轴对照',
+        status='运行完成', acceptance='交付文件核验通过，动作质量待人工验收',
+        research_conclusion='wild RGB 无关节真值，现有数据仅支持覆盖率和诊断评价。',
+        date='2026-12-07', timezone='Asia/Shanghai', fps=FPS,
+        review_git_head=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+        primary_preview='comparisons/video01/timeline_4way.mp4',
+        weights=[dict(path=str(WEIGHT), sha256=actual)], files=files))
+    print('Manifest files:', len(files), flush=True)
+
+
+def build(smoke):
+    summaries, all_joints, timelines = [], [], []
+    for number, (expected, peak) in enumerate(zip(COUNTS, PEAKS), 1):
+        vid, media, prefix, db, mapping, compare = clip(number)
+        diagnostic = read_json(compare)
+        assert diagnostic['timeline']['aligned'] and diagnostic['timeline']['source_sha256_matches']
+        assert mapping['norm_frames'] == expected and mapping['norm_wh_fps'] == [1080, 1920, 30.0]
+        assert mapping['frame_mapping'] == '1:1 source_frame_i -> normalized_frame_i'
+        with (db / 'input/frame_mapping.csv').open(newline='') as stream:
+            pairs = [(int(row['processed_frame']), int(row['original_frame'])) for row in csv.DictReader(stream)]
+        assert pairs == [(i, i) for i in range(expected)]
+        render_report = read_json(media[-1].parent / 'report.json')
+        assert render_report['fps'] == FPS
+        pose, names, summary, joints = report_metrics(vid, prefix, diagnostic, expected, render_report['frames'], peak)
+        selections = select_frames(pose, names, diagnostic, db)
+        result = compose(vid, media, selections, expected, smoke)
+        if smoke:
+            return
+        counts, decoded = result
+        assert counts[3] == render_report['frames']
+        summary['character_render_frames'] = counts[3]
+        summaries.append(summary)
+        all_joints.extend(joints)
+        timelines.append(dict(video=vid, input_frames=dict(zip(LABELS, counts)),
+                              output_frames=decoded, fps=FPS,
+                              dancingbox_mocap_fps=diagnostic['timeline']['dancingbox_mocap_fps']))
+    write_csv(EXP / 'metrics/metrics.csv', summaries)
+    write_csv(EXP / 'metrics/joint_metrics.csv', all_joints)
+    write_json(EXP / 'metrics/timeline_verification.json', timelines)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage', choices=['smoke', 'build', 'manifest'])
+    args = parser.parse_args()
+    if args.stage == 'manifest':
+        index_artifacts()
+    else:
+        build(args.stage == 'smoke')
+PY
+~/miniconda3/envs/mocapanything_v2/bin/python -B scripts/metrics/build_review.py smoke" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 1091ms:
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/inputs/normalized/01_VID_20261203_183137.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough", "-frames:v", "12"]
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/comparison/comparison_video_01.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough", "-frames:v", "12"]
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_pose_compare_image.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough", "-frames:v", "12"]
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender/video01/video01_character.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough", "-frames:v", "12"]
+video01 decoded input counts [12, 12, 12, 12] output 12
+
+exec
+/bin/bash -lc "sed -i \"s/def decode(path, stack, limit=None):/def decode(path, stack, tag, limit=None):/; s/metrics_decode_{path.stem}/metrics_decode_{tag}/; s/streams = \\[decode(path, stack, limit) for path in paths\\]/streams = [decode(path, stack, f'{vid}_{slot}', limit) for slot, path in enumerate(paths)]/\" scripts/metrics/build_review.py
+~/miniconda3/envs/mocapanything_v2/bin/python -B scripts/metrics/build_review.py build > logs/codex/metrics_build.log 2>&1" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+web search: 
+exec
+/bin/bash -lc "rg -n 'peak|7817|7857' SETUP_REPORT.md logs/output_counts.txt logs/serial_02_03.log logs/video01/nohup_retry2.log COMMANDS.md; rg -n 'commit|SHA|seed' SETUP_REPORT.md COMMANDS.md config/inference_video0*.yaml; tail -10 logs/codex/metrics_build.log" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 0ms:
+config/inference_video03.yaml:7:  seed: 42
+SETUP_REPORT.md:11:- 主权重：`checkpoints/video2pos2rot_epoch60.pt`，SHA-256 `f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f`
+SETUP_REPORT.md:66:| WSL 内存上限 | `C:\Users\felix\.wslconfig` | 原文件备份 `C:\Users\felix\.wslconfig.bak-20261207-mav2`（原 mtime 2026-08-25 17:27，SHA-256 `7db26b3e…d555`）；新文件 SHA-256 `7972ec25…bf15`。回滚：用备份覆盖后 `wsl --shutdown` |
+config/inference_video01.yaml:7:  seed: 42
+config/inference_video02.yaml:7:  seed: 42
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/inputs/normalized/01_VID_20261203_183137.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough"]
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/comparison/comparison_video_01.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough"]
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_pose_compare_image.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough"]
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender/video01/video01_character.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough"]
+video01 decoded input counts [371, 371, 371, 371] output 371
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/inputs/normalized/02_VID_20261203_183244.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough"]
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_02/comparison/comparison_video_02.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough"]
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/Mannequin22_Mannequin22_pose_compare_image.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough"]
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender/video02/video02_character.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough"]
+
+web search: https://gcntfe9jqoe9.feishu.cn/base/GjbQbGa9NaQ9L4sBNF1cvpK0nQf?table=tblz4GhwO1RjU3Dd&view=vewAUxjRyt
+ succeeded in 19051ms:
+exec
+/bin/bash -lc 'tail -4 logs/codex/metrics_build.log; ls comparisons/video*; cat metrics/metrics.csv 2>/dev/null' in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 0ms:
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_03/comparison/comparison_video_03.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough"]
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/Mannequin22_Mannequin22_pose_compare_image.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough"]
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender/video03/video03_character.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1", "-fps_mode", "passthrough"]
+video03 decoded input counts [362, 362, 362, 362] output 362
+comparisons/video01:
+keyframes.json
+keyframes_contact.png
+timeline_4way.mp4
+
+comparisons/video02:
+keyframes.json
+keyframes_contact.png
+timeline_4way.mp4
+
+comparisons/video03:
+keyframes.json
+keyframes_contact.png
+timeline_4way.mp4
+video,frame_coverage,joint_count,nan_count,inf_count,bone_len_var_mean,bone_len_var_max,speed_p95,accel_p95,jerk_p95,root_drift_max,root_drift_end,inference_wall_time_s,peak_vram_sampled_mib,character_render_frames
+video01,371/371,22,0,0,0.00213322826639199,0.006169132398415942,3.925306814419193,152.3757334577706,7391.816865558058,0.0,0.0,560,7817,371
+video02,411/411,22,0,0,0.0018399533769067607,0.005887347216962787,3.9531861325650604,146.17694378124793,6974.368386001694,0.0,0.0,752,未采样,411
+video03,362/362,22,0,0,0.0024918094796062716,0.009086597630813566,4.70555368554632,178.4888489766729,8810.661502838408,0.0,0.0,705,7857,362
+
+exec
+/bin/bash -lc "~/miniconda3/envs/mocapanything_v2/bin/python -B - <<'PY'
+from PIL import Image
+import json
+from pathlib import Path
+for p in sorted(Path('comparisons').glob('video*')):
+ data=json.loads((p/'keyframes.json').read_text())['frames']
+ image=Image.open(p/'keyframes_contact.png')
+ panel=Image.new('RGB',(162*6,300*((len(data)+5)//6)))
+ for i, f in enumerate(data):
+  crop=image.crop((185,i*552,455,(i+1)*552)).resize((162,300))
+  panel.paste(crop,(i%6*162,i//6*300))
+ panel.save(f'logs/codex/metrics_visual_{p.name}.jpg')
+ print(p.name,[(f['frame_0based'],[s for s in f['reasons'] if any(k in s for k in ('动作','回落','遮挡'))]) for f in data])
+PY" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 858ms:
+video01 [(0, ['动作开始候选：峰前首次达到全片峰值的 15%']), (6, []), (8, []), (53, []), (133, []), (158, []), (163, []), (191, []), (257, []), (262, []), (281, []), (294, ['遮挡或跟踪失效候选：现有 DancingBox 诊断的最大部件框中心跳变到达帧']), (344, []), (369, []), (370, [])]
+video02 [(0, ['动作开始候选：峰前首次达到全片峰值的 15%']), (35, []), (52, []), (55, []), (116, []), (169, []), (186, []), (251, []), (265, []), (270, []), (300, ['回落：主峰后首次降至峰值的 75% 或以下']), (306, ['遮挡或跟踪失效候选：现有 DancingBox 诊断的最大部件框中心跳变到达帧']), (314, ['遮挡或跟踪失效候选：DancingBox 同帧最多 1 个部件框置零，取其中四肢幅度最大帧']), (348, []), (378, []), (396, []), (410, [])]
+video03 [(0, ['动作开始候选：峰前首次达到全片峰值的 15%']), (30, []), (79, []), (81, ['遮挡或跟踪失效候选：现有 DancingBox 诊断的最大部件框中心跳变到达帧']), (83, []), (117, []), (134, []), (169, []), (203, []), (216, ['遮挡或跟踪失效候选：DancingBox 同帧最多 2 个部件框置零，取其中四肢幅度最大帧']), (226, []), (315, []), (322, []), (350, []), (352, ['回落：主峰后首次降至峰值的 75% 或以下']), (361, [])]
+
+exec
+/bin/bash -lc "~/miniconda3/envs/mocapanything_v2/bin/python -B - <<'PY'
+from PIL import Image
+import json
+from pathlib import Path
+p=Path('comparisons/video01')
+im=Image.open(p/'keyframes_contact.png')
+im.crop((0,3*552,2560,4*552)).resize((1536,331)).save('logs/codex/metrics_visual_4way.jpg')
+for p in sorted(Path('comparisons').glob('video*')):
+ d=json.loads((p/'keyframes.json').read_text())['frames']
+ print(p.name,[(f['frame_0based'],round(f['smoothed_amplitude_native'],2)) for f in d])
+PY" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 239ms:
+video01 [(0, 0.13), (6, 0.37), (8, 0.42), (53, 0.39), (133, 0.39), (158, 0.39), (163, 0.41), (191, 0.36), (257, 0.4), (262, 0.37), (281, 0.38), (294, 0.36), (344, 0.34), (369, 0.78), (370, 0.78)]
+video02 [(0, 0.13), (35, 0.39), (52, 0.6), (55, 0.61), (116, 0.63), (169, 0.55), (186, 0.44), (251, 0.66), (265, 0.67), (270, 0.61), (300, 0.5), (306, 0.51), (314, 0.53), (348, 0.55), (378, 0.58), (396, 0.34), (410, 0.31)]
+video03 [(0, 0.18), (30, 0.64), (79, 0.55), (81, 0.57), (83, 0.63), (117, 0.73), (134, 0.8), (169, 0.81), (203, 0.79), (216, 0.81), (226, 0.8), (315, 0.8), (322, 0.8), (350, 0.62), (352, 0.6), (361, 0.57)]
+
+exec
+/bin/bash -lc 'F=$(find ~/miniconda3/envs/mocapanything_v2/lib -name '"'ffmpeg-linux*' | head -1)
+p="'$(find outputs/mav2_raw_video01 -name '"'*pose_compare_camera.mp4')
+\""'$F" -hide_banner -loglevel error -y -ss 1.76 -i "$p" -frames:v 1 -update 1 logs/codex/metrics_visual_camera.png
+rg -n '"'compare_image|compare_camera' patches/inference/video2pose2rot.py | tail -15
+python3 -B ../../../tools/feishu_sync.py --help | head -70" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 100ms:
+11:from utils.common import extract_and_compare_image_features_with_rmbg, find_all_valid_image_sequences, get_image_seq_relpath, resolve_npz_info, set_seed
+463:        image_embed_np=extract_and_compare_image_features_with_rmbg(
+578:            if _re.search(r"_pose_compare_camera\.mp4$", _f):
+582:            elif _re.search(r"_pose_compare_image\.mp4$", _f):
+705:                if _f.endswith("_pose_compare_image.mp4"):
+707:                elif _f.endswith("_pose_compare_camera.mp4"):
+usage: feishu_sync.py [-h] [--directory DIRECTORY] [--only ID] [--dry-run]
+                      [--check-remote] [--profile PROFILE] [--base BASE]
+                      [--table TABLE] [--cli CLI] [--archive-ref ARCHIVE_REF]
+
+将 ICAN 实验档案同步到飞书多维表格。
+
+options:
+  -h, --help            show this help message and exit
+  --directory DIRECTORY
+                        实验根目录、模块目录或单轮目录
+  --only ID             按实验 ID 选择，可重复
+  --dry-run             只预览，无写入
+  --check-remote        dry-run 时读取飞书并展示实际差异
+  --profile PROFILE
+  --base BASE
+  --table TABLE
+  --cli CLI             Lark CLI 可执行文件路径
+  --archive-ref ARCHIVE_REF
+                        已推送的科研仓库引用，用于生成固定版本链接
+
+exec
+/bin/bash -lc "sed -i \"s@MAV2 skeleton / image@MAV2 skeleton / camera@; s@{prefix}_pose_compare_image.mp4@{prefix}_pose_compare_camera.mp4@; s@setsar=1')@setsar=1,showinfo=checksum=0')@; s@command = \\[FFMPEG@\\x20   if tag.endswith('_0'):\\n        filt = 'hflip,vflip,' + filt\\n    command = [FFMPEG@; s@\\[0\\], '动作开始候选@\\[0\\], '动作开始候选@\" scripts/metrics/build_review.py
+python3 -B - <<'PY'
+from pathlib import Path
+p=Path('scripts/metrics/build_review.py')
+s=p.read_text().replace(\"    if peak > 1:\\n        rising = np.flatnonzero(smooth[:peak + 1] >= 0.15 * smooth[peak])\\n        add(rising[0], '动作开始候选：峰前首次达到全片峰值的 15%')\\n\",\"\")
+s=s.replace(\"    elif peak < len(pose) - 1:\\n        add(peak + 1 + np.argmin(smooth[peak + 1:]), '回落候选：主峰后的最低幅度')\", \"\"\"    else:
+        drawdown = np.maximum.accumulate(smooth) - smooth
+        trough = int(np.argmax(drawdown))
+        add(np.argmax(smooth[:trough + 1]), '次峰：全片最大峰谷降幅的起点')
+        add(trough, '回落：全片最大峰谷降幅的终点，主峰位于片尾附近')\"\"\")
+s=s.replace(\"    if not re.search(r'\\\\b30\", \"\"\"    pts = [float(value) for line in log
+           for value in re.findall(r'\\\\bpts_time:\\\\s*([0-9.eE+-]+)', line)
+           if 'Parsed_showinfo' in line]
+    if not pts or not np.allclose(np.array(pts) - pts[0], np.arange(len(pts)) / FPS,
+                                  rtol=0, atol=0.0001):
+        raise ValueError(f'Expected uniform frame timestamps in {path}')
+    if not re.search(r'\\\\b30\"\"\")
+s=s.replace(\"'logs/codex/metrics_video_NOTES.md', 'logs/codex/blender_compare_NOTES.md'\", \"'logs/codex/metrics_video_NOTES.md', 'logs/codex/metrics_build.log',\\n                    'logs/codex/metrics_decode_video*.log', 'logs/codex/blender_compare_NOTES.md'\")
+p.write_text(s)
+PY
+cat > scripts/metrics/visibility_review.json <<'EOF'
+{
+  \"video_01\": {
+    \"53\": \"动作开始代表帧：幅度分窗高点，原画面可见操作者开始摆动手臂\",
+    \"294\": \"严重遮挡代表帧：原画面中两只手遮住摆动侧手臂末端和部分躯干\"
+  },
+  \"video_02\": {
+    \"35\": \"动作开始代表帧：幅度变化较快，原画面可见操作者开始拨动腿部\",
+    \"306\": \"严重遮挡代表帧：原画面中操作者的手遮住抬起的腿部及其关节\"
+  },
+  \"video_03\": {
+    \"30\": \"动作开始代表帧：幅度分窗高点，原画面可见两只手接触并摆动人偶双臂\",
+    \"216\": \"严重遮挡代表帧：原画面中双手遮住部分躯干与腿根，同帧两个 DancingBox 部件框置零\"
+  }
+}
+EOF
+rg -n 'filt|tag.ends|pts =' scripts/metrics/build_review.py
+~/miniconda3/envs/mocapanything_v2/bin/python -B scripts/metrics/build_review.py smoke > logs/codex/metrics_smoke.log 2>&1 && ~/miniconda3/envs/mocapanything_v2/bin/python -B scripts/metrics/build_review.py build >> logs/codex/metrics_build.log 2>&1" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ exited 1 in 10ms:
+201:    filt = (f'scale={W}:{H}:force_original_aspect_ratio=decrease:force_divisible_by=2,'
+203:        if tag.endswith('_0'):
+204:        filt = 'hflip,vflip,' + filt
+207:               '-an', '-sn', '-dn', '-filter_threads', '1', '-vf', filt, '-fps_mode', 'passthrough']
+222:    pts = [float(value) for line in log
+310:        paths.update(db / name for name in ('comparison/' + media[1].stem + '.filter.txt',
+
+exec
+/bin/bash -lc 'sed -i "s/''^        if tag.endswith/    if tag.endswith/" scripts/metrics/build_review.py
+~/miniconda3/envs/mocapanything_v2/bin/python -B scripts/metrics/build_review.py smoke > logs/codex/metrics_smoke.log 2>&1 && ~/miniconda3/envs/mocapanything_v2/bin/python -B scripts/metrics/build_review.py build >> logs/codex/metrics_build.log 2>&1' in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+exec
+/bin/bash -lc "head -20 SETUP_REPORT.md; sed -n '122,198p' ../../../tools/feishu_sync.py; git -C ../../../MoCapAnything_V2 rev-parse HEAD; tail -3 logs/codex/metrics_smoke.log; ls -lh comparisons/video01" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 0ms:
+# SETUP_REPORT — 20261206-MAV2-Camera-3Videos-R01
+
+时间均为 Asia/Shanghai（UTC+8）。本文件随实验推进更新；以下为续跑时点 2026-12-07 00:06 的已核事实。
+
+## 环境
+
+- 本机：Windows 11 + WSL2 Ubuntu 22.04.5，machineId `c34a94d1-a57d-491d-88ca-f9259b1f5a6e`
+- GPU：NVIDIA GeForce RTX 5060 Laptop GPU，8151 MiB
+- 仓库：`/mnt/d/Projects/SSH/ican/MoCapAnything_V2`，HEAD `c99fb22…`（origin `phongdaot/MocapAnything`）
+- Conda：`mocapanything_v2`，Python 3.10.22，PyTorch 2.9.0+cu128，CUDA 12.8 可用
+- 主权重：`checkpoints/video2pos2rot_epoch60.pt`，SHA-256 `f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f`
+- HF 缓存：`/home/felix/miniconda3/envs/mocapanything_v2/.mocap-hf`（RMBG-1.4 完整；dinov2-large 可用 safetensors 本地加载）
+- Blender：Windows `C:\Program Files\Blender Foundation\Blender 4.5\blender.exe`（4.5.10 LTS）；Linux `/home/felix/blender-4.0.2-linux-x64/blender`（预处理可用；无头显示时部分 GL 渲染会失败）
+- FFmpeg：imageio-ffmpeg 捆绑二进制（系统 PATH 无 ffprobe）
+
+## 输入
+
+原始只读：`dancingbox/Assets/Camera` 三段。标准化到本轮 `inputs/normalized/`：`transpose=2`，不缩放不降帧不截断，OpenCV 核验帧数 371 / 411 / 362，分辨率 1080×1920。
+
+## 骨架
+
+
+def run_fields(directory, module, archive_sha):
+    manifest_std = directory / "manifest.json"
+    std_info = read_json(manifest_std) if manifest_std.is_file() else {}
+    legacy_manifest = first_file(directory, ("run.json", "RUN_MANIFEST.json"))
+    info = read_json(legacy_manifest) if legacy_manifest else {}
+    meta = info.get("feishu_sync", {})
+    if not isinstance(meta, dict):
+        raise SyncError(f"{legacy_manifest} 中的 feishu_sync 应为对象")
+    report = first_file(directory, REPORTS)
+    readme = first_file(directory, ("README.md",))
+    plan = first_file(directory, ("PLAN.md", "README.md"))
+    title, summary = report_excerpt(report or plan)
+    experiment_id = std_info.get("run_id") or info.get("run_id") or info.get("run") or directory.name
+    validation = info.get("validation") or {}
+    execution = info.get("execution") or std_info.get("execution") or {}
+    status = meta.get("status") or std_info.get("status")
+    exit_code = directory / "logs/exit-code.txt"
+    if status is None:
+        if exit_code.is_file():
+            status = "运行完成" if int(exit_code.read_text(encoding="ascii").strip()) == 0 else "运行受阻"
+        elif not report and not info.get("argv") and (plan or legacy_manifest) and not info.get("outputs") and validation.get("technical") in (None, "not_run"):
+            status = "未执行"
+    if status is not None and status not in STATUSES:
+        raise SyncError(f"{experiment_id} 的运行状态无法识别：{status}")
+    if not isinstance(experiment_id, str) or not experiment_id.strip():
+        raise SyncError(f"{directory} 的实验 ID 无效")
+    archive_path = report or plan or manifest_std or legacy_manifest or directory
+
+    drive_meta = std_info.get("feishu_drive") or {}
+    drive_url = validate_https_url(drive_meta.get("folder_url") or meta.get("artifacts_url"), experiment_id)
+
+    artifact_url = next((link for name in MANIFESTS if (directory / name).is_file()
+                         if (link := github_link(directory / name, archive_sha))), None)
+    preview_rel = std_info.get("primary_preview")
+    preview_url = None
+    if preview_rel and (directory / preview_rel).is_file():
+        preview_url = github_link(directory / preview_rel, archive_sha)
+    if not preview_url:
+        outputs_readme = directory / "outputs/README.md"
+        if outputs_readme.is_file():
+            preview_url = github_link(outputs_readme, archive_sha)
+    if not preview_url and drive_meta.get("primary_preview_url"):
+        preview_url = validate_https_url(drive_meta["primary_preview_url"], experiment_id)
+
+    evidence_lines = []
+    for candidate in ("README.md", "COMMANDS.md", "commands.md", "manifest.json", "run.json", "RUN_MANIFEST.json", "verification.json", "outputs/README.md"):
+        if (directory / candidate).is_file():
+            rel_c = relative(directory / candidate)
+            if rel_c not in evidence_lines:
+                evidence_lines.append(rel_c)
+    if preview_rel and (directory / preview_rel).is_file():
+        rel_p = relative(directory / preview_rel)
+        if rel_p not in evidence_lines:
+            evidence_lines.append(rel_p)
+    if drive_url:
+        evidence_lines.append(f"飞书云盘: {drive_url}")
+
+    run_date = meta.get("date") or std_info.get("date")
+    if not run_date and RUN_ID.fullmatch(experiment_id):
+        run_date = f"{experiment_id[:4]}-{experiment_id[4:6]}-{experiment_id[6:8]}"
+    return {
+        "实验 ID": experiment_id.strip(),
+        "实验名称": meta.get("title") or std_info.get("title") or title or experiment_id,
+        "模块": [MODULES.get(str(info.get("project") or std_info.get("project") or module).casefold(), MODULES[module])],
+        "档案摘要": meta.get("summary") or std_info.get("summary") or summary,
+        "运行状态": [status] if status else None,
+        "实验日期": date.fromisoformat(run_date).isoformat() + " 00:00" if run_date else None,
+        "源相对路径": relative(archive_path),
+        "代码版本": execution.get("code_revision"),
+        "GitHub 实验目录": github_dir_link(directory, archive_sha),
+        "GitHub README": github_link(readme, archive_sha),
+        "GitHub 实验报告": github_link(report or plan, archive_sha),
+        "实验产物索引": artifact_url or drive_url,
+        "最终产物及预览": preview_url,
+        "飞书云盘档案": drive_url,
+c99fb22c2f6001958c73c197065322b98ca0b93b
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_pose_compare_camera.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1,showinfo=checksum=0", "-fps_mode", "passthrough", "-frames:v", "12"]
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender/video01/video01_character.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1,showinfo=checksum=0", "-fps_mode", "passthrough", "-frames:v", "12"]
+video01 decoded input counts [12, 12, 12, 12] output 12
+total 7.8M
+-rwxrwxrwx 1 felix felix 4.3K Dec  7 01:40 keyframes.json
+-rwxrwxrwx 1 felix felix 5.5M Dec  7 01:40 keyframes_contact.png
+-rwxrwxrwx 1 felix felix 257K Dec  7 01:41 timeline_4way.mp4
+
+ succeeded in 23543ms:
+exec
+/bin/bash -lc "cat > comparisons/README.md <<'EOF'
+# MAV2 R01 四路时间轴
+
+每段的 "'`timeline_4way.mp4` 为 1280×1032、30 fps、无音轨的 2×2 对比。左上是标准化输入，右上是 DancingBox 既有四格对照，左下是 MAV2 camera 骨架，右下是 MAV2 角色动画。每格使用相同的 640×480 图像区域，等比缩放、留边并加标签。标准化文件带有旧的旋转元数据，而且按编码像素读取时人偶倒立。合成时禁用自动旋转，仅把标准化输入画面旋转 180° 以和 DancingBox 对照中的原画面同向。
+
+| 片段 | 标准化输入 | DancingBox 对照 | MAV2 骨架 | MAV2 角色 | 拼接 |
+|---|---:|---:|---:|---:|---:|
+| video01 | 371 | 371 | 371 | 371 | 371 |
+| video02 | 411 | 411 | 411 | 411 | 411 |
+| video03 | 362 | 362 | 362 | 362 | 362 |
+
+各路实际解码帧数一致。依据标准化映射、DancingBox 输入映射和既有对照诊断，以零起始原始帧号 `i` 拼接四路第 `i` 帧，画面时间为 `i/30` 秒。逐帧核对输入 PTS 间隔，成片重新解码计数。本次未补帧或截帧。若同一零起点的流存在尾部长度差，脚本保留最长流全部帧，缺帧格显示 `MISSING FRAME`。DancingBox 的对照成片是 30 fps，其内部 MoCap 对 video01/02 每两原始帧采样一次（15 Hz），对 video03 每帧采样（30 Hz）。这些采样差异和成片内部的原有时间处理均保留。
+
+每段的 `keyframes_contact.png` 每行横排四路，`keyframes.json` 记录零起始帧号、秒数、幅度与入选理由。幅度为左右腕相对同侧肩、左右踝相对同侧髋的四个向量，相对首帧变化量的 RMS。平滑使用居中 9 帧均值，端点复制。选择起止帧、分窗幅度最大和变化最快的样本、全局峰及回落。若主峰后没有足够回落，选全片最大峰谷降幅。动作起始代表帧由曲线候选与输入画面共同确认。遮挡样本结合既有 DancingBox 部件框置零或跳变与原画面可见遮挡选取，置零与跳变也可能来自跟踪失效。
+
+联系表用于视觉复核。人工关节标注未执行，wild 视频没有独立关节真值。
+EOF
+cat > metrics/review_notes.md <<'"'EOF'
+# MAV2 R01 指标口径
+
+- "'`frame_coverage` 按 pose 帧数 / 标准化原始帧数记录。pose、rot6d、BVH 帧数和推理日志处理帧数互相核对。角色帧数为 MP4 实际解码值，并与 Blender 报告核对。
+- `joint_count` 取 Mannequin22 的 22 个有效关节。关节顺序采用既有 compare 诊断并与 BVH 层级比对，只计算 pose 数组前 22 个关节，排除填充槽。`nan_count`、`inf_count` 分别统计原 pose 有效关节内的标量坐标分量，Inf 包含正负无穷。逐关节 `valid_frames` 统计全部三个分量有限的帧。
+- 每个非根关节的骨长为该关节到其 BVH 父关节的三维欧氏距离。跨有限样本计算总体方差（ddof=0），然后对有效骨边的方差等权求均值和最大值。`bone_valid_frames` 记录该骨边有效帧数。根的骨长字段留空。
+- `speed_p95`、`accel_p95`、`jerk_p95` 分别取逐关节三维一、二、三阶后向差分向量的模长，乘以 30、30²、30³ 后求 P95（NumPy 默认线性插值）。视频表将全部有效的帧×关节样本合并求 P95，逐关节表单独求 P95。前 1、2、3 帧分别无对应差分，含非有限分量的差分窗口排除，空统计量留空。
+- `root_drift_max`、`root_drift_end` 为 Root_M 相对首帧的最大和末帧欧氏位移。三个 pose 输出中的根位移为零，数值仅描述归档输出坐标。坐标单位未标定，骨长方差单位为原生单位²，各阶导数单位为原生单位/s、/s²、/s³。
+- `inference_wall_time_s` 使用成功全片日志的 `FULL_*_START` 到 `FULL_*_END ... EXIT=0`（Asia/Shanghai）相减，覆盖进程启动、推理及该轮的预览处理开销。
+- `peak_vram_sampled_mib` 是任务单提供的整卡采样峰值（video01 7817、video03 7857 MiB）。当前本地 `SETUP_REPORT.md` 未列出这两条峰值，归档的 `vram_before.txt` / `vram_after.txt` 只有运行前后快照，无法独立复算峰值。video02 未发现峰值采样，记为“未采样”。
+- 这些指标用于覆盖率、输出稳定性与运动诊断。wild RGB 无关节真值，人工联合验收与精度评价仍待执行。
+EOF
+cat > logs/codex/metrics_video_NOTES.md <<'"'EOF'
+# MAV2 R01 · Codex 任务 2
+
+日期 2026-12-07（Asia/Shanghai）。实施者 Codex。实验 ID 见本地 TASK.md，"'`20261206-MAV2-Camera-3Videos-R01`。对照为同源 DancingBox 归档成片。验收条件为四路同源索引对齐、全帧 30 fps、每段至少 10 个选帧、覆盖三段和 66 个视频×关节指标及可复核的 SHA-256。
+
+ICAN HEAD `7ee5a5216f51eccf762f752cc315e75ed97ddab4`，启动时该实验目录已有未跟踪的历史文件，工作树另有其他参与者的未跟踪文件。MAV2 HEAD `c99fb22c2f6001958c73c197065322b98ca0b93b`，历史实验的补丁和三段 seed=42 配置见 manifest。本次离线整理无随机步骤，输入和历史输出原址读取。只用现有 `mocapanything_v2` Conda Python、NumPy、Pillow 和 imageio-ffmpeg 自带 FFmpeg，CPU 解码与 libx264 编码，未运行新推理或 Blender 渲染。
+
+实际运行入口（当前目录为实验根）：
+
+```bash
+~/miniconda3/envs/mocapanything_v2/bin/python -B scripts/metrics/build_review.py smoke
+~/miniconda3/envs/mocapanything_v2/bin/python -B scripts/metrics/build_review.py build
+~/miniconda3/envs/mocapanything_v2/bin/python -B scripts/metrics/build_review.py manifest
+```
+
+先用 video01 的 12 帧冒烟，随后全片构建。首轮全片视觉核对发现标准化像素本身倒立、image 视图骨架难辨；定稿对标准化画面增加 180° 显示修正并改用 camera 骨架。加入 PTS 核验时一次缩进错误在冒烟入口发现，已修正并重跑。FFmpeg 逐路命令与解码结果见 `metrics_build.log` 和 `metrics_decode_video*_*.log`。原始文件和前任务输出保持只读。两个既有整卡峰值来自任务单，当前本地设置报告缺少峰值采样原证据。
+
+运行与交付核验完成。动作质量尚待人工验收，人工关节标注未执行。飞书任务链接未能通过网页工具读取，以本地任务档案核对实验 ID。仅在任务授权的目录写入，未做 Git 提交或飞书写入。
+EOF
+sed -i "s/date='"'2026-12-07', timezone='Asia\\/Shanghai', fps=FPS,/date='2026-12-07', timezone='Asia\\/Shanghai', fps=FPS,\\n        execution=dict(code_revision='c99fb22c2f6001958c73c197065322b98ca0b93b'),\\n        summary='三段四路 30 fps 全帧对照、诊断指标及文件校验；动作质量待人工验收。',/\" scripts/metrics/build_review.py
+tail -2 logs/codex/metrics_build.log" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 0ms:
+DECODE ["/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2", "-hide_banner", "-loglevel", "info", "-nostdin", "-xerror", "-noautorotate", "-threads", "3", "-i", "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender/video03/video03_character.mp4", "-map", "0:v:0", "-an", "-sn", "-dn", "-filter_threads", "1", "-vf", "scale=640:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0x15181d,setsar=1,showinfo=checksum=0", "-fps_mode", "passthrough"]
+video03 decoded input counts [362, 362, 362, 362] output 362
+
+codex
+三段成片已重解码通过，分别保留 371、411、362 帧。我已把原画面中可见的遮挡写进选帧理由。接下来核对指标、清单哈希和归档预览。
+exec
+/bin/bash -lc '~/miniconda3/envs/mocapanything_v2/bin/python -B scripts/metrics/build_review.py manifest && python3 -B ../../../tools/feishu_sync.py --directory "$PWD" --only 20261206-MAV2-Camera-3Videos-R01 --dry-run > logs/codex/metrics_feishu_preview.log 2>&1' in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 5884ms:
+Manifest files: 133
+
+exec
+/bin/bash -lc "~/miniconda3/envs/mocapanything_v2/bin/python -B - <<'PY'
+from PIL import Image
+import json
+from pathlib import Path
+qa=Image.new('RGB',(1280,828))
+for n, frame in enumerate((53,306,216),1):
+ p=Path(f'comparisons/video{n:02d}')
+ entries=json.loads((p/'keyframes.json').read_text())['frames']
+ i=next(i for i,f in enumerate(entries) if f['frame_0based']==frame)
+ im=Image.open(p/'keyframes_contact.png')
+ qa.paste(im.crop((0,i*552,2560,(i+1)*552)).resize((1280,276)),(0,(n-1)*276))
+ print(p.name,len(entries), [f['frame_0based'] for f in entries if any('回落' in x for x in f['reasons'])])
+qa.save('logs/codex/metrics_final_QA.jpg')
+PY
+ls -lh manifest.json
+head -20 logs/codex/metrics_feishu_preview.log" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 886ms:
+video01 16 [26]
+video02 17 [300]
+video03 16 [352]
+-rwxrwxrwx 1 felix felix 26K Dec  7 01:42 manifest.json
+{"实验 ID": "20261206-MAV2-Camera-3Videos-R01", "实验名称": "MoCapAnything V2 三视频统一时间轴对照", "模块": ["MoCapAnything V2"], "档案摘要": "三段四路 30 fps 全帧对照、诊断指标及文件校验；动作质量待人工验收。", "运行状态": ["运行完成"], "实验日期": "2026-12-07 00:00", "源相对路径": "experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/README.md", "代码版本": "c99fb22c2f6001958c73c197065322b98ca0b93b", "补充证据路径": "experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/README.md\nexperiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/COMMANDS.md\nexperiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/commands.md\nexperiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/manifest.json\nexperiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/comparisons/video01/timeline_4way.mp4"}
+本地预览 1 条实验，写入 0 条。
+
+exec
+/bin/bash -lc "~/miniconda3/envs/mocapanything_v2/bin/python -B - <<'PY'
+import csv, hashlib, json, subprocess
+from pathlib import Path
+from collections import Counter
+from PIL import Image
+import imageio_ffmpeg
+root=Path.cwd()
+manifest=json.loads(Path('manifest.json').read_text())
+for entry in manifest['files'] + manifest['weights']:
+    p=root / entry['path']
+    if 'bytes' in entry:
+        assert p.stat().st_size == entry['bytes'], p
+    with p.open('rb') as stream:
+        digest=hashlib.sha256()
+        for chunk in iter(lambda:stream.read(1048576),b''):
+            digest.update(chunk)
+    assert digest.hexdigest()==entry['sha256'], p
+with open('metrics/metrics.csv') as stream:
+    summary=list(csv.DictReader(stream))
+with open('metrics/joint_metrics.csv') as stream:
+    joints=list(csv.DictReader(stream))
+assert len(summary)==3 and len(joints)==66
+assert Counter(r['video'] for r in joints)=={r['video']:22 for r in summary}
+for r, total in zip(summary, (371,411,362), strict=True):
+    d=Path('comparisons') / r['video']
+    frames=json.loads((d/'keyframes.json').read_text())['frames']
+    indices=[f['frame_0based'] for f in frames]
+    assert indices==sorted(set(indices)) and len(indices)>=10 and indices[0]==0 and indices[-1]==total-1
+    assert all(any(word in reason for f in frames for reason in f['reasons']) for word in ('动作开始','全局峰值','回落','严重遮挡'))
+    with Image.open(d/'keyframes_contact.png') as img:
+        assert img.size==(2560,552*len(indices))
+        img.verify()
+    target=d/'timeline_4way.mp4'
+    reader=imageio_ffmpeg.read_frames(str(target))
+    meta=next(reader)
+    reader.close()
+    assert meta['fps']==30 and meta['size']==(1280,1032)
+    assert imageio_ffmpeg.count_frames_and_secs(str(target))[0]==total
+    assert r['frame_coverage']==f'{total}/{total}' and int(r['character_render_frames'])==total
+    print(r['video'],total,'frames',len(indices),'keyframes')
+print('Verified',len(manifest['files']),'artifacts, checkpoint SHA-256 and 66 joint rows.')
+PY" in /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+ succeeded in 5165ms:
+video01 371 frames 16 keyframes
+video02 411 frames 17 keyframes
+video03 362 frames 16 keyframes
+Verified 133 artifacts, checkpoint SHA-256 and 66 joint rows.
+
+codex
+MAV2 R01 交付已完成。三段四路视频均为 **30 fps**，逐帧核验保留了 **371、411、362 帧**，无截帧。每段分别选取了 **16、17、16** 个代表帧，联系表和选帧理由已随视频归档。人工关节标注未执行，动作质量待人工验收。[对照说明](comparisons/README.md)
+
+- 三段均覆盖 22 个有效关节，NaN 和 Inf 均为 0。已核验 66 行逐关节指标。[视频指标](metrics/metrics.csv) · [关节指标](metrics/joint_metrics.csv) · [计算口径](metrics/review_notes.md)
+- 已复核 133 个文件的字节数与 SHA-256，权重 SHA-256 与指定值一致。video01 和 video03 的整卡显存峰值沿用任务单，video02 记为「未采样」。[清单](manifest.json)
+
+已完成飞书本地同步预览。按本次写入范围，仅交付本地文件，未提交 Git 或写入飞书。[执行记录](logs/codex/metrics_video_NOTES.md)
+tokens used
+82,633
+MAV2 R01 交付已完成。三段四路视频均为 **30 fps**，逐帧核验保留了 **371、411、362 帧**，无截帧。每段分别选取了 **16、17、16** 个代表帧，联系表和选帧理由已随视频归档。人工关节标注未执行，动作质量待人工验收。[对照说明](comparisons/README.md)
+
+- 三段均覆盖 22 个有效关节，NaN 和 Inf 均为 0。已核验 66 行逐关节指标。[视频指标](metrics/metrics.csv) · [关节指标](metrics/joint_metrics.csv) · [计算口径](metrics/review_notes.md)
+- 已复核 133 个文件的字节数与 SHA-256，权重 SHA-256 与指定值一致。video01 和 video03 的整卡显存峰值沿用任务单，video02 记为「未采样」。[清单](manifest.json)
+
+已完成飞书本地同步预览。按本次写入范围，仅交付本地文件，未提交 Git 或写入飞书。[执行记录](logs/codex/metrics_video_NOTES.md)
+CODEX_MV_END Mon Dec  7 01:42:58 CST 2026 EXIT=0

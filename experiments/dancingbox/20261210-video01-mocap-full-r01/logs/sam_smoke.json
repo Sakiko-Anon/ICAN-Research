@@ -1,0 +1,17 @@
+{
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "seed": 0,
+  "bf16": true,
+  "tf32": true,
+  "video_offload": true,
+  "state_offload": true,
+  "peak_mib": 1377.7548828125,
+  "seconds": 20.348414641999995,
+  "shape": [
+    8,
+    2,
+    504,
+    504
+  ]
+}

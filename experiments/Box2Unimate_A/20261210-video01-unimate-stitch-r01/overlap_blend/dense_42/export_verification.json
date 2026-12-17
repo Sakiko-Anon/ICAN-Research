@@ -1,0 +1,30 @@
+{
+  "frames": 371,
+  "joints": 52,
+  "errors": {
+    "glb": 1.9457430521841816e-06,
+    "fbx": 2.7934113584337488e-06
+  },
+  "canonical_rest_max": 1.123379828588352e-06,
+  "action_ranges": {
+    "glb": [
+      1,
+      371
+    ],
+    "fbx": [
+      1,
+      371
+    ]
+  },
+  "topology": {
+    "glb": true,
+    "fbx": true
+  },
+  "direct_errors": {
+    "glb": 1.857878095956511e-06,
+    "fbx": 2.791078658680616e-06
+  },
+  "fps": 30,
+  "tolerance": 0.001,
+  "pass_roundtrip": true
+}

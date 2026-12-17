@@ -1,0 +1,9 @@
+17:39:12 | INFO: Data are loaded, start creating Blender stuff
+17:39:12 | INFO: Blender create Mesh node Beta_Joints
+17:39:12 | INFO: Blender create Mesh node Beta_Surface
+17:39:12 | INFO: glTF import finished in 0.15s
+dense_42_sliding 1 371 (371, 28374, 3) 1.5142754562854666
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+
+Blender quit
+exit_code=0

@@ -1,0 +1,26 @@
+{
+  "id": "20261210-video01-mocap-full-r01",
+  "run_status": "completed",
+  "technical": "PASS",
+  "research_quality": "PARTIAL",
+  "bbox_shape": [
+    186,
+    2,
+    8,
+    3
+  ],
+  "objects": [
+    "torso",
+    "doll_anatomical_left_arm"
+  ],
+  "visibility_observed_counts": [
+    184,
+    134
+  ],
+  "mocap_fps": 15,
+  "comparison_fps": 30,
+  "source_frames": 371,
+  "validated": "MoGen normalization + X-Bot 52 bones native UniMate preprocessing",
+  "generation_executed": false,
+  "wait_for_owner_review": true
+}

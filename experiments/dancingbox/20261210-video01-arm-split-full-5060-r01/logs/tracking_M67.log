@@ -1,0 +1,2 @@
+query anchor 67 counts [0, 0, 11] peak alloc MiB 1796.4423828125
+{'mode': 'online stateful', 'window': 16, 'stride': 8, 'seed': 0, 'query_density': 0.02, 'batch': 128, 'query_shapes': [186, 11, 2], 'seconds': 5.403360031000034, 'allocated_peak_mib': 1796.4423828125, 'model_visible_including_query_frame': True, 'torch': '2.14.1+cu130', 'device': 'NVIDIA GeForce RTX 5060 Laptop GPU'}

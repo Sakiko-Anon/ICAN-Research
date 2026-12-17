@@ -1,0 +1,44 @@
+{
+  "name": "XBot52",
+  "profile": "general",
+  "inputs": [
+    "/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/XBot52.fbx"
+  ],
+  "annotate": "file",
+  "profile_auto": true,
+  "annotation": "/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/annotation.json",
+  "animated": false,
+  "n_joints_export": 52,
+  "rig_glb": null,
+  "stats_dataset": "general",
+  "dropped_translation": {
+    "max_share_of_extent": 0.0,
+    "clip": null,
+    "joint": null
+  },
+  "face_pair": {
+    "r_hip": {
+      "raw": "mixamorig:RightUpLeg",
+      "clean": "Right Thigh"
+    },
+    "l_hip": {
+      "raw": "mixamorig:LeftUpLeg",
+      "clean": "Left Thigh"
+    },
+    "source": "reviewed"
+  },
+  "annotation_notes": [
+    "annotation from /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/annotation.json"
+  ],
+  "n_joints": 52,
+  "model_joint_limit": {
+    "max_joints": 71,
+    "source": "released UniML3D models",
+    "fits": true
+  },
+  "n_clips": 0,
+  "cond": "/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/cond.npy",
+  "canonical_glb": "/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/XBot52.glb",
+  "notes": [],
+  "preview": "/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/preview.png"
+}

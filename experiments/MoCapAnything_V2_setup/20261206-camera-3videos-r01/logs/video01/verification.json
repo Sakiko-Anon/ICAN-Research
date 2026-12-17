@@ -1,0 +1,23 @@
+{
+  "vid": "video01",
+  "expected": 371,
+  "pose_files": [
+    "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_pose_pred.npy"
+  ],
+  "pose_shape": [
+    371,
+    150,
+    3
+  ],
+  "pose_frames": 371,
+  "pose_finite": true,
+  "rot_shape": [
+    371,
+    150,
+    6
+  ],
+  "rot_frames": 371,
+  "rot_finite": true,
+  "bvh_frames": 371,
+  "stage": "PASS"
+}

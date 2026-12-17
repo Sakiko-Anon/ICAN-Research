@@ -1,0 +1,65 @@
+CODEX_BC_START Mon Dec  7 00:28:58 CST 2026
+2026-12-06T16:29:05.083592Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-06T16:29:05.143382Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-06T16:29:10.149235Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a24c2f-f167-7190-bce9-2e24601d9007
+--------
+user
+# Codex 任务：MAV2 R01 —— Blender 角色动画 + DancingBox 对照脚本（只写脚本、只用冒烟产物测试）
+
+时间 Asia/Shanghai。你是本实验的实施者（Codex）。执行代理负责调度与 GPU 推理。
+
+## 实验目录（只能在这里写）
+EXP=/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01
+只允许写入：$EXP/scripts/blender/、$EXP/scripts/compare/、$EXP/outputs/blender_smoke_test/、$EXP/logs/codex/。
+**严禁**修改/删除：原始视频、`/mnt/d/Projects/SSH/ican/dancingbox`（只读）、`unimate`、`experiments/Box2Unimate_A`、r05（`20261205-dance-5060-r05`）、MoCapAnything_V2 仓库源码、$EXP/outputs/mav2_raw_video0*（正在由 GPU 任务写入）、$EXP/config、$EXP/patches。
+
+## 重要约束
+- 当前 RTX 5060 上正在跑 video01 完整推理。**不要启动任何 GPU 任务**：不跑 MoCapAnything 推理，不做 EEVEE/GPU 渲染。Blender 只用后台模式（`-b`）、CPU；需要出图时用 Cycles CPU、低采样、低分辨率，或只写 .blend / .fbx 不渲染。
+- 不截断帧；不编造数字；产物里写明哪些是冒烟（32 帧）测试。
+- 不训练、不改模型结构、不用 V1/SAM2/UniMate。
+- Linux Blender：/home/felix/blender-4.0.2-linux-x64/blender（EEVEE/EGL 曾 SIGABRT，避免）。WSL 不能直接执行 Windows .exe。
+
+## 输入
+- 冒烟 BVH：$EXP/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_rot6d_pred.bvh（32 帧）
+- 冒烟 pose：同目录 *_pose_pred.npy (32,150,3)，rot6d (32,150,6)；Mannequin22 为 22 关节，150 是 padding，有效关节数/顺序见 $EXP/preprocessing/work/zoo 下 Mannequin22 的 species_info / bvh，以及 $EXP/rig/RIG_AUDIT.md
+- 角色 FBX：$EXP/rig/ 下 Mannequin22 FBX（Box2Unimate 22 关节人形）
+- DancingBox 对照（只读，不重跑）：/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/{video_01,video_02,video_03}/ 及 CAMERA_TEST_REPORT.md、validation.json、FINAL_TEST_REPORT.md
+
+## 交付
+1. `scripts/blender/bvh_to_character.py`：Blender 后台脚本，参数 `--bvh <path> --fbx <character> --out_blend <path> --out_fbx <path> [--render_mp4 <path> --res 540x960 --engine CYCLES --samples 4]`。把 MAV2 BVH 驱动到 Mannequin22 角色（同骨架则直接按骨骼名映射；记录未映射骨骼），帧数 = BVH 帧数，30fps，输出 .blend 与带动画 .fbx；渲染可选。打印/写 JSON：帧数、映射骨骼数、未映射列表。
+2. `scripts/blender/run_bvh_to_character.sh <vid>`：包装，日志写 $EXP/logs/blender/<vid>.log。
+3. 用**冒烟 BVH** 实测 1 一次（不渲染或 Cycles CPU 极低采样），产物放 $EXP/outputs/blender_smoke_test/，核验帧数 32。
+4. `scripts/compare/compare_dancingbox.py <vid> <expected_frames>`：读取 MAV2 输出（pose npy / BVH）与 DancingBox 对应 video 的已有结果，产出 JSON+Markdown：帧数对齐、DancingBox 已记录的问题（bbox 置零帧、中心跳变等，从其文件中读取，不要编造）、MAV2 侧可计算的无 GT 指标（逐帧关节速度/加速度/jitter、NaN、骨长恒定性方差、左右臂/腿运动幅度时间曲线）、可选 2D 叠加预览所需的数据。没有 3D GT，不能报 MPJPE；明确写“wild 模式无 GT”。先用冒烟数据 + DancingBox video_01 跑通（注明冒烟只覆盖前 32 帧）。
+5. `logs/codex/blender_compare_NOTES.md`：你做了什么、命令、遇到的问题、未完成项。
+
+完成后在最后输出简短总结。
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+2026-12-06T16:29:15.567161Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-06T16:29:40.337617Z  WARN codex_mcp_startup: MCP server unavailable server_name="codex_apps" reason="startup timed out"
+ERROR: Reconnecting... 2/5
+ERROR: Reconnecting... 3/5
+ERROR: Reconnecting... 4/5
+ERROR: Reconnecting... 5/5
+warning: Falling back from WebSockets to HTTPS transport. workspace routing discovery timed out
+ERROR: Reconnecting... 1/5
+ERROR: Reconnecting... 2/5
+ERROR: Reconnecting... 3/5
+ERROR: Reconnecting... 4/5
+ERROR: Reconnecting... 5/5
+ERROR: workspace routing discovery timed out
+ERROR: workspace routing discovery timed out
+CODEX_BC_END Mon Dec  7 00:32:58 CST 2026 EXIT=0

@@ -1,0 +1,4 @@
+Default exec three independent preflight calls failed with: Failed to create unified exec process: app runtime provisioning service is unavailable; refusing helper fallback.
+Explicit powershell.exe default exec also failed with the same message. Node preflight exited unexpectedly and reset.
+Scoped automatic-review calls then read the workspace norms, the historical source and WSL CUDA successfully. No global sandbox setting changed.
+WSL Python torch 2.8.0+cu128, CUDA True, NVIDIA GeForce RTX 5060 Laptop GPU.

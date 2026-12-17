@@ -1,0 +1,84 @@
+def check_and_clean_output_dir(save_dir, expected_frames):
+    """
+    Walk save_dir for all .mp4 files. If any has frame count != expected_frames,
+    delete the ENTIRE save_dir (to avoid leftover mesh files causing GPU OOM)
+    and return True. Otherwise return False.
+    """
+    if not os.path.isdir(save_dir):
+        return False
+
+    for root, dirs, files in os.walk(save_dir):
+        for fname in files:
+            if not fname.endswith(".mp4"):
+                continue
+            mp4_path = os.path.join(root, fname)
+            fc = get_video_frame_count(mp4_path)
+            if fc < 0:
+                logger.warning(f"[CHECK] Cannot read {mp4_path}, deleting {save_dir} to be safe.")
+                shutil.rmtree(save_dir)
+                return True
+            if fc != expected_frames:
+                logger.warning(
+                    f"[CHECK] Frame mismatch: {mp4_path} has {fc} frames, expected {expected_frames}. "
+                    f"Deleting {save_dir} to regenerate."
+                )
+                shutil.rmtree(save_dir)
+                return True
+
+    return False
+
+
+def build_inference_batch(
+    cfg,
+    image_embed_np,   # [W, D]
+):
+    """
+    Build a bat
+
+====
+
+on_kwargs"]["seq_len"] = F_final
+    else:
+        cfg["model"]["attention_kwargs"]["seq_len"] = image_embed_np.shape[0]
+
+    # --------------------------------------------------
+    # Cap seq_len to MAX_SEQ_LEN and truncate data to match
+    # --------------------------------------------------
+    MAX_SEQ_LEN = 301
+    seq_len = cfg["model"]["attention_kwargs"]["seq_len"]
+    if seq_len > MAX_SEQ_LEN:
+        logger.info(f"[Cap] seq_len {seq_len} -> {MAX_SEQ_LEN}")
+        cfg["model"]["attention_kwargs"]["seq_len"] = MAX_SEQ_LEN
+        image_embed_np = image_embed_np[:MAX_SEQ_LEN]
+        position = position[:MAX_SEQ_LEN]
+        rot6d = rot6d[:MAX_SEQ_LEN]
+
+    # 沙盒:对齐 eval 的窗口长度(eval 用 seq_len 帧窗口;设 data.eval_seq_len=32 截断成同样窗口)
+    # eval_win_mode: "first"(默认,前 _cap 帧)| "middle"(序列中段窗口,验证冷启动假设)
+    _cap = cfg["data"].get("eval_seq_len")
+    if _cap and cfg["model"]["attention_kwargs"]["seq_len"] > _cap:
+        cfg["model"]["attention_kwargs"]["seq_len"] = _cap
+        _wmode = cfg["data"].get("eval_win_mode", "first")
+        _F = image_embed_np.shape[0]
+        if _wmode == "
+
+====
+
+5),推理必须同样置零才匹配
+    if cfg.get("ablate_no_t5", False):
+        batch["joint_t5embed"] = torch.zeros_like(batch["joint_t5embed"])
+
+    wild_flag = cfg["data"]["wild_flag"]
+    bvh_roots = cfg["data"]["bvh_roots"]
+    species_name = batch["species"][0]
+    save_dir_root = cfg["output"]["save_dir"]
+    expected_seq_len = cfg["model"]["attention_kwargs"]["seq_len"]
+
+    # === Compute save_dir early for validation ===
+    save_subfolder = get_image_seq_relpath(image_folder, cfg["data"]["image_roots"])
+    test_name = image_folder.split("/")[-2]
+    # 沙盒:输出结构 = infer_outputs/{output_tag=方法_ckptstep}/{nbg_split}/{sample}/(与 ckpt 路径的 exp 解耦)
+    _otag = cfg["output"].get("output_tag") or cfg["experiment"]["exp"]
+    save_dir = os.path.join(save_dir_root, _otag, test_name, save_subfolder)
+
+    # ===

@@ -1,0 +1,36 @@
+{
+  "scope": "historical fixture only",
+  "bbox": "dancingbox/results_5090/camera_tests/video_01/mocap/bboxs.npy",
+  "sha256": "be4bb0e306c3224093d86f5aef456ef7f70dc1efd0eb27f0293a709817fbba69",
+  "entry_sha256": "35c2dc6701ee8249aa0ae2ce218536a16eca550b2344a44752596f4c21b0e297",
+  "input_shape": [
+    186,
+    2,
+    8,
+    3
+  ],
+  "torso_idx": 0,
+  "assumed_object_order": [
+    "torso",
+    "left_arm"
+  ],
+  "note": "Object identity and provenance must be verified by the MoCap audit, not inferred by this loader.",
+  "axis_extent_largest_index_frame0": [
+    1,
+    1,
+    1
+  ],
+  "padded_shape": [
+    1,
+    186,
+    552
+  ],
+  "humanml_max_frames": 196,
+  "mocap_fps": 15,
+  "mogen_native_fps": 20,
+  "hint_span_s_source": 12.333333333333334,
+  "hint_span_s_mogen": 9.25,
+  "native_20hz_required_frames_nearest": 248,
+  "checkpoint_loaded": false,
+  "sampling_executed": false
+}

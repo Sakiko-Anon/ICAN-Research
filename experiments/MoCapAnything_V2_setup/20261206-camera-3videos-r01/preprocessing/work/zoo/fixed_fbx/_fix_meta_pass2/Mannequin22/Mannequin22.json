@@ -1,0 +1,17 @@
+{
+  "input": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/Mannequin22.fbx",
+  "output": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/fixed_fbx/Mannequin22/Mannequin22.fbx",
+  "success": true,
+  "analysis_only": false,
+  "prefer": [
+    "Root_M"
+  ],
+  "locator": [
+    "Root_M"
+  ],
+  "cleanup": {
+    "shortened": 0,
+    "deleted": 0
+  },
+  "error": ""
+}

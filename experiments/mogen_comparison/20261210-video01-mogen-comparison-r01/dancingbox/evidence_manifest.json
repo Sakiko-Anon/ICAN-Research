@@ -1,0 +1,182 @@
+[
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/bbox/bboxs_clean.npy",
+    "bytes": 71552,
+    "sha256": "e68b0c88f634f1599d4e31680c3d22c140a270f2a37f5d3b3ed6bdc481d0a0a5"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/paired/rank01_w0_8_w1_3/xbot/xbot_canonical.npz",
+    "bytes": 379205,
+    "sha256": "64dc436eba6fb8d2f33165f40f9c82708fb78257bd4f96cf1b113a2dda890e5e"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/paired/rank02_w0_1_w1_4/xbot/xbot_canonical.npz",
+    "bytes": 381485,
+    "sha256": "a753433818dea44b680c1a344ea1b427918f7fd6e45aeab845b86d6f802478c6"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/paired/rank03_w0_2_w1_1/xbot/xbot_canonical.npz",
+    "bytes": 380082,
+    "sha256": "5f3444ae89e3ab1703b748b073050e261e547d86c555316aa7a25afa5fc1b114"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/paired/rank04_w0_5_w1_8/xbot/xbot_canonical.npz",
+    "bytes": 381497,
+    "sha256": "9132c82d4876d6d47c103218caad5766a7cd1bad2d4141d11b47721da54f2959"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/paired/rank05_w0_0_w1_2/xbot/xbot_canonical.npz",
+    "bytes": 379957,
+    "sha256": "7daca796a9edc3d3693a00571ce817251112c0d38db2d2faf40f5cd912d5f718"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/paired/rank06_w0_7_w1_7/xbot/xbot_canonical.npz",
+    "bytes": 379755,
+    "sha256": "a2bcdbd6a701526d8015131d108f78f396cd7fa970a9ff2634f50432a1b74dac"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/paired/rank07_w0_9_w1_9/xbot/xbot_canonical.npz",
+    "bytes": 381605,
+    "sha256": "3831bd7a6c72398d2f106372e742680000bf96799dc17de7761d2f4bee40f773"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/paired/rank08_w0_6_w1_6/xbot/xbot_canonical.npz",
+    "bytes": 380357,
+    "sha256": "9f314c482574a3389435eb3cc4d4997f1f4be1f67b353dca247cf851c5522605"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/paired/rank09_w0_4_w1_0/xbot/xbot_canonical.npz",
+    "bytes": 381151,
+    "sha256": "1487af04011593eb3cbef402b73c7691de1e4b15e47d568ebfc2cd86381f00f9"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/paired/rank10_w0_3_w1_5/xbot/xbot_canonical.npz",
+    "bytes": 387345,
+    "sha256": "43eca3f064bf763af874910a452435919e0b57bffafaafa62392424e034194f7"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/sample_route_a.py",
+    "bytes": 2393,
+    "sha256": "484690c872e8b8aa2dbbda99bdf371a41f1fc8b5704534d4d59d677cfed98587"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/source_mapping_20hz.csv",
+    "bytes": 15247,
+    "sha256": "63db9b691a97d2b2da2ddee38fbaa4b24a4877004900732a4598efe70f478ea4"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitch.py",
+    "bytes": 4603,
+    "sha256": "2b08d46bb91561a78a022401619d4f4ef8f07408f601aff03af52de882ca0cf1"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitch_all.py",
+    "bytes": 4369,
+    "sha256": "2db0ef9d7d0d1fe4082bed5f0a44bfb2f543d52d08418804e8eb9a12817511e3"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitched/humanml_canonical30.bvh",
+    "bytes": 253078,
+    "sha256": "48525a499bd418699482f3ddb33f09a020b47b3c877817122548f9b5ca74c6f6"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitched/humanml_canonical30.npz",
+    "bytes": 387025,
+    "sha256": "27b1da65763112193c48690ef224f7364a2392448932f7ad98635221df2f6ec2"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitched/humanml_native20.bvh",
+    "bytes": 170169,
+    "sha256": "d3a98b4da03cce3df96f5a0c0b431278cb39bd72b1c0bd17a88ab23acb901488"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitched/humanml_native20.npz",
+    "bytes": 258970,
+    "sha256": "b3db6a0ce13c217a89a65f08347cf951730a2dff2743f941b32a4a465e4d3fa2"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitched/pair_scores.csv",
+    "bytes": 9476,
+    "sha256": "4c9b3c1e47cea02740460adb6b36cd7d12928d6d0c6f3d8e0bb82c23821271d1"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitched/selection.json",
+    "bytes": 599,
+    "sha256": "3c5a1bb40ebc7812b0c3ac1ccc02d61cdafc3bf195cca6cc3044a3214b544dd7"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitched/xbot/roundtrip_verified.json",
+    "bytes": 391,
+    "sha256": "788c4b35aa3837be970b621608c7055884a31f94181ac38d84c951fc2d0f448e"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitched/xbot/xbot.blend",
+    "bytes": 7488645,
+    "sha256": "6ba8c54437805fa9593b0d2747abeecfc5bc0399b3d5f68384744570fab3896e"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitched/xbot/xbot.fbx",
+    "bytes": 3327836,
+    "sha256": "fd48b3a508a2eb0fdedc712b279b1629b72a47822cbbc2a2981dcafbda63d65f"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitched/xbot/xbot.glb",
+    "bytes": 2032136,
+    "sha256": "8f7fe213b36e4cf1301c1f2384173471e20186b0c71940a824efd9132b4593ec"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitched/xbot/xbot_canonical.npz",
+    "bytes": 379205,
+    "sha256": "64dc436eba6fb8d2f33165f40f9c82708fb78257bd4f96cf1b113a2dda890e5e"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/stitched/xbot/xbot_verified.glb",
+    "bytes": 1948676,
+    "sha256": "29c3179beef50c74a13ccc69e61b393ed7915bdea3566362f598538e7af50723"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/w0/denormalized_humanml263.npy",
+    "bytes": 2062048,
+    "sha256": "c4db7d948d101e7db6caeae25295532240fafdc98f88c3cbdf66352b19aa6187"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/w0/global_normalized_20hz.npy",
+    "bytes": 95360,
+    "sha256": "8bc20563c7edccc446794937ce628f30b5ac3eaac95595949f92572c3f0adb2c"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/w0/official/results.npy",
+    "bytes": 4845872,
+    "sha256": "f2811115d0258718e7d4da2b196efd0905662b6fb6c499c8c4529f7a67edb5af"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/w0/settings.json",
+    "bytes": 1013,
+    "sha256": "9622c7631bac611cb606f76de7410567a4fcf032fffd52313397a46e57174d2d"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/w1/denormalized_humanml263.npy",
+    "bytes": 862768,
+    "sha256": "ebb130aaaf5209739197602d989fa3c584b4185971676d20a078b6dedd699e78"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/w1/global_normalized_20hz.npy",
+    "bytes": 95360,
+    "sha256": "8bc20563c7edccc446794937ce628f30b5ac3eaac95595949f92572c3f0adb2c"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/w1/official/results.npy",
+    "bytes": 2027792,
+    "sha256": "8866fffa4eccb47d03d74653e2d450aea6b6a9b1fc9358798a3fcb4780dbe010"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/w1/settings.json",
+    "bytes": 1015,
+    "sha256": "49c83db18bde0080f726f8217d28d45531b2f5c4e87a02540f5961af81bbddaa"
+  },
+  {
+    "path": "provided_models/X-Bot/X Bot.fbx",
+    "bytes": 1750032,
+    "sha256": "e775dcb3a20fe5ccc5031ad7c02af81b349be5b13d7b1015bb9c728a44f6e7d6"
+  }
+]

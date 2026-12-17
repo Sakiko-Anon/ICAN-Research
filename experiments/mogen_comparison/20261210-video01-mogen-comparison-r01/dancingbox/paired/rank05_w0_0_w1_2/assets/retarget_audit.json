@@ -1,0 +1,48 @@
+{
+  "scale": 1.0977687762603745,
+  "rest_yaw_degrees": 0.791146262000658,
+  "joints": 52,
+  "fps": 30,
+  "frames": 371,
+  "mapped": {
+    "Hips": "mixamorig:Hips",
+    "Spine": "mixamorig:Spine",
+    "Spine1": "mixamorig:Spine1",
+    "Spine2": "mixamorig:Spine2",
+    "Neck": "mixamorig:Neck",
+    "Head": "mixamorig:Head",
+    "LeftShoulder": "mixamorig:LeftShoulder",
+    "LeftArm": "mixamorig:LeftArm",
+    "LeftForeArm": "mixamorig:LeftForeArm",
+    "LeftHand": "mixamorig:LeftHand",
+    "LeftUpLeg": "mixamorig:LeftUpLeg",
+    "LeftLeg": "mixamorig:LeftLeg",
+    "LeftFoot": "mixamorig:LeftFoot",
+    "LeftToe": "mixamorig:LeftToeBase",
+    "RightShoulder": "mixamorig:RightShoulder",
+    "RightArm": "mixamorig:RightArm",
+    "RightForeArm": "mixamorig:RightForeArm",
+    "RightHand": "mixamorig:RightHand",
+    "RightUpLeg": "mixamorig:RightUpLeg",
+    "RightLeg": "mixamorig:RightLeg",
+    "RightFoot": "mixamorig:RightFoot",
+    "RightToe": "mixamorig:RightToeBase"
+  },
+  "checks": {
+    "fbx": {
+      "frames": 371,
+      "finite": true,
+      "max_joint_head_delta": 1.9224230555141137e-06,
+      "rms_joint_head_delta": 5.599290757164052e-07,
+      "animated_curve_count": 659
+    },
+    "glb": {
+      "frames": 371,
+      "finite": true,
+      "max_joint_head_delta": 2.5351132307861077e-05,
+      "rms_joint_head_delta": 6.687881930447904e-06,
+      "animated_curve_count": 650
+    }
+  },
+  "axes": "Blender world Z-up; preserve root; units native X-Bot"
+}

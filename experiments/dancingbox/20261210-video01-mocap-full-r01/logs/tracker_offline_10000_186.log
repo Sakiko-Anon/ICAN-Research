@@ -1,0 +1,39 @@
+{'sam2': 'base', 'query_anchor': 0, 'sample_rate': 0.02, 'seed': 0, 'query_count': 262, 'object_counts': [189, 73], 'batch': 10000, 'mode': 'offline', 'frames': 186, 'fp32': True}
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/dancingbox/20261210-video01-mocap-full-r01/scripts/tracker.py", line 54, in <module>
+    if __name__=="__main__":main(sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]))
+  File "/mnt/d/Projects/SSH/ican/experiments/dancingbox/20261210-video01-mocap-full-r01/scripts/tracker.py", line 34, in main
+    tracks,visibilities=mod(video.to("cuda",dtype=torch.float32),queries=query,grid_size=5,backward_tracking=False)
+  File "/home/felix/miniconda3/envs/s1bbox/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/s1bbox/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/s1bbox/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/d/Projects/SSH/ican/dancingbox/DancingBox/step1_bbox/co-tracker/cotracker/predictor.py", line 58, in forward
+    tracks, visibilities = self._compute_sparse_tracks(
+  File "/mnt/d/Projects/SSH/ican/dancingbox/DancingBox/step1_bbox/co-tracker/cotracker/predictor.py", line 157, in _compute_sparse_tracks
+    tracks, visibilities, *_ = self.model.forward(
+  File "/mnt/d/Projects/SSH/ican/dancingbox/DancingBox/step1_bbox/co-tracker/cotracker/models/core/cotracker/cotracker3_offline.py", line 91, in forward
+    fmaps = self.fnet(video.reshape(-1, C_, H, W))
+  File "/home/felix/miniconda3/envs/s1bbox/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/s1bbox/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/d/Projects/SSH/ican/dancingbox/DancingBox/step1_bbox/co-tracker/cotracker/models/core/cotracker/blocks.py", line 194, in forward
+    x = self.norm1(x)
+  File "/home/felix/miniconda3/envs/s1bbox/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/s1bbox/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/felix/miniconda3/envs/s1bbox/lib/python3.10/site-packages/torch/nn/modules/instancenorm.py", line 133, in forward
+    return self._apply_instance_norm(input)
+  File "/home/felix/miniconda3/envs/s1bbox/lib/python3.10/site-packages/torch/nn/modules/instancenorm.py", line 55, in _apply_instance_norm
+    return F.instance_norm(
+  File "/home/felix/miniconda3/envs/s1bbox/lib/python3.10/site-packages/torch/nn/functional.py", line 2959, in instance_norm
+    return torch.instance_norm(
+RuntimeError: CUDA driver error: device not ready
+The CUDA driver logged these messages, which may provide useful details:
+Failed to create GPU mapping
+
+EXIT=1

@@ -1,0 +1,9 @@
+16:12:18 | INFO: Data are loaded, start creating Blender stuff
+16:12:18 | INFO: Blender create Mesh node Beta_Joints
+16:12:18 | INFO: Blender create Mesh node Beta_Surface
+16:12:18 | INFO: glTF import finished in 0.34s
+FBX version: 7400
+sparse_43 [('glb', 52), ('fbx', 52)]
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+
+Blender quit

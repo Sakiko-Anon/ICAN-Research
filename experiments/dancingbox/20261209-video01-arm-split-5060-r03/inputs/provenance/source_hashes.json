@@ -1,0 +1,30 @@
+[
+  {
+    "Hash": "E7B65892530D6C2871764DD9009730E1F3E0D09036C6B575BFCD30BAC234F422",
+    "Path": "D:\\Projects\\SSH\\ican\\dancingbox\\results_5090\\camera_tests\\video_01\\input\\VID_20261203_183137.mp4"
+  },
+  {
+    "Hash": "D7B88A64C07897921AABF212275D05BAE4DEC943E23531712B52DDBD6C5050EF",
+    "Path": "D:\\Projects\\SSH\\ican\\dancingbox\\results_5090\\camera_tests\\video_01\\input\\processed_h264.mp4"
+  },
+  {
+    "Hash": "8C3D9DF294B94C3271B92764A6A4EFF902FD0F032413E1F8FCBD849C09F1DEE4",
+    "Path": "D:\\Projects\\SSH\\ican\\dancingbox\\results_5090\\camera_tests\\video_01\\mocap\\mocap_frame_mapping.csv"
+  },
+  {
+    "Hash": "8C3D9DF294B94C3271B92764A6A4EFF902FD0F032413E1F8FCBD849C09F1DEE4",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\inputs\\mocap_frame_mapping.csv"
+  },
+  {
+    "Hash": "C7AC0138E0A0308E37DF72333B28DBC2B9B36C4D6147BE754A84E4169CACF4DD",
+    "Path": "D:\\Projects\\SSH\\ican\\dancingbox\\DancingBox\\step1_bbox\\sam2\\sam2\\sam2_video_predictor.py"
+  },
+  {
+    "Hash": "856D64D71E44407401297B551884FB4CD1ABA8082DE0FF5FC60FAC3DD42F094D",
+    "Path": "D:\\Projects\\SSH\\ican\\dancingbox\\DancingBox\\step1_bbox\\sam2\\sam2\\build_sam.py"
+  },
+  {
+    "Hash": "1DBD6CB6DFEBEAF588C7006EE222C6EFBFA9049A7AD472A3CDFB2F5D919E8107",
+    "Path": "D:\\Projects\\SSH\\ican\\dancingbox\\DancingBox\\step1_bbox\\sam2\\sam2\\configs\\sam2.1\\sam2.1_hiera_l.yaml"
+  }
+]

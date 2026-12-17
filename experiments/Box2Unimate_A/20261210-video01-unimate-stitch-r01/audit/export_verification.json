@@ -1,0 +1,242 @@
+{
+  "overlap_blend/dense_42": {
+    "frames": 371,
+    "joints": 52,
+    "errors": {
+      "glb": 1.9457430521841816e-06,
+      "fbx": 2.7934113584337488e-06
+    },
+    "canonical_rest_max": 1.123379828588352e-06,
+    "action_ranges": {
+      "glb": [
+        1,
+        371
+      ],
+      "fbx": [
+        1,
+        371
+      ]
+    },
+    "topology": {
+      "glb": true,
+      "fbx": true
+    },
+    "direct_errors": {
+      "glb": 1.857878095956511e-06,
+      "fbx": 2.791078658680616e-06
+    },
+    "fps": 30,
+    "tolerance": 0.001,
+    "pass_roundtrip": true
+  },
+  "overlap_blend/dense_43": {
+    "frames": 371,
+    "joints": 52,
+    "errors": {
+      "glb": 1.18552103157441e-06,
+      "fbx": 2.182451075748241e-06
+    },
+    "canonical_rest_max": 1.123379828588352e-06,
+    "action_ranges": {
+      "glb": [
+        1,
+        371
+      ],
+      "fbx": [
+        1,
+        371
+      ]
+    },
+    "topology": {
+      "glb": true,
+      "fbx": true
+    },
+    "direct_errors": {
+      "glb": 1.1833736485505124e-06,
+      "fbx": 2.276295614124792e-06
+    },
+    "fps": 30,
+    "tolerance": 0.001,
+    "pass_roundtrip": true
+  },
+  "overlap_blend/sparse_42": {
+    "frames": 371,
+    "joints": 52,
+    "errors": {
+      "glb": 1.7835929415935315e-06,
+      "fbx": 2.567327803883764e-06
+    },
+    "canonical_rest_max": 1.123379828588352e-06,
+    "action_ranges": {
+      "glb": [
+        1,
+        371
+      ],
+      "fbx": [
+        1,
+        371
+      ]
+    },
+    "topology": {
+      "glb": true,
+      "fbx": true
+    },
+    "direct_errors": {
+      "glb": 1.7579894507937999e-06,
+      "fbx": 2.675619743888719e-06
+    },
+    "fps": 30,
+    "tolerance": 0.001,
+    "pass_roundtrip": true
+  },
+  "overlap_blend/sparse_43": {
+    "frames": 371,
+    "joints": 52,
+    "errors": {
+      "glb": 1.460693879197358e-06,
+      "fbx": 2.3520363088722636e-06
+    },
+    "canonical_rest_max": 1.123379828588352e-06,
+    "action_ranges": {
+      "glb": [
+        1,
+        371
+      ],
+      "fbx": [
+        1,
+        371
+      ]
+    },
+    "topology": {
+      "glb": true,
+      "fbx": true
+    },
+    "direct_errors": {
+      "glb": 1.280339503910127e-06,
+      "fbx": 2.3148710913164573e-06
+    },
+    "fps": 30,
+    "tolerance": 0.001,
+    "pass_roundtrip": true
+  },
+  "conditioned_sliding/dense_42": {
+    "frames": 371,
+    "joints": 52,
+    "errors": {
+      "glb": 1.4600096599955428e-06,
+      "fbx": 2.291147421060606e-06
+    },
+    "canonical_rest_max": 1.123379828588352e-06,
+    "action_ranges": {
+      "glb": [
+        1,
+        371
+      ],
+      "fbx": [
+        1,
+        371
+      ]
+    },
+    "topology": {
+      "glb": true,
+      "fbx": true
+    },
+    "direct_errors": {
+      "glb": 1.4482641038435123e-06,
+      "fbx": 2.348813166790866e-06
+    },
+    "fps": 30,
+    "tolerance": 0.001,
+    "pass_roundtrip": true
+  },
+  "conditioned_sliding/dense_43": {
+    "frames": 371,
+    "joints": 52,
+    "errors": {
+      "glb": 1.4017391729496619e-06,
+      "fbx": 2.285677356021048e-06
+    },
+    "canonical_rest_max": 1.123379828588352e-06,
+    "action_ranges": {
+      "glb": [
+        1,
+        371
+      ],
+      "fbx": [
+        1,
+        371
+      ]
+    },
+    "topology": {
+      "glb": true,
+      "fbx": true
+    },
+    "direct_errors": {
+      "glb": 1.4631176890443935e-06,
+      "fbx": 2.3479709229978743e-06
+    },
+    "fps": 30,
+    "tolerance": 0.001,
+    "pass_roundtrip": true
+  },
+  "conditioned_sliding/sparse_42": {
+    "frames": 371,
+    "joints": 52,
+    "errors": {
+      "glb": 1.4600096599955428e-06,
+      "fbx": 2.752523199656452e-06
+    },
+    "canonical_rest_max": 1.123379828588352e-06,
+    "action_ranges": {
+      "glb": [
+        1,
+        371
+      ],
+      "fbx": [
+        1,
+        371
+      ]
+    },
+    "topology": {
+      "glb": true,
+      "fbx": true
+    },
+    "direct_errors": {
+      "glb": 1.467855715629414e-06,
+      "fbx": 2.6433348964150234e-06
+    },
+    "fps": 30,
+    "tolerance": 0.001,
+    "pass_roundtrip": true
+  },
+  "conditioned_sliding/sparse_43": {
+    "frames": 371,
+    "joints": 52,
+    "errors": {
+      "glb": 1.6007481815809947e-06,
+      "fbx": 2.158625723683929e-06
+    },
+    "canonical_rest_max": 1.123379828588352e-06,
+    "action_ranges": {
+      "glb": [
+        1,
+        371
+      ],
+      "fbx": [
+        1,
+        371
+      ]
+    },
+    "topology": {
+      "glb": true,
+      "fbx": true
+    },
+    "direct_errors": {
+      "glb": 1.6938490083655221e-06,
+      "fbx": 2.1787198856636986e-06
+    },
+    "fps": 30,
+    "tolerance": 0.001,
+    "pass_roundtrip": true
+  }
+}

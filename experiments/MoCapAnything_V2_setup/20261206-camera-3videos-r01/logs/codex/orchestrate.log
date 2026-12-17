@@ -1,0 +1,7 @@
+WAIT_BC Mon Dec  7 01:17:29 CST 2026
+BC_DONE Mon Dec  7 01:37:30 CST 2026
+告 MPJPE。
+
+命令、耗时和验收证据见[实施记录](/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/logs/codex/blender_compare_NOTES.md)。原始推理未重跑，Git 提交与飞书同步未执行。
+CODEX_BC_END Mon Dec  7 01:37:13 CST 2026 EXIT=0
+MV_DONE Mon Dec  7 01:42:58 CST 2026

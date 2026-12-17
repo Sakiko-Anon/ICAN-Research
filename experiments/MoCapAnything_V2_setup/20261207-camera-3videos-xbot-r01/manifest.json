@@ -1,0 +1,98 @@
+{
+  "experiment_id": "20261207-camera-3videos-xbot-r01",
+  "baseline_id": "20261206-camera-3videos-r01",
+  "model_rig": "XBot (Mixamo X Bot.fbx, 65 -> 52 joints)",
+  "rig_fbx_sha256": "e775dcb3a20fe5ccc5031ad7c02af81b349be5b13d7b1015bb9c728a44f6e7d6",
+  "checkpoint": "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt",
+  "checkpoint_sha256": "f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f",
+  "seed": 42,
+  "fps": 30,
+  "videos": {
+    "video01": {
+      "frames": 371,
+      "resolution": "1080x1920"
+    },
+    "video02": {
+      "frames": 411,
+      "resolution": "1080x1920"
+    },
+    "video03": {
+      "frames": 362,
+      "resolution": "1080x1920"
+    }
+  },
+  "status": "PASS",
+  "completed_at_utc": "2026-12-07T03:58:13.154390+00:00",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "size_bytes": 1499,
+      "sha256": "9523f7303a1f0674cbabff061b64d9d9b8da087e2d592da7b7395a3643056a2a"
+    },
+    {
+      "path": "REPORT_zh.md",
+      "size_bytes": 3095,
+      "sha256": "ae9233282df999e95dd57606e936bc42e697b0fa5b1b350cdec36033a23108be"
+    },
+    {
+      "path": "COMMANDS.md",
+      "size_bytes": 1905,
+      "sha256": "b85fa6e655acb4d26edd6722b6f5923faf7421efe2c789f6a71401a793744913"
+    },
+    {
+      "path": "run.json",
+      "size_bytes": 795,
+      "sha256": "d5d039584a45898b8546f22a2292f139b234b750159a5d4d2cb81b0291b185b6"
+    },
+    {
+      "path": "metrics/summary.json",
+      "size_bytes": 2369,
+      "sha256": "4827a9fb4822e16fb56564ce17bf7ae71fd4cbd0ad9b8d7e0138b973ea3eee5a"
+    },
+    {
+      "path": "outputs/previews/video01_preview.png",
+      "size_bytes": 574833,
+      "sha256": "35504929d610696c28e2d08f5491dc6bff689b1eb301aae6be5740e23a73c711"
+    },
+    {
+      "path": "outputs/previews/video02_preview.png",
+      "size_bytes": 664012,
+      "sha256": "85ad57a40c3a1bf14c63b27ea8f93e9f952e79f391b51426a5948fc82950928d"
+    },
+    {
+      "path": "outputs/previews/video03_preview.png",
+      "size_bytes": 592866,
+      "sha256": "e3fabcc1162699f0bed0e70e9e9a20bfbd2929451cc10229eb70568ead61f56f"
+    },
+    {
+      "path": "outputs/blender/video01/video01_character.mp4",
+      "size_bytes": 922392,
+      "sha256": "1025ebdd3f8cc1896a6ed6b890d76e7eeaea3454742fdba4aa9887302ee81a2f"
+    },
+    {
+      "path": "outputs/blender/video02/video02_character.mp4",
+      "size_bytes": 1120587,
+      "sha256": "0491f7514864fecab392d0ef3af0562d6e5b9908a68e5a7c91acfb7f27d647bb"
+    },
+    {
+      "path": "outputs/blender/video03/video03_character.mp4",
+      "size_bytes": 808329,
+      "sha256": "1478b1c602c57af7dd535c1a49c725ebd2d3eb055b6cd6521753f48d443525e9"
+    },
+    {
+      "path": "outputs/blender/video01/video01_character.fbx",
+      "size_bytes": 3417948,
+      "sha256": "3cd5658ed6ab880342802c6154867a1b9ef276dfa813896f5f617e058344bc09"
+    },
+    {
+      "path": "outputs/blender/video02/video02_character.fbx",
+      "size_bytes": 3574492,
+      "sha256": "1a77d085c97d7657cc37168a52d0ab17852b27cb8282b5a19ffc2d2f0c738c09"
+    },
+    {
+      "path": "outputs/blender/video03/video03_character.fbx",
+      "size_bytes": 3391740,
+      "sha256": "fd93e2456c3c9bb8b0cb01d7b914df1aae8ee5536d45f07458720f947aab5836"
+    }
+  ]
+}

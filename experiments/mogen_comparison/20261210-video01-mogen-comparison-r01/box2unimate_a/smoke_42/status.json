@@ -1,0 +1,63 @@
+{
+  "windows": [
+    {
+      "start": 0,
+      "end": 60,
+      "anchors": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "kept_error": 0.0
+    }
+  ],
+  "prompt": "a person raises their left arm and then lowers it",
+  "seed": 42,
+  "mode": "smoke",
+  "checkpoint_sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6",
+  "official_asset": "rig52/XBot52.glb",
+  "shape": [
+    60,
+    52,
+    3
+  ],
+  "stats": "mixamo",
+  "scale": 0.8393416707628162,
+  "stitch": "new-windows' 15 overlap outputs dropped",
+  "peak_allocated_bytes": 453797888,
+  "elapsed_note": "see logs"
+}

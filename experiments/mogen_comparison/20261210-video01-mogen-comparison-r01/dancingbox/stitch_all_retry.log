@@ -1,0 +1,18 @@
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.long` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+rank01_w0_8_w1_3 8.4055534412989e-07
+rank02_w0_1_w1_4 7.828838758209248e-07
+rank03_w0_2_w1_1 7.837965059858987e-07
+rank04_w0_5_w1_8 8.002160246956145e-07
+rank05_w0_0_w1_2 8.186162242740272e-07
+rank06_w0_7_w1_7 8.126522081499057e-07
+rank07_w0_9_w1_9 7.83963003155565e-07
+rank08_w0_6_w1_6 8.354343510911881e-07
+rank09_w0_4_w1_0 8.079968064652689e-07
+rank10_w0_3_w1_5 7.974957538919833e-07

@@ -1,0 +1,26 @@
+{
+  "experiment_id": "20261207-camera-3videos-xbot-r01",
+  "baseline_id": "20261206-camera-3videos-r01",
+  "model_rig": "XBot (Mixamo X Bot.fbx, 65 -> 52 joints)",
+  "rig_fbx_sha256": "e775dcb3a20fe5ccc5031ad7c02af81b349be5b13d7b1015bb9c728a44f6e7d6",
+  "checkpoint": "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt",
+  "checkpoint_sha256": "f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f",
+  "seed": 42,
+  "fps": 30,
+  "videos": {
+    "video01": {
+      "frames": 371,
+      "resolution": "1080x1920"
+    },
+    "video02": {
+      "frames": 411,
+      "resolution": "1080x1920"
+    },
+    "video03": {
+      "frames": 362,
+      "resolution": "1080x1920"
+    }
+  },
+  "status": "PASS",
+  "completed_at_utc": "2026-12-07T03:58:13.154390+00:00"
+}

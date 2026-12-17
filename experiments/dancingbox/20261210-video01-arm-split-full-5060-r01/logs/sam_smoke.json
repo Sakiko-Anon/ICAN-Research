@@ -1,0 +1,53 @@
+{
+  "frames": 10,
+  "shape": [
+    10,
+    4,
+    504,
+    504
+  ],
+  "first_M": 40,
+  "seconds": 25.259799380000004,
+  "allocated_peak_mib": 3618.85400390625,
+  "reserved_peak_mib": 3756.0,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "out_sha256": "9fa1829aba8cf13bb4bec80c52c6de26db07b9be602b5995d35b563b3d983b29",
+  "anchors": [
+    {
+      "M": 40,
+      "id": 0,
+      "preview_pixels": 56205,
+      "propagated_pixels": 56205,
+      "xor": 0
+    },
+    {
+      "M": 40,
+      "id": 1,
+      "preview_pixels": 36486,
+      "propagated_pixels": 36486,
+      "xor": 0
+    },
+    {
+      "M": 40,
+      "id": 2,
+      "preview_pixels": 1120,
+      "propagated_pixels": 1120,
+      "xor": 0
+    },
+    {
+      "M": 40,
+      "id": 3,
+      "preview_pixels": 614,
+      "propagated_pixels": 614,
+      "xor": 0
+    },
+    {
+      "M": 46,
+      "id": 3,
+      "preview_pixels": 696,
+      "propagated_pixels": 696,
+      "xor": 0
+    }
+  ]
+}

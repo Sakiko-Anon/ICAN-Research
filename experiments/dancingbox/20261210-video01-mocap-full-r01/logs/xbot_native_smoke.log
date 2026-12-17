@@ -1,0 +1,1 @@
+{'feature_shape': [11, 52, 12], 'native_fk_max_error': 2.220446049250313e-16, 'stats_profile': 'mixamo', 'stats_sha256': '0ff2b9ef3ea9a15b024ab0670e55f659478251501e5596f9011d5bca4cf67773', 'sampling_run': False, 'model_graph_condition_verified': False}

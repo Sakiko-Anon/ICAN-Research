@@ -1,0 +1,288 @@
+BlenderMCP: cannot start server in background mode (blender -b) - commands would never execute
+BlenderMCP: run Blender with a GUI, or use a virtual display: xvfb-run -a blender
+BlenderMCP addon registered
+BlenderMCP server stopped
+BlenderMCP addon unregistered
+FBX version: 7700
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+WARNING: User property type 'Short' is not supported
+	parsing bvh 'experiments\\mogen_comparison\\20261210-video01-mogen-comparison-r01\\dancingbox\\stitched\\humanml_canonical30.bvh'...	zero length node found: LeftToe
+	zero length node found: RightToe
+	zero length node found: Head
+	zero length node found: LeftHand
+	zero length node found: RightHand
+0.0060
+	importing to blender...Done in 0.0522
+
+淇℃伅: 宸插彟瀛樹负 "xbot.blend"
+
+FBX export starting... 'experiments\\mogen_comparison\\20261210-video01-mogen-comparison-r01\\dancingbox\\stitched\\xbot\\xbot.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.5329 sec.
+INFO Draco mesh compression is available, use library at C:\Program Files\Blender Foundation\Blender 4.5\4.5\scripts\addons_core\io_scene_gltf2\extern_draco.dll
+16:00:42 | INFO: Starting glTF 2.0 export
+16:00:42 | INFO: Extracting primitive: Beta_Joints
+16:00:42 | INFO: Primitives created: 1
+16:00:42 | INFO: Extracting primitive: Beta_Surface
+16:00:42 | INFO: Primitives created: 1
+16:00:43 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:43 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:43 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:43 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:43 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:43 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:43 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftUpLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftUpLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftUpLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftUpLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftFoot"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftFoot"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftFoot"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftFoot"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftToe"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftToe"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftToe"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftToe"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightUpLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightUpLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightUpLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightUpLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightLeg"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightFoot"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightFoot"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightFoot"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightFoot"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightToe"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightToe"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightToe"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightToe"] not found
+16:00:43 | WARNING: Animation target pose.bones["Spine"] not found
+16:00:43 | WARNING: Animation target pose.bones["Spine"] not found
+16:00:43 | WARNING: Animation target pose.bones["Spine"] not found
+16:00:43 | WARNING: Animation target pose.bones["Spine"] not found
+16:00:43 | WARNING: Animation target pose.bones["Spine1"] not found
+16:00:43 | WARNING: Animation target pose.bones["Spine1"] not found
+16:00:43 | WARNING: Animation target pose.bones["Spine1"] not found
+16:00:43 | WARNING: Animation target pose.bones["Spine1"] not found
+16:00:43 | WARNING: Animation target pose.bones["Spine2"] not found
+16:00:43 | WARNING: Animation target pose.bones["Spine2"] not found
+16:00:43 | WARNING: Animation target pose.bones["Spine2"] not found
+16:00:43 | WARNING: Animation target pose.bones["Spine2"] not found
+16:00:43 | WARNING: Animation target pose.bones["Neck"] not found
+16:00:43 | WARNING: Animation target pose.bones["Neck"] not found
+16:00:43 | WARNING: Animation target pose.bones["Neck"] not found
+16:00:43 | WARNING: Animation target pose.bones["Neck"] not found
+16:00:43 | WARNING: Animation target pose.bones["Head"] not found
+16:00:43 | WARNING: Animation target pose.bones["Head"] not found
+16:00:43 | WARNING: Animation target pose.bones["Head"] not found
+16:00:43 | WARNING: Animation target pose.bones["Head"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftShoulder"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftShoulder"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftShoulder"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftShoulder"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftForeArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftForeArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftForeArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftForeArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftHand"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftHand"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftHand"] not found
+16:00:43 | WARNING: Animation target pose.bones["LeftHand"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightShoulder"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightShoulder"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightShoulder"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightShoulder"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightForeArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightForeArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightForeArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightForeArm"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightHand"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightHand"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightHand"] not found
+16:00:43 | WARNING: Animation target pose.bones["RightHand"] not found
+16:00:44 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:44 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:44 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:44 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:44 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:44 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:44 | WARNING: Animation target pose.bones["Hips"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftUpLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftUpLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftUpLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftUpLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftFoot"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftFoot"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftFoot"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftFoot"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftToe"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftToe"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftToe"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftToe"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightUpLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightUpLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightUpLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightUpLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightLeg"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightFoot"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightFoot"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightFoot"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightFoot"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightToe"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightToe"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightToe"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightToe"] not found
+16:00:44 | WARNING: Animation target pose.bones["Spine"] not found
+16:00:44 | WARNING: Animation target pose.bones["Spine"] not found
+16:00:44 | WARNING: Animation target pose.bones["Spine"] not found
+16:00:44 | WARNING: Animation target pose.bones["Spine"] not found
+16:00:44 | WARNING: Animation target pose.bones["Spine1"] not found
+16:00:44 | WARNING: Animation target pose.bones["Spine1"] not found
+16:00:44 | WARNING: Animation target pose.bones["Spine1"] not found
+16:00:44 | WARNING: Animation target pose.bones["Spine1"] not found
+16:00:44 | WARNING: Animation target pose.bones["Spine2"] not found
+16:00:44 | WARNING: Animation target pose.bones["Spine2"] not found
+16:00:44 | WARNING: Animation target pose.bones["Spine2"] not found
+16:00:44 | WARNING: Animation target pose.bones["Spine2"] not found
+16:00:44 | WARNING: Animation target pose.bones["Neck"] not found
+16:00:44 | WARNING: Animation target pose.bones["Neck"] not found
+16:00:44 | WARNING: Animation target pose.bones["Neck"] not found
+16:00:44 | WARNING: Animation target pose.bones["Neck"] not found
+16:00:44 | WARNING: Animation target pose.bones["Head"] not found
+16:00:44 | WARNING: Animation target pose.bones["Head"] not found
+16:00:44 | WARNING: Animation target pose.bones["Head"] not found
+16:00:44 | WARNING: Animation target pose.bones["Head"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftShoulder"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftShoulder"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftShoulder"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftShoulder"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftForeArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftForeArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftForeArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftForeArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftHand"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftHand"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftHand"] not found
+16:00:44 | WARNING: Animation target pose.bones["LeftHand"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightShoulder"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightShoulder"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightShoulder"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightShoulder"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightForeArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightForeArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightForeArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightForeArm"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightHand"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightHand"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightHand"] not found
+16:00:44 | WARNING: Animation target pose.bones["RightHand"] not found
+16:00:44 | INFO: Finished glTF 2.0 export in 2.3878438472747803 s
+
+FBX version: 7400
+16:00:45 | INFO: Data are loaded, start creating Blender stuff
+16:00:45 | INFO: Blender create Mesh node Beta_Joints
+16:00:45 | INFO: Blender create Mesh node Beta_Surface
+16:00:45 | INFO: glTF import finished in 0.17s
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+Traceback (most recent call last):
+  File "D:\Projects\SSH\ican\experiments\mogen_comparison\20261210-video01-mogen-comparison-r01\dancingbox\retarget_xbot.py", line 102, in <module>
+    assert end-start==370,(typ,start,end)
+           ^^^^^^^^^^^^^^
+AssertionError: ('glb', 0, 2)
+
+Blender quit

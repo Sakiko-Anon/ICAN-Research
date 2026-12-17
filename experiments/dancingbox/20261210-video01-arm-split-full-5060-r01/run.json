@@ -1,0 +1,11 @@
+{
+  "run_id": "20261210-video01-arm-split-full-5060-r01",
+  "moCapExecution": "PASS",
+  "quality": "PARTIAL",
+  "processed_M": 186,
+  "fps": 15,
+  "arm_geo_cousable": 61,
+  "renderer": "diagnostic independent",
+  "no_pi3_rerun": true,
+  "animation_generated": false
+}

@@ -1,0 +1,7 @@
+{
+  "start": 0,
+  "end": 60,
+  "first_window": "historical window retained, official model replay advances seed stream",
+  "replay_max_feature_abs": 0.0,
+  "external_normalized_abs": 0.0
+}

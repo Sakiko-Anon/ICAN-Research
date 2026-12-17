@@ -1,0 +1,12 @@
+[2026-12-07 09:44:58] Fixing /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/preprocessing/work/Truebone_Z-OO/XBot/XBot.fbx -> /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/preprocessing/work/zoo/fixed_fbx/XBot/XBot.fbx
+[2026-12-07 09:44:58] Shortened 13 leaf parents; deleted 13 no-weight leaves
+[2026-12-07 09:44:58] Shortened 0 leaf parents; deleted 0 no-weight leaves
+[2026-12-07 09:44:58] Cleanup totals: shortened=13, deleted=13
+[2026-12-07 09:44:58] [DBG] bone_len rank 49: mixamorig:LeftLeg len=0.445
+[2026-12-07 09:44:58] [DBG] bone_len rank 45: mixamorig:RightLeg len=0.445
+[2026-12-07 09:44:58] [DBG] bone_len rank 44: mixamorig:RightUpLeg len=0.444
+[2026-12-07 09:44:58] Measured location motion on frames 1-2
+[2026-12-07 09:44:58] Eligible translation bones after skin/trunk filter: ['mixamorig:Hips']
+[2026-12-07 09:44:58] locator = ['mixamorig:Hips'], frames: 1-2
+[2026-12-07 09:44:58] Root mixamorig:Hips already has translation or selected locator; skip root push
+[2026-12-07 09:44:59] [OK] FBX exported -> /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/preprocessing/work/zoo/fixed_fbx/XBot/XBot.fbx

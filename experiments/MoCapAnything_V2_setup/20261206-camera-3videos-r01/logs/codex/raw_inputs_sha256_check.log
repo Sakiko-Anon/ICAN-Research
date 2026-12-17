@@ -1,0 +1,12 @@
+outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_pred.npy: OK
+outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_rot6d_pred.bvh: OK
+outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_rot6d_pred.npy: OK
+outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_pose_pred.npy: OK
+outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_rot6d_pred.bvh: OK
+outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_rot6d_pred.npy: OK
+outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/Mannequin22_Mannequin22_pose_pred.npy: OK
+outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/Mannequin22_Mannequin22_rot6d_pred.bvh: OK
+outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/Mannequin22_Mannequin22_rot6d_pred.npy: OK
+outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/Mannequin22_Mannequin22_pose_pred.npy: OK
+outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/Mannequin22_Mannequin22_rot6d_pred.bvh: OK
+outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/Mannequin22_Mannequin22_rot6d_pred.npy: OK

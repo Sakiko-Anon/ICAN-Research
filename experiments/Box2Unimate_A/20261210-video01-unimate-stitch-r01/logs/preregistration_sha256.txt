@@ -1,0 +1,10 @@
+
+Algorithm : SHA256
+Hash      : A56B14C3BF6E159AD137DD990202DCF9F7FD561245CD766960F7FD36888A4852
+Path      : D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-unimate-stitch-r01\config\protocol.json
+
+Algorithm : SHA256
+Hash      : 7DDA5EE36DA7B6A6037C16938FEFABBF5C829B90570DE4F9F9FAD7B1E589C696
+Path      : D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-unimate-stitch-r01\TASK.md
+
+2026-12-10T17:26:34.3569189+08:00

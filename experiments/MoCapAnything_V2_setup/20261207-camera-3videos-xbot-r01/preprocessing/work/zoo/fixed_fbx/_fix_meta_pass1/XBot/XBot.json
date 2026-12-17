@@ -1,0 +1,15 @@
+{
+  "input": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/preprocessing/work/Truebone_Z-OO/XBot/XBot.fbx",
+  "output": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/preprocessing/work/zoo/fixed_fbx/XBot/XBot.fbx",
+  "success": true,
+  "analysis_only": true,
+  "prefer": [],
+  "locator": [
+    "mixamorig:Hips"
+  ],
+  "cleanup": {
+    "shortened": 13,
+    "deleted": 13
+  },
+  "error": ""
+}

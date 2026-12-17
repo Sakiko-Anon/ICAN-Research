@@ -1,0 +1,2 @@
+species	prefer	cleanup_signature	valid_count	invalid_count
+Mannequin22	Root_M	0,0	2	0

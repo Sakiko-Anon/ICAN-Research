@@ -1,0 +1,32 @@
+[
+  {
+    "id": "01",
+    "src": "/mnt/d/Projects/SSH/ican/dancingbox/Assets/Camera/VID_20261203_183137.mp4",
+    "src_sha256": "e7b65892530d6c2871764dd9009730e1f3e0d09036c6b575bfcd30bac234f422",
+    "expected_frames": 371,
+    "action": "left arm up/down",
+    "normalized": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/inputs/normalized/01_VID_20261203_183137.mp4",
+    "norm_sha256": "d2477fe7c1f723da101ba6341c1d4e2c1231b2ed0fdff5ed12375f13ef26b77d",
+    "norm_frames": 371
+  },
+  {
+    "id": "02",
+    "src": "/mnt/d/Projects/SSH/ican/dancingbox/Assets/Camera/VID_20261203_183244.mp4",
+    "src_sha256": "cfd8717164a38f056d7bb191ac0def7ad93a805e1227873353ca3d5dbe4e6de7",
+    "expected_frames": 411,
+    "action": "left leg lift/bend",
+    "normalized": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/inputs/normalized/02_VID_20261203_183244.mp4",
+    "norm_sha256": "b873d96767cf9270eeafccc1c0d516cec8e70a9bf0deedc4661273e28d6040a3",
+    "norm_frames": 411
+  },
+  {
+    "id": "03",
+    "src": "/mnt/d/Projects/SSH/ican/dancingbox/Assets/Camera/VID_20261203_183359.mp4",
+    "src_sha256": "2e4dd60570c24f985f429397b9451ea89564da4910238985dccbd40e1ed80f60",
+    "expected_frames": 362,
+    "action": "both arms then legs",
+    "normalized": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/inputs/normalized/03_VID_20261203_183359.mp4",
+    "norm_sha256": "e42e1eda37e28d444a72b090c38a1fc78b2f7f8c003070c6e3fc177b957a5594",
+    "norm_frames": 362
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "dense_42": {
+    "modeled_windows": 8,
+    "unique_anchored_feature_samples": 262,
+    "max_normalized_kept_channel_abs_error": 0.0,
+    "terminal_feature_sample_inferred": true,
+    "source": "box2unimate_a/dense_42/status.json"
+  },
+  "dense_43": {
+    "modeled_windows": 8,
+    "unique_anchored_feature_samples": 262,
+    "max_normalized_kept_channel_abs_error": 0.0,
+    "terminal_feature_sample_inferred": true,
+    "source": "box2unimate_a/dense_43/status.json"
+  },
+  "sparse_42": {
+    "modeled_windows": 8,
+    "unique_anchored_feature_samples": 47,
+    "max_normalized_kept_channel_abs_error": 0.0,
+    "terminal_feature_sample_inferred": true,
+    "source": "box2unimate_a/sparse_42/status.json"
+  },
+  "sparse_43": {
+    "modeled_windows": 8,
+    "unique_anchored_feature_samples": 47,
+    "max_normalized_kept_channel_abs_error": 0.0,
+    "terminal_feature_sample_inferred": true,
+    "source": "box2unimate_a/sparse_43/status.json"
+  }
+}

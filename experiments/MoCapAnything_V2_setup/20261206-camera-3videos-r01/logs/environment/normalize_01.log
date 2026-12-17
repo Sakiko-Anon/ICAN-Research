@@ -1,0 +1,95 @@
+
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+[in#0 @ 0x5ead87838280] Skipping unhandled metadata com.video.file.type of type 67
+[in#0 @ 0x5ead87838280] Skipping unhandled metadata com.xiaomi.camera.videoDebugInfo.firstFrameTimestamp of type 65
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/dancingbox/Assets/Camera/VID_20261203_183137.mp4':
+  Metadata:
+    major_brand     : mp42
+    minor_version   : 0
+    compatible_brands: isommp42
+    creation_time   : 2026-12-03T10:31:50.000000Z
+    location        : +31.7730+117.1995/
+    location-eng    : +31.7730+117.1995/
+    com.android.version: 17
+    com.android.manufacturer: Xiaomi
+    com.android.model: 2602BRT18C
+    com.xiaomi.product.marketname: REDMI Turbo 5 Max
+    com.android.capture.fps: 30.000000
+    com.xiaomi.normal_video: 30
+  Duration: 00:00:12.37, start: 0.000000, bitrate: 16690 kb/s
+  Stream #0:0[0x1](eng): Video: hevc (Main) (hvc1 / 0x31637668), yuv420p(tv, bt709), 1920x1080, 15804 kb/s, 30 fps, 30 tbr, 90k tbn (default)
+    Metadata:
+      creation_time   : 2026-12-03T10:31:50.000000Z
+      handler_name    : VideoHandle
+    Side data:
+      Display Matrix: rotation of -90.00 degrees
+  Stream #0:1[0x2](eng): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 319 kb/s, start 0.001292 (default)
+    Metadata:
+      creation_time   : 2026-12-03T10:31:50.000000Z
+      handler_name    : SoundHandle
+Stream mapping:
+  Stream #0:0 -> #0:0 (hevc (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0x5ead87852f00] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x5ead87852f00] profile High, level 4.0, 4:2:0, 8-bit
+[libx264 @ 0x5ead87852f00] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=36 lookahead_threads=6 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/inputs/normalized/01_VID_20261203_183137.mp4':
+  Metadata:
+    major_brand     : mp42
+    minor_version   : 0
+    compatible_brands: isommp42
+    com.xiaomi.normal_video: 30
+    location        : +31.7730+117.1995/
+    location-eng    : +31.7730+117.1995/
+    com.android.version: 17
+    com.android.manufacturer: Xiaomi
+    com.android.model: 2602BRT18C
+    com.xiaomi.product.marketname: REDMI Turbo 5 Max
+    com.android.capture.fps: 30.000000
+    encoder         : Lavf63.1.102
+  Stream #0:0(eng): Video: h264 (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920, q=2-31, 30 fps, 15360 tbn (default)
+    Metadata:
+      encoder         : Lavc63.1.102 libx264
+      creation_time   : 2026-12-03T10:31:50.000000Z
+      handler_name    : VideoHandle
+    Side data:
+      Display Matrix: rotation of -90.00 degrees
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    
+frame=   22 fps= 22 q=24.0 size=    1024KiB time=00:00:00.66 bitrate=12583.5kbits/s speed=0.666x elapsed=0:00:01.00    
+frame=   60 fps= 40 q=24.0 size=    3072KiB time=00:00:01.96 bitrate=12796.4kbits/s speed=1.31x elapsed=0:00:01.50    
+frame=   99 fps= 49 q=24.0 size=    4864KiB time=00:00:03.26 bitrate=12197.8kbits/s speed=1.63x elapsed=0:00:02.00    
+frame=  142 fps= 57 q=24.0 size=    6912KiB time=00:00:04.66 bitrate=12133.6kbits/s speed=1.86x elapsed=0:00:02.50    
+frame=  186 fps= 62 q=24.0 size=    9216KiB time=00:00:06.13 bitrate=12309.4kbits/s speed=2.04x elapsed=0:00:03.00    
+frame=  224 fps= 64 q=24.0 size=   10752KiB time=00:00:07.40 bitrate=11902.8kbits/s speed=2.11x elapsed=0:00:03.50    
+frame=  268 fps= 67 q=24.0 size=   13056KiB time=00:00:08.86 bitrate=12062.6kbits/s speed=2.21x elapsed=0:00:04.00    
+frame=  327 fps= 73 q=24.0 size=   15872KiB time=00:00:10.83 bitrate=12002.2kbits/s speed=2.41x elapsed=0:00:04.50    
+[out#0/mp4 @ 0x5ead8784b100] video:18144KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.030033%
+frame=  371 fps= 77 q=-1.0 Lsize=   18150KiB time=00:00:12.30 bitrate=12088.0kbits/s speed=2.56x elapsed=0:00:04.81    
+[libx264 @ 0x5ead87852f00] frame I:2     Avg QP:16.77  size:173188
+[libx264 @ 0x5ead87852f00] frame P:93    Avg QP:18.63  size: 97052
+[libx264 @ 0x5ead87852f00] frame B:276   Avg QP:21.16  size: 33358
+[libx264 @ 0x5ead87852f00] consecutive B-frames:  0.8%  0.0%  0.0% 99.2%
+[libx264 @ 0x5ead87852f00] mb I  I16..4:  9.4% 74.1% 16.4%
+[libx264 @ 0x5ead87852f00] mb P  I16..4:  3.5% 14.7%  1.3%  P16..4: 40.6% 24.0% 11.7%  0.0%  0.0%    skip: 4.1%
+[libx264 @ 0x5ead87852f00] mb B  I16..4:  0.5%  1.8%  0.1%  B16..8: 46.3%  9.4%  2.0%  direct: 8.4%  skip:31.5%  L0:44.9% L1:40.5% BI:14.6%
+[libx264 @ 0x5ead87852f00] 8x8 transform intra:75.2% inter:77.0%
+[libx264 @ 0x5ead87852f00] coded y,uvDC,uvAC intra: 66.7% 52.8% 12.9% inter: 30.7% 26.6% 0.4%
+[libx264 @ 0x5ead87852f00] i16 v,h,dc,p:  8% 20% 12% 60%
+[libx264 @ 0x5ead87852f00] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 12% 22% 29%  6%  6%  5%  7%  5%  8%
+[libx264 @ 0x5ead87852f00] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 21% 28% 19%  5%  7%  5%  6%  4%  4%
+[libx264 @ 0x5ead87852f00] i8c dc,h,v,p: 58% 22% 16%  4%
+[libx264 @ 0x5ead87852f00] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x5ead87852f00] ref P L0: 48.5% 10.9% 28.1% 12.5%
+[libx264 @ 0x5ead87852f00] ref B L0: 88.2%  9.1%  2.7%
+[libx264 @ 0x5ead87852f00] ref B L1: 96.4%  3.6%
+[libx264 @ 0x5ead87852f00] kb/s:12018.79

@@ -1,0 +1,15 @@
+{
+  "sam2": "base",
+  "query_anchor": 0,
+  "sample_rate": 0.02,
+  "seed": 0,
+  "query_count": 262,
+  "object_counts": [
+    189,
+    73
+  ],
+  "batch": 10000,
+  "mode": "offline",
+  "frames": 186,
+  "fp32": true
+}

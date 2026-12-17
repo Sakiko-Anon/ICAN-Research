@@ -1,0 +1,60 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/inputs/normalized/01_VID_20261203_183137.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+    location-eng    : +31.7730+117.1995/
+    location        : +31.7730+117.1995/
+  Duration: 00:00:12.37, start: 0.000000, bitrate: 12002 kb/s
+  Stream #0:0[0x1](eng): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920, 11998 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandle
+      encoder         : Lavc63.1.102 libx264
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> rawvideo (native))
+[Parsed_showinfo_3 @ 0x785fac010380] config in time_base: 1/15360, frame_rate: 30/1
+[Parsed_showinfo_3 @ 0x785fac010380] config out time_base: 0/0, frame_rate: 0/0
+[Parsed_showinfo_3 @ 0x785fac010380] n:   0 pts:      0 pts_time:0       duration:    512 duration_time:0.0333333 fmt:rgb24 cl:unspecified sar:1/1 s:640x480 i:P iskey:1 type:I 
+[Parsed_showinfo_3 @ 0x785fac010380]   side data - H.26[45] User Data Unregistered SEI message: UUID=dc45e9bd-e6d9-48b7-962c-d820d923eeef
+[Parsed_showinfo_3 @ 0x785fac010380] User Data=78323634202d20636f726520313635202d20482e3236342f4d5045472d342041564320636f646563202d20436f70796c65667420323030332d32303235202d20687474703a2f2f7777772e766964656f6c616e2e6f72672f783236342e68746d6c202d206f7074696f6e733a2063616261633d31207265663d33206465626c6f636b3d313a303a3020616e616c7973653d3078333a3078313133206d653d686578207375626d653d37207073793d31207073795f72643d312e30303a302e3030206d697865645f7265663d31206d655f72616e67653d3136206368726f6d615f6d653d31207472656c6c69733d31203878386463743d312063716d3d3020646561647a6f6e653d32312c313120666173745f70736b69703d31206368726f6d615f71705f6f66667365743d2d3220746872656164733d3336206c6f6f6b61686561645f746872656164733d3620736c696365645f746872656164733d30206e723d3020646563696d6174653d3120696e7465726c616365643d3020626c757261795f636f6d7061743d3020636f6e73747261696e65645f696e7472613d3020626672616d65733d3320625f707972616d69643d3220625f61646170743d3120625f626961733d30206469726563743d3120776569676874623d31206f70656e5f676f703d3020776569676874703d32206b6579696e743d323530206b6579696e745f6d696e3d3235207363656e656375743d343020696e7472615f726566726573683d302072635f6c6f6f6b61686561643d34302072633d637266206d62747265653d31206372663d31382e302071636f6d703d302e36302071706d696e3d302071706d61783d3639207170737465703d342069705f726174696f3d312e34302061713d313a312e303000
+[Parsed_showinfo_3 @ 0x785fac010380] 
+[Parsed_showinfo_3 @ 0x785fac010380] color_range:pc color_space:gbr color_primaries:bt709 color_trc:bt709
+Output #0, rawvideo, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    location        : +31.7730+117.1995/
+    location-eng    : +31.7730+117.1995/
+    encoder         : Lavf63.1.102
+  Stream #0:0(eng): Video: rawvideo (RGB[24] / 0x18424752), rgb24(pc, gbr/bt709/bt709, progressive), 640x480 [SAR 1:1 DAR 4:3], q=2-31, 221184 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc63.1.102 rawvideo
+      handler_name    : VideoHandle
+[Parsed_showinfo_3 @ 0x785fac010380] n:   1 pts:    512 pts_time:0.0333333 duration:    512 duration_time:0.0333333 fmt:rgb24 cl:unspecified sar:1/1 s:640x480 i:P iskey:0 type:B 
+[Parsed_showinfo_3 @ 0x785fac010380] color_range:pc color_space:gbr color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_3 @ 0x785fac010380] n:   2 pts:   1024 pts_time:0.0666667 duration:    512 duration_time:0.0333333 fmt:rgb24 cl:unspecified sar:1/1 s:640x480 i:P iskey:0 type:B 
+[Parsed_showinfo_3 @ 0x785fac010380] color_range:pc color_space:gbr color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_3 @ 0x785fac010380] n:   3 pts:   1536 pts_time:0.1     duration:    512 duration_time:0.0333333 fmt:rgb24 cl:unspecified sar:1/1 s:640x480 i:P iskey:0 type:B 
+[Parsed_showinfo_3 @ 0x785fac010380] color_range:pc color_space:gbr color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_3 @ 0x785fac010380] n:   4 pts:   2048 pts_time:0.133333 duration:    512 duration_time:0.0333333 fmt:rgb24 cl:unspecified sar:1/1 s:640x480 i:P iskey:0 type:P 
+[Parsed_showinfo_3 @ 0x785fac010380] color_range:pc color_space:gbr color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_3 @ 0x785fac010380] n:   5 pts:   2560 pts_time:0.166667 duration:    512 duration_time:0.0333333 fmt:rgb24 cl:unspecified sar:1/1 s:640x480 i:P iskey:0 type:B 
+[Parsed_showinfo_3 @ 0x785fac010380] color_range:pc color_space:gbr color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_3 @ 0x785fac010380] n:   6 pts:   3072 pts_time:0.2     duration:    512 duration_time:0.0333333 fmt:rgb24 cl:unspecified sar:1/1 s:640x480 i:P iskey:0 type:B 
+[Parsed_showinfo_3 @ 0x785fac010380] color_range:pc color_space:gbr color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_3 @ 0x785fac010380] n:   7 pts:   3584 pts_time:0.233333 duration:    512 duration_time:0.0333333 fmt:rgb24 cl:unspecified sar:1/1 s:640x480 i:P iskey:0 type:B 
+[Parsed_showinfo_3 @ 0x785fac010380] color_range:pc color_space:gbr color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_3 @ 0x785fac010380] n:   8 pts:   4096 pts_time:0.266667 duration:    512 duration_time:0.0333333 fmt:rgb24 cl:unspecified sar:1/1 s:640x480 i:P iskey:0 type:P 
+[Parsed_showinfo_3 @ 0x785fac010380] color_range:pc color_space:gbr color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_3 @ 0x785fac010380] n:   9 pts:   4608 pts_time:0.3     duration:    512 duration_time:0.0333333 fmt:rgb24 cl:unspecified sar:1/1 s:640x480 i:P iskey:0 type:B 
+[Parsed_showinfo_3 @ 0x785fac010380] color_range:pc color_space:gbr color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_3 @ 0x785fac010380] n:  10 pts:   5120 pts_time:0.333333 duration:    512 duration_time:0.0333333 fmt:rgb24 cl:unspecified sar:1/1 s:640x480 i:P iskey:0 type:B 
+[Parsed_showinfo_3 @ 0x785fac010380] color_range:pc color_space:gbr color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_3 @ 0x785fac010380] n:  11 pts:   5632 pts_time:0.366667 duration:    512 duration_time:0.0333333 fmt:rgb24 cl:unspecified sar:1/1 s:640x480 i:P iskey:0 type:B 
+[Parsed_showinfo_3 @ 0x785fac010380] color_range:pc color_space:gbr color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_3 @ 0x785fac010380] n:  12 pts:   6144 pts_time:0.4     duration:    512 duration_time:0.0333333 fmt:rgb24 cl:unspecified sar:1/1 s:640x480 i:P iskey:0 type:P 
+[Parsed_showinfo_3 @ 0x785fac010380] color_range:pc color_space:gbr color_primaries:bt709 color_trc:bt709
+[out#0/rawvideo @ 0x5ddcb2cba1c0] video:10800KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=   12 fps=0.0 q=-0.0 Lsize=   10800KiB time=00:00:00.40 bitrate=221184.0kbits/s speed=0.505x elapsed=0:00:00.79    

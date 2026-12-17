@@ -1,0 +1,33 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/inputs/normalized/01_VID_20261203_183137.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+    location-eng    : +31.7730+117.1995/
+    location        : +31.7730+117.1995/
+  Duration: 00:00:12.37, start: 0.000000, bitrate: 12022 kb/s
+  Stream #0:0[0x1](eng): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920, 12019 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandle
+      encoder         : Lavc63.1.102 libx264
+    Side data:
+      Display Matrix: rotation of -90.00 degrees
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> rawvideo (native))
+Output #0, rawvideo, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    location        : +31.7730+117.1995/
+    location-eng    : +31.7730+117.1995/
+    encoder         : Lavf63.1.102
+  Stream #0:0(eng): Video: rawvideo (RGB[24] / 0x18424752), rgb24(pc, gbr/bt709/bt709, progressive), 640x480 [SAR 1:1 DAR 4:3], q=2-31, 221184 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc63.1.102 rawvideo
+      handler_name    : VideoHandle
+    Side data:
+      Display Matrix: rotation of -90.00 degrees
+[out#0/rawvideo @ 0x5ab2186c8f80] video:10800KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000000%
+frame=   12 fps=0.0 q=-0.0 Lsize=   10800KiB time=00:00:00.40 bitrate=221184.0kbits/s speed=0.937x elapsed=0:00:00.42    

@@ -1,0 +1,879 @@
+{
+  "run_id": "20261206-MAV2-Camera-3Videos-R01",
+  "title": "MoCapAnything V2 三视频统一时间轴对照",
+  "status": "运行完成",
+  "acceptance": "交付文件核验通过，动作质量待人工验收",
+  "research_conclusion": "wild RGB 无关节真值，现有数据仅支持覆盖率和诊断评价。",
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "fps": 30,
+  "execution": {
+    "code_revision": "c99fb22c2f6001958c73c197065322b98ca0b93b",
+    "attempt": "upright"
+  },
+  "archived_attempts": [
+    {
+      "path": "archive/attemptA_inverted_input_20261207/",
+      "status": "作废，仅作对照",
+      "reason": "标准化输入编码像素倒立"
+    }
+  ],
+  "normalized_input_provenance": "inputs/input_manifest.csv",
+  "frame_mapping_note": "Only source identity and frame mapping are reused from inputs/frame_mapping. Its normalization metadata and inputs/input_manifest.json refer to Attempt A.",
+  "summary": "三段四路 30 fps 全帧对照、诊断指标及文件校验；动作质量待人工验收。",
+  "review_git_head": "7ee5a5216f51eccf762f752cc315e75ed97ddab4",
+  "primary_preview": "comparisons/video01/timeline_4way.mp4",
+  "weights": [
+    {
+      "path": "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt",
+      "sha256": "f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f"
+    }
+  ],
+  "files": [
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/CAMERA_TEST_REPORT.md",
+      "bytes": 11965,
+      "sha256": "262fbec133918b1ae226a2a33f405add9e9f98109c43210a07616f1fe3302c3f"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/validation.json",
+      "bytes": 3615,
+      "sha256": "90844f0bf9e64fb7dfd32ffc5a681f61696443e29717269dac33ed3e9f57443c"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/comparison/comparison_video_01.filter.txt",
+      "bytes": 957,
+      "sha256": "c80ccbc32dc0d4537a3972894c25091525b0d72ce0cb26a69ec150e6c0a2a79c"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/comparison/comparison_video_01.mp4",
+      "bytes": 863627,
+      "sha256": "396571858dc5d5f82aa26fa25b7f2c6fc5e30922dc9855220e8105b34e57884f"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/frame_mapping.csv",
+      "bytes": 7692,
+      "sha256": "4b69aa82a4ef4da3eb46b75be46b4aff7273e3b031a511670506453fcb049a49"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/input/metadata.json",
+      "bytes": 1039,
+      "sha256": "be784710352446be687c7ca22b5b42a54c5a50d648decd5dea32d54ffcece498"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/bboxs.npy",
+      "bytes": 71552,
+      "sha256": "be4bb0e306c3224093d86f5aef456ef7f70dc1efd0eb27f0293a709817fbba69"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/diagnostics.json",
+      "bytes": 1347,
+      "sha256": "74ea57cb5ce862ea94003a1ec146c9b0686b0232f456618ab994b55edb37bcdc"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_01/mocap/mocap_frame_mapping.csv",
+      "bytes": 4341,
+      "sha256": "8c3d9df294b94c3271b92764a6a4eff902fd0f032413e1f8fcbd849c09f1dee4"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_02/comparison/comparison_video_02.filter.txt",
+      "bytes": 957,
+      "sha256": "59261dd6ccf7647e9bba308b9b94654a2068c6dc71331d31e67f87be20b85616"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_02/comparison/comparison_video_02.mp4",
+      "bytes": 691787,
+      "sha256": "5c35f29786741fd0f7da8fca2da136d5926592d12f4cf6ca79cea4ec6e0a16bc"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_02/input/frame_mapping.csv",
+      "bytes": 8572,
+      "sha256": "4a1d8b2720b237616c2160b4f4f367d10aa31b077e98755c42f729d6c888889c"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_02/input/metadata.json",
+      "bytes": 1064,
+      "sha256": "bec1268a7d1d059f4db5ec089a2cc3ed23eb1dbe9af2ed886dd232d979ba2634"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_02/mocap/bboxs.npy",
+      "bytes": 79232,
+      "sha256": "97c486b87bf487970d05074573586a11912c028f47b6e179b62ea3da29cade70"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_02/mocap/diagnostics.json",
+      "bytes": 1351,
+      "sha256": "66b72f678aa4f46fc6d54a62df01f432f5dafd9cc802c2d05c247de18ffa4c60"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_02/mocap/mocap_frame_mapping.csv",
+      "bytes": 4841,
+      "sha256": "2349829c30d63c2af2a1270eef9d7b4886a30599381a70babf8b530ba1bf42a5"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_03/comparison/comparison_video_03.filter.txt",
+      "bytes": 957,
+      "sha256": "a571d64061c2204fc9b364439119b8bcb06c04ea3db7715085150eddc0782b46"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_03/comparison/comparison_video_03.mp4",
+      "bytes": 1057771,
+      "sha256": "d860d218c139daea230a94be8749c24bdaa99eaba8b7ce79283bafbbe4aaf4d6"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_03/input/frame_mapping.csv",
+      "bytes": 7494,
+      "sha256": "8848ed539f5fb7ec7f5f68c12886cd5c61c7659e97c3ae3b65e1b093f25631ef"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_03/input/metadata.json",
+      "bytes": 1077,
+      "sha256": "bc128029f9d9639ec2c43840693d2d47d9c8cb863000b358de50edc534388bf0"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_03/mocap/bboxs.npy",
+      "bytes": 347648,
+      "sha256": "f3d2e751bae6ea428cd9bca80050c955276148a922519aad9b74e86ce797f069"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_03/mocap/diagnostics.json",
+      "bytes": 1857,
+      "sha256": "9819e72b4b0656e2be261cfe8e73de7ad9878e44438a6d967bfb7556ffdb0b3b"
+    },
+    {
+      "path": "/mnt/d/Projects/SSH/ican/dancingbox/results_5090/camera_tests/video_03/mocap/mocap_frame_mapping.csv",
+      "bytes": 8481,
+      "sha256": "940dfaa49a460a60be5714dde9290466f1ad1ed43143e192578377186844420e"
+    },
+    {
+      "path": "comparisons/README.md",
+      "bytes": 1153,
+      "sha256": "b41d95347c1e55e770e74677350a482eacd2af98f90b94047212fae640ee3f13"
+    },
+    {
+      "path": "comparisons/video01/keyframes.json",
+      "bytes": 4967,
+      "sha256": "ff69eb68bbaa6ce55b69b20f11841bbfb8e7b36d1245af16f21a7fd976cbc082"
+    },
+    {
+      "path": "comparisons/video01/keyframes_contact.png",
+      "bytes": 5968105,
+      "sha256": "ad610d6e13ed479fbbd012dddd0371aa58156d5d25068539e9628499345791fa"
+    },
+    {
+      "path": "comparisons/video01/timeline_4way.mp4",
+      "bytes": 2114174,
+      "sha256": "fef22229da1843873b886f6ee681e915146dffa5b7694b8d0d17fa17fb10b5fe"
+    },
+    {
+      "path": "comparisons/video02/keyframes.json",
+      "bytes": 5319,
+      "sha256": "acb24ce1c77d1f0e8d1a6d5f431ef4f7bea09657d8582d4768939ea6ca69b8a8"
+    },
+    {
+      "path": "comparisons/video02/keyframes_contact.png",
+      "bytes": 6568220,
+      "sha256": "5a59519b906aae70c78c2bb867d72981d0f4a2360a62b8ffe5244b393342dbf3"
+    },
+    {
+      "path": "comparisons/video02/timeline_4way.mp4",
+      "bytes": 2227208,
+      "sha256": "3612daf576e790009385fccbc149e5539d7c99dda2f8c3c1a79d0c83c21aea19"
+    },
+    {
+      "path": "comparisons/video03/keyframes.json",
+      "bytes": 5338,
+      "sha256": "675f78ea8cb356a0e6a86ef85af50b573ee17e4456a7ea1341b8fd2448529d14"
+    },
+    {
+      "path": "comparisons/video03/keyframes_contact.png",
+      "bytes": 5875470,
+      "sha256": "6412bfada6cce260e25343e6f7f70e0f2144d8bf11b6d4d1f52600d7c0c237a4"
+    },
+    {
+      "path": "comparisons/video03/timeline_4way.mp4",
+      "bytes": 2523087,
+      "sha256": "e3ca8deb41022c718f1d0467de9c3fc9114200cb6b53b09136f471244ef3104d"
+    },
+    {
+      "path": "config/inference.yaml",
+      "bytes": 2683,
+      "sha256": "dfe538257da421c1876c2531616a3bf248cd1dfa3c075989f5d1e60e1b4da5b4"
+    },
+    {
+      "path": "config/inference_smoke.yaml",
+      "bytes": 2695,
+      "sha256": "d45dbd2c4d5722ea9740f8e4b64d0a4f94af0e22106b85a4d31e1f208502d34e"
+    },
+    {
+      "path": "config/inference_video01.yaml",
+      "bytes": 2699,
+      "sha256": "f65d1dbdc7e1e90080c286e109417b6ad4d25c6583b6bf3d95de501eef39bbdc"
+    },
+    {
+      "path": "config/inference_video02.yaml",
+      "bytes": 2699,
+      "sha256": "f13a4a87197b8dfd050924a16f63aadc4856de10563b7d3a42d09e9b6473bb5e"
+    },
+    {
+      "path": "config/inference_video03.yaml",
+      "bytes": 2699,
+      "sha256": "59ceec9c34c819c80249108de292a7c7169e035daf07e071e9bfe746144a012f"
+    },
+    {
+      "path": "inputs/frame_mapping/01_mapping.json",
+      "bytes": 855,
+      "sha256": "c2bc00d16231e89a7545e4cfd3469fe67ec20c4ac3b7e0c339e14a71c988ca50"
+    },
+    {
+      "path": "inputs/frame_mapping/02_mapping.json",
+      "bytes": 857,
+      "sha256": "27b08b1c040c12fe4a655af9980dbff4a423a5c0fb8e347fd505ba05f19cc02b"
+    },
+    {
+      "path": "inputs/frame_mapping/03_mapping.json",
+      "bytes": 858,
+      "sha256": "95933989e4fee2eb33a539d1c29152e554858a1f1b1135c6a317626f177c2f3e"
+    },
+    {
+      "path": "inputs/input_manifest.csv",
+      "bytes": 1185,
+      "sha256": "10d6498724ad45197c8420c01a84f5e2aae2bda0785e72f61daa0e946d09b371"
+    },
+    {
+      "path": "inputs/normalized/01_VID_20261203_183137.mp4",
+      "bytes": 18553511,
+      "sha256": "00ba6be299c93466f251a8350e67ef9066dd269605070f9c6a8b1cd3ff0e7e03"
+    },
+    {
+      "path": "inputs/normalized/02_VID_20261203_183244.mp4",
+      "bytes": 21091356,
+      "sha256": "adf57a594f0a60cb882e988c02d3588e02b27ef0f58503f3e75b99a89b4c99b7"
+    },
+    {
+      "path": "inputs/normalized/03_VID_20261203_183359.mp4",
+      "bytes": 18101912,
+      "sha256": "629c6d37b810d51cf41665fd1897f9054943af3ced4e66e091ceb057797d5183"
+    },
+    {
+      "path": "logs/blender/smoke.log",
+      "bytes": 5022,
+      "sha256": "59e0bd495febde118265c5833de6b4fc21cdba79701d9b144f5d15754b08d8ef"
+    },
+    {
+      "path": "logs/blender/video01.log",
+      "bytes": 1882376,
+      "sha256": "38ff850d248bc9f84cb008b404a84ad8bc35313a2c8fb8c53f7ec0031c6a315c"
+    },
+    {
+      "path": "logs/blender/video02.log",
+      "bytes": 2088385,
+      "sha256": "c7ee9353221897882ea8d0d0ad9c26b25b776558704d289224929c29ec293312"
+    },
+    {
+      "path": "logs/blender/video03.log",
+      "bytes": 1838269,
+      "sha256": "00cdccc5cc12e2a1d106819e9ffc24f828d3b3fc69d96a5e13653b1961329a8c"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video01_0.log",
+      "bytes": 109671,
+      "sha256": "04f456ccdde9d44ee32402a9b8810a8855fdd7da2622911a8fd579388a7b3695"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video01_1.log",
+      "bytes": 111006,
+      "sha256": "131228b0b25d082a4bb0072b5dc5b62bb23c89042ad22f980ee73a0a4302adc2"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video01_2.log",
+      "bytes": 110954,
+      "sha256": "a4fc622eb09e6ee8cc7663606c21aaa1f7c78bd3de20b0987422a6d838d2174b"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video01_3.log",
+      "bytes": 110635,
+      "sha256": "db1092aed98a106d1e18cc1f96522f3b222d92d74e31c4e21839a9c9d4b8617f"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video01_smoke_0.log",
+      "bytes": 7149,
+      "sha256": "19de6c2fbdb543cec7f7da8542d1480743d129230d069f1e7befebf650619bd0"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video01_smoke_1.log",
+      "bytes": 7111,
+      "sha256": "a586412ae6eb3e23cbda8bfe58ab83c6589ac1212b2f9a841ad77c321fd5f2d4"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video01_smoke_2.log",
+      "bytes": 7023,
+      "sha256": "3cf8d698ab6508dba3bccf0ff99405b2919698d9fc2cea6bdcc15fbeb9736b59"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video01_smoke_3.log",
+      "bytes": 6763,
+      "sha256": "f814fe52730fe6b3e3891cdb7a884a0eea537cf53d55bc31f52bdb98aeb99e1d"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video02_0.log",
+      "bytes": 121165,
+      "sha256": "c20429b43b18c63da872469b3c59bb4a5ddcfcd855d3b9efbfc00d5af7265891"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video02_1.log",
+      "bytes": 122796,
+      "sha256": "d5474f9d85c277ddfb20690fa516329f2700301c38d53b87f657fe88626f911c"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video02_2.log",
+      "bytes": 122571,
+      "sha256": "c2d37584a8de01bc1365257716635feeef54864b22443c6b8a20fa49b95a36b0"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video02_3.log",
+      "bytes": 122289,
+      "sha256": "3d0d28f0205115f463f0dd1eb012d3c974c32f897451b75fdfa70ba71a23181b"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video03_0.log",
+      "bytes": 107075,
+      "sha256": "e738505f206bdf65d89a8ab7b45401643d49e49e40bebedd5f79e78017391c2b"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video03_1.log",
+      "bytes": 108546,
+      "sha256": "b01816ff37dfd030199a1b7e36e8c6e1ce741d030374c6c35ce28734d49ae4b6"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video03_2.log",
+      "bytes": 108322,
+      "sha256": "73d3503a2cf696aac49cc9de27ddd3764818da8ec4bd0de274eeacfeb6a3b1f3"
+    },
+    {
+      "path": "logs/codex/metrics_decode_upright_video03_3.log",
+      "bytes": 108077,
+      "sha256": "2027cd376dcf9258afe5e1f0b64cd8b0c143c98cbc2c9b4565010b9043a4a949"
+    },
+    {
+      "path": "logs/codex/rerun_upright_NOTES.md",
+      "bytes": 5519,
+      "sha256": "2580fe0e3b1c64bb5dad9ed3d21ac014bffd2f375ce4ebcbaa59d272c8f4f3ce"
+    },
+    {
+      "path": "logs/codex/upright_4way_video01_qa.png",
+      "bytes": 335738,
+      "sha256": "9a367e4d2b489c6620a892f6a7f0c91ce42297550c7f7c1176173552b04c8d4a"
+    },
+    {
+      "path": "logs/codex/upright_4way_video02_qa.png",
+      "bytes": 352073,
+      "sha256": "de0dd1a7b2cc0280799d898be24b2b57f979ce55b5f4797cd892794d0037f431"
+    },
+    {
+      "path": "logs/codex/upright_4way_video03_qa.png",
+      "bytes": 319489,
+      "sha256": "749c4f3b7a1bbdb4b89c6274d5f8c323e484f6d1ca425969a6e1eccbabc23d00"
+    },
+    {
+      "path": "logs/codex/upright_compare.log",
+      "bytes": 629,
+      "sha256": "d13dc4d696820fdc6117d91870daa29eb2c54ccc9fd5d0b3465516a0e948f669"
+    },
+    {
+      "path": "logs/codex/upright_metrics_build.log",
+      "bytes": 7734,
+      "sha256": "935d88f1ef3c8469b4910665b87a43a09baafe20e4ea2846f3a4061ac977ee4c"
+    },
+    {
+      "path": "logs/codex/upright_metrics_smoke.log",
+      "bytes": 2649,
+      "sha256": "424ad654ecc6ed67010c46782a10e6660f1a632d121e45ab1a6053db7321220f"
+    },
+    {
+      "path": "logs/codex/upright_metrics_smoke.mp4",
+      "bytes": 102041,
+      "sha256": "c5f0268de92f685d14a7fd6c3f232f4b1cc6ccb3bb3eb73900a44f3d8b62eb56"
+    },
+    {
+      "path": "logs/codex/upright_source_probe.log",
+      "bytes": 1821,
+      "sha256": "fc2255b9952ab11397fffb30bb5b57b65999a3bd558eedd66c0bcbb98f60a919"
+    },
+    {
+      "path": "logs/codex/upright_source_video01_qa.png",
+      "bytes": 447209,
+      "sha256": "9929c9b874f867d7113545a2d604752d01a291a24775de550207b25698912f75"
+    },
+    {
+      "path": "logs/codex/upright_source_video02_qa.png",
+      "bytes": 457719,
+      "sha256": "e236d4567b9cb5966e8212e3c1292d38207e44768853272f2692688a8be9ae51"
+    },
+    {
+      "path": "logs/codex/upright_source_video03_qa.png",
+      "bytes": 444923,
+      "sha256": "1d173c8f0369564786a364ed98002da5b79e75a4fac1c0aa6da1a3e8f6c468ab"
+    },
+    {
+      "path": "logs/codex/upright_verification.jsonl",
+      "bytes": 1774,
+      "sha256": "008dd4d5704927135038f6985052e74150962fd89547f53eea415bcde3ab7aca"
+    },
+    {
+      "path": "logs/codex/upright_verification_errors.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/codex/upright_video01_qa.png",
+      "bytes": 93586,
+      "sha256": "63b29bee0ee67edde685ed54a81eba7e912fb7a26b7097e627eb0cc327714000"
+    },
+    {
+      "path": "logs/codex/upright_video01_verification.log",
+      "bytes": 567,
+      "sha256": "dce254fde022efd08299ec2aed10a0d7adff9aded2a0c402fc2f9a373dd29a58"
+    },
+    {
+      "path": "logs/codex/upright_video02_qa.png",
+      "bytes": 118414,
+      "sha256": "a52ab8cfc8de71e926eae7b8abe33b22aacad85e5ecf9619b2380eb91bd52f29"
+    },
+    {
+      "path": "logs/codex/upright_video02_verification.log",
+      "bytes": 566,
+      "sha256": "6e241a02a6fdca16d7e2b1480d5f06f22471d7ed0fce60b021b96aafe5e8eadc"
+    },
+    {
+      "path": "logs/codex/upright_video03_qa.png",
+      "bytes": 105398,
+      "sha256": "f3a21f1774ad82d261e8a94d2f119ec453e7b70677415be54d267aa8230c9ea4"
+    },
+    {
+      "path": "logs/codex/verify_deliverables.py",
+      "bytes": 4769,
+      "sha256": "82bc382aa975c5dbee2a4c26225b434f766a1350fc2707c9e4b7975ed3993278"
+    },
+    {
+      "path": "logs/pipeline_upright.log",
+      "bytes": 639,
+      "sha256": "1aeebb77d9cdb8587f838b29a429fed1f509d93537d3e2c02461b968431e7585"
+    },
+    {
+      "path": "logs/smoke/verification.json",
+      "bytes": 1489,
+      "sha256": "fae793fd02e976678b5b9bb17d9dc1759cb28dd25e2e3a41c00f06a4660343ea"
+    },
+    {
+      "path": "logs/smoke/verification_upright.json",
+      "bytes": 1490,
+      "sha256": "fbcf37110296d0b56e8b3146cf8e0a7b576895abd9432d03c1ce86e4093b0a7a"
+    },
+    {
+      "path": "logs/video01/infer.log",
+      "bytes": 41285,
+      "sha256": "ea4d033ebb8aed7ac417a8127c66cbb337401eef5ba025a6e0ca095d43b59df8"
+    },
+    {
+      "path": "logs/video01/resource_samples.txt",
+      "bytes": 2197,
+      "sha256": "de97ac86795964181b4ce85378f474362d3ba7afe8618dccff980aba25bdcffb"
+    },
+    {
+      "path": "logs/video01/verification.json",
+      "bytes": 477,
+      "sha256": "7e10531d599d6200c856163f03c74827f90054bd175044a156d9c2af8c1701b7"
+    },
+    {
+      "path": "logs/video01/vram_after.txt",
+      "bytes": 13,
+      "sha256": "1f2bd0a799c777518ace47fb63cef7de301395b44e6bc0247245315a845f51de"
+    },
+    {
+      "path": "logs/video01/vram_before.txt",
+      "bytes": 13,
+      "sha256": "fc8ee4445b66cfc5da342d97168632351660b8e7e170803ce7f1a93106c4c07a"
+    },
+    {
+      "path": "logs/video02/infer.log",
+      "bytes": 44746,
+      "sha256": "8899a729be6bfa7605547f24a017dd000172cc0e1fa9eef1e1cfa6018220e295"
+    },
+    {
+      "path": "logs/video02/resource_samples.txt",
+      "bytes": 2818,
+      "sha256": "9a67501188dd40ad2776dd3ca7b147b01418de2413ef904cd5801a2c76328c58"
+    },
+    {
+      "path": "logs/video02/verification.json",
+      "bytes": 477,
+      "sha256": "a3d41d46ada15036ed2b6badd08391bf1a079b5f8760952cf53873ea8590aa56"
+    },
+    {
+      "path": "logs/video02/vram_after.txt",
+      "bytes": 13,
+      "sha256": "8ae75b8bbcb24ba689c8fe4590a64a53b73983ba9d7f26f6c83ed0264a3bbc6d"
+    },
+    {
+      "path": "logs/video02/vram_before.txt",
+      "bytes": 13,
+      "sha256": "924287a4c991818efabafa2751bfb885b4a98846d496549d236947cc3d303918"
+    },
+    {
+      "path": "logs/video03/infer.log",
+      "bytes": 40986,
+      "sha256": "dcd808fa04814867857257718fda7ce57e51491a50065b0c519ffd224e1388f5"
+    },
+    {
+      "path": "logs/video03/resource_samples.txt",
+      "bytes": 1842,
+      "sha256": "d953d8268898d3aaf7392de15cc6f29889d1758e9c94e20e28f2d7479822e659"
+    },
+    {
+      "path": "logs/video03/verification.json",
+      "bytes": 477,
+      "sha256": "3ad874a74900b5dde01c47754cf24ddd21cc8211d90384d77e56980eb1eecbcf"
+    },
+    {
+      "path": "logs/video03/vram_after.txt",
+      "bytes": 13,
+      "sha256": "4330f381a04b326492a9f3924604214121b6d7fa89b7a58390948e3663626ad5"
+    },
+    {
+      "path": "logs/video03/vram_before.txt",
+      "bytes": 13,
+      "sha256": "8ae75b8bbcb24ba689c8fe4590a64a53b73983ba9d7f26f6c83ed0264a3bbc6d"
+    },
+    {
+      "path": "metrics/attemptA_vs_upright.md",
+      "bytes": 1662,
+      "sha256": "aac20dc5197199d0ee56b9ea7c82603a5d5ed994e2e3485e5429f4808d0cca30"
+    },
+    {
+      "path": "metrics/joint_metrics.csv",
+      "bytes": 8922,
+      "sha256": "c5174fc64a7e2004a86332dba2f6f005bb9411418654138b4128b426686a77bb"
+    },
+    {
+      "path": "metrics/metrics.csv",
+      "bytes": 646,
+      "sha256": "8e7b9f16eb484db5ca8c95ea922295e10854e25278e9a1021b24091484d78c34"
+    },
+    {
+      "path": "metrics/timeline_verification.json",
+      "bytes": 810,
+      "sha256": "1a59de4487516cb2e874c0326f0460d9d8250c8a3e22d32b06887eff1af9d6c5"
+    },
+    {
+      "path": "outputs/blender/video01/report.json",
+      "bytes": 2332,
+      "sha256": "c3cdc494509cc2ae4aca761ae6f261b464f5c4d16c0165d185012e91ba5ec2cb"
+    },
+    {
+      "path": "outputs/blender/video01/video01_character.blend",
+      "bytes": 55236028,
+      "sha256": "472a034fc7bf59330ab8483de5500b3136d48fb3431a73c16fe565a263c10fc7"
+    },
+    {
+      "path": "outputs/blender/video01/video01_character.fbx",
+      "bytes": 17236652,
+      "sha256": "9bd0f7cce895be33868f687fdfc1f1920d9775167f22db861fc428a1926df38b"
+    },
+    {
+      "path": "outputs/blender/video01/video01_character.mp4",
+      "bytes": 930088,
+      "sha256": "db34d73c0205f9392609751192d4145e535e95d022d3cbf99326cd6a483d1e78"
+    },
+    {
+      "path": "outputs/blender/video02/report.json",
+      "bytes": 2331,
+      "sha256": "5eadba5c7037c3401accca6ab47743627e7bdd20b44f7a4e871f90e38bbf2133"
+    },
+    {
+      "path": "outputs/blender/video02/video02_character.blend",
+      "bytes": 55498108,
+      "sha256": "9feb00d536699ebe845b2cfb09a91c008bf1c8c4233c275eed7e139d1760eb8f"
+    },
+    {
+      "path": "outputs/blender/video02/video02_character.fbx",
+      "bytes": 17377004,
+      "sha256": "3bc316ecbb8e64d0b669802194f60480d246c0439b8101bd8f3c8c8f623f4814"
+    },
+    {
+      "path": "outputs/blender/video02/video02_character.mp4",
+      "bytes": 1204827,
+      "sha256": "08a3f6b839b5237865eed096d26a9653173d29680b2e7439ceeeb71ae4194226"
+    },
+    {
+      "path": "outputs/blender/video03/report.json",
+      "bytes": 2331,
+      "sha256": "9c1f984efe870e60e3bdbaaa06cb48d92ddc27df8a59d651a55ef010c0fa093a"
+    },
+    {
+      "path": "outputs/blender/video03/video03_character.blend",
+      "bytes": 55177060,
+      "sha256": "5de0f28af9fd750018cf6ccc3e79641220f46b562b15b0b53e1301d536a8e7ac"
+    },
+    {
+      "path": "outputs/blender/video03/video03_character.fbx",
+      "bytes": 17209868,
+      "sha256": "2b1884b93e82c4d2d66e896a6cb80fefaeae63be3b1be9cc5149460dfd6bf88e"
+    },
+    {
+      "path": "outputs/blender/video03/video03_character.mp4",
+      "bytes": 1155892,
+      "sha256": "558f65106eeb79365723f4a93710ec77d13ba49aad5fa5ec4aceb353da127fcc"
+    },
+    {
+      "path": "outputs/blender_smoke_test/report.json",
+      "bytes": 2008,
+      "sha256": "e4e1144e5d21614029055addc608550ef78a486067dbae1866fa03ad8dcca65f"
+    },
+    {
+      "path": "outputs/blender_smoke_test/smoke_character.blend",
+      "bytes": 52998196,
+      "sha256": "6f8fc5ff1489c4cb6b31602d5863491fc0237b6995baf3cbdf4148fbb007af2d"
+    },
+    {
+      "path": "outputs/blender_smoke_test/smoke_character.fbx",
+      "bytes": 16076636,
+      "sha256": "18cd5ad5cf70ceb6778a5f208fbc75da24b1c9a05f0ee0563d6f4269ac47b633"
+    },
+    {
+      "path": "outputs/compare/SUMMARY.md",
+      "bytes": 1761,
+      "sha256": "c33e03849fe05cb171dd036a5dab24100516d61c7f4fd576871df3a86d3cc401"
+    },
+    {
+      "path": "outputs/compare/smoke/compare.json",
+      "bytes": 82322,
+      "sha256": "eceb1fe52b9b0513d39ea5be90df27cc13bfbeb7d9d9d7c7d9e3d7623fbc605b"
+    },
+    {
+      "path": "outputs/compare/smoke/compare.md",
+      "bytes": 1561,
+      "sha256": "00a44311782b3bde9a93edee00ac800ba43c04dd35d66c21ce891b2fccf4ef9f"
+    },
+    {
+      "path": "outputs/compare/smoke/overlay_data.json",
+      "bytes": 104690,
+      "sha256": "1435e8b3db8c6b81c271b605e188c34613ec1ad257808a4a980cb39bcad762b0"
+    },
+    {
+      "path": "outputs/compare/video01/compare.json",
+      "bytes": 844783,
+      "sha256": "8bc02fdc1ebca46866424fd92404f08d952ef16af97f0545a1df8dbdb27af5f8"
+    },
+    {
+      "path": "outputs/compare/video01/compare.md",
+      "bytes": 1535,
+      "sha256": "4ad81b0f6abd1bf46e66e7dcab88858807ab52b3da3322eebea871ff019075e1"
+    },
+    {
+      "path": "outputs/compare/video01/overlay_data.json",
+      "bytes": 1197782,
+      "sha256": "00f49b7ea68d849003f9680e0801b3a1d4631ee5e92c9b99b3ea8e301482fd8f"
+    },
+    {
+      "path": "outputs/compare/video02/compare.json",
+      "bytes": 935219,
+      "sha256": "96d6c3d38f4bdcf28d615b3e98710803dd77585346fdfa47e4817abebdf30734"
+    },
+    {
+      "path": "outputs/compare/video02/compare.md",
+      "bytes": 1541,
+      "sha256": "bcff10017cb0d86b8d51e3dc8d938725532601ace0021b8137e855047455d990"
+    },
+    {
+      "path": "outputs/compare/video02/overlay_data.json",
+      "bytes": 1326434,
+      "sha256": "972fddacf5dfcf299fa52ccaa9c47da6e986aa01979c7102b136b6f8f6af9c79"
+    },
+    {
+      "path": "outputs/compare/video03/compare.json",
+      "bytes": 835608,
+      "sha256": "3cdbaa68fd3e0ee78e57b44d44df56ebcd9ec2631beece0ae35c1e142c43e83c"
+    },
+    {
+      "path": "outputs/compare/video03/compare.md",
+      "bytes": 1630,
+      "sha256": "0bb11646a7fdbabe29eb72377d74fb314e167128aa2313a8e43560867f0272d4"
+    },
+    {
+      "path": "outputs/compare/video03/overlay_data.json",
+      "bytes": 2287313,
+      "sha256": "941c28363ddad4467fbfa277c80c29dcc07912610104d4e253e990e1216bcedc"
+    },
+    {
+      "path": "outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_camera.mp4",
+      "bytes": 95412,
+      "sha256": "8689a3a5ccd4a2bff47d2d1ceb69940972462f98af3ea423c3f808cbd566a4c9"
+    },
+    {
+      "path": "outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_image.mp4",
+      "bytes": 287333,
+      "sha256": "bb74d36ad5d15ac6f48108da65746a9415b1241207fdf4d0cda5da52d90a686f"
+    },
+    {
+      "path": "outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_side.mp4",
+      "bytes": 88132,
+      "sha256": "290da0c8cde8846a4f0762843bcf575b747d71286a52c8525f7571c8eca56ba6"
+    },
+    {
+      "path": "outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_pred.npy",
+      "bytes": 57728,
+      "sha256": "13582a6734dccd023c37abef4f0ed5b1dce4d2be2cb0f1c7f98f79d4f99d98bc"
+    },
+    {
+      "path": "outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_rot6d_pred.bvh",
+      "bytes": 24231,
+      "sha256": "594b03cdf19e4ae78c1304b5198b37115c48b1d569cfe29a90fdb9cf420520b1"
+    },
+    {
+      "path": "outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_rot6d_pred.npy",
+      "bytes": 115328,
+      "sha256": "f86a1b9c548ab1bd44e7e85599314a3c1e34450cda1e0ce4473368c4398146a1"
+    },
+    {
+      "path": "outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_pose_compare_camera.mp4",
+      "bytes": 1182626,
+      "sha256": "d052e13fbb3a28e9994e24275d1b4109694661e1aa34e8d1f68720165dff62b7"
+    },
+    {
+      "path": "outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_pose_compare_image.mp4",
+      "bytes": 5892418,
+      "sha256": "95a7f24b3390c4222cb17d333c0a94c60a585d218c39c655f121a6049c7cd4b0"
+    },
+    {
+      "path": "outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_pose_compare_side.mp4",
+      "bytes": 977630,
+      "sha256": "8153abd5f0895fa62fb4c9f1b498159282120332a2ca3ae5686e3e6db38fcdfc"
+    },
+    {
+      "path": "outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_pose_pred.npy",
+      "bytes": 667928,
+      "sha256": "e260773163c4617245cf7ef40f31ea6ad029a21bfed26f930d4c876e534fa346"
+    },
+    {
+      "path": "outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_rot6d_pred.bvh",
+      "bytes": 248580,
+      "sha256": "697110dea3400ba3f343465ac4dbb3a0456f9eca774c382568365836dff08d6e"
+    },
+    {
+      "path": "outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_rot6d_pred.npy",
+      "bytes": 1335728,
+      "sha256": "3ebdeef8da36575633ba88cf74ce784ae092d5616b82ec6735c2f1315e7b515c"
+    },
+    {
+      "path": "outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/Mannequin22_Mannequin22_pose_compare_camera.mp4",
+      "bytes": 1313913,
+      "sha256": "6bc52b7206cd069cbd0ffb44c1db252aff2a28b975b14d957d6d8b4e9b4f5b83"
+    },
+    {
+      "path": "outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/Mannequin22_Mannequin22_pose_compare_image.mp4",
+      "bytes": 6685473,
+      "sha256": "a9e88013fcee9e3554abe6f865c9826f8fd636df8451ccdc55043b61acb6c20d"
+    },
+    {
+      "path": "outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/Mannequin22_Mannequin22_pose_compare_side.mp4",
+      "bytes": 1183703,
+      "sha256": "5a643189ff9d44175994c51f7710b7267a62bef59830cf245a7b0af9156779bb"
+    },
+    {
+      "path": "outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/Mannequin22_Mannequin22_pose_pred.npy",
+      "bytes": 739928,
+      "sha256": "888c18b59b26aaf62f26e37d61a2c80b0b84630f7489998bd105c19171fff4e6"
+    },
+    {
+      "path": "outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/Mannequin22_Mannequin22_rot6d_pred.bvh",
+      "bytes": 275489,
+      "sha256": "acc71b582ecd70362b17b727c4436fdc6bc1e432be5511ab795f4827ec942645"
+    },
+    {
+      "path": "outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/Mannequin22_Mannequin22_rot6d_pred.npy",
+      "bytes": 1479728,
+      "sha256": "82ea40af362299ccc3a260b76b98dd5963bd4d54e1548d44b60461ebb6feb09b"
+    },
+    {
+      "path": "outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/Mannequin22_Mannequin22_pose_compare_camera.mp4",
+      "bytes": 985578,
+      "sha256": "840fa62e30ceecab9168c09ad0b9a568c565ee894785668c78312d27f03dc91f"
+    },
+    {
+      "path": "outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/Mannequin22_Mannequin22_pose_compare_image.mp4",
+      "bytes": 5708687,
+      "sha256": "43b42834522194525b2a891ef93d79fe40b4fc86f3b0158b1a5d321a31bb65b6"
+    },
+    {
+      "path": "outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/Mannequin22_Mannequin22_pose_compare_side.mp4",
+      "bytes": 864586,
+      "sha256": "8de0662481b9aebc263a76a04a1c6d9c56797d0ef1b1c95a6843fdc88bb1a51d"
+    },
+    {
+      "path": "outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/Mannequin22_Mannequin22_pose_pred.npy",
+      "bytes": 651728,
+      "sha256": "3fd548d5b025eba4af30b7755d586b84816acc8359fb441817a12d02760a46fb"
+    },
+    {
+      "path": "outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/Mannequin22_Mannequin22_rot6d_pred.bvh",
+      "bytes": 243138,
+      "sha256": "a4ea6f215024a79829f8e96b17a423a6eff0d73ff261cd26bb931cdbf5f90041"
+    },
+    {
+      "path": "outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/Mannequin22_Mannequin22_rot6d_pred.npy",
+      "bytes": 1303328,
+      "sha256": "d34df76348ed9fe844ebb9df610467cf2606d2dc59abd69ce883b2bead20dbfe"
+    },
+    {
+      "path": "patches/video2pose2rot.py.diff",
+      "bytes": 1344,
+      "sha256": "a8d43e2d0f84f7107285adc9d5e9b8cacb775ce91c3397c94b911a32c5bce40e"
+    },
+    {
+      "path": "preprocessing/work/zoo/species_info_dict.npy",
+      "bytes": 76690,
+      "sha256": "364942b806636243090840b17bd740f1db8cac3594d55291fad51760f16aeb60"
+    },
+    {
+      "path": "rig/original/Box2Unimate_A_dense_seed42.fbx",
+      "bytes": 15999740,
+      "sha256": "25819ae8b3ae96698d00c246f50f1e3230a9c5fc99fe25b700c6a16e476ddd71"
+    },
+    {
+      "path": "rig/processed/Mannequin22/Mannequin22.fbx",
+      "bytes": 4629036,
+      "sha256": "cc9afb68c799a2f80dfec73a76b174c4eb6f278867a2a3475f62e18a0d6f3050"
+    },
+    {
+      "path": "scripts/blender/bvh_to_character.py",
+      "bytes": 13853,
+      "sha256": "fb555af3091875406f98ca74a98b965020ad99a4fcdbc687ee0d4d7be7474fc9"
+    },
+    {
+      "path": "scripts/blender/run_bvh_to_character.sh",
+      "bytes": 1277,
+      "sha256": "10aafe25fdcc12d2773fe5ee3047eded3c987d73b2734d35d31a0a8d4baf9618"
+    },
+    {
+      "path": "scripts/compare/compare_dancingbox.py",
+      "bytes": 14767,
+      "sha256": "76e01701efe4c7d194e7763b9a6864e1d714e53c8aa3b648142d0dc22561c051"
+    },
+    {
+      "path": "scripts/metrics/build_review.py",
+      "bytes": 21183,
+      "sha256": "ced3f65f92abfcc88a3c86e8ba77b60acd8eecda4cd4add18b66d033d4b978f0"
+    },
+    {
+      "path": "scripts/metrics/compare_attempts.py",
+      "bytes": 3055,
+      "sha256": "e67ce5e5c41456ecda33e02dfc3c8061daf5c86c5c44735a012a9bfd489cf409"
+    },
+    {
+      "path": "scripts/metrics/visibility_review.json",
+      "bytes": 702,
+      "sha256": "657de749d547d62bcd5d4fd76f1b1a455a2b47e4038459571e8923b0da67b052"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/inputs/normalized/01_VID_20261203_183137.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+    location-eng    : +31.7730+117.1995/
+    location        : +31.7730+117.1995/
+  Duration: 00:00:12.37, start: 0.000000, bitrate: 12002 kb/s
+  Stream #0:0[0x1](eng): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920, 11998 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandle
+      encoder         : Lavc63.1.102 libx264
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0x63798bca9e80] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x63798bca9e80] profile High, level 4.0, 4:2:0, 8-bit
+[libx264 @ 0x63798bca9e80] 264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=36 lookahead_threads=6 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/videos_smoke/Mannequin22#smoke32.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    location        : +31.7730+117.1995/
+    location-eng    : +31.7730+117.1995/
+    encoder         : Lavf63.1.102
+  Stream #0:0(eng): Video: h264 (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920, q=2-31, 30 fps, 15360 tbn (default)
+    Metadata:
+      encoder         : Lavc63.1.102 libx264
+      handler_name    : VideoHandle
+    Side data:
+      CPB properties: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=    5 fps=0.0 q=-1.0 size=     256KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:00.50    [out#0/mp4 @ 0x63798bc2ce80] video:1606KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.079544%
+frame=   32 fps=0.0 q=-1.0 Lsize=    1607KiB time=00:00:01.00 bitrate=13165.5kbits/s speed=1.51x elapsed=0:00:00.66    
+[libx264 @ 0x63798bca9e80] frame I:1     Avg QP:17.22  size:142373
+[libx264 @ 0x63798bca9e80] frame P:8     Avg QP:18.98  size: 88388
+[libx264 @ 0x63798bca9e80] frame B:23    Avg QP:21.01  size: 34531
+[libx264 @ 0x63798bca9e80] consecutive B-frames:  3.1%  0.0%  9.4% 87.5%
+[libx264 @ 0x63798bca9e80] mb I  I16..4: 11.6% 75.8% 12.6%
+[libx264 @ 0x63798bca9e80] mb P  I16..4:  5.1% 20.9%  1.4%  P16..4: 39.9% 20.8%  8.8%  0.0%  0.0%    skip: 3.2%
+[libx264 @ 0x63798bca9e80] mb B  I16..4:  0.7%  2.6%  0.1%  B16..8: 43.2% 11.1%  2.3%  direct:10.9%  skip:29.2%  L0:39.6% L1:44.2% BI:16.1%
+[libx264 @ 0x63798bca9e80] 8x8 transform intra:76.4% inter:75.1%
+[libx264 @ 0x63798bca9e80] coded y,uvDC,uvAC intra: 62.2% 54.3% 16.0% inter: 30.2% 29.3% 0.4%
+[libx264 @ 0x63798bca9e80] i16 v,h,dc,p: 10% 28%  9% 52%
+[libx264 @ 0x63798bca9e80] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 16% 29% 25%  4%  4%  4%  6%  4%  7%
+[libx264 @ 0x63798bca9e80] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 26% 32% 14%  5%  5%  5%  5%  4%  4%
+[libx264 @ 0x63798bca9e80] i8c dc,h,v,p: 56% 24% 17%  3%
+[libx264 @ 0x63798bca9e80] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x63798bca9e80] ref P L0: 54.6% 13.4% 20.9% 11.2%
+[libx264 @ 0x63798bca9e80] ref B L0: 89.8%  7.9%  2.3%
+[libx264 @ 0x63798bca9e80] ref B L1: 96.9%  3.1%
+[libx264 @ 0x63798bca9e80] kb/s:12327.76
+885 MiB
+SMOKE_START Mon Dec  7 01:49:41 CST 2026
+12/07/2026 01:49:49 - INFO - utils.logger - Using device: cuda
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+12/07/2026 01:50:01 - INFO - utils.logger - Loaded checkpoint: /mnt/d/Projects/SSH/ican/MoCapAnything_V2/checkpoints/video2pos2rot_epoch60.pt
+12/07/2026 01:50:01 - INFO - utils.logger - [videos_smoke] found 1 videos (shard 0/1)
+12/07/2026 01:50:03 - INFO - utils.logger - [videos_smoke] Mannequin22#smoke32: 32 frames -> 推理
+/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/image_process.py:106: UserWarning: Only one label was provided to `remove_small_objects`. Did you mean to use a boolean array?
+  cleaned_alpha = remove_small_objects(labeled_alpha, min_size=200)
+12/07/2026 01:50:10 - WARNING - utils.logger - [CHECK] MOCAP_SKIP_CLEAN=1; skip destructive clean for /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32
+/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/torch/nn/modules/loss.py:132: UserWarning: Using a target size (torch.Size([1, 371, 150, 3])) that is different to the input size (torch.Size([1, 32, 150, 3])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  return F.l1_loss(input, target, reduction=self.reduction)
+12/07/2026 01:50:11 - WARNING - utils.logger - [EVALMETRIC fail] Mannequin22#smoke32: The size of tensor a (32) must match the size of tensor b (371) at non-singleton dimension 1
+12/07/2026 01:50:11 - INFO - utils.logger - [Inference] Completed inference for Mannequin22#smoke32
+12/07/2026 01:50:11 - INFO - utils.logger - [Complete] Saved pose predictions to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32
+12/07/2026 01:50:11 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/07/2026 01:50:11 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 30 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_camera.mp4'
+12/07/2026 01:50:12 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/07/2026 01:50:12 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 30 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_side.mp4'
+12/07/2026 01:50:13 - INFO - matplotlib.animation - Animation.save using <class 'matplotlib.animation.FFMpegWriter'>
+12/07/2026 01:50:13 - INFO - matplotlib.animation - MovieWriter._run: running command: /home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2 -f rawvideo -vcodec rawvideo -s 400x400 -pix_fmt rgba -r 30 -loglevel error -i pipe: -vcodec h264 -pix_fmt yuv420p -b 4000k -y '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_image.mp4'
+ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 16.2.0 (crosstool-NG 1.29.0.7_b1a94f6)
+  configuration: --prefix=/ffbuild/prefix --pkg-config-flags=--static --pkg-config=pkg-config --cross-prefix=x86_64-ffbuild-linux-gnu- --arch=x86_64 --target-os=linux --enable-gpl --enable-version3 --disable-debug --enable-iconv --enable-zlib --enable-libxml2 --enable-libsoxr --enable-openssl --enable-libvmaf --enable-libxcb --enable-xlib --enable-fontconfig --enable-libharfbuzz --enable-libfreetype --enable-libfribidi --enable-vulkan --enable-libdav1d --enable-libvorbis --enable-librav1e --enable-librsvg --enable-libpulse --enable-gmp --enable-lzma --enable-liblcevc-dec --enable-opencl --enable-amf --enable-libaom --enable-avisynth --enable-chromaprint --enable-libdavs2 --enable-libdvdread --enable-libdvdnav --disable-libfdk-aac --enable-ffnvcodec --enable-cuda-llvm --enable-frei0r --enable-libgme --enable-libkvazaar --enable-libaribb24 --enable-libaribcaption --enable-libass --enable-libbluray --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librist --enable-libssh --enable-libtheora --enable-libvpx --enable-libwebp --enable-libzmq --enable-lv2 --enable-libvpl --enable-openal --enable-liboapv --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenh264 --enable-libopenjpeg --enable-libopenmpt --enable-librubberband --disable-schannel --enable-sdl2 --enable-libsnappy --enable-libsrt --enable-libsvtav1 --enable-libtwolame --enable-libuavs3d --enable-libdrm --enable-vaapi --enable-libvidstab --enable-libvvenc --disable-whisper --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxvid --enable-libzimg --enable-libzvbi --extra-cflags=-DLIBTWOLAME_STATIC --extra-cxxflags= --extra-libs='-lgomp -ldl' --extra-ldflags=-pthread --extra-ldexeflags= --cc=x86_64-ffbuild-linux-gnu-gcc --cxx=x86_64-ffbuild-linux-gnu-g++ --ar=x86_64-ffbuild-linux-gnu-gcc-ar --ranlib=x86_64-ffbuild-linux-gnu-gcc-ranlib --nm=x86_64-ffbuild-linux-gnu-gcc-nm --extra-version=20260930
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavdevice    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswscale     10.  1.102 / 10.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_image.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:01.07, start: 0.000000, bitrate: 2154 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 2145 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_camera.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:01.07, start: 0.000000, bitrate: 716 kb/s
+  Stream #1:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 400x400, 706 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+[in#2 @ 0x5f64feefbe00] Error opening input: No such file or directory
+Error opening input file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_front.mp4.
+Error opening input files: No such file or directory
+[Info] Extracted image_embed shape: (32, 257, 1024)
+[INFO] Using skeleton structure: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/bvh/Mannequin22#Mannequin22-Walk/y0.bvh, valid joints=150, valid chains=5
+[DONE] Saved camera view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_camera.mp4
+[DONE] Saved side view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_side.mp4
+[DONE] Saved image view → /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_image.mp4
+[WARN] ffmpeg concatenation failed: Command '['/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2', '-y', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_image.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_camera.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_front.mp4', '-i', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_side.mp4', '-filter_complex', '[0:v][1:v][2:v][3:v]hstack=inputs=4[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare.mp4']' returned non-zero exit status 254.
+[INFO] Separate videos are still available.
+[DONE] Finished MP4 (WILD mode)
+Detected species: Mannequin22
+--- Paths configured ---
+Template BVH path:   /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/characters_face_zplus/Mannequin22/Mannequin22_ffs.bvh
+Base mesh path:      /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/characters_face_zplus/Mannequin22/base_mesh.obj
+Skin weight path:    /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/characters_face_zplus/Mannequin22/skinning_weights.npy
+Output BVH path:     /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_rot6d_pred.bvh
+BVH saved to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_rot6d_pred.bvh
+exporting mesh:   0%|          | 0/32 [00:00<?, ?it/s]exporting mesh:   3%|▎         | 1/32 [00:00<00:11,  2.67it/s]exporting mesh:   6%|▋         | 2/32 [00:00<00:10,  2.87it/s]exporting mesh:   9%|▉         | 3/32 [00:01<00:09,  3.04it/s]exporting mesh:  12%|█▎        | 4/32 [00:01<00:09,  2.87it/s]exporting mesh:  16%|█▌        | 5/32 [00:01<00:09,  2.74it/s]exporting mesh:  19%|█▉        | 6/32 [00:02<00:08,  2.90it/s]exporting mesh:  22%|██▏       | 7/32 [00:02<00:08,  2.86it/s]exporting mesh:  25%|██▌       | 8/32 [00:02<00:08,  2.90it/s]exporting mesh:  28%|██▊       | 9/32 [00:03<00:08,  2.74it/s]exporting mesh:  31%|███▏      | 10/32 [00:03<00:08,  2.46it/s]exporting mesh:  34%|███▍      | 11/32 [00:04<00:08,  2.39it/s]exporting mesh:  38%|███▊      | 12/32 [00:04<00:08,  2.39it/s]exporting mesh:  41%|████      | 13/32 [00:04<00:07,  2.38it/s]exporting mesh:  44%|████▍     | 14/32 [00:05<00:07,  2.34it/s]exporting mesh:  47%|████▋     | 15/32 [00:05<00:07,  2.25it/s]exporting mesh:  50%|█████     | 16/32 [00:06<00:07,  2.24it/s]exporting mesh:  53%|█████▎    | 17/32 [00:06<00:06,  2.46it/s]exporting mesh:  56%|█████▋    | 18/32 [00:06<00:05,  2.61it/s]exporting mesh:  59%|█████▉    | 19/32 [00:07<00:04,  2.80it/s]exporting mesh:  62%|██████▎   | 20/32 [00:07<00:04,  2.53it/s]exporting mesh:  66%|██████▌   | 21/32 [00:08<00:04,  2.60it/s]exporting mesh:  69%|██████▉   | 22/32 [00:08<00:03,  2.53it/s]exporting mesh:  72%|███████▏  | 23/32 [00:08<00:03,  2.61it/s]exporting mesh:  75%|███████▌  | 24/32 [00:09<00:02,  2.78it/s]exporting mesh:  78%|███████▊  | 25/32 [00:09<00:02,  2.51it/s]exporting mesh:  81%|████████▏ | 26/32 [00:10<00:02,  2.47it/s]exporting mesh:  84%|████████▍ | 27/32 [00:10<00:02,  2.47it/s]exporting mesh:  88%|████████▊ | 28/32 [00:10<00:01,  2.58it/s]exporting mesh:  91%|█████████ | 29/32 [00:11<00:01,  2.60it/s]exporting mesh:  94%|█████████▍| 30/32 [00:11<00:00,  2.52it/s]exporting mesh:  97%|█████████▋| 31/32 [00:11<00:00,  2.70it/s]exporting mesh: 100%|██████████| 32/32 [00:12<00:00,  2.69it/s]exporting mesh: 100%|██████████| 32/32 [00:12<00:00,  2.59it/s]
+12/07/2026 01:50:29 - WARNING - utils.logger - [render skip] Mannequin22: Blender render failed (Command '['/mnt/d/Projects/SSH/ican/MoCapAnything_V2/blender_mocapanything.sh', '-P', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/utils/blender_mesh_utils.py', '-b', '--', '--folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh', '--scene', '/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/blank.blend', '--out-folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/images', '--use-mtl', '--character-folder', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/characters_face_zplus/Mannequin22', '--camera-traj', '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/camera_trajectory.npy', '--samples', '32', '--fast', '--resolution', '480']' returned non-zero exit status 127.); pose/BVH outputs are already saved — check BLENDER_BIN if you want the mesh render.
+12/07/2026 01:50:29 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000
+12/07/2026 01:50:29 - INFO - utils.logger - [METRIC] MPJPE (mm): 0.000000
+12/07/2026 01:50:29 - INFO - utils.logger - [DONE] 成功 1 / 失败 0
+SMOKE_END Mon Dec  7 01:50:31 CST 2026 EXIT=0
+800 MiB
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/blender.log
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/camera_trajectory.npy
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0000.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0001.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0002.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0003.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0004.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0005.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0006.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0007.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0008.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0009.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0010.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0011.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0012.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0013.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0014.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0015.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0016.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0017.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0018.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0019.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0020.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0021.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0022.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0023.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0024.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0025.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0026.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0027.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0028.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0029.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0030.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/camera/mesh/0031.obj
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_camera.mp4
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_image.mp4
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_compare_side.mp4
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_pose_pred.npy
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_rot6d_pred.bvh
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_rot6d_pred.npy
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32_final.mp4

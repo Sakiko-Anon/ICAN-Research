@@ -1,0 +1,1577 @@
+{
+  "Baseline": {
+    "threshold_npz_sha256": "7c1f32308ed5cc669a1e6fd858297df99364f5897401d85f5fe04a2f972fa362",
+    "threshold": {
+      "major_overlap": 0,
+      "peak_intersection": 80,
+      "selected_frame_stats": {
+        "40": {
+          "version": "Baseline",
+          "kind": "threshold",
+          "M": 40,
+          "S": 80,
+          "obj": 3,
+          "area": 614,
+          "components": 1,
+          "center_x": 393.3680781758958,
+          "center_y": 138.23941368078175,
+          "center_step_px": 55.15446032863668,
+          "area_change_fraction": -0.584573748308525,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "46": {
+          "version": "Baseline",
+          "kind": "threshold",
+          "M": 46,
+          "S": 92,
+          "obj": 3,
+          "area": 539,
+          "components": 1,
+          "center_x": 372.92764378478665,
+          "center_y": 111.82560296846012,
+          "center_step_px": 9.09989118469577,
+          "area_change_fraction": -0.3337453646477132,
+          "upper_forearm_intersection_px": 80,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "47": {
+          "version": "Baseline",
+          "kind": "threshold",
+          "M": 47,
+          "S": 94,
+          "obj": 3,
+          "area": 1381,
+          "components": 4,
+          "center_x": 453.5792903692976,
+          "center_y": 79.02751629254163,
+          "center_step_px": 87.06550744349866,
+          "area_change_fraction": 1.562152133580705,
+          "upper_forearm_intersection_px": 8,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "53": {
+          "version": "Baseline",
+          "kind": "threshold",
+          "M": 53,
+          "S": 106,
+          "obj": 3,
+          "area": 1277,
+          "components": 1,
+          "center_x": 442.8128425998434,
+          "center_y": 78.06734534064213,
+          "center_step_px": 2.252749028264277,
+          "area_change_fraction": 0.06328059950041633,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "67": {
+          "version": "Baseline",
+          "kind": "threshold",
+          "M": 67,
+          "S": 134,
+          "obj": 3,
+          "area": 1227,
+          "components": 4,
+          "center_x": 401.4580277098614,
+          "center_y": 89.62917685411573,
+          "center_step_px": 13.776224677110088,
+          "area_change_fraction": 0.004914004914004914,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        }
+      },
+      "keyframe_probe_fractions": {
+        "40": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "41": {
+          "forearm": 1.0
+        },
+        "42": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "hand": 0.0
+        },
+        "44": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "45": {
+          "forearm": 1.0
+        },
+        "46": {
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "47": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "48": {},
+        "49": {},
+        "50": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "53": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "58": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.6666666666666666,
+          "hand": 0.0
+        },
+        "62": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "67": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        }
+      },
+      "holdout_palm_mean": 1.0,
+      "holdout_forearm_mean": 1.0
+    },
+    "LCC": {
+      "major_overlap": 0,
+      "peak_intersection": 80,
+      "selected_frame_stats": {
+        "40": {
+          "version": "Baseline",
+          "kind": "LCC",
+          "M": 40,
+          "S": 80,
+          "obj": 3,
+          "area": 614,
+          "components": 1,
+          "center_x": 393.3680781758958,
+          "center_y": 138.23941368078175,
+          "center_step_px": 55.15446032863668,
+          "area_change_fraction": -0.584573748308525,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "46": {
+          "version": "Baseline",
+          "kind": "LCC",
+          "M": 46,
+          "S": 92,
+          "obj": 3,
+          "area": 539,
+          "components": 1,
+          "center_x": 372.92764378478665,
+          "center_y": 111.82560296846012,
+          "center_step_px": 9.09989118469577,
+          "area_change_fraction": -0.3337453646477132,
+          "upper_forearm_intersection_px": 80,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "47": {
+          "version": "Baseline",
+          "kind": "LCC",
+          "M": 47,
+          "S": 94,
+          "obj": 3,
+          "area": 1363,
+          "components": 1,
+          "center_x": 454.7204695524578,
+          "center_y": 78.61775495231107,
+          "center_step_px": 88.27699313481551,
+          "area_change_fraction": 1.528756957328386,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "53": {
+          "version": "Baseline",
+          "kind": "LCC",
+          "M": 53,
+          "S": 106,
+          "obj": 3,
+          "area": 1277,
+          "components": 1,
+          "center_x": 442.8128425998434,
+          "center_y": 78.06734534064213,
+          "center_step_px": 2.252749028264277,
+          "area_change_fraction": 0.06328059950041633,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "67": {
+          "version": "Baseline",
+          "kind": "LCC",
+          "M": 67,
+          "S": 134,
+          "obj": 3,
+          "area": 1193,
+          "components": 1,
+          "center_x": 402.5046102263202,
+          "center_y": 88.25146689019279,
+          "center_step_px": 12.149975931384304,
+          "area_change_fraction": -0.02293202293202293,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        }
+      },
+      "keyframe_probe_fractions": {
+        "40": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "41": {
+          "forearm": 1.0
+        },
+        "42": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "hand": 0.0
+        },
+        "44": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "45": {
+          "forearm": 1.0
+        },
+        "46": {
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "47": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "48": {},
+        "49": {},
+        "50": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "53": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "58": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.6666666666666666,
+          "hand": 0.0
+        },
+        "62": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "67": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        }
+      },
+      "holdout_palm_mean": 1.0,
+      "holdout_forearm_mean": 1.0
+    }
+  },
+  "A1": {
+    "threshold_npz_sha256": "f707cda8de68329e733dd9ddf94ca315880fca4cc44af652793108d9ca4e697e",
+    "threshold": {
+      "major_overlap": 0,
+      "peak_intersection": 86,
+      "selected_frame_stats": {
+        "40": {
+          "version": "A1",
+          "kind": "threshold",
+          "M": 40,
+          "S": 80,
+          "obj": 3,
+          "area": 590,
+          "components": 1,
+          "center_x": 393.2762711864407,
+          "center_y": 138.12372881355932,
+          "center_step_px": 55.0956291230975,
+          "area_change_fraction": -0.6008119079837618,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "46": {
+          "version": "A1",
+          "kind": "threshold",
+          "M": 46,
+          "S": 92,
+          "obj": 3,
+          "area": 544,
+          "components": 1,
+          "center_x": 372.72058823529414,
+          "center_y": 111.81433823529412,
+          "center_step_px": 8.99793755035324,
+          "area_change_fraction": -0.32756489493201485,
+          "upper_forearm_intersection_px": 86,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "47": {
+          "version": "A1",
+          "kind": "threshold",
+          "M": 47,
+          "S": 94,
+          "obj": 3,
+          "area": 1357,
+          "components": 3,
+          "center_x": 454.6654384672071,
+          "center_y": 78.64333087693441,
+          "center_step_px": 88.40403954966648,
+          "area_change_fraction": 1.494485294117647,
+          "upper_forearm_intersection_px": 1,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "53": {
+          "version": "A1",
+          "kind": "threshold",
+          "M": 53,
+          "S": 106,
+          "obj": 3,
+          "area": 1280,
+          "components": 1,
+          "center_x": 442.73203125,
+          "center_y": 78.09765625,
+          "center_step_px": 2.3524619122689767,
+          "area_change_fraction": 0.064891846921797,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "67": {
+          "version": "A1",
+          "kind": "threshold",
+          "M": 67,
+          "S": 134,
+          "obj": 3,
+          "area": 1222,
+          "components": 3,
+          "center_x": 401.45008183306055,
+          "center_y": 89.5785597381342,
+          "center_step_px": 13.785614867175212,
+          "area_change_fraction": 0.001639344262295082,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        }
+      },
+      "keyframe_probe_fractions": {
+        "40": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "41": {
+          "forearm": 1.0
+        },
+        "42": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "hand": 0.0
+        },
+        "44": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "45": {
+          "forearm": 1.0
+        },
+        "46": {
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "47": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "48": {},
+        "49": {},
+        "50": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "53": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "58": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.6666666666666666,
+          "hand": 0.0
+        },
+        "62": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "67": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        }
+      },
+      "holdout_palm_mean": 1.0,
+      "holdout_forearm_mean": 1.0
+    },
+    "LCC": {
+      "major_overlap": 0,
+      "peak_intersection": 86,
+      "selected_frame_stats": {
+        "40": {
+          "version": "A1",
+          "kind": "LCC",
+          "M": 40,
+          "S": 80,
+          "obj": 3,
+          "area": 590,
+          "components": 1,
+          "center_x": 393.2762711864407,
+          "center_y": 138.12372881355932,
+          "center_step_px": 55.0956291230975,
+          "area_change_fraction": -0.6008119079837618,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "46": {
+          "version": "A1",
+          "kind": "LCC",
+          "M": 46,
+          "S": 92,
+          "obj": 3,
+          "area": 544,
+          "components": 1,
+          "center_x": 372.72058823529414,
+          "center_y": 111.81433823529412,
+          "center_step_px": 8.99793755035324,
+          "area_change_fraction": -0.32756489493201485,
+          "upper_forearm_intersection_px": 86,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "47": {
+          "version": "A1",
+          "kind": "LCC",
+          "M": 47,
+          "S": 94,
+          "obj": 3,
+          "area": 1354,
+          "components": 1,
+          "center_x": 454.86189069423926,
+          "center_y": 78.57459379615953,
+          "center_step_px": 88.61193023532938,
+          "area_change_fraction": 1.4889705882352942,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "53": {
+          "version": "A1",
+          "kind": "LCC",
+          "M": 53,
+          "S": 106,
+          "obj": 3,
+          "area": 1280,
+          "components": 1,
+          "center_x": 442.73203125,
+          "center_y": 78.09765625,
+          "center_step_px": 2.3524619122689767,
+          "area_change_fraction": 0.064891846921797,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "67": {
+          "version": "A1",
+          "kind": "LCC",
+          "M": 67,
+          "S": 134,
+          "obj": 3,
+          "area": 1189,
+          "components": 1,
+          "center_x": 402.470984020185,
+          "center_y": 88.2439024390244,
+          "center_step_px": 12.205758927052946,
+          "area_change_fraction": -0.02540983606557377,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        }
+      },
+      "keyframe_probe_fractions": {
+        "40": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "41": {
+          "forearm": 1.0
+        },
+        "42": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "hand": 0.0
+        },
+        "44": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "45": {
+          "forearm": 1.0
+        },
+        "46": {
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "47": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "48": {},
+        "49": {},
+        "50": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "53": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "58": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.6666666666666666,
+          "hand": 0.0
+        },
+        "62": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "67": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        }
+      },
+      "holdout_palm_mean": 1.0,
+      "holdout_forearm_mean": 1.0
+    }
+  },
+  "A2": {
+    "threshold_npz_sha256": "a4a7f292e45abe80cc35a1263969112d726738b651147d75272ecf75482a5356",
+    "threshold": {
+      "major_overlap": 0,
+      "peak_intersection": 86,
+      "selected_frame_stats": {
+        "40": {
+          "version": "A2",
+          "kind": "threshold",
+          "M": 40,
+          "S": 80,
+          "obj": 3,
+          "area": 590,
+          "components": 1,
+          "center_x": 393.2762711864407,
+          "center_y": 138.12372881355932,
+          "center_step_px": 55.0956291230975,
+          "area_change_fraction": -0.6008119079837618,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": 0
+        },
+        "46": {
+          "version": "A2",
+          "kind": "threshold",
+          "M": 46,
+          "S": 92,
+          "obj": 3,
+          "area": 544,
+          "components": 1,
+          "center_x": 372.72058823529414,
+          "center_y": 111.81433823529412,
+          "center_step_px": 8.99793755035324,
+          "area_change_fraction": -0.32756489493201485,
+          "upper_forearm_intersection_px": 86,
+          "major_overlap": false,
+          "overlap_23_with_4_px": 0
+        },
+        "47": {
+          "version": "A2",
+          "kind": "threshold",
+          "M": 47,
+          "S": 94,
+          "obj": 3,
+          "area": 1357,
+          "components": 3,
+          "center_x": 454.6654384672071,
+          "center_y": 78.64333087693441,
+          "center_step_px": 88.40403954966648,
+          "area_change_fraction": 1.494485294117647,
+          "upper_forearm_intersection_px": 1,
+          "major_overlap": false,
+          "overlap_23_with_4_px": 1148
+        },
+        "53": {
+          "version": "A2",
+          "kind": "threshold",
+          "M": 53,
+          "S": 106,
+          "obj": 3,
+          "area": 1280,
+          "components": 1,
+          "center_x": 442.73203125,
+          "center_y": 78.09765625,
+          "center_step_px": 2.3524619122689767,
+          "area_change_fraction": 0.064891846921797,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": 919
+        },
+        "67": {
+          "version": "A2",
+          "kind": "threshold",
+          "M": 67,
+          "S": 134,
+          "obj": 3,
+          "area": 1222,
+          "components": 3,
+          "center_x": 401.45008183306055,
+          "center_y": 89.5785597381342,
+          "center_step_px": 13.785614867175212,
+          "area_change_fraction": 0.001639344262295082,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": 844
+        }
+      },
+      "keyframe_probe_fractions": {
+        "40": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "41": {
+          "forearm": 1.0
+        },
+        "42": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "hand": 0.0
+        },
+        "44": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "45": {
+          "forearm": 1.0
+        },
+        "46": {
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "47": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "48": {},
+        "49": {},
+        "50": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "53": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "58": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.6666666666666666,
+          "hand": 0.0
+        },
+        "62": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "67": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        }
+      },
+      "holdout_palm_mean": 1.0,
+      "holdout_forearm_mean": 1.0
+    },
+    "LCC": {
+      "major_overlap": 0,
+      "peak_intersection": 86,
+      "selected_frame_stats": {
+        "40": {
+          "version": "A2",
+          "kind": "LCC",
+          "M": 40,
+          "S": 80,
+          "obj": 3,
+          "area": 590,
+          "components": 1,
+          "center_x": 393.2762711864407,
+          "center_y": 138.12372881355932,
+          "center_step_px": 55.0956291230975,
+          "area_change_fraction": -0.6008119079837618,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": 0
+        },
+        "46": {
+          "version": "A2",
+          "kind": "LCC",
+          "M": 46,
+          "S": 92,
+          "obj": 3,
+          "area": 544,
+          "components": 1,
+          "center_x": 372.72058823529414,
+          "center_y": 111.81433823529412,
+          "center_step_px": 8.99793755035324,
+          "area_change_fraction": -0.32756489493201485,
+          "upper_forearm_intersection_px": 86,
+          "major_overlap": false,
+          "overlap_23_with_4_px": 0
+        },
+        "47": {
+          "version": "A2",
+          "kind": "LCC",
+          "M": 47,
+          "S": 94,
+          "obj": 3,
+          "area": 1354,
+          "components": 1,
+          "center_x": 454.86189069423926,
+          "center_y": 78.57459379615953,
+          "center_step_px": 88.61193023532938,
+          "area_change_fraction": 1.4889705882352942,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": 1126
+        },
+        "53": {
+          "version": "A2",
+          "kind": "LCC",
+          "M": 53,
+          "S": 106,
+          "obj": 3,
+          "area": 1280,
+          "components": 1,
+          "center_x": 442.73203125,
+          "center_y": 78.09765625,
+          "center_step_px": 2.3524619122689767,
+          "area_change_fraction": 0.064891846921797,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": 919
+        },
+        "67": {
+          "version": "A2",
+          "kind": "LCC",
+          "M": 67,
+          "S": 134,
+          "obj": 3,
+          "area": 1189,
+          "components": 1,
+          "center_x": 402.470984020185,
+          "center_y": 88.2439024390244,
+          "center_step_px": 12.205758927052946,
+          "area_change_fraction": -0.02540983606557377,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": 844
+        }
+      },
+      "keyframe_probe_fractions": {
+        "40": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "41": {
+          "forearm": 1.0
+        },
+        "42": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "hand": 0.0
+        },
+        "44": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "45": {
+          "forearm": 1.0
+        },
+        "46": {
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "47": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "48": {},
+        "49": {},
+        "50": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "53": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "58": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.6666666666666666,
+          "hand": 0.0
+        },
+        "62": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        },
+        "67": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 1.0,
+          "hand": 0.0
+        }
+      },
+      "holdout_palm_mean": 1.0,
+      "holdout_forearm_mean": 1.0
+    }
+  },
+  "B1": {
+    "threshold_npz_sha256": "546c2f40b6dc8c3ca33df964f9a8b7cbb2a3bb0edafc6055942dec52a04ce68e",
+    "threshold": {
+      "major_overlap": 8,
+      "peak_intersection": 234,
+      "selected_frame_stats": {
+        "40": {
+          "version": "B1",
+          "kind": "threshold",
+          "M": 40,
+          "S": 80,
+          "obj": 3,
+          "area": 614,
+          "components": 1,
+          "center_x": 393.3680781758958,
+          "center_y": 138.23941368078175,
+          "center_step_px": 55.15446032863668,
+          "area_change_fraction": -0.584573748308525,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "46": {
+          "version": "B1",
+          "kind": "threshold",
+          "M": 46,
+          "S": 92,
+          "obj": 3,
+          "area": 696,
+          "components": 4,
+          "center_x": 388.0603448275862,
+          "center_y": 105.0632183908046,
+          "center_step_px": 8.790827234278872,
+          "area_change_fraction": -0.13967861557478367,
+          "upper_forearm_intersection_px": 54,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "47": {
+          "version": "B1",
+          "kind": "threshold",
+          "M": 47,
+          "S": 94,
+          "obj": 3,
+          "area": 634,
+          "components": 3,
+          "center_x": 398.42902208201895,
+          "center_y": 98.66561514195584,
+          "center_step_px": 12.183546090374128,
+          "area_change_fraction": -0.08908045977011494,
+          "upper_forearm_intersection_px": 166,
+          "major_overlap": true,
+          "overlap_23_with_4_px": null
+        },
+        "53": {
+          "version": "B1",
+          "kind": "threshold",
+          "M": 53,
+          "S": 106,
+          "obj": 3,
+          "area": 613,
+          "components": 2,
+          "center_x": 397.02773246329525,
+          "center_y": 95.89396411092986,
+          "center_step_px": 2.1617777004769363,
+          "area_change_fraction": -0.045171339563862926,
+          "upper_forearm_intersection_px": 173,
+          "major_overlap": true,
+          "overlap_23_with_4_px": null
+        },
+        "67": {
+          "version": "B1",
+          "kind": "threshold",
+          "M": 67,
+          "S": 134,
+          "obj": 3,
+          "area": 561,
+          "components": 3,
+          "center_x": 388.52762923351156,
+          "center_y": 107.31194295900178,
+          "center_step_px": 15.178783508982546,
+          "area_change_fraction": -0.13292117465224113,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        }
+      },
+      "keyframe_probe_fractions": {
+        "40": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "41": {
+          "forearm": 1.0
+        },
+        "42": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "hand": 0.0
+        },
+        "44": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "45": {
+          "forearm": 1.0
+        },
+        "46": {
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "47": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "48": {},
+        "49": {},
+        "50": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "53": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "58": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "62": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "67": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.00425531914893617,
+          "hand": 0.0
+        }
+      },
+      "holdout_palm_mean": 0.002127659574468085,
+      "holdout_forearm_mean": 1.0
+    },
+    "LCC": {
+      "major_overlap": 0,
+      "peak_intersection": 60,
+      "selected_frame_stats": {
+        "40": {
+          "version": "B1",
+          "kind": "LCC",
+          "M": 40,
+          "S": 80,
+          "obj": 3,
+          "area": 614,
+          "components": 1,
+          "center_x": 393.3680781758958,
+          "center_y": 138.23941368078175,
+          "center_step_px": 55.15446032863668,
+          "area_change_fraction": -0.584573748308525,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "46": {
+          "version": "B1",
+          "kind": "LCC",
+          "M": 46,
+          "S": 92,
+          "obj": 3,
+          "area": 516,
+          "components": 1,
+          "center_x": 373.88953488372096,
+          "center_y": 111.09496124031008,
+          "center_step_px": 8.137988307215991,
+          "area_change_fraction": -0.3621755253399258,
+          "upper_forearm_intersection_px": 54,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "47": {
+          "version": "B1",
+          "kind": "LCC",
+          "M": 47,
+          "S": 94,
+          "obj": 3,
+          "area": 371,
+          "components": 1,
+          "center_x": 421.7897574123989,
+          "center_y": 88.72506738544475,
+          "center_step_px": 52.86627913306182,
+          "area_change_fraction": -0.2810077519379845,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "53": {
+          "version": "B1",
+          "kind": "LCC",
+          "M": 53,
+          "S": 106,
+          "obj": 3,
+          "area": 428,
+          "components": 1,
+          "center_x": 413.5233644859813,
+          "center_y": 88.62383177570094,
+          "center_step_px": 4.748145993181233,
+          "area_change_fraction": 0.12928759894459102,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "67": {
+          "version": "B1",
+          "kind": "LCC",
+          "M": 67,
+          "S": 134,
+          "obj": 3,
+          "area": 500,
+          "components": 1,
+          "center_x": 391.308,
+          "center_y": 103.652,
+          "center_step_px": 13.781960366278755,
+          "area_change_fraction": -0.1610738255033557,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        }
+      },
+      "keyframe_probe_fractions": {
+        "40": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "41": {
+          "forearm": 1.0
+        },
+        "42": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "hand": 0.0
+        },
+        "44": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "45": {
+          "forearm": 1.0
+        },
+        "46": {
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "47": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "48": {},
+        "49": {},
+        "50": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "53": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "58": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "62": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "67": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        }
+      },
+      "holdout_palm_mean": 0.0,
+      "holdout_forearm_mean": 1.0
+    }
+  },
+  "B2": {
+    "threshold_npz_sha256": "cfc2f2ce55193866038837b1ab6979ae03b2cc1a5bc322dc12b6bc536b187afe",
+    "threshold": {
+      "major_overlap": 7,
+      "peak_intersection": 240,
+      "selected_frame_stats": {
+        "40": {
+          "version": "B2",
+          "kind": "threshold",
+          "M": 40,
+          "S": 80,
+          "obj": 3,
+          "area": 614,
+          "components": 1,
+          "center_x": 393.3680781758958,
+          "center_y": 138.23941368078175,
+          "center_step_px": 55.15446032863668,
+          "area_change_fraction": -0.584573748308525,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "46": {
+          "version": "B2",
+          "kind": "threshold",
+          "M": 46,
+          "S": 92,
+          "obj": 3,
+          "area": 539,
+          "components": 1,
+          "center_x": 372.92764378478665,
+          "center_y": 111.82560296846012,
+          "center_step_px": 9.09989118469577,
+          "area_change_fraction": -0.3337453646477132,
+          "upper_forearm_intersection_px": 80,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "47": {
+          "version": "B2",
+          "kind": "threshold",
+          "M": 47,
+          "S": 94,
+          "obj": 3,
+          "area": 767,
+          "components": 3,
+          "center_x": 403.9400260756193,
+          "center_y": 97.26075619295958,
+          "center_step_px": 34.26226228588181,
+          "area_change_fraction": 0.4230055658627087,
+          "upper_forearm_intersection_px": 155,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "53": {
+          "version": "B2",
+          "kind": "threshold",
+          "M": 53,
+          "S": 106,
+          "obj": 3,
+          "area": 682,
+          "components": 2,
+          "center_x": 399.3225806451613,
+          "center_y": 95.20821114369501,
+          "center_step_px": 3.473087774936528,
+          "area_change_fraction": -0.015873015873015872,
+          "upper_forearm_intersection_px": 174,
+          "major_overlap": true,
+          "overlap_23_with_4_px": null
+        },
+        "67": {
+          "version": "B2",
+          "kind": "threshold",
+          "M": 67,
+          "S": 134,
+          "obj": 3,
+          "area": 667,
+          "components": 7,
+          "center_x": 392.16191904047975,
+          "center_y": 103.67316341829086,
+          "center_step_px": 25.075848696253463,
+          "area_change_fraction": -0.3990990990990991,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        }
+      },
+      "keyframe_probe_fractions": {
+        "40": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "41": {
+          "forearm": 1.0
+        },
+        "42": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "hand": 0.0
+        },
+        "44": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "45": {
+          "forearm": 1.0
+        },
+        "46": {
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "47": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "48": {},
+        "49": {},
+        "50": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "53": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "58": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "62": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "67": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.07234042553191489,
+          "hand": 0.0
+        }
+      },
+      "holdout_palm_mean": 0.036170212765957444,
+      "holdout_forearm_mean": 1.0
+    },
+    "LCC": {
+      "major_overlap": 0,
+      "peak_intersection": 80,
+      "selected_frame_stats": {
+        "40": {
+          "version": "B2",
+          "kind": "LCC",
+          "M": 40,
+          "S": 80,
+          "obj": 3,
+          "area": 614,
+          "components": 1,
+          "center_x": 393.3680781758958,
+          "center_y": 138.23941368078175,
+          "center_step_px": 55.15446032863668,
+          "area_change_fraction": -0.584573748308525,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "46": {
+          "version": "B2",
+          "kind": "LCC",
+          "M": 46,
+          "S": 92,
+          "obj": 3,
+          "area": 539,
+          "components": 1,
+          "center_x": 372.92764378478665,
+          "center_y": 111.82560296846012,
+          "center_step_px": 9.09989118469577,
+          "area_change_fraction": -0.3337453646477132,
+          "upper_forearm_intersection_px": 80,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "47": {
+          "version": "B2",
+          "kind": "LCC",
+          "M": 47,
+          "S": 94,
+          "obj": 3,
+          "area": 488,
+          "components": 1,
+          "center_x": 425.3053278688525,
+          "center_y": 88.19672131147541,
+          "center_step_px": 57.460820028694265,
+          "area_change_fraction": -0.09461966604823747,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "53": {
+          "version": "B2",
+          "kind": "LCC",
+          "M": 53,
+          "S": 106,
+          "obj": 3,
+          "area": 488,
+          "components": 1,
+          "center_x": 415.28483606557376,
+          "center_y": 88.23975409836065,
+          "center_step_px": 3.8886814880863816,
+          "area_change_fraction": 0.17307692307692307,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        },
+        "67": {
+          "version": "B2",
+          "kind": "LCC",
+          "M": 67,
+          "S": 134,
+          "obj": 3,
+          "area": 613,
+          "components": 1,
+          "center_x": 394.0293637846656,
+          "center_y": 101.45024469820555,
+          "center_step_px": 23.03300223987066,
+          "area_change_fraction": -0.42870456663560114,
+          "upper_forearm_intersection_px": 0,
+          "major_overlap": false,
+          "overlap_23_with_4_px": null
+        }
+      },
+      "keyframe_probe_fractions": {
+        "40": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "41": {
+          "forearm": 1.0
+        },
+        "42": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "hand": 0.0
+        },
+        "44": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "45": {
+          "forearm": 1.0
+        },
+        "46": {
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "47": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "48": {},
+        "49": {},
+        "50": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "53": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "58": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "62": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.0,
+          "hand": 0.0
+        },
+        "67": {
+          "upper": 0.0,
+          "forearm": 1.0,
+          "palm": 0.03829787234042553,
+          "hand": 0.0
+        }
+      },
+      "holdout_palm_mean": 0.019148936170212766,
+      "holdout_forearm_mean": 1.0
+    }
+  }
+}

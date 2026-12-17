@@ -1,0 +1,16 @@
+{
+  "fbx": {
+    "filename": "xbot.fbx",
+    "frames": 371,
+    "joints": 52,
+    "max_joint_head_delta": 1.9008181952359647e-06,
+    "rms_joint_head_delta": 5.42851459160929e-07
+  },
+  "glb": {
+    "filename": "xbot_verified.glb",
+    "frames": 371,
+    "joints": 52,
+    "max_joint_head_delta": 2.2706266566592827e-05,
+    "rms_joint_head_delta": 6.587706462296345e-06
+  }
+}

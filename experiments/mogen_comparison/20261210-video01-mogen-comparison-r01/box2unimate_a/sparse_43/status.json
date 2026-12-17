@@ -1,0 +1,141 @@
+{
+  "windows": [
+    {
+      "start": 0,
+      "end": 60,
+      "anchors": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        36
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 45,
+      "end": 105,
+      "anchors": [
+        80,
+        88,
+        90,
+        96,
+        104
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 90,
+      "end": 150,
+      "anchors": [
+        90,
+        96,
+        104,
+        112,
+        120,
+        128,
+        135,
+        136,
+        140
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 135,
+      "end": 195,
+      "anchors": [
+        135,
+        136,
+        140,
+        168,
+        176,
+        180,
+        184,
+        192,
+        194
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 180,
+      "end": 240,
+      "anchors": [
+        180,
+        184,
+        192,
+        194,
+        200,
+        208,
+        216,
+        224,
+        225,
+        232,
+        239
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 225,
+      "end": 285,
+      "anchors": [
+        225,
+        232,
+        239,
+        240,
+        248,
+        256,
+        264,
+        270,
+        272,
+        278
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 270,
+      "end": 330,
+      "anchors": [
+        270,
+        272,
+        278,
+        312,
+        315,
+        320,
+        328
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 315,
+      "end": 370,
+      "anchors": [
+        315,
+        320,
+        328,
+        336,
+        344,
+        352,
+        360,
+        368,
+        369
+      ],
+      "kept_error": 0.0
+    }
+  ],
+  "prompt": "a person raises their left arm and then lowers it",
+  "seed": 43,
+  "mode": "sparse",
+  "checkpoint_sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6",
+  "official_asset": "rig52/XBot52.glb",
+  "shape": [
+    371,
+    52,
+    3
+  ],
+  "stats": "mixamo",
+  "scale": 0.8393416707628162,
+  "stitch": "new-windows' 15 overlap outputs dropped",
+  "peak_allocated_bytes": 453797888,
+  "elapsed_note": "see logs"
+}

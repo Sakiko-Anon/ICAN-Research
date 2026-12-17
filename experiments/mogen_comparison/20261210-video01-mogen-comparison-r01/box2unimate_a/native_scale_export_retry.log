@@ -1,0 +1,70 @@
+16:03:46 | INFO: Data are loaded, start creating Blender stuff
+16:03:46 | INFO: Blender create Mesh node Beta_Joints
+16:03:46 | INFO: Blender create Mesh node Beta_Surface
+16:03:46 | INFO: glTF import finished in 0.27s
+INFO Draco mesh compression is available, use library at C:\Program Files\Blender Foundation\Blender 4.5\4.5\scripts\addons_core\io_scene_gltf2\extern_draco.dll
+16:03:53 | INFO: Starting glTF 2.0 export
+16:03:53 | INFO: Extracting primitive: Beta_Joints
+16:03:53 | INFO: Primitives created: 1
+16:03:53 | INFO: Extracting primitive: Beta_Surface
+16:03:53 | INFO: Primitives created: 1
+16:03:54 | INFO: Finished glTF 2.0 export in 1.383521556854248 s
+
+
+FBX export starting... 'D:\\Projects\\SSH\\ican\\experiments\\mogen_comparison\\20261210-video01-mogen-comparison-r01\\box2unimate_a\\smoke_42\\motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.7230 sec.
+16:03:55 | INFO: Data are loaded, start creating Blender stuff
+16:03:55 | INFO: Blender create Mesh node Beta_Joints
+16:03:55 | INFO: Blender create Mesh node Beta_Surface
+16:03:55 | INFO: glTF import finished in 0.34s
+FBX version: 7400
+{'frames': 60, 'joints': 52, 'errors': {'glb': 1.3982498869532944e-06, 'fbx': 2.223221290297301e-06}, 'canonical_rest_max': 1.123379828588352e-06, 'tolerance': 0.001, 'pass_roundtrip': True}
+16:03:57 | INFO: Data are loaded, start creating Blender stuff
+16:03:57 | INFO: Blender create Mesh node Beta_Joints
+16:03:57 | INFO: Blender create Mesh node Beta_Surface
+16:03:57 | INFO: glTF import finished in 0.28s
+16:04:36 | INFO: Starting glTF 2.0 export
+16:04:36 | INFO: Extracting primitive: Beta_Joints
+16:04:36 | INFO: Primitives created: 1
+16:04:36 | INFO: Extracting primitive: Beta_Surface
+16:04:36 | INFO: Primitives created: 1
+16:04:39 | INFO: Finished glTF 2.0 export in 2.910982131958008 s
+
+
+FBX export starting... 'D:\\Projects\\SSH\\ican\\experiments\\mogen_comparison\\20261210-video01-mogen-comparison-r01\\box2unimate_a\\fixed_ik\\motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 1.3599 sec.
+16:04:40 | INFO: Data are loaded, start creating Blender stuff
+16:04:40 | INFO: Blender create Mesh node Beta_Joints
+16:04:40 | INFO: Blender create Mesh node Beta_Surface
+16:04:41 | INFO: glTF import finished in 0.22s
+FBX version: 7400
+{'frames': 371, 'joints': 52, 'errors': {'glb': 1.3287959581379864e-06, 'fbx': 1.972265930402878e-06}, 'canonical_rest_max': 1.123379828588352e-06, 'tolerance': 0.001, 'pass_roundtrip': True}
+16:04:43 | INFO: Data are loaded, start creating Blender stuff
+16:04:43 | INFO: Blender create Mesh node Beta_Joints
+16:04:43 | INFO: Blender create Mesh node Beta_Surface
+16:04:43 | INFO: glTF import finished in 0.22s
+16:05:30 | INFO: Starting glTF 2.0 export
+16:05:31 | INFO: Extracting primitive: Beta_Joints
+16:05:31 | INFO: Primitives created: 1
+16:05:31 | INFO: Extracting primitive: Beta_Surface
+16:05:31 | INFO: Primitives created: 1
+16:05:32 | INFO: Finished glTF 2.0 export in 1.9305455684661865 s
+
+
+FBX export starting... 'D:\\Projects\\SSH\\ican\\experiments\\mogen_comparison\\20261210-video01-mogen-comparison-r01\\box2unimate_a\\linear_fixed_ik\\motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.9028 sec.
+16:05:33 | INFO: Data are loaded, start creating Blender stuff
+16:05:33 | INFO: Blender create Mesh node Beta_Joints
+16:05:33 | INFO: Blender create Mesh node Beta_Surface
+16:05:34 | INFO: glTF import finished in 0.17s
+FBX version: 7400
+{'frames': 371, 'joints': 52, 'errors': {'glb': 1.3287959581379864e-06, 'fbx': 1.972265930402878e-06}, 'canonical_rest_max': 1.123379828588352e-06, 'tolerance': 0.001, 'pass_roundtrip': True}
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+
+Blender quit

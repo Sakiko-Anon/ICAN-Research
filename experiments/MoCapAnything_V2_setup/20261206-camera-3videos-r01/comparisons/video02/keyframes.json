@@ -1,0 +1,172 @@
+{
+  "video": "video02",
+  "fps": 30,
+  "frame_index_base": 0,
+  "amplitude_definition": "RMS change from frame 0 of wrist-minus-shoulder and ankle-minus-hip vectors, both sides; centered 9-frame mean, edge replication.",
+  "frames": [
+    {
+      "frame_0based": 0,
+      "time_seconds": 0.0,
+      "reasons": [
+        "起始帧"
+      ],
+      "limb_amplitude_native": 0.0,
+      "smoothed_amplitude_native": 0.0077150835925187435
+    },
+    {
+      "frame_0based": 35,
+      "time_seconds": 1.1666666666666667,
+      "reasons": [
+        "动作开始代表帧：幅度变化较快，原画面可见操作者开始拨动腿部"
+      ],
+      "limb_amplitude_native": 0.09465960121201336,
+      "smoothed_amplitude_native": 0.0951312144735149
+    },
+    {
+      "frame_0based": 37,
+      "time_seconds": 1.2333333333333334,
+      "reasons": [
+        "全片四个连续区间之一的幅度变化最快点"
+      ],
+      "limb_amplitude_native": 0.12002843372318393,
+      "smoothed_amplitude_native": 0.1122430853483816
+    },
+    {
+      "frame_0based": 41,
+      "time_seconds": 1.3666666666666667,
+      "reasons": [
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.13281640085340127,
+      "smoothed_amplitude_native": 0.12673996284446606
+    },
+    {
+      "frame_0based": 103,
+      "time_seconds": 3.433333333333333,
+      "reasons": [
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.1817794416280269,
+      "smoothed_amplitude_native": 0.21061756377703525
+    },
+    {
+      "frame_0based": 111,
+      "time_seconds": 3.7,
+      "reasons": [
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.2397566108686285,
+      "smoothed_amplitude_native": 0.2534938597350347
+    },
+    {
+      "frame_0based": 114,
+      "time_seconds": 3.8,
+      "reasons": [
+        "全片四个连续区间之一的幅度变化最快点"
+      ],
+      "limb_amplitude_native": 0.2349878498870906,
+      "smoothed_amplitude_native": 0.22466774963416453
+    },
+    {
+      "frame_0based": 159,
+      "time_seconds": 5.3,
+      "reasons": [
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.23937126247131857,
+      "smoothed_amplitude_native": 0.22655725502618987
+    },
+    {
+      "frame_0based": 246,
+      "time_seconds": 8.2,
+      "reasons": [
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.2836886192627909,
+      "smoothed_amplitude_native": 0.28411791015706434
+    },
+    {
+      "frame_0based": 302,
+      "time_seconds": 10.066666666666666,
+      "reasons": [
+        "全片四个连续区间之一的幅度变化最快点"
+      ],
+      "limb_amplitude_native": 0.3923266150187305,
+      "smoothed_amplitude_native": 0.3611870439317467
+    },
+    {
+      "frame_0based": 306,
+      "time_seconds": 10.2,
+      "reasons": [
+        "遮挡或跟踪失效候选：现有 DancingBox 诊断的最大部件框中心跳变到达帧",
+        "严重遮挡代表帧：原画面中操作者的手遮住抬起的腿部及其关节"
+      ],
+      "limb_amplitude_native": 0.4230174867428415,
+      "smoothed_amplitude_native": 0.4250512167434267
+    },
+    {
+      "frame_0based": 307,
+      "time_seconds": 10.233333333333333,
+      "reasons": [
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.42960526376313835,
+      "smoothed_amplitude_native": 0.43412509004097277
+    },
+    {
+      "frame_0based": 311,
+      "time_seconds": 10.366666666666667,
+      "reasons": [
+        "四肢幅度平滑曲线全局峰值",
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.4739914746966453,
+      "smoothed_amplitude_native": 0.4497688168671079
+    },
+    {
+      "frame_0based": 314,
+      "time_seconds": 10.466666666666667,
+      "reasons": [
+        "遮挡或跟踪失效候选：DancingBox 同帧最多 1 个部件框置零，取其中四肢幅度最大帧"
+      ],
+      "limb_amplitude_native": 0.4458288711649939,
+      "smoothed_amplitude_native": 0.43799111970598537
+    },
+    {
+      "frame_0based": 319,
+      "time_seconds": 10.633333333333333,
+      "reasons": [
+        "回落：主峰后首次降至峰值的 75% 或以下"
+      ],
+      "limb_amplitude_native": 0.30949936963374064,
+      "smoothed_amplitude_native": 0.31664125391470704
+    },
+    {
+      "frame_0based": 320,
+      "time_seconds": 10.666666666666666,
+      "reasons": [
+        "全片四个连续区间之一的幅度变化最快点"
+      ],
+      "limb_amplitude_native": 0.2585112851622945,
+      "smoothed_amplitude_native": 0.2893891104645648
+    },
+    {
+      "frame_0based": 359,
+      "time_seconds": 11.966666666666667,
+      "reasons": [
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.21105342389506768,
+      "smoothed_amplitude_native": 0.197655254198992
+    },
+    {
+      "frame_0based": 410,
+      "time_seconds": 13.666666666666666,
+      "reasons": [
+        "结束帧"
+      ],
+      "limb_amplitude_native": 0.07657312263173005,
+      "smoothed_amplitude_native": 0.07716737120189336
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.long` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+{
+  "winner": [
+    8,
+    3
+  ],
+  "score": 0.10000541781397482,
+  "pairing_count": 10,
+  "overlap": 30,
+  "yaw": 0.26977512742296056,
+  "translation": [
+    -0.24780034362635373,
+    0.061727434396743885,
+    0.11757134424028495
+  ],
+  "bvh_roundtrip_max_abs20": 8.32193819095719e-07,
+  "bvh_roundtrip_max_abs30": 8.4055534412989e-07,
+  "method": "Hungarian matching with body yaw/translation overlap distance and left-arm guide-height correlation. Winning local rotations obtained with official point-to-BVH IK (foot lock off); align root, SLERP overlap and resampling.",
+  "source_frames": 371
+}

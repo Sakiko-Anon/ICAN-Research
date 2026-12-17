@@ -1,0 +1,36 @@
+16:00:52 | INFO: Data are loaded, start creating Blender stuff
+16:00:52 | INFO: Blender create Mesh node Beta_Joints
+16:00:52 | INFO: Blender create Mesh node Beta_Surface
+16:00:53 | INFO: glTF import finished in 0.10s
+INFO Draco mesh compression is available, use library at C:\Program Files\Blender Foundation\Blender 4.5\4.5\scripts\addons_core\io_scene_gltf2\extern_draco.dll
+16:01:24 | INFO: Starting glTF 2.0 export
+16:01:24 | INFO: Extracting primitive: Beta_Joints
+16:01:24 | INFO: Primitives created: 1
+16:01:24 | INFO: Extracting primitive: Beta_Surface
+16:01:24 | INFO: Primitives created: 1
+16:01:26 | INFO: Finished glTF 2.0 export in 2.450413942337036 s
+
+
+FBX export starting... 'D:\\Projects\\SSH\\ican\\experiments\\mogen_comparison\\20261210-video01-mogen-comparison-r01\\box2unimate_a\\fixed_ik\\motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.8849 sec.
+16:01:27 | INFO: Data are loaded, start creating Blender stuff
+16:01:27 | INFO: Blender create Mesh node Beta_Joints
+16:01:27 | INFO: Blender create Mesh node Beta_Surface
+16:01:27 | INFO: glTF import finished in 0.16s
+FBX version: 7400
+{'frames': 371, 'joints': 52, 'errors': {'glb': 1.2158436721372546e-06, 'fbx': 0.07022829415530646}, 'canonical_rest_max': 8.598116584801459e-07, 'tolerance': 0.001, 'pass_roundtrip': False}
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+Traceback (most recent call last):
+  File "D:\Projects\SSH\ican\experiments\mogen_comparison\20261210-video01-mogen-comparison-r01\box2unimate_a\export.py", line 66, in <module>
+    for name in sys.argv[sys.argv.index("--")+1:]:export(name)
+                                                  ^^^^^^^^^^^^
+  File "D:\Projects\SSH\ican\experiments\mogen_comparison\20261210-video01-mogen-comparison-r01\box2unimate_a\export.py", line 65, in export
+    assert result["pass_roundtrip"],result
+           ~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: {'frames': 371, 'joints': 52, 'errors': {'glb': 1.2158436721372546e-06, 'fbx': 0.07022829415530646}, 'canonical_rest_max': 8.598116584801459e-07, 'tolerance': 0.001, 'pass_roundtrip': False}
+
+Error: script failed, file: 'experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/export.py', exiting.
+
+Blender quit

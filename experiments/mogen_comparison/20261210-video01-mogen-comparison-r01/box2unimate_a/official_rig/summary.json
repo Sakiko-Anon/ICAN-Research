@@ -1,0 +1,42 @@
+{
+  "name": "X_Bot",
+  "profile": "general",
+  "inputs": [
+    "/mnt/d/Projects/SSH/ican/provided_models/X-Bot/X Bot.fbx"
+  ],
+  "annotate": "rule",
+  "profile_auto": true,
+  "annotate_names": "rule",
+  "annotate_face": "rule",
+  "animated": false,
+  "n_joints_export": 65,
+  "rig_glb": null,
+  "stats_dataset": "general",
+  "dropped_translation": {
+    "max_share_of_extent": 0.0,
+    "clip": null,
+    "joint": null
+  },
+  "face_pair": {
+    "r_hip": {
+      "raw": "mixamorig:RightUpLeg",
+      "clean": "Right Thigh"
+    },
+    "l_hip": {
+      "raw": "mixamorig:LeftUpLeg",
+      "clean": "Left Thigh"
+    },
+    "source": "thigh"
+  },
+  "annotation_notes": [
+    "sources: joint names rule, face pair rule"
+  ],
+  "stage": "review",
+  "review": {
+    "annotation": "/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/official_rig/annotation.json",
+    "flagged_joints": 0,
+    "face_pair_flagged": false,
+    "resume": "python -m data_process.rig_preprocess run --input '/mnt/d/Projects/SSH/ican/provided_models/X-Bot/X Bot.fbx' --output_dir /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/official_rig --profile general --annotation /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/official_rig/annotation.json"
+  },
+  "notes": []
+}

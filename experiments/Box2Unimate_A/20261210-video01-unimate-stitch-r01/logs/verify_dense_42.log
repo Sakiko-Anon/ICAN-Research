@@ -1,0 +1,5 @@
+dense_42_hard_vs_blend 371 frames 30/1 h264
+dense_42_hard_vs_conditioned 371 frames 30/1 h264
+dense_42_four_way 371 frames 30/1 h264
+dense_42_seven_seams_slow 182 frames 10/1 h264
+exit_code=0

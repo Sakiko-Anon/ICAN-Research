@@ -1,0 +1,38 @@
+[
+  {
+    "video": "video01",
+    "input_frames": {
+      "Normalized source": 371,
+      "DancingBox comparison": 371,
+      "MAV2 skeleton / camera": 371,
+      "MAV2 character": 371
+    },
+    "output_frames": 371,
+    "fps": 30,
+    "dancingbox_mocap_fps": 15.0
+  },
+  {
+    "video": "video02",
+    "input_frames": {
+      "Normalized source": 411,
+      "DancingBox comparison": 411,
+      "MAV2 skeleton / camera": 411,
+      "MAV2 character": 411
+    },
+    "output_frames": 411,
+    "fps": 30,
+    "dancingbox_mocap_fps": 15.0
+  },
+  {
+    "video": "video03",
+    "input_frames": {
+      "Normalized source": 362,
+      "DancingBox comparison": 362,
+      "MAV2 skeleton / camera": 362,
+      "MAV2 character": 362
+    },
+    "output_frames": 362,
+    "fps": 30,
+    "dancingbox_mocap_fps": 30.0
+  }
+]

@@ -1,0 +1,32 @@
+Sun Dec  6 23:11:13 CST 2026
+Sun Dec  6 23:11:13 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 615.65.06              KMD Version: 616.56        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5060 ...    On  |   00000000:01:00.0  On |                  N/A |
+| N/A   60C    P4             17W /   70W |    2197MiB /   8151MiB |      5%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+---
+3.10.22 | packaged by conda-forge | (main, Oct  6 2026, 23:02:24) [GCC 14.4.0]
+2.9.0+cu128 12.8 True NVIDIA GeForce RTX 5060 Laptop GPU
+---
+c99fb22c2f6001958c73c197065322b98ca0b93b
+## main...origin/main
+?? .setup_work/
+?? setup_docs/
+f201f553225e937c743486db05c1edf10af37dce096d0c0e8722dda90de0b28f  checkpoints/video2pos2rot_epoch60.pt
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/scripts/bootstrap_inputs.sh: line 34: /mnt/c/Program Files/Blender Foundation/Blender 4.5/blender.exe: cannot execute binary file: Exec format error
+/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/scripts/bootstrap_inputs.sh: line 35: ffmpeg: command not found

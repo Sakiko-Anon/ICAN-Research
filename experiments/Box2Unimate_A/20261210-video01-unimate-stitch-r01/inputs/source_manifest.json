@@ -1,0 +1,374 @@
+{
+  "directory": "/mnt/d/Projects/SSH/ican",
+  "files": {
+    "dancingbox/results_5090/camera_tests/video_01/input/processed_h264.mp4": {
+      "bytes": 19323760,
+      "sha256": "d7b88a64c07897921aabf212275d05bae4dec943e23531712b52ddbd6c5050ef"
+    },
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/bbox/bbox_validity.csv": {
+      "bytes": 200433,
+      "sha256": "68bebe0071f44c8742387128f0f622ebe5f94ff3ea70641dbc2ef71d26dd85ce"
+    },
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/bbox/bboxs_clean.npy": {
+      "bytes": 71552,
+      "sha256": "e68b0c88f634f1599d4e31680c3d22c140a270f2a37f5d3b3ed6bdc481d0a0a5"
+    },
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/delivery_reviewed/source_mapping_30fps.csv": {
+      "bytes": 105166,
+      "sha256": "fe57e7f14cbe80b462e98995125b8c38e4045d9d807eedcfa17fd9d2401564a9"
+    },
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/delivery_reviewed/xbot_ik_condition.npz": {
+      "bytes": 388219,
+      "sha256": "d2ab580924a1b2788ca45586398f0c36537b0cc2811a8d3dfb60a1cfa05650cf"
+    },
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/native_delivery_reviewed/xbot_motion_features.npz": {
+      "bytes": 1393788,
+      "sha256": "0c0dce730f286d62c34fd5e83c6044edf1b35008639da163f9defba378363c84"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/comparison_proxy.npz": {
+      "bytes": 10427,
+      "sha256": "62ce55fd9d4ba4a5feb108d3169c338e9ad50865442ab6c825119d2d22b33964"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/export_verification.json": {
+      "bytes": 227,
+      "sha256": "71291fa4155a8b0b3cb24786092759597b725706a620feabad4fa579b80a2f80"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/motion.fbx": {
+      "bytes": 3250700,
+      "sha256": "48ac2d6a2c5aec71f051ea09394d894ac6cdf7e4d58ddd1cd52bfa6af0a2c7b1"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/motion.glb": {
+      "bytes": 2065452,
+      "sha256": "fc2ee5f4d13649c5581665622c9a3921dbd4d436636aede6798967260d893afc"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/motion.npz": {
+      "bytes": 1090968,
+      "sha256": "c549dc3117c8c5cfbf1c5295875aeb120e23ebc87fa988f125e5682b3b446ac2"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/readback_fbx.npz": {
+      "bytes": 1099263,
+      "sha256": "5960b45f5df95e0372d97cffcee4b7fd59bd318ea7c1bc24b95956ffb0020dbc"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/readback_glb.npz": {
+      "bytes": 1099263,
+      "sha256": "9b881d8df6649a333267675eb9263669b99cfa1aadd040b0e4b544602b8ae4c6"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/status.json": {
+      "bytes": 5567,
+      "sha256": "765ae5bba9bfb276ce3e631d07043fc136a28049bac1d1bc5b883cfb7e18d8d7"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_000.npz": {
+      "bytes": 319619,
+      "sha256": "00fd32564feaa56198582e5a8c02b81986b93841376435aeee15eaaec7df6cfc"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_045.npz": {
+      "bytes": 319336,
+      "sha256": "fe41a2eff323608ed7a4fa9bcdd3c74355ee61c7ede0bdfdba11cc869218526f"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_090.npz": {
+      "bytes": 319683,
+      "sha256": "50eefb53c8f93ed02729964b54a6252907edad9c9af067b8c732f537f6155582"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_135.npz": {
+      "bytes": 319476,
+      "sha256": "1a8095db20725e0299a025b6d6d2eabc03fac55addcc3b8e7d45e89ee99bcea5"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_180.npz": {
+      "bytes": 319479,
+      "sha256": "b686897d9096bfef2643e345212cfde2d0516da5b8106bd42aa9437b7b6e9b38"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_225.npz": {
+      "bytes": 319471,
+      "sha256": "add7d2e46d3508629bb6ea70ea3f6716b68605ed5926d2b3e4c693d6776a3b61"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_270.npz": {
+      "bytes": 319337,
+      "sha256": "fdb46b5d0e4258f16de9f06cfcb6c39babf8ba7ad29c2bab5d7d53d3d0669536"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_315.npz": {
+      "bytes": 293363,
+      "sha256": "781941793bb8d9eb60748969d78d69ff7921455ba93b28f70bde767bac1b404e"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/export_verification.json": {
+      "bytes": 228,
+      "sha256": "0ddfbc7bd4f40b7c572ea770da6c3a0edba752b7c4bf2bc2540d4beac1001478"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/motion.fbx": {
+      "bytes": 3249548,
+      "sha256": "908795b4422d107ed78748042df231aefd85b0ddf74861af45eb44eb3cb58d1a"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/motion.glb": {
+      "bytes": 2065444,
+      "sha256": "f5312b5a5dd3647d1d8b998a75201631395b3a277394f05420ac36b5af04038e"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/motion.npz": {
+      "bytes": 1090968,
+      "sha256": "506c49f2e2fb7db5961ef50ad36b1438c65f5399a25e5c72c1970faeb04650f9"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/readback_fbx.npz": {
+      "bytes": 1099263,
+      "sha256": "fdf816859027634fbf1c5086371198e844f4a85895b6b2666bca5cba68e2b2ad"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/readback_glb.npz": {
+      "bytes": 1099263,
+      "sha256": "cc35319b50f01bf87907fadb6c9da016e9f67ca574118731c681283edc3c8859"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/status.json": {
+      "bytes": 5567,
+      "sha256": "fc4bfa790f3884bfaf01aa58ff73e8f4fca995178f60bb865208987e56d85a33"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_000.npz": {
+      "bytes": 319432,
+      "sha256": "d4fbc0f3ad2fc706784fc679b978dab7ca83082b4b9b1a0337698139c4e2fb02"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_045.npz": {
+      "bytes": 319440,
+      "sha256": "dbea6f50df9f7c81d6636745e632fbc9d1f6a396de6d11c129f94739f06fa8cd"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_090.npz": {
+      "bytes": 319573,
+      "sha256": "e4d99eed084c708d15bc01cf482d83d1ddf2a07d865ee41e19ef757374c90964"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_135.npz": {
+      "bytes": 319403,
+      "sha256": "26c39e16a76cd8a11adce7edfeade16ed157099e285ab4efbba400783582dc4f"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_180.npz": {
+      "bytes": 319300,
+      "sha256": "8a22b27997a83e595f8f03dac1d063df1b08e2b1ecdb2c7ffe631d27a62ac4b9"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_225.npz": {
+      "bytes": 319435,
+      "sha256": "462fde5b36b419a96636fab601e390dd0a86f89bb6c8740261f6ea0ddf27579d"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_270.npz": {
+      "bytes": 319012,
+      "sha256": "4b71fead2e44242a7b40c694fdd49617be1d55fa7f6a94273fdd2a335e855a80"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_315.npz": {
+      "bytes": 293432,
+      "sha256": "cdf46da119561f24d3da1ce75892824a22418be3b6dad45fff4579e5f12c7849"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/export.py": {
+      "bytes": 4188,
+      "sha256": "bdbe127df131feb9bcea1b6bd6d8172a85bd45fe86f668cbd612889d66f88fe2"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/fixed_ik/export_verification.json": {
+      "bytes": 227,
+      "sha256": "352ec89cf737196c6d0a68a0de493d4fcf1576f682ac502f0a66374f41f1856f"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/fixed_ik/motion.npz": {
+      "bytes": 1101385,
+      "sha256": "ad3e6c1a431018f7413429acc0c4c2b81f66c82084639ff2f534659348d9bf9a"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/fixed_ik/readback_glb.npz": {
+      "bytes": 1099263,
+      "sha256": "339a291fa0a47cd75d02b11675db2ad4d8cad35e9991b725eda1b6576894574b"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/input_contract.json": {
+      "bytes": 2415,
+      "sha256": "922777de16525af1c57f20927ccd9dca3594c73edd009670b55c8873866eca88"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/linear_fixed_ik/export_verification.json": {
+      "bytes": 227,
+      "sha256": "352ec89cf737196c6d0a68a0de493d4fcf1576f682ac502f0a66374f41f1856f"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/linear_fixed_ik/motion.npz": {
+      "bytes": 1101385,
+      "sha256": "c51a15194969c2cba46e09e3c90fa30972185e1a867875d540ec83be10937e6d"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/linear_fixed_ik/readback_glb.npz": {
+      "bytes": 1099263,
+      "sha256": "532b7cbd6d8a93203d56194f602453257f5d98e70f062bd5bef53e72a7c11e43"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/quality_metrics.json": {
+      "bytes": 2922,
+      "sha256": "a54445c2cceaae25913dc327a7f15d3b43e5b8b553ad953bfd7916c56d504bcd"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/ric_fk_diagnostics.json": {
+      "bytes": 4956,
+      "sha256": "995569f0a53914ab524b817d04ab74596ba65c17e3da78e445830a7504cd40cd"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/XBot52.glb": {
+      "bytes": 1790972,
+      "sha256": "7e3999df562b7d27033b151c5512388d6f56ad1c108729de65b8f4b0dd777972"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/cond.npy": {
+      "bytes": 25302,
+      "sha256": "e4151f94a44c0b47da4751792eee97bf59508a752c6bd3752963d5f20784c0e8"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sample_52.py": {
+      "bytes": 6551,
+      "sha256": "d61765e733398f1ff5a22f7c047f2d23d8e32a5a589e466eec947e8a048ec073"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/export_verification.json": {
+      "bytes": 228,
+      "sha256": "4ca99303803a8b4a377a71d6bfb50925f9e9481ba44c62b0ddc2386d077384bd"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/motion.fbx": {
+      "bytes": 3250108,
+      "sha256": "d141f1b7d8cdb7ba4d3791e37ce7124a37bd72788be73a152aea4038a5a10578"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/motion.glb": {
+      "bytes": 2065448,
+      "sha256": "4e54ea08d595b3200948fc541a997059cfd8dd4406055b7f17f7795f9e528155"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/motion.npz": {
+      "bytes": 1090968,
+      "sha256": "b0e0ec53f4a6fe8515f682b99d8c91c5727524dec23c61777fe9e21fe20eb5e2"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/readback_fbx.npz": {
+      "bytes": 1099263,
+      "sha256": "003463ab89ee4ba2907928ec152e26d6930b587f933036b39855d4cb08353c01"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/readback_glb.npz": {
+      "bytes": 1099263,
+      "sha256": "6e234f5a84d2fbe18c64386e0a209fb0c34385d123d70eddf4be142a16805b8d"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/status.json": {
+      "bytes": 2121,
+      "sha256": "c1699928518c5aa3b862500fd39a3f8af715f6c27dc68e0def645945688f3a95"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_000.npz": {
+      "bytes": 319558,
+      "sha256": "691fd28d580585dca674a8e58fb1d5f7cd91e2bed9e3af9512d47383851dd88e"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_045.npz": {
+      "bytes": 319320,
+      "sha256": "b938aadd9d08ff9382b6762a2e39b9e92a24d5fbf446af9b0f443190ebb31010"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_090.npz": {
+      "bytes": 319608,
+      "sha256": "ee58e126d57e5853457a8ecb09eb9f91e398f09f4c32213c1562f39e549732e0"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_135.npz": {
+      "bytes": 319415,
+      "sha256": "d1ed2cf3191a37f5e2eaf09043de76d760329dac5395e4ff81d3fd5fe2ddb211"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_180.npz": {
+      "bytes": 319402,
+      "sha256": "c251d021d6b1c73cfdeaeb7324fa700f469ec8149aa7fc37b5724285479ddafc"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_225.npz": {
+      "bytes": 319383,
+      "sha256": "3d11f49ac72665c279bc4dfb2b3c2eb9c8abe9f2a50df8652d0cc30dbbfd4bc4"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_270.npz": {
+      "bytes": 319255,
+      "sha256": "e3a8e13d00aabba2834b31571d64a0574d7d052d39182d41a58c1e632ac46b50"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_315.npz": {
+      "bytes": 293383,
+      "sha256": "2a4e5ba940c2baaa1083d2056c10e9e8ceb40aa48f35685afe9993928ec5ee7d"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/export_verification.json": {
+      "bytes": 227,
+      "sha256": "3647c5a28a814c9b7cd7edfb116ee51a69f24baa9a968b2ae4367fe4edb0c00f"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/motion.fbx": {
+      "bytes": 3249132,
+      "sha256": "38dde313b17e5fd9959525120ab2f97f25bb6d93eed202788c6c0c2d423c49d9"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/motion.glb": {
+      "bytes": 2065448,
+      "sha256": "1e96476e21b573b4efea1cc79ddc029a080e11a4f4148f1347c8ff48dcbf6d40"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/motion.npz": {
+      "bytes": 1090968,
+      "sha256": "a9dd22422c36afbdaeae2001627dc7fc3947c0f12568eb38af2d220dbd9e2111"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/readback_fbx.npz": {
+      "bytes": 1099263,
+      "sha256": "8f4a45decadec2cf11ebf9c19a14d6f9a17cd10a15b1edc9d2376b111088856e"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/readback_glb.npz": {
+      "bytes": 1099263,
+      "sha256": "544cd579632a0d904471941b952776129aba5f2032ced0d562a8d6e9ce017cf0"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/status.json": {
+      "bytes": 2121,
+      "sha256": "f35091c74517364f4fa01f809defc3a74c362c993c46ad9672f185c90bcc6d24"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_000.npz": {
+      "bytes": 319496,
+      "sha256": "2e9c929214910ceda01373778c135c2fa36ef087ede842046447c39384ee182c"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_045.npz": {
+      "bytes": 319476,
+      "sha256": "c908eb45eb19c15927ba161e37aada488d30beae209871b995cfef85394f8639"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_090.npz": {
+      "bytes": 319635,
+      "sha256": "c10821bd51499a82f45bca3f395cef2173c5ace125ce5be7bfb4363eb94b54a2"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_135.npz": {
+      "bytes": 319425,
+      "sha256": "36d768317cf498bbac280ca9a0cb6714acb4a002d95eb7fa9fa83208e0535f53"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_180.npz": {
+      "bytes": 319310,
+      "sha256": "610c050ff01e8e1dee3e208021c7d4378949f0c994d85b6a0ab3348b55bc321b"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_225.npz": {
+      "bytes": 319403,
+      "sha256": "47f6b18623a1aa856d624e8b03f5cccdc656d0864bad66618c71f764d7b7feaa"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_270.npz": {
+      "bytes": 319003,
+      "sha256": "77ef84f39bc593422425fd619f9f47f0ff3699ae5916dbb0138f8b85100a486d"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_315.npz": {
+      "bytes": 293419,
+      "sha256": "d843018cfd25d83080e07adc627ed42eba01bb60991a586e388e38bde7af6b7a"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/comparison/keyframes/source_labels.csv": {
+      "bytes": 1741,
+      "sha256": "92cb3bf8ca06046effe7105af3e0f7eb0eddae8a70786ff4d6316485183bd094"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/inputs/frame_mapping.csv": {
+      "bytes": 32182,
+      "sha256": "5e0a99911aed02b807a1f0a25a42fe32f81e792ed0e9782e9194fb939db954e7"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/manifest.json": {
+      "bytes": 68962,
+      "sha256": "81411ff2439ed801bf67fd9b5a5f5cb95aa7123f262f173367845c3e99f14c7b"
+    },
+    "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt": {
+      "bytes": 1185836040,
+      "sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6"
+    },
+    "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json": {
+      "bytes": 2946,
+      "sha256": "bb5bf6a3aa2312e019ea374bc622c1bfab750a7e7bdfeb078600cb630002677e"
+    },
+    "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/dataset_stats.npy": {
+      "bytes": 950,
+      "sha256": "0ff2b9ef3ea9a15b024ab0670e55f659478251501e5596f9011d5bca4cf67773"
+    },
+    "unimate/UniMate_Local/UniMate/unimate/inference/generate.py": {
+      "bytes": 4798,
+      "sha256": "742b0c009ce923e6419fc56be5bf1488a072ffde09841f5691a005bd4c00bf6e"
+    },
+    "unimate/UniMate_Local/UniMate/unimate/inference/motion_inbetweening.py": {
+      "bytes": 8197,
+      "sha256": "ec02743b5a1e485f47829ea04973341e4bc17eef952672000a8452b8dccad380"
+    },
+    "unimate/UniMate_Local/UniMate/unimate/utils/motion_utils.py": {
+      "bytes": 16732,
+      "sha256": "382a5659db329046b392834564a4ea2f21a65f9a0f32076a9d8a2e8b601901fd"
+    },
+    "unimate/UniMate_Local/UniMate/unimate/utils/rotation_conversions.py": {
+      "bytes": 7055,
+      "sha256": "aea386e9e2cda472f067b7ccf7a6b62494dbf5d754a6a7e3d46e4bf5a1780aa8"
+    }
+  },
+  "historical_verified_matches": {
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/native_delivery_reviewed/xbot_motion_features.npz": true,
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/delivery_reviewed/source_mapping_30fps.csv": true,
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/delivery_reviewed/xbot_ik_condition.npz": true,
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/bbox/bboxs_clean.npy": true,
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/bbox/bbox_validity.csv": true,
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/cond.npy": true,
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/XBot52.glb": true
+  }
+}

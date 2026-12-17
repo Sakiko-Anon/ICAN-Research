@@ -1,0 +1,74 @@
+{
+  "mask_variant": "B1",
+  "scope": "diagnostic with acceptance gating",
+  "anchors": {
+    "0": [
+      0,
+      1,
+      2
+    ],
+    "40": [
+      1,
+      2
+    ],
+    "94": [
+      2
+    ]
+  },
+  "reviews": {
+    "left_forearm": [
+      [
+        20,
+        20,
+        "uncertain wood at thumb edge",
+        "UNCERTAIN"
+      ],
+      [
+        21,
+        37,
+        "r02 adjudicated fully occluded forearm (not mask failure)",
+        "OCCLUDED"
+      ],
+      [
+        38,
+        39,
+        "elbow-only or tiny forearm; raw historical ID3 spills to upper arm",
+        "UNCERTAIN"
+      ],
+      [
+        117,
+        145,
+        "visible palm fused to forearm across rotation in baseline keyframe overlays",
+        "UNCERTAIN"
+      ],
+      [
+        146,
+        185,
+        "withdrawal, distal occlusion and persistent ID3/ID2 aliasing in baseline",
+        "UNCERTAIN"
+      ]
+    ],
+    "left_upper_arm": [
+      [
+        146,
+        151,
+        "part identity or extent ambiguous with hand during withdrawal",
+        "UNCERTAIN"
+      ],
+      [
+        152,
+        154,
+        "shared source clip has unverified 3D/depth changes at M153",
+        "UNCERTAIN"
+      ],
+      [
+        165,
+        185,
+        "baseline overlap on release; do not assert separate upper-arm identity",
+        "UNCERTAIN"
+      ]
+    ],
+    "torso": []
+  },
+  "note": "Baseline diagnostic tracking licensed by current user request, anchored only where identity is visible, not a quality pass. M94 forearm anchor samples visible cuff only, no claim entire link visible."
+}

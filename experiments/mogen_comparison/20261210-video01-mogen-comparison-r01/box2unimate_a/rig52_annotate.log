@@ -1,0 +1,32 @@
+2026-12-10 15:58:40.655 | INFO     | data_process.rig_preprocess.pipeline:preprocess:349 - profile: general (auto)
+2026-12-10 15:58:40.729 | INFO     | data_process.motion_export.export_general:export_asset:154 - Processing asset: /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/XBot52.fbx
+2026-12-10 15:58:40.943 | INFO     | data_process.utils.blender_export:load_scene:1148 - Using armature: Armature, bones=52
+2026-12-10 15:58:40.944 | INFO     | data_process.utils.blender_export:load_scene:1153 - Using mesh: Beta_Surface, vertices=14232
+2026-12-10 15:58:40.944 | INFO     | data_process.motion_export.export_general:export_asset:168 - Total actions to export: 0
+2026-12-10 15:58:40.944 | INFO     | data_process.motion_export.export_general:export_asset:170 - No actions in /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/XBot52.fbx; skipping.
+2026-12-10 15:58:41.162 | INFO     | data_process.utils.blender_export:load_scene:1148 - Using armature: Armature, bones=52
+2026-12-10 15:58:41.162 | INFO     | data_process.utils.blender_export:load_scene:1153 - Using mesh: Beta_Surface, vertices=14232
+2026-12-10 15:58:41.170 | INFO     | data_process.utils.blender_export:prune_secondary_roots:548 - Only one or no root bone found. Skipping prune_secondary_roots.
+2026-12-10 15:58:41.213 | INFO     | data_process.utils.blender_export:prune_skeleton_shared:926 - Pruning summary: {'leaf': 0, 'root_promoted': 0, 'passthrough': 0}, final joints: 52
+2026-12-10 15:58:41.288 | INFO     | data_process.utils.blender_export:save_motion:1287 - Saved motion data: /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export/motions/XBot52-rest_pose.npz
+2026-12-10 15:58:41.319 | INFO     | data_process.rig_preprocess.export:export_static:131 - 'XBot52' has no animation: exported its rest pose as 'XBot52-rest_pose' (52 joints, motion-free pruning)
+2026-12-10 15:58:41.607 | INFO     | data_process.utils.blender_export:load_scene:1148 - Using armature: Armature, bones=52
+2026-12-10 15:58:41.607 | INFO     | data_process.utils.blender_export:load_scene:1153 - Using mesh: Beta_Surface, vertices=14232
+2026-12-10 15:58:41.666 | INFO     | data_process.utils.processed_assets:pbr_from_fbx_phong:244 - FBX materials: metallic reset to 0 on 1, gloss map(s) inverted to roughness: []
+2026-12-10 15:58:41.872 | INFO     | data_process.utils.blender_rig:export_selected_to_file:846 - Saved animated character: /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export/rigs/.XBot52.partial.glb
+2026-12-10 15:58:41.901 | INFO     | data_process.utils.processed_assets:export_asset_glb:730 - Saved processed GLB /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/work/export/rigs/XBot52.glb (52 joints, 0 material image(s))
+2026-12-10 15:58:42.062 | INFO     | data_process.rig_preprocess.annotate:annotate:261 - [annotate] sources: joint names rule, face pair rule
+2026-12-10 15:58:42.434 | INFO     | data_process.rig_preprocess.pipeline:_stop_for_review:299 - 'XBot52': annotation ready for review, 0 of 52 joints flagged. Read /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/REVIEW.md, edit /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/annotation.json, then continue:
+  python -m data_process.rig_preprocess run --input /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/XBot52.fbx --output_dir /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52 --profile general --annotation /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/annotation.json
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+07:58:41 | ERROR: Draco mesh compression is not available because library could not be found at /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniMate/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+07:58:41 | INFO: Starting glTF 2.0 export
+07:58:41 | INFO: Extracting primitive: Beta_Joints
+07:58:41 | INFO: Primitives created: 1
+07:58:41 | INFO: Extracting primitive: Beta_Surface
+07:58:41 | INFO: Primitives created: 1
+07:58:41 | INFO: Finished glTF 2.0 export in 0.17654061317443848 s
+
+Error: Not freed memory blocks: 77762, total unfreed memory 21.650375 MB

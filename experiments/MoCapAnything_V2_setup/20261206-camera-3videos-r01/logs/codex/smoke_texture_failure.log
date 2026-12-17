@@ -1,0 +1,93 @@
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+FBX version: 7400
+	parsing bvh '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32/Mannequin22_Mannequin22_rot6d_pred.bvh'...	zero length node found: Spine1_M
+	zero length node found: Spine2_M
+	zero length node found: Chest_M
+	zero length node found: Scapula_R
+	zero length node found: Wrist_R
+	zero length node found: Scapula_L
+	zero length node found: Wrist_L
+	zero length node found: Neck_M
+	zero length node found: Head_M
+	zero length node found: Toes_L
+	zero length node found: Toes_R
+0.0160
+	importing to blender...	zero length bone found: Root_M
+Done in 0.0052
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/blender_smoke_test/smoke_character.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Face_Color.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Face_Color.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_EyeSpecular_Color.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_EyeSpecular_Color.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Normal_L.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Normal_L.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Hair_Color.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Hair_Color.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Color.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Color.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Normal.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Normal.png')
+export finished in 1.0535 sec.
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Normal_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_EyeSpecular_Color.png' not found
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/scripts/blender/bvh_to_character.py", line 260, in <module>
+    main()
+  File "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/scripts/blender/bvh_to_character.py", line 199, in main
+    bpy.ops.file.pack_all()
+  File "/home/felix/blender-4.0.2-linux-x64/4.0/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+RuntimeError: Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Normal_L.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_EyeSpecular_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_EyeSpecular_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Face_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Face_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Hair_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Hair_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Normal.png' not found
+
+
+Error: script failed, file: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/scripts/blender/bvh_to_character.py', exiting.
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_EyeSpecular_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Face_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Face_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Hair_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Hair_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Color.png' not found
+Error: Unable to pack file, source path '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/processed/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Normal.png' not found
+Info: Packed 16 file(s)
+
+Blender quit

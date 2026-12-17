@@ -61,7 +61,12 @@ fontlist-v*.json
 /experiments/**/intermediate/gradio/
 /experiments/**/intermediate/dataset/
 /experiments/**/superseded/
+/experiments/**/archive/
 /experiments/**/delivery_snapshot_*/
+/experiments/**/comparisons/**/keyframes_contact.png
+/experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/audit/seam_metrics.csv
+/experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/audit/offline_seam_metrics.csv
+/experiments/dancingbox/20261209-video01-arm-split-5090-r01/intermediate/
 /experiments/**/outputs/**/textures/
 /experiments/**/outputs/**/frames/
 /experiments/**/outputs/**/images/

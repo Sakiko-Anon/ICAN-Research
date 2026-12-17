@@ -1,0 +1,23 @@
+{
+  "vid": "video03",
+  "expected": 362,
+  "pose_files": [
+    "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/mav2_raw_video03/videos_video03/XBot#video03/XBot_XBot_pose_pred.npy"
+  ],
+  "pose_shape": [
+    362,
+    150,
+    3
+  ],
+  "pose_frames": 362,
+  "pose_finite": true,
+  "rot_shape": [
+    362,
+    150,
+    6
+  ],
+  "rot_frames": 362,
+  "rot_finite": true,
+  "bvh_frames": 362,
+  "stage": "PASS"
+}

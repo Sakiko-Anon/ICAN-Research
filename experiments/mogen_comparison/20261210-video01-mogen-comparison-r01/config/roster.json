@@ -1,0 +1,103 @@
+{
+  "runs": [
+    {
+      "name": "DBox_rank01_w0_8_w1_3",
+      "route": "A",
+      "path": "dancingbox/paired/rank01_w0_8_w1_3/xbot/xbot_canonical.npz",
+      "preview": true
+    },
+    {
+      "name": "DBox_rank02_w0_1_w1_4",
+      "route": "A",
+      "path": "dancingbox/paired/rank02_w0_1_w1_4/xbot/xbot_canonical.npz",
+      "preview": false
+    },
+    {
+      "name": "DBox_rank03_w0_2_w1_1",
+      "route": "A",
+      "path": "dancingbox/paired/rank03_w0_2_w1_1/xbot/xbot_canonical.npz",
+      "preview": false
+    },
+    {
+      "name": "DBox_rank04_w0_5_w1_8",
+      "route": "A",
+      "path": "dancingbox/paired/rank04_w0_5_w1_8/xbot/xbot_canonical.npz",
+      "preview": false
+    },
+    {
+      "name": "DBox_rank05_w0_0_w1_2",
+      "route": "A",
+      "path": "dancingbox/paired/rank05_w0_0_w1_2/xbot/xbot_canonical.npz",
+      "preview": false
+    },
+    {
+      "name": "DBox_rank06_w0_7_w1_7",
+      "route": "A",
+      "path": "dancingbox/paired/rank06_w0_7_w1_7/xbot/xbot_canonical.npz",
+      "preview": false
+    },
+    {
+      "name": "DBox_rank07_w0_9_w1_9",
+      "route": "A",
+      "path": "dancingbox/paired/rank07_w0_9_w1_9/xbot/xbot_canonical.npz",
+      "preview": false
+    },
+    {
+      "name": "DBox_rank08_w0_6_w1_6",
+      "route": "A",
+      "path": "dancingbox/paired/rank08_w0_6_w1_6/xbot/xbot_canonical.npz",
+      "preview": false
+    },
+    {
+      "name": "DBox_rank09_w0_4_w1_0",
+      "route": "A",
+      "path": "dancingbox/paired/rank09_w0_4_w1_0/xbot/xbot_canonical.npz",
+      "preview": false
+    },
+    {
+      "name": "DBox_rank10_w0_3_w1_5",
+      "route": "A",
+      "path": "dancingbox/paired/rank10_w0_3_w1_5/xbot/xbot_canonical.npz",
+      "preview": false
+    },
+    {
+      "name": "fixed_ik",
+      "route": "IK",
+      "path": "box2unimate_a/fixed_ik/readback_glb.npz",
+      "preview": false
+    },
+    {
+      "name": "linear_fixed_ik",
+      "route": "IK",
+      "path": "box2unimate_a/linear_fixed_ik/readback_glb.npz",
+      "preview": true
+    },
+    {
+      "name": "dense_42",
+      "route": "B",
+      "path": "box2unimate_a/dense_42/readback_glb.npz",
+      "preview": true
+    },
+    {
+      "name": "dense_43",
+      "route": "B",
+      "path": "box2unimate_a/dense_43/readback_glb.npz",
+      "preview": false
+    },
+    {
+      "name": "sparse_42",
+      "route": "B",
+      "path": "box2unimate_a/sparse_42/readback_glb.npz",
+      "preview": true
+    },
+    {
+      "name": "sparse_43",
+      "route": "B",
+      "path": "box2unimate_a/sparse_43/readback_glb.npz",
+      "preview": false
+    }
+  ],
+  "proxy": "box2unimate_a/fixed_ik/readback_glb.npz",
+  "proxy_root_run": "fixed_ik",
+  "proxy_field": "wrist_proxy"
+}

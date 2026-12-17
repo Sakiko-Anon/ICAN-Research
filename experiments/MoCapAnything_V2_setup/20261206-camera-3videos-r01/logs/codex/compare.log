@@ -1,0 +1,4 @@
+video01 冒烟测试，仅覆盖 video01 前 32 帧: timeline=PASS (/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/compare/smoke)
+video01 完整视频: timeline=PASS (/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/compare/video01)
+video02 完整视频: timeline=PASS (/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/compare/video02)
+video03 完整视频: timeline=PASS (/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/compare/video03)

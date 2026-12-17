@@ -1,0 +1,27 @@
+17:36:25 | INFO: Data are loaded, start creating Blender stuff
+17:36:25 | INFO: Blender create Mesh node Beta_Joints
+17:36:25 | INFO: Blender create Mesh node Beta_Surface
+17:36:25 | INFO: glTF import finished in 0.09s
+INFO Draco mesh compression is available, use library at C:\Program Files\Blender Foundation\Blender 4.5\4.5\scripts\addons_core\io_scene_gltf2\extern_draco.dll
+17:36:51 | INFO: Starting glTF 2.0 export
+17:36:51 | INFO: Extracting primitive: Beta_Joints
+17:36:51 | INFO: Primitives created: 1
+17:36:51 | INFO: Extracting primitive: Beta_Surface
+17:36:51 | INFO: Primitives created: 1
+17:36:52 | INFO: Finished glTF 2.0 export in 1.3368172645568848 s
+
+
+FBX export starting... 'D:\\Projects\\SSH\\ican\\experiments\\Box2Unimate_A\\20261210-video01-unimate-stitch-r01\\conditioned_sliding\\dense_42\\motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.7820 sec.
+17:36:53 | INFO: Data are loaded, start creating Blender stuff
+17:36:53 | INFO: Blender create Mesh node Beta_Joints
+17:36:53 | INFO: Blender create Mesh node Beta_Surface
+17:36:53 | INFO: glTF import finished in 0.18s
+FBX version: 7400
+{'frames': 371, 'joints': 52, 'errors': {'glb': 1.4600096599955428e-06, 'fbx': 2.291147421060606e-06}, 'canonical_rest_max': 1.123379828588352e-06, 'action_ranges': {'glb': [1, 371], 'fbx': [1, 371]}, 'topology': {'glb': True, 'fbx': True}, 'direct_errors': {'glb': 1.4482641038435123e-06, 'fbx': 2.348813166790866e-06}, 'fps': 30, 'tolerance': 0.001, 'pass_roundtrip': True}
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+
+Blender quit
+exit_code=0

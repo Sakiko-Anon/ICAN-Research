@@ -1,0 +1,102 @@
+inputs/normalized/01_VID_20261203_183137.mp4
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "width": 1080,
+            "height": 1920,
+            "avg_frame_rate": "30/1",
+            "nb_frames": "371"
+        }
+    ]
+}
+inputs/normalized/02_VID_20261203_183244.mp4
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "width": 1080,
+            "height": 1920,
+            "avg_frame_rate": "30/1",
+            "nb_frames": "411"
+        }
+    ]
+}
+inputs/normalized/03_VID_20261203_183359.mp4
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "width": 1080,
+            "height": 1920,
+            "avg_frame_rate": "30/1",
+            "nb_frames": "362"
+        }
+    ]
+}
+outputs/mav2_raw_video01/videos_video01/Mannequin22#video01/Mannequin22_Mannequin22_pose_compare_camera.mp4
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "width": 400,
+            "height": 400,
+            "avg_frame_rate": "30/1",
+            "nb_frames": "371"
+        }
+    ]
+}
+outputs/mav2_raw_video02/videos_video02/Mannequin22#video02/Mannequin22_Mannequin22_pose_compare_camera.mp4
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "width": 400,
+            "height": 400,
+            "avg_frame_rate": "30/1",
+            "nb_frames": "411"
+        }
+    ]
+}
+outputs/mav2_raw_video03/videos_video03/Mannequin22#video03/Mannequin22_Mannequin22_pose_compare_camera.mp4
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "width": 400,
+            "height": 400,
+            "avg_frame_rate": "30/1",
+            "nb_frames": "362"
+        }
+    ]
+}

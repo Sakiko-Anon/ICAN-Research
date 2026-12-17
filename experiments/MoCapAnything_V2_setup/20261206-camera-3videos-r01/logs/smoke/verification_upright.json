@@ -1,0 +1,60 @@
+{
+  "time_note": "smoke verification; smoke != full video success",
+  "expected_frames": 32,
+  "root": "/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/outputs/mav2_raw_smoke/videos_smoke/Mannequin22#smoke32",
+  "files": {
+    "Mannequin22_Mannequin22_pose_pred.npy": {
+      "exists": true,
+      "size": 57728
+    },
+    "Mannequin22_Mannequin22_rot6d_pred.npy": {
+      "exists": true,
+      "size": 115328
+    },
+    "Mannequin22_Mannequin22_rot6d_pred.bvh": {
+      "exists": true,
+      "size": 24231
+    },
+    "Mannequin22_Mannequin22_pose_compare_camera.mp4": {
+      "exists": true,
+      "size": 95412
+    },
+    "Mannequin22_Mannequin22_pose_compare_side.mp4": {
+      "exists": true,
+      "size": 88132
+    },
+    "Mannequin22_Mannequin22_pose_compare_image.mp4": {
+      "exists": true,
+      "size": 287333
+    },
+    "final.mp4": {
+      "exists": true,
+      "size": 74333
+    }
+  },
+  "checks": {
+    "pose_shape": [
+      32,
+      150,
+      3
+    ],
+    "rot_shape": [
+      32,
+      150,
+      6
+    ],
+    "pose_frames": 32,
+    "rot_frames": 32,
+    "pose_finite": true,
+    "rot_finite": true,
+    "pose_nan": 0,
+    "rot_nan": 0,
+    "bvh_frames": 32
+  },
+  "stage_mark": "PASS",
+  "caveats": [
+    "Wild mode MPJPE 0.0 in log is placeholder, not MoCap accuracy",
+    "Missing pose_compare_front.mp4 caused 4-panel hstack warn; separate views kept",
+    "Smoke is 32 frames only; must not claim 371/411/362 success"
+  ]
+}

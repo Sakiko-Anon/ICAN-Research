@@ -1,0 +1,1 @@
+首次评估已写出 CSV/叠图，但输出 summary.json 时退出 1：Python 3.10 JSON 序列化未接受 NumPy int64（TypeError: Object of type int64 is not JSON serializable）。修复为 NumPy 标量调用 item()；之后用同一套掩膜重跑指标和 D1。推理未受影响。

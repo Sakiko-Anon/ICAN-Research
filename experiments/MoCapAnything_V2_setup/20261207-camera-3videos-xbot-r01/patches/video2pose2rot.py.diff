@@ -1,0 +1,29 @@
+--- video2pose2rot.py.upstream
++++ video2pose2rot.py.patched
+@@ -136,7 +136,17 @@
+     Walk save_dir for all .mp4 files. If any has frame count != expected_frames,
+     delete the ENTIRE save_dir (to avoid leftover mesh files causing GPU OOM)
+     and return True. Otherwise return False.
++
++    Patched for 20261206-camera-3videos-r01:
++    - honor MOCAP_SKIP_CLEAN=1 to disable destructive deletes
++    - refuse to delete if save_dir does not contain the experiment tag
+     """
++    if os.environ.get("MOCAP_SKIP_CLEAN", "1") == "1":
++        logger.warning(f"[CHECK] MOCAP_SKIP_CLEAN=1; skip destructive clean for {save_dir}")
++        return False
++    if "20261206-camera-3videos-r01" not in os.path.abspath(save_dir):
++        logger.warning(f"[CHECK] refuse clean outside experiment dir: {save_dir}")
++        return False
+     if not os.path.isdir(save_dir):
+         return False
+ 
+@@ -285,7 +295,7 @@
+     # --------------------------------------------------
+     # Cap seq_len to MAX_SEQ_LEN and truncate data to match
+     # --------------------------------------------------
+-    MAX_SEQ_LEN = 301
++    MAX_SEQ_LEN = 512  # patched for 20261206-camera-3videos-r01 (was 301)
+     seq_len = cfg["model"]["attention_kwargs"]["seq_len"]
+     if seq_len > MAX_SEQ_LEN:
+         logger.info(f"[Cap] seq_len {seq_len} -> {MAX_SEQ_LEN}")

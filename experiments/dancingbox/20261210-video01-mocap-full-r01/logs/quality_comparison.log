@@ -1,0 +1,395 @@
+historical track labels {0: 1091, 1: 189, 2: 73}
+{
+  "tracking_mean_accepted": [
+    0.8119986345792798,
+    0.48740609809986746
+  ],
+  "tracking_accepted_min_per_part": [
+    133,
+    17
+  ],
+  "history_first_pose_detection_order": [
+    "torso (historical SAM ID 1)",
+    "doll left arm (historical SAM ID 2)"
+  ],
+  "step_statistics": {
+    "historical": [
+      {
+        "adjacent_pairs": 185,
+        "median": 0.002067979579996339,
+        "p95": 0.007634737723786434,
+        "maximum": 0.022448674934252424,
+        "max_at_M": 173
+      },
+      {
+        "adjacent_pairs": 185,
+        "median": 0.041995233638985455,
+        "p95": 0.32402877042623496,
+        "maximum": 1.1267384463640557,
+        "max_at_M": 147
+      }
+    ],
+    "candidate": [
+      {
+        "adjacent_pairs": 185,
+        "median": 0.003210324182393345,
+        "p95": 0.014510296755526567,
+        "maximum": 0.030012471475541678,
+        "max_at_M": 85
+      },
+      {
+        "adjacent_pairs": 185,
+        "median": 0.006571176831786486,
+        "p95": 0.04488878846208464,
+        "maximum": 0.11307193367848445,
+        "max_at_M": 153
+      }
+    ],
+    "observed": [
+      {
+        "adjacent_pairs": 181,
+        "median": 0.003186310283106332,
+        "p95": 0.014551093119149077,
+        "maximum": 0.030012471475541678,
+        "max_at_M": 85
+      },
+      {
+        "adjacent_pairs": 132,
+        "median": 0.006235139283877826,
+        "p95": 0.018456919303856584,
+        "maximum": 0.11307193367848445,
+        "max_at_M": 153
+      }
+    ],
+    "clean": [
+      {
+        "adjacent_pairs": 185,
+        "median": 0.0031723798719988663,
+        "p95": 0.014510296755526567,
+        "maximum": 0.030012471475541678,
+        "max_at_M": 85
+      },
+      {
+        "adjacent_pairs": 185,
+        "median": 0.006824688902834637,
+        "p95": 0.01654615911507659,
+        "maximum": 0.11307193367848445,
+        "max_at_M": 153
+      }
+    ]
+  },
+  "torso_observed_intervals_M": [
+    [
+      0,
+      146
+    ],
+    [
+      148,
+      166
+    ],
+    [
+      168,
+      185
+    ]
+  ],
+  "torso_unobserved_intervals_M": [
+    [
+      147,
+      147
+    ],
+    [
+      167,
+      167
+    ]
+  ],
+  "torso_fill_source_counts": {
+    "OBSERVED": 184,
+    "INTERPOLATED": 2,
+    "ESTIMATED_NEAREST": 0
+  },
+  "left_arm_observed_intervals_M": [
+    [
+      0,
+      18
+    ],
+    [
+      40,
+      70
+    ],
+    [
+      84,
+      139
+    ],
+    [
+      152,
+      164
+    ],
+    [
+      168,
+      185
+    ]
+  ],
+  "left_arm_unobserved_intervals_M": [
+    [
+      19,
+      39
+    ],
+    [
+      71,
+      83
+    ],
+    [
+      140,
+      151
+    ],
+    [
+      165,
+      167
+    ]
+  ],
+  "left_arm_fill_source_counts": {
+    "OBSERVED": 137,
+    "INTERPOLATED": 49,
+    "ESTIMATED_NEAREST": 0
+  },
+  "critical": [
+    {
+      "M": 143,
+      "S": 286,
+      "legacy_left_arm_visible": 4,
+      "new_arm_visible": 27,
+      "new_arm_accepted": 22,
+      "status": "UNCERTAIN",
+      "reason": "operator hand heavily occludes distal arm",
+      "clean_source": "INTERPOLATED",
+      "historical_step": 0.2631694393157082,
+      "candidate_step": 0.018310931570934528,
+      "observed_step": null,
+      "clean_step": 0.00801403100834463
+    },
+    {
+      "M": 144,
+      "S": 288,
+      "legacy_left_arm_visible": 5,
+      "new_arm_visible": 28,
+      "new_arm_accepted": 23,
+      "status": "UNCERTAIN",
+      "reason": "operator hand heavily occludes distal arm",
+      "clean_source": "INTERPOLATED",
+      "historical_step": 0.04854052707797603,
+      "candidate_step": 0.014242159695040743,
+      "observed_step": null,
+      "clean_step": 0.00801403100834464
+    },
+    {
+      "M": 145,
+      "S": 290,
+      "legacy_left_arm_visible": 5,
+      "new_arm_visible": 28,
+      "new_arm_accepted": 23,
+      "status": "UNCERTAIN",
+      "reason": "operator hand heavily occludes distal arm",
+      "clean_source": "INTERPOLATED",
+      "historical_step": 0.03948478498288558,
+      "candidate_step": 0.016072736901480006,
+      "observed_step": null,
+      "clean_step": 0.008014031008344618
+    },
+    {
+      "M": 146,
+      "S": 292,
+      "legacy_left_arm_visible": 5,
+      "new_arm_visible": 28,
+      "new_arm_accepted": 23,
+      "status": "UNCERTAIN",
+      "reason": "operator hand heavily occludes distal arm",
+      "clean_source": "INTERPOLATED",
+      "historical_step": 0.09325179001581606,
+      "candidate_step": 0.06736492835723659,
+      "observed_step": null,
+      "clean_step": 0.008014031008344642
+    },
+    {
+      "M": 147,
+      "S": 294,
+      "legacy_left_arm_visible": 10,
+      "new_arm_visible": 23,
+      "new_arm_accepted": 22,
+      "status": "UNCERTAIN",
+      "reason": "operator hand heavily occludes distal arm;support_extent_far_from_reference",
+      "clean_source": "INTERPOLATED",
+      "historical_step": 1.1267384463640557,
+      "candidate_step": 0.05887682713211724,
+      "observed_step": null,
+      "clean_step": 0.008014031008344628
+    },
+    {
+      "M": 148,
+      "S": 296,
+      "legacy_left_arm_visible": 17,
+      "new_arm_visible": 29,
+      "new_arm_accepted": 25,
+      "status": "UNCERTAIN",
+      "reason": "operator hand heavily occludes distal arm",
+      "clean_source": "INTERPOLATED",
+      "historical_step": 0.2278082266275669,
+      "candidate_step": 0.021897934351659033,
+      "observed_step": null,
+      "clean_step": 0.008014031008344644
+    },
+    {
+      "M": 149,
+      "S": 298,
+      "legacy_left_arm_visible": 17,
+      "new_arm_visible": 35,
+      "new_arm_accepted": 32,
+      "status": "UNCERTAIN",
+      "reason": "operator hand heavily occludes distal arm",
+      "clean_source": "INTERPOLATED",
+      "historical_step": 0.14509835872250082,
+      "candidate_step": 0.09648250647594638,
+      "observed_step": null,
+      "clean_step": 0.00801403100834463
+    },
+    {
+      "M": 150,
+      "S": 300,
+      "legacy_left_arm_visible": 20,
+      "new_arm_visible": 39,
+      "new_arm_accepted": 36,
+      "status": "UNCERTAIN",
+      "reason": "operator hand heavily occludes distal arm",
+      "clean_source": "INTERPOLATED",
+      "historical_step": 0.21345278539294854,
+      "candidate_step": 0.006003894260587463,
+      "observed_step": null,
+      "clean_step": 0.008014031008344628
+    },
+    {
+      "M": 151,
+      "S": 302,
+      "legacy_left_arm_visible": 22,
+      "new_arm_visible": 45,
+      "new_arm_accepted": 39,
+      "status": "UNCERTAIN",
+      "reason": "operator hand heavily occludes distal arm",
+      "clean_source": "INTERPOLATED",
+      "historical_step": 0.03781810835651516,
+      "candidate_step": 0.005638141684520963,
+      "observed_step": null,
+      "clean_step": 0.008014031008344647
+    },
+    {
+      "M": 163,
+      "S": 326,
+      "legacy_left_arm_visible": 53,
+      "new_arm_visible": 57,
+      "new_arm_accepted": 53,
+      "status": "OBSERVED",
+      "reason": "visible_support_and_tracking",
+      "clean_source": "OBSERVED",
+      "historical_step": 0.008857868394099841,
+      "candidate_step": 0.0039219784569465704,
+      "observed_step": 0.0039219784569465704,
+      "clean_step": 0.0039219784569465704
+    },
+    {
+      "M": 164,
+      "S": 328,
+      "legacy_left_arm_visible": 53,
+      "new_arm_visible": 57,
+      "new_arm_accepted": 53,
+      "status": "OBSERVED",
+      "reason": "visible_support_and_tracking",
+      "clean_source": "OBSERVED",
+      "historical_step": 0.011696933606059277,
+      "candidate_step": 0.0032376911501648758,
+      "observed_step": 0.0032376911501648758,
+      "clean_step": 0.0032376911501648758
+    },
+    {
+      "M": 165,
+      "S": 330,
+      "legacy_left_arm_visible": 58,
+      "new_arm_visible": 60,
+      "new_arm_accepted": 55,
+      "status": "UNCERTAIN",
+      "reason": "distal occlusion or reappearance; historical abrupt jump review",
+      "clean_source": "INTERPOLATED",
+      "historical_step": 0.04218942982133407,
+      "candidate_step": 0.01939712659906277,
+      "observed_step": null,
+      "clean_step": 0.01648548609261769
+    },
+    {
+      "M": 166,
+      "S": 332,
+      "legacy_left_arm_visible": 57,
+      "new_arm_visible": 64,
+      "new_arm_accepted": 58,
+      "status": "UNCERTAIN",
+      "reason": "distal occlusion or reappearance; historical abrupt jump review",
+      "clean_source": "INTERPOLATED",
+      "historical_step": 0.027362579174989316,
+      "candidate_step": 0.0022336589411840963,
+      "observed_step": null,
+      "clean_step": 0.016485486092617626
+    },
+    {
+      "M": 167,
+      "S": 334,
+      "legacy_left_arm_visible": 68,
+      "new_arm_visible": 72,
+      "new_arm_accepted": 72,
+      "status": "UNCERTAIN",
+      "reason": "distal occlusion or reappearance; historical abrupt jump review",
+      "clean_source": "INTERPOLATED",
+      "historical_step": 0.47525511810625554,
+      "candidate_step": 0.04967990714916541,
+      "observed_step": null,
+      "clean_step": 0.016485486092617716
+    },
+    {
+      "M": 168,
+      "S": 336,
+      "legacy_left_arm_visible": 72,
+      "new_arm_visible": 73,
+      "new_arm_accepted": 71,
+      "status": "OBSERVED",
+      "reason": "visible_support_and_tracking",
+      "clean_source": "OBSERVED",
+      "historical_step": 0.041995233638985455,
+      "candidate_step": 0.008217129605653099,
+      "observed_step": null,
+      "clean_step": 0.016485486092617668
+    },
+    {
+      "M": 169,
+      "S": 338,
+      "legacy_left_arm_visible": 73,
+      "new_arm_visible": 73,
+      "new_arm_accepted": 73,
+      "status": "OBSERVED",
+      "reason": "visible_support_and_tracking",
+      "clean_source": "OBSERVED",
+      "historical_step": 0.025459792785209705,
+      "candidate_step": 0.012666487713626532,
+      "observed_step": 0.012666487713626532,
+      "clean_step": 0.012666487713626532
+    },
+    {
+      "M": 170,
+      "S": 340,
+      "legacy_left_arm_visible": 73,
+      "new_arm_visible": 73,
+      "new_arm_accepted": 72,
+      "status": "OBSERVED",
+      "reason": "visible_support_and_tracking",
+      "clean_source": "OBSERVED",
+      "historical_step": 0.004603780364921337,
+      "candidate_step": 0.007479135943214894,
+      "observed_step": 0.007479135943214894,
+      "clean_step": 0.007479135943214894
+    }
+  ]
+}

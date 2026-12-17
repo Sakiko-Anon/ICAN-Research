@@ -1,0 +1,9 @@
+
+file                codec size     fps  frames duration
+----                ----- ----     ---  ------ --------
+DancingBox.mp4      h264  600x350  30/1 371    12.366667
+dense_42.mp4        h264  600x350  30/1 371    12.366667
+sparse_42.mp4       h264  600x350  30/1 371    12.366667
+linear_fixed_ik.mp4 h264  600x350  30/1 371    12.366667
+overview.mp4        h264  1500x350 30/1 371    12.366667
+

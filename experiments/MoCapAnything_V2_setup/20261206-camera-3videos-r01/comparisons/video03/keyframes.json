@@ -1,0 +1,173 @@
+{
+  "video": "video03",
+  "fps": 30,
+  "frame_index_base": 0,
+  "amplitude_definition": "RMS change from frame 0 of wrist-minus-shoulder and ankle-minus-hip vectors, both sides; centered 9-frame mean, edge replication.",
+  "frames": [
+    {
+      "frame_0based": 0,
+      "time_seconds": 0.0,
+      "reasons": [
+        "起始帧"
+      ],
+      "limb_amplitude_native": 0.0,
+      "smoothed_amplitude_native": 0.005693916811046106
+    },
+    {
+      "frame_0based": 30,
+      "time_seconds": 1.0,
+      "reasons": [
+        "动作开始代表帧：幅度分窗高点，原画面可见两只手接触并摆动人偶双臂"
+      ],
+      "limb_amplitude_native": 0.05672932163079839,
+      "smoothed_amplitude_native": 0.06101709037989117
+    },
+    {
+      "frame_0based": 45,
+      "time_seconds": 1.5,
+      "reasons": [
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.13260077026086747,
+      "smoothed_amplitude_native": 0.12337063824653814
+    },
+    {
+      "frame_0based": 55,
+      "time_seconds": 1.8333333333333333,
+      "reasons": [
+        "全片四个连续区间之一的幅度变化最快点"
+      ],
+      "limb_amplitude_native": 0.2051758604657102,
+      "smoothed_amplitude_native": 0.231305281688355
+    },
+    {
+      "frame_0based": 81,
+      "time_seconds": 2.7,
+      "reasons": [
+        "遮挡或跟踪失效候选：现有 DancingBox 诊断的最大部件框中心跳变到达帧"
+      ],
+      "limb_amplitude_native": 0.28268892981816446,
+      "smoothed_amplitude_native": 0.3057863143610884
+    },
+    {
+      "frame_0based": 90,
+      "time_seconds": 3.0,
+      "reasons": [
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.3419217701404755,
+      "smoothed_amplitude_native": 0.34138300376744185
+    },
+    {
+      "frame_0based": 120,
+      "time_seconds": 4.0,
+      "reasons": [
+        "全片四个连续区间之一的幅度变化最快点"
+      ],
+      "limb_amplitude_native": 0.5412129669751481,
+      "smoothed_amplitude_native": 0.49092874959786625
+    },
+    {
+      "frame_0based": 123,
+      "time_seconds": 4.1,
+      "reasons": [
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.5523725442562243,
+      "smoothed_amplitude_native": 0.5464619077211281
+    },
+    {
+      "frame_0based": 155,
+      "time_seconds": 5.166666666666667,
+      "reasons": [
+        "次峰：全片最大峰谷降幅的起点",
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.5895301144562691,
+      "smoothed_amplitude_native": 0.5750613298194536
+    },
+    {
+      "frame_0based": 201,
+      "time_seconds": 6.7,
+      "reasons": [
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.5800761836008803,
+      "smoothed_amplitude_native": 0.5645176680902725
+    },
+    {
+      "frame_0based": 207,
+      "time_seconds": 6.9,
+      "reasons": [
+        "全片四个连续区间之一的幅度变化最快点"
+      ],
+      "limb_amplitude_native": 0.5068200273897306,
+      "smoothed_amplitude_native": 0.5127277921436411
+    },
+    {
+      "frame_0based": 215,
+      "time_seconds": 7.166666666666667,
+      "reasons": [
+        "回落：全片最大峰谷降幅的终点，主峰位于片尾附近"
+      ],
+      "limb_amplitude_native": 0.42500989391879557,
+      "smoothed_amplitude_native": 0.4403634583028863
+    },
+    {
+      "frame_0based": 216,
+      "time_seconds": 7.2,
+      "reasons": [
+        "严重遮挡代表帧：原画面中双手遮住部分躯干与腿根，同帧两个 DancingBox 部件框置零"
+      ],
+      "limb_amplitude_native": 0.44107591552914893,
+      "smoothed_amplitude_native": 0.44237958462015914
+    },
+    {
+      "frame_0based": 255,
+      "time_seconds": 8.5,
+      "reasons": [
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.5218840011569027,
+      "smoothed_amplitude_native": 0.5185745356899096
+    },
+    {
+      "frame_0based": 301,
+      "time_seconds": 10.033333333333333,
+      "reasons": [
+        "全片八个连续区间之一的幅度最高点"
+      ],
+      "limb_amplitude_native": 0.5825020507465282,
+      "smoothed_amplitude_native": 0.6221473556673495
+    },
+    {
+      "frame_0based": 340,
+      "time_seconds": 11.333333333333334,
+      "reasons": [
+        "全片四个连续区间之一的幅度变化最快点"
+      ],
+      "limb_amplitude_native": 0.5911698425677896,
+      "smoothed_amplitude_native": 0.5893927001163878
+    },
+    {
+      "frame_0based": 355,
+      "time_seconds": 11.833333333333334,
+      "reasons": [
+        "四肢幅度平滑曲线全局峰值",
+        "全片八个连续区间之一的幅度最高点",
+        "遮挡或跟踪失效候选：DancingBox 同帧最多 2 个部件框置零，取其中四肢幅度最大帧"
+      ],
+      "limb_amplitude_native": 0.6829043489781159,
+      "smoothed_amplitude_native": 0.6736267343502911
+    },
+    {
+      "frame_0based": 361,
+      "time_seconds": 12.033333333333333,
+      "reasons": [
+        "结束帧"
+      ],
+      "limb_amplitude_native": 0.6456717902840668,
+      "smoothed_amplitude_native": 0.6542063671447997
+    }
+  ]
+}

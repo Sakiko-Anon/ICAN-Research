@@ -1,0 +1,191 @@
+START2 Sun Dec  6 23:26:51 CST 2026
+==> rig=Mannequin22  data=/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO  out=/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo  video=/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/videos
+
+============================================================
+[1/15] move_fbx
+============================================================
+Processing: Mannequin22/
+Done.
+
+============================================================
+[2/15] fix_fbx_batch (Blender)
+============================================================
+==> Fixing 2 FBX files with 8 workers
+fix_fbx_analyze:   0%|          | 0/2 [00:00<?, ?it/s]ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib conf.c:5182:(_snd_config_evaluate) ALSA lib confmisc.c:422:(snd_func_concat) function snd_func_card_inum returned error: No such file or directoryerror evaluating strings
+
+ALSA lib confmisc.c:422:(snd_func_concat) ALSA lib conf.c:5182:(_snd_config_evaluate) error evaluating stringsfunction snd_func_concat returned error: No such file or directory
+
+ALSA lib conf.c:5182:(_snd_config_evaluate) ALSA lib confmisc.c:1334:(snd_func_refer) function snd_func_concat returned error: No such file or directoryerror evaluating name
+
+ALSA lib confmisc.c:1334:(snd_func_refer) ALSA lib conf.c:5182:(_snd_config_evaluate) error evaluating namefunction snd_func_refer returned error: No such file or directory
+
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directoryALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM defaultUnknown PCM default
+
+FBX version: 7400
+FBX version: 7400
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+
+Blender quit
+
+Blender quit
+fix_fbx_analyze:  50%|█████     | 1/2 [00:03<00:03,  3.91s/it]fix_fbx_analyze: 100%|██████████| 2/2 [00:03<00:00,  1.96s/it]
+==> fix_fbx_analyze: success=2, failed=0
+fix_fbx_export:   0%|          | 0/2 [00:00<?, ?it/s]ALSA lib confmisc.c:855:(parse_card) ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+FBX version: 7400
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/fixed_fbx/Mannequin22/Mannequin22.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Normal_L.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Normal_L.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Face_Color.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Face_Color.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_EyeSpecular_Color.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_EyeSpecular_Color.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Hair_Color.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Hair_Color.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Color.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Color.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Normal.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Normal.png')
+export finished in 15.4211 sec.
+FBX version: 7400
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/fixed_fbx/Mannequin22/Mannequin22-Walk.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Color_L.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Normal_L.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Body_Normal_L.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Face_Color.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Face_Color.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_EyeSpecular_Color.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_EyeSpecular_Color.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Hair_Color.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Hair_Color.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Color.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Color.png')
+WARNING: embedding file /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Normal.png failed ([Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/D:/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/rig/original/Box2Unimate_A_dense_seed42.fbm/Avatar_TohsakaRin_00_Weapon_Normal.png')
+export finished in 15.6117 sec.
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+
+Blender quit
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+
+Blender quit
+fix_fbx_export:  50%|█████     | 1/2 [00:06<00:06,  6.39s/it]fix_fbx_export: 100%|██████████| 2/2 [00:06<00:00,  3.20s/it]
+==> fix_fbx_export: success=2, failed=0
+
+============================================================
+[3/15] extract_character_from_fbx (Blender)
+============================================================
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Writing to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/characters_fix_facezplus/Mannequin22/base_mesh.obj
+
+============================================================
+Character : Mannequin22
+  Base FBX  : Mannequin22.fbx
+  Animations: 1
+============================================================
+FBX version: 7400
+BVH Exported: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/characters_fix_facezplus/Mannequin22/rest.bvh frames:371
+
+✅ Exported BVH to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/characters_fix_facezplus/Mannequin22/rest.bvh
+FBX version: 7400
+✅ Merged 5 meshes → Body, triangulated
+BVH joints (22): ['Root_M', 'Spine1_M', 'Spine2_M', 'Chest_M', 'Scapula_R', 'Shoulder_R', 'Elbow_R', 'Wrist_R', 'Scapula_L', 'Shoulder_L', 'Elbow_L', 'Wrist_L', 'Neck_M', 'Head_M', 'Hip_L', 'Knee_L', 'Ankle_L', 'Toes_L', 'Hip_R', 'Knee_R', 'Ankle_R', 'Toes_R']
+✅ Skinning weights saved, shape=(33689, 22)
+--- Extracting textures ---
+✅ Exported base_mesh.obj/.mtl to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/characters_fix_facezplus/Mannequin22
+FBX version: 7400
+BVH Exported: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/motions/Mannequin22#Mannequin22-Walk.bvh frames:371
+
+✅ Exported BVH to /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/motions/Mannequin22#Mannequin22-Walk.bvh
+✅ Done with Mannequin22
+
+============================================================
+[4/15] align_character_face_zplus
+============================================================
+==> Aligning 1 characters to +Z
+align_characters:   0%|          | 0/1 [00:00<?, ?it/s]align_characters: 100%|██████████| 1/1 [00:01<00:00,  1.34s/it]align_characters: 100%|██████████| 1/1 [00:01<00:00,  1.34s/it]
+[DONE] Mannequin22, motions done=1, skip=0
+
+Pipeline complete.
+
+============================================================
+[5/15] rotate_bvh_parallel
+============================================================
+[rotate_bvh] source: /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/motions_face_zplus -> /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/bvh
+==> Processing 12 rotation tasks with 32 workers...
+Rotating BVH:   0%|          | 0/12 [00:00<?, ?it/s]Rotating BVH:   8%|▊         | 1/12 [00:00<00:03,  3.13it/s]Rotating BVH: 100%|██████████| 12/12 [00:00<00:00, 34.32it/s]
+[DONE] Mannequin22#Mannequin22-Walk.bvh -> y270.bvh
+[DONE] Mannequin22#Mannequin22-Walk.bvh -> y30.bvh
+[DONE] Mannequin22#Mannequin22-Walk.bvh -> y0.bvh
+[DONE] Mannequin22#Mannequin22-Walk.bvh -> y180.bvh
+[DONE] Mannequin22#Mannequin22-Walk.bvh -> y60.bvh
+[DONE] Mannequin22#Mannequin22-Walk.bvh -> y15.bvh
+[DONE] Mannequin22#Mannequin22-Walk.bvh -> y45.bvh
+[DONE] Mannequin22#Mannequin22-Walk.bvh -> y75.bvh
+[DONE] Mannequin22#Mannequin22-Walk.bvh -> y90.bvh
+[DONE] Mannequin22#Mannequin22-Walk.bvh -> y225.bvh
+[DONE] Mannequin22#Mannequin22-Walk.bvh -> y135.bvh
+[DONE] Mannequin22#Mannequin22-Walk.bvh -> y315.bvh
+==> All BVH rotations completed.
+
+============================================================
+[6/15] extract_bvh_pose
+============================================================
+Processing BVH files: 0it [00:00, ?it/s]Processing BVH files: 0it [00:00, ?it/s]
+
+============================================================
+[7/15] build_species_info (T5)
+============================================================
+[warn] no joint name map given — joint names will be cleaned automatically.
+       That is correct for obj1k-style data, but it will NOT reproduce the
+       curated canonical names used by the released zoo1030 species_info.
+skeletons:   0%|          | 0/1 [00:00<?, ?it/s]skeletons: 100%|██████████| 1/1 [00:00<00:00, 68.28it/s]
+1 species
+Loading T5 encoder: t5-base on cuda
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/build_species_info.py", line 472, in <module>
+    main()
+  File "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/build_species_info.py", line 460, in main
+    built = build(args.dataset_root, name_map=name_map, t5_model=args.t5_model,
+  File "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/build_species_info.py", line 312, in build
+    embed = make_t5_encoder(t5_model, device=device)
+  File "/mnt/d/Projects/SSH/ican/MoCapAnything_V2/preprocess/build_species_info.py", line 244, in make_t5_encoder
+    tokenizer = T5Tokenizer.from_pretrained(model_name)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/transformers/utils/import_utils.py", line 2157, in __getattribute__
+    requires_backends(cls, cls._backends)
+  File "/home/felix/miniconda3/envs/mocapanything_v2/lib/python3.10/site-packages/transformers/utils/import_utils.py", line 2143, in requires_backends
+    raise ImportError("".join(failed))
+ImportError: 
+T5Tokenizer requires the SentencePiece library but it was not found in your environment. Check out the instructions on the
+installation page of its repo: https://github.com/google/sentencepiece#installation and follow the ones
+that match your environment. Please note that you may need to restart your runtime after installation.
+

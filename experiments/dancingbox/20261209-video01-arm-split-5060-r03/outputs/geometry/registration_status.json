@@ -1,0 +1,6 @@
+{
+  "estimated": false,
+  "reason": "World coordinate arrays exist, but there are no validated same-surface correspondences across the changing occlusion. Shape-only nearest-neighbor ICP on partial smooth rods is underconstrained; no inlier rate or residual reported as evidence of stiffness.",
+  "confidence": "raw stored values; no confidence gate",
+  "outlier_proxy": "radial 4.5 robust sigma (MAD); not estimated physical contamination"
+}

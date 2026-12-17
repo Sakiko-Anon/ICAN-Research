@@ -1,0 +1,53 @@
+[12/10/26 17:34:26] INFO     Skipping captions pre-encoding (inference mode).   
+                             (dataset.py)                                       
+                    INFO     Empty train split at inference; sampling will use  
+                             eval map. (dataset.py)                             
+                    INFO     Clip split: 0 train / 0 eval (ratio=0.000, seed=42)
+                             (dataset.py)                                       
+                    INFO     Using prebuilt max_joints=71 | max_depth=20        
+                             (skipping data scan). (dataset.py)                 
+                    INFO     MotionDataset loaded 0 train + 0 eval clips from 0 
+                             object types | max_joints=71 | max_depth=20        
+                             (dataset.py)                                       
+                    INFO     Loading saved dataset stats from                   
+                             /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniM
+                             ate/outputs/unimate_uniml3d_f60_v3/dataset_stats.np
+                             y (dataset.py)                                     
+                    INFO     Pre-encoding XBot52 joint names: 30 unique / 52    
+                             total (0 cached, 30 to encode, chunk_size=256)     
+                             (dataset.py)                                       
+                    INFO     Text cache incomplete; loading t5 encoder          
+                             (dataset.py)                                       
+[12/10/26 17:34:26] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/10/26 17:34:26] INFO     T5 autocast dtype: float32 (t5.py)                 
+
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]
+Loading weights:  13%|█▎        | 14/111 [00:00<00:00, 137.82it/s]
+Loading weights:  25%|██▌       | 28/111 [00:00<00:00, 112.79it/s]
+Loading weights: 100%|██████████| 111/111 [00:00<00:00, 414.87it/s]
+
+Encoding XBot52 joint names:   0%|          | 0/1 [00:00<?, ?it/s]
+Encoding XBot52 joint names: 100%|██████████| 1/1 [00:00<00:00,  1.31it/s]
+Encoding XBot52 joint names: 100%|██████████| 1/1 [00:00<00:00,  1.31it/s]
+[12/10/26 17:34:28] INFO     Registered 'XBot52' from its cond entry (52 joints,
+                             'mixamo' -> stats 'mixamo'). (dataset.py)          
+[12/10/26 17:34:28] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/10/26 17:34:28] INFO     T5 autocast dtype: float32 (t5.py)                 
+
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 111/111 [00:00<00:00, 4609.40it/s]
+[12/10/26 17:34:39] INFO     Loading EMA weights into model parameters.         
+                             (sample.py)                                        
+READY (1, 71, 12, 60) 2.8.0+cu128 NVIDIA GeForce RTX 5060 Laptop GPU
+dense_42 {'start': 0, 'end': 60, 'first_window': 'historical window retained, official model replay advances seed stream', 'replay_max_feature_abs': 0.0, 'external_normalized_abs': 0.0}
+dense_42 fk 45 keep 0.0 overlap FK max BU 2.372575864304661e-08 exit wrist BU 0.0027354770710588286
+dense_42 fk 90 keep 0.0 overlap FK max BU 2.0275796424057354e-08 exit wrist BU 0.13191509470759138
+dense_42 fk 135 keep 0.0 overlap FK max BU 2.1945838131343968e-08 exit wrist BU 0.019544323111662768
+dense_42 fk 180 keep 0.0 overlap FK max BU 2.2606105272100233e-08 exit wrist BU 0.008592167567764711
+dense_42 fk 225 keep 0.0 overlap FK max BU 2.141070382458042e-08 exit wrist BU 0.05214420946150207
+dense_42 fk 270 keep 0.0 overlap FK max BU 1.7166845222597335e-08 exit wrist BU 0.021871050718705848
+dense_42 fk 315 keep 0.0 overlap FK max BU 1.5872906253019414e-08 exit wrist BU 0.029018871551577556
+FORMAL COMPLETE dense_42 fk (371, 52, 3)
+exit_code=0

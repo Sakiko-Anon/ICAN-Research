@@ -1,0 +1,11 @@
+[2026-12-06 23:26:56] Fixing /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/Truebone_Z-OO/Mannequin22/Mannequin22.fbx -> /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/fixed_fbx/Mannequin22/Mannequin22.fbx
+[2026-12-06 23:26:57] Shortened 0 leaf parents; deleted 0 no-weight leaves
+[2026-12-06 23:26:57] Cleanup totals: shortened=0, deleted=0
+[2026-12-06 23:26:57] [DBG] bone_len rank 19: Knee_R len=0.405
+[2026-12-06 23:26:57] [DBG] bone_len rank 15: Knee_L len=0.405
+[2026-12-06 23:26:57] [DBG] bone_len rank 14: Hip_L len=0.391
+[2026-12-06 23:26:59] Measured location motion on frames 1-371
+[2026-12-06 23:26:59] Eligible translation bones after skin/trunk filter: ['Root_M']
+[2026-12-06 23:26:59] locator = ['Root_M'], frames: 1-371
+[2026-12-06 23:26:59] Root Root_M already has translation or selected locator; skip root push
+[2026-12-06 23:27:02] [OK] FBX exported -> /mnt/d/Projects/SSH/ican/experiments/MoCapAnything_V2_setup/20261206-camera-3videos-r01/preprocessing/work/zoo/fixed_fbx/Mannequin22/Mannequin22.fbx

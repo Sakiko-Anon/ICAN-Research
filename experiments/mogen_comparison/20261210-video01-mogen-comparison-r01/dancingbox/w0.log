@@ -1,0 +1,12 @@
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.long` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/dancingbox/sample_route_a.py", line 11, in <module>
+    os.chdir(db)
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/Projects/SSH/ican/experiments/dancingbox/DancingBox/step2_motion'

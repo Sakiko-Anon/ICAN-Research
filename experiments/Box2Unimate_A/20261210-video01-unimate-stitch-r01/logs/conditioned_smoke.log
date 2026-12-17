@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/scripts/conditioned.py", line 254, in <module>
+    main()
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/scripts/conditioned.py", line 240, in main
+    sampler = Sampler()
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/scripts/conditioned.py", line 39, in __init__
+    assert digest(checkpoint) == CFG["checkpoint_sha256"]
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/scripts/context.py", line 26, in digest
+    return hashlib.file_digest(f, "sha256").hexdigest()
+AttributeError: module 'hashlib' has no attribute 'file_digest'
+exit_code=1

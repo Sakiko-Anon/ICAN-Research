@@ -1,0 +1,35 @@
+variant,M,S,target,probe_px,upper_px,forearm_px,note
+B1,53,106,palm_r03_polygon,133,0,0,compatible r03 conservative reference; not full cortex
+B1,67,134,palm_r03_polygon,235,0,1,compatible r03 conservative reference; not full cortex
+B1,94,188,upper,9,9,0,manual small review probe not used for late SAM prompt
+B1,94,188,forearm,9,0,9,manual small review probe not used for late SAM prompt
+B1,94,188,palm,9,0,0,manual small review probe not used for late SAM prompt
+B1,109,218,upper,9,9,0,manual small review probe not used for late SAM prompt
+B1,109,218,forearm,9,0,9,manual small review probe not used for late SAM prompt
+B1,109,218,palm,9,0,0,manual small review probe not used for late SAM prompt
+B1,130,260,upper,9,9,0,manual small review probe not used for late SAM prompt
+B1,130,260,forearm,9,0,9,manual small review probe not used for late SAM prompt
+B1,130,260,palm,9,0,0,manual small review probe not used for late SAM prompt
+B1,168,336,upper,9,9,0,manual small review probe not used for late SAM prompt
+B1,168,336,forearm,9,9,9,manual small review probe not used for late SAM prompt
+B1,168,336,palm,9,9,9,manual small review probe not used for late SAM prompt
+B1,185,370,upper,9,9,9,manual small review probe not used for late SAM prompt
+B1,185,370,forearm,9,9,9,manual small review probe not used for late SAM prompt
+B1,185,370,palm,9,9,9,manual small review probe not used for late SAM prompt
+rescue,53,106,palm_r03_polygon,133,0,0,compatible r03 conservative reference; not full cortex
+rescue,67,134,palm_r03_polygon,235,0,1,compatible r03 conservative reference; not full cortex
+rescue,94,188,upper,9,9,0,manual small review probe not used for late SAM prompt
+rescue,94,188,forearm,9,0,9,manual small review probe not used for late SAM prompt
+rescue,94,188,palm,9,0,0,manual small review probe not used for late SAM prompt
+rescue,109,218,upper,9,9,0,manual small review probe not used for late SAM prompt
+rescue,109,218,forearm,9,0,9,manual small review probe not used for late SAM prompt
+rescue,109,218,palm,9,0,0,manual small review probe not used for late SAM prompt
+rescue,130,260,upper,9,9,0,manual small review probe not used for late SAM prompt
+rescue,130,260,forearm,9,0,9,manual small review probe not used for late SAM prompt
+rescue,130,260,palm,9,0,0,manual small review probe not used for late SAM prompt
+rescue,168,336,upper,9,9,0,manual small review probe not used for late SAM prompt
+rescue,168,336,forearm,9,0,9,manual small review probe not used for late SAM prompt
+rescue,168,336,palm,9,0,9,manual small review probe not used for late SAM prompt
+rescue,185,370,upper,9,9,0,manual small review probe not used for late SAM prompt
+rescue,185,370,forearm,9,0,9,manual small review probe not used for late SAM prompt
+rescue,185,370,palm,9,0,9,manual small review probe not used for late SAM prompt

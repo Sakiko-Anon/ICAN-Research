@@ -1,0 +1,22 @@
+[
+  {
+    "Hash": "7C1F32308ED5CC669A1E6FD858297DF99364F5897401D85F5FE04A2F972FA362",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5060-r02\\outputs\\B_v03b\\full\\threshold_masks.npz"
+  },
+  {
+    "Hash": "9732BF8179008DEE2C8E086F3EC124720D4F95BF812563F7965AC3527FFD3085",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5060-r02\\config\\clicks_B_v03b.json"
+  },
+  {
+    "Hash": "E9DE64DD3365F978478EA00DD9FC257F90A2C4C120CCB305B8C4223CB02E7081",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5060-r02\\config\\identity_probes.csv"
+  },
+  {
+    "Hash": "B4EE1E4ED01BF63A93A1C678F6E7CF0C46339099359F6A0B55B8382AC529EDDD",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5060-r02\\config\\reference_polygons.json"
+  },
+  {
+    "Hash": "2647878D5DFA5098F2F8649825738A9345572BAE2D4350A2468587ECE47DD318",
+    "Path": "D:\\Projects\\SSH\\ican\\dancingbox\\DancingBox\\step1_bbox\\sam2\\checkpoints\\sam2.1_hiera_large.pt"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "poses": [
+    106,
+    52,
+    3
+  ],
+  "windows": [
+    0,
+    45
+  ],
+  "W0_max_normalized_delta": 0.0,
+  "W1_max_normalized_delta": 0.0,
+  "layout_lengths_tested": [
+    1,
+    15,
+    59,
+    60,
+    61,
+    104,
+    105,
+    106,
+    370,
+    421
+  ]
+}

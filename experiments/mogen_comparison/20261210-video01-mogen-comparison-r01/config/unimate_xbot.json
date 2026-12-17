@@ -1,0 +1,30 @@
+{
+  "prompt": "a person raises their left arm and then lowers it",
+  "checkpoint": "checkpoint_step_150000.pt",
+  "sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6",
+  "model_conditioning_joints": 52,
+  "stats": "official Mixamo",
+  "ema": true,
+  "sampler": "fixed Euler",
+  "steps": 50,
+  "cfg": 3,
+  "batch": 1,
+  "seeds": [
+    42,
+    43
+  ],
+  "modes": [
+    "dense",
+    "sparse"
+  ],
+  "window_features": 60,
+  "overlap_features": 15,
+  "stride": 45,
+  "formal_features": 370,
+  "final_output_poses": 371,
+  "serialized_masks": "box2unimate_a/{dense,sparse}_{42,43}/window_*.npz",
+  "root_labels": [
+    "mixamorig:Hips height & facing"
+  ],
+  "wrist_label": "mixamorig:LeftHand XYZ (RIC coordinate channels)"
+}

@@ -1,0 +1,54 @@
+{
+  "A1": {
+    "shape": [
+      68,
+      4,
+      504,
+      504
+    ],
+    "matches_baseline_before_M": 40,
+    "sha256": "f707cda8de68329e733dd9ddf94ca315880fca4cc44af652793108d9ca4e697e"
+  },
+  "A2": {
+    "shape": [
+      68,
+      5,
+      504,
+      504
+    ],
+    "matches_baseline_before_M": 40,
+    "sha256": "a4a7f292e45abe80cc35a1263969112d726738b651147d75272ecf75482a5356",
+    "ID0_to_3_xor_vs_A1": 0
+  },
+  "B1": {
+    "shape": [
+      68,
+      4,
+      504,
+      504
+    ],
+    "matches_baseline_before_M": 46,
+    "sha256": "546c2f40b6dc8c3ca33df964f9a8b7cbb2a3bb0edafc6055942dec52a04ce68e",
+    "repeat_matches_bytes": true
+  },
+  "B2": {
+    "shape": [
+      68,
+      4,
+      504,
+      504
+    ],
+    "matches_baseline_before_M": 47,
+    "sha256": "cfc2f2ce55193866038837b1ab6979ae03b2cc1a5bc322dc12b6bc536b187afe"
+  },
+  "C1": {
+    "frames": [
+      39,
+      40,
+      41,
+      42
+    ],
+    "forward_40_42_xor_vs_baseline": 0
+  },
+  "baseline_sha256": "7c1f32308ed5cc669a1e6fd858297df99364f5897401d85f5fe04a2f972fa362"
+}

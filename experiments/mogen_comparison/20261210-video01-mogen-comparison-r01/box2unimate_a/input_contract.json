@@ -1,0 +1,68 @@
+{
+  "frozen_input_shape": [
+    370,
+    52,
+    12
+  ],
+  "condition_joints": 52,
+  "selected_wrist": "mixamorig:LeftHand",
+  "root": "mixamorig:Hips",
+  "frozen_to_model_scale": 0.8393416707628162,
+  "sampler_window": 60,
+  "mask_stats": "mixamo",
+  "graph": {
+    "joint_graph_dists": [
+      52,
+      52
+    ],
+    "joint_depths": [
+      52
+    ],
+    "edge_indexs": [
+      2,
+      102
+    ],
+    "spectral_feats": [
+      52,
+      8
+    ]
+  },
+  "assets": {
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/native_delivery_reviewed/xbot_motion_features.npz": {
+      "present": true,
+      "sha256": "0c0dce730f286d62c34fd5e83c6044edf1b35008639da163f9defba378363c84"
+    },
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/delivery_reviewed/source_mapping_30fps.csv": {
+      "present": true,
+      "sha256": "fe57e7f14cbe80b462e98995125b8c38e4045d9d807eedcfa17fd9d2401564a9"
+    },
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/delivery_reviewed/xbot_ik_condition.npz": {
+      "present": true,
+      "sha256": "d2ab580924a1b2788ca45586398f0c36537b0cc2811a8d3dfb60a1cfa05650cf"
+    },
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/bbox/bboxs_clean.npy": {
+      "present": true,
+      "sha256": "e68b0c88f634f1599d4e31680c3d22c140a270f2a37f5d3b3ed6bdc481d0a0a5"
+    },
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/bbox/bbox_validity.csv": {
+      "present": true,
+      "sha256": "68bebe0071f44c8742387128f0f622ebe5f94ff3ea70641dbc2ef71d26dd85ce"
+    },
+    "provided_models/X-Bot/X Bot.fbx": {
+      "present": true,
+      "sha256": "e775dcb3a20fe5ccc5031ad7c02af81b349be5b13d7b1015bb9c728a44f6e7d6"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/XBot52.fbx": {
+      "present": true,
+      "sha256": "3fceeefaf067a1c44c7176c758249ee1307984be1a94099309804ed6d257892d"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/cond.npy": {
+      "present": true,
+      "sha256": "e4151f94a44c0b47da4751792eee97bf59508a752c6bd3752963d5f20784c0e8"
+    },
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/XBot52.glb": {
+      "present": true,
+      "sha256": "7e3999df562b7d27033b151c5512388d6f56ad1c108729de65b8f4b0dd777972"
+    }
+  }
+}

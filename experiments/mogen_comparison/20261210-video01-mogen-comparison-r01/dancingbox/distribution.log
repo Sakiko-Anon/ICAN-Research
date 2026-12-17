@@ -1,0 +1,10 @@
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.long` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+/home/felix/miniconda3/envs/s2motion/lib/python3.10/site-packages/sitecustomize.py:19: FutureWarning: In the future `np.str` will be defined as the corresponding NumPy scalar.
+  if not hasattr(np, _name):
+{'pair': 'rank01_w0_8_w1_3', 'left_raise_angle_initial': 7.8286874997759, 'left_raise_peak': 114.35493424992026, 'left_raise_peak_frame': 96, 'left_raise_end': 16.22252350548568, 'left_raise_range': 110.29571877238224, 'right_raise_range': 64.89927275526718, 'wrist_z_range': 0.7905545830726624, 'root_speed_p95': 0.20706093968108924, 'root_speed_overlap_p95': 0.11204090678831578}
+{'left_raise_range': [42.071869024634644, 78.12400647050222, 121.6118964255253], 'right_raise_range': [58.42271911746257, 80.20584273707206, 88.07637688428959], 'left_raise_peak_frame': [96.0, 275.0, 370.0], 'root_speed_p95': [0.04522074352054438, 0.0890970114816248, 0.2104914535364518]}

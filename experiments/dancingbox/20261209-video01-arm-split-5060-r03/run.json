@@ -1,0 +1,15 @@
+{
+  "run_id": "20261209-video01-arm-split-5060-r03",
+  "run_status": "completed",
+  "research_status": "PARTIAL",
+  "baseline": "20261209-video01-arm-split-5060-r02/B_v03b",
+  "best_candidate": "B1",
+  "cotracker3_eligible": false,
+  "frame_sampling": {
+    "M": 68,
+    "S_interval": 2,
+    "fps": 15
+  },
+  "input_pi3": "experiments/dancingbox/20261209-video01-arm-split-5090-r01/intermediate/pi3_shared",
+  "device": "RTX 5060 Laptop 8 GB / WSL2 Ubuntu 22.04 / s1bbox"
+}

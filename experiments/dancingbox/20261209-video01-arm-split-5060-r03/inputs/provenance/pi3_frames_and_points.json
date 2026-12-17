@@ -1,0 +1,546 @@
+[
+  {
+    "Hash": "B5A053A1440D886FA26113D467B8AB587944C75A566A34F324A3AF9224631CD6",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00000.jpg"
+  },
+  {
+    "Hash": "F21CA32FF9A70C6243E376316B9F29A75635A834C4E444828D37DFE4A294D6D6",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00001.jpg"
+  },
+  {
+    "Hash": "C9477A43144A8FB2DFE7ABE14495DCE9DC81FD59EA083CFF013674CB6AED75A7",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00002.jpg"
+  },
+  {
+    "Hash": "73685B7E4C17DDCF8758E3BD1E5E12FDAAEA1AB70766F56C13C02DD5A0216445",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00003.jpg"
+  },
+  {
+    "Hash": "37CA44C88B34D835A4CC56EBF5F19F41D51F0FCB1913B3C23915D9742FECB88D",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00004.jpg"
+  },
+  {
+    "Hash": "24EAAE17835A48365429FA25E7BE277C2E1573B1B7AD9D906BAE040560CF69BD",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00005.jpg"
+  },
+  {
+    "Hash": "913FACA623105FB3247AA4F3794B937A81D50A9A4E0303F77668DF3A4D6CF26A",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00006.jpg"
+  },
+  {
+    "Hash": "A9449C978B56CAC0C5CC8F8403D7CE5E6A9BB3F77A89308355072A119C3FF98E",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00007.jpg"
+  },
+  {
+    "Hash": "7E27FF72EFB51FE79347F972BE9570EFB32CA3088717148572324BA90750BAB1",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00008.jpg"
+  },
+  {
+    "Hash": "19CE5F43D951C983F249F7CB242FFA9175DB1ED2BE90E5940955EF3B963ED6ED",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00009.jpg"
+  },
+  {
+    "Hash": "3818DADDC434F854337321066ACB4CB38B2FFCEE3FEA6BEC59F57E63441A2E0B",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00010.jpg"
+  },
+  {
+    "Hash": "E47F1342D051706E1AE78C379C33F317BF628B3EF950E52FFD8B4B877C22E09A",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00011.jpg"
+  },
+  {
+    "Hash": "624D78188295A8A5C61E44CD527E091526E1108A9446177B9AFFFF128F1617CD",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00012.jpg"
+  },
+  {
+    "Hash": "193123B97C2A534E28ED3EE118EC87DA55E8D22F49DD00095A2FBE2311827138",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00013.jpg"
+  },
+  {
+    "Hash": "BD76BB0AC6961DA427D64C012033DC1083CCBD3E9E11836943E88E577F8B54D6",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00014.jpg"
+  },
+  {
+    "Hash": "FEAD521B6D3AE2896B20829D2C2E7DDC4D3E5BAA1931ACA58BCFF6B0FBCDCEA6",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00015.jpg"
+  },
+  {
+    "Hash": "C00D7EF7F379E20266C295FAFD145355D640515B74A3810F74AB6910AFCC8577",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00016.jpg"
+  },
+  {
+    "Hash": "5C8E371548B22D4A5B0D810F8813E2329394D8C5F217AC1F8F1D564BDDA7DC2A",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00017.jpg"
+  },
+  {
+    "Hash": "C8CADE736C812BFC0708757CB56AE61F5DE6A7C81BFC20F2B5ECF3E46BC8A856",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00018.jpg"
+  },
+  {
+    "Hash": "6F512958EEB3648CFD91E819BC237745FAF5E9EAF2DF83888659AEE94DE23593",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00019.jpg"
+  },
+  {
+    "Hash": "F3151FC3DA2751FD1405F56B70B786A9A60D4C6D664AA802F7DCB151226F1929",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00020.jpg"
+  },
+  {
+    "Hash": "99310B8E2D75ADD24958F5102BAA8606B94E4B399F0C1B65F544F96E18D409EF",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00021.jpg"
+  },
+  {
+    "Hash": "F840B1909708AD53A5AF88CFA0F8422172B6E5A651F9E3B39EE45BC1D756D254",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00022.jpg"
+  },
+  {
+    "Hash": "BB08997CD3AD9C2B92E4282DED13077892B97F2F4B3088C7AE29336562E16CDE",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00023.jpg"
+  },
+  {
+    "Hash": "D3FF9D555F50FAB49AE14EBA666FAA25EF8C0126E1FC2E164C797D3FB0D74EA9",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00024.jpg"
+  },
+  {
+    "Hash": "447E629C2D0F62E031EBC4896DCEF79EC2279A9085C77F8CCB4531092C45BF7C",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00025.jpg"
+  },
+  {
+    "Hash": "5E2EDA07827EB3E8CD28B3E09377309C54534E32D8E2687B8A0302BB69703B2A",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00026.jpg"
+  },
+  {
+    "Hash": "7EEC7C1ED02EBCD60CDB10921B99EF5B71639E9759393567C1EE3B9BBDB4BC81",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00027.jpg"
+  },
+  {
+    "Hash": "BE818B4F556730D865BB8018B9A65D7C1D0B69E3F0986982F92F21B14F2E4662",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00028.jpg"
+  },
+  {
+    "Hash": "C139ADA6272C5C7A2E718B27C4C76F510926F742D451F554D7B539BFC704ACCD",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00029.jpg"
+  },
+  {
+    "Hash": "1888A3462079A6686E8BD7E7E2D6FAF1776313622FE044227D23CF50051FB973",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00030.jpg"
+  },
+  {
+    "Hash": "D97FF86EB1FADA8A545E003E0548E5F64BD0323F79CCB01DF633B59749278949",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00031.jpg"
+  },
+  {
+    "Hash": "FC9922FDDF25000FD7A4B67E6A447CE484CF9DD9A4F5122C3463547806E5761A",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00032.jpg"
+  },
+  {
+    "Hash": "2AA5A237D1B9AC88611CBD2E63100C96FC42524EA6201F1ED0E12F586E2D8A78",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00033.jpg"
+  },
+  {
+    "Hash": "E1F10755E847FCAB4BEE7D5DB9B244062A9C6A66D7D7072A21CBBDC8C64B2321",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00034.jpg"
+  },
+  {
+    "Hash": "DA307821A898A0E6D02E76C5981B2EE366B8D22BB3AA43A76C1C7DCD7135CF7F",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00035.jpg"
+  },
+  {
+    "Hash": "1C56B9A7645F344C04B6700670666D31C7FACE30764C61E7B8D49F3C43207460",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00036.jpg"
+  },
+  {
+    "Hash": "7CEA08F8FB2634FA605532131768F58904B58CE8C9B895E6BD72A808175D398B",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00037.jpg"
+  },
+  {
+    "Hash": "2F8A9A3568C160B77C775C73E45944A061671FAA39646F47214C0B9EE9D10F1F",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00038.jpg"
+  },
+  {
+    "Hash": "9875DBA1BB967983BC4CDBA354B78B9D171C9263428AC9C8F032ECCB6BE33076",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00039.jpg"
+  },
+  {
+    "Hash": "953EE42FDFDA7CAC62CC6B20695B3EF3877E392DC288C58AF1D2FAAE548C4EEC",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00040.jpg"
+  },
+  {
+    "Hash": "8EECC0507FB5C1F38CFFE082F9EA2A160CFF4DFC510CE7FF23B3B548D9401A88",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00041.jpg"
+  },
+  {
+    "Hash": "057667B2C638381BEF0A5883DCEA86E2DA14F9FEA8739F03C00878876A16218C",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00042.jpg"
+  },
+  {
+    "Hash": "F3664AC8C2505276D6A26A124053C72BC941404227367146D22ABE397978E4F0",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00043.jpg"
+  },
+  {
+    "Hash": "807ED17B4E7C22853CE7CB21D8FE52460208A762985E3D78887D87E4CD8539AB",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00044.jpg"
+  },
+  {
+    "Hash": "C139E39D262EE8F59A3A56BD075B9F016EA1FE0AE3B56020CCA6997BE19B3637",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00045.jpg"
+  },
+  {
+    "Hash": "7E9770F30BC507C45F75C7581F7F63EAA2EE693166EDCA08355705BC31D2050F",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00046.jpg"
+  },
+  {
+    "Hash": "E60931EF7680F15B1EC082EF9C3C39B096B12E5533F02E421666E2B2A71DF95B",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00047.jpg"
+  },
+  {
+    "Hash": "C355D96E302C5981B93DFFB81D4E9364840F128CFFCB8DA311684B536E3EAB60",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00048.jpg"
+  },
+  {
+    "Hash": "C5D1FD2F67848A9F97EBE30300F4D714C344652367545FF1B8B1A55089972AB0",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00049.jpg"
+  },
+  {
+    "Hash": "395F59BC578CF8C0C2613B2FD30C32CDD2DB0335FB13163E07EDFF0FE6DBB7F2",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00050.jpg"
+  },
+  {
+    "Hash": "6976C416B1CFA95E199583CF33EA80C5796513054AB46083890CA159D0148460",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00051.jpg"
+  },
+  {
+    "Hash": "39489105BECB196111CEC29C255F547179A9DF6B36424DBA623901D95A9E6BB0",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00052.jpg"
+  },
+  {
+    "Hash": "8CA5310D39957715581BCAEB49A55822C86346CD8F5327E7A84FD5263174D225",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00053.jpg"
+  },
+  {
+    "Hash": "071F49F668F34702312029D94328D9A1A3F3C07A93EECA785270FCE401CDBF56",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00054.jpg"
+  },
+  {
+    "Hash": "425EB44ECFA555138CBC0D58DD78407243CE6ACF4B50B604588FE4B07B0633C9",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00055.jpg"
+  },
+  {
+    "Hash": "86E1C231D7870CCB1CEF1B0BEACD916E1721E661223A254847A935C723270D8B",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00056.jpg"
+  },
+  {
+    "Hash": "ED9FA81B22B526E839EFC344F61C758A4BBFD4AA7BF2002151FD033FD2C05174",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00057.jpg"
+  },
+  {
+    "Hash": "CBEC75A7A8C2B36CAADC92281214EB3E4648D9F66B4CF90649DC0AC4B35F1C80",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00058.jpg"
+  },
+  {
+    "Hash": "A2714F4A83F552FF31DB681FF9ECF0AC86ABAD39585162EEB493FC574BE99B46",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00059.jpg"
+  },
+  {
+    "Hash": "E174CC6E030C661187CDE8B317789C6162CF872D51FA86C870E412C236FF8141",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00060.jpg"
+  },
+  {
+    "Hash": "A5D5CEDB5EAF1590CC6B99CB5EEFD7212D5B292AA86C2B2CD87BE02C5F264E55",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00061.jpg"
+  },
+  {
+    "Hash": "1B210B2373C1639B7BE4E71C9019F20C52392031A2C70157C3DD4AB1E2B2CE8A",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00062.jpg"
+  },
+  {
+    "Hash": "AC3DF49FD9C50FEF2A5A5E18A868CF8FCA4369EE397980CA8E4823FEDA49939C",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00063.jpg"
+  },
+  {
+    "Hash": "6597DD21D28D13E78ACF766BD1F9F433B1C5AC9BEF60892F7E389019FE86FF8C",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00064.jpg"
+  },
+  {
+    "Hash": "9B6F26E12EB0373135C4DCD3FAE3164D69C7F405C573D3A91DABD0F0E7DCFBB9",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00065.jpg"
+  },
+  {
+    "Hash": "09F717080ACF755EBED562EE8817E9E1C89C86013350866E6E5B5DBB5BADA769",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00066.jpg"
+  },
+  {
+    "Hash": "74AE1DC95A730F3621A663D988F83EAB7B67A4259009F9276E9480C866869412",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\images_processed\\00067.jpg"
+  },
+  {
+    "Hash": "4F7131E774C6E61C88DE0C19237C7D1D26A7BB9FDCDD9277E2AD94149462D544",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00000.npy"
+  },
+  {
+    "Hash": "616A1C4121648340771A5C6F866998E833359AA79F08DF8EE4740F550823B924",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00001.npy"
+  },
+  {
+    "Hash": "77B85B271B88BE16A41D8605C41990B91F29AC8F02F0CD70D91C240281868DCD",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00002.npy"
+  },
+  {
+    "Hash": "467D2DCE47FD3AE4BA475B8DE4C9B2FB0514D7DA03D1FF4638C50BD001F6187C",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00003.npy"
+  },
+  {
+    "Hash": "2479E88559BB25109A225D1550F26B04C78CF46C22908CB5285BC71C52DC3F83",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00004.npy"
+  },
+  {
+    "Hash": "25FFB9D60D9AB64B27F2AC9981775C8B6214AA7C32AF862CA330B07AD9E2FA6A",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00005.npy"
+  },
+  {
+    "Hash": "D7C1E60BE2B80B01A3AAE531294A4A8D16B49186F6283CFEF349D55BF9C958C5",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00006.npy"
+  },
+  {
+    "Hash": "5C76483F4B34C0390569B75F2ED6846AC1F12DEB331ED7C4A62D4EFF9665D1B6",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00007.npy"
+  },
+  {
+    "Hash": "417FEE051CCA1B2E54164365247F201F8B3D33DF816B6CA20A8519AFFF002867",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00008.npy"
+  },
+  {
+    "Hash": "CB7410E3946B161CC99A0BCD1FCD3CCABF11EDCAEEAF44DADCE288DF97BED0DD",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00009.npy"
+  },
+  {
+    "Hash": "4CF2E67F1371119356B41B6D98A1D797EFA92D329A274000163B198643E538ED",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00010.npy"
+  },
+  {
+    "Hash": "D79B9273530A080EC533D3EBF2DC4623D17BAD0C7829DE7F647C03CE252CA485",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00011.npy"
+  },
+  {
+    "Hash": "182EC12F20F10476C0A49A17AAD1328D71CF8292206B4D8972AB4845464594B2",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00012.npy"
+  },
+  {
+    "Hash": "90A4576F2090C3D5B54E45F4F90260AB06DF3BDE6CD9AF049773951F98BA7CD3",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00013.npy"
+  },
+  {
+    "Hash": "B75A727F9A0D441DE6AAC09DB4274A32B1374D7648A282091A25D33183E865A9",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00014.npy"
+  },
+  {
+    "Hash": "4ECDC8BF8AC37B9735E6EAAF69B974AB096F97FE2BFA6D96404F2CFD38378B46",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00015.npy"
+  },
+  {
+    "Hash": "01AACE532FF6893600FBD093D628090379617A2116C34300A10551C9F63C18D5",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00016.npy"
+  },
+  {
+    "Hash": "0636AD7545AC2E5D66AD6BF997394E7EDFB12FAD4BCB917BBC206EB749573D9B",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00017.npy"
+  },
+  {
+    "Hash": "D84477041280533F4D279637FAC18644200E14236FA3B46E641600F1FBA6538F",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00018.npy"
+  },
+  {
+    "Hash": "F7D625F7A69B33EC936066B4CE9911FB0D4E4CDD3F7D214AB01F30D9C020C7E8",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00019.npy"
+  },
+  {
+    "Hash": "4A705D12BA9A30025DAF5743843F37DBC8D21EA342D98AF684AE9DFA2ABD8368",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00020.npy"
+  },
+  {
+    "Hash": "FF0C3572569EABEBEEB6BB120259BD8BD3C9A9435B746DE648784AB491558808",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00021.npy"
+  },
+  {
+    "Hash": "69F0811549EDF19CD3B7295D0C8A302F96EFE272F7BD2A8C98C031012E68C7F1",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00022.npy"
+  },
+  {
+    "Hash": "98C0E1889369E2D1C9AD78FF61331B99912D823050CB06BC7D2CDB07E15760C9",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00023.npy"
+  },
+  {
+    "Hash": "70B1713A78CA1D3B2E85C6B6F330743C531B455DCB83AE6E48D229BAAF115F85",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00024.npy"
+  },
+  {
+    "Hash": "DF7CFA056E3400BCCB3674FB61DF825805BD2B4C42DBF56114EA7E2B2F6473AB",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00025.npy"
+  },
+  {
+    "Hash": "2F07CF76D01450183E04CB9EA3BF9D093606B44249265AA3A3DB060DF63F78D3",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00026.npy"
+  },
+  {
+    "Hash": "FCD6EC47E2B9C948FFFC7B882080B8E9FF2A3AD69E678CC20020E9DF00584F4D",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00027.npy"
+  },
+  {
+    "Hash": "443538CA05FB1AB2F41F9CF1282F3D8E3F10AB7C369405E675698DD4BB257FE0",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00028.npy"
+  },
+  {
+    "Hash": "DEC8D0B252D89797FDF2831412E518883A4319CA15E28552ED1A91306BDF26C1",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00029.npy"
+  },
+  {
+    "Hash": "3C8CD2DC6CAA6EF910573DC19DB63D616E5062512D57528E1EDBE90FC882AD15",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00030.npy"
+  },
+  {
+    "Hash": "10C38D9A40FA4AAB94D83BB4212D743A406E642C3A47C31B3F78CBAD15B0504E",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00031.npy"
+  },
+  {
+    "Hash": "BCADBB17FFEFBF06279A9444CD3FEAFE5EE153498D477A1745ED5FD930E4E2E0",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00032.npy"
+  },
+  {
+    "Hash": "E27C43911F0E2C5B93EE7D757C222C9BC434C87566A85FD56994B8CF69F4C992",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00033.npy"
+  },
+  {
+    "Hash": "0C70709B1E275802A353124E9643E48B9ADF583CE19EE98B2C1965BC0B2CF7CE",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00034.npy"
+  },
+  {
+    "Hash": "851D3CD339345EB14AE333749005A3F6ED9E6BBB86060BACC3A694D009BE3C82",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00035.npy"
+  },
+  {
+    "Hash": "CB474C20C2FC93AAB1C16534002EF0D069009B2BDD8022A348404AA829C41F8F",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00036.npy"
+  },
+  {
+    "Hash": "C54C10D0594A9902FE2AFCD673A12E0563BD8C8C3A2E8F7147FEAF3F2523D3C2",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00037.npy"
+  },
+  {
+    "Hash": "0CC3970B7C10316AAB9EBE12A79D32511EAC43C86FCFDAB7197B9278280CF298",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00038.npy"
+  },
+  {
+    "Hash": "EE38C5AEBF32E36ECF9B75A66CF8881365249FBBEEC0EFB33ED4F60AF3AC9364",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00039.npy"
+  },
+  {
+    "Hash": "8FEBF86E649DD37EA2E99E0BDF23BA00D9CC0E228EDA80949A4D225126AADFA3",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00040.npy"
+  },
+  {
+    "Hash": "149C40111C219D4AD677A21F6C4B2583B5DAC71F255D2E9B2F1BCB4037156223",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00041.npy"
+  },
+  {
+    "Hash": "A33793C2C329D1CBBBF5EF8D16490419776A27E63EC2C7B1852D7E0B5368B749",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00042.npy"
+  },
+  {
+    "Hash": "90EC100444BF9CECC3CCCB9C347D2FC523D6E1DD0ABE1EF4D078FD9D9FB00BBF",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00043.npy"
+  },
+  {
+    "Hash": "AFB5369F7508A870CE041693557CC4AF76DC3E6326800E72E7671A2C1313636A",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00044.npy"
+  },
+  {
+    "Hash": "5E608F5E0E8E5F3C437F795835AD8EA0FD965AF4EDAF15F2E9C956D9BA76ACEE",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00045.npy"
+  },
+  {
+    "Hash": "BB2B0696D8C0F9409EA336DE06DE06D8DD8D585A17C5341FF65E13483DBA8346",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00046.npy"
+  },
+  {
+    "Hash": "0C3C4110DB150C7B710A065E3BE5534165D3465A2426A33BCABD75B8608B78CE",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00047.npy"
+  },
+  {
+    "Hash": "CFE97B24588FEE3619146F01CB518B0D0BB663AFF6CE601AE1AC15C8FF57E2D1",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00048.npy"
+  },
+  {
+    "Hash": "9B6EE18479ABD5C5DE714B4B3BC1DAFF95EDE3609AE0E4836AB1CA3B37424912",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00049.npy"
+  },
+  {
+    "Hash": "420DFCEBDF3A0119CE30DC985F3B18406DD5990C7AD5F5CACE244E4FE9612E49",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00050.npy"
+  },
+  {
+    "Hash": "D1BA8EBF83F5DE3BC9A3C6680BAAAE7DD461DED06040976DFDC55E6DE1397680",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00051.npy"
+  },
+  {
+    "Hash": "1E0F848984F3810CF7998FAF6532CA8A8BD3CDFC9C7634691E47E7274FB80F49",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00052.npy"
+  },
+  {
+    "Hash": "9FE89646F60A27071DF052FAEFB6D82EFC87A976913812757F563B7915307AB1",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00053.npy"
+  },
+  {
+    "Hash": "670528FB56D83626DF4C70122BF61404D202BD4CF1A4633E37EA4990D88D123D",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00054.npy"
+  },
+  {
+    "Hash": "5C6905E33E2732559558F89CF9F09E53EC9F17082C90ED46324CB3899680167D",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00055.npy"
+  },
+  {
+    "Hash": "F6B463491CD2C9050745A9CF04AD9780B0023B35F42BC35F9C7123066996FB3E",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00056.npy"
+  },
+  {
+    "Hash": "A43B5448B53F212E8F61754E5C05B9074E973296A29E362F663054F952252F05",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00057.npy"
+  },
+  {
+    "Hash": "82E543537A5A7D818E01D6BBDA42E45AFFD6933F36C29E5D7F7B17C03432EFF4",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00058.npy"
+  },
+  {
+    "Hash": "9B6F7BCF927B6B7D825935DC3876B6B1648EE86916D4309F57AD43712A54972D",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00059.npy"
+  },
+  {
+    "Hash": "4867EB8FA11C574075F5046DE2339744C519E18CA93B5E986DC6E09630072685",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00060.npy"
+  },
+  {
+    "Hash": "64A8D72888F5218F651FDB73C7BFCC0C95730852775E8D6E0CD3C1A2AE84CCE0",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00061.npy"
+  },
+  {
+    "Hash": "99CD2E2DC2D6AFA4B98A9E52F7C35A61F15489DB9A4D90C3D14A78C983C430F6",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00062.npy"
+  },
+  {
+    "Hash": "6E92552CA2536046EF11D2670DD569C4D934E76685203EE7F448BE5D27E2BDD6",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00063.npy"
+  },
+  {
+    "Hash": "A824234497C33972C5350419FF650E69420DDF277F4FD4EA2F3C2E7E35AE8D4D",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00064.npy"
+  },
+  {
+    "Hash": "19D24F500FE8D366B461CC2B3E0A2AD5BCB59BABEACC5F2C50D166A190ABE72B",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00065.npy"
+  },
+  {
+    "Hash": "B8C8D0E2089E641ED05DDBAC33D78AFD6EAEFDF8834F76CCEA3201F030CD39FC",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00066.npy"
+  },
+  {
+    "Hash": "62CCFB73C5E11A7F62F3A985B40BE3382249A90BD76E0F45CE9A59B84C11FA44",
+    "Path": "D:\\Projects\\SSH\\ican\\experiments\\dancingbox\\20261209-video01-arm-split-5090-r01\\intermediate\\pi3_shared\\point_maps\\00067.npy"
+  }
+]

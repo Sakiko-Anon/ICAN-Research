@@ -1,0 +1,33 @@
+{
+  "tag": "corrected",
+  "selection": "Visual audit of every baseline and corrected frame at contact-sheet scale plus zoomed keys. At M84/M104 corrected propagation recovers distal wooden segments visible in RGB, against baseline's largely proximal-only mask. At M147 neither gives observable distal geometry. No broad torso/stand takeover observed; exact boundaries/hand exclusion are not GT. Foreground includes head with torso exactly per native grouping.",
+  "arm_uncertain_ranges": [
+    [
+      19,
+      39,
+      "visible proximal arm but held distal arm cannot be verified from RGB"
+    ],
+    [
+      71,
+      83,
+      "folded arm and fingers overlap prior to distal recovery correction"
+    ],
+    [
+      140,
+      151,
+      "operator hand heavily occludes distal arm"
+    ],
+    [
+      165,
+      167,
+      "distal occlusion or reappearance; historical abrupt jump review"
+    ],
+    [
+      152,
+      154,
+      "post-run geometry uncertainty: M152-154 recovery, M153 shared-track 3D step 0.12656 with only 4.42 px 2D; 42 percent extent collapse, uncalibrated"
+    ]
+  ],
+  "torso_uncertain_ranges": [],
+  "note": "VISIBLE means identifiable support, not fully visible nor metric GT; the stabilizing hand partly occludes torso for much of the clip. M152-154 is an explicit post-run review flag, not a silently tuned threshold. Preliminary observation table and BBox saved."
+}

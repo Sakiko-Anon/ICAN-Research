@@ -1,0 +1,9 @@
+{
+  "candidate": "B1",
+  "baseline": "r02 B_v03b",
+  "masks": "independent largest 8-connected component",
+  "coordinates": "Pi3 world_points uncalibrated",
+  "exclude": "only annotated palm and hand regions; other contamination can remain",
+  "outlier_measure": "radial robust 4.5 sigma (MAD)",
+  "registration": "no production estimate without independent same-surface correspondence and static coordinate validation"
+}

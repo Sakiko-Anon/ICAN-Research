@@ -1,0 +1,22 @@
+[
+  {
+    "Hash": "2647878D5DFA5098F2F8649825738A9345572BAE2D4350A2468587ECE47DD318",
+    "Path": "D:\\Projects\\SSH\\ican\\dancingbox\\DancingBox\\step1_bbox\\sam2\\checkpoints\\sam2.1_hiera_large.pt"
+  },
+  {
+    "Hash": "2670D4562ED69326DDA775A26E54883925CD11B6FC9B24CB7AA9F8078BCE7834",
+    "Path": "D:\\Projects\\SSH\\ican\\dancingbox\\DancingBox\\step1_bbox\\co-tracker\\checkpoints\\scaled_offline.pth"
+  },
+  {
+    "Hash": "205D34789F19699D64B22CF93F9B697F15F28D4025240E31532E504109837218",
+    "Path": "D:\\Projects\\SSH\\ican\\dancingbox\\DancingBox\\step1_bbox\\co-tracker\\checkpoints\\scaled_online.pth"
+  },
+  {
+    "Hash": "E775DCB3A20FE5CCC5031AD7C02AF81B349BE5B13D7B1015BB9C728A44F6E7D6",
+    "Path": "D:\\Projects\\SSH\\ican\\provided_models\\X-Bot\\X Bot.fbx"
+  },
+  {
+    "Hash": "400DB5FED48297F294FE329B121927ABA9ABC7295E3F542F4E776AE6E7FE5E32",
+    "Path": "D:\\Projects\\SSH\\ican\\dancingbox\\results_5090\\camera_tests\\video_01\\mocap\\video_segments.npy"
+  }
+]

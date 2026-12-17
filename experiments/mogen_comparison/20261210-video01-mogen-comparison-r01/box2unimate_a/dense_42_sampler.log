@@ -1,0 +1,43 @@
+[12/10/26 16:02:44] INFO     Skipping captions pre-encoding (inference mode).   
+                             (dataset.py)                                       
+                    INFO     Empty train split at inference; sampling will use  
+                             eval map. (dataset.py)                             
+                    INFO     Clip split: 0 train / 0 eval (ratio=0.000, seed=42)
+                             (dataset.py)                                       
+                    INFO     Using prebuilt max_joints=71 | max_depth=20        
+                             (skipping data scan). (dataset.py)                 
+                    INFO     MotionDataset loaded 0 train + 0 eval clips from 0 
+                             object types | max_joints=71 | max_depth=20        
+                             (dataset.py)                                       
+                    INFO     Loading saved dataset stats from                   
+                             /mnt/d/Projects/SSH/ican/unimate/UniMate_Local/UniM
+                             ate/outputs/unimate_uniml3d_f60_v3/dataset_stats.np
+                             y (dataset.py)                                     
+                    INFO     Pre-encoding XBot52 joint names: 30 unique / 52    
+                             total (0 cached, 30 to encode, chunk_size=256)     
+                             (dataset.py)                                       
+                    INFO     Text cache incomplete; loading t5 encoder          
+                             (dataset.py)                                       
+[12/10/26 16:02:44] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/10/26 16:02:44] INFO     T5 autocast dtype: float32 (t5.py)                 
+
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]
+Loading weights:   7%|鈻?        | 8/111 [00:00<00:01, 60.59it/s]
+Loading weights:  14%|鈻堚枎        | 15/111 [00:00<00:01, 58.07it/s]
+Loading weights: 100%|鈻堚枅鈻堚枅鈻堚枅鈻堚枅鈻堚枅| 111/111 [00:00<00:00, 393.56it/s]
+
+Encoding XBot52 joint names:   0%|          | 0/1 [00:00<?, ?it/s]
+Encoding XBot52 joint names: 100%|鈻堚枅鈻堚枅鈻堚枅鈻堚枅鈻堚枅| 1/1 [00:01<00:00,  1.36s/it]
+Encoding XBot52 joint names: 100%|鈻堚枅鈻堚枅鈻堚枅鈻堚枅鈻堚枅| 1/1 [00:01<00:00,  1.36s/it]
+[12/10/26 16:02:47] INFO     Registered 'XBot52' from its cond entry (52 joints,
+                             'mixamo' -> stats 'mixamo'). (dataset.py)          
+[12/10/26 16:02:47] INFO     Creating T5 text encoder: google/flan-t5-base      
+                             (pool=False) (factory.py)                          
+[12/10/26 16:02:47] INFO     T5 autocast dtype: float32 (t5.py)                 
+
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]
+Loading weights: 100%|鈻堚枅鈻堚枅鈻堚枅鈻堚枅鈻堚枅| 111/111 [00:00<00:00, 2617.77it/s]
+[12/10/26 16:03:02] INFO     Loading EMA weights into model parameters.         
+                             (sample.py)                                        
+SAMPLE PASS dense 42 (371, 52, 3)

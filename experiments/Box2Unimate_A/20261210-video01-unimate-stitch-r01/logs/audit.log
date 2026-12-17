@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/scripts/evidence.py", line 136, in <module>
+    main()
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/scripts/evidence.py", line 132, in main
+    {"inputs": frozen_inputs, "audit": audit, "manifest": manifest}[stage]()
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/scripts/evidence.py", line 70, in audit
+    hard = decode(LAYOUT.splice(windows), p, offsets)
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/scripts/layout.py", line 27, in splice
+    return np.concatenate([windows[0], *[w[self.overlap:] for w in windows[1:]]])
+NameError: name 'np' is not defined
+exit_code=1

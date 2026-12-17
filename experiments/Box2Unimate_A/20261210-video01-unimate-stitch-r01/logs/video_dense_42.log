@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/scripts/visualize.py", line 13, in <module>
+    from context import CFG, GROUPS, LAYOUT, RUN, VIDEO
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/scripts/context.py", line 16, in <module>
+    from window_stitch import Layout
+  File "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/scripts/window_stitch.py", line 8, in <module>
+    from Quaternions import Quaternions
+ModuleNotFoundError: No module named 'Quaternions'
+exit_code=1

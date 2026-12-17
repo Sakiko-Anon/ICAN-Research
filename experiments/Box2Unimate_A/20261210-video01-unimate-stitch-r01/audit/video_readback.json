@@ -1,0 +1,146 @@
+{
+  "dense_42_hard_vs_blend": {
+    "codec_name": "h264",
+    "width": 640,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "duration": "12.366667",
+    "nb_read_frames": "371"
+  },
+  "dense_42_hard_vs_conditioned": {
+    "codec_name": "h264",
+    "width": 640,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "duration": "12.366667",
+    "nb_read_frames": "371"
+  },
+  "dense_42_four_way": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "duration": "12.366667",
+    "nb_read_frames": "371"
+  },
+  "dense_42_seven_seams_slow": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "10/1",
+    "duration": "18.200000",
+    "nb_read_frames": "182"
+  },
+  "dense_43_hard_vs_blend": {
+    "codec_name": "h264",
+    "width": 640,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "duration": "12.366667",
+    "nb_read_frames": "371"
+  },
+  "dense_43_hard_vs_conditioned": {
+    "codec_name": "h264",
+    "width": 640,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "duration": "12.366667",
+    "nb_read_frames": "371"
+  },
+  "dense_43_four_way": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "duration": "12.366667",
+    "nb_read_frames": "371"
+  },
+  "dense_43_seven_seams_slow": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "10/1",
+    "duration": "18.200000",
+    "nb_read_frames": "182"
+  },
+  "sparse_42_hard_vs_blend": {
+    "codec_name": "h264",
+    "width": 640,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "duration": "12.366667",
+    "nb_read_frames": "371"
+  },
+  "sparse_42_hard_vs_conditioned": {
+    "codec_name": "h264",
+    "width": 640,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "duration": "12.366667",
+    "nb_read_frames": "371"
+  },
+  "sparse_42_four_way": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "duration": "12.366667",
+    "nb_read_frames": "371"
+  },
+  "sparse_42_seven_seams_slow": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "10/1",
+    "duration": "18.200000",
+    "nb_read_frames": "182"
+  },
+  "sparse_43_hard_vs_blend": {
+    "codec_name": "h264",
+    "width": 640,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "duration": "12.366667",
+    "nb_read_frames": "371"
+  },
+  "sparse_43_hard_vs_conditioned": {
+    "codec_name": "h264",
+    "width": 640,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "duration": "12.366667",
+    "nb_read_frames": "371"
+  },
+  "sparse_43_four_way": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "duration": "12.366667",
+    "nb_read_frames": "371"
+  },
+  "sparse_43_seven_seams_slow": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "10/1",
+    "duration": "18.200000",
+    "nb_read_frames": "182"
+  }
+}
