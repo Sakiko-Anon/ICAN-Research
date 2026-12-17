@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from urllib.parse import quote, urlsplit
 
 
@@ -366,8 +367,16 @@ def synchronize(args, experiments):
                 if name in payload:
                     payload[name] = f"[{label}]({payload[name]})"
             lark(args, "+record-upsert", *selector, "--json", json.dumps(payload, ensure_ascii=False))
-            if not record_id and experiment_id not in list_records(args, {"实验 ID"}):
-                raise SyncError(f"新增后未读到实验 {experiment_id}，请先查阅飞书再重试")
+            if not record_id:
+                found = False
+                for attempt in range(4):
+                    if attempt:
+                        time.sleep(2)
+                    if experiment_id in list_records(args, {"实验 ID"}):
+                        found = True
+                        break
+                if not found:
+                    raise SyncError(f"新增后未读到实验 {experiment_id}，请先查阅飞书再重试")
         counts[operation] += 1
         print(f"{operation} {experiment_id}" + (f"（{'、'.join(changes)}）" if changes else ""))
     print("，".join(f"{key} {count}" for key, count in counts.items()))
