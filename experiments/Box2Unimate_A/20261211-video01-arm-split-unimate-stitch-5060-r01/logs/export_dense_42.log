@@ -1,0 +1,70 @@
+13:41:03 | INFO: Data are loaded, start creating Blender stuff
+13:41:03 | INFO: Blender create Mesh node Beta_Joints
+13:41:03 | INFO: Blender create Mesh node Beta_Surface
+13:41:03 | INFO: glTF import finished in 0.13s
+INFO Draco mesh compression is available, use library at C:\Program Files\Blender Foundation\Blender 4.5\4.5\scripts\addons_core\io_scene_gltf2\extern_draco.dll
+13:41:44 | INFO: Starting glTF 2.0 export
+13:41:44 | INFO: Extracting primitive: Beta_Joints
+13:41:44 | INFO: Primitives created: 1
+13:41:44 | INFO: Extracting primitive: Beta_Surface
+13:41:44 | INFO: Primitives created: 1
+13:41:45 | INFO: Finished glTF 2.0 export in 1.7107830047607422 s
+
+
+FBX export starting... 'D:\\Projects\\SSH\\ican\\experiments\\Box2Unimate_A\\20261211-video01-arm-split-unimate-stitch-5060-r01\\hard_cut\\dense_42\\motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 1.0134 sec.
+13:41:46 | INFO: Data are loaded, start creating Blender stuff
+13:41:46 | INFO: Blender create Mesh node Beta_Joints
+13:41:47 | INFO: Blender create Mesh node Beta_Surface
+13:41:47 | INFO: glTF import finished in 0.22s
+FBX version: 7400
+{'frames': 371, 'joints': 52, 'errors': {'glb': 2.0294046743194125e-06, 'fbx': 3.078307255583925e-06}, 'canonical_rest_max': 1.123379828588352e-06, 'action_ranges': {'glb': [1, 371], 'fbx': [1, 371]}, 'topology': {'glb': True, 'fbx': True}, 'direct_errors': {'glb': 2.1187716129778905e-06, 'fbx': 3.108778816253694e-06}, 'fps': 30, 'tolerance': 0.001, 'pass_roundtrip': True}
+13:41:48 | INFO: Data are loaded, start creating Blender stuff
+13:41:48 | INFO: Blender create Mesh node Beta_Joints
+13:41:48 | INFO: Blender create Mesh node Beta_Surface
+13:41:48 | INFO: glTF import finished in 0.12s
+13:42:27 | INFO: Starting glTF 2.0 export
+13:42:27 | INFO: Extracting primitive: Beta_Joints
+13:42:27 | INFO: Primitives created: 1
+13:42:27 | INFO: Extracting primitive: Beta_Surface
+13:42:27 | INFO: Primitives created: 1
+13:42:29 | INFO: Finished glTF 2.0 export in 1.8556089401245117 s
+
+
+FBX export starting... 'D:\\Projects\\SSH\\ican\\experiments\\Box2Unimate_A\\20261211-video01-arm-split-unimate-stitch-5060-r01\\overlap_blend\\dense_42\\motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 1.0267 sec.
+13:42:30 | INFO: Data are loaded, start creating Blender stuff
+13:42:30 | INFO: Blender create Mesh node Beta_Joints
+13:42:30 | INFO: Blender create Mesh node Beta_Surface
+13:42:30 | INFO: glTF import finished in 0.22s
+FBX version: 7400
+{'frames': 371, 'joints': 52, 'errors': {'glb': 2.0294046743194125e-06, 'fbx': 2.6990396648163147e-06}, 'canonical_rest_max': 1.123379828588352e-06, 'action_ranges': {'glb': [1, 371], 'fbx': [1, 371]}, 'topology': {'glb': True, 'fbx': True}, 'direct_errors': {'glb': 2.1187716129778905e-06, 'fbx': 2.7101104931097415e-06}, 'fps': 30, 'tolerance': 0.001, 'pass_roundtrip': True}
+13:42:33 | INFO: Data are loaded, start creating Blender stuff
+13:42:33 | INFO: Blender create Mesh node Beta_Joints
+13:42:33 | INFO: Blender create Mesh node Beta_Surface
+13:42:33 | INFO: glTF import finished in 0.13s
+13:43:15 | INFO: Starting glTF 2.0 export
+13:43:15 | INFO: Extracting primitive: Beta_Joints
+13:43:15 | INFO: Primitives created: 1
+13:43:15 | INFO: Extracting primitive: Beta_Surface
+13:43:15 | INFO: Primitives created: 1
+13:43:18 | INFO: Finished glTF 2.0 export in 2.660676956176758 s
+
+
+FBX export starting... 'D:\\Projects\\SSH\\ican\\experiments\\Box2Unimate_A\\20261211-video01-arm-split-unimate-stitch-5060-r01\\conditioned_sliding\\dense_42\\motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 0.9865 sec.
+13:43:19 | INFO: Data are loaded, start creating Blender stuff
+13:43:19 | INFO: Blender create Mesh node Beta_Joints
+13:43:19 | INFO: Blender create Mesh node Beta_Surface
+13:43:19 | INFO: glTF import finished in 0.22s
+FBX version: 7400
+{'frames': 371, 'joints': 52, 'errors': {'glb': 1.4799486420077248e-06, 'fbx': 2.583192688749146e-06}, 'canonical_rest_max': 1.123379828588352e-06, 'action_ranges': {'glb': [1, 371], 'fbx': [1, 371]}, 'topology': {'glb': True, 'fbx': True}, 'direct_errors': {'glb': 1.399957065982167e-06, 'fbx': 2.6850200101550296e-06}, 'fps': 30, 'tolerance': 0.001, 'pass_roundtrip': True}
+Blender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)
+
+Blender quit

@@ -1,0 +1,136 @@
+{
+  "visible_runs": [
+    [
+      0,
+      34
+    ],
+    [
+      80,
+      86
+    ],
+    [
+      90,
+      92
+    ],
+    [
+      134,
+      134
+    ],
+    [
+      146,
+      148
+    ],
+    [
+      162,
+      174
+    ],
+    [
+      178,
+      230
+    ]
+  ],
+  "reference_bone_length_error": 2.7755575615628914e-16,
+  "reference_direction_error_deg": 6.754676177905497e-14,
+  "scale_px_per_BU": 97.5,
+  "blank_frames": 256,
+  "reappearances": 6,
+  "adjacent_p95_BU": 0.0607192755891,
+  "max_adjacent": {
+    "from_S": 33,
+    "to_S": 34,
+    "elapsed_frames": 1,
+    "blank_frames": 0,
+    "wrist_distance_BU": 0.0799694551808058,
+    "screen_distance_px": 3.6297107846024153,
+    "wrist_distance_shoulder_relative_BU": 0.07987098839675463,
+    "shoulder_shift_BU": 0.000706957244922668,
+    "upper_term_BU": 0.04918840091649977,
+    "forearm_term_BU": 0.09726364952374618,
+    "upper_turn_deg": 10.135810963809561,
+    "forearm_turn_deg": 19.769734285451726
+  },
+  "max_gap": {
+    "from_S": 34,
+    "to_S": 80,
+    "elapsed_frames": 46,
+    "blank_frames": 45,
+    "wrist_distance_BU": 0.6537385274495047,
+    "screen_distance_px": 55.269119589921715,
+    "wrist_distance_shoulder_relative_BU": 0.6388864576543672,
+    "shoulder_shift_BU": 0.030490211722442644,
+    "upper_term_BU": 0.19736632643718027,
+    "forearm_term_BU": 0.4829416328148474,
+    "upper_turn_deg": 41.51895991161266,
+    "forearm_turn_deg": 116.94403243497354
+  },
+  "longest_gap": {
+    "from_S": 34,
+    "to_S": 80,
+    "elapsed_frames": 46,
+    "blank_frames": 45,
+    "wrist_distance_BU": 0.6537385274495047,
+    "screen_distance_px": 55.269119589921715,
+    "wrist_distance_shoulder_relative_BU": 0.6388864576543672,
+    "shoulder_shift_BU": 0.030490211722442644,
+    "upper_term_BU": 0.19736632643718027,
+    "forearm_term_BU": 0.4829416328148474,
+    "upper_turn_deg": 41.51895991161266,
+    "forearm_turn_deg": 116.94403243497354
+  },
+  "summary": [
+    {
+      "method": "hard_cut",
+      "frames": 115,
+      "wrist_absolute_RMS_BU": 0.6384953508316964,
+      "wrist_root_relative_RMS_BU": 0.6311026909453056,
+      "decoded_RIC_root_relative_RMS_BU": 1.9183674487199673e-08,
+      "upper_axis_error_mean_deg": 84.698937926317,
+      "forearm_axis_error_mean_deg": 55.82842973727424,
+      "forearm_axis_error_p95_deg": 100.17437850013796,
+      "shoulder_local_delta_median_deg": 105.90486456642425,
+      "elbow_local_delta_median_deg": 32.34063088501624,
+      "elbow_local_only_RMS_BU": 0.691041468430469,
+      "elbow_local_only_forearm_error_mean_deg": 71.16427350797665,
+      "shoulder_and_elbow_local_RMS_BU": 0.13338534934761803,
+      "shoulder_and_elbow_local_forearm_error_mean_deg": 14.959457819498056,
+      "full_ancestor_chain_local_RMS_BU": 2.4257871789044964e-16,
+      "full_ancestor_chain_local_forearm_error_mean_deg": 2.353822043957834e-14
+    },
+    {
+      "method": "overlap_blend",
+      "frames": 115,
+      "wrist_absolute_RMS_BU": 0.6390193008232399,
+      "wrist_root_relative_RMS_BU": 0.6336143285083755,
+      "decoded_RIC_root_relative_RMS_BU": "",
+      "upper_axis_error_mean_deg": 84.44699488014952,
+      "forearm_axis_error_mean_deg": 56.92948650956553,
+      "forearm_axis_error_p95_deg": 108.97854581968289,
+      "shoulder_local_delta_median_deg": 105.53541815211246,
+      "elbow_local_delta_median_deg": 32.168743484372264,
+      "elbow_local_only_RMS_BU": 0.6895918541609241,
+      "elbow_local_only_forearm_error_mean_deg": 71.33935795002489,
+      "shoulder_and_elbow_local_RMS_BU": 0.13815019676532725,
+      "shoulder_and_elbow_local_forearm_error_mean_deg": 15.881280942958803,
+      "full_ancestor_chain_local_RMS_BU": 2.447982841351366e-16,
+      "full_ancestor_chain_local_forearm_error_mean_deg": 2.4284593605224233e-14
+    },
+    {
+      "method": "conditioned_sliding",
+      "frames": 115,
+      "wrist_absolute_RMS_BU": 0.6561588989159624,
+      "wrist_root_relative_RMS_BU": 0.639137528204311,
+      "decoded_RIC_root_relative_RMS_BU": 1.9183674484117234e-08,
+      "upper_axis_error_mean_deg": 84.20275294395688,
+      "forearm_axis_error_mean_deg": 57.246405896104456,
+      "forearm_axis_error_p95_deg": 100.05592865089349,
+      "shoulder_local_delta_median_deg": 104.0706408002547,
+      "elbow_local_delta_median_deg": 31.87138892374781,
+      "elbow_local_only_RMS_BU": 0.6783761708793865,
+      "elbow_local_only_forearm_error_mean_deg": 68.73976301428274,
+      "shoulder_and_elbow_local_RMS_BU": 0.12685868825781677,
+      "shoulder_and_elbow_local_forearm_error_mean_deg": 13.898841579936782,
+      "full_ancestor_chain_local_RMS_BU": 2.4011121015254327e-16,
+      "full_ancestor_chain_local_forearm_error_mean_deg": 2.3176269205995985e-14
+    }
+  ]
+}

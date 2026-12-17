@@ -1,0 +1,57 @@
+{
+  "data_hashes": {
+    "experiments/dancingbox/20261210-video01-arm-split-full-5060-r01/bbox/bboxs_observation_supported.npy": "8c7fc130aeec9aadfa287e1f8b280888e1023fa883b89ffc7155b93713748859",
+    "experiments/dancingbox/20261210-video01-arm-split-full-5060-r01/audit/frame_metrics.csv": "58e6717bbed3506fba66a83db2c2f885c6e7cde39348d97056789bac469e8506",
+    "experiments/dancingbox/20261210-video01-arm-split-full-5060-r01/manifest.json": "cf6fe5a1d5d3e20c0d81cb14189a2254ac0e142a80925ce4372f1e2cb93d1dd5",
+    "dancingbox/results_5090/camera_tests/video_01/input/processed_h264.mp4": "d7b88a64c07897921aabf212275d05bae4dec943e23531712b52ddbd6c5050ef",
+    "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/config/protocol.json": "a56b14c3bf6e159ad137dd990202dcf9f7fd561245cd766960f7fd36888a4852",
+    "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/inputs/frozen_tensor.npz": "a04b0daf347d21894eabb0f9a694dabcc00779cec1280caee10fe45732416df3",
+    "experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m1/T_world_to_target.npz": "dde49274f031335a2baeeee8754cd305aaf71644ec222957fbee35ad40f27637",
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/delivery_reviewed/xbot_ik_condition.npz": "d2ab580924a1b2788ca45586398f0c36537b0cc2811a8d3dfb60a1cfa05650cf",
+    "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/native_delivery_reviewed/xbot_motion_features.npz": "0c0dce730f286d62c34fd5e83c6044edf1b35008639da163f9defba378363c84",
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/cond.npy": "e4151f94a44c0b47da4751792eee97bf59508a752c6bd3752963d5f20784c0e8",
+    "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/XBot52.glb": "7e3999df562b7d27033b151c5512388d6f56ad1c108729de65b8f4b0dd777972",
+    "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/dataset_stats.npy": "0ff2b9ef3ea9a15b024ab0670e55f659478251501e5596f9011d5bca4cf67773",
+    "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/config.json": "bb5bf6a3aa2312e019ea374bc622c1bfab750a7e7bdfeb078600cb630002677e",
+    "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6"
+  },
+  "observed_15hz": [
+    186,
+    100,
+    73
+  ],
+  "paired_15hz": 61,
+  "paired_30hz": 115,
+  "odd_bracketed": 54,
+  "last_supported_S": 230,
+  "dense_rows": 115,
+  "sparse_rows": 22,
+  "min_major_axis_center_cos": [
+    0.3798777614469216,
+    0.1808792186642895
+  ],
+  "below_cos_0_2": [
+    0,
+    1
+  ],
+  "input_scale": 0.8393416707628162,
+  "bbox_yup_to_canonical": [
+    [
+      0.48140831919295796,
+      2.6519954053404355e-18,
+      0.8764964519094253
+    ],
+    [
+      1.1700931422646738e-16,
+      1.0000000000000004,
+      -6.323774303535722e-17
+    ],
+    [
+      -0.8764964519094253,
+      7.041358575423593e-17,
+      0.48140831919295796
+    ]
+  ],
+  "original_dense_rows": 262,
+  "scene_frames": 371
+}

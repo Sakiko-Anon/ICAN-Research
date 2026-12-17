@@ -1,0 +1,14 @@
+{
+  "started": "2026-12-11T15:37:33.8657337+08:00",
+  "source_poses": 371,
+  "gpu": false,
+  "group": "dense_42",
+  "generated_new_motion": false,
+  "task_id": "T-004",
+  "run_id": "20261211-video01-split-forearm-mapping-audit-r01",
+  "unimate_commit": "b78c7807df7cf4231d4e67f8d0ece29c5e11025b",
+  "fps": 30,
+  "baseline": "20261211-video01-arm-split-unimate-stitch-5060-r01",
+  "code_revision": "4edee187f4e59a751c7b7d6ad56bc10adf7a3a15",
+  "research_question": "RQ-004"
+}

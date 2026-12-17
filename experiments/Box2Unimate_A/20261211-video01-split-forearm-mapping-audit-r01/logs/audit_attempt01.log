@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261211-video01-split-forearm-mapping-audit-r01\scripts\audit.py", line 251, in <module>
+    main(p.parse_args().smoke)
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261211-video01-split-forearm-mapping-audit-r01\scripts\audit.py", line 236, in main
+    dump(RUN/"outputs/summary.json",stats)
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261211-video01-split-forearm-mapping-audit-r01\scripts\audit.py", line 41, in dump
+    path.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False)+"\n", encoding="utf8", newline="\n")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\felix\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "C:\Users\felix\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "C:\Users\felix\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\felix\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\felix\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\felix\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "C:\Users\felix\AppData\Local\Programs\Python\Python311\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable

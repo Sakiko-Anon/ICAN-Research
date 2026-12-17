@@ -1,0 +1,17 @@
+{
+  "source_box_and_gate_match_archived_sha256": true,
+  "axis_adjacent_steps": {
+    "upper_arm": {
+      "adjacent_supported_steps": 108,
+      "p95_deg": 5.1975340333831435,
+      "max_deg": 10.135810963809565,
+      "max_destination_S": 34
+    },
+    "forearm": {
+      "adjacent_supported_steps": 108,
+      "p95_deg": 11.501734476395892,
+      "max_deg": 19.76973428545173,
+      "max_destination_S": 34
+    }
+  }
+}
