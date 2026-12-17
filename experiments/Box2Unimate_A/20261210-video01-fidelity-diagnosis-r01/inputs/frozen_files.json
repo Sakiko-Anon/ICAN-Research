@@ -1,0 +1,1412 @@
+[
+  {
+    "path": "dancingbox/results_5090/camera_tests/video_01/input/processed_h264.mp4",
+    "bytes": 19323760,
+    "sha256": "d7b88a64c07897921aabf212275d05bae4dec943e23531712b52ddbd6c5050ef"
+  },
+  {
+    "path": "dancingbox/results_5090/camera_tests/video_01/input/VID_20261203_183137.mp4",
+    "bytes": 25800976,
+    "sha256": "e7b65892530d6c2871764dd9009730e1f3e0d09036c6b575bfcd30bac234f422"
+  },
+  {
+    "path": "dancingbox/results_5090/camera_tests/video_01/input/metadata.json",
+    "bytes": 1039,
+    "sha256": "be784710352446be687c7ca22b5b42a54c5a50d648decd5dea32d54ffcece498"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/manifest.json",
+    "bytes": 34245,
+    "sha256": "24b6b1080d8ef9bb800383b61f932beedd19c93bbff56adb4ac28f083c071a7d"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/manifest.json",
+    "bytes": 68962,
+    "sha256": "81411ff2439ed801bf67fd9b5a5f5cb95aa7123f262f173367845c3e99f14c7b"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/manifest.json",
+    "bytes": 54615,
+    "sha256": "04796b0a5e7fe7001277d753c4e6aa2c8511720301de3f8280563f88e54dc31f"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/comparison/keyframes/source_labels.csv",
+    "bytes": 1741,
+    "sha256": "92cb3bf8ca06046effe7105af3e0f7eb0eddae8a70786ff4d6316485183bd094"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/inputs/frame_mapping.csv",
+    "bytes": 32182,
+    "sha256": "5e0a99911aed02b807a1f0a25a42fe32f81e792ed0e9782e9194fb939db954e7"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/provenance/frame_mapping.csv",
+    "bytes": 4341,
+    "sha256": "8c3d9df294b94c3271b92764a6a4eff902fd0f032413e1f8fcbd849c09f1dee4"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/bbox/bboxs_raw.npy",
+    "bytes": 71552,
+    "sha256": "52be47639daa5396c4380c098404bd509507d962a433ffca06a1295986a2a8a9"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/bbox/bboxs_clean.npy",
+    "bytes": 71552,
+    "sha256": "e68b0c88f634f1599d4e31680c3d22c140a270f2a37f5d3b3ed6bdc481d0a0a5"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/bbox/bbox_validity.csv",
+    "bytes": 200433,
+    "sha256": "68bebe0071f44c8742387128f0f622ebe5f94ff3ea70641dbc2ef71d26dd85ce"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/masks/corrected.npz",
+    "bytes": 226169,
+    "sha256": "1176df9b3c1a854f3d65af3d3476e3c4ca1fc27f273d50a5e9ec3ad460fb66fd"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/audit/identity_gate.json",
+    "bytes": 1955,
+    "sha256": "424b911956fe9b2f1d64243082d0f8c21de30d8625edcea4cd76d8c84334a596"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/provenance/legacy_ground_alignment.json",
+    "bytes": 660,
+    "sha256": "b203b5cb244cbce0eb30b2e52c51d9ca777cb92b0cb102eeef395e3cfbe5f9d3"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/prepare.py",
+    "bytes": 7422,
+    "sha256": "841e24adb230a1da6ee943dfacb8ff6b3aabb09eb9c72554415c0640450f4c3c"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/delivery_reviewed/xbot_ik_condition.npz",
+    "bytes": 388219,
+    "sha256": "d2ab580924a1b2788ca45586398f0c36537b0cc2811a8d3dfb60a1cfa05650cf"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/native_delivery_reviewed/xbot_motion_features.npz",
+    "bytes": 1393788,
+    "sha256": "0c0dce730f286d62c34fd5e83c6044edf1b35008639da163f9defba378363c84"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/downstream/box2unimate_a/delivery_reviewed/source_mapping_30fps.csv",
+    "bytes": 105166,
+    "sha256": "fe57e7f14cbe80b462e98995125b8c38e4045d9d807eedcfa17fd9d2401564a9"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m1/T_world_to_target.npz",
+    "bytes": 845,
+    "sha256": "dde49274f031335a2baeeee8754cd305aaf71644ec222957fbee35ad40f27637"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m1/clean_flags.json",
+    "bytes": 1852,
+    "sha256": "1301b5923ca7091d847f50856192e961e965ea360f6735c75817f40e59014036"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261204-video01-5060-r01/intermediate/m2/ik_motion.npz",
+    "bytes": 198603,
+    "sha256": "d3eaebe241e62299cb25afc3aeb96bd6c46ae40314d242e23a99e339cfbcd0da"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/cond.npy",
+    "bytes": 25302,
+    "sha256": "e4151f94a44c0b47da4751792eee97bf59508a752c6bd3752963d5f20784c0e8"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/input_contract.json",
+    "bytes": 2415,
+    "sha256": "922777de16525af1c57f20927ccd9dca3594c73edd009670b55c8873866eca88"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/comparison_proxy.npz",
+    "bytes": 10427,
+    "sha256": "62ce55fd9d4ba4a5feb108d3169c338e9ad50865442ab6c825119d2d22b33964"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/inputs/frozen_tensor.npz",
+    "bytes": 1033548,
+    "sha256": "a04b0daf347d21894eabb0f9a694dabcc00779cec1280caee10fe45732416df3"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sample_52.py",
+    "bytes": 6551,
+    "sha256": "d61765e733398f1ff5a22f7c047f2d23d8e32a5a589e466eec947e8a048ec073"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/scripts/window_stitch.py",
+    "bytes": 4301,
+    "sha256": "6e0ed42c763808a6373f2beb00055dae63847e2d7dcd48210e380a4cb817c3ae"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00000.npy",
+    "bytes": 4064726,
+    "sha256": "4f7131e774c6e61c88de0c19237c7d1d26a7bb9fdcdd9277e2ad94149462d544"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00001.npy",
+    "bytes": 4064726,
+    "sha256": "616a1c4121648340771a5c6f866998e833359aa79f08df8ee4740f550823b924"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00002.npy",
+    "bytes": 4064726,
+    "sha256": "77b85b271b88be16a41d8605c41990b91f29ac8f02f0cd70d91c240281868dcd"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00003.npy",
+    "bytes": 4064726,
+    "sha256": "467d2dce47fd3ae4ba475b8de4c9b2fb0514d7da03d1ff4638c50bd001f6187c"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00004.npy",
+    "bytes": 4064726,
+    "sha256": "2479e88559bb25109a225d1550f26b04c78cf46c22908cb5285bc71c52dc3f83"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00005.npy",
+    "bytes": 4064726,
+    "sha256": "25ffb9d60d9ab64b27f2ac9981775c8b6214aa7c32af862ca330b07ad9e2fa6a"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00006.npy",
+    "bytes": 4064726,
+    "sha256": "d7c1e60be2b80b01a3aae531294a4a8d16b49186f6283cfef349d55bf9c958c5"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00007.npy",
+    "bytes": 4064726,
+    "sha256": "5c76483f4b34c0390569b75f2ed6846ac1f12deb331ed7c4a62d4eff9665d1b6"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00008.npy",
+    "bytes": 4064726,
+    "sha256": "417fee051cca1b2e54164365247f201f8b3d33df816b6ca20a8519afff002867"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00009.npy",
+    "bytes": 4064726,
+    "sha256": "cb7410e3946b161cc99a0bcd1fcd3ccabf11edcaeeaf44dadce288df97bed0dd"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00010.npy",
+    "bytes": 4064726,
+    "sha256": "4cf2e67f1371119356b41b6d98a1d797efa92d329a274000163b198643e538ed"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00011.npy",
+    "bytes": 4064726,
+    "sha256": "d79b9273530a080ec533d3ebf2dc4623d17bad0c7829de7f647c03ce252ca485"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00012.npy",
+    "bytes": 4064726,
+    "sha256": "182ec12f20f10476c0a49a17aad1328d71cf8292206b4d8972ab4845464594b2"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00013.npy",
+    "bytes": 4064726,
+    "sha256": "90a4576f2090c3d5b54e45f4f90260ab06df3bde6cd9af049773951f98ba7cd3"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00014.npy",
+    "bytes": 4064726,
+    "sha256": "b75a727f9a0d441de6aac09db4274a32b1374d7648a282091a25d33183e865a9"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00015.npy",
+    "bytes": 4064726,
+    "sha256": "4ecdc8bf8ac37b9735e6eaaf69b974ab096f97fe2bfa6d96404f2cfd38378b46"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00016.npy",
+    "bytes": 4064726,
+    "sha256": "01aace532ff6893600fbd093d628090379617a2116c34300a10551c9f63c18d5"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00017.npy",
+    "bytes": 4064726,
+    "sha256": "0636ad7545ac2e5d66ad6bf997394e7edfb12fad4bcb917bbc206eb749573d9b"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00018.npy",
+    "bytes": 4064726,
+    "sha256": "d84477041280533f4d279637fac18644200e14236fa3b46e641600f1fba6538f"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00019.npy",
+    "bytes": 4064726,
+    "sha256": "f7d625f7a69b33ec936066b4ce9911fb0d4e4cdd3f7d214ab01f30d9c020c7e8"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00020.npy",
+    "bytes": 4064726,
+    "sha256": "4a705d12ba9a30025daf5743843f37dbc8d21ea342d98af684ae9dfa2abd8368"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00021.npy",
+    "bytes": 4064726,
+    "sha256": "ff0c3572569eabebeeb6bb120259bd8bd3c9a9435b746de648784ab491558808"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00022.npy",
+    "bytes": 4064726,
+    "sha256": "69f0811549edf19cd3b7295d0c8a302f96efe272f7bd2a8c98c031012e68c7f1"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00023.npy",
+    "bytes": 4064726,
+    "sha256": "98c0e1889369e2d1c9ad78ff61331b99912d823050cb06bc7d2cdb07e15760c9"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00024.npy",
+    "bytes": 4064726,
+    "sha256": "70b1713a78ca1d3b2e85c6b6f330743c531b455dcb83ae6e48d229baaf115f85"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00025.npy",
+    "bytes": 4064726,
+    "sha256": "df7cfa056e3400bccb3674fb61df825805bd2b4c42dbf56114ea7e2b2f6473ab"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00026.npy",
+    "bytes": 4064726,
+    "sha256": "2f07cf76d01450183e04cb9ea3bf9d093606b44249265aa3a3db060df63f78d3"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00027.npy",
+    "bytes": 4064726,
+    "sha256": "fcd6ec47e2b9c948fffc7b882080b8e9ff2a3ad69e678cc20020e9df00584f4d"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00028.npy",
+    "bytes": 4064726,
+    "sha256": "443538ca05fb1ab2f41f9cf1282f3d8e3f10ab7c369405e675698dd4bb257fe0"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00029.npy",
+    "bytes": 4064726,
+    "sha256": "dec8d0b252d89797fdf2831412e518883a4319ca15e28552ed1a91306bdf26c1"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00030.npy",
+    "bytes": 4064726,
+    "sha256": "3c8cd2dc6caa6ef910573dc19db63d616e5062512d57528e1edbe90fc882ad15"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00031.npy",
+    "bytes": 4064726,
+    "sha256": "10c38d9a40fa4aab94d83bb4212d743a406e642c3a47c31b3f78cbad15b0504e"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00032.npy",
+    "bytes": 4064726,
+    "sha256": "bcadbb17ffefbf06279a9444cd3feafe5ee153498d477a1745ed5fd930e4e2e0"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00033.npy",
+    "bytes": 4064726,
+    "sha256": "e27c43911f0e2c5b93ee7d757c222c9bc434c87566a85fd56994b8cf69f4c992"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00034.npy",
+    "bytes": 4064726,
+    "sha256": "0c70709b1e275802a353124e9643e48b9adf583ce19ee98b2c1965bc0b2cf7ce"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00035.npy",
+    "bytes": 4064726,
+    "sha256": "851d3cd339345eb14ae333749005a3f6ed9e6bbb86060bacc3a694d009be3c82"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00036.npy",
+    "bytes": 4064726,
+    "sha256": "cb474c20c2fc93aab1c16534002ef0d069009b2bdd8022a348404aa829c41f8f"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00037.npy",
+    "bytes": 4064726,
+    "sha256": "c54c10d0594a9902fe2afcd673a12e0563bd8c8c3a2e8f7147feaf3f2523d3c2"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00038.npy",
+    "bytes": 4064726,
+    "sha256": "0cc3970b7c10316aab9ebe12a79d32511eac43c86fcfdab7197b9278280cf298"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00039.npy",
+    "bytes": 4064726,
+    "sha256": "ee38c5aebf32e36ecf9b75a66cf8881365249fbbeec0efb33ed4f60af3ac9364"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00040.npy",
+    "bytes": 4064726,
+    "sha256": "8febf86e649dd37ea2e99e0bdf23ba00d9cc0e228eda80949a4d225126aadfa3"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00041.npy",
+    "bytes": 4064726,
+    "sha256": "149c40111c219d4ad677a21f6c4b2583b5dac71f255d2e9b2f1bcb4037156223"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00042.npy",
+    "bytes": 4064726,
+    "sha256": "a33793c2c329d1cbbbf5ef8d16490419776a27e63ec2c7b1852d7e0b5368b749"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00043.npy",
+    "bytes": 4064726,
+    "sha256": "90ec100444bf9cecc3cccb9c347d2fc523d6e1dd0abe1ef4d078fd9d9fb00bbf"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00044.npy",
+    "bytes": 4064726,
+    "sha256": "afb5369f7508a870ce041693557cc4af76dc3e6326800e72e7671a2c1313636a"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00045.npy",
+    "bytes": 4064726,
+    "sha256": "5e608f5e0e8e5f3c437f795835ad8ea0fd965af4edaf15f2e9c956d9ba76acee"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00046.npy",
+    "bytes": 4064726,
+    "sha256": "bb2b0696d8c0f9409ea336de06de06d8dd8d585a17c5341ff65e13483dba8346"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00047.npy",
+    "bytes": 4064726,
+    "sha256": "0c3c4110db150c7b710a065e3be5534165d3465a2426a33bcabd75b8608b78ce"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00048.npy",
+    "bytes": 4064726,
+    "sha256": "cfe97b24588fee3619146f01cb518b0d0bb663aff6ce601ae1ac15c8ff57e2d1"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00049.npy",
+    "bytes": 4064726,
+    "sha256": "9b6ee18479abd5c5de714b4b3bc1daff95ede3609ae0e4836ab1ca3b37424912"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00050.npy",
+    "bytes": 4064726,
+    "sha256": "420dfcebdf3a0119ce30dc985f3b18406dd5990c7ad5f5cace244e4fe9612e49"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00051.npy",
+    "bytes": 4064726,
+    "sha256": "d1ba8ebf83f5de3bc9a3c6680baaae7dd461ded06040976dfdc55e6de1397680"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00052.npy",
+    "bytes": 4064726,
+    "sha256": "1e0f848984f3810cf7998faf6532ca8a8bd3cdfc9c7634691e47e7274fb80f49"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00053.npy",
+    "bytes": 4064726,
+    "sha256": "9fe89646f60a27071df052faefb6d82efc87a976913812757f563b7915307ab1"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00054.npy",
+    "bytes": 4064726,
+    "sha256": "670528fb56d83626df4c70122bf61404d202bd4cf1a4633e37ea4990d88d123d"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00055.npy",
+    "bytes": 4064726,
+    "sha256": "5c6905e33e2732559558f89cf9f09e53ec9f17082c90ed46324cb3899680167d"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00056.npy",
+    "bytes": 4064726,
+    "sha256": "f6b463491cd2c9050745a9cf04ad9780b0023b35f42bc35f9c7123066996fb3e"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00057.npy",
+    "bytes": 4064726,
+    "sha256": "a43b5448b53f212e8f61754e5c05b9074e973296a29e362f663054f952252f05"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00058.npy",
+    "bytes": 4064726,
+    "sha256": "82e543537a5a7d818e01d6bbda42e45affd6933f36c29e5d7f7b17c03432eff4"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00059.npy",
+    "bytes": 4064726,
+    "sha256": "9b6f7bcf927b6b7d825935dc3876b6b1648ee86916d4309f57ad43712a54972d"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00060.npy",
+    "bytes": 4064726,
+    "sha256": "4867eb8fa11c574075f5046de2339744c519e18ca93b5e986dc6e09630072685"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00061.npy",
+    "bytes": 4064726,
+    "sha256": "64a8d72888f5218f651fdb73c7bfcc0c95730852775e8d6e0cd3c1a2ae84cce0"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00062.npy",
+    "bytes": 4064726,
+    "sha256": "99cd2e2dc2d6afa4b98a9e52f7c35a61f15489db9a4d90c3d14a78c983c430f6"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00063.npy",
+    "bytes": 4064726,
+    "sha256": "6e92552ca2536046ef11d2670dd569c4d934e76685203ee7f448be5d27e2bdd6"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00064.npy",
+    "bytes": 4064726,
+    "sha256": "a824234497c33972c5350419ff650e69420ddf277f4fd4ea2f3c2e7e35ae8d4d"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00065.npy",
+    "bytes": 4064726,
+    "sha256": "19d24f500fe8d366b461cc2b3e0a2ad5bcb59babeacc5f2c50d166a190abe72b"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00066.npy",
+    "bytes": 4064726,
+    "sha256": "b8c8d0e2089e641ed05ddbac33d78afd6eaefdf8834f76ccea3201f030cd39fc"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00067.npy",
+    "bytes": 4064726,
+    "sha256": "62ccfb73c5e11a7f62f3a985b40be3382249a90bd76e0f45ce9a59b84c11fa44"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00068.npy",
+    "bytes": 4064726,
+    "sha256": "8bf95fb7b53fd3a7b88d1cabdc86076d67c43a47d5f5c68c554a1020d84305cf"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00069.npy",
+    "bytes": 4064726,
+    "sha256": "b204ab0dcc35d117ade43fd92c0c5c3592cb69bf60f6974863cf469ccea41b7f"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00070.npy",
+    "bytes": 4064726,
+    "sha256": "b3cb5c599aedf21c032df48a952906c6fa5a7d5bb7b09e0f72f6e1f7659e2547"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00071.npy",
+    "bytes": 4064726,
+    "sha256": "6f79b077b4bb6a47d41f8eac9a9ee3e46dd9ba1ccec0d733b0f056496e91dc41"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00072.npy",
+    "bytes": 4064726,
+    "sha256": "395ffa35ae8dc7635a4a94572723a09155eb76a7a126b33917e67330f9bceea6"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00073.npy",
+    "bytes": 4064726,
+    "sha256": "76aa7147eaf020a00a0abafa7e8db34a7b3901c852a6230dbe97ccd073cdb2c7"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00074.npy",
+    "bytes": 4064726,
+    "sha256": "a14864168358b7989e6661d69931eb41fd25894ce7f1fea5fc00afd9097015a8"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00075.npy",
+    "bytes": 4064726,
+    "sha256": "0932020101d7f691a04bf7afea26df82e0aa50354838c1d5a47dbbada932080a"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00076.npy",
+    "bytes": 4064726,
+    "sha256": "8f79aebddb6ca2f3f3e28586875ba086ff0ec1ddf62751129bb75284257bc18d"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00077.npy",
+    "bytes": 4064726,
+    "sha256": "2084f2701fc8d9496ff07f8b9de8740b20f79c33aa18503d04d8cc02d748d82b"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00078.npy",
+    "bytes": 4064726,
+    "sha256": "76f7731684f17cb3d4fc9bd89b06bdbe41e0c60ac7b2e530c28441bd64e69bcf"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00079.npy",
+    "bytes": 4064726,
+    "sha256": "6dd08381e3c189d0846291ceb02e4179087beb79a1560e1cd0cb1fd043272a8b"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00080.npy",
+    "bytes": 4064726,
+    "sha256": "85d99b15d55b93d2aca81167dbb23e94e116e092579e3e70ea5424b26fe387a8"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00081.npy",
+    "bytes": 4064726,
+    "sha256": "b8892252ae708f11ab77e11a8677ccd38dab6a2ba98109fb7ab12c198d3afbe3"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00082.npy",
+    "bytes": 4064726,
+    "sha256": "6e27fb796e1be6a45fe50da2305c1d70d0f0ef63e88eb869e1ce933ae1af57e9"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00083.npy",
+    "bytes": 4064726,
+    "sha256": "6c8879e1ffc63ca93645e1e94a1450d5f0ca93ac879a762b27e2b6185c27fd35"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00084.npy",
+    "bytes": 4064726,
+    "sha256": "52c945f946028ab2ff6ab170d12986d63244c298f6fcd7cb18c098fbe3fae3d5"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00085.npy",
+    "bytes": 4064726,
+    "sha256": "025ca6aaf44f6fae300c8688f6c823645562988da69fa14244b5c78dfa2b74b6"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00086.npy",
+    "bytes": 4064726,
+    "sha256": "04cc7d023c1a997af7e00119c68598e7184a86c3975fceaeb575afd4edb82ef0"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00087.npy",
+    "bytes": 4064726,
+    "sha256": "06fd9fee8f51fc0719ac788705e902d1d8a8573b571d86a20dea564123a7b6a0"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00088.npy",
+    "bytes": 4064726,
+    "sha256": "f056cc786db3c1219ca4092e3fe3e16587d9b8cb01d5bf8d95414ea82f531eec"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00089.npy",
+    "bytes": 4064726,
+    "sha256": "bff53623e4b1c29e3d5bd90b16da8e43b9ab51c045225c232426005607291b64"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00090.npy",
+    "bytes": 4064726,
+    "sha256": "6307e53799099cfad9db3aeb6303931b484ae6a4ebaa55254ba311e7e9104f31"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00091.npy",
+    "bytes": 4064726,
+    "sha256": "3914f4df5c5c7c5957525020f22eeae0db3e1074e8628f911882b329c76e7db7"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00092.npy",
+    "bytes": 4064726,
+    "sha256": "591658d3bd45bce2c1a8c1a67070f915edb03ea7f0d87f72b9246564276a3808"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00093.npy",
+    "bytes": 4064726,
+    "sha256": "a0c1caea9c438f792af12b5fa3635463fcd5516d7e48c0b8f7e725e2f65b2d55"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00094.npy",
+    "bytes": 4064726,
+    "sha256": "ffdf5decfe8baca012efcb0d8a5bf993a519c7f7e003905e044221f9a4f75ee8"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00095.npy",
+    "bytes": 4064726,
+    "sha256": "662d4d15e5d4e39a847def55bae77a05a4cc4a455c499d6ad80b203142d53f1e"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00096.npy",
+    "bytes": 4064726,
+    "sha256": "6bf1f033a05bf052ce418b9e02640c0fed7ee82dce924165b43e60b0cd9358ae"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00097.npy",
+    "bytes": 4064726,
+    "sha256": "7b8c48acfec9f6a0e544e9b5dfa4a608d30eda19916ca6cb4887cca923b64d30"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00098.npy",
+    "bytes": 4064726,
+    "sha256": "e41787856bdb803db06004f699f97b9bb25cae0746567dc14a36c0752840215e"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00099.npy",
+    "bytes": 4064726,
+    "sha256": "61cdf8783ad87cb53b6ba6c1595503fa5d24977a2679bc69907bc6cf27ca606c"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00100.npy",
+    "bytes": 4064726,
+    "sha256": "62ddafe682c6fb341803c9223a494b7c90f5a56e0f6d1e56588aa002ab8ab45c"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00101.npy",
+    "bytes": 4064726,
+    "sha256": "0b9a6c91e07c7f0820e315eba14bf3d4b0d7d183585aa328ce70bd7be04347c9"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00102.npy",
+    "bytes": 4064726,
+    "sha256": "ab3e515328d1ca26be4cd84fa384faa5c5fee85fde37c6a4b3c328cb4702a217"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00103.npy",
+    "bytes": 4064726,
+    "sha256": "0a55ccffddd1ff9209a74697c390c99ea257c2ed2631b8b83523f2808a82e2d0"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00104.npy",
+    "bytes": 4064726,
+    "sha256": "7a899c224cf201012cd658a4771241ea33fe4b06dbb7dc7711ec915480f5d8a8"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00105.npy",
+    "bytes": 4064726,
+    "sha256": "0145d7e72faee9bf361fe8da5b6cd453ca80e6cfa3d23e1afd52a8baf488ab3f"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00106.npy",
+    "bytes": 4064726,
+    "sha256": "7219fb71a4264b3b42b8dcdc3dbe77eaa83e2c9ef1dc1c91476a1fd1aaf81d0c"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00107.npy",
+    "bytes": 4064726,
+    "sha256": "85d1ff2c19359d33c26ecaffd79634ed4fb4b65d1ee541ccd71bba9cd95b84a4"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00108.npy",
+    "bytes": 4064726,
+    "sha256": "daf1d5275db68b49f33ddec2467dcf604b9e84091b02224c62768f4ede654b09"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00109.npy",
+    "bytes": 4064726,
+    "sha256": "5bff93e7e356b59af2133b03d274cdbfc10cc05bc116b6ce736b562ad8e99398"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00110.npy",
+    "bytes": 4064726,
+    "sha256": "872b51be0091eb561822ab7dbda467a000ce7dc4698a63bf96d34fdd95f08808"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00111.npy",
+    "bytes": 4064726,
+    "sha256": "0ed4c15f20b167e349c75145bc473928ab7ebe4cd5152e5ec00fa8109e589bbb"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00112.npy",
+    "bytes": 4064726,
+    "sha256": "bdf3a9b13fc01eec9e642ca14eaa1981f13ba30a7cadca0d0334a88a7fda01c6"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00113.npy",
+    "bytes": 4064726,
+    "sha256": "6d6ed93a114035df74e3f7b449c5a3b859d0c3b04ced4a69982bf6e2be93bfa2"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00114.npy",
+    "bytes": 4064726,
+    "sha256": "baad47734af8d49dd2b7154d280e0f7db8ed9e97045ac896e071ac740bb8cddc"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00115.npy",
+    "bytes": 4064726,
+    "sha256": "c1f923c78eb8da71b289ebf05fa47f24873ab076e440f06353d8b2b3ff538e0a"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00116.npy",
+    "bytes": 4064726,
+    "sha256": "0ca007be751b9ee9121908bfa6d37319f70471034ec9f6f0607ddd4d33cc126f"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00117.npy",
+    "bytes": 4064726,
+    "sha256": "428e2e1ad4f39b4c20d87ae8a4c2b4e952cc72b44a5df4992eddf89733b694f5"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00118.npy",
+    "bytes": 4064726,
+    "sha256": "a1c29c01b0a1d62cce9f51ee317064bfdb7d02cb0544301c223bfe1bba492b31"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00119.npy",
+    "bytes": 4064726,
+    "sha256": "2ad61bf618cd3cae10224f0da626daf88a2d5bb7b996704e78396adc8788bdbb"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00120.npy",
+    "bytes": 4064726,
+    "sha256": "3c76f0b0ad65f26a89be32ba4660ba12fa19211f45a08f62eba84a19b14fb612"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00121.npy",
+    "bytes": 4064726,
+    "sha256": "8a71579301f6ef007867bc4bb7f2ee8da29c29627f4b84f36ae9abf768f65d33"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00122.npy",
+    "bytes": 4064726,
+    "sha256": "699ccecc02c892e06153b23be0dcebb84cc27ee8ef8ef77f371db92fceecf464"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00123.npy",
+    "bytes": 4064726,
+    "sha256": "5b1a92134f9c70bc1a1a2b30190572e3f482fd428aea694f46a7463cc7acc928"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00124.npy",
+    "bytes": 4064726,
+    "sha256": "8fd3c0bfd8bd02d69b03e6104945ab5bd72e650f5a23666cdeeef0ebfb18feb0"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00125.npy",
+    "bytes": 4064726,
+    "sha256": "3bdd4700e202c830a22c8b0fa37ed6f73053a8b4181840ffe777a061d33b9196"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00126.npy",
+    "bytes": 4064726,
+    "sha256": "7263e36b6d165dfce39a952773d06616286a43dcc1c0ce592bd57e6340ebad49"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00127.npy",
+    "bytes": 4064726,
+    "sha256": "c8984fd496ef44a1198207db2246a9d88adb602f161bca12a4a06403dbce13e1"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00128.npy",
+    "bytes": 4064726,
+    "sha256": "af9f1b194fbfd0dad5cad4d6f76794c95187a5dd0d5106cf9d7ed20f868dbd4c"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00129.npy",
+    "bytes": 4064726,
+    "sha256": "e479108c930d62b764f0b088ebc616ebb1ab708eb31b707b5b0490a2e07400aa"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00130.npy",
+    "bytes": 4064726,
+    "sha256": "7c87481ea97319ae85140fb0a42e38b14d3e1d6ec898aff46175a37df0d0d38f"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00131.npy",
+    "bytes": 4064726,
+    "sha256": "103ad0838f61f1efc28bd854e89d18126ae9c2b1147d62d0059940c612b19014"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00132.npy",
+    "bytes": 4064726,
+    "sha256": "f9edbf9f0484bcd8999461cda2b8e7b8a520d9f9129ca8dc97ee3c4ec4668469"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00133.npy",
+    "bytes": 4064726,
+    "sha256": "36585071dcd1e353f21feafa552c54cb183a8955a46dcd59303524377ca684e8"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00134.npy",
+    "bytes": 4064726,
+    "sha256": "57e27adcc0aad4cd926c31f20ea8b172a4604829eb886439520530da86e168a3"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00135.npy",
+    "bytes": 4064726,
+    "sha256": "b3ceab22992d33446a6cc002362511842b4b9291ddac4ca6d4aeb6a6bc41285a"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00136.npy",
+    "bytes": 4064726,
+    "sha256": "a46231e4f629ed55080dba53c47c953064eaaebed6e12ef6c462053d6ea9e94d"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00137.npy",
+    "bytes": 4064726,
+    "sha256": "05dcd98e2afe499306c852e7ed0e8212453659158929502dbee4746722462aaf"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00138.npy",
+    "bytes": 4064726,
+    "sha256": "8cfe7200205c93e55915cc5733c1cdf9fb69fe760369613c2d0c1507f533844e"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00139.npy",
+    "bytes": 4064726,
+    "sha256": "0bc75e2514ea525428fd870075298634706da404c727c3597abc1b39b73dbbca"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00140.npy",
+    "bytes": 4064726,
+    "sha256": "1cd3fd4f02241b8b2746c7fb092d133ea83c47679c84fe277325dc2eb03e77a3"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00141.npy",
+    "bytes": 4064726,
+    "sha256": "94cc82c9b36c41612cb6f03a6bfafc9c11e2365a45b25519ef6d2f41e6eca36b"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00142.npy",
+    "bytes": 4064726,
+    "sha256": "7bd4934fb89b38db12b2ccf1a058a5d0f961851c7bcee417d2a51dadc5d13eb2"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00143.npy",
+    "bytes": 4064726,
+    "sha256": "6bd6bc23e4b81ed60874d352aabbdced2296b6fce28942cc2c9abe434865a6d3"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00144.npy",
+    "bytes": 4064726,
+    "sha256": "1b5a09d9a197f078edd6aca567ce6d7b6276803b63b35ad049b1fbf5ca769283"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00145.npy",
+    "bytes": 4064726,
+    "sha256": "5138da87c29ddb032fb26b595405b67ed611113e8d7569a449cced4123735213"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00146.npy",
+    "bytes": 4064726,
+    "sha256": "2548efbbb939e2594bc371d6976e7b6a791d5ebbaba49cd58aaa528be447187c"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00147.npy",
+    "bytes": 4064726,
+    "sha256": "43fb4a79c3878cd7361b1adb9f51c5ba81753c3889d03371ca869e4d363ed5b0"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00148.npy",
+    "bytes": 4064726,
+    "sha256": "10ecff28bf22441c8a4b5498f2ca3678bb7e4872b6e30b750fffd7ba80d57c36"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00149.npy",
+    "bytes": 4064726,
+    "sha256": "773a1bb4ab7b0b120c4908068adb92dffb7a246707d9e1b2cf6a0ec376d1f4cc"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00150.npy",
+    "bytes": 4064726,
+    "sha256": "75ad95096f8ea33edac47eaa030839de88e9d0554c0ca02a9122b439cd363a69"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00151.npy",
+    "bytes": 4064726,
+    "sha256": "f33474f83569d17d63e3cdf1b907b1d8d0d9e8ce9b67554c835f637482cf25df"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00152.npy",
+    "bytes": 4064726,
+    "sha256": "c74fb499b302e957d6360a50f9e73172699ba20e8ffcaa7fddb325f6b36caa26"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00153.npy",
+    "bytes": 4064726,
+    "sha256": "5f991d672d2fca7a35db17f02608f7ed6da506a67b817b93c310cf2a94024dff"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00154.npy",
+    "bytes": 4064726,
+    "sha256": "770b70b8973093ab5e82f5cf59b4518bf5e11bd4e23ca263400d1ef1c78ef02b"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00155.npy",
+    "bytes": 4064726,
+    "sha256": "c648b848f9e747711eb2ef10ee317b463c3b4eab1531bc0dcda2dc88ca220c56"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00156.npy",
+    "bytes": 4064726,
+    "sha256": "1a3b5185bb80721dc03340f897545eb434aa0b3e83d24649e1af6c1ed59e5ed8"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00157.npy",
+    "bytes": 4064726,
+    "sha256": "d534fac5b8ded97f1b577bde1570f1ad60b8dd7c5b1813d8d60eb1ba04f50c58"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00158.npy",
+    "bytes": 4064726,
+    "sha256": "f3cce7e3df5f6c1f4650fd1375da218f417102212df58108eb4c88862ea67e3b"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00159.npy",
+    "bytes": 4064726,
+    "sha256": "3aef9d6fa5cde162afa37ca87af0d5a8101e556420fa57203ac224abf9e50549"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00160.npy",
+    "bytes": 4064726,
+    "sha256": "874bcf63b3b5aa61bb133cdddb1032e50184c6bc3bf5072dee4b0f1e14e2213b"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00161.npy",
+    "bytes": 4064726,
+    "sha256": "62592a30e88f581d83d83c03dccbef58b2fd98296be91035ceac5f3d1caf616e"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00162.npy",
+    "bytes": 4064726,
+    "sha256": "ba5b48db3487dfe9caae9b07537f3413bd37c122f91646e2817f68df0af33210"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00163.npy",
+    "bytes": 4064726,
+    "sha256": "55cf5efd84053754afeb23a8dbaf9491f7d26468e3bc2c6ddbd1cf2a5cc70229"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00164.npy",
+    "bytes": 4064726,
+    "sha256": "0816d8fd4551dbbb85fedb315891f679fbb5bf10be48f77621ad8ef24e21f707"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00165.npy",
+    "bytes": 4064726,
+    "sha256": "3efc0636f65b77d1ff3d2930cff23b8beb8a776ce50ef2f4bb1760da1a0c4558"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00166.npy",
+    "bytes": 4064726,
+    "sha256": "300de5270656389c760fabfae661bb92dc9791a9b5cc28fdc25d7c7cea69bfd7"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00167.npy",
+    "bytes": 4064726,
+    "sha256": "51ca0cb62f12bb4d0498ac1eb3a1869621ca569f5cf26479dca544369e1dc06a"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00168.npy",
+    "bytes": 4064726,
+    "sha256": "2a8b0701d1b990be0c2a05a61146d514353ef32f6da5749d0be434a6385cd9ce"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00169.npy",
+    "bytes": 4064726,
+    "sha256": "a819be63eff209652a1b146d7e917a2db1ee3a1c7cb9334dd90994615b7bfdcf"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00170.npy",
+    "bytes": 4064726,
+    "sha256": "1f6bc6e1bf139fbc6063609be8ac705a31fb98394553d22b1f951f66d797dcc1"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00171.npy",
+    "bytes": 4064726,
+    "sha256": "967ed937657710e07d95ce73aa129a5380b16e0f41293b52bdbc1dcc60dbe017"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00172.npy",
+    "bytes": 4064726,
+    "sha256": "9b19b6b11d44ac36b2661d7e821ef02cd2e3314c6d85b28c38115a20f79f9472"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00173.npy",
+    "bytes": 4064726,
+    "sha256": "26dc55fe50f84d4cb2709e3bfe9b6f74d20eb707998154f69009efe2359c6216"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00174.npy",
+    "bytes": 4064726,
+    "sha256": "0c477ecd3582655b8b5cc3f4a5b9e05447b26dabcf66b748d5162ec97701565c"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00175.npy",
+    "bytes": 4064726,
+    "sha256": "5a38f72b1df7357d4aac7efe3ec8dc4dd4031e2b47460187b5f817ad1acbf70d"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00176.npy",
+    "bytes": 4064726,
+    "sha256": "b43b79dbc3726cc26a5ac912be826774ceea93270f92e224e67c57908870f9cd"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00177.npy",
+    "bytes": 4064726,
+    "sha256": "96784812b24217b711c5d484c858e6fbec643df80ab584d0ee84db02ff05aead"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00178.npy",
+    "bytes": 4064726,
+    "sha256": "f80524c88eec270e8de7dad8a3ae4d930932cf7977162ab371e04d62b902eeb9"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00179.npy",
+    "bytes": 4064726,
+    "sha256": "6f65c4e1c19fe188a6b5b3210fcda9cd354e46650a19387cdd25c61191ff1f29"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00180.npy",
+    "bytes": 4064726,
+    "sha256": "f61a5da340cbeef58d4fa9a78091672b7ef151130ef67f312f8e3584f2a45309"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00181.npy",
+    "bytes": 4064726,
+    "sha256": "9583c1874c15a48b76c71bc713ac25f4a939440de7f0b248ac5283581f894c80"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00182.npy",
+    "bytes": 4064726,
+    "sha256": "2b125aeabf70b9bffead70d38cf37693a9f46e9c1402d41d142168ac412647ff"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00183.npy",
+    "bytes": 4064726,
+    "sha256": "397e323a5242dbcad2d5a06af1c396382d3851fcc8ce91e2d8861f9293030e0b"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00184.npy",
+    "bytes": 4064726,
+    "sha256": "2767ffbe1098bc96c2b1b1a42ba38147d785937cc71a87c010e99a4d71867f2c"
+  },
+  {
+    "path": "experiments/dancingbox/20261210-video01-mocap-full-r01/inputs/working_pi3/point_maps/00185.npy",
+    "bytes": 4064726,
+    "sha256": "8aa8a0dd514d9e6e50b16dd0452c077081394ef643dd088d2efb9875d741fe6a"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_000.npz",
+    "bytes": 319619,
+    "sha256": "00fd32564feaa56198582e5a8c02b81986b93841376435aeee15eaaec7df6cfc"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_045.npz",
+    "bytes": 319336,
+    "sha256": "fe41a2eff323608ed7a4fa9bcdd3c74355ee61c7ede0bdfdba11cc869218526f"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_090.npz",
+    "bytes": 319683,
+    "sha256": "50eefb53c8f93ed02729964b54a6252907edad9c9af067b8c732f537f6155582"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_135.npz",
+    "bytes": 319476,
+    "sha256": "1a8095db20725e0299a025b6d6d2eabc03fac55addcc3b8e7d45e89ee99bcea5"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_180.npz",
+    "bytes": 319479,
+    "sha256": "b686897d9096bfef2643e345212cfde2d0516da5b8106bd42aa9437b7b6e9b38"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_225.npz",
+    "bytes": 319471,
+    "sha256": "add7d2e46d3508629bb6ea70ea3f6716b68605ed5926d2b3e4c693d6776a3b61"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_270.npz",
+    "bytes": 319337,
+    "sha256": "fdb46b5d0e4258f16de9f06cfcb6c39babf8ba7ad29c2bab5d7d53d3d0669536"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_42/window_315.npz",
+    "bytes": 293363,
+    "sha256": "781941793bb8d9eb60748969d78d69ff7921455ba93b28f70bde767bac1b404e"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/window_045.npz",
+    "bytes": 764220,
+    "sha256": "269bdc6d8a7359b58dc23ab075a1cdd4b37d363e69954a04ca41574c96ca6d03"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/window_090.npz",
+    "bytes": 764033,
+    "sha256": "07eaeb8305d4e2312042eea0073953bdffa40a2fb50ae1e4a3f6ac6cbfd7938d"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/window_135.npz",
+    "bytes": 764234,
+    "sha256": "b2d347ab86d64a6bdb53ce98af7860791010eb0c16c36597d3a91a1bbb59384f"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/window_180.npz",
+    "bytes": 764607,
+    "sha256": "10bd54ee0eaf6a9a4b7d8aa087c451edf576fee79c4264c94f7cdc5bd1524f1f"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/window_225.npz",
+    "bytes": 764722,
+    "sha256": "60164c7c73e7cf0f050e59a86f2eaff66689290df9e4fe1a1f1a1088055c8967"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/window_270.npz",
+    "bytes": 764003,
+    "sha256": "02a715226a2b9dbd15158b1e3361db214de2ae1396ab1c0af3122f629535e245"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/window_315.npz",
+    "bytes": 726521,
+    "sha256": "941e443fdf7c61c2ab89b68cee63862cec5bdc2d4685dc6e02f745ef8954e199"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_42/motion.npz",
+    "bytes": 4648080,
+    "sha256": "22f37ef332c9cb326a01d681dd6e4d676fbb83f4e8c1d8b1a3139f5099b19361"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_42/motion.npz",
+    "bytes": 4647261,
+    "sha256": "7a5775d16932d5fcc51b7fe93aff647ea705cdb2800995b772cf1bc1d1d5c988"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_000.npz",
+    "bytes": 319432,
+    "sha256": "d4fbc0f3ad2fc706784fc679b978dab7ca83082b4b9b1a0337698139c4e2fb02"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_045.npz",
+    "bytes": 319440,
+    "sha256": "dbea6f50df9f7c81d6636745e632fbc9d1f6a396de6d11c129f94739f06fa8cd"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_090.npz",
+    "bytes": 319573,
+    "sha256": "e4d99eed084c708d15bc01cf482d83d1ddf2a07d865ee41e19ef757374c90964"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_135.npz",
+    "bytes": 319403,
+    "sha256": "26c39e16a76cd8a11adce7edfeade16ed157099e285ab4efbba400783582dc4f"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_180.npz",
+    "bytes": 319300,
+    "sha256": "8a22b27997a83e595f8f03dac1d063df1b08e2b1ecdb2c7ffe631d27a62ac4b9"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_225.npz",
+    "bytes": 319435,
+    "sha256": "462fde5b36b419a96636fab601e390dd0a86f89bb6c8740261f6ea0ddf27579d"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_270.npz",
+    "bytes": 319012,
+    "sha256": "4b71fead2e44242a7b40c694fdd49617be1d55fa7f6a94273fdd2a335e855a80"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/dense_43/window_315.npz",
+    "bytes": 293432,
+    "sha256": "cdf46da119561f24d3da1ce75892824a22418be3b6dad45fff4579e5f12c7849"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/window_045.npz",
+    "bytes": 764204,
+    "sha256": "8d3f0ca8a5f97538ef282d41375c1203c486b3474908138f789516e3fa7f6100"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/window_090.npz",
+    "bytes": 764137,
+    "sha256": "007d614df56b6b2380183d3ce3c8070e3fc288d7e217ad1829fcadddb26f0d07"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/window_135.npz",
+    "bytes": 763933,
+    "sha256": "8ab52a3a26a4862246b670ceac74565ea4b93dad51340a07d64345e46e24820c"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/window_180.npz",
+    "bytes": 764136,
+    "sha256": "0aaad8617487182488944c48f285dc033cc35e298ff911447ae7fb5eeb0ede5c"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/window_225.npz",
+    "bytes": 764325,
+    "sha256": "fdbc13f3ec0bebdbf9796a265ee44a09042a1b1d59555a909cd8abe195048ad1"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/window_270.npz",
+    "bytes": 764017,
+    "sha256": "98add9b954d43b3402ea8988ffb63267b1294a6e6ebcde4cc8a0837bfb26207c"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/window_315.npz",
+    "bytes": 726272,
+    "sha256": "25946b12f58a1cf99ddb7ca970d367fa3df48b57cd88090cddeab5dd7fa55df2"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/dense_43/motion.npz",
+    "bytes": 4644801,
+    "sha256": "50d41974b06a1ada52dbe7020f673feddf641a7690fd0c5d088eeb67c672ced9"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/dense_43/motion.npz",
+    "bytes": 4645702,
+    "sha256": "665da65bd1d340584b4bedce014a473d8ae6a0520bd093a118ee7812e12da417"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_000.npz",
+    "bytes": 319558,
+    "sha256": "691fd28d580585dca674a8e58fb1d5f7cd91e2bed9e3af9512d47383851dd88e"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_045.npz",
+    "bytes": 319320,
+    "sha256": "b938aadd9d08ff9382b6762a2e39b9e92a24d5fbf446af9b0f443190ebb31010"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_090.npz",
+    "bytes": 319608,
+    "sha256": "ee58e126d57e5853457a8ecb09eb9f91e398f09f4c32213c1562f39e549732e0"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_135.npz",
+    "bytes": 319415,
+    "sha256": "d1ed2cf3191a37f5e2eaf09043de76d760329dac5395e4ff81d3fd5fe2ddb211"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_180.npz",
+    "bytes": 319402,
+    "sha256": "c251d021d6b1c73cfdeaeb7324fa700f469ec8149aa7fc37b5724285479ddafc"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_225.npz",
+    "bytes": 319383,
+    "sha256": "3d11f49ac72665c279bc4dfb2b3c2eb9c8abe9f2a50df8652d0cc30dbbfd4bc4"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_270.npz",
+    "bytes": 319255,
+    "sha256": "e3a8e13d00aabba2834b31571d64a0574d7d052d39182d41a58c1e632ac46b50"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_42/window_315.npz",
+    "bytes": 293383,
+    "sha256": "2a4e5ba940c2baaa1083d2056c10e9e8ceb40aa48f35685afe9993928ec5ee7d"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/window_045.npz",
+    "bytes": 764223,
+    "sha256": "eeee83cb2782f07817cd6edcc7faa6fbe7da85f5e76e30e4767f315f6834a8ae"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/window_090.npz",
+    "bytes": 764153,
+    "sha256": "24f92ea7b6c1244d3ee6bee7a3b78db695a632830e033c8c5c0d6638c3a4732a"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/window_135.npz",
+    "bytes": 764148,
+    "sha256": "5c7e4aedd087313edfaa7169b4bdca8591dd1f2203903255ca50ca72ed57fd2e"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/window_180.npz",
+    "bytes": 764509,
+    "sha256": "e5a616e868bf7240928222fad314d69e46eafe8e2736768f6f8cc7f194b6835b"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/window_225.npz",
+    "bytes": 764488,
+    "sha256": "b1d3a69deaf8560ff5478ec31c17c3a2b6128968a156dbe4f2ada1748aea5d88"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/window_270.npz",
+    "bytes": 764058,
+    "sha256": "80450c4da9a333b26642bac386099228bd5df308a99f098fa174c93a6645352a"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/window_315.npz",
+    "bytes": 726217,
+    "sha256": "de2975b44524641d28c8b81bf19b9466f023e5add9d4841c12737e8a51ed7ee3"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_42/motion.npz",
+    "bytes": 4647503,
+    "sha256": "b3a68ccf9c3ca74a36266533395e2e4e3a9721928e69487cac5e42ecec7c6a98"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_42/motion.npz",
+    "bytes": 4646975,
+    "sha256": "a580272dabd6d17f1c7b39e0a91ddf58529d6156edaf8af48f1a67d4421afd21"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_000.npz",
+    "bytes": 319496,
+    "sha256": "2e9c929214910ceda01373778c135c2fa36ef087ede842046447c39384ee182c"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_045.npz",
+    "bytes": 319476,
+    "sha256": "c908eb45eb19c15927ba161e37aada488d30beae209871b995cfef85394f8639"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_090.npz",
+    "bytes": 319635,
+    "sha256": "c10821bd51499a82f45bca3f395cef2173c5ace125ce5be7bfb4363eb94b54a2"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_135.npz",
+    "bytes": 319425,
+    "sha256": "36d768317cf498bbac280ca9a0cb6714acb4a002d95eb7fa9fa83208e0535f53"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_180.npz",
+    "bytes": 319310,
+    "sha256": "610c050ff01e8e1dee3e208021c7d4378949f0c994d85b6a0ab3348b55bc321b"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_225.npz",
+    "bytes": 319403,
+    "sha256": "47f6b18623a1aa856d624e8b03f5cccdc656d0864bad66618c71f764d7b7feaa"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_270.npz",
+    "bytes": 319003,
+    "sha256": "77ef84f39bc593422425fd619f9f47f0ff3699ae5916dbb0138f8b85100a486d"
+  },
+  {
+    "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/sparse_43/window_315.npz",
+    "bytes": 293419,
+    "sha256": "d843018cfd25d83080e07adc627ed42eba01bb60991a586e388e38bde7af6b7a"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/window_045.npz",
+    "bytes": 763956,
+    "sha256": "633d20c1cc93d968e1233bc42b8541fe2272a0e214d12ffb8de01193d4f12c14"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/window_090.npz",
+    "bytes": 764023,
+    "sha256": "de5d89f0cabed89a39b0b7ca7adcb3af93b5b4c9e4c191fdab1280b4a7689e82"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/window_135.npz",
+    "bytes": 763971,
+    "sha256": "c189070bfa75db0b1a013d2355ca96769a680a1764673d189206315d7a4a32b3"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/window_180.npz",
+    "bytes": 764140,
+    "sha256": "de963da3090e1d4f2c8e1aab05c200846223d294e9231c6df700212fc4a38f9d"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/window_225.npz",
+    "bytes": 764533,
+    "sha256": "9c321d3ec1ddea8818d4478991ac75de1f0fb36f3ea0706da6b13c6fc2304bf2"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/window_270.npz",
+    "bytes": 763901,
+    "sha256": "c82a1564ccc952281d078993ccf67e34cea83247c855ad5623bc79ffe0efb722"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/window_315.npz",
+    "bytes": 725981,
+    "sha256": "458383e8a3ec1e0b4a5bedcba61639152df6437f5a4206f78440cdd01a8c9a5d"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/conditioned_sliding/sparse_43/motion.npz",
+    "bytes": 4644255,
+    "sha256": "7417caa08f00cf4a7f7b363a20bd4f8a9af73755827a03d8a36c195cc2b1cd66"
+  },
+  {
+    "path": "experiments/Box2Unimate_A/20261210-video01-unimate-stitch-r01/overlap_blend/sparse_43/motion.npz",
+    "bytes": 4645615,
+    "sha256": "1826700ce4672298da121709dec52bf158d4813361768a0470125506a43c733b"
+  }
+]

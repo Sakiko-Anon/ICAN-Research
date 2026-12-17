@@ -1,0 +1,61 @@
+{
+  "motion": {
+    "glb": {
+      "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/fixed_ik/motion.glb",
+      "bytes": 1845328,
+      "sha256": "75e5b8377dec750d4c3be65eb40acc319e31db85b05f5f93ae44aa2eb910186c"
+    },
+    "fbx": {
+      "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/fixed_ik/motion.fbx",
+      "bytes": 3094972,
+      "sha256": "4936cc14a66a44d17296cbc425ef685e490f49bc3af0ac5771bb103f15ffdc33"
+    },
+    "npz": {
+      "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/fixed_ik/motion.npz",
+      "bytes": 1101385,
+      "sha256": "ad3e6c1a431018f7413429acc0c4c2b81f66c82084639ff2f534659348d9bf9a"
+    }
+  },
+  "historical_blender_readback": {
+    "glb": {
+      "file": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/fixed_ik/readback_glb.npz",
+        "bytes": 1099263,
+        "sha256": "339a291fa0a47cd75d02b11675db2ad4d8cad35e9991b725eda1b6576894574b"
+      },
+      "max_fk_position_delta_BU": 2.1280284192308614e-06,
+      "valid_wrist_proxy_RMS_BU": 4.140004513967316e-07
+    },
+    "fbx": {
+      "file": {
+        "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/fixed_ik/readback_fbx.npz",
+        "bytes": 1099263,
+        "sha256": "156c4e8fdb03aecca9977daf26dcb0a1307184e7ea8e4f2c6dc7b61543aaafc9"
+      },
+      "max_fk_position_delta_BU": 2.790931257230917e-06,
+      "valid_wrist_proxy_RMS_BU": 9.83305033052697e-07
+    }
+  },
+  "glb_skin_count": 1,
+  "glb_joint_count": 52,
+  "glb_tracks_with_371_keys": 3,
+  "glb_first_key_s": 0.03333333333333333,
+  "glb_last_key_s": 12.366666666666667,
+  "verified_identical_delivery": [
+    {
+      "path": "experiments/Box2Unimate_A/20261210-video01-fidelity-diagnosis-r01/artifacts/IK/motion.glb",
+      "bytes": 1845328,
+      "sha256": "75e5b8377dec750d4c3be65eb40acc319e31db85b05f5f93ae44aa2eb910186c"
+    },
+    {
+      "path": "experiments/Box2Unimate_A/20261210-video01-fidelity-diagnosis-r01/artifacts/IK/motion.fbx",
+      "bytes": 3094972,
+      "sha256": "4936cc14a66a44d17296cbc425ef685e490f49bc3af0ac5771bb103f15ffdc33"
+    },
+    {
+      "path": "experiments/Box2Unimate_A/20261210-video01-fidelity-diagnosis-r01/artifacts/IK/motion.mp4",
+      "bytes": 124076,
+      "sha256": "17f9bed16f0f1fd1573c49f2d0f8e30fdda7c3312fd21c896d4bf3b9fb9c4126"
+    }
+  ]
+}

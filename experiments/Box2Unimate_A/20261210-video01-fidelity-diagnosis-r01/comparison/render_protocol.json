@@ -1,0 +1,41 @@
+{
+  "source_frames": 371,
+  "fps": 30,
+  "cam": "orthographic canonical front, +X viewer right",
+  "shared_XBot_view_center_BU": [
+    0.0,
+    0.9656763165523996
+  ],
+  "shared_XBot_view_extent_BU": [
+    2.0,
+    2.1313526331047994
+  ],
+  "unmodified_baseline_asset_copies": [
+    "artifacts\\IK\\motion.glb",
+    "artifacts\\IK\\motion.fbx",
+    "artifacts\\Linear\\motion.glb",
+    "artifacts\\Linear\\motion.fbx"
+  ],
+  "keyframe_source_indices": [
+    0,
+    60,
+    105,
+    135,
+    195,
+    225,
+    294,
+    315,
+    334,
+    369,
+    370
+  ],
+  "overview_source_indices": [
+    0,
+    105,
+    195,
+    225,
+    294,
+    370
+  ],
+  "source_preserved_no_crop": true
+}

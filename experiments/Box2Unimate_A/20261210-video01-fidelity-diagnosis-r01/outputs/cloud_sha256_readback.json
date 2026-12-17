@@ -1,0 +1,68 @@
+[
+  {
+    "name": "fidelity_overview.mp4",
+    "file_token": "IClNbimMVoOas2xb5S0cxI74n4g",
+    "sha256": "798f58ae1d91ca5bad60a48b4bf7a77599ab4569953d3b53c4ff134f7b2dd80e",
+    "size_bytes": 2411628
+  },
+  {
+    "name": "source_coordinate_audit.mp4",
+    "file_token": "TitKbfYmKo6yT0xsnAAcRPQPnrc",
+    "sha256": "7e0cf8a4f4d8cd4b79c5c8cc96daca144a9e2655f21d79c28779f487748a7282",
+    "size_bytes": 1863511
+  },
+  {
+    "name": "arm_chain_visualization.mp4",
+    "file_token": "LiihbJuYJolYubxFg2xcXWY5nOf",
+    "sha256": "0b9127d6e909f77fc52a86436de931bdaca75d717c15692c74722c585cf427f9",
+    "size_bytes": 1262062
+  },
+  {
+    "name": "full_frame_IK.glb",
+    "file_token": "Cw6DboY0BoKHgsxVwHmcyNtTn5b",
+    "sha256": "75e5b8377dec750d4c3be65eb40acc319e31db85b05f5f93ae44aa2eb910186c",
+    "size_bytes": 1845328
+  },
+  {
+    "name": "full_frame_IK.fbx",
+    "file_token": "VUxBbGaDZof5e2xII3IcrhTHnPd",
+    "sha256": "4936cc14a66a44d17296cbc425ef685e490f49bc3af0ac5771bb103f15ffdc33",
+    "size_bytes": 3094972
+  },
+  {
+    "name": "full_frame_IK.mp4",
+    "file_token": "IZtVbGzkXoA6D6xaoZacW9YCnYc",
+    "sha256": "17f9bed16f0f1fd1573c49f2d0f8e30fdda7c3312fd21c896d4bf3b9fb9c4126",
+    "size_bytes": 124076
+  },
+  {
+    "name": "sparse_linear_IK.glb",
+    "file_token": "Z6PobnvgooxUEGxnfdQc5vmknmh",
+    "sha256": "0f899324b4bb7e6c34e754c93df89dcebb47f9cbc659d9c51c6413f05c1645f3",
+    "size_bytes": 1845328
+  },
+  {
+    "name": "sparse_linear_IK.fbx",
+    "file_token": "Hn3pbxTFqo11PoxlyyOcfBPhnFg",
+    "sha256": "867c9d7fd5dc06dae26b6ff7f474860da1def85a483927950d181802e1adb13d",
+    "size_bytes": 3094652
+  },
+  {
+    "name": "sparse_linear_IK.mp4",
+    "file_token": "Eikeb9WKpos7lOxxGP7ch9agnCe",
+    "sha256": "65473ad4d811f73859913fe53699a7975e5f91adfd8de4933a3228c836f0ae5f",
+    "size_bytes": 127356
+  },
+  {
+    "name": "keyframe_overlay.png",
+    "file_token": "IGwVb9LgqooO68xgpGNcYl9enec",
+    "sha256": "585e2ccb5247cae5aef57c26380f46adf14f68c12f200b2f9dbe3a1b87f3d74d",
+    "size_bytes": 1252170
+  },
+  {
+    "name": "keyframe_comparison.png",
+    "file_token": "BG50bYpZloSgpsxRQXGcW2l7nmh",
+    "sha256": "46b906ca9e6a9cddcb67c3c8f85ff1101f27707d7f31fd6734bee5181d1e6593",
+    "size_bytes": 488158
+  }
+]

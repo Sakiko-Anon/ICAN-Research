@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-fidelity-diagnosis-r01\scripts\verify.py", line 144, in <module>
+    main()
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-fidelity-diagnosis-r01\scripts\verify.py", line 67, in main
+    asset = {"motion": files, "historical_blender_readback": readback, **glb_verify(path/"motion.glb")}
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\SSH\ican\experiments\Box2Unimate_A\20261210-video01-fidelity-diagnosis-r01\scripts\verify.py", line 41, in glb_verify
+    assert any(t["count"] == 371 and abs(t["max"][0]-370/30) < 1e-5 for t in times)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

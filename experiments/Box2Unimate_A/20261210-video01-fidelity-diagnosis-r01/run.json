@@ -1,0 +1,24 @@
+{
+  "run_id": "20261210-video01-fidelity-diagnosis-r01",
+  "project": "Box2UniMate_A",
+  "date": "2026-12-10",
+  "task_id": "T-004",
+  "research_question_id": "RQ-004",
+  "execution": {
+    "code_revision": "4edee187f4e59a751c7b7d6ad56bc10adf7a3a15",
+    "method": "CPU 离线复核原始输入、X-Bot 固定骨长 IK 与 12 条历史生成轨",
+    "status": "complete",
+    "new_sampling": false,
+    "protocol": "config/protocol.json"
+  },
+  "validation": {
+    "technical": "pass",
+    "identity_and_timeline": "pass",
+    "independent_source_to_rig_registration": "unresolved",
+    "ik_fixed_length_numerical": "pass",
+    "ik_source_pose_fidelity": "fail",
+    "mogen_fidelity": "fail",
+    "human_corrected_ik": "blocked",
+    "condition_ablations": "blocked"
+  }
+}
