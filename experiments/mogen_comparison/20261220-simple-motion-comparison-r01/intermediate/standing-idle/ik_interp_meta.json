@@ -1,0 +1,45 @@
+{
+  "video": "standing-idle",
+  "init_pose": "standing",
+  "nb_frames": 115,
+  "unimate_window": [
+    0,
+    60
+  ],
+  "n_mocap_frames": 29,
+  "active_chains": [
+    "left_arm"
+  ],
+  "valid_30_count": 115,
+  "valid_30_pct": 100.0,
+  "sparse_stride": 8,
+  "n_sparse_anchors": 17,
+  "sparse_anchors": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    59,
+    64,
+    72,
+    80,
+    88,
+    96,
+    104,
+    112,
+    114
+  ],
+  "raw_torso_drift_max_pi3": 0.0048,
+  "bone_length_max_err_m5": 1.942890293094024e-16,
+  "fk_roundtrip_err_unimate": 3.3306690738754696e-16,
+  "unimate_features_shape": [
+    114,
+    52,
+    12
+  ],
+  "rest_pose_note": "X-Bot T-pose rest pose preserved; standing videos apply ~84 deg shoulder rotation at frame 0 (NOT zero rotation)."
+}

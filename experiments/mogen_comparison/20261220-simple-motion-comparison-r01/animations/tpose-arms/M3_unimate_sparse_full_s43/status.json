@@ -1,0 +1,107 @@
+{
+  "video": "tpose-arms",
+  "mode": "sparse",
+  "scope": "full",
+  "seed": 43,
+  "prompt": "a person standing with arms outstretched raises their right arm up while lowering their left arm down",
+  "n_poses": 221,
+  "active_ee": [
+    "mixamorig:LeftHand",
+    "mixamorig:RightHand"
+  ],
+  "seam_frames": [
+    60,
+    105,
+    150,
+    195
+  ],
+  "ric_channel_rms_vs_input": 0.473023,
+  "fk_root_rel_rms_vs_input": 0.526451,
+  "elapsed_s": 49.481,
+  "peak_allocated_mib": 427.96,
+  "peak_reserved_mib": 516.0,
+  "windows": [
+    {
+      "start": 0,
+      "end": 60,
+      "count": 60,
+      "n_constrained_frames": 8,
+      "anchors": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 45,
+      "end": 105,
+      "count": 60,
+      "n_constrained_frames": 8,
+      "anchors": [
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        104
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 90,
+      "end": 150,
+      "count": 60,
+      "n_constrained_frames": 8,
+      "anchors": [
+        96,
+        104,
+        112,
+        120,
+        123,
+        128,
+        136,
+        144
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 135,
+      "end": 195,
+      "count": 60,
+      "n_constrained_frames": 8,
+      "anchors": [
+        136,
+        144,
+        152,
+        160,
+        168,
+        176,
+        184,
+        192
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 180,
+      "end": 220,
+      "count": 40,
+      "n_constrained_frames": 5,
+      "anchors": [
+        184,
+        192,
+        200,
+        208,
+        216
+      ],
+      "kept_error": 0.0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "video": "tpose-arms",
+  "seed": 42,
+  "prompt": "a person standing with arms outstretched raises their right arm up while lowering their left arm down",
+  "n_20hz": 148,
+  "n_boxes": 5,
+  "labels": [
+    "torso",
+    "left_upper_arm",
+    "left_forearm",
+    "right_upper_arm",
+    "right_forearm"
+  ],
+  "torso_idx": 0,
+  "elapsed_s": 32.384,
+  "peak_allocated_mib": 605.43,
+  "peak_reserved_mib": 630.0,
+  "camera_rot_x": 0,
+  "note": "Split-limb boxes already aligned to Y-up; single window (<=196 frames @ 20Hz)."
+}

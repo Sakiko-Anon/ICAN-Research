@@ -1,0 +1,18 @@
+{
+  "video": "standing-arm-elbow",
+  "seed": 43,
+  "prompt": "a person standing still raises their left arm out to the side while bending the left elbow",
+  "n_20hz": 142,
+  "n_boxes": 3,
+  "labels": [
+    "torso",
+    "left_upper_arm",
+    "left_forearm"
+  ],
+  "torso_idx": 0,
+  "elapsed_s": 30.312,
+  "peak_allocated_mib": 602.65,
+  "peak_reserved_mib": 630.0,
+  "camera_rot_x": 0,
+  "note": "Split-limb boxes already aligned to Y-up; single window (<=196 frames @ 20Hz)."
+}

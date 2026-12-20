@@ -1,0 +1,18 @@
+{
+  "video": "standing-leg-knee",
+  "seed": 42,
+  "prompt": "a person standing on their left leg raises their right leg forward and bends the right knee",
+  "n_20hz": 118,
+  "n_boxes": 3,
+  "labels": [
+    "torso",
+    "right_thigh",
+    "right_shin"
+  ],
+  "torso_idx": 0,
+  "elapsed_s": 30.51,
+  "peak_allocated_mib": 595.81,
+  "peak_reserved_mib": 624.0,
+  "camera_rot_x": 0,
+  "note": "Split-limb boxes already aligned to Y-up; single window (<=196 frames @ 20Hz)."
+}

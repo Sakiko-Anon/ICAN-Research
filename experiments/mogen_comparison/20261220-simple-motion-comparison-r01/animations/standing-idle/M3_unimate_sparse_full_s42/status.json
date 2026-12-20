@@ -1,0 +1,70 @@
+{
+  "video": "standing-idle",
+  "mode": "sparse",
+  "scope": "full",
+  "seed": 42,
+  "prompt": "a person stands still in place with both arms hanging down at their sides",
+  "n_poses": 115,
+  "active_ee": [
+    "mixamorig:LeftHand"
+  ],
+  "seam_frames": [
+    60,
+    105
+  ],
+  "ric_channel_rms_vs_input": 0.286361,
+  "fk_root_rel_rms_vs_input": 0.324372,
+  "elapsed_s": 32.979,
+  "peak_allocated_mib": 427.96,
+  "peak_reserved_mib": 516.0,
+  "windows": [
+    {
+      "start": 0,
+      "end": 60,
+      "count": 60,
+      "n_constrained_frames": 9,
+      "anchors": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        59
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 45,
+      "end": 105,
+      "count": 60,
+      "n_constrained_frames": 9,
+      "anchors": [
+        48,
+        56,
+        59,
+        64,
+        72,
+        80,
+        88,
+        96,
+        104
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 90,
+      "end": 114,
+      "count": 24,
+      "n_constrained_frames": 3,
+      "anchors": [
+        96,
+        104,
+        112
+      ],
+      "kept_error": 0.0
+    }
+  ]
+}

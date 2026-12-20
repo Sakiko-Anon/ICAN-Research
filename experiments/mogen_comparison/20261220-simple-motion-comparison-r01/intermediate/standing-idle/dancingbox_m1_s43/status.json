@@ -1,0 +1,18 @@
+{
+  "video": "standing-idle",
+  "seed": 43,
+  "prompt": "a person stands still in place with both arms hanging down at their sides",
+  "n_20hz": 77,
+  "n_boxes": 3,
+  "labels": [
+    "torso",
+    "left_upper_arm",
+    "left_forearm"
+  ],
+  "torso_idx": 0,
+  "elapsed_s": 42.448,
+  "peak_allocated_mib": 587.02,
+  "peak_reserved_mib": 600.0,
+  "camera_rot_x": 0,
+  "note": "Split-limb boxes already aligned to Y-up; single window (<=196 frames @ 20Hz)."
+}

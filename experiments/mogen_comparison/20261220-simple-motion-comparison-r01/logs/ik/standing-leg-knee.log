@@ -1,0 +1,60 @@
+{
+  "video": "standing-leg-knee",
+  "init_pose": "standing",
+  "nb_frames": 176,
+  "unimate_window": [
+    36,
+    96
+  ],
+  "n_mocap_frames": 30,
+  "active_chains": [
+    "right_leg"
+  ],
+  "valid_30_count": 176,
+  "valid_30_pct": 100.0,
+  "sparse_stride": 8,
+  "n_sparse_anchors": 32,
+  "sparse_anchors": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    95,
+    96,
+    104,
+    112,
+    120,
+    128,
+    136,
+    144,
+    152,
+    160,
+    168,
+    175
+  ],
+  "raw_torso_drift_max_pi3": 0.01935,
+  "bone_length_max_err_m5": 2.7755575615628914e-16,
+  "fk_roundtrip_err_unimate": 5.551115123125783e-16,
+  "unimate_features_shape": [
+    175,
+    52,
+    12
+  ],
+  "rest_pose_note": "X-Bot T-pose rest pose preserved; standing videos apply ~84 deg shoulder rotation at frame 0 (NOT zero rotation)."
+}

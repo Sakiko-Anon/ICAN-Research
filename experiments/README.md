@@ -34,11 +34,12 @@
 
 ---
 
-### 3. MoGen 横向对照（同源 MoCap 与统一 X-Bot 评测，1 轮）
+### 3. MoGen 横向对照（同源 MoCap 与统一 X-Bot 评测，2 轮）
 
 | 实验 ID | 做了什么 | 技术链路 | 研究结果与边界 | 报告与产物入口 |
 |---|---|---|---|---|
 | `20261210-video01-mogen-comparison-r01` | 用同一份完整 MoCap 与 52 关节 X-Bot，横向对比 `DancingBox MoGen`、`UniMate` 与确定性 `Fixed IK / Linear IK` | PASS（全流程采样、交付与 Blender 回读全通） | **FAIL（两生成路线均未过验收）**：DancingBox 较平顺且保留部分抬落，但非目标全身多余运动大、候选方差高；UniMate 存在硬切跳变与 RIC–FK 分离，腕 RMS（0.747–0.780）不如 Linear IK（0.012）。现阶段建议以可审计的确定性 IK 作为工程基线 | [目录](mogen_comparison/20261210-video01-mogen-comparison-r01/) · [报告](mogen_comparison/20261210-video01-mogen-comparison-r01/REPORT_zh.md) · [预览](mogen_comparison/20261210-video01-mogen-comparison-r01/comparison/contact_sheet/elevation_timeline.png) |
+| `20261220-simple-motion-comparison-r01` | 在 `Simple_Test` 6 段低遮挡短视频（立正/T-pose，静止/举臂/屈肘/复合/抬腿屈膝/双臂反向）与统一 52 关节 X-Bot 上全量横评 M1–M7（修复 Pi3 等比例 672×378 与分段分离，UniMate 单窗+全长双 seed，MoCapAnything V2 全 6 段） | PASS（6 段×7 方法、8 栏对比视频、汇总预览与 Blender 导出全通） | **M5/M6/M7 准确复现全部 6 动作；生成式路线未优于确定性基线**：M5/M6/M7 非目标肢体误动 0.000、骨长误差 `<1e-15`；UniMate 单窗仍现 RIC–FK 解耦（`RIC=0.0000` vs `FK=0.327–0.369`），全长接缝跳变 0.26–0.76 BU；DancingBox 归一化致蹲姿（`Hips.y=0.688–0.772` vs `0.875`）；MAV2 高频抖动最强（`Jerk P95=2515.5`） | [目录](mogen_comparison/20261220-simple-motion-comparison-r01/) · [报告](mogen_comparison/20261220-simple-motion-comparison-r01/REPORT_zh.md) · [总览图](mogen_comparison/20261220-simple-motion-comparison-r01/comparisons/contact_sheets/ALL6_midframe_overview.jpg) |
 
 ---
 

@@ -1,0 +1,34 @@
+{
+  "run_id": "20261220-simple-motion-comparison-r01",
+  "experiment_id": "20261220-simple-motion-comparison-r01",
+  "module": "mogen_comparison",
+  "date": "2026-12-20",
+  "status": "运行完成",
+  "primary_preview": "comparisons/contact_sheets/ALL6_midframe_overview.jpg",
+  "target_model": "Mixamo X-Bot (52 joints, original T-pose rest pose preserved)",
+  "source_videos": "Input_Videos/Simple_Test (6 clips, 1920x1080, 30 FPS, upright)",
+  "methods": ["M1_DancingBox", "M2_UniMate_Dense", "M3_UniMate_Sparse", "M4_MoCapAnything_V2", "M5_Direct_IK", "M6_Linear_SLERP", "M7_Smooth_PCHIP"],
+  "summary": "6 段低遮挡短视频 × 7 种方法统一 52 关节 X-Bot 全链路对比实验完成（含 60/60 Blender GLB/FBX 导出回读 PASS，最大误差 1e-6）。修复 Pi3 等比例 672x378 与 SAM2 多锚点分段分离，6/6 视频 100% 3D 观测覆盖。M5/M6/M7 准确复现全部动作（非目标肢体误动 0.000、骨长误差 <1e-15）；UniMate 单窗仍现 RIC-FK 解耦（RIC=0.0000 vs FK=0.327-0.369）且全长接缝跳变 0.26-0.76 BU；DancingBox 归一化致蹲姿（Hips.y=0.688-0.772 vs 0.875）；MAV2 高频抖动最强（Jerk P95=2515.5 BU/s³）。",
+  "key_artifacts": {
+    "report_zh": "REPORT_zh.md",
+    "readme": "README.md",
+    "commands": "COMMANDS.md",
+    "failure_analysis": "FAILURE_ANALYSIS.md",
+    "artifact_manifest_csv": "ARTIFACT_MANIFEST.csv",
+    "metrics_json": "metrics/all_metrics.json",
+    "metrics_csv": "metrics/summary_table.csv",
+    "blender_audit_json": "metrics/blender_export_audit_all.json",
+    "overview_image": "comparisons/contact_sheets/ALL6_midframe_overview.jpg",
+    "dashboard_image": "comparisons/plots/summary_dashboard.png",
+    "idle_drift_image": "comparisons/plots/idle_drift_comparison.png",
+    "overview_video_local": "comparisons/summary_overview.mp4",
+    "annotation_template_csv": "comparisons/annotation_keyframes/manual_annotation_template.csv"
+  },
+  "file_summary": {
+    "note": "Full per-file SHA256 index of 2411 artifacts is stored in ARTIFACT_MANIFEST.csv (large raw MAV2 camera/mesh/*.obj omitted from SHA256 hashing). Large binary deliverables (MP4/GLB/FBX/BLEND/NPZ/NPY/OBJ) are kept locally under the controlled workspace and excluded from GitHub via .gitignore."
+  },
+  "feishu_drive": {
+    "folder_url": null,
+    "note": "Large binaries remain locally in D:\\Projects\\SSH\\ican\\experiments\\mogen_comparison\\20261220-simple-motion-comparison-r01 (not uploaded to Feishu Drive in this turn)."
+  }
+}

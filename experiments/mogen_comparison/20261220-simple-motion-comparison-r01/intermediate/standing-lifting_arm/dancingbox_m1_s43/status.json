@@ -1,0 +1,18 @@
+{
+  "video": "standing-lifting_arm",
+  "seed": 43,
+  "prompt": "a person standing still raises their left arm out to the side",
+  "n_20hz": 86,
+  "n_boxes": 3,
+  "labels": [
+    "torso",
+    "left_upper_arm",
+    "left_forearm"
+  ],
+  "torso_idx": 0,
+  "elapsed_s": 28.738,
+  "peak_allocated_mib": 587.9,
+  "peak_reserved_mib": 600.0,
+  "camera_rot_x": 0,
+  "note": "Split-limb boxes already aligned to Y-up; single window (<=196 frames @ 20Hz)."
+}

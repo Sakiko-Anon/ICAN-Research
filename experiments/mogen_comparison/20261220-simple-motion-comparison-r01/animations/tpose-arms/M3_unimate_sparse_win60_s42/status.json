@@ -1,0 +1,38 @@
+{
+  "video": "tpose-arms",
+  "mode": "sparse",
+  "scope": "win60",
+  "seed": 42,
+  "prompt": "a person standing with arms outstretched raises their right arm up while lowering their left arm down",
+  "n_poses": 60,
+  "active_ee": [
+    "mixamorig:LeftHand",
+    "mixamorig:RightHand"
+  ],
+  "seam_frames": [],
+  "ric_channel_rms_vs_input": 0.358291,
+  "fk_root_rel_rms_vs_input": 0.41373,
+  "elapsed_s": 9.969,
+  "peak_allocated_mib": 427.96,
+  "peak_reserved_mib": 516.0,
+  "windows": [
+    {
+      "start": 64,
+      "end": 124,
+      "count": 60,
+      "n_constrained_frames": 9,
+      "anchors": [
+        64,
+        72,
+        80,
+        88,
+        96,
+        104,
+        112,
+        120,
+        123
+      ],
+      "kept_error": 0.0
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "video": "standing-arm-elbow",
+  "mode": "sparse",
+  "scope": "win60",
+  "seed": 42,
+  "prompt": "a person standing still raises their left arm out to the side while bending the left elbow",
+  "n_poses": 60,
+  "active_ee": [
+    "mixamorig:LeftHand"
+  ],
+  "seam_frames": [],
+  "ric_channel_rms_vs_input": 0.355542,
+  "fk_root_rel_rms_vs_input": 0.386626,
+  "elapsed_s": 11.323,
+  "peak_allocated_mib": 427.96,
+  "peak_reserved_mib": 516.0,
+  "windows": [
+    {
+      "start": 64,
+      "end": 124,
+      "count": 60,
+      "n_constrained_frames": 9,
+      "anchors": [
+        64,
+        72,
+        80,
+        88,
+        96,
+        104,
+        112,
+        120,
+        123
+      ],
+      "kept_error": 0.0
+    }
+  ]
+}

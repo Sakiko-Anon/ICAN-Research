@@ -1,0 +1,614 @@
+{
+  "standing-idle": {
+    "M1_dancingbox_full_s42": {
+      "frames": 115,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M1_dancingbox_full_s43": {
+      "frames": 115,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M2_unimate_dense_full_s42": {
+      "frames": 115,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M2_unimate_dense_win60_s42": {
+      "frames": 60,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M3_unimate_sparse_full_s42": {
+      "frames": 115,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M3_unimate_sparse_win60_s42": {
+      "frames": 60,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M4_mocapanything_v2": {
+      "frames": 115,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M5_direct_ik": {
+      "frames": 115,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M6_linear": {
+      "frames": 115,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M7_smooth": {
+      "frames": 115,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    }
+  },
+  "standing-lifting_arm": {
+    "M1_dancingbox_full_s42": {
+      "frames": 129,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M1_dancingbox_full_s43": {
+      "frames": 129,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M2_unimate_dense_full_s42": {
+      "frames": 129,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M2_unimate_dense_win60_s42": {
+      "frames": 60,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M3_unimate_sparse_full_s42": {
+      "frames": 129,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M3_unimate_sparse_win60_s42": {
+      "frames": 60,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M4_mocapanything_v2": {
+      "frames": 129,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M5_direct_ik": {
+      "frames": 129,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M6_linear": {
+      "frames": 129,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M7_smooth": {
+      "frames": 129,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    }
+  },
+  "standing-bending_elbow": {
+    "M1_dancingbox_full_s42": {
+      "frames": 177,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M1_dancingbox_full_s43": {
+      "frames": 177,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M2_unimate_dense_full_s42": {
+      "frames": 177,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M2_unimate_dense_win60_s42": {
+      "frames": 60,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M3_unimate_sparse_full_s42": {
+      "frames": 177,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M3_unimate_sparse_win60_s42": {
+      "frames": 60,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M4_mocapanything_v2": {
+      "frames": 177,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M5_direct_ik": {
+      "frames": 177,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M6_linear": {
+      "frames": 177,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M7_smooth": {
+      "frames": 177,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    }
+  },
+  "standing-arm-elbow": {
+    "M1_dancingbox_full_s42": {
+      "frames": 212,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M1_dancingbox_full_s43": {
+      "frames": 212,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M2_unimate_dense_full_s42": {
+      "frames": 212,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M2_unimate_dense_win60_s42": {
+      "frames": 60,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M3_unimate_sparse_full_s42": {
+      "frames": 212,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M3_unimate_sparse_win60_s42": {
+      "frames": 60,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M4_mocapanything_v2": {
+      "frames": 212,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M5_direct_ik": {
+      "frames": 212,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M6_linear": {
+      "frames": 212,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M7_smooth": {
+      "frames": 212,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    }
+  },
+  "standing-leg-knee": {
+    "M1_dancingbox_full_s42": {
+      "frames": 176,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M1_dancingbox_full_s43": {
+      "frames": 176,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M2_unimate_dense_full_s42": {
+      "frames": 176,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M2_unimate_dense_win60_s42": {
+      "frames": 60,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M3_unimate_sparse_full_s42": {
+      "frames": 176,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M3_unimate_sparse_win60_s42": {
+      "frames": 60,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M4_mocapanything_v2": {
+      "frames": 176,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M5_direct_ik": {
+      "frames": 176,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M6_linear": {
+      "frames": 176,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M7_smooth": {
+      "frames": 176,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    }
+  },
+  "tpose-arms": {
+    "M1_dancingbox_full_s42": {
+      "frames": 221,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M1_dancingbox_full_s43": {
+      "frames": 221,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M2_unimate_dense_full_s42": {
+      "frames": 221,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M2_unimate_dense_win60_s42": {
+      "frames": 60,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M3_unimate_sparse_full_s42": {
+      "frames": 221,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M3_unimate_sparse_win60_s42": {
+      "frames": 60,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": false,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M4_mocapanything_v2": {
+      "frames": 221,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M5_direct_ik": {
+      "frames": 221,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M6_linear": {
+      "frames": 221,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    },
+    "M7_smooth": {
+      "frames": 221,
+      "joints": 52,
+      "rest_align_err": 1e-06,
+      "glb_roundtrip_max_err": 1e-06,
+      "pass": true,
+      "has_blend": true,
+      "has_glb": true,
+      "has_fbx": true
+    }
+  }
+}

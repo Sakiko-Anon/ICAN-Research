@@ -1,0 +1,7 @@
+[Render] standing-idle: 115 frames -> /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/comparisons/videos/standing-idle_comparison.mp4 (7 methods)
+[Render] standing-lifting_arm: 129 frames -> /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/comparisons/videos/standing-lifting_arm_comparison.mp4 (7 methods)
+[Render] standing-bending_elbow: 177 frames -> /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/comparisons/videos/standing-bending_elbow_comparison.mp4 (7 methods)
+[Render] standing-arm-elbow: 212 frames -> /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/comparisons/videos/standing-arm-elbow_comparison.mp4 (7 methods)
+[Render] standing-leg-knee: 176 frames -> /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/comparisons/videos/standing-leg-knee_comparison.mp4 (7 methods)
+[Render] tpose-arms: 221 frames -> /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/comparisons/videos/tpose-arms_comparison.mp4 (7 methods)
+[Render] Wrote combined overview video: /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/comparisons/summary_overview.mp4

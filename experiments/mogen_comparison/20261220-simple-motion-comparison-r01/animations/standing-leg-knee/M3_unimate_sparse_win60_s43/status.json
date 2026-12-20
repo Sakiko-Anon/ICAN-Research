@@ -1,0 +1,44 @@
+{
+  "video": "standing-leg-knee",
+  "mode": "sparse",
+  "scope": "win60",
+  "seed": 43,
+  "prompt": "a person standing on their left leg raises their right leg forward and bends the right knee",
+  "n_poses": 60,
+  "active_ee": [
+    "mixamorig:RightFoot"
+  ],
+  "seam_frames": [],
+  "ric_channel_rms_vs_input": 0.793532,
+  "fk_root_rel_rms_vs_input": 0.922173,
+  "elapsed_s": 10.839,
+  "peak_allocated_mib": 427.96,
+  "peak_reserved_mib": 516.0,
+  "windows": [
+    {
+      "start": 36,
+      "end": 96,
+      "count": 60,
+      "n_constrained_frames": 16,
+      "anchors": [
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        95
+      ],
+      "kept_error": 0.0
+    }
+  ]
+}

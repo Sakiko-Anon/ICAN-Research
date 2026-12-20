@@ -1,0 +1,20 @@
+{
+  "video": "standing-bending_elbow.mp4",
+  "interval": 6,
+  "n_frames": 30,
+  "total_source_frames": 177,
+  "orig_size": [
+    1920,
+    1080
+  ],
+  "proc_size": [
+    672,
+    378
+  ],
+  "elapsed_s": 73.521,
+  "peak_allocated_mib": 5238.3,
+  "peak_reserved_mib": 5780.0,
+  "has_camera_poses": true,
+  "dtype": "torch.bfloat16",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU"
+}

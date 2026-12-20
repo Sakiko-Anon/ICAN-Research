@@ -1,0 +1,4 @@
+Warning, cannot find cuda-compiled version of RoPE2D, using a slow pytorch version instead
+[Pi3] Loading model for tpose-arms.mp4 interval=8
+[Pi3] Loaded 28/221 frames: 1920x1080 -> 672x378
+[Pi3] DONE: {"video": "tpose-arms.mp4", "interval": 8, "n_frames": 28, "total_source_frames": 221, "orig_size": [1920, 1080], "proc_size": [672, 378], "elapsed_s": 58.215, "peak_allocated_mib": 5135.64, "peak_reserved_mib": 5642.0, "has_camera_poses": true, "dtype": "torch.bfloat16", "device": "NVIDIA GeForce RTX 5060 Laptop GPU"}

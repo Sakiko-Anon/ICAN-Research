@@ -1,0 +1,48 @@
+{
+  "n_frames": 28,
+  "labels": [
+    "torso",
+    "left_upper_arm",
+    "left_forearm",
+    "right_upper_arm",
+    "right_forearm"
+  ],
+  "anchor_frames": [
+    0
+  ],
+  "elapsed_s": 21.693,
+  "peak_allocated_mib": 1802.21,
+  "peak_reserved_mib": 2138.0,
+  "per_object": {
+    "torso": {
+      "nonzero_frames": 28,
+      "min_px": 2404,
+      "median_px": 2590.0,
+      "max_px": 2699
+    },
+    "left_upper_arm": {
+      "nonzero_frames": 28,
+      "min_px": 439,
+      "median_px": 489.5,
+      "max_px": 533
+    },
+    "left_forearm": {
+      "nonzero_frames": 28,
+      "min_px": 21,
+      "median_px": 39.5,
+      "max_px": 325
+    },
+    "right_upper_arm": {
+      "nonzero_frames": 28,
+      "min_px": 414,
+      "median_px": 507.5,
+      "max_px": 551
+    },
+    "right_forearm": {
+      "nonzero_frames": 28,
+      "min_px": 382,
+      "median_px": 527.0,
+      "max_px": 649
+    }
+  }
+}

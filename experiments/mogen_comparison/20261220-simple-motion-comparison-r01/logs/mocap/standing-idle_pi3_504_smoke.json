@@ -1,0 +1,13 @@
+{
+  "video": "/mnt/d/Projects/SSH/ican/Input_Videos/Simple_Test/standing-idle.mp4",
+  "interval": 4,
+  "n_frames": 29,
+  "width": 504,
+  "height": 504,
+  "elapsed_s": 84.791,
+  "peak_allocated_mib": 5186.39,
+  "peak_reserved_mib": 5788.0,
+  "has_camera_poses": true,
+  "dtype": "torch.bfloat16",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU"
+}

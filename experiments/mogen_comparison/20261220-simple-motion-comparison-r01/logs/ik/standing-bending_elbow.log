@@ -1,0 +1,52 @@
+{
+  "video": "standing-bending_elbow",
+  "init_pose": "standing",
+  "nb_frames": 177,
+  "unimate_window": [
+    56,
+    116
+  ],
+  "n_mocap_frames": 30,
+  "active_chains": [
+    "left_arm"
+  ],
+  "valid_30_count": 177,
+  "valid_30_pct": 100.0,
+  "sparse_stride": 8,
+  "n_sparse_anchors": 24,
+  "sparse_anchors": [
+    0,
+    8,
+    16,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80,
+    88,
+    96,
+    104,
+    112,
+    115,
+    120,
+    128,
+    136,
+    144,
+    152,
+    160,
+    168,
+    176
+  ],
+  "raw_torso_drift_max_pi3": 0.02093,
+  "bone_length_max_err_m5": 1.6653345369377348e-16,
+  "fk_roundtrip_err_unimate": 3.3306690738754696e-16,
+  "unimate_features_shape": [
+    176,
+    52,
+    12
+  ],
+  "rest_pose_note": "X-Bot T-pose rest pose preserved; standing videos apply ~84 deg shoulder rotation at frame 0 (NOT zero rotation)."
+}

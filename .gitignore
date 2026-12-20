@@ -71,6 +71,11 @@ fontlist-v*.json
 /experiments/**/outputs/**/frames/
 /experiments/**/outputs/**/images/
 /experiments/**/outputs/**/input/
+/experiments/**/pi3_work/images_processed/
+/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/comparisons/annotation_keyframes/*/*.jpg
+/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/inputs/frames/*/frame_0000.png
+/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/mocap/*/frame0_grid.jpg
+/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/mocap/*/grid_M*.jpg
 /experiments/**/references/images/
 /experiments/unimate/20261204-sheep-dance-5060-r01/media/primary/
 /experiments/unimate/20261204-sheep-dance-5060-r01/media/simple_head_tap/

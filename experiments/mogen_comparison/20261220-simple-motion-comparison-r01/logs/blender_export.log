@@ -1,0 +1,2147 @@
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[LBS] Saved /mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/intermediate/xbot_lbs_cache.npz verts=28374
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+05:59:59 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+05:59:59 | INFO: Starting glTF 2.0 export
+05:59:59 | INFO: Extracting primitive: Beta_Joints
+05:59:59 | INFO: Primitives created: 1
+05:59:59 | INFO: Extracting primitive: Beta_Surface
+05:59:59 | INFO: Primitives created: 1
+05:59:59 | INFO: Finished glTF 2.0 export in 0.7654268741607666 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-idle/M1_dancingbox_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 5.5111 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-idle/M1_dancingbox_full_s42: T=115 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+06:00:28 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:00:28 | INFO: Starting glTF 2.0 export
+06:00:28 | INFO: Extracting primitive: Beta_Joints
+06:00:28 | INFO: Primitives created: 1
+06:00:28 | INFO: Extracting primitive: Beta_Surface
+06:00:28 | INFO: Primitives created: 1
+06:00:29 | INFO: Finished glTF 2.0 export in 0.8703000545501709 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-idle/M1_dancingbox_full_s43/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 5.8658 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-idle/M1_dancingbox_full_s43: T=115 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+Info: Saved "motion.blend"
+06:01:01 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:01:01 | INFO: Starting glTF 2.0 export
+06:01:01 | INFO: Extracting primitive: Beta_Joints
+06:01:01 | INFO: Primitives created: 1
+06:01:01 | INFO: Extracting primitive: Beta_Surface
+06:01:01 | INFO: Primitives created: 1
+06:01:02 | INFO: Finished glTF 2.0 export in 0.8852880001068115 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-idle/M2_unimate_dense_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 6.1871 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] standing-idle/M2_unimate_dense_full_s42: T=115 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.13s
+06:01:20 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:01:20 | INFO: Starting glTF 2.0 export
+06:01:20 | INFO: Extracting primitive: Beta_Joints
+06:01:20 | INFO: Primitives created: 1
+06:01:20 | INFO: Extracting primitive: Beta_Surface
+06:01:20 | INFO: Primitives created: 1
+06:01:20 | INFO: Finished glTF 2.0 export in 0.5815837383270264 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-idle/M2_unimate_dense_win60_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 3.1479 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] standing-idle/M2_unimate_dense_win60_s42: T=60 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+Info: Saved "motion.blend"
+06:01:52 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:01:52 | INFO: Starting glTF 2.0 export
+06:01:52 | INFO: Extracting primitive: Beta_Joints
+06:01:52 | INFO: Primitives created: 1
+06:01:52 | INFO: Extracting primitive: Beta_Surface
+06:01:52 | INFO: Primitives created: 1
+06:01:52 | INFO: Finished glTF 2.0 export in 0.826427698135376 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-idle/M3_unimate_sparse_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 6.6261 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-idle/M3_unimate_sparse_full_s42: T=115 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+06:02:10 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:02:10 | INFO: Starting glTF 2.0 export
+06:02:10 | INFO: Extracting primitive: Beta_Joints
+06:02:10 | INFO: Primitives created: 1
+06:02:10 | INFO: Extracting primitive: Beta_Surface
+06:02:10 | INFO: Primitives created: 1
+06:02:10 | INFO: Finished glTF 2.0 export in 0.5227468013763428 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-idle/M3_unimate_sparse_win60_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 2.6712 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] standing-idle/M3_unimate_sparse_win60_s42: T=60 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+06:02:41 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:02:41 | INFO: Starting glTF 2.0 export
+06:02:41 | INFO: Extracting primitive: Beta_Joints
+06:02:41 | INFO: Primitives created: 1
+06:02:41 | INFO: Extracting primitive: Beta_Surface
+06:02:41 | INFO: Primitives created: 1
+06:02:42 | INFO: Finished glTF 2.0 export in 0.9248337745666504 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-idle/M4_mocapanything_v2/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 5.4451 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-idle/M4_mocapanything_v2: T=115 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:03:11 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:03:11 | INFO: Starting glTF 2.0 export
+06:03:11 | INFO: Extracting primitive: Beta_Joints
+06:03:12 | INFO: Primitives created: 1
+06:03:12 | INFO: Extracting primitive: Beta_Surface
+06:03:12 | INFO: Primitives created: 1
+06:03:12 | INFO: Finished glTF 2.0 export in 0.9178285598754883 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-idle/M5_direct_ik/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 5.0699 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-idle/M5_direct_ik: T=115 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+06:03:42 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:03:42 | INFO: Starting glTF 2.0 export
+06:03:42 | INFO: Extracting primitive: Beta_Joints
+06:03:43 | INFO: Primitives created: 1
+06:03:43 | INFO: Extracting primitive: Beta_Surface
+06:03:43 | INFO: Primitives created: 1
+06:03:43 | INFO: Finished glTF 2.0 export in 0.7931396961212158 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-idle/M6_linear/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 5.3202 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] standing-idle/M6_linear: T=115 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+06:04:13 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:04:13 | INFO: Starting glTF 2.0 export
+06:04:13 | INFO: Extracting primitive: Beta_Joints
+06:04:13 | INFO: Primitives created: 1
+06:04:13 | INFO: Extracting primitive: Beta_Surface
+06:04:13 | INFO: Primitives created: 1
+06:04:13 | INFO: Finished glTF 2.0 export in 0.7987158298492432 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-idle/M7_smooth/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 4.9293 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] standing-idle/M7_smooth: T=115 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+06:04:46 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:04:46 | INFO: Starting glTF 2.0 export
+06:04:46 | INFO: Extracting primitive: Beta_Joints
+06:04:46 | INFO: Primitives created: 1
+06:04:46 | INFO: Extracting primitive: Beta_Surface
+06:04:46 | INFO: Primitives created: 1
+06:04:47 | INFO: Finished glTF 2.0 export in 0.822808027267456 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-lifting_arm/M1_dancingbox_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 5.2665 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] standing-lifting_arm/M1_dancingbox_full_s42: T=129 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+06:05:18 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:05:18 | INFO: Starting glTF 2.0 export
+06:05:18 | INFO: Extracting primitive: Beta_Joints
+06:05:18 | INFO: Primitives created: 1
+06:05:18 | INFO: Extracting primitive: Beta_Surface
+06:05:19 | INFO: Primitives created: 1
+06:05:19 | INFO: Finished glTF 2.0 export in 0.9492428302764893 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-lifting_arm/M1_dancingbox_full_s43/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 6.6164 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] standing-lifting_arm/M1_dancingbox_full_s43: T=129 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:05:49 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:05:49 | INFO: Starting glTF 2.0 export
+06:05:49 | INFO: Extracting primitive: Beta_Joints
+06:05:49 | INFO: Primitives created: 1
+06:05:49 | INFO: Extracting primitive: Beta_Surface
+06:05:49 | INFO: Primitives created: 1
+06:05:50 | INFO: Finished glTF 2.0 export in 0.8240513801574707 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-lifting_arm/M2_unimate_dense_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 4.9392 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-lifting_arm/M2_unimate_dense_full_s42: T=129 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+06:06:05 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:06:05 | INFO: Starting glTF 2.0 export
+06:06:05 | INFO: Extracting primitive: Beta_Joints
+06:06:05 | INFO: Primitives created: 1
+06:06:05 | INFO: Extracting primitive: Beta_Surface
+06:06:05 | INFO: Primitives created: 1
+06:06:05 | INFO: Finished glTF 2.0 export in 0.49018049240112305 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-lifting_arm/M2_unimate_dense_win60_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 2.4602 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-lifting_arm/M2_unimate_dense_win60_s42: T=60 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:06:35 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:06:35 | INFO: Starting glTF 2.0 export
+06:06:35 | INFO: Extracting primitive: Beta_Joints
+06:06:35 | INFO: Primitives created: 1
+06:06:35 | INFO: Extracting primitive: Beta_Surface
+06:06:35 | INFO: Primitives created: 1
+06:06:35 | INFO: Finished glTF 2.0 export in 0.8975915908813477 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-lifting_arm/M3_unimate_sparse_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 5.3470 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-lifting_arm/M3_unimate_sparse_full_s42: T=129 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+06:06:51 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:06:51 | INFO: Starting glTF 2.0 export
+06:06:51 | INFO: Extracting primitive: Beta_Joints
+06:06:52 | INFO: Primitives created: 1
+06:06:52 | INFO: Extracting primitive: Beta_Surface
+06:06:52 | INFO: Primitives created: 1
+06:06:52 | INFO: Finished glTF 2.0 export in 0.5551505088806152 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-lifting_arm/M3_unimate_sparse_win60_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 3.0579 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-lifting_arm/M3_unimate_sparse_win60_s42: T=60 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+06:07:22 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:07:22 | INFO: Starting glTF 2.0 export
+06:07:22 | INFO: Extracting primitive: Beta_Joints
+06:07:22 | INFO: Primitives created: 1
+06:07:22 | INFO: Extracting primitive: Beta_Surface
+06:07:22 | INFO: Primitives created: 1
+06:07:23 | INFO: Finished glTF 2.0 export in 0.8385610580444336 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-lifting_arm/M4_mocapanything_v2/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 5.0890 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-lifting_arm/M4_mocapanything_v2: T=129 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+06:07:52 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:07:52 | INFO: Starting glTF 2.0 export
+06:07:52 | INFO: Extracting primitive: Beta_Joints
+06:07:52 | INFO: Primitives created: 1
+06:07:52 | INFO: Extracting primitive: Beta_Surface
+06:07:52 | INFO: Primitives created: 1
+06:07:53 | INFO: Finished glTF 2.0 export in 0.8513131141662598 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-lifting_arm/M5_direct_ik/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 6.4236 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] standing-lifting_arm/M5_direct_ik: T=129 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+06:08:22 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:08:22 | INFO: Starting glTF 2.0 export
+06:08:22 | INFO: Extracting primitive: Beta_Joints
+06:08:23 | INFO: Primitives created: 1
+06:08:23 | INFO: Extracting primitive: Beta_Surface
+06:08:23 | INFO: Primitives created: 1
+06:08:23 | INFO: Finished glTF 2.0 export in 0.8002138137817383 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-lifting_arm/M6_linear/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 4.8487 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-lifting_arm/M6_linear: T=129 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+06:08:53 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:08:53 | INFO: Starting glTF 2.0 export
+06:08:53 | INFO: Extracting primitive: Beta_Joints
+06:08:53 | INFO: Primitives created: 1
+06:08:53 | INFO: Extracting primitive: Beta_Surface
+06:08:53 | INFO: Primitives created: 1
+06:08:54 | INFO: Finished glTF 2.0 export in 0.8298125267028809 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-lifting_arm/M7_smooth/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 4.8902 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] standing-lifting_arm/M7_smooth: T=129 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:09:34 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:09:34 | INFO: Starting glTF 2.0 export
+06:09:34 | INFO: Extracting primitive: Beta_Joints
+06:09:34 | INFO: Primitives created: 1
+06:09:34 | INFO: Extracting primitive: Beta_Surface
+06:09:34 | INFO: Primitives created: 1
+06:09:35 | INFO: Finished glTF 2.0 export in 1.0419905185699463 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-bending_elbow/M1_dancingbox_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 8.0846 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-bending_elbow/M1_dancingbox_full_s42: T=177 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+06:10:23 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:10:23 | INFO: Starting glTF 2.0 export
+06:10:23 | INFO: Extracting primitive: Beta_Joints
+06:10:23 | INFO: Primitives created: 1
+06:10:23 | INFO: Extracting primitive: Beta_Surface
+06:10:23 | INFO: Primitives created: 1
+06:10:24 | INFO: Finished glTF 2.0 export in 1.1569256782531738 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-bending_elbow/M1_dancingbox_full_s43/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 7.1047 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-bending_elbow/M1_dancingbox_full_s43: T=177 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:11:06 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:11:06 | INFO: Starting glTF 2.0 export
+06:11:06 | INFO: Extracting primitive: Beta_Joints
+06:11:06 | INFO: Primitives created: 1
+06:11:06 | INFO: Extracting primitive: Beta_Surface
+06:11:06 | INFO: Primitives created: 1
+06:11:07 | INFO: Finished glTF 2.0 export in 1.1007440090179443 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-bending_elbow/M2_unimate_dense_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 6.8737 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-bending_elbow/M2_unimate_dense_full_s42: T=177 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+06:11:23 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:11:23 | INFO: Starting glTF 2.0 export
+06:11:23 | INFO: Extracting primitive: Beta_Joints
+06:11:23 | INFO: Primitives created: 1
+06:11:23 | INFO: Extracting primitive: Beta_Surface
+06:11:23 | INFO: Primitives created: 1
+06:11:24 | INFO: Finished glTF 2.0 export in 0.5227553844451904 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-bending_elbow/M2_unimate_dense_win60_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 2.5537 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] standing-bending_elbow/M2_unimate_dense_win60_s42: T=60 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:12:07 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:12:07 | INFO: Starting glTF 2.0 export
+06:12:07 | INFO: Extracting primitive: Beta_Joints
+06:12:07 | INFO: Primitives created: 1
+06:12:07 | INFO: Extracting primitive: Beta_Surface
+06:12:07 | INFO: Primitives created: 1
+06:12:08 | INFO: Finished glTF 2.0 export in 1.1979119777679443 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-bending_elbow/M3_unimate_sparse_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 7.4069 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.13s
+[Export] standing-bending_elbow/M3_unimate_sparse_full_s42: T=177 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+06:12:25 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:12:25 | INFO: Starting glTF 2.0 export
+06:12:25 | INFO: Extracting primitive: Beta_Joints
+06:12:25 | INFO: Primitives created: 1
+06:12:25 | INFO: Extracting primitive: Beta_Surface
+06:12:25 | INFO: Primitives created: 1
+06:12:25 | INFO: Finished glTF 2.0 export in 0.5039677619934082 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-bending_elbow/M3_unimate_sparse_win60_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 2.4327 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-bending_elbow/M3_unimate_sparse_win60_s42: T=60 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:13:05 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:13:05 | INFO: Starting glTF 2.0 export
+06:13:05 | INFO: Extracting primitive: Beta_Joints
+06:13:05 | INFO: Primitives created: 1
+06:13:05 | INFO: Extracting primitive: Beta_Surface
+06:13:05 | INFO: Primitives created: 1
+06:13:06 | INFO: Finished glTF 2.0 export in 1.1123571395874023 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-bending_elbow/M4_mocapanything_v2/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 7.8939 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] standing-bending_elbow/M4_mocapanything_v2: T=177 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:13:49 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:13:49 | INFO: Starting glTF 2.0 export
+06:13:49 | INFO: Extracting primitive: Beta_Joints
+06:13:49 | INFO: Primitives created: 1
+06:13:49 | INFO: Extracting primitive: Beta_Surface
+06:13:49 | INFO: Primitives created: 1
+06:13:50 | INFO: Finished glTF 2.0 export in 1.0896246433258057 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-bending_elbow/M5_direct_ik/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 6.8465 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] standing-bending_elbow/M5_direct_ik: T=177 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:14:32 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:14:32 | INFO: Starting glTF 2.0 export
+06:14:32 | INFO: Extracting primitive: Beta_Joints
+06:14:32 | INFO: Primitives created: 1
+06:14:32 | INFO: Extracting primitive: Beta_Surface
+06:14:32 | INFO: Primitives created: 1
+06:14:33 | INFO: Finished glTF 2.0 export in 1.0571863651275635 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-bending_elbow/M6_linear/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 7.4782 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] standing-bending_elbow/M6_linear: T=177 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:15:15 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:15:15 | INFO: Starting glTF 2.0 export
+06:15:15 | INFO: Extracting primitive: Beta_Joints
+06:15:15 | INFO: Primitives created: 1
+06:15:15 | INFO: Extracting primitive: Beta_Surface
+06:15:15 | INFO: Primitives created: 1
+06:15:16 | INFO: Finished glTF 2.0 export in 1.0856168270111084 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-bending_elbow/M7_smooth/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 6.4541 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] standing-bending_elbow/M7_smooth: T=177 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:16:05 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:16:05 | INFO: Starting glTF 2.0 export
+06:16:05 | INFO: Extracting primitive: Beta_Joints
+06:16:05 | INFO: Primitives created: 1
+06:16:05 | INFO: Extracting primitive: Beta_Surface
+06:16:05 | INFO: Primitives created: 1
+06:16:07 | INFO: Finished glTF 2.0 export in 1.3221466541290283 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-arm-elbow/M1_dancingbox_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 8.0819 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-arm-elbow/M1_dancingbox_full_s42: T=212 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+06:16:56 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:16:56 | INFO: Starting glTF 2.0 export
+06:16:56 | INFO: Extracting primitive: Beta_Joints
+06:16:56 | INFO: Primitives created: 1
+06:16:56 | INFO: Extracting primitive: Beta_Surface
+06:16:56 | INFO: Primitives created: 1
+06:16:57 | INFO: Finished glTF 2.0 export in 1.243694543838501 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-arm-elbow/M1_dancingbox_full_s43/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 8.1122 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-arm-elbow/M1_dancingbox_full_s43: T=212 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:17:46 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:17:46 | INFO: Starting glTF 2.0 export
+06:17:46 | INFO: Extracting primitive: Beta_Joints
+06:17:46 | INFO: Primitives created: 1
+06:17:46 | INFO: Extracting primitive: Beta_Surface
+06:17:46 | INFO: Primitives created: 1
+06:17:47 | INFO: Finished glTF 2.0 export in 1.2588355541229248 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-arm-elbow/M2_unimate_dense_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 7.7827 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-arm-elbow/M2_unimate_dense_full_s42: T=212 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+06:18:04 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:18:04 | INFO: Starting glTF 2.0 export
+06:18:04 | INFO: Extracting primitive: Beta_Joints
+06:18:04 | INFO: Primitives created: 1
+06:18:04 | INFO: Extracting primitive: Beta_Surface
+06:18:04 | INFO: Primitives created: 1
+06:18:04 | INFO: Finished glTF 2.0 export in 0.5211849212646484 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-arm-elbow/M2_unimate_dense_win60_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 3.9259 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] standing-arm-elbow/M2_unimate_dense_win60_s42: T=60 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:18:55 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:18:55 | INFO: Starting glTF 2.0 export
+06:18:55 | INFO: Extracting primitive: Beta_Joints
+06:18:55 | INFO: Primitives created: 1
+06:18:55 | INFO: Extracting primitive: Beta_Surface
+06:18:55 | INFO: Primitives created: 1
+06:18:56 | INFO: Finished glTF 2.0 export in 1.2745788097381592 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-arm-elbow/M3_unimate_sparse_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 9.6297 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] standing-arm-elbow/M3_unimate_sparse_full_s42: T=212 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+06:19:14 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:19:14 | INFO: Starting glTF 2.0 export
+06:19:14 | INFO: Extracting primitive: Beta_Joints
+06:19:14 | INFO: Primitives created: 1
+06:19:14 | INFO: Extracting primitive: Beta_Surface
+06:19:14 | INFO: Primitives created: 1
+06:19:14 | INFO: Finished glTF 2.0 export in 0.5277359485626221 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-arm-elbow/M3_unimate_sparse_win60_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 2.8643 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-arm-elbow/M3_unimate_sparse_win60_s42: T=60 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:20:05 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:20:05 | INFO: Starting glTF 2.0 export
+06:20:05 | INFO: Extracting primitive: Beta_Joints
+06:20:05 | INFO: Primitives created: 1
+06:20:05 | INFO: Extracting primitive: Beta_Surface
+06:20:05 | INFO: Primitives created: 1
+06:20:07 | INFO: Finished glTF 2.0 export in 1.354158878326416 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-arm-elbow/M4_mocapanything_v2/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 8.7347 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.13s
+[Export] standing-arm-elbow/M4_mocapanything_v2: T=212 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:21:02 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:21:02 | INFO: Starting glTF 2.0 export
+06:21:02 | INFO: Extracting primitive: Beta_Joints
+06:21:02 | INFO: Primitives created: 1
+06:21:02 | INFO: Extracting primitive: Beta_Surface
+06:21:02 | INFO: Primitives created: 1
+06:21:03 | INFO: Finished glTF 2.0 export in 1.353391408920288 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-arm-elbow/M5_direct_ik/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 10.1602 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] standing-arm-elbow/M5_direct_ik: T=212 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+06:21:55 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:21:55 | INFO: Starting glTF 2.0 export
+06:21:55 | INFO: Extracting primitive: Beta_Joints
+06:21:55 | INFO: Primitives created: 1
+06:21:55 | INFO: Extracting primitive: Beta_Surface
+06:21:55 | INFO: Primitives created: 1
+06:21:56 | INFO: Finished glTF 2.0 export in 1.2729723453521729 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-arm-elbow/M6_linear/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 8.7858 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-arm-elbow/M6_linear: T=212 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:22:47 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:22:47 | INFO: Starting glTF 2.0 export
+06:22:47 | INFO: Extracting primitive: Beta_Joints
+06:22:47 | INFO: Primitives created: 1
+06:22:47 | INFO: Extracting primitive: Beta_Surface
+06:22:47 | INFO: Primitives created: 1
+06:22:49 | INFO: Finished glTF 2.0 export in 1.3964745998382568 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-arm-elbow/M7_smooth/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 8.1107 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-arm-elbow/M7_smooth: T=212 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+06:23:33 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:23:33 | INFO: Starting glTF 2.0 export
+06:23:33 | INFO: Extracting primitive: Beta_Joints
+06:23:33 | INFO: Primitives created: 1
+06:23:33 | INFO: Extracting primitive: Beta_Surface
+06:23:33 | INFO: Primitives created: 1
+06:23:34 | INFO: Finished glTF 2.0 export in 1.0631780624389648 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-leg-knee/M1_dancingbox_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 7.1840 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] standing-leg-knee/M1_dancingbox_full_s42: T=176 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+06:24:16 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:24:16 | INFO: Starting glTF 2.0 export
+06:24:16 | INFO: Extracting primitive: Beta_Joints
+06:24:16 | INFO: Primitives created: 1
+06:24:16 | INFO: Extracting primitive: Beta_Surface
+06:24:17 | INFO: Primitives created: 1
+06:24:17 | INFO: Finished glTF 2.0 export in 1.0754175186157227 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-leg-knee/M1_dancingbox_full_s43/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 7.0201 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-leg-knee/M1_dancingbox_full_s43: T=176 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:24:58 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:24:58 | INFO: Starting glTF 2.0 export
+06:24:58 | INFO: Extracting primitive: Beta_Joints
+06:24:58 | INFO: Primitives created: 1
+06:24:58 | INFO: Extracting primitive: Beta_Surface
+06:24:59 | INFO: Primitives created: 1
+06:24:59 | INFO: Finished glTF 2.0 export in 1.085254192352295 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-leg-knee/M2_unimate_dense_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 8.5339 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] standing-leg-knee/M2_unimate_dense_full_s42: T=176 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+06:25:16 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:25:16 | INFO: Starting glTF 2.0 export
+06:25:16 | INFO: Extracting primitive: Beta_Joints
+06:25:16 | INFO: Primitives created: 1
+06:25:16 | INFO: Extracting primitive: Beta_Surface
+06:25:16 | INFO: Primitives created: 1
+06:25:16 | INFO: Finished glTF 2.0 export in 0.5108258724212646 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-leg-knee/M2_unimate_dense_win60_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 2.5223 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] standing-leg-knee/M2_unimate_dense_win60_s42: T=60 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:25:57 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:25:57 | INFO: Starting glTF 2.0 export
+06:25:57 | INFO: Extracting primitive: Beta_Joints
+06:25:57 | INFO: Primitives created: 1
+06:25:57 | INFO: Extracting primitive: Beta_Surface
+06:25:57 | INFO: Primitives created: 1
+06:25:58 | INFO: Finished glTF 2.0 export in 1.2425463199615479 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-leg-knee/M3_unimate_sparse_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 9.3681 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-leg-knee/M3_unimate_sparse_full_s42: T=176 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+06:26:16 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:26:16 | INFO: Starting glTF 2.0 export
+06:26:16 | INFO: Extracting primitive: Beta_Joints
+06:26:16 | INFO: Primitives created: 1
+06:26:16 | INFO: Extracting primitive: Beta_Surface
+06:26:16 | INFO: Primitives created: 1
+06:26:17 | INFO: Finished glTF 2.0 export in 0.566845178604126 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-leg-knee/M3_unimate_sparse_win60_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 2.5470 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-leg-knee/M3_unimate_sparse_win60_s42: T=60 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:26:57 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:26:57 | INFO: Starting glTF 2.0 export
+06:26:57 | INFO: Extracting primitive: Beta_Joints
+06:26:57 | INFO: Primitives created: 1
+06:26:57 | INFO: Extracting primitive: Beta_Surface
+06:26:57 | INFO: Primitives created: 1
+06:26:58 | INFO: Finished glTF 2.0 export in 1.0917272567749023 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-leg-knee/M4_mocapanything_v2/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 7.2432 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] standing-leg-knee/M4_mocapanything_v2: T=176 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:27:40 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:27:40 | INFO: Starting glTF 2.0 export
+06:27:40 | INFO: Extracting primitive: Beta_Joints
+06:27:40 | INFO: Primitives created: 1
+06:27:40 | INFO: Extracting primitive: Beta_Surface
+06:27:40 | INFO: Primitives created: 1
+06:27:41 | INFO: Finished glTF 2.0 export in 1.1673078536987305 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-leg-knee/M5_direct_ik/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 10.4273 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-leg-knee/M5_direct_ik: T=176 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:28:26 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:28:26 | INFO: Starting glTF 2.0 export
+06:28:26 | INFO: Extracting primitive: Beta_Joints
+06:28:26 | INFO: Primitives created: 1
+06:28:26 | INFO: Extracting primitive: Beta_Surface
+06:28:26 | INFO: Primitives created: 1
+06:28:27 | INFO: Finished glTF 2.0 export in 1.100865125656128 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-leg-knee/M6_linear/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 6.8502 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] standing-leg-knee/M6_linear: T=176 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+06:29:11 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:29:11 | INFO: Starting glTF 2.0 export
+06:29:11 | INFO: Extracting primitive: Beta_Joints
+06:29:11 | INFO: Primitives created: 1
+06:29:11 | INFO: Extracting primitive: Beta_Surface
+06:29:11 | INFO: Primitives created: 1
+06:29:12 | INFO: Finished glTF 2.0 export in 1.3738055229187012 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-leg-knee/M7_smooth/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 9.4988 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] standing-leg-knee/M7_smooth: T=176 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+06:30:07 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:30:07 | INFO: Starting glTF 2.0 export
+06:30:07 | INFO: Extracting primitive: Beta_Joints
+06:30:07 | INFO: Primitives created: 1
+06:30:07 | INFO: Extracting primitive: Beta_Surface
+06:30:07 | INFO: Primitives created: 1
+06:30:08 | INFO: Finished glTF 2.0 export in 1.3602769374847412 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/tpose-arms/M1_dancingbox_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 14.0774 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] tpose-arms/M1_dancingbox_full_s42: T=221 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+06:31:01 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:31:01 | INFO: Starting glTF 2.0 export
+06:31:01 | INFO: Extracting primitive: Beta_Joints
+06:31:01 | INFO: Primitives created: 1
+06:31:01 | INFO: Extracting primitive: Beta_Surface
+06:31:01 | INFO: Primitives created: 1
+06:31:03 | INFO: Finished glTF 2.0 export in 1.3930070400238037 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/tpose-arms/M1_dancingbox_full_s43/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 8.5026 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] tpose-arms/M1_dancingbox_full_s43: T=221 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:31:56 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:31:56 | INFO: Starting glTF 2.0 export
+06:31:56 | INFO: Extracting primitive: Beta_Joints
+06:31:57 | INFO: Primitives created: 1
+06:31:57 | INFO: Extracting primitive: Beta_Surface
+06:31:57 | INFO: Primitives created: 1
+06:31:58 | INFO: Finished glTF 2.0 export in 1.390643835067749 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/tpose-arms/M2_unimate_dense_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 9.7510 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] tpose-arms/M2_unimate_dense_full_s42: T=221 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+06:32:15 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:32:15 | INFO: Starting glTF 2.0 export
+06:32:15 | INFO: Extracting primitive: Beta_Joints
+06:32:15 | INFO: Primitives created: 1
+06:32:15 | INFO: Extracting primitive: Beta_Surface
+06:32:15 | INFO: Primitives created: 1
+06:32:16 | INFO: Finished glTF 2.0 export in 0.5218698978424072 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/tpose-arms/M2_unimate_dense_win60_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 2.3827 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] tpose-arms/M2_unimate_dense_win60_s42: T=60 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:33:08 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:33:08 | INFO: Starting glTF 2.0 export
+06:33:08 | INFO: Extracting primitive: Beta_Joints
+06:33:08 | INFO: Primitives created: 1
+06:33:08 | INFO: Extracting primitive: Beta_Surface
+06:33:08 | INFO: Primitives created: 1
+06:33:09 | INFO: Finished glTF 2.0 export in 1.3373427391052246 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/tpose-arms/M3_unimate_sparse_full_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 9.2331 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.14s
+[Export] tpose-arms/M3_unimate_sparse_full_s42: T=221 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+06:33:26 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:33:26 | INFO: Starting glTF 2.0 export
+06:33:26 | INFO: Extracting primitive: Beta_Joints
+06:33:26 | INFO: Primitives created: 1
+06:33:26 | INFO: Extracting primitive: Beta_Surface
+06:33:26 | INFO: Primitives created: 1
+06:33:27 | INFO: Finished glTF 2.0 export in 0.5179433822631836 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/tpose-arms/M3_unimate_sparse_win60_s42/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 3.1330 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] tpose-arms/M3_unimate_sparse_win60_s42: T=60 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+Info: Saved "motion.blend"
+06:34:19 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:34:19 | INFO: Starting glTF 2.0 export
+06:34:19 | INFO: Extracting primitive: Beta_Joints
+06:34:19 | INFO: Primitives created: 1
+06:34:19 | INFO: Extracting primitive: Beta_Surface
+06:34:19 | INFO: Primitives created: 1
+06:34:20 | INFO: Finished glTF 2.0 export in 1.3909494876861572 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/tpose-arms/M4_mocapanything_v2/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 10.2647 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.12s
+[Export] tpose-arms/M4_mocapanything_v2: T=221 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+Info: Saved "motion.blend"
+06:35:17 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:35:17 | INFO: Starting glTF 2.0 export
+06:35:17 | INFO: Extracting primitive: Beta_Joints
+06:35:17 | INFO: Primitives created: 1
+06:35:17 | INFO: Extracting primitive: Beta_Surface
+06:35:17 | INFO: Primitives created: 1
+06:35:18 | INFO: Finished glTF 2.0 export in 1.2548832893371582 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/tpose-arms/M5_direct_ik/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 11.6532 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.13s
+[Export] tpose-arms/M5_direct_ik: T=221 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+Info: Saved "motion.blend"
+06:36:13 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:36:13 | INFO: Starting glTF 2.0 export
+06:36:13 | INFO: Extracting primitive: Beta_Joints
+06:36:13 | INFO: Primitives created: 1
+06:36:14 | INFO: Extracting primitive: Beta_Surface
+06:36:14 | INFO: Primitives created: 1
+06:36:15 | INFO: Finished glTF 2.0 export in 1.3835430145263672 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/tpose-arms/M6_linear/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 10.6788 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.10s
+[Export] tpose-arms/M6_linear: T=221 glb_err=0.000001 pass=True
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Info: Total files 0 | Changed 0 | Failed 0
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.09s
+Info: Saved "motion.blend"
+06:37:14 | INFO: Draco mesh compression is available, use library at /home/felix/blender-4.0.2-linux-x64/4.0/python/lib/python3.10/site-packages/libextern_draco.so
+06:37:14 | INFO: Starting glTF 2.0 export
+06:37:14 | INFO: Extracting primitive: Beta_Joints
+06:37:14 | INFO: Primitives created: 1
+06:37:14 | INFO: Extracting primitive: Beta_Surface
+06:37:14 | INFO: Primitives created: 1
+06:37:15 | INFO: Finished glTF 2.0 export in 1.3261311054229736 s
+
+
+FBX export starting... '/mnt/d/Projects/SSH/ican/experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/tpose-arms/M7_smooth/motion.fbx'
+(bpy.data.armatures['Armature'], 'POSE')
+(bpy.data.armatures['Armature'], 'POSE')
+export finished in 8.5845 sec.
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.11s
+[Export] tpose-arms/M7_smooth: T=221 glb_err=0.000001 pass=True
+=== BLENDER EXPORT DONE ===
+
+Blender quit

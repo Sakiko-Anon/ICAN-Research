@@ -1,0 +1,30 @@
+{
+  "n_mocap_frames": 30,
+  "labels": [
+    "torso",
+    "left_upper_arm",
+    "left_forearm"
+  ],
+  "per_part": {
+    "torso": {
+      "observed_frames": 30,
+      "interpolated_frames": 0,
+      "coverage_pct": 100.0,
+      "interp_pct": 0.0
+    },
+    "left_upper_arm": {
+      "observed_frames": 30,
+      "interpolated_frames": 0,
+      "coverage_pct": 100.0,
+      "interp_pct": 0.0
+    },
+    "left_forearm": {
+      "observed_frames": 30,
+      "interpolated_frames": 0,
+      "coverage_pct": 100.0,
+      "interp_pct": 0.0
+    }
+  },
+  "all_parts_observed_frames": 30,
+  "all_parts_coverage_pct": 100.0
+}

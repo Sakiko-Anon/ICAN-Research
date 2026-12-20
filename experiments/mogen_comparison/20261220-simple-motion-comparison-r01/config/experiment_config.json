@@ -1,0 +1,99 @@
+{
+  "experiment_id": "20261220-simple-motion-comparison-r01",
+  "target_model": "X-Bot (52 joints, Mixamo)",
+  "target_fbx": "provided_models/X-bot/X Bot.fbx",
+  "rig52_dir": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52",
+  "source_dir": "Input_Videos/Simple_Test",
+  "fps": 30,
+  "unimate_window_length": 60,
+  "unimate_seeds": [42, 43],
+  "sparse_keyframe_stride": 8,
+  "dancingbox_prompt_style": "humanml_english",
+  "videos": {
+    "standing-idle": {
+      "file": "standing-idle.mp4",
+      "init_pose": "standing",
+      "action_zh": "静止",
+      "prompt": "a person stands still in place with both arms hanging down at their sides",
+      "nb_frames": 115,
+      "duration_s": 3.833333,
+      "pi3_interval": 4,
+      "unimate_window": [0, 60],
+      "parts": ["torso", "left_upper_arm", "left_forearm"],
+      "primary_limb": "left_arm"
+    },
+    "standing-lifting_arm": {
+      "file": "standing-lifting_arm.mp4",
+      "init_pose": "standing",
+      "action_zh": "左臂侧举",
+      "prompt": "a person standing still raises their left arm out to the side",
+      "nb_frames": 129,
+      "duration_s": 4.300000,
+      "pi3_interval": 4,
+      "unimate_window": [32, 92],
+      "parts": ["torso", "left_upper_arm", "left_forearm"],
+      "primary_limb": "left_arm"
+    },
+    "standing-bending_elbow": {
+      "file": "standing-bending_elbow.mp4",
+      "init_pose": "standing",
+      "action_zh": "左肘弯曲",
+      "prompt": "a person standing still bends their left elbow so the forearm points out to the left",
+      "nb_frames": 177,
+      "duration_s": 5.900000,
+      "pi3_interval": 5,
+      "unimate_window": [56, 116],
+      "parts": ["torso", "left_upper_arm", "left_forearm"],
+      "primary_limb": "left_arm"
+    },
+    "standing-arm-elbow": {
+      "file": "standing-arm-elbow.mp4",
+      "init_pose": "standing",
+      "action_zh": "左臂复合运动",
+      "prompt": "a person standing still raises their left arm out to the side while bending the left elbow",
+      "nb_frames": 212,
+      "duration_s": 7.066656,
+      "pi3_interval": 6,
+      "unimate_window": [64, 124],
+      "parts": ["torso", "left_upper_arm", "left_forearm"],
+      "primary_limb": "left_arm"
+    },
+    "standing-leg-knee": {
+      "file": "standing-leg-knee.mp4",
+      "init_pose": "standing",
+      "action_zh": "右腿抬起并屈膝",
+      "prompt": "a person standing on their left leg raises their right leg forward and bends the right knee",
+      "nb_frames": 176,
+      "duration_s": 5.866667,
+      "pi3_interval": 5,
+      "unimate_window": [36, 96],
+      "parts": ["torso", "right_thigh", "right_shin"],
+      "primary_limb": "right_leg"
+    },
+    "tpose-arms": {
+      "file": "tpose-arms.mp4",
+      "init_pose": "tpose",
+      "action_zh": "双臂反向运动",
+      "prompt": "a person standing with arms outstretched raises their right arm up while lowering their left arm down",
+      "nb_frames": 221,
+      "duration_s": 7.366656,
+      "pi3_interval": 6,
+      "unimate_window": [64, 124],
+      "parts": ["torso", "left_upper_arm", "left_forearm", "right_upper_arm", "right_forearm"],
+      "primary_limb": "both_arms"
+    }
+  },
+  "methods": {
+    "M1": "DancingBox native MoGen (split-limb BBox -> HumanML263 -> X-Bot 52)",
+    "M2": "Box2UniMate_A Dense (split-limb BBox -> IK -> dense observed pose constraints -> UniMate)",
+    "M3": "Box2UniMate_A Sparse (split-limb BBox -> IK -> sparse keyframe constraints -> UniMate)",
+    "M4": "MoCapAnything V2 (video -> X-Bot 52 joints)",
+    "M5": "Direct IK / segment-driven FK (split-limb BBox -> X-Bot 52, no generative model)",
+    "M6": "Linear interpolation (same sparse keyframes -> deterministic SLERP/LERP)",
+    "M7": "Smooth interpolation (same sparse keyframes -> deterministic PCHIP/Squad cubic smooth interp)"
+  },
+  "interpolation_definitions": {
+    "M6_Linear": "Per-joint local quaternion shortest-path SLERP between consecutive sparse keyframes; root translation linear interpolation; constant hold outside [first_anchor, last_anchor].",
+    "M7_Smooth": "Per-joint local quaternion rotation-vector/axis-angle unwrapped cubic PCHIP (shape-preserving piecewise cubic Hermite interpolation, SciPy PchipInterpolator) followed by exact unit-quaternion normalization; root translation PCHIP; constant hold outside [first_anchor, last_anchor]."
+  }
+}

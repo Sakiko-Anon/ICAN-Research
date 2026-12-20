@@ -1,0 +1,37 @@
+{
+  "video": "standing-lifting_arm",
+  "mode": "sparse",
+  "scope": "win60",
+  "seed": 42,
+  "prompt": "a person standing still raises their left arm out to the side",
+  "n_poses": 60,
+  "active_ee": [
+    "mixamorig:LeftHand"
+  ],
+  "seam_frames": [],
+  "ric_channel_rms_vs_input": 0.280759,
+  "fk_root_rel_rms_vs_input": 0.320658,
+  "elapsed_s": 11.136,
+  "peak_allocated_mib": 427.96,
+  "peak_reserved_mib": 516.0,
+  "windows": [
+    {
+      "start": 32,
+      "end": 92,
+      "count": 60,
+      "n_constrained_frames": 9,
+      "anchors": [
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        91
+      ],
+      "kept_error": 0.0
+    }
+  ]
+}

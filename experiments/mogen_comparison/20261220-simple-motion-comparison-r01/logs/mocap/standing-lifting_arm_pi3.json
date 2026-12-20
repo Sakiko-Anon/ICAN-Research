@@ -1,0 +1,20 @@
+{
+  "video": "standing-lifting_arm.mp4",
+  "interval": 5,
+  "n_frames": 26,
+  "total_source_frames": 129,
+  "orig_size": [
+    1920,
+    1080
+  ],
+  "proc_size": [
+    672,
+    378
+  ],
+  "elapsed_s": 62.483,
+  "peak_allocated_mib": 5031.27,
+  "peak_reserved_mib": 5504.0,
+  "has_camera_poses": true,
+  "dtype": "torch.bfloat16",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU"
+}

@@ -1,0 +1,88 @@
+{
+  "video": "standing-bending_elbow",
+  "mode": "sparse",
+  "scope": "full",
+  "seed": 43,
+  "prompt": "a person standing still bends their left elbow so the forearm points out to the left",
+  "n_poses": 177,
+  "active_ee": [
+    "mixamorig:LeftHand"
+  ],
+  "seam_frames": [
+    60,
+    105,
+    150
+  ],
+  "ric_channel_rms_vs_input": 0.262733,
+  "fk_root_rel_rms_vs_input": 0.278713,
+  "elapsed_s": 45.794,
+  "peak_allocated_mib": 427.96,
+  "peak_reserved_mib": 516.0,
+  "windows": [
+    {
+      "start": 0,
+      "end": 60,
+      "count": 60,
+      "n_constrained_frames": 8,
+      "anchors": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 45,
+      "end": 105,
+      "count": 60,
+      "n_constrained_frames": 8,
+      "anchors": [
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        104
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 90,
+      "end": 150,
+      "count": 60,
+      "n_constrained_frames": 8,
+      "anchors": [
+        96,
+        104,
+        112,
+        115,
+        120,
+        128,
+        136,
+        144
+      ],
+      "kept_error": 0.0
+    },
+    {
+      "start": 135,
+      "end": 176,
+      "count": 41,
+      "n_constrained_frames": 5,
+      "anchors": [
+        136,
+        144,
+        152,
+        160,
+        168
+      ],
+      "kept_error": 0.0
+    }
+  ]
+}

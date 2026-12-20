@@ -1,0 +1,1 @@
+[CoTracker3] DONE: {"n_frames": 30, "n_queries": 240, "elapsed_s": 3.331, "peak_allocated_mib": 3261.74, "peak_reserved_mib": 3870.0, "per_object": {"torso": {"n_queries": 80, "mean_visible_frac": 0.98}, "left_upper_arm": {"n_queries": 80, "mean_visible_frac": 0.9629}, "left_forearm": {"n_queries": 80, "mean_visible_frac": 0.9767}}}
