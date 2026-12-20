@@ -7,7 +7,15 @@
   "primary_preview": "comparisons/contact_sheets/ALL6_midframe_overview.jpg",
   "target_model": "Mixamo X-Bot (52 joints, original T-pose rest pose preserved)",
   "source_videos": "Input_Videos/Simple_Test (6 clips, 1920x1080, 30 FPS, upright)",
-  "methods": ["M1_DancingBox", "M2_UniMate_Dense", "M3_UniMate_Sparse", "M4_MoCapAnything_V2", "M5_Direct_IK", "M6_Linear_SLERP", "M7_Smooth_PCHIP"],
+  "methods": [
+    "M1_DancingBox",
+    "M2_UniMate_Dense",
+    "M3_UniMate_Sparse",
+    "M4_MoCapAnything_V2",
+    "M5_Direct_IK",
+    "M6_Linear_SLERP",
+    "M7_Smooth_PCHIP"
+  ],
   "summary": "6 段低遮挡短视频 × 7 种方法统一 52 关节 X-Bot 全链路对比实验完成（含 60/60 Blender GLB/FBX 导出回读 PASS，最大误差 1e-6）。修复 Pi3 等比例 672x378 与 SAM2 多锚点分段分离，6/6 视频 100% 3D 观测覆盖。M5/M6/M7 准确复现全部动作（非目标肢体误动 0.000、骨长误差 <1e-15）；UniMate 单窗仍现 RIC-FK 解耦（RIC=0.0000 vs FK=0.327-0.369）且全长接缝跳变 0.26-0.76 BU；DancingBox 归一化致蹲姿（Hips.y=0.688-0.772 vs 0.875）；MAV2 高频抖动最强（Jerk P95=2515.5 BU/s³）。",
   "key_artifacts": {
     "report_zh": "REPORT_zh.md",
@@ -28,7 +36,277 @@
     "note": "Full per-file SHA256 index of 2411 artifacts is stored in ARTIFACT_MANIFEST.csv (large raw MAV2 camera/mesh/*.obj omitted from SHA256 hashing). Large binary deliverables (MP4/GLB/FBX/BLEND/NPZ/NPY/OBJ) are kept locally under the controlled workspace and excluded from GitHub via .gitignore."
   },
   "feishu_drive": {
-    "folder_url": null,
-    "note": "Large binaries remain locally in D:\\Projects\\SSH\\ican\\experiments\\mogen_comparison\\20261220-simple-motion-comparison-r01 (not uploaded to Feishu Drive in this turn)."
+    "folder_token": "D8aBfQMmflf6jjdsuTpcReXOnCc",
+    "folder_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/D8aBfQMmflf6jjdsuTpcReXOnCc",
+    "uploaded_at": "2026-12-20",
+    "total_uploaded_files": 33,
+    "total_uploaded_bytes": 326273381,
+    "excluded_regenerable_note": "Excluded mav2 camera/mesh/*.obj (3.57 GB), pi3 point_maps/*.npy (691 MB), and duplicate intermediate/mav2 input video copies (75 MB); retained locally on disk.",
+    "files": [
+      {
+        "name": "standing-arm-elbow_comparison.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 814696,
+        "sha256": "0291351c1745399ffeaec852cfcca6b12d1117768b8c54c7daad7ce414853144",
+        "token": "IOPybuOmWoRIOsxIVBrciAv1nIf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/IOPybuOmWoRIOsxIVBrciAv1nIf"
+      },
+      {
+        "name": "standing-bending_elbow_comparison.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 624320,
+        "sha256": "916b0fdf53864bdf22e7fd94dcfc7c9e84eba56695c46e5b6a237563fb11bc89",
+        "token": "CRE8bFOnboL0m8xfKIQckgLlnnf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/CRE8bFOnboL0m8xfKIQckgLlnnf"
+      },
+      {
+        "name": "standing-idle_comparison.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 357558,
+        "sha256": "ed32607a399b201b0456e5f7a57569e8bd43664137bebedd6f922d19eb386d0a",
+        "token": "XHdrblz1go5KiYxXsLqclvrUnTf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/XHdrblz1go5KiYxXsLqclvrUnTf"
+      },
+      {
+        "name": "standing-leg-knee_comparison.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 654993,
+        "sha256": "99a1ecbf3f69fad3fc43777e20bb85ba14f7e08e7d3c9755959af4b7ba0a4449",
+        "token": "Ip6rbd3hYoDTObxOaW9cP6abnjd",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Ip6rbd3hYoDTObxOaW9cP6abnjd"
+      },
+      {
+        "name": "standing-lifting_arm_comparison.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 479326,
+        "sha256": "478fee6e0b26490d9afb85a12335b1392040ae2c8d68fc708a9466cb778c5609",
+        "token": "MMTbbn9jJojmmtx2bMccrBN4nvh",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/MMTbbn9jJojmmtx2bMccrBN4nvh"
+      },
+      {
+        "name": "summary_overview.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 3922924,
+        "sha256": "b0030fd2e1bd86b45fd63ddb1edc1c24174fa274b887ca9fbe5948c105754fd8",
+        "token": "LmZDb2VRYoOY07xana7cBcFtnxb",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/LmZDb2VRYoOY07xana7cBcFtnxb"
+      },
+      {
+        "name": "tpose-arms_comparison.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 863507,
+        "sha256": "bc1448aaa680222c450fcf3a74790effcd50d136764fbe79a0916df8f0891cb8",
+        "token": "U5hibJKCBoWYfyxWKbPcIGqOn3d",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/U5hibJKCBoWYfyxWKbPcIGqOn3d"
+      },
+      {
+        "name": "animations_standing-idle_part01.zip",
+        "category": "animations_zip",
+        "size_bytes": 15737041,
+        "sha256": "a136e00dda7c1fd7f3714ededeeb040151a599f6b0ac8daa056ecc501da57f64",
+        "token": "HY92b3JsIooy2axiSw3ccD1mn4r",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/HY92b3JsIooy2axiSw3ccD1mn4r"
+      },
+      {
+        "name": "animations_standing-idle_part02.zip",
+        "category": "animations_zip",
+        "size_bytes": 16473783,
+        "sha256": "bf04dfe69aac16fcc079e910f593231d8610b7ac03622e31118f2550c86c266e",
+        "token": "UmB7bMfxTocuO8xzL5JcQrGWnxf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/UmB7bMfxTocuO8xzL5JcQrGWnxf"
+      },
+      {
+        "name": "animations_standing-idle_part03.zip",
+        "category": "animations_zip",
+        "size_bytes": 11176523,
+        "sha256": "b857be09ecd569be7c31e792b284e15b1e01d6362fc4563e6e135c8ea8c24dc8",
+        "token": "HY0WbRZt5oOTjJxiPL5cYXcmnrf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/HY0WbRZt5oOTjJxiPL5cYXcmnrf"
+      },
+      {
+        "name": "animations_standing-lifting_arm_part01.zip",
+        "category": "animations_zip",
+        "size_bytes": 15251986,
+        "sha256": "84d17801567bdc7fa141fd4e22dea735efa4c0e6d071d3a2fb062de0b52209a2",
+        "token": "Xc36bUEkHoqvZ3xxJD5cZqs9nHb",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Xc36bUEkHoqvZ3xxJD5cZqs9nHb"
+      },
+      {
+        "name": "animations_standing-lifting_arm_part02.zip",
+        "category": "animations_zip",
+        "size_bytes": 15148784,
+        "sha256": "4ba3abf2f81368497570cc7de8a1e1fcd50ef003e1a6918ea096f776a1804c68",
+        "token": "Be3Ybgc8uotzmvxB3tocy4rAnAe",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Be3Ybgc8uotzmvxB3tocy4rAnAe"
+      },
+      {
+        "name": "animations_standing-lifting_arm_part03.zip",
+        "category": "animations_zip",
+        "size_bytes": 13825368,
+        "sha256": "86f3f6393af0ae4e7301b7d935f426d24cb8e589b88d5488857fb21fbef7effc",
+        "token": "R08kbuDCHoPciWxBTINcXNYQnVd",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/R08kbuDCHoPciWxBTINcXNYQnVd"
+      },
+      {
+        "name": "animations_standing-bending_elbow_part01.zip",
+        "category": "animations_zip",
+        "size_bytes": 16413558,
+        "sha256": "66677d8775257d306c9dcf16d2c1f882536dcfead98805852debcba0420b1c44",
+        "token": "IxdBbWCIWoo13Sx4VOoc6lgcnce",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/IxdBbWCIWoo13Sx4VOoc6lgcnce"
+      },
+      {
+        "name": "animations_standing-bending_elbow_part02.zip",
+        "category": "animations_zip",
+        "size_bytes": 15242323,
+        "sha256": "e420c04718ff6639da7ae0c39116dd97c2c0dfeed7dd08dfb1166d160ec649e9",
+        "token": "DEqQbG1vMox1Y9xyi6Ycp78mntc",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/DEqQbG1vMox1Y9xyi6Ycp78mntc"
+      },
+      {
+        "name": "animations_standing-bending_elbow_part03.zip",
+        "category": "animations_zip",
+        "size_bytes": 15174520,
+        "sha256": "b973e1b1e8cfa54a81b33639d3be5f55e55a2df024a3a41aa641c65a46e04737",
+        "token": "Esu8bQrUUovAavxXVuacH1OQn1e",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Esu8bQrUUovAavxXVuacH1OQn1e"
+      },
+      {
+        "name": "animations_standing-bending_elbow_part04.zip",
+        "category": "animations_zip",
+        "size_bytes": 118843,
+        "sha256": "9b509685b78150cf3d5b2bb5d7cf200655b0e9d6afe24606e11e10860616e658",
+        "token": "CSpubX8PConsMTxP7czcYgVNnkh",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/CSpubX8PConsMTxP7czcYgVNnkh"
+      },
+      {
+        "name": "animations_standing-arm-elbow_part01.zip",
+        "category": "animations_zip",
+        "size_bytes": 15114111,
+        "sha256": "4942d95116919d6a2365a326bfcf9b646bee77698acb4f7a56284e58379e8dd3",
+        "token": "OSB1bW72hopoIhxOHvPcI1wznHh",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/OSB1bW72hopoIhxOHvPcI1wznHh"
+      },
+      {
+        "name": "animations_standing-arm-elbow_part02.zip",
+        "category": "animations_zip",
+        "size_bytes": 16472878,
+        "sha256": "87171758743e5b1bc60a07e96c3c52f2f648a825f7b9324304fc03248fa7f3c2",
+        "token": "RVTebU8N0oErAhxG3nBcwWUgncd",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/RVTebU8N0oErAhxG3nBcwWUgncd"
+      },
+      {
+        "name": "animations_standing-arm-elbow_part03.zip",
+        "category": "animations_zip",
+        "size_bytes": 16434985,
+        "sha256": "ce71a390b6b6efcad9386766e276b527c537cd33436e1ab45c947bdf94a3b119",
+        "token": "HqZFbqKSgoibEsxE0tVcBv3ZnNe",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/HqZFbqKSgoibEsxE0tVcBv3ZnNe"
+      },
+      {
+        "name": "animations_standing-arm-elbow_part04.zip",
+        "category": "animations_zip",
+        "size_bytes": 936757,
+        "sha256": "fc2f348e7ebedd575cbae3143de830de3e9564c923c7cd9975eceee7094c9ac7",
+        "token": "PG1KbEmfZoFH30xALc7cpG6lnNe",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/PG1KbEmfZoFH30xALc7cpG6lnNe"
+      },
+      {
+        "name": "animations_standing-leg-knee_part01.zip",
+        "category": "animations_zip",
+        "size_bytes": 16427721,
+        "sha256": "08ce4154ad0cea2d5b34565e2d984d590f598a8688f8353c761b60bef5ad9eed",
+        "token": "H6ibbSy98o6lasx2UPpctiyJnWw",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/H6ibbSy98o6lasx2UPpctiyJnWw"
+      },
+      {
+        "name": "animations_standing-leg-knee_part02.zip",
+        "category": "animations_zip",
+        "size_bytes": 15232588,
+        "sha256": "df5d9cdba227fcd3b776849a65788de28573687f6581af913dbe5ef44c4af93d",
+        "token": "XxPwbnXgSoxIRUxvJmtcuo0QnMe",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/XxPwbnXgSoxIRUxvJmtcuo0QnMe"
+      },
+      {
+        "name": "animations_standing-leg-knee_part03.zip",
+        "category": "animations_zip",
+        "size_bytes": 14736829,
+        "sha256": "3e1629447a31f7cada862e4036cf7ded0e8edf70eabd3f5891a08584a78486f7",
+        "token": "ErrTbp5IqolrPVxQ8LJccsenngb",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/ErrTbp5IqolrPVxQ8LJccsenngb"
+      },
+      {
+        "name": "animations_tpose-arms_part01.zip",
+        "category": "animations_zip",
+        "size_bytes": 15321357,
+        "sha256": "0a670c0dea316ee6e0accd8186d881f7b2596da7b53e4999595c6b782039bf5c",
+        "token": "RxQbb8JSYoIMHixxM9hcViFdnTh",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/RxQbb8JSYoIMHixxM9hcViFdnTh"
+      },
+      {
+        "name": "animations_tpose-arms_part02.zip",
+        "category": "animations_zip",
+        "size_bytes": 16674065,
+        "sha256": "6e1cdb812f6ea7da0ed185a15f1118f7869fd58f3387c7624971d1cbed695209",
+        "token": "QB7ab5DnLoCnYnxwyTpcJW2vnFN",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/QB7ab5DnLoCnYnxwyTpcJW2vnFN"
+      },
+      {
+        "name": "animations_tpose-arms_part03.zip",
+        "category": "animations_zip",
+        "size_bytes": 15659655,
+        "sha256": "eb1690aa1b39ea7c824eeca71c495ed57d5adfbeeec76f1052b16b358b4ff899",
+        "token": "ZCDDbhdIBokOEgxmyQ8caTbwnLf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/ZCDDbhdIBokOEgxmyQ8caTbwnLf"
+      },
+      {
+        "name": "animations_tpose-arms_part04.zip",
+        "category": "animations_zip",
+        "size_bytes": 2685416,
+        "sha256": "fdefd7e23e7c8f7306541a76935f3c8cd709d33ee30707ca83e29a27781b86b1",
+        "token": "UUeTbpdFLoG0rVxW5fdcR2vdnEd",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/UUeTbpdFLoG0rVxW5fdcR2vdnEd"
+      },
+      {
+        "name": "mocap_compact_part01.zip",
+        "category": "mocap_compact_zip",
+        "size_bytes": 17951616,
+        "sha256": "5e0ff680a0ab622fdf126dfbbe99ab0baa200872cdac20c9a671a0e37011fcb6",
+        "token": "FyRPbqTN1os0e1xSaYscWz8Mn9d",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/FyRPbqTN1os0e1xSaYscWz8Mn9d"
+      },
+      {
+        "name": "mocap_compact_part02.zip",
+        "category": "mocap_compact_zip",
+        "size_bytes": 15258164,
+        "sha256": "47fd2f4ab78ca800cb8479ca2e12d3c444eb5a19241b491ccc638b41882ea476",
+        "token": "JLOabDepcoLPZDxiMZucboogn6c",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/JLOabDepcoLPZDxiMZucboogn6c"
+      },
+      {
+        "name": "mocap_compact_part03.zip",
+        "category": "mocap_compact_zip",
+        "size_bytes": 81341,
+        "sha256": "40e26a55ea80fa585ffd7480a917651b8a55afb8b9d2bcdff9e46763d383adef",
+        "token": "UhXUbfaBzolcQkxtQdOcp9ExnAd",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/UhXUbfaBzolcQkxtQdOcp9ExnAd"
+      },
+      {
+        "name": "intermediate_features.zip",
+        "category": "intermediate_features_zip",
+        "size_bytes": 5004543,
+        "sha256": "822b52d77cdc4bf02c6f756226917e74ebf70311e05280654608c6e2de433796",
+        "token": "Lr5VbzGhEoYwYFxvuqwcifx5nOe",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Lr5VbzGhEoYwYFxvuqwcifx5nOe"
+      },
+      {
+        "name": "README_drive.txt",
+        "category": "readme",
+        "size_bytes": 1302,
+        "sha256": "4750e24d846be73a6c9b2c63859899d3f3be22c932ef770c4610dcae14d25042",
+        "token": "WySXbaGUqo8Tgixgp1ecnYdnnjh",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/WySXbaGUqo8Tgixgp1ecnYdnnjh"
+      }
+    ]
   }
 }
