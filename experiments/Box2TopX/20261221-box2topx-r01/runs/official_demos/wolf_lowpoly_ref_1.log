@@ -1,0 +1,44 @@
+[topx] axes: 30/30 side-named joints lie on their named side of the model's frame (+X = left)
+[topx] rig ref_1: J=37, s_rig=9.322, rest height 3.96 (extent x 8.14 y 3.96 z 2.23; +Y up, +Z forward, +X left)
+[topx] joint descriptions: {'file': 37}
+    Pelvis_36                                [file     ] Hips joint.
+    Spine1_25                                [file     ] Spine joint.
+    Leg1.L_29                                [file     ] Left Thigh joint.
+    Tail1_31                                 [file     ] Tail joint.
+    Leg1.R_35                                [file     ] Right Thigh joint.
+    Spine2_24                                [file     ] Spine joint.
+    Leg2.L_28                                [file     ] Left Shin joint.
+    Tail2_30                                 [file     ] Tail joint.
+    Leg2.R_34                                [file     ] Right Shin joint.
+    Head_1                                   [file     ] Head joint.
+    shoulder.L_12                            [file     ] Left Shoulder joint.
+    shoulder.R_23                            [file     ] Right Shoulder joint.
+    Leg3.L_27                                [file     ] Left Ankle joint.
+    Leg3.R_33                                [file     ] Right Ankle joint.
+    Jaw_0                                    [file     ] Jaw joint.
+    Arm2.L_10                                [file     ] Left Upper Arm joint.
+    Ear.L_11                                 [file     ] Left Ear joint.
+    Arm2.R_21                                [file     ] Right Upper Arm joint.
+    Ear.R_22                                 [file     ] Right Ear joint.
+    Foot.L_26                                [file     ] Left Foot joint.
+    Foot.R_32                                [file     ] Right Foot joint.
+    Arm1.L_9                                 [file     ] Left Forearm joint.
+    Arm1.R_20                                [file     ] Right Forearm joint.
+    Palm.L_8                                 [file     ] Left Palm joint.
+    Palm.R_19                                [file     ] Right Palm joint.
+    F1.L_3                                   [file     ] Left Finger joint.
+    F3.L_5                                   [file     ] Left Finger joint.
+    F5.L_7                                   [file     ] Left Finger joint.
+    F1.R_14                                  [file     ] Right Finger joint.
+    F3.R_16                                  [file     ] Right Finger joint.
+    F5.R_18                                  [file     ] Right Finger joint.
+    F2.L_2                                   [file     ] Left Finger joint.
+    F4.L_4                                   [file     ] Left Finger joint.
+    F6.L_6                                   [file     ] Left Finger joint.
+    F2.R_13                                  [file     ] Right Finger joint.
+    F4.R_15                                  [file     ] Right Finger joint.
+    F6.R_17                                  [file     ] Right Finger joint.
+[topx] generated 113 frames; |direct - fk| max 0.013 x s_rig; degenerate 6D cells 0
+[topx] wrote /mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/official_demos/wolf_lowpoly/ref_1.npz / .gif / .bvh (BVH read-back FK error 2.6e-07 x s_rig)
+
+--- STDERR ---

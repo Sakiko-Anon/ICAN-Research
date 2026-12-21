@@ -24,6 +24,7 @@ MODULES = {
     "unimate": "UniMate",
     "dancingbox": "DancingBox",
     "box2unimate_a": "Box2UniMate_A",
+    "box2topx": "Box2UniMate_A",
     "mocapanything_v2": "MoCapAnything V2",
     "mocapanything_v2_setup": "MoCapAnything V2",
     "mocapanything v2": "MoCapAnything V2",

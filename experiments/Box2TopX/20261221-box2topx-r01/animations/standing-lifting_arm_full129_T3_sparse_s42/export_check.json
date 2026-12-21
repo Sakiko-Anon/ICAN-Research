@@ -1,0 +1,12 @@
+{
+  "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/stage5_longseq/standing-lifting_arm_T3_topx_sparse_s42.npz",
+  "blend": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/animations/standing-lifting_arm_full129_T3_sparse_s42/animation.blend",
+  "glb": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/animations/standing-lifting_arm_full129_T3_sparse_s42/animation.glb",
+  "fbx": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/animations/standing-lifting_arm_full129_T3_sparse_s42/animation.fbx",
+  "frames": 129,
+  "joints": 52,
+  "rest_align_err": 1e-06,
+  "fk_to_blender_max_err": 1e-06,
+  "glb_roundtrip_max_err": 1e-06,
+  "pass": true
+}

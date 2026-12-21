@@ -1,0 +1,23 @@
+[topx] axes: 14/14 side-named joints lie on their named side of the model's frame (+X = left)
+[topx] rig ref_2: J=16, s_rig=13.28, rest height 11.31 (extent x 6.78 y 11.3 z 1.57; +Y up, +Z forward, +X left)
+[topx] joint descriptions: {'file': 16}
+    LowerTorso_07                            [file     ] Lower Body joint.
+    UpperLeg_L_02                            [file     ] Left Thigh joint.
+    UpperLeg_R_05                            [file     ] Right Thigh joint.
+    UpperTorso_011                           [file     ] Upper Body joint.
+    LowerLeg_L_03                            [file     ] Left Shin joint.
+    LowerLeg_R_06                            [file     ] Right Shin joint.
+    Shoulder_L_012                           [file     ] Left Shoulder joint.
+    Shoulder_R_015                           [file     ] Right Shoulder joint.
+    Foot_L_04                                [file     ] Left Foot joint.
+    Foot_R_09                                [file     ] Right Foot joint.
+    UpperArm_L_013                           [file     ] Left Upper Arm joint.
+    UpperArm_R_016                           [file     ] Right Upper Arm joint.
+    Toe_L_08                                 [file     ] Left Toe joint.
+    Toe_R_010                                [file     ] Right Toe joint.
+    LowerArm_L_014                           [file     ] Left Forearm joint.
+    LowerArm_R_017                           [file     ] Right Forearm joint.
+[topx] generated 26 frames; |direct - fk| max 0.008 x s_rig; degenerate 6D cells 0
+[topx] wrote /mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/official_demos/mech_striker/ref_2.npz / .gif / .bvh (BVH read-back FK error 1.4e-07 x s_rig)
+
+--- STDERR ---

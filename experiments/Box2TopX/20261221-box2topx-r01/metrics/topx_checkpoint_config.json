@@ -1,0 +1,30 @@
+{
+  "n_params": 73278897,
+  "config": {
+    "struct_feats": true,
+    "struct_world_rest": true,
+    "dir_bias": true,
+    "qk_norm": true,
+    "geo_bias": true,
+    "spec_rope": true,
+    "spec_rope_hks": true,
+    "temporal_rope": true,
+    "demo_rest": true,
+    "dim": 512,
+    "depth": 10,
+    "heads": 8,
+    "spec_rope_k": 8,
+    "trope_base": 700.0,
+    "target_frames": 240,
+    "demo_frames": 1,
+    "in_channels": 17,
+    "text_encoder": "LLM2Vec-Meta-Llama-3-8B-Instruct-mntp-supervised (mean pooled)",
+    "representation": "KTJD-17, rest normalisation",
+    "gains": [
+      3.867547101351066,
+      2.943516881261983,
+      3.3212471860907744
+    ],
+    "fps": 30
+  }
+}

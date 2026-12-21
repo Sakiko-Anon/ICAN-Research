@@ -1,0 +1,7 @@
+{
+  "t_start": 0.75,
+  "t_tag": "t075",
+  "dev_method": "T4_pchip_t075",
+  "dev_nkf_fk": 0.0347,
+  "dev_jerk95": 1533.1
+}

@@ -1,0 +1,7 @@
+{
+  "status": "ALL_7_TESTS_PASSED",
+  "roundtrip_fk_rms": 5.691921095501927e-09,
+  "roundtrip_rot_max_deg": 1.2442882575826898e-06,
+  "leak_diff": 0.0,
+  "r5_bone_err": 6.106226635438361e-16
+}

@@ -41,6 +41,9 @@ secrets*.json
 /unimate/work_tmp/
 /unimate/nul
 /MoCapAnything_V2/
+/topx/TopX-OOD-Code/
+/topx/models/
+/topx/cache/
 
 # 实验可重建缓存、重复文件、临时文件与大纹理/逐帧图像
 __pycache__/

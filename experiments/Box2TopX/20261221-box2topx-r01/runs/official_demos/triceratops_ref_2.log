@@ -1,0 +1,36 @@
+[topx] axes: 18/18 side-named joints lie on their named side of the model's frame (+X = left)
+[topx] rig ref_2: J=29, s_rig=321.2, rest height 131.2 (extent x 73.2 y 131 z 284; +Y up, +Z forward, +X left)
+[topx] joint descriptions: {'file': 29}
+    Bip01_Pelvis_02                          [file     ] Hips joint.
+    BN_Tail_01_03                            [file     ] Tail joint.
+    Bip01_Spine_07                           [file     ] Spine joint.
+    BN_Tail_02_04                            [file     ] Tail joint.
+    Bip01_R_Thigh_08                         [file     ] Right Thigh joint.
+    Bip01_L_Thigh_013                        [file     ] Left Thigh joint.
+    Bip01_Spine1_017                         [file     ] Spine joint.
+    BN_Tail_03_05                            [file     ] Tail joint.
+    Bip01_R_Calf_09                          [file     ] Right Shin joint.
+    Bip01_L_Calf_00                          [file     ] Left Shin joint.
+    Bip01_Spine2_018                         [file     ] Spine joint.
+    BN_Tail_04_06                            [file     ] Tail joint.
+    Bip01_R_HorseLink_010                    [file     ] Right Fetlock joint.
+    Bip01_L_HorseLink_014                    [file     ] Left Fetlock joint.
+    Bip01_Neck_019                           [file     ] Neck joint.
+    Bip01_R_Foot_011                         [file     ] Right Foot joint.
+    Bip01_L_Foot_015                         [file     ] Left Foot joint.
+    Bip01_Head_020                           [file     ] Head joint.
+    Bip01_R_Clavicle_024                     [file     ] Right Shoulder joint.
+    Bip01_L_Clavicle_028                     [file     ] Left Shoulder joint.
+    BN_Eye_R_021                             [file     ] Right Eye joint.
+    BN_Eye_L_022                             [file     ] Left Eye joint.
+    BN_Mouth_023                             [file     ] Mouth joint.
+    Bip01_R_UpperArm_025                     [file     ] Right Upper Arm joint.
+    Bip01_L_UpperArm_029                     [file     ] Left Upper Arm joint.
+    Bip01_R_Forearm_026                      [file     ] Right Forearm joint.
+    Bip01_L_Forearm_030                      [file     ] Left Forearm joint.
+    Bip01_R_Hand_027                         [file     ] Right Hand joint.
+    Bip01_L_Hand_031                         [file     ] Left Hand joint.
+[topx] generated 130 frames; |direct - fk| max 0.009 x s_rig; degenerate 6D cells 0
+[topx] wrote /mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/official_demos/triceratops/ref_2.npz / .gif / .bvh (BVH read-back FK error 1.7e-08 x s_rig)
+
+--- STDERR ---

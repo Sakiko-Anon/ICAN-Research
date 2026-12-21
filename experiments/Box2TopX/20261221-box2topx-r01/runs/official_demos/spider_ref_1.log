@@ -1,0 +1,31 @@
+[topx] axes: 20/20 side-named joints lie on their named side of the model's frame (+X = left)
+[topx] rig ref_1: J=24, s_rig=2.14, rest height 0.7063 (extent x 1.7 y 0.706 z 1.09; +Y up, +Z forward, +X left)
+[topx] joint descriptions: {'file': 24}
+    bn_root01_00                             [file     ] the root joint at the base of an insectoid skeleton
+    bn_l_backleg_thigh01_02                  [file     ] Left Hind Leg Thigh joint.
+    bn_r_backleg_thigh01_05                  [file     ] Right Hind Leg Thigh joint.
+    bn_spline01_08                           [file     ] Spine joint.
+    bn_l_backleg_shin01_03                   [file     ] Left Hind Leg Shin joint.
+    bn_r_backleg_shin01_06                   [file     ] Right Hind Leg Shin joint.
+    bn_head_09                               [file     ] Head joint.
+    bn_l_midleg_thigh01_014                  [file     ] Left Middle Leg Thigh joint.
+    bn_l_tentacle2_thigh01_017               [file     ] Left Tentacle joint.
+    bn_r_midleg_thigh01_020                  [file     ] Right Middle Leg Thigh joint.
+    bn_r_tentacle2_thigh01_023               [file     ] Right Tentacle joint.
+    bn_tail01_026                            [file     ] Tail joint.
+    bn_l_backleg_toe01_04                    [file     ] Left Hind Leg Toe joint.
+    bn_r_backleg_toe01_07                    [file     ] Right Hind Leg Toe joint.
+    bn_l_tentacle1_thigh01_010               [file     ] Left Tentacle joint.
+    bn_r_tentacle1_thigh01_012               [file     ] Right Tentacle joint.
+    bn_l_midleg_shin01_015                   [file     ] Left Middle Leg Shin joint.
+    bn_l_tentacle2_elbow01_018               [file     ] Left Tentacle joint.
+    bn_r_midleg_shin01_021                   [file     ] Right Middle Leg Shin joint.
+    bn_r_tentacle2_elbow01_024               [file     ] Right Tentacle joint.
+    bn_l_tentacle1_shin01_011                [file     ] Left Tentacle joint.
+    bn_r_tentacle1_shin01_013                [file     ] Right Tentacle joint.
+    bn_l_tentacle2_wrist01_019               [file     ] Left Tentacle joint.
+    bn_r_tentacle2_wrist01_025               [file     ] Right Tentacle joint.
+[topx] generated 31 frames; |direct - fk| max 0.067 x s_rig; degenerate 6D cells 0
+[topx] wrote /mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/official_demos/spider/ref_1.npz / .gif / .bvh (BVH read-back FK error 7.1e-07 x s_rig)
+
+--- STDERR ---

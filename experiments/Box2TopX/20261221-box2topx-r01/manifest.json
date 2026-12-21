@@ -1,0 +1,2305 @@
+{
+  "run_id": "20261221-box2topx-r01",
+  "experiment_id": "20261221-box2topx-r01",
+  "module": "Box2TopX",
+  "date": "2026-12-21",
+  "status": "运行完成",
+  "primary_preview": "comparisons/plots/heldout_d3_comparison.png",
+  "file_count": 345,
+  "total_size_mb": 253.62,
+  "by_ext": {
+    ".blend": 10,
+    ".bvh": 12,
+    ".fbx": 10,
+    ".gif": 12,
+    ".glb": 10,
+    ".jpg": 6,
+    ".json": 36,
+    ".log": 12,
+    ".md": 7,
+    ".mp4": 6,
+    ".npz": 203,
+    ".png": 3,
+    ".py": 17,
+    ".txt": 1
+  },
+  "manifest_csv": "ARTIFACT_MANIFEST.csv",
+  "title": "TopX 本地部署与 Box2TopX 替换实验",
+  "target_model": "Mixamo X-Bot (52 joints, original T-pose rest pose preserved)",
+  "summary": "本地独立部署 TopX-OOD-Code + topx.pt（73.28M 参数，峰值显存 645 MB），完成 12/12 官方 Demo（9 种骨架）与 KTJD-17 源码审计。X-Bot 52 编解码回环 <=1.49e-8 BU / 0.0000 deg，全条件锁定 8/8 PASS（seed_diff=0），原生 T1 |dir-fk| 仅 0.0038-0.0076 BU。60 帧留出集 D3_test 上纯噪声 T3 比 UniMate R2 降 21%-42% 误差但仍有非关键帧伏地坍塌；PCHIP 引导 T4（t_start=0.75）在 G2_20（0.1220 vs PCHIP 0.1224 BU）与 G3_30（0.1470 vs 0.1477 BU）微弱胜出且 seed_sd 为 UniMate 一半，全长真实视频（115-221f）单窗口消除 60 帧拼接接缝（0.4244->0.0084 BU）；同时如实记录 LLM2Vec 8B HF 401 门禁及 T4 旋转误差 rot_d 高于 PCHIP（5.25° vs 1.74°）。注：Feishu Base 模块字段暂映射至 Box2UniMate_A。",
+  "key_artifacts": {
+    "report_zh": "REPORT_zh.md",
+    "interface_audit": "INTERFACE_AUDIT.md",
+    "failure_analysis": "FAILURE_ANALYSIS.md",
+    "environment": "ENVIRONMENT.md",
+    "commands": "COMMANDS.md",
+    "readme": "README.md",
+    "task": "TASK.md",
+    "artifact_manifest_csv": "ARTIFACT_MANIFEST.csv",
+    "comparison_summary_json": "metrics/comparison_summary.json",
+    "stage3_roundtrip_json": "metrics/stage3_roundtrip_and_leakage.json",
+    "stage3_full_lock_json": "metrics/stage3_full_lock_and_T1.json",
+    "stage5_longseq_json": "metrics/stage5_longseq.json",
+    "blender_audit_json": "metrics/blender_export_audit.json",
+    "feishu_drive_upload_json": "metrics/feishu_drive_upload.json",
+    "heldout_plot": "comparisons/plots/heldout_d3_comparison.png"
+  },
+  "feishu_drive": {
+    "folder_token": "IzgnfMwc6lfDpGdupzvcS5AFn2f",
+    "folder_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/IzgnfMwc6lfDpGdupzvcS5AFn2f",
+    "uploaded_at": "2026-12-21",
+    "total_uploaded_files": 18,
+    "total_uploaded_bytes": 144590684,
+    "files": [
+      {
+        "name": "N07_run_G4_45_box2topx.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 214729,
+        "sha256": "f6a6f0fccb30336be78f2a4d9dbf344e5335d0b0ba03e3c51109a18782b05a1a",
+        "token": "OY15bRGHwoMo3jxZETkceZyUncf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/OY15bRGHwoMo3jxZETkceZyUncf"
+      },
+      {
+        "name": "N07_run_K3_9_box2topx.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 232391,
+        "sha256": "997ec56a1795bfe6c9c1af1b076d2b9bc2649ee86975a28dd2825f5d545b014e",
+        "token": "IgxtbLcJgoUkf5xMDO7cw1yKnVy",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/IgxtbLcJgoUkf5xMDO7cw1yKnVy"
+      },
+      {
+        "name": "N12_punch_kick_G3_30_box2topx.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 231610,
+        "sha256": "cce46c340af18ef7d72f6a82227828b00a374a3155a7af54b9c07bfe30f2cde5",
+        "token": "Nwfnb6rU6oQR7cxmsnMckxMqnsc",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Nwfnb6rU6oQR7cxmsnMckxMqnsc"
+      },
+      {
+        "name": "standing-arm-elbow_full_longseq_box2topx.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 319130,
+        "sha256": "a402a21f1d86bb65d49493047e2f34a35fc95c09589aff2e93f673d2e0eb92d0",
+        "token": "WbUEbfeguod6yHxwnrmccsADnqd",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/WbUEbfeguod6yHxwnrmccsADnqd"
+      },
+      {
+        "name": "standing-lifting_arm_full_longseq_box2topx.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 214409,
+        "sha256": "72c6b0c8b94f39ddb833983dc7b480e0938e9a2527ef918b51144cc92b6f37a1",
+        "token": "Kf0BbbiUSoeKSJxOuFIc7wQRnae",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Kf0BbbiUSoeKSJxOuFIc7wQRnae"
+      },
+      {
+        "name": "tpose-arms_full_longseq_box2topx.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 390388,
+        "sha256": "09c50d58aa2021cbefae01c804da6a0aced6d50782290194e9dab254702c51bb",
+        "token": "KU1xbmbO6oxXebxJjbyc4fAenmg",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/KU1xbmbO6oxXebxJjbyc4fAenmg"
+      },
+      {
+        "name": "summary_box2topx_reel.mp4",
+        "category": "comparison_video_h264",
+        "size_bytes": 940288,
+        "sha256": "087f8cf4b72cc1fcaddcc7423650528c3241805b610cac1731555f59134c7511",
+        "token": "LWpCbGFbaouyfex40ZhcqDOBnEe",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/LWpCbGFbaouyfex40ZhcqDOBnEe"
+      },
+      {
+        "name": "animations_blender_xbot52_part01.zip",
+        "category": "animations_zip",
+        "size_bytes": 15009343,
+        "sha256": "761fc9f6f4112bf923207d3d35a6a9f6ef822195050f7ed62c435491494f2806",
+        "token": "OT5qbOnHAooJfaxpZwscflZ9njA",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/OT5qbOnHAooJfaxpZwscflZ9njA"
+      },
+      {
+        "name": "animations_blender_xbot52_part02.zip",
+        "category": "animations_zip",
+        "size_bytes": 15856445,
+        "sha256": "8fa8d6892b6da10c42850aab0b6f10cddfa293b3c54c31a752b48d16a048365b",
+        "token": "TSxDbBhfDorakixMbkwcmVapn5e",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/TSxDbBhfDorakixMbkwcmVapn5e"
+      },
+      {
+        "name": "animations_blender_xbot52_part03.zip",
+        "category": "animations_zip",
+        "size_bytes": 14811975,
+        "sha256": "9ce25aca37bdcda180f6a952ca8bc237cb90bcc50871a639cc8964e75dc16e0f",
+        "token": "GJSaba4EZoXuY4xheu0cKe3EnRh",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/GJSaba4EZoXuY4xheu0cKe3EnRh"
+      },
+      {
+        "name": "demos_T1_full_lock_and_cache.zip",
+        "category": "demos_cache_zip",
+        "size_bytes": 13255417,
+        "sha256": "f64a6e33ef136c00d5c48c28a1a8ba5ea2860413fb9e6339f8f9b274e4be8e52",
+        "token": "FkGobNQoZoJYn4xPTV4cTBWineJ",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/FkGobNQoZoJYn4xPTV4cTBWineJ"
+      },
+      {
+        "name": "runs_stage4_60f_and_stage5_longseq_part01.zip",
+        "category": "runs_zip",
+        "size_bytes": 15205291,
+        "sha256": "c0e22f61b6395ee61d7fbd02042877266d0371287e19ecb6ed36e3009e531bf0",
+        "token": "Ns8pbY6sDoWKAmx4VEVcN9Wfnwf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Ns8pbY6sDoWKAmx4VEVcN9Wfnwf"
+      },
+      {
+        "name": "runs_stage4_60f_and_stage5_longseq_part02.zip",
+        "category": "runs_zip",
+        "size_bytes": 15290092,
+        "sha256": "05954dd558b19b36e4aaf6e3b1819dffdfa194ce694f66f2dc20a0ff2a9fd917",
+        "token": "OyZ8b8S5YoMU5UxaKZsc2Y5Mn7g",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/OyZ8b8S5YoMU5UxaKZsc2Y5Mn7g"
+      },
+      {
+        "name": "runs_stage4_60f_and_stage5_longseq_part03.zip",
+        "category": "runs_zip",
+        "size_bytes": 15313677,
+        "sha256": "38d8e4dc1ecd566e2d95431209ee19659e65334e60156fb417c83ecc619240f7",
+        "token": "Kng8bXqaUoK8AcxOAyoch5onn3V",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Kng8bXqaUoK8AcxOAyoch5onn3V"
+      },
+      {
+        "name": "runs_stage4_60f_and_stage5_longseq_part04.zip",
+        "category": "runs_zip",
+        "size_bytes": 16274481,
+        "sha256": "ca3621c343d02a6c7a7fd8171ed18880b655e3300de117ec3efcd9be2382e0eb",
+        "token": "CZD4bbZkhogQj0x3sSrcbhNvnnh",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/CZD4bbZkhogQj0x3sSrcbhNvnnh"
+      },
+      {
+        "name": "runs_stage4_60f_and_stage5_longseq_part05.zip",
+        "category": "runs_zip",
+        "size_bytes": 15622383,
+        "sha256": "fc7ffb3f184d5b8be2b65603bda1a95185c11851fb34826f71054aefc74e38c0",
+        "token": "D4R4b6uJ3oDjgrxDGZRcokFInye",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/D4R4b6uJ3oDjgrxDGZRcokFInye"
+      },
+      {
+        "name": "runs_stage4_60f_and_stage5_longseq_part06.zip",
+        "category": "runs_zip",
+        "size_bytes": 5406430,
+        "sha256": "d1661493e20614cde83432ef06969ae870de2b1b0315d9a1cb1e508dee2aee58",
+        "token": "FRh2bID4ooGBsEx8kMbctN7pnmf",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/FRh2bID4ooGBsEx8kMbctN7pnmf"
+      },
+      {
+        "name": "README_drive.txt",
+        "category": "readme",
+        "size_bytes": 2205,
+        "sha256": "cbfd1959d554df1bab8837aab1332db5557d41aa73e116fc234aeb7c52e21f1c",
+        "token": "Kj0JbLqVoo8Z6QxtECac5PPdnpe",
+        "url": "https://gcntfe9jqoe9.feishu.cn/file/Kj0JbLqVoo8Z6QxtECac5PPdnpe"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "animations/N07_run_G4_45_T4_pchip_t075_R5_s42/animation.blend",
+      "size_bytes": 7353788,
+      "storage": "local_or_drive",
+      "sha256": "fc76697d70ff8df3994d33a0ce2328c8e2ff1444f800020b71d39d9063db27f5"
+    },
+    {
+      "path": "animations/N07_run_G4_45_T4_pchip_t075_R5_s42/animation.fbx",
+      "size_bytes": 2271708,
+      "storage": "local_or_drive",
+      "sha256": "bdd4a779b8a83b15d1d7762708228ef4ee3b58d67c5ca1af291a44a13af97eb4"
+    },
+    {
+      "path": "animations/N07_run_G4_45_T4_pchip_t075_R5_s42/animation.glb",
+      "size_bytes": 1877032,
+      "storage": "local_or_drive",
+      "sha256": "c8ec728902d2773b621e86895b3062ccbb5c64f48131de39f02ee55d78537db7"
+    },
+    {
+      "path": "animations/N07_run_G4_45_T4_pchip_t075_R5_s42/export_check.json",
+      "size_bytes": 709,
+      "storage": "github",
+      "sha256": "31635f6570713307ccff4d0044dde6ac693b53c9df8a9338d2296440ca0c5bcd"
+    },
+    {
+      "path": "animations/N07_run_G4_45_T4_pchip_t075_s42/animation.blend",
+      "size_bytes": 7353788,
+      "storage": "local_or_drive",
+      "sha256": "e50df5f23c32a5752d850b2c11dde5c58eb29c33d0c1ce1dca355e832d98b61c"
+    },
+    {
+      "path": "animations/N07_run_G4_45_T4_pchip_t075_s42/animation.fbx",
+      "size_bytes": 2271612,
+      "storage": "local_or_drive",
+      "sha256": "db58339ad36a9030139cfbdddc1df6feab6c1732339392315bf589e3a6da23d4"
+    },
+    {
+      "path": "animations/N07_run_G4_45_T4_pchip_t075_s42/animation.glb",
+      "size_bytes": 1877032,
+      "storage": "local_or_drive",
+      "sha256": "140dad93a00b02b96e8e0ec13eabd1166a461b9f75c619a4268c963a94d9b498"
+    },
+    {
+      "path": "animations/N07_run_G4_45_T4_pchip_t075_s42/export_check.json",
+      "size_bytes": 697,
+      "storage": "github",
+      "sha256": "7490493d3fc87ad1848437b1e5537fce024c9f773c89c0db6c5eb240a200e1a5"
+    },
+    {
+      "path": "animations/N12_punch_kick_G3_30_T4_pchip_t075_s42/animation.blend",
+      "size_bytes": 7353788,
+      "storage": "local_or_drive",
+      "sha256": "c5c4ba6405a74117b38020d7575f4cfaac5c5148a8d3867c12a10f16dff2e822"
+    },
+    {
+      "path": "animations/N12_punch_kick_G3_30_T4_pchip_t075_s42/animation.fbx",
+      "size_bytes": 2270348,
+      "storage": "local_or_drive",
+      "sha256": "8971c55956c1227f157ed5ebd8514ce7836b43632444462240b20cce6d4a5bad"
+    },
+    {
+      "path": "animations/N12_punch_kick_G3_30_T4_pchip_t075_s42/animation.glb",
+      "size_bytes": 1877032,
+      "storage": "local_or_drive",
+      "sha256": "3211636b1193b70766274c2a871de206156d86ba25873381a40161424e7eba2a"
+    },
+    {
+      "path": "animations/N12_punch_kick_G3_30_T4_pchip_t075_s42/export_check.json",
+      "size_bytes": 725,
+      "storage": "github",
+      "sha256": "2e300ed8e78efc79c33519b81d96fa96068000a228056e937d1224ceeb25d28f"
+    },
+    {
+      "path": "animations/S03_K3_9_T4_pchip_t075_s42/animation.blend",
+      "size_bytes": 7353788,
+      "storage": "local_or_drive",
+      "sha256": "053080bbf65d9cc761e069f096169bfd23a813bcde215f60efd464afe7a13978"
+    },
+    {
+      "path": "animations/S03_K3_9_T4_pchip_t075_s42/animation.fbx",
+      "size_bytes": 2271148,
+      "storage": "local_or_drive",
+      "sha256": "eb06da5fa60ff698c63fe9889aec328e737e35e74cbabe03f7c81f6a99913979"
+    },
+    {
+      "path": "animations/S03_K3_9_T4_pchip_t075_s42/animation.glb",
+      "size_bytes": 1877032,
+      "storage": "local_or_drive",
+      "sha256": "37f3bc62ff3772a5e69954c80faf3f6e3ddeeacc0a519bf232036919e5d92fb4"
+    },
+    {
+      "path": "animations/S03_K3_9_T4_pchip_t075_s42/export_check.json",
+      "size_bytes": 693,
+      "storage": "github",
+      "sha256": "9321d1536e8268e7f2b6dd52d5bfac6f8c7df7cdcbe7483723197c416cbca672"
+    },
+    {
+      "path": "animations/standing-arm-elbow_full212_T2_dense_s42/animation.blend",
+      "size_bytes": 9662972,
+      "storage": "local_or_drive",
+      "sha256": "61c0be5b7e5b6173b802b8abe8535f21de01e8eb4a73a3cbff2c1488cc4f4388"
+    },
+    {
+      "path": "animations/standing-arm-elbow_full212_T2_dense_s42/animation.fbx",
+      "size_bytes": 2651660,
+      "storage": "local_or_drive",
+      "sha256": "dda48a2820f5a0f0b988c69d75a94df1f815265a20514cc4dd336682eca7e611"
+    },
+    {
+      "path": "animations/standing-arm-elbow_full212_T2_dense_s42/animation.glb",
+      "size_bytes": 1835272,
+      "storage": "local_or_drive",
+      "sha256": "757249801e7f9ed29676a14e5874af9b3e4bae48137b21627be01147fa480a50"
+    },
+    {
+      "path": "animations/standing-arm-elbow_full212_T2_dense_s42/export_check.json",
+      "size_bytes": 726,
+      "storage": "github",
+      "sha256": "b07d02aa9d2cfabec07385ead5cab6c78fb8bb57cf85f9d13a7830128f567b11"
+    },
+    {
+      "path": "animations/standing-arm-elbow_full212_T4_pchip_t075_s42/animation.blend",
+      "size_bytes": 9662972,
+      "storage": "local_or_drive",
+      "sha256": "46835487aedb5a982be5386c9ac979d217d75942050b365050c13f6d74610810"
+    },
+    {
+      "path": "animations/standing-arm-elbow_full212_T4_pchip_t075_s42/animation.fbx",
+      "size_bytes": 2791388,
+      "storage": "local_or_drive",
+      "sha256": "4cd3c459025818cca5a9bbee39e960c741b743bc9a550f8906e660e0968746be"
+    },
+    {
+      "path": "animations/standing-arm-elbow_full212_T4_pchip_t075_s42/animation.glb",
+      "size_bytes": 2006064,
+      "storage": "local_or_drive",
+      "sha256": "a5be02856b3bb04247c13cf46baab958d963bb1d9f288e0b593d101ef26545cd"
+    },
+    {
+      "path": "animations/standing-arm-elbow_full212_T4_pchip_t075_s42/export_check.json",
+      "size_bytes": 746,
+      "storage": "github",
+      "sha256": "6c1360184b801e115567d0b6226b84cebcf62e2ca6433a32d9349817875727d8"
+    },
+    {
+      "path": "animations/standing-lifting_arm_full129_T3_sparse_s42/animation.blend",
+      "size_bytes": 8402036,
+      "storage": "local_or_drive",
+      "sha256": "0ec1adc8a619e54875c438f6e4e1ec6e7d9407cfbd8024a747dce34c08c58688"
+    },
+    {
+      "path": "animations/standing-lifting_arm_full129_T3_sparse_s42/animation.fbx",
+      "size_bytes": 2503164,
+      "storage": "local_or_drive",
+      "sha256": "bec785a50c29bd53d3d0c5b476db12007241d98310f4388a542e255785d73ddd"
+    },
+    {
+      "path": "animations/standing-lifting_arm_full129_T3_sparse_s42/animation.glb",
+      "size_bytes": 1935652,
+      "storage": "local_or_drive",
+      "sha256": "32ccdd60bb1114264883182fb02877a14efa23744de452be0eca25396e1b761a"
+    },
+    {
+      "path": "animations/standing-lifting_arm_full129_T3_sparse_s42/export_check.json",
+      "size_bytes": 738,
+      "storage": "github",
+      "sha256": "9276d1b77eb27117f196ec553b90c4f784068932f76ff2b3d86dd61bafc4f573"
+    },
+    {
+      "path": "animations/T1_native_crawling_swim_s42/animation.blend",
+      "size_bytes": 7353788,
+      "storage": "local_or_drive",
+      "sha256": "41b90dd78d0d89e8148bc631a8378e0197bd930b383fbb4a7c916cca41eb925f"
+    },
+    {
+      "path": "animations/T1_native_crawling_swim_s42/animation.fbx",
+      "size_bytes": 2269980,
+      "storage": "local_or_drive",
+      "sha256": "ba0b6f45aea80d4e8d08b86c80d3eb08e27a67d4b1ed122df752b8c053b3626e"
+    },
+    {
+      "path": "animations/T1_native_crawling_swim_s42/animation.glb",
+      "size_bytes": 1877032,
+      "storage": "local_or_drive",
+      "sha256": "12faed8f849a22d2c62e551174858bc3fcd8f0a55b393a7663a92a304225b4ac"
+    },
+    {
+      "path": "animations/T1_native_crawling_swim_s42/export_check.json",
+      "size_bytes": 672,
+      "storage": "github",
+      "sha256": "db4c513817dd1cb7f58e968ec674ba14ac03fc6b03b6e6c23681ef0e692fc72b"
+    },
+    {
+      "path": "animations/T1_native_viking_crouch_fall_s42/animation.blend",
+      "size_bytes": 7353788,
+      "storage": "local_or_drive",
+      "sha256": "4b80dbae919109457acc0c07c7a984ec36a25eff6f0f787b139eff81e85f49c2"
+    },
+    {
+      "path": "animations/T1_native_viking_crouch_fall_s42/animation.fbx",
+      "size_bytes": 2272700,
+      "storage": "local_or_drive",
+      "sha256": "3cb4f136a4bad6f222df9008e64b785b40f43b9daa66a42f3dda6ce01b188d14"
+    },
+    {
+      "path": "animations/T1_native_viking_crouch_fall_s42/animation.glb",
+      "size_bytes": 1877032,
+      "storage": "local_or_drive",
+      "sha256": "6765d2d5ecdc914840000027f6862ec7fa68a0f669e94f571f28a6de6a99ca98"
+    },
+    {
+      "path": "animations/T1_native_viking_crouch_fall_s42/export_check.json",
+      "size_bytes": 692,
+      "storage": "github",
+      "sha256": "1a88ff8895271d93cdcf5c26e995ad7547a1193c0b934ae17d00409214d04d1b"
+    },
+    {
+      "path": "animations/tpose-arms_full221_T4_pchip_t075_s42/animation.blend",
+      "size_bytes": 9799700,
+      "storage": "local_or_drive",
+      "sha256": "6a20cab0b899df0c7d7d12adc3f3b1143cf9d48b0926fdbd7bee963afcfc9e08"
+    },
+    {
+      "path": "animations/tpose-arms_full221_T4_pchip_t075_s42/animation.fbx",
+      "size_bytes": 2824636,
+      "storage": "local_or_drive",
+      "sha256": "264bbe6fca3384e662b56f44bd323892a3cdd1ee51ab0ff11ad3c2247ec9b3f1"
+    },
+    {
+      "path": "animations/tpose-arms_full221_T4_pchip_t075_s42/animation.glb",
+      "size_bytes": 2013696,
+      "storage": "local_or_drive",
+      "sha256": "90aaacea4f529850b5c7f006c5497d296834190bb12a08519a71782bd766deb8"
+    },
+    {
+      "path": "animations/tpose-arms_full221_T4_pchip_t075_s42/export_check.json",
+      "size_bytes": 714,
+      "storage": "github",
+      "sha256": "de2d4c7365d1e1e0b828806d713ee234440a9a11ccb63de5a8bed8fdb680a6bc"
+    },
+    {
+      "path": "ARTIFACT_MANIFEST.csv",
+      "size_bytes": 23145,
+      "storage": "github",
+      "sha256": "0a471731d5a57318227f1e08d326bd9bbb33f8cdcbf6dd351a2482f7465d6330"
+    },
+    {
+      "path": "COMMANDS.md",
+      "size_bytes": 3450,
+      "storage": "github",
+      "sha256": "bc721a74b8b0d35258125da8048bc43e955a83b3c389c215ea0d8a531a326f1e"
+    },
+    {
+      "path": "comparisons/contact_sheets/N07_run_G4_45_box2topx_sheet.jpg",
+      "size_bytes": 262465,
+      "storage": "github",
+      "sha256": "50b6e1da4b6ec392e5c2cb1d5c8d5eec8182abb7754437b10e2f94779a28be2c"
+    },
+    {
+      "path": "comparisons/contact_sheets/N07_run_K3_9_box2topx_sheet.jpg",
+      "size_bytes": 262372,
+      "storage": "github",
+      "sha256": "f4aa98cf04cd9580ce7c4659923933cfaf8df214f8a022fa2ef2e6d31a940b80"
+    },
+    {
+      "path": "comparisons/contact_sheets/N12_punch_kick_G3_30_box2topx_sheet.jpg",
+      "size_bytes": 256792,
+      "storage": "github",
+      "sha256": "c666f081f4b6971312c398e72425f9ca562b123a0818d1c3737090c6388d89b3"
+    },
+    {
+      "path": "comparisons/contact_sheets/standing-arm-elbow_full_longseq_box2topx_sheet.jpg",
+      "size_bytes": 228200,
+      "storage": "github",
+      "sha256": "b3f09937d35a74c472b93a4fcf80ec67808ece05c3eae8ddf642cad022063494"
+    },
+    {
+      "path": "comparisons/contact_sheets/standing-lifting_arm_full_longseq_box2topx_sheet.jpg",
+      "size_bytes": 234329,
+      "storage": "github",
+      "sha256": "4b58030c752a46d01c23ca34a91d551d93b4eab1cb2f2053f51ec1f6b15fbde0"
+    },
+    {
+      "path": "comparisons/contact_sheets/tpose-arms_full_longseq_box2topx_sheet.jpg",
+      "size_bytes": 232487,
+      "storage": "github",
+      "sha256": "a3c2bdb61418ff28b5c644381f3692ec08bfa0f14c536e90594d95ad56ea0fab"
+    },
+    {
+      "path": "comparisons/plots/heldout_d3_comparison.png",
+      "size_bytes": 62638,
+      "storage": "github",
+      "sha256": "b55ac8fdd7b1df95dd0ca2957af5a4f295fcd3b82327c20abc1ae13fcf5ce32c"
+    },
+    {
+      "path": "comparisons/plots/longseq_scaling.png",
+      "size_bytes": 67027,
+      "storage": "github",
+      "sha256": "4d9972e29a4f22e77422a023a2fca083da180c5d070d2264b9fd3de275008bee"
+    },
+    {
+      "path": "comparisons/plots/stage5_longseq_comparison.png",
+      "size_bytes": 58420,
+      "storage": "github",
+      "sha256": "5806a9f1e76d74fb1a4ab56c8ef3ceef33115d63b8a1a94edce1743a5e060f2a"
+    },
+    {
+      "path": "comparisons/videos/N07_run_G4_45_box2topx.mp4",
+      "size_bytes": 1109897,
+      "storage": "local_or_drive",
+      "sha256": "439b136d75e42b087611079a3a3a5341ae2dd4fd07a5b9fde25ef29faba50bf7"
+    },
+    {
+      "path": "comparisons/videos/N07_run_K3_9_box2topx.mp4",
+      "size_bytes": 1218322,
+      "storage": "local_or_drive",
+      "sha256": "da729ad3341d096e3bef5be43589c2108e0c3b058a29798d0a18b1ea85393c0c"
+    },
+    {
+      "path": "comparisons/videos/N12_punch_kick_G3_30_box2topx.mp4",
+      "size_bytes": 1115108,
+      "storage": "local_or_drive",
+      "sha256": "a0ac4545e88794f403b5d4257383793b04fa91f249099c5d9fcba1b1929579ac"
+    },
+    {
+      "path": "comparisons/videos/standing-arm-elbow_full_longseq_box2topx.mp4",
+      "size_bytes": 2023281,
+      "storage": "local_or_drive",
+      "sha256": "0038bf9972d8101377a85774287fd71294c860a750362805fff7c2b71c65fa2d"
+    },
+    {
+      "path": "comparisons/videos/standing-lifting_arm_full_longseq_box2topx.mp4",
+      "size_bytes": 1276754,
+      "storage": "local_or_drive",
+      "sha256": "bae13178f25207b239aba24585c9bdb73a676b8d995044e3b6b3521c5f868183"
+    },
+    {
+      "path": "comparisons/videos/tpose-arms_full_longseq_box2topx.mp4",
+      "size_bytes": 2510980,
+      "storage": "local_or_drive",
+      "sha256": "efb1216d0f69041a5d4565f3a263a7bd730ca64f2674e6f540a4aeb6b3688d78"
+    },
+    {
+      "path": "ENVIRONMENT.md",
+      "size_bytes": 3855,
+      "storage": "github",
+      "sha256": "3f51fbce3482ee1d869705ab5f27b27d5ad17a07d605f53e7dc3b9effdd84a3c"
+    },
+    {
+      "path": "FAILURE_ANALYSIS.md",
+      "size_bytes": 6295,
+      "storage": "github",
+      "sha256": "bf77425e4e9a8f7e7fb1702624231bd2b8ac0777d55aaed842559454769ba030"
+    },
+    {
+      "path": "INTERFACE_AUDIT.md",
+      "size_bytes": 8640,
+      "storage": "github",
+      "sha256": "2cbb3cdba842eea0d2104c7ba5351c895eb5174c2b32eba15623e3d9c56c15d1"
+    },
+    {
+      "path": "logs/pip_freeze_topx.txt",
+      "size_bytes": 736,
+      "storage": "github",
+      "sha256": "31a502ec7949bb72de72a28ad0f2012710841ead388507b4e205f668b7ab5f29"
+    },
+    {
+      "path": "metrics/blender_export_audit.json",
+      "size_bytes": 7374,
+      "storage": "github",
+      "sha256": "dc4f5be082d219dc345c2ad7227905ddfa9351f7ed3695d812c06851a70ae0fb"
+    },
+    {
+      "path": "metrics/comparison_summary.json",
+      "size_bytes": 17659,
+      "storage": "github",
+      "sha256": "60444a54c9103bc5baa63f9307f84de39c4ca99b7e5e1c0599e7b7b0452cd7de"
+    },
+    {
+      "path": "metrics/feishu_drive_upload.json",
+      "size_bytes": 6565,
+      "storage": "github",
+      "sha256": "3f9852426fbaa6272608dd28c87d4a45afb766f470fb9f0715e43c6312b354e8"
+    },
+    {
+      "path": "metrics/frozen_t_start.json",
+      "size_bytes": 121,
+      "storage": "github",
+      "sha256": "4379717324859766fa2dc20fb42dbfb9ec71646272ab6418e70b832b8665f3ed"
+    },
+    {
+      "path": "metrics/stage3_full_lock_and_T1.json",
+      "size_bytes": 6754,
+      "storage": "github",
+      "sha256": "2ebc5d568edb2bb97608b8878a0438084ef3f398196080e3e926a2baf6f12888"
+    },
+    {
+      "path": "metrics/stage3_roundtrip_and_leakage.json",
+      "size_bytes": 4567,
+      "storage": "github",
+      "sha256": "ac8847e121040776a5eecf884e28737930772ecf1d2661ec0eb036c95dce8fcd"
+    },
+    {
+      "path": "metrics/stage4_d2_real60.json",
+      "size_bytes": 39958,
+      "storage": "github",
+      "sha256": "80717bd7370f2ac1f3611f36e0fa725b6bfe178554e95992a87dcb5e15195cec"
+    },
+    {
+      "path": "metrics/stage4_dev.json",
+      "size_bytes": 208970,
+      "storage": "github",
+      "sha256": "eb0ccfee3c5c0cd46facdfd062badf59383c8eee20bd8e2cd6351efa5875393f"
+    },
+    {
+      "path": "metrics/stage4_limb_gaps.json",
+      "size_bytes": 124361,
+      "storage": "github",
+      "sha256": "d92c22bb290331a74d185a85f883231ab517d852387e769a667e601bd4182cca"
+    },
+    {
+      "path": "metrics/stage4_smoke.json",
+      "size_bytes": 49494,
+      "storage": "github",
+      "sha256": "862a4cda55132b80260d77bc337c2965025c0266ddf48c0932f8d82b43ea6996"
+    },
+    {
+      "path": "metrics/stage4_test.json",
+      "size_bytes": 239736,
+      "storage": "github",
+      "sha256": "71a22c65b67785ada0d7d27c2841976721c58460439c4bf830786a00cdfaedfc"
+    },
+    {
+      "path": "metrics/stage5_longseq.json",
+      "size_bytes": 48386,
+      "storage": "github",
+      "sha256": "b2b38bad7dfefc4fc6e42fb57e7cf7f33993c570ef1e06d43207c837158e3bf2"
+    },
+    {
+      "path": "metrics/topx_checkpoint_config.json",
+      "size_bytes": 684,
+      "storage": "github",
+      "sha256": "d72fe7302580737a573d30d25c24154c897fc9fa178a2b50a1673c9ad86ec118"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3473,
+      "storage": "github",
+      "sha256": "740ae2fec87fc953ea8146c77312a277ca7add7d1ad62da0d4593f4095529393"
+    },
+    {
+      "path": "REPORT_zh.md",
+      "size_bytes": 13502,
+      "storage": "github",
+      "sha256": "a7c292d1042445a0e9605bc64b778dfc90cceb497839752eceb3741b09679084"
+    },
+    {
+      "path": "runs/full_lock/S01_tpose_idle_s42.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "6c417d047b8550f2f2aad1104f0a2d291e661e4f1548ea0c9be9cbbc33ed3afb"
+    },
+    {
+      "path": "runs/full_lock/S02_standing_idle_s42.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "c00341b75453b81c80ee06a6bd9e05168af9065baaefb0b4d066fbb74f995209"
+    },
+    {
+      "path": "runs/full_lock/S03_left_arm_raise_s42.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "ffec27ca6d6d88a643e7dd8223892b8010dfc6f59c8ac2c28f0e8b974fe91ade"
+    },
+    {
+      "path": "runs/full_lock/S04_left_elbow_bend_s42.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "5f0511f52f0b7485cb1034e3704a8a234a5279dec2922cdc7bab5204a668a1b7"
+    },
+    {
+      "path": "runs/full_lock/S05_left_arm_elbow_compound_s42.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "c9afb6bc943dd1583c4d1e3e2a5c15cd15ae13d9ad055cb1364a3df9667f767b"
+    },
+    {
+      "path": "runs/full_lock/S06_right_leg_knee_s42.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "f03525a4be9e90be0b0bee3f51cbfc7df46ff05a693f643ee7c7f01e4be101ad"
+    },
+    {
+      "path": "runs/full_lock/S07_tpose_dual_arms_opposite_s42.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "2b52c513466e420841b493277e9cbb64de7f2d911bdf506fa40842ddd767272d"
+    },
+    {
+      "path": "runs/full_lock/S08_root_translate_yaw_s42.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "01a5ae79a5a3589d9758b753f3daf9de6c5c5b54e921fa5122165791665b61a3"
+    },
+    {
+      "path": "runs/official_demos/bat/ref_1.bvh",
+      "size_bytes": 96254,
+      "storage": "local_or_drive",
+      "sha256": "7fccc1ec921c6cf6fe0a4dcb91761b2c020b7f8d8642765517a9d94ada684b59"
+    },
+    {
+      "path": "runs/official_demos/bat/ref_1.descriptions.json",
+      "size_bytes": 1829,
+      "storage": "github",
+      "sha256": "52c9d7f022a37bb466a088e9cb0b5e60bfb56851267fd29083e8ad1edb90c0dc"
+    },
+    {
+      "path": "runs/official_demos/bat/ref_1.gif",
+      "size_bytes": 216445,
+      "storage": "github",
+      "sha256": "b6acfe4569dc76a169ab2ae1ec011f4b8cf0286964e42d358c002398d20563e3"
+    },
+    {
+      "path": "runs/official_demos/bat/ref_1.npz",
+      "size_bytes": 555722,
+      "storage": "local_or_drive",
+      "sha256": "b2809b4df6949832c150082c5c528d1ec3bb540a1d6496271c0f0ab2b3037df7"
+    },
+    {
+      "path": "runs/official_demos/bat_ref_1.log",
+      "size_bytes": 4164,
+      "storage": "github",
+      "sha256": "43811a1885067c718b06095bfab1a1aa9d3cef6f07dc315332be665af3fd9323"
+    },
+    {
+      "path": "runs/official_demos/bear/ref_1.bvh",
+      "size_bytes": 123858,
+      "storage": "local_or_drive",
+      "sha256": "03539762e0ace88a83a0706ca7df98d400f30e9891df4614421c2f57c95fec7d"
+    },
+    {
+      "path": "runs/official_demos/bear/ref_1.descriptions.json",
+      "size_bytes": 819,
+      "storage": "github",
+      "sha256": "4e6a78891e54648e1f5c5c036a6e20e6e0bc5504a4e2b724a7c953fc95c4f309"
+    },
+    {
+      "path": "runs/official_demos/bear/ref_1.gif",
+      "size_bytes": 1049133,
+      "storage": "github",
+      "sha256": "d8e55b3278320b10182525a79151d873c6214e0e186b17dccb4e044ba1985502"
+    },
+    {
+      "path": "runs/official_demos/bear/ref_1.npz",
+      "size_bytes": 761570,
+      "storage": "local_or_drive",
+      "sha256": "ac470f6d1c0513503c1bc1c657eb9814e3abd1de13090bef321060c7d01452e8"
+    },
+    {
+      "path": "runs/official_demos/bear_ref_1.log",
+      "size_bytes": 1978,
+      "storage": "github",
+      "sha256": "59974b18d14d28c27e8df8dea9aa66a47364fc3403aec7b70ecbfd5b02a491fa"
+    },
+    {
+      "path": "runs/official_demos/crawling_human/ref_1.bvh",
+      "size_bytes": 212350,
+      "storage": "local_or_drive",
+      "sha256": "e09aceb5aaead709ccbb14af3ce570fd9289792a78cdc529640b7be1a78569f5"
+    },
+    {
+      "path": "runs/official_demos/crawling_human/ref_1.descriptions.json",
+      "size_bytes": 2439,
+      "storage": "github",
+      "sha256": "69d7e6702728ba3c7072dbb46932a49808c7f0b489b38883be83a40421835741"
+    },
+    {
+      "path": "runs/official_demos/crawling_human/ref_1.gif",
+      "size_bytes": 503858,
+      "storage": "github",
+      "sha256": "e6e34882589f85d9b139e4ebdf04e8cb01d7b0c3d87fc2f9b8c4957b32d93bfc"
+    },
+    {
+      "path": "runs/official_demos/crawling_human/ref_1.npz",
+      "size_bytes": 1249522,
+      "storage": "local_or_drive",
+      "sha256": "16c8e8d8a3e6fa2f0d1e4f4c32e3571a6157deb42d2739209d5d7aa7c49e4022"
+    },
+    {
+      "path": "runs/official_demos/crawling_human_ref_1.log",
+      "size_bytes": 3996,
+      "storage": "github",
+      "sha256": "e7fca554be911105b6d1d05a80ea3246e45a200ed496fa471a0e16f2370fadb5"
+    },
+    {
+      "path": "runs/official_demos/mech_striker/ref_1.bvh",
+      "size_bytes": 17692,
+      "storage": "local_or_drive",
+      "sha256": "4f173bfadd211f86d1999f605a16fc3f37c0043ba96d9c22966f5b8fb0b3976c"
+    },
+    {
+      "path": "runs/official_demos/mech_striker/ref_1.descriptions.json",
+      "size_bytes": 633,
+      "storage": "github",
+      "sha256": "53ddd400427058c11e0c86fcf1b47baec9dce65ac2ab0ceae89d899c3a98f446"
+    },
+    {
+      "path": "runs/official_demos/mech_striker/ref_1.gif",
+      "size_bytes": 170508,
+      "storage": "github",
+      "sha256": "764306fda37e206716e721256626bbe2a6781c3e21b31580e5a7af282f88eaaf"
+    },
+    {
+      "path": "runs/official_demos/mech_striker/ref_1.npz",
+      "size_bytes": 101778,
+      "storage": "local_or_drive",
+      "sha256": "287fcfd82de628f4a5c00d5606c4fa4a5f625f120a03c99a6696ba95f9398492"
+    },
+    {
+      "path": "runs/official_demos/mech_striker/ref_2.bvh",
+      "size_bytes": 15124,
+      "storage": "local_or_drive",
+      "sha256": "38d1e221d99cc8fd7521deac491474320108944e490870d8b981b2fc1c834b8e"
+    },
+    {
+      "path": "runs/official_demos/mech_striker/ref_2.descriptions.json",
+      "size_bytes": 633,
+      "storage": "github",
+      "sha256": "53ddd400427058c11e0c86fcf1b47baec9dce65ac2ab0ceae89d899c3a98f446"
+    },
+    {
+      "path": "runs/official_demos/mech_striker/ref_2.gif",
+      "size_bytes": 122351,
+      "storage": "github",
+      "sha256": "d36101904d7b174791c6b024316b59e08420282af0790d3c4055c6cf21c56d9f"
+    },
+    {
+      "path": "runs/official_demos/mech_striker/ref_2.npz",
+      "size_bytes": 86738,
+      "storage": "local_or_drive",
+      "sha256": "883a402c4f7f857f9f14af2ae15abb3967cc692277fc1859d8e2d284b25ce8c0"
+    },
+    {
+      "path": "runs/official_demos/mech_striker_ref_1.log",
+      "size_bytes": 1742,
+      "storage": "github",
+      "sha256": "a1873fe9ba7c9c6572c730d478cd06d748d94a100066b4ef39a8cf0cc85881c0"
+    },
+    {
+      "path": "runs/official_demos/mech_striker_ref_2.log",
+      "size_bytes": 1742,
+      "storage": "github",
+      "sha256": "db59b6db6e0c3b1cbab7c03ebbfa041c5537bd84f8ab9b75db69b3c8daaadd73"
+    },
+    {
+      "path": "runs/official_demos/spider/ref_1.bvh",
+      "size_bytes": 27045,
+      "storage": "local_or_drive",
+      "sha256": "22c283ac4cd255302e164a80678d72c7a12d89ef862921913876e4133bd4837d"
+    },
+    {
+      "path": "runs/official_demos/spider/ref_1.descriptions.json",
+      "size_bytes": 1302,
+      "storage": "github",
+      "sha256": "b650063b020f694ff6e6de1c61a1c1897a7ee423f779a19bde89e2dc4b54b129"
+    },
+    {
+      "path": "runs/official_demos/spider/ref_1.gif",
+      "size_bytes": 108796,
+      "storage": "github",
+      "sha256": "8de70ee6ca6e008b063ea4d7dff35eb37d3c847cd078b6a5aa57550f0998d13f"
+    },
+    {
+      "path": "runs/official_demos/spider/ref_1.npz",
+      "size_bytes": 153698,
+      "storage": "local_or_drive",
+      "sha256": "471032c8a6a87314c02bc56ad53b3e995cc29512da07c811961ca6d934ef1bf9"
+    },
+    {
+      "path": "runs/official_demos/spider_ref_1.log",
+      "size_bytes": 2466,
+      "storage": "github",
+      "sha256": "1942548c8148665f105c78be2b5534374800da7db979c4b53215a4dee51b9577"
+    },
+    {
+      "path": "runs/official_demos/stag/ref_1.bvh",
+      "size_bytes": 84800,
+      "storage": "local_or_drive",
+      "sha256": "5fff71ff28864003d400ef213943d0f87d23ad8968e06cf58389dc8b8e584d3c"
+    },
+    {
+      "path": "runs/official_demos/stag/ref_1.descriptions.json",
+      "size_bytes": 1191,
+      "storage": "github",
+      "sha256": "402ffbcb384a340b63e8c06e873fe37a6c2ec2fa21b08dc877b01f6d5e68e685"
+    },
+    {
+      "path": "runs/official_demos/stag/ref_1.gif",
+      "size_bytes": 415513,
+      "storage": "github",
+      "sha256": "8ad0c1fcaf8e3a86bd2a43acb87441d7733b46a30b4ba62c9613a83f81ca5b63"
+    },
+    {
+      "path": "runs/official_demos/stag/ref_1.npz",
+      "size_bytes": 495986,
+      "storage": "local_or_drive",
+      "sha256": "7d4aad7be0e3ceb18293bbed759399f749102017f5fe015d5a965515587a6fdc"
+    },
+    {
+      "path": "runs/official_demos/stag_ref_1.log",
+      "size_bytes": 2606,
+      "storage": "github",
+      "sha256": "06faaca67301e86cb9220f62b70e450776ac07c18a82821f874021fbae512d68"
+    },
+    {
+      "path": "runs/official_demos/summary.json",
+      "size_bytes": 2766,
+      "storage": "github",
+      "sha256": "ad843d2d5c9ea830930c6d52a833175b85fa1e8ea2f4d5c2e3304121ac15ffbe"
+    },
+    {
+      "path": "runs/official_demos/triceratops/ref_1.bvh",
+      "size_bytes": 58901,
+      "storage": "local_or_drive",
+      "sha256": "685e54421c9400a27b00ba8fcffa2d0da2697062619e7069f7704ec7af9c932f"
+    },
+    {
+      "path": "runs/official_demos/triceratops/ref_1.descriptions.json",
+      "size_bytes": 1179,
+      "storage": "github",
+      "sha256": "31f11030d7931da5f3b3685af79f5c28b851624660a29529b3d83b8ff359adb7"
+    },
+    {
+      "path": "runs/official_demos/triceratops/ref_1.gif",
+      "size_bytes": 356033,
+      "storage": "github",
+      "sha256": "479b302067325d3b58820e88a3a41b2e9cc26f2dcc64ded35d1bbdd53561175e"
+    },
+    {
+      "path": "runs/official_demos/triceratops/ref_1.npz",
+      "size_bytes": 344194,
+      "storage": "local_or_drive",
+      "sha256": "413571776986ed7f7a573ffc409341a66cffd5ed00d31876424e68ba3e991b98"
+    },
+    {
+      "path": "runs/official_demos/triceratops/ref_2.bvh",
+      "size_bytes": 119609,
+      "storage": "local_or_drive",
+      "sha256": "048446034e84e1b4ed6ed06765809bcae05235a52f3ef823370839031110f27f"
+    },
+    {
+      "path": "runs/official_demos/triceratops/ref_2.descriptions.json",
+      "size_bytes": 1179,
+      "storage": "github",
+      "sha256": "31f11030d7931da5f3b3685af79f5c28b851624660a29529b3d83b8ff359adb7"
+    },
+    {
+      "path": "runs/official_demos/triceratops/ref_2.gif",
+      "size_bytes": 778674,
+      "storage": "github",
+      "sha256": "265d51943dde7f9bed815e2a9b5659f3bd97b7e5e294e1468f73bff44ebc2194"
+    },
+    {
+      "path": "runs/official_demos/triceratops/ref_2.npz",
+      "size_bytes": 720382,
+      "storage": "local_or_drive",
+      "sha256": "48cf7181dfb1d9b547a009acd2575ed8866d4927d826272b9b15d18af6e76180"
+    },
+    {
+      "path": "runs/official_demos/triceratops_ref_1.log",
+      "size_bytes": 2656,
+      "storage": "github",
+      "sha256": "a6e95f8a3476d983c5702822d7b05b1bce4e44ca8fa42be642e580db4ebad615"
+    },
+    {
+      "path": "runs/official_demos/triceratops_ref_2.log",
+      "size_bytes": 2657,
+      "storage": "github",
+      "sha256": "54f57a89c7c27e4ca253945a109ea205231b5b99361885edd487b2c00dfb0273"
+    },
+    {
+      "path": "runs/official_demos/viking_worker/ref_1.bvh",
+      "size_bytes": 68100,
+      "storage": "local_or_drive",
+      "sha256": "d484d5556d09a6c14698ac31b2673b58134746da9b7a49271cd8dd3f39cc2b49"
+    },
+    {
+      "path": "runs/official_demos/viking_worker/ref_1.descriptions.json",
+      "size_bytes": 1300,
+      "storage": "github",
+      "sha256": "da0ce4b06b443381b97c8224671a12262027f8d70bc2ce2797cc237dd8e11c0b"
+    },
+    {
+      "path": "runs/official_demos/viking_worker/ref_1.gif",
+      "size_bytes": 244798,
+      "storage": "github",
+      "sha256": "880b44ce9e7d37f59763e2e8dcf655dd74b08d3089bc12c9b537272c71313437"
+    },
+    {
+      "path": "runs/official_demos/viking_worker/ref_1.npz",
+      "size_bytes": 398482,
+      "storage": "local_or_drive",
+      "sha256": "40169dd9c46fbffeb188264d39c853d18ae9a93617affcd6d42f59e2482c76f7"
+    },
+    {
+      "path": "runs/official_demos/viking_worker/ref_2.bvh",
+      "size_bytes": 37062,
+      "storage": "local_or_drive",
+      "sha256": "965c088a7488558982c66122bdaab9b635b1cb3d2297fd46ea3a9fd8dad2dab3"
+    },
+    {
+      "path": "runs/official_demos/viking_worker/ref_2.descriptions.json",
+      "size_bytes": 1300,
+      "storage": "github",
+      "sha256": "da0ce4b06b443381b97c8224671a12262027f8d70bc2ce2797cc237dd8e11c0b"
+    },
+    {
+      "path": "runs/official_demos/viking_worker/ref_2.gif",
+      "size_bytes": 138040,
+      "storage": "github",
+      "sha256": "c7deb54f4da0ccd6d0abfb3d28d49c662b391905cf4cadd8f18444c538dfe0ae"
+    },
+    {
+      "path": "runs/official_demos/viking_worker/ref_2.npz",
+      "size_bytes": 206722,
+      "storage": "local_or_drive",
+      "sha256": "b0866fa2660b53705d5b43be7462199d04662eead708ee3f69ac8d16c3db5067"
+    },
+    {
+      "path": "runs/official_demos/viking_worker_ref_1.log",
+      "size_bytes": 2854,
+      "storage": "github",
+      "sha256": "64ca0d84b6025d7d5ea5ec6ba0cd14c24b4d33619c4b669f9301446389ad897e"
+    },
+    {
+      "path": "runs/official_demos/viking_worker_ref_2.log",
+      "size_bytes": 2854,
+      "storage": "github",
+      "sha256": "6692649f0d5a7cad59d273d9e3167a7723ddcf7d416899e9e1e797a5ee8854ed"
+    },
+    {
+      "path": "runs/official_demos/wolf_lowpoly/ref_1.bvh",
+      "size_bytes": 134364,
+      "storage": "local_or_drive",
+      "sha256": "12826d5a2f9034ae2a20161fb27c7fe7ea1ff22c81bda841ee44d683cd7bea72"
+    },
+    {
+      "path": "runs/official_demos/wolf_lowpoly/ref_1.descriptions.json",
+      "size_bytes": 1256,
+      "storage": "github",
+      "sha256": "990030d91515f9a0f49403c4b6a2c50e13b7e92deacea4e49e26da920465b4ad"
+    },
+    {
+      "path": "runs/official_demos/wolf_lowpoly/ref_1.gif",
+      "size_bytes": 450480,
+      "storage": "github",
+      "sha256": "b79224772007a10ec719bdd8cbfe369d7cc44ded0961e1185e9f820165eddbd3"
+    },
+    {
+      "path": "runs/official_demos/wolf_lowpoly/ref_1.npz",
+      "size_bytes": 798106,
+      "storage": "local_or_drive",
+      "sha256": "da5cd3adce35e4b70114fa2467a74e891f70a1226e2c30837464fad0af0f52b1"
+    },
+    {
+      "path": "runs/official_demos/wolf_lowpoly_ref_1.log",
+      "size_bytes": 3294,
+      "storage": "github",
+      "sha256": "b00a910e86f4340182370553fb2e91b8f6b0801c7ac732eb5d73e63e0b247a58"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-arm-elbow_Dense_T2_dense_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "3320975d46f27cb3ade6710b56023a680c5fc53f99f7bb1a963dfd5befad9029"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-arm-elbow_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "a310abbd60925f153cf0ea2f0e8b4d9e62b07f180dc7cfab3676147db893f1fa"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-arm-elbow_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "017459b84c357b116fc8cc951b09c9a70a1b1417a27042d1044316c96de94063"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-arm-elbow_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "3c900801321313f75fe295c0ada54910587650f33c5a1feccb9b5df321c4a863"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-bending_elbow_Dense_T2_dense_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "60c54330a1dd069b5c3f3556202ea53b3a5b538976032f3edd8de018f447a848"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-bending_elbow_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "eb5551e8b83133a069b6bb3cf0e4160389bfbba12d1a17ecc9136a80934eb2ca"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-bending_elbow_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "82d62d5a9b857c0df50d49a9de55aeebf86f0136c81d38b43de6a24d41ba2446"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-bending_elbow_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "c2b7f332db524cb04b1d10c6f4c2ae5c595f34311b547f1f7ed094b3838535cb"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-idle_Dense_T2_dense_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "22f01d18d74dd2c16077b264ee1f9de021dada80d80170ac37e4c276f78fc296"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-idle_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "1e41151377849cf6805461e4c2f9daeead4dbe4e8f2d8c16b619299176018e72"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-idle_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "f76f74918e8d3c3276baf1846fcfbe3548ada320bca0d40e938282e4043e7d5c"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-idle_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "e1c42aaf4b571a2d6b8908291bb55dd352f611c3ac809ff25c89dc8cf5e3b567"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-leg-knee_Dense_T2_dense_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "65b2db663f46d0f57a2d9cd492a853c5f50f3a589e25fcb3dc0bc9ba7a9988f5"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-leg-knee_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "11b4755c423d811d162b201c84bc203dcd80e851b98b64a2ccf70ca91d8382a5"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-leg-knee_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "cf3b5e05a99ee9dc3d6035b61b4f926ddaee9cb2bae22b1dbf7b0ecca32fdca6"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-leg-knee_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "f5190ce98fcda555d522f218733f070b7cdb31f98d1ff9f3ef98c551c0a676a2"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-lifting_arm_Dense_T2_dense_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "9c7bebbd15b35a35052325e17729151f4bc1a1c28b7f5ec3201eeedff09f7244"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-lifting_arm_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "14de8ac7ff76351e57085a902c8c239b682d66a41bbcd9c09130b2916aa59f53"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-lifting_arm_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "771c6f95fbb75723642dd28de9da32edc118765e4440ecd676e68f76bb1318f8"
+    },
+    {
+      "path": "runs/stage4_60f/d2/standing-lifting_arm_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "393ea7cffb16792b93ed3f73b92ad28dd50f971f515139e890a5886979f773a0"
+    },
+    {
+      "path": "runs/stage4_60f/d2/tpose-arms_Dense_T2_dense_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "e44990f21c53e6983afed3a0915aed35b71c1f7f2bfc885805914c96a54c677e"
+    },
+    {
+      "path": "runs/stage4_60f/d2/tpose-arms_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "184a52be916999f67eb426ca8a3956768e5cd21b429c83ead96ad43f43fd2d76"
+    },
+    {
+      "path": "runs/stage4_60f/d2/tpose-arms_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "4d1f884c5cfc0014e12b3dd37a735c88beda49cd14e96c9613790bbe987dd70c"
+    },
+    {
+      "path": "runs/stage4_60f/d2/tpose-arms_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "3dfe6bae908cc6068be104a3c440503b8bb234e8078babab49a4a844253e5636"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N01_walk_G2_20_T3_body_gap_s42.npz",
+      "size_bytes": 560977,
+      "storage": "local_or_drive",
+      "sha256": "b55c0e796f799306070c53857b68c407f679969b86da22f8611555bd72055773"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N01_walk_G2_20_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "ba12783eaf249fcc11cf3becd1645fb212ef925ae52b04f460daa1cf343e90ac"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N01_walk_G2_20_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "bcba8a8dc72622709bc3f260f175cebbf2e390162f70265f9ffc11e468aaeb7e"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N01_walk_G3_30_T3_body_gap_s42.npz",
+      "size_bytes": 560977,
+      "storage": "local_or_drive",
+      "sha256": "e45c7170e857e1c5aa5340328d7f4aa6affee679d6902883296cdc9700bff1bd"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N01_walk_G3_30_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "3df5f9b470abd60c04845d32461a4792b31dad666cb63ed15eb9160e2f248f50"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N01_walk_G3_30_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "d615b16d22d7a12d6ba73f78a1ed6315e0c547c2f3879d26f3c15ad14c20c920"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N01_walk_G4_45_T3_body_gap_s42.npz",
+      "size_bytes": 560977,
+      "storage": "local_or_drive",
+      "sha256": "adc9b5f8cee8c77e5803a6c4de858d25c57cbaab97e1cfddd88e15ecd593361c"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N01_walk_G4_45_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "06e605d811cf63f96bc28f93d48675d64c043a4e0dc38721652d1bed56c9f993"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N01_walk_G4_45_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "590258b624f692e18b547d40f02cc9ee77aebf5172ebd822e60c6fc5f454b7fc"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N01_walk_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "66230169d7160eb2ec10fb5a065d19ccf52d56c15c8ffea17d260a5d512e1a0f"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N01_walk_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "8f6147232dec079efdebb953bc6613e6dde0588c268c5f5406dc325e06261846"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N01_walk_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "1aa33c7e5c4fdcb017b53f324211846738ecb282f4911915b087434872b5bb44"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N03_jump_G2_20_T3_body_gap_s42.npz",
+      "size_bytes": 560977,
+      "storage": "local_or_drive",
+      "sha256": "e0a31b6ac642010fb6e7ce345330474a9d69ef72be687a73aa2acb1ca78f39df"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N03_jump_G2_20_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "7c17c3c6b2a22515ce2cefff56f77a7a065b8604a7ccec308b6ff91ad45d34e2"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N03_jump_G2_20_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "9def50c857c24f6d0e57562db9c612ce1466f7aaad219d1c17cdcfd697d1902f"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N03_jump_G3_30_T3_body_gap_s42.npz",
+      "size_bytes": 560977,
+      "storage": "local_or_drive",
+      "sha256": "733f267087968978003838281d74f598537a7f321717459db01de8b3279fd512"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N03_jump_G3_30_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "1c105eabb5dbc8570d51a95e3ae053f3a192c6c8ffbfc646813c35841c9c6c72"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N03_jump_G3_30_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "660d5a17977cf6918f03e89bbfba9729006185606f297edc84920e0f46e76acb"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N03_jump_G4_45_T3_body_gap_s42.npz",
+      "size_bytes": 560977,
+      "storage": "local_or_drive",
+      "sha256": "5397acb6aaa2c2d8c5d1dd963856fbec2b0e0677bdb4805fa1305ec77d78943f"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N03_jump_G4_45_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "1caeec71018d035449a6e16d3b3c7f791e45cef8b2d15c7118ddb587763c2b79"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N03_jump_G4_45_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "ee5c92e9e5730362c9174b19885a32b486fcffd2742e5e5e7b79924270eba98d"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N03_jump_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "d107466caec26e1b14d854933df4c4d1a972726e306c502463de2b9731887c23"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N03_jump_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "61bcb213c44ef5ba730387b4c9a1af39aef6473984bdf4ffc787f050b27361c1"
+    },
+    {
+      "path": "runs/stage4_60f/dev/N03_jump_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "bdfa0cc53ba9eabc4b6be81555fbdc653dd1d2803916dd2375512d2794145268"
+    },
+    {
+      "path": "runs/stage4_60f/dev/S03_left_arm_raise_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "f3a46c513eb5b0321541963cbb059fe533d0cbe943fc0831e575e65a760a3b7f"
+    },
+    {
+      "path": "runs/stage4_60f/dev/S03_left_arm_raise_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "ff4bb4cb139ed01f86e8fd74c434563948834d4e73d7e18e1e66b3b7655bdc0e"
+    },
+    {
+      "path": "runs/stage4_60f/dev/S03_left_arm_raise_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "4359c97b6443557f031786e66237f0fbe40012a85ad38afc3c2a6518adb5e5f7"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N01_walk_Dense_T2_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "ef8412f6d7b17add282b68e70e733701713723e1d1312bb06b9e2752195ed363"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N01_walk_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "66230169d7160eb2ec10fb5a065d19ccf52d56c15c8ffea17d260a5d512e1a0f"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N01_walk_K3_9_T4_pchip_t050_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "15f43e394f24325cde189f110397268255e7e638bf518980a6b2c37c9cc09dc2"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N01_walk_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "8f6147232dec079efdebb953bc6613e6dde0588c268c5f5406dc325e06261846"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N01_walk_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "1aa33c7e5c4fdcb017b53f324211846738ecb282f4911915b087434872b5bb44"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N03_jump_Dense_T2_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "33f6faf088f802acc61ad2f73044c26cf407bed6f71f422696a249983d097b56"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N03_jump_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "d107466caec26e1b14d854933df4c4d1a972726e306c502463de2b9731887c23"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N03_jump_K3_9_T4_pchip_t050_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "92f04495a5d866f5b2bb60b6072a43c65781db4c53ac1ab968c38d82fc497944"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N03_jump_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "61bcb213c44ef5ba730387b4c9a1af39aef6473984bdf4ffc787f050b27361c1"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N03_jump_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "bdfa0cc53ba9eabc4b6be81555fbdc653dd1d2803916dd2375512d2794145268"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N06_arm_swing_step_Dense_T2_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "f8c168bd6b575ce7cd3604d1025f73aa3b9ae88ba951e0a1961c90ed428dcd72"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N06_arm_swing_step_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "dcf3b73ebecea472fedc963c5e5751e30c2c09264fa28c78779274f679f117a6"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N06_arm_swing_step_K3_9_T4_pchip_t050_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "fb6f6a0a36e81d9beb0a813026a4aa5352df679b1a657358022110dca4ae37c7"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N06_arm_swing_step_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "1b145fe4482edd6488c10bd606973a2c2bc982fb9563822aa8d51edd3f39b62c"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/N06_arm_swing_step_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "27a5e464b424aa01fa11f00f80eb9a2115766fed7ebfb037ee68239947a7bad1"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S02_standing_idle_Dense_T2_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "feeabc410f2ba54b7b75bc55f857aa9ce3a6d1b7a5f64b32e430b380ab7945fa"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S02_standing_idle_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "e6cff047920ff48dc92bb9524d3130f675812741508d2a24425ea8d9127989ea"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S02_standing_idle_K3_9_T4_pchip_t050_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "2b61bebaea624d0ee4c49d8a63f6e807813f5f4c5af0d3cb84e978811bc4d288"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S02_standing_idle_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "57589bf075600475cbbb14ff9f6a49c60e94191ce0484d3eaeade9c9b3c12672"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S02_standing_idle_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "67c00be70b9b439d12862bad95cdbc959e2ac15cc3db778e5195300b809595e8"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S03_left_arm_raise_Dense_T2_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "e74dd7f9d46601bde06c23b62bab7944d75c06dc1f2b50bb8e93b7d5431415fc"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S03_left_arm_raise_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "f3a46c513eb5b0321541963cbb059fe533d0cbe943fc0831e575e65a760a3b7f"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S03_left_arm_raise_K3_9_T4_pchip_t050_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "96db47343ba77c2147db868aa1ddbfc05e87008a5e94551be872ac8c0d192b2f"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S03_left_arm_raise_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "ff4bb4cb139ed01f86e8fd74c434563948834d4e73d7e18e1e66b3b7655bdc0e"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S03_left_arm_raise_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "4359c97b6443557f031786e66237f0fbe40012a85ad38afc3c2a6518adb5e5f7"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S04_left_elbow_bend_Dense_T2_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "34dc302fa91f1901b7905e5ce819947645d453b8ad7aeae42a7fc06e2ae59282"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S04_left_elbow_bend_K3_9_T3_sparse_s42.npz",
+      "size_bytes": 560965,
+      "storage": "local_or_drive",
+      "sha256": "e7bc8119a5cf0dff6986cf4909546e519a9a3deede42daccbe256e2ae06dc838"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S04_left_elbow_bend_K3_9_T4_pchip_t050_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "ba071372acce43685132333c8d774188e62aea0b1c487eb73ba5fa1bd496f972"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S04_left_elbow_bend_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "a7ffdb7d44c30c617634d42609c258836b4c9f4a1941d13193a5726c31db70a6"
+    },
+    {
+      "path": "runs/stage4_60f/smoke/S04_left_elbow_bend_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "5aad6d7f2e1d52d19c4ecb91c926dc6a0d53507ea46c6ba0cd84660831ddb349"
+    },
+    {
+      "path": "runs/stage4_60f/test/N07_run_G2_20_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "c205a6ad6491efd6a2806f99fc35ba4bed143faf1df36f245a2861b379fb09a1"
+    },
+    {
+      "path": "runs/stage4_60f/test/N07_run_G2_20_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "0c4e8f4ecdf138a4a49250c0edc82fe33206807334088a8a2e445281867c5e4e"
+    },
+    {
+      "path": "runs/stage4_60f/test/N07_run_G2_20_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "1c61418c98f361a5733b7382b0e155a209851600ea3287bec78b44f50f00a325"
+    },
+    {
+      "path": "runs/stage4_60f/test/N07_run_G3_30_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "a118d7d52121311dd2ce78fff872bd4294ac766cd4eacf33a259878da616a48d"
+    },
+    {
+      "path": "runs/stage4_60f/test/N07_run_G3_30_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "65090a02d4900b86a203bd6c9ae0dc98994940fcece20589a4018ae642f8fd6f"
+    },
+    {
+      "path": "runs/stage4_60f/test/N07_run_G3_30_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "f38a212a56ad4e05b626c805c06fb7c70e5744285a1d23a3b88254176c2a5c7b"
+    },
+    {
+      "path": "runs/stage4_60f/test/N07_run_G4_45_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "654f136fe94a94fecdd4ba764d29e7c46c418598f7baaf835afafe70d137ee94"
+    },
+    {
+      "path": "runs/stage4_60f/test/N07_run_G4_45_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "d8e7a7adb1ba74af713882b6030eb43d93f8b4b2e573b554840326772ac5ae2f"
+    },
+    {
+      "path": "runs/stage4_60f/test/N07_run_G4_45_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "19be46a87c6b421f5f17d23cbb561d74d2daa4f99c6ce85178434351843c99cc"
+    },
+    {
+      "path": "runs/stage4_60f/test/N07_run_K3_9_T3_pure_noise_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "51e26ba14ac68bbc708b3238ab8557124c8185942e97fd6a5a618930f2d2b072"
+    },
+    {
+      "path": "runs/stage4_60f/test/N07_run_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "3a06329cb6c895938b0e865f4a83360d7b9bcf617e594760d2a3fa06b3baf769"
+    },
+    {
+      "path": "runs/stage4_60f/test/N07_run_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "0286c3840d07db3e9d6606aece0a12d6b551415ed9cd182989a7a9587268d786"
+    },
+    {
+      "path": "runs/stage4_60f/test/N08_walk_turn_G2_20_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "7db4b7acefbc99961a5c271737463f1314795272dc81ce0ae86d1efabc743e46"
+    },
+    {
+      "path": "runs/stage4_60f/test/N08_walk_turn_G2_20_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "f0614d561c45527ce001af608d9fb0b3c1f2130fa1a1bae510587a65fcedf285"
+    },
+    {
+      "path": "runs/stage4_60f/test/N08_walk_turn_G2_20_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "06d65522a529fd440cf10a250a0dbc07ab0ab9530ff71dba565a1820124a31c2"
+    },
+    {
+      "path": "runs/stage4_60f/test/N08_walk_turn_G3_30_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "a058d2048a995a1e2c4d6d0768600c1ac52bbf82134a3f6c45ba21f42f872eb4"
+    },
+    {
+      "path": "runs/stage4_60f/test/N08_walk_turn_G3_30_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "d6d3214fc51c201851999e1b1940dc73d26f151d25d113a1243842ecbaed0a15"
+    },
+    {
+      "path": "runs/stage4_60f/test/N08_walk_turn_G3_30_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "ad1dd9b7348d548d5a5a2732daa22214902ed1b5822d78e11e7960afdc826e7a"
+    },
+    {
+      "path": "runs/stage4_60f/test/N08_walk_turn_G4_45_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "5e789327cfa878ae8eccb80ecb7c1ed62059eda1b23950ec6df7b83cbb78669a"
+    },
+    {
+      "path": "runs/stage4_60f/test/N08_walk_turn_G4_45_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "634de6d07a9a5fb4ad9c3e026e7a1b3f0344c6c88f6f3e5bf1f5856fb46e3a07"
+    },
+    {
+      "path": "runs/stage4_60f/test/N08_walk_turn_G4_45_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "5502a8c5c276974063d51c294254023b35774c4f1267b7c57f8a52c1158b9196"
+    },
+    {
+      "path": "runs/stage4_60f/test/N08_walk_turn_K3_9_T3_pure_noise_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "597e40ff2813faa28a88ae8b8679ef094f82c9e0d35b461ca42809a8215886bc"
+    },
+    {
+      "path": "runs/stage4_60f/test/N08_walk_turn_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "bc31cd18dcf7faec9cb4535f850a167caa5d900beec08aba84c5177484acc7d5"
+    },
+    {
+      "path": "runs/stage4_60f/test/N08_walk_turn_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "ae5c6fd0a30d71cca1d6d1948e00ed6f2d669c5ab4a6178b4a9032a6a7f578fa"
+    },
+    {
+      "path": "runs/stage4_60f/test/N09_squat_hold_G2_20_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "6af37bb17fd4a14580c48ee4248e12bf42b139b2591d26d305c64ad5a32f2708"
+    },
+    {
+      "path": "runs/stage4_60f/test/N09_squat_hold_G2_20_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "aab1e448ec8806307752e7ecf37b91f8b10227df6f201cdf28ef33edf5426011"
+    },
+    {
+      "path": "runs/stage4_60f/test/N09_squat_hold_G2_20_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "32dfad69a57caca81a129b57f321596d3a3c371a7595f011c9fda9d1003f9bf9"
+    },
+    {
+      "path": "runs/stage4_60f/test/N09_squat_hold_G3_30_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "6b32affe8ee78ee5049a0a3112351338f68c50075b426b093a3f845ceb9ffb97"
+    },
+    {
+      "path": "runs/stage4_60f/test/N09_squat_hold_G3_30_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "33b13e0657204242cb36c81412671c1e47688cb93d76a7d78ee27cb97948cc9c"
+    },
+    {
+      "path": "runs/stage4_60f/test/N09_squat_hold_G3_30_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "418b1a86d162cbf03fe8d0876488bd26e49edf08d9205c912a42ccbcb420df9e"
+    },
+    {
+      "path": "runs/stage4_60f/test/N09_squat_hold_G4_45_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "f04ff9a739d6290f87285198c87f3e4cfb73306877f2c0007ebdc814aaac786c"
+    },
+    {
+      "path": "runs/stage4_60f/test/N09_squat_hold_G4_45_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "beac3ef1195d1df960e0dbb4ac99e53ab9c4f8913048d27478b0e235936f66eb"
+    },
+    {
+      "path": "runs/stage4_60f/test/N09_squat_hold_G4_45_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "2d6052a304c75d395ad7a9f70488c5e14ecb39c18ef20e2bb93926be73e772a2"
+    },
+    {
+      "path": "runs/stage4_60f/test/N09_squat_hold_K3_9_T3_pure_noise_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "cfea9d96fda2a41187a1601c56dc809a0119aa06ac0847c2d4bf1a0fbd56fea4"
+    },
+    {
+      "path": "runs/stage4_60f/test/N09_squat_hold_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "f5b9c436642664b8f5009d0081bce50f19a691967939331bcb16d654dbc4043d"
+    },
+    {
+      "path": "runs/stage4_60f/test/N09_squat_hold_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "df648028dec936b4996bc2ffa8d8028abcab3443de75c1295d54893f93e347a6"
+    },
+    {
+      "path": "runs/stage4_60f/test/N10_jump_forward_G2_20_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "152ff54e0ebb840468eab2f5188d1177c049c359be25fb65a1d0bf115ab63822"
+    },
+    {
+      "path": "runs/stage4_60f/test/N10_jump_forward_G2_20_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "719596f664b3b06362a10b7deae25a5dcd8f25b577b9f685cdac229a41e875ff"
+    },
+    {
+      "path": "runs/stage4_60f/test/N10_jump_forward_G2_20_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "dbca797e936f49b7f8ff4b5f8641de4f7048fe92b611df35c710c29848a608aa"
+    },
+    {
+      "path": "runs/stage4_60f/test/N10_jump_forward_G3_30_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "6e7d1f3bc8689423de568db0d75359381e24b0c1f0237c87ac87f56c142a0659"
+    },
+    {
+      "path": "runs/stage4_60f/test/N10_jump_forward_G3_30_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "a940887f78ccfefb71806d9de0d3b20d547558075d32b41a7e3eab667c8abbed"
+    },
+    {
+      "path": "runs/stage4_60f/test/N10_jump_forward_G3_30_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "0629f16726f354ee4711cf8dfc7f460788bca9dba09cc0e06d8655d36ad39655"
+    },
+    {
+      "path": "runs/stage4_60f/test/N10_jump_forward_G4_45_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "9fa527ac7f3eb014f0143af275d09a4a09b92162cec99b118fa51815caabc645"
+    },
+    {
+      "path": "runs/stage4_60f/test/N10_jump_forward_G4_45_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "3638edb9f92bd08aaa9a574bbd23dc463020127cc2ac7220c15c82f4f1490f2c"
+    },
+    {
+      "path": "runs/stage4_60f/test/N10_jump_forward_G4_45_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "010366b6e299cb45a6fd3514626bda8f3fb0ea995949550406b01784c073868f"
+    },
+    {
+      "path": "runs/stage4_60f/test/N10_jump_forward_K3_9_T3_pure_noise_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "b3baebd5c709b032ecd7995211de5e4846275e9318d30aed2af915e3d76ed90e"
+    },
+    {
+      "path": "runs/stage4_60f/test/N10_jump_forward_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "bd6c9502f61114c1a9023dd8dc9d409b8030f3e049c6e85e8df69f3a0e6ef0fc"
+    },
+    {
+      "path": "runs/stage4_60f/test/N10_jump_forward_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "3c1b13c5b8012a39a082d52ad2d7019e5f99c61d8cbfbbefa3b58ecea1e63513"
+    },
+    {
+      "path": "runs/stage4_60f/test/N11_wave_left_G2_20_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "80668bb943c71369d680f8a1e55f737bd6b24d9abe6c358571839ef39fec36ca"
+    },
+    {
+      "path": "runs/stage4_60f/test/N11_wave_left_G2_20_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "703b8aa72f088e2481804087cc243a31f74bf052fe8398aea68228516a52a798"
+    },
+    {
+      "path": "runs/stage4_60f/test/N11_wave_left_G2_20_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "1a79953ff748c92ef156b7fdd4f27fd3d7782323f55ee0b7e63061edc19c0fff"
+    },
+    {
+      "path": "runs/stage4_60f/test/N11_wave_left_G3_30_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "6a143814e148b6a954c3b6c6b03ff3974db13f56b8cb0ce6f05844de56c4c502"
+    },
+    {
+      "path": "runs/stage4_60f/test/N11_wave_left_G3_30_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "2c181b556895a5663afc8e1656d244fd9e0cd11e4e995eda4997a2a971ca8fd1"
+    },
+    {
+      "path": "runs/stage4_60f/test/N11_wave_left_G3_30_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "7a4b30e677c7471293fc7381029d06e420761742e5ff436379db500decaddddd"
+    },
+    {
+      "path": "runs/stage4_60f/test/N11_wave_left_G4_45_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "f4a5a3f7bb3200a341b9c9f30aa34fe45d61f77910fe05504c1473bd857e59bc"
+    },
+    {
+      "path": "runs/stage4_60f/test/N11_wave_left_G4_45_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "1aed8b862d0174bac98e6e1dbd46f24fd843063effe624c99f58e6ffcbf2169b"
+    },
+    {
+      "path": "runs/stage4_60f/test/N11_wave_left_G4_45_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "63d17099691883c8e000ba4bd0440090f3fc17d330746b5be43e5ede3924d926"
+    },
+    {
+      "path": "runs/stage4_60f/test/N11_wave_left_K3_9_T3_pure_noise_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "fff8c580f499515670bd4e0b73f23b847b85f6628e5d0e3d6baf2c6d6f02bc46"
+    },
+    {
+      "path": "runs/stage4_60f/test/N11_wave_left_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "83e6124f7b6d47e77d8030fa244904868ecdbf91aa27d09c79eb6f8a4e2762aa"
+    },
+    {
+      "path": "runs/stage4_60f/test/N11_wave_left_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "0f623fc2ba669844810237121db14143b8e8d2bda0d23f3e61b4b25f392e9658"
+    },
+    {
+      "path": "runs/stage4_60f/test/N12_punch_kick_G2_20_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "48fe6725ec85273ccc7540e8cac4d5acbc8a9a676d297c018fcbbe6669fe4403"
+    },
+    {
+      "path": "runs/stage4_60f/test/N12_punch_kick_G2_20_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "2b1c7196bebfb24fe6c3f9a82efd41201a0efa8b8380fa9d68f8f7536988f5e4"
+    },
+    {
+      "path": "runs/stage4_60f/test/N12_punch_kick_G2_20_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "2e000bf8150d3444145768eb0b6a0a35e709254b8050bed71404eff604829f48"
+    },
+    {
+      "path": "runs/stage4_60f/test/N12_punch_kick_G3_30_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "5578c37c3e4b11b8729712d6125a074037dfe34847736b19e5163981a052ade5"
+    },
+    {
+      "path": "runs/stage4_60f/test/N12_punch_kick_G3_30_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "fe3c60aa55e0fd683347fc00d8647c4ce52aa3b8d9fb3ebd0f92bd220737c706"
+    },
+    {
+      "path": "runs/stage4_60f/test/N12_punch_kick_G3_30_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "5cafe6471169f0a709ec51d147e2d04f65816c46e803a7eb670abbc7fcd49a0c"
+    },
+    {
+      "path": "runs/stage4_60f/test/N12_punch_kick_G4_45_T3_pure_noise_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "f7c109cd8a74371ff5a968efdb6986a3683aac5dc66a43a576cd8b30b76ebf5c"
+    },
+    {
+      "path": "runs/stage4_60f/test/N12_punch_kick_G4_45_T4_pchip_t075_s42.npz",
+      "size_bytes": 560985,
+      "storage": "local_or_drive",
+      "sha256": "462f119528835a9a6ad03015c1e799be989c763d4c1ef9c4c8acd25839a7513c"
+    },
+    {
+      "path": "runs/stage4_60f/test/N12_punch_kick_G4_45_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "36a36a9d3ae09a3b3366e0ce1c47eab287d390c2508a13cd9b2a67ce884504c1"
+    },
+    {
+      "path": "runs/stage4_60f/test/N12_punch_kick_K3_9_T3_pure_noise_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "fd2220706f720aa2c8b9b752b95cedabe819fa05082c8cd897c7397578c4b15e"
+    },
+    {
+      "path": "runs/stage4_60f/test/N12_punch_kick_K3_9_T4_pchip_t075_s42.npz",
+      "size_bytes": 560981,
+      "storage": "local_or_drive",
+      "sha256": "8c9cd8bc9a42e2a6fd2219677d1468ac4831bc1526ac86166d2cf3908a36f3ae"
+    },
+    {
+      "path": "runs/stage4_60f/test/N12_punch_kick_K3_9_T4_pchip_t075_s42_R5.npz",
+      "size_bytes": 333414,
+      "storage": "local_or_drive",
+      "sha256": "29c1db5aa7037d7978cf9d221cbb2128106c03f99ef25684fd438a5a848fecd7"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-arm-elbow_T2_topx_dense_s42.npz",
+      "size_bytes": 1951523,
+      "storage": "local_or_drive",
+      "sha256": "5c627c94b1e43ef82d48cfbeb6ce2c8bbe374d97f3318e3b2af80e6f19e5764c"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-arm-elbow_T3_topx_sparse_s42.npz",
+      "size_bytes": 1951523,
+      "storage": "local_or_drive",
+      "sha256": "d209fb6f44224c5b806f2cea6f6d4125245083a1ce316f9f5ee98725be833259"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-arm-elbow_T4_topx_pchip_t075_R5_s42.npz",
+      "size_bytes": 1155430,
+      "storage": "local_or_drive",
+      "sha256": "d6b3f84bd1e0f095fc661cb790e9b8999bd836f6935ece1600cea08381a7847e"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-arm-elbow_T4_topx_pchip_t075_s42.npz",
+      "size_bytes": 1951523,
+      "storage": "local_or_drive",
+      "sha256": "314f8021127bd7a0f7cfc53648ac760dcb75b6a4e3413517c8d4784b36bd5385"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-bending_elbow_T2_topx_dense_s42.npz",
+      "size_bytes": 1631203,
+      "storage": "local_or_drive",
+      "sha256": "36857e635a01e01f99df0c32220923e86fa684001c31804fbdc1425e3ef94fc3"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-bending_elbow_T3_topx_sparse_s42.npz",
+      "size_bytes": 1631203,
+      "storage": "local_or_drive",
+      "sha256": "c98dff43d8981be6ec17abc3f7b42350b47e75a281cc3606b07d8282382bf25c"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-bending_elbow_T4_topx_pchip_t075_R5_s42.npz",
+      "size_bytes": 966150,
+      "storage": "local_or_drive",
+      "sha256": "906882909c34a2eebd99083352d343e73441f9cb813e39adc0d2931d53fe3947"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-bending_elbow_T4_topx_pchip_t075_s42.npz",
+      "size_bytes": 1631203,
+      "storage": "local_or_drive",
+      "sha256": "69fba8b77fee06b117085c40680f867ecbb91ddfab0e19a5cd56883328a7325f"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-idle_T2_topx_dense_s42.npz",
+      "size_bytes": 1063779,
+      "storage": "local_or_drive",
+      "sha256": "a1f3cab2e07f76d8696f876fa18b884ad9d38c1c7897b319bb23241ce7522ea6"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-idle_T3_topx_sparse_s42.npz",
+      "size_bytes": 1063779,
+      "storage": "local_or_drive",
+      "sha256": "d5503ae867e1559793214bdce877c75b27cab899ccddece7c0d5fac3fb487a79"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-idle_T4_topx_pchip_t075_R5_s42.npz",
+      "size_bytes": 630854,
+      "storage": "local_or_drive",
+      "sha256": "d50613c2eaa2441c4fc3f6d6748c4fd69b3e13b6333606069803f75edc1b0522"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-idle_T4_topx_pchip_t075_s42.npz",
+      "size_bytes": 1063779,
+      "storage": "local_or_drive",
+      "sha256": "34c2e379b169de8b3e4d1a06666b879bc19d7e510c7a00751e3747b9c4f3f745"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-leg-knee_T2_topx_dense_s42.npz",
+      "size_bytes": 1622051,
+      "storage": "local_or_drive",
+      "sha256": "22947583e73618df648163168d0e14dcba0a232e016d98cb2fa080ed8e4bffef"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-leg-knee_T3_topx_sparse_s42.npz",
+      "size_bytes": 1622051,
+      "storage": "local_or_drive",
+      "sha256": "64aad48b3ef5aa5dfe5427a1d612c433e80c125d259821461840fc65830edd4d"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-leg-knee_T4_topx_pchip_t075_R5_s42.npz",
+      "size_bytes": 960742,
+      "storage": "local_or_drive",
+      "sha256": "8fcd8be7137445682f1ce9b42d6a2ab61ebb75219da007efb78c81c2ea091850"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-leg-knee_T4_topx_pchip_t075_s42.npz",
+      "size_bytes": 1622051,
+      "storage": "local_or_drive",
+      "sha256": "e7e7a4b311ae03023e5b7ae2a786e96d9aab2c0554b8974dc6890dc47dd0abb9"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-lifting_arm_T2_topx_dense_s42.npz",
+      "size_bytes": 1191907,
+      "storage": "local_or_drive",
+      "sha256": "4125732e4b9e55d69766e1db521dc2c7edb1592ceee37dc3cdb0608fae3950a0"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-lifting_arm_T3_topx_sparse_s42.npz",
+      "size_bytes": 1191907,
+      "storage": "local_or_drive",
+      "sha256": "bf854a5875e95b727cb48242f53e7643d074951971335bdf2bc33797146e473a"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-lifting_arm_T4_topx_pchip_t075_R5_s42.npz",
+      "size_bytes": 706566,
+      "storage": "local_or_drive",
+      "sha256": "7d1b1f2a56b29b31f7e4444ac973904abb20fdee1b3c379d2be4ac81e61983ba"
+    },
+    {
+      "path": "runs/stage5_longseq/standing-lifting_arm_T4_topx_pchip_t075_s42.npz",
+      "size_bytes": 1191907,
+      "storage": "local_or_drive",
+      "sha256": "92376e3e6803875ff313bf66d86413407c36707f1f4d445118be93e96ce30461"
+    },
+    {
+      "path": "runs/stage5_longseq/tpose-arms_T2_topx_dense_s42.npz",
+      "size_bytes": 2033891,
+      "storage": "local_or_drive",
+      "sha256": "e34f77fd2e3c6900c788fec36f43a84fd779645c7004e86f02d5c24cbf648e4e"
+    },
+    {
+      "path": "runs/stage5_longseq/tpose-arms_T3_topx_sparse_s42.npz",
+      "size_bytes": 2033891,
+      "storage": "local_or_drive",
+      "sha256": "e0a881a4bc42b4043cb3dbaa8c76b2ffcbae7e8b6be5b77a021eaaaf28f2f444"
+    },
+    {
+      "path": "runs/stage5_longseq/tpose-arms_T4_topx_pchip_t075_R5_s42.npz",
+      "size_bytes": 1204102,
+      "storage": "local_or_drive",
+      "sha256": "d6e3c67551bc485b5a93f39984d6bcfe51f00f55778a2f2b0f12aa1312ae240b"
+    },
+    {
+      "path": "runs/stage5_longseq/tpose-arms_T4_topx_pchip_t075_s42.npz",
+      "size_bytes": 2033891,
+      "storage": "local_or_drive",
+      "sha256": "777156cf22c58956ebd066c9da55718acd643b6862037f4716a72de852bfdda2"
+    },
+    {
+      "path": "runs/T1_native_xbot52/crawling_swim_s42.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "838074dd89af04b174f12042dd08dd8d4082020cdf1f4b4cac8466414265c639"
+    },
+    {
+      "path": "runs/T1_native_xbot52/crawling_swim_s43.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "ccf6c449f01acbe9242fd38e15e63b83d0196ada2cf5b24b9d45351384bbbc41"
+    },
+    {
+      "path": "runs/T1_native_xbot52/viking_crouch_fall_s42.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "89c0614b2fbbc3c86b9b93ac4d4194d90fbf532f20b798ba0a71cc1ee4ef2b63"
+    },
+    {
+      "path": "runs/T1_native_xbot52/viking_crouch_fall_s43.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "27fb9d475415246c508a61a63ef5d0ea9f2feabe02993e0f20a855f12af2a444"
+    },
+    {
+      "path": "runs/T1_native_xbot52/zero_text_uncond_s42.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "05b0724abd1ae573c6f99c75bb9376d9fbce15f1b6480910c352482ae543d1a7"
+    },
+    {
+      "path": "runs/T1_native_xbot52/zero_text_uncond_s43.npz",
+      "size_bytes": 560419,
+      "storage": "local_or_drive",
+      "sha256": "fc574575fcccbc8d6c22571cc770faa7de2bc0229ef3b912a801bda562e8ad01"
+    },
+    {
+      "path": "scripts/__pycache__/box2topx_adapter.cpython-310.pyc",
+      "size_bytes": 19134,
+      "storage": "local_or_drive",
+      "sha256": "c43f1e7a6b72065fa5a0b33cfe7040e05935c07b96aced06cee4a80ffe878a5a"
+    },
+    {
+      "path": "scripts/analyze_and_plot.py",
+      "size_bytes": 10722,
+      "storage": "github",
+      "sha256": "59f943c20da1be6765325bd4dbe3634166ba39c486513920da16d51278c8013b"
+    },
+    {
+      "path": "scripts/blender_jobs.json",
+      "size_bytes": 2822,
+      "storage": "github",
+      "sha256": "66b7b0aa515ca8d1355fcf261149dd93bd915672c51ec2daf1369b549641ec18"
+    },
+    {
+      "path": "scripts/box2topx_adapter.py",
+      "size_bytes": 21858,
+      "storage": "github",
+      "sha256": "127f9ff4ca6dfb8221761424bfba273299b59baf37259a534dc5a8f25d0b5dea"
+    },
+    {
+      "path": "scripts/build_manifest.py",
+      "size_bytes": 1412,
+      "storage": "github",
+      "sha256": "a98dafffaeef2c4c884045c8b3ac86039108b6859cfec27264136dd3e0c58c70"
+    },
+    {
+      "path": "scripts/diag_rot_err.py",
+      "size_bytes": 2611,
+      "storage": "github",
+      "sha256": "35e7f905a1a0d6b44a3ccf16a694df5b8bb2694cc2e208d17a1c0e5561bfeae3"
+    },
+    {
+      "path": "scripts/export_blender_topx.py",
+      "size_bytes": 5445,
+      "storage": "github",
+      "sha256": "2a1ffdeaacb8261c016c08f8fdc2368f3dca512d1fa7f77f2745a4035664cd26"
+    },
+    {
+      "path": "scripts/inspect_inputs.py",
+      "size_bytes": 2863,
+      "storage": "github",
+      "sha256": "e152d240a7a039e70d8e4ed244be3c635477dc298bf0671aeb3c0a85b09e4e38"
+    },
+    {
+      "path": "scripts/inspect_joint_sem_sources.py",
+      "size_bytes": 1112,
+      "storage": "github",
+      "sha256": "1adcbac6c765e60481b6e070599be22480a89d57dd9dfa080cc1134cf9600337"
+    },
+    {
+      "path": "scripts/inspect_ref_metrics.py",
+      "size_bytes": 1006,
+      "storage": "github",
+      "sha256": "96dd0222d965cb410f78cba459e9b89788c76d7d7822fb47deea3f1246f97698"
+    },
+    {
+      "path": "scripts/make_blender_jobs.py",
+      "size_bytes": 1902,
+      "storage": "github",
+      "sha256": "6ef9c5587bf957e1b7fa6a3d55676592647fef6e7f1dd68872f86b82d5e520fd"
+    },
+    {
+      "path": "scripts/render_box2topx_videos.py",
+      "size_bytes": 9832,
+      "storage": "github",
+      "sha256": "4a553a0dc586b49d5d44f01d6d4d8ebd51b7a6c386b65cf463e56cf263d1dd19"
+    },
+    {
+      "path": "scripts/run_stage1_demos.py",
+      "size_bytes": 3159,
+      "storage": "github",
+      "sha256": "4c22bcfed6eb7af4f56c4e8de99debb08a705ca7a2835811e74ebf2446cbdffd"
+    },
+    {
+      "path": "scripts/run_stage3_full_lock.py",
+      "size_bytes": 6455,
+      "storage": "github",
+      "sha256": "ba109c224c9a47dd891911d6d82044686c8752ff4f6be111a30811e6621a2ac9"
+    },
+    {
+      "path": "scripts/run_stage4_60f.py",
+      "size_bytes": 18768,
+      "storage": "github",
+      "sha256": "4f8c9b29107e3f338b7de0b5387fad35982c28eafd07389a9efe46547f1cf031"
+    },
+    {
+      "path": "scripts/run_stage5_longseq.py",
+      "size_bytes": 12002,
+      "storage": "github",
+      "sha256": "93d90713e999273e7d8e9b6feeaaa00151e467cbf1462ac15091183065d5be66"
+    },
+    {
+      "path": "scripts/select_frozen_t_start.py",
+      "size_bytes": 1583,
+      "storage": "github",
+      "sha256": "71aecc45d667812ac56fd94bf6878a0897753d2bb800ae3d75cdda50fb31f1c7"
+    },
+    {
+      "path": "scripts/upload_to_feishu_drive.py",
+      "size_bytes": 10050,
+      "storage": "github",
+      "sha256": "541a4f8e918aa66389854a6828f6e11ae0308bbcd2d8feb7456e48d1503e68ee"
+    },
+    {
+      "path": "scripts/verify_env_and_xbot.py",
+      "size_bytes": 2562,
+      "storage": "github",
+      "sha256": "3a059144d3b5ff6f259c703851b944b3dddba858f4d3314611ac8f764407abb1"
+    },
+    {
+      "path": "scripts/verify_stage3_roundtrip.py",
+      "size_bytes": 6158,
+      "storage": "github",
+      "sha256": "1e163ba5a8e545440a540c11cd9b37bcd16177af7e8438106d4306afef15a347"
+    },
+    {
+      "path": "TASK.md",
+      "size_bytes": 1141,
+      "storage": "github",
+      "sha256": "fa9f4050cc0c29666604aee25576a124a6bb2d4d47759c0c5ae29d43baa81ee3"
+    }
+  ],
+  "file_summary": {
+    "total_files": 349,
+    "total_bytes": 266003719,
+    "github_files": 97,
+    "github_bytes": 7218494,
+    "local_only_files": 252,
+    "local_only_bytes": 258785225,
+    "large_github_files": []
+  }
+}

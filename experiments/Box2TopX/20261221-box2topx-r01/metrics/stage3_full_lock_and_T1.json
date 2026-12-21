@@ -1,0 +1,249 @@
+{
+  "all_pass": true,
+  "full_lock": [
+    {
+      "clip": "S01_tpose_idle",
+      "seed": 42,
+      "fk_rms_BU": 5.706872240557358e-09,
+      "direct_minus_fk_max_BU": 6.776060623714386e-08,
+      "rot_max_deg": 0.0,
+      "degenerate_6d": 0,
+      "elapsed_s": 12.27,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S01_tpose_idle",
+      "seed": 43,
+      "fk_rms_BU": 5.706872240557358e-09,
+      "direct_minus_fk_max_BU": 6.776060623714386e-08,
+      "rot_max_deg": 0.0,
+      "degenerate_6d": 0,
+      "elapsed_s": 10.89,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S02_standing_idle",
+      "seed": 42,
+      "fk_rms_BU": 6.746324860032201e-09,
+      "direct_minus_fk_max_BU": 6.548051034727109e-08,
+      "rot_max_deg": 1.7075472925031877e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 10.9,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S02_standing_idle",
+      "seed": 43,
+      "fk_rms_BU": 6.746324860032201e-09,
+      "direct_minus_fk_max_BU": 6.548051034727109e-08,
+      "rot_max_deg": 1.7075472925031877e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 11.01,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S03_left_arm_raise",
+      "seed": 42,
+      "fk_rms_BU": 7.252857892475484e-09,
+      "direct_minus_fk_max_BU": 7.141296554102894e-08,
+      "rot_max_deg": 2.9575586669421963e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 11.11,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S03_left_arm_raise",
+      "seed": 43,
+      "fk_rms_BU": 7.252857892475484e-09,
+      "direct_minus_fk_max_BU": 7.141296554102894e-08,
+      "rot_max_deg": 2.9575586669421963e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 10.95,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S04_left_elbow_bend",
+      "seed": 42,
+      "fk_rms_BU": 6.450740970804676e-09,
+      "direct_minus_fk_max_BU": 7.9460343582749e-08,
+      "rot_max_deg": 2.4148365394514667e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 10.82,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S04_left_elbow_bend",
+      "seed": 43,
+      "fk_rms_BU": 6.450740970804676e-09,
+      "direct_minus_fk_max_BU": 7.9460343582749e-08,
+      "rot_max_deg": 2.4148365394514667e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 10.7,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S05_left_arm_elbow_compound",
+      "seed": 42,
+      "fk_rms_BU": 6.886816211103722e-09,
+      "direct_minus_fk_max_BU": 7.61825100781266e-08,
+      "rot_max_deg": 2.9575586669421963e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 10.76,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S05_left_arm_elbow_compound",
+      "seed": 43,
+      "fk_rms_BU": 6.886816211103722e-09,
+      "direct_minus_fk_max_BU": 7.61825100781266e-08,
+      "rot_max_deg": 2.9575586669421963e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 10.73,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S06_right_leg_knee",
+      "seed": 42,
+      "fk_rms_BU": 5.203275234169063e-09,
+      "direct_minus_fk_max_BU": 6.548051012522649e-08,
+      "rot_max_deg": 2.9575586669421963e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 10.8,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S06_right_leg_knee",
+      "seed": 43,
+      "fk_rms_BU": 5.203275234169063e-09,
+      "direct_minus_fk_max_BU": 6.548051012522649e-08,
+      "rot_max_deg": 2.9575586669421963e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 10.98,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S07_tpose_dual_arms_opposite",
+      "seed": 42,
+      "fk_rms_BU": 6.253279831420429e-09,
+      "direct_minus_fk_max_BU": 1.0458605270713406e-07,
+      "rot_max_deg": 2.9575586669421963e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 11.71,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S07_tpose_dual_arms_opposite",
+      "seed": 43,
+      "fk_rms_BU": 6.253279831420429e-09,
+      "direct_minus_fk_max_BU": 1.0458605270713406e-07,
+      "rot_max_deg": 2.9575586669421963e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 11.54,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S08_root_translate_yaw",
+      "seed": 42,
+      "fk_rms_BU": 1.4907775413702493e-08,
+      "direct_minus_fk_max_BU": 7.687440101156184e-08,
+      "rot_max_deg": 3.4150945850063755e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 11.45,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    },
+    {
+      "clip": "S08_root_translate_yaw",
+      "seed": 43,
+      "fk_rms_BU": 1.4907775413702493e-08,
+      "direct_minus_fk_max_BU": 7.687440101156184e-08,
+      "rot_max_deg": 3.4150945850063755e-06,
+      "degenerate_6d": 0,
+      "elapsed_s": 11.68,
+      "peak_vram_mb": 644.6,
+      "pass": true
+    }
+  ],
+  "T1_native_xbot52": [
+    {
+      "prompt": "zero_text_uncond",
+      "seed": 42,
+      "cfg_text": 1.0,
+      "is_official_native": true,
+      "direct_minus_fk_max_over_srig": 0.0097,
+      "direct_minus_fk_rms_BU": 0.0054,
+      "degenerate_6d": 0,
+      "elapsed_s": 11.45,
+      "peak_vram_mb": 644.3
+    },
+    {
+      "prompt": "zero_text_uncond",
+      "seed": 43,
+      "cfg_text": 1.0,
+      "is_official_native": true,
+      "direct_minus_fk_max_over_srig": 0.0094,
+      "direct_minus_fk_rms_BU": 0.0038,
+      "degenerate_6d": 0,
+      "elapsed_s": 11.63,
+      "peak_vram_mb": 644.3
+    },
+    {
+      "prompt": "viking_crouch_fall",
+      "seed": 42,
+      "cfg_text": 2.0,
+      "is_official_native": true,
+      "direct_minus_fk_max_over_srig": 0.0164,
+      "direct_minus_fk_rms_BU": 0.0076,
+      "degenerate_6d": 0,
+      "elapsed_s": 23.16,
+      "peak_vram_mb": 646.0
+    },
+    {
+      "prompt": "viking_crouch_fall",
+      "seed": 43,
+      "cfg_text": 2.0,
+      "is_official_native": true,
+      "direct_minus_fk_max_over_srig": 0.0105,
+      "direct_minus_fk_rms_BU": 0.0051,
+      "degenerate_6d": 0,
+      "elapsed_s": 22.95,
+      "peak_vram_mb": 646.0
+    },
+    {
+      "prompt": "crawling_swim",
+      "seed": 42,
+      "cfg_text": 2.0,
+      "is_official_native": true,
+      "direct_minus_fk_max_over_srig": 0.0112,
+      "direct_minus_fk_rms_BU": 0.0052,
+      "degenerate_6d": 0,
+      "elapsed_s": 22.95,
+      "peak_vram_mb": 646.0
+    },
+    {
+      "prompt": "crawling_swim",
+      "seed": 43,
+      "cfg_text": 2.0,
+      "is_official_native": true,
+      "direct_minus_fk_max_over_srig": 0.0108,
+      "direct_minus_fk_rms_BU": 0.0054,
+      "degenerate_6d": 0,
+      "elapsed_s": 22.95,
+      "peak_vram_mb": 646.0
+    }
+  ]
+}

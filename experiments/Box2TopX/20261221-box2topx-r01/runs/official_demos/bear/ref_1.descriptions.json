@@ -1,0 +1,22 @@
+{
+ "CATRigPelvis_00": "Hips joint.",
+ "CATRigLLeg1_01": "Left Thigh joint.",
+ "CATRigSpine1_04": "Spine joint.",
+ "CATRigRLeg1.001_017": "Right Thigh joint.",
+ "CATRigLLeg2_02": "Left Shin joint.",
+ "CATRigSpine2_05": "Spine joint.",
+ "CATRigRLeg2.001_018": "Right Shin joint.",
+ "CATRigLLegAnkle_03": "Left Ankle joint.",
+ "CATRigChest_06": "Chest joint.",
+ "CATRigRLegAnkle.001_019": "Right Ankle joint.",
+ "CATRigLLeg1.001_07": "Left Thigh joint.",
+ "CATRigRLeg1_010": "Right Thigh joint.",
+ "CATRigNeck_013": "Neck joint.",
+ "CATRigLLeg2.001_08": "Left Shin joint.",
+ "CATRigRLeg2_011": "Right Shin joint.",
+ "CATRigHeas_014": "Head joint.",
+ "CATRigLLegAnkle.001_09": "Left Ankle joint.",
+ "CATRigRLegAnkle_012": "Right Ankle joint.",
+ "CATRigLEar_015": "Left Ear joint.",
+ "CATRigHeasBone002_016": "Head joint."
+}

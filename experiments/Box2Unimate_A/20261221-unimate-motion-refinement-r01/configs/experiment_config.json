@@ -1,0 +1,24 @@
+{
+  "experiment_id": "20261221-unimate-motion-refinement-r01",
+  "target_skeleton": "X-Bot 52 joints (Mixamo, original T-pose rest pose preserved)",
+  "reference_experiment": "experiments/Box2Unimate_A/20261220-unimate-condition-validation-r01",
+  "model_dir": "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3",
+  "checkpoint": "checkpoints/checkpoint_step_150000.pt",
+  "checkpoint_sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6",
+  "fps": 30,
+  "window_features": 60,
+  "window_input_poses": 61,
+  "flow_path": "ICPlan LINEAR: x_t = t * x1 + (1 - t) * eps (t=0 noise -> t=1 clean data)",
+  "datasets": {
+    "D1": "8 synthetic digital GT clips (S01-S08)",
+    "D2": "6 real Simple_Test win60 M5 Direct IK proxy clips (NOT optical MoCap GT)",
+    "D3_dev": "6 independent DancingBox HumanML3D natural motions (N01-N06, used for dev/tuning)",
+    "D3_test": "6 independent DancingBox HumanML3D natural motions (N07-N12, strictly held out)"
+  },
+  "exp1_keyframe_counts": [30, 15, 9, 4, 2],
+  "exp2_gap_lengths": [10, 20, 30, 45],
+  "exp2_scopes": ["full_body", "left_arm", "right_leg"],
+  "exp3_t_start_ablation": [0.75, 0.50, 0.25, 0.00],
+  "dev_seeds": [42, 43],
+  "heldout_seeds": [42, 43, 44, 45]
+}

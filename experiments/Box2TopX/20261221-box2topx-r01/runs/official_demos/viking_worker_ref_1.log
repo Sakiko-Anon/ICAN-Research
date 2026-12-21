@@ -1,0 +1,37 @@
+[topx] axes: 24/24 side-named joints lie on their named side of the model's frame (+X = left)
+[topx] rig ref_1: J=30, s_rig=181, rest height 126.7 (extent x 126 y 127 z 28.2; +Y up, +Z forward, +X left)
+[topx] joint descriptions: {'file': 30}
+    root.x_01                                [file     ] the root joint at the base of a bipedal skeleton
+    spine_01.x_014                           [file     ] Spine joint.
+    thigh_stretch.l_02                       [file     ] Left Thigh joint.
+    thigh_stretch.r_08                       [file     ] Right Thigh joint.
+    spine_02.x_015                           [file     ] Spine joint.
+    leg_stretch.l_03                         [file     ] Left Shin joint.
+    thigh_twist.l_07                         [file     ] Left Thigh Twist joint.
+    leg_stretch.r_09                         [file     ] Right Shin joint.
+    thigh_twist.r_013                        [file     ] Right Thigh Twist joint.
+    spine_03.x_016                           [file     ] Spine joint.
+    foot.l_04                                [file     ] Left Foot joint.
+    leg_twist.l_06                           [file     ] Left Shin Twist joint.
+    foot.r_010                               [file     ] Right Foot joint.
+    leg_twist.r_012                          [file     ] Right Shin Twist joint.
+    neck.x_017                               [file     ] Neck joint.
+    shoulder.l_025                           [file     ] Left Shoulder joint.
+    shoulder.r_019                           [file     ] Right Shoulder joint.
+    toes_01.l_05                             [file     ] Left Toe joint.
+    toes_01.r_011                            [file     ] Right Toe joint.
+    head.x_018                               [file     ] Head joint.
+    arm_stretch.l_026                        [file     ] Left Upper Arm joint.
+    arm_stretch.r_020                        [file     ] Right Upper Arm joint.
+    arm_twist.l_00                           [file     ] Left Upper Arm Twist joint.
+    forearm_stretch.l_027                    [file     ] Left Forearm joint.
+    arm_twist.r_024                          [file     ] Right Upper Arm Twist joint.
+    forearm_stretch.r_021                    [file     ] Right Forearm joint.
+    forearm_twist.l_029                      [file     ] Left Forearm Twist joint.
+    hand.l_028                               [file     ] Left Hand joint.
+    forearm_twist.r_023                      [file     ] Right Forearm Twist joint.
+    hand.r_022                               [file     ] Right Hand joint.
+[topx] generated 68 frames; |direct - fk| max 0.034 x s_rig; degenerate 6D cells 0
+[topx] wrote /mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/official_demos/viking_worker/ref_1.npz / .gif / .bvh (BVH read-back FK error 1.6e-08 x s_rig)
+
+--- STDERR ---

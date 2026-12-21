@@ -1,0 +1,35 @@
+[topx] axes: 20/20 side-named joints lie on their named side of the model's frame (+X = left)
+[topx] rig ref_1: J=28, s_rig=117.6, rest height 70.21 (extent x 20.8 y 70.2 z 92; +Y up, +Z forward, +X left)
+[topx] joint descriptions: {'file': 28}
+    Bip01_Pelvis_02                          [file     ] Hips joint.
+    BN_Tail_01_03                            [file     ] Tail joint.
+    Bip01_Spine_04                           [file     ] Spine joint.
+    Bip01_R_Thigh_05                         [file     ] Right Thigh joint.
+    Bip01_L_Thigh_010                        [file     ] Left Thigh joint.
+    Bip01_Spine1_016                         [file     ] Spine joint.
+    Bip01_R_Calf_06                          [file     ] Right Shin joint.
+    Bip01_L_Calf_011                         [file     ] Left Shin joint.
+    Bip01_Neck_017                           [file     ] Neck joint.
+    Bip01_R_HorseLink_07                     [file     ] Right Fetlock joint.
+    Bip01_L_HorseLink_012                    [file     ] Left Fetlock joint.
+    Bip01_R_Clavicle_018                     [file     ] Right Shoulder joint.
+    Bip01_L_Clavicle_024                     [file     ] Left Shoulder joint.
+    Bip01_Neck1_030                          [file     ] Neck joint.
+    Bip01_R_Foot_08                          [file     ] Right Foot joint.
+    Bip01_L_Foot_013                         [file     ] Left Foot joint.
+    Bip01_R_UpperArm_019                     [file     ] Right Upper Arm joint.
+    Bip01_L_UpperArm_025                     [file     ] Left Upper Arm joint.
+    Bip01_Head_031                           [file     ] Head joint.
+    Bip01_R_Forearm_020                      [file     ] Right Forearm joint.
+    Bip01_L_Forearm_026                      [file     ] Left Forearm joint.
+    BN_Ear_L_01_032                          [file     ] Left Ear joint.
+    BN_Ear_R_01_033                          [file     ] Right Ear joint.
+    BN_Mouth_01_034                          [file     ] Mouth joint.
+    Bip01_R_Hand_021                         [file     ] Right Hand joint.
+    Bip01_L_Hand_027                         [file     ] Left Hand joint.
+    Bip01_R_Finger0_022                      [file     ] Right Thumb Finger joint.
+    Bip01_L_Finger0_028                      [file     ] Left Thumb Finger joint.
+[topx] generated 92 frames; |direct - fk| max 0.016 x s_rig; degenerate 6D cells 0
+[topx] wrote /mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/official_demos/stag/ref_1.npz / .gif / .bvh (BVH read-back FK error 2.8e-08 x s_rig)
+
+--- STDERR ---

@@ -2,13 +2,13 @@
 
 [回工作区首页](../README.md) · [新实验与复跑规范](RUN_TEMPLATE.md) · [机器可读历史索引](runs.json) · [飞书实验多维表格](https://gcntfe9jqoe9.feishu.cn/base/GjbQbGa9NaQ9L4sBNF1cvpK0nQf?table=tblRNN5L0v7cYfqD) · [飞书云盘大文件总目录](https://gcntfe9jqoe9.feishu.cn/drive/folder/CyfZfN87xlJ8rXdS7oBcwJoYnUf) · [ICAN 科研知识库](https://gcntfe9jqoe9.feishu.cn/wiki/Atppw5f6bi8X8YkBtoBc3K0dn7b)
 
-本索引汇总 ICAN 项目截至 **2026-12-20** 的全部 **35 项实验记录**（26 轮正式实验目录 + 1 个搭建基线 + 8 组早期历史实验）。普通文本、脚本、指标与代表性预览图保存在 GitHub；大型二进制产物（GLB/FBX/BVH/MP4/NPZ/BLEND 等）保留在本地受控工作区或团队飞书云盘，并在各实验 `manifest.json` 中记录大小与 SHA256。
+本索引汇总 ICAN 项目截至 **2026-12-21** 的全部 **37 项实验记录**（28 轮正式实验目录 + 1 个搭建基线 + 8 组早期历史实验）。普通文本、脚本、指标与代表性预览图保存在 GitHub；大型二进制产物（GLB/FBX/BVH/MP4/NPZ/BLEND 等）保留在本地受控工作区或团队飞书云盘，并在各实验 `manifest.json` 中记录大小与 SHA256。
 
 阅读与验收时严格区分两栏：**技术链路**（程序是否完整跑通、导出与回读是否正常）与 **研究结果与边界**（动作质量或定位结论是否达到目标，以及尚存局限），不把“链路跑通”等同于“目标实现”。
 
 ---
 
-## 一、正式实验档案（26 轮标准目录 + 1 个搭建基线）
+## 一、正式实验档案（28 轮标准目录 + 1 个搭建基线）
 
 ### 1. DancingBox（左臂上下段拆分、遮挡恢复与全长 MoCap，5 轮）
 
@@ -22,7 +22,7 @@
 
 ---
 
-### 2. Box2UniMate_A（BBox 几何到 UniMate 适配、误差诊断、长序列拼接与控制接口验证，6 轮）
+### 2. Box2UniMate_A（BBox 几何到 UniMate 适配、误差诊断、控制验证与插值引导修正，7 轮）
 
 | 实验 ID | 做了什么 | 技术链路 | 研究结果与边界 | 报告与产物入口 |
 |---|---|---|---|---|
@@ -32,6 +32,15 @@
 | `20261211-video01-arm-split-unimate-stitch-5060-r01` | 将全长分臂 B1 产物（115 有效帧）替换整臂代理，重跑 12 条（硬切/余弦SLERP/FK滑窗）UniMate 拼接动画 | PASS（12 条动画与 4 条对比视频回读通过） | **PARTIAL**：12/12 路世界腕 RMS 较整臂下降至 0.589–0.685 BU，但绝对误差仍大且 S195 抬臂偏低；连续性融合 2/4、滑窗 0/4；S231–370 长尾 140 帧无双段支撑 | [目录](Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/) · [报告](Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/REPORT_zh.md) · [预览](Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/outputs/split_angle_comparison.png) |
 | `20261211-video01-split-forearm-mapping-audit-r01` | 审计上轮 Dense-42 视频中粉色腕点跳变/缺失原因，并定位分臂前臂方向在何处丢失 | PASS（像素回读、映射链审计与旋转替换完成） | **故障定位确证**：粉色点 S34→S80 缺失 45 帧系遮挡与门控所致；Split reference 可精确复现前臂轴（<10⁻⁶°），但 UniMate 生成偏离 55.8°–57.2°。离线同时替换肩+肘旋转可将偏差压至 13.9° / 0.127 BU，证实缺失环节是未锁肩肘旋转子槽 | [目录](Box2Unimate_A/20261211-video01-split-forearm-mapping-audit-r01/) · [报告](Box2Unimate_A/20261211-video01-split-forearm-mapping-audit-r01/REPORT_zh.md) · [预览](Box2Unimate_A/20261211-video01-split-forearm-mapping-audit-r01/outputs/forearm_diagnostics.png) |
 | `20261220-unimate-condition-validation-r01` | 源码审计 + 8 段数字真值（`S01–S08`）+ 6 段真实 `win60` 上完成 `U0` 回环、`U1` 全锁、`U2` 官方接口对照、336 组 `A0–A5` 约束消融及 `M5/M6/M7` 公平对比 | PASS（`U0`/`U1` 机器精度，官方一致性 `0.000e+00`，16/16 Blender 回读 `1e-6`） | **Dense 接口已修复；Sparse 局限确认**：定位历史 `Box2UniMate_A` 未锁 HML 父子旋转槽与 `Hips` 3 子槽；改锁 HML 旋转后（`A2–A4`）目标链误差 `0.0000°`，`A5 Dense` 全身 `FK/gap/inact = 0.0000 BU`。但 Sparse 下官方 `U2` 与 `A5` 仍现剧烈锯齿（`nkf_all=0.189–0.211 BU`, `jerk95≈20,000`），远差于 `M6` SLERP / `M7` PCHIP（`0.0003–0.0078 BU`） | [目录](Box2Unimate_A/20261220-unimate-condition-validation-r01/) · [报告](Box2Unimate_A/20261220-unimate-condition-validation-r01/REPORT_zh.md) · [审计](Box2Unimate_A/20261220-unimate-condition-validation-r01/INTERFACE_AUDIT.md) · [云盘](https://gcntfe9jqoe9.feishu.cn/drive/folder/WC1Qf7xYRlMMfOdNdO1cOLuBnD9) · [曲线](Box2Unimate_A/20261220-unimate-condition-validation-r01/comparisons/plots/angle_curves_comparison.png) |
+| `20261221-unimate-motion-refinement-r01` | 在 `D1`（8 段数字真值）/`D2`（6 段真实 `M5`）/`D3`（12 段独立 DancingBox HumanML3D 复杂自然动作，6 dev + 6 test）上完成 `K1–K5` 密度、`G1–G4` 缺失与 `ICPlan` Flow Matching 插值引导修正 `R0–R5`（768 组 GPU 采样） | PASS（7/7 零泄露单测通过，12/12 Blender 回读 `1e-6`，留出集 4 种子零调参） | **较纯噪声 `R2` 碾压级改善；长缺口局部反超 `PCHIP`**：留出集 `R4_pchip_t075`（`2.7s`）比 `R2` 误差降 **3×–7.5×**、边界跳变降 **8.4×–17.7×**、`jerk95` 降 **8×–74×**；`K3_9` 仍以 `R1_PCHIP` 最优（`0.0514` vs `0.0552`），`G3_30`（1.0s）上 `R5` 均值略优 `R1`（`0.1468` vs `0.1477`，`3/6` 片段获胜） | [目录](Box2Unimate_A/20261221-unimate-motion-refinement-r01/) · [报告](Box2Unimate_A/20261221-unimate-motion-refinement-r01/REPORT_zh.md) · [方法](Box2Unimate_A/20261221-unimate-motion-refinement-r01/METHOD.md) · [云盘](https://gcntfe9jqoe9.feishu.cn/drive/folder/QQbufdfkVlmERcdnvHtcw4uDnhc) · [汇总图](Box2Unimate_A/20261221-unimate-motion-refinement-r01/comparisons/plots/exp3_test_heldout_comparison.png) |
+
+---
+
+### 2b. Box2TopX（TopX 本地部署、KTJD-17 接口审计与 Box2TopX 替换验证，1 轮）
+
+| 实验 ID | 做了什么 | 技术链路 | 研究结果与边界 | 报告与产物入口 |
+|---|---|---|---|---|
+| `20261221-box2topx-r01` | 在独立 `topx` 环境本地部署 `TopX-OOD-Code` + `topx.pt`、完成 `KTJD-17` 审计与 X-Bot 52 适配，对比 `B1/B2/U1/U2` 与 `T1–T4`（60 帧与 120/180/240 帧长序列） | PASS（12/12 Demo、`S01–S08` 回环 `<=1.49e-8 BU`、全条件锁定 8/8、`seed_diff=0`、Blender 10/10 回读 `1e-6`） | **解决 RIC–FK 分离与 60 帧拼接接缝，纯噪声关键帧仍坍塌**：原生 `dir-fk` 仅 `0.004–0.008 BU`（显存 645 MB、240 帧恒定 `~11s`）；纯噪声 `T3` 仍比 `U1` 降 21–42% 误差但出现非关键帧伏地；`T4_pchip_t075` 在 `G2_20`（`0.1220` vs `0.1224`）微弱胜出 PCHIP 且 `seed_sd` 为 UniMate 一半，全长真实视频消除 `0.424→0.008 BU` 接缝；LLM2Vec 8B 因 HF 401 门禁改用 52/52 官方 Demo 预计算映射，手部/旋转 `rot_d` 高于 PCHIP（`5.25°` vs `1.74°`） | [目录](Box2TopX/20261221-box2topx-r01/) · [报告](Box2TopX/20261221-box2topx-r01/REPORT_zh.md) · [审计](Box2TopX/20261221-box2topx-r01/INTERFACE_AUDIT.md) · [失败分析](Box2TopX/20261221-box2topx-r01/FAILURE_ANALYSIS.md) · [云盘](https://gcntfe9jqoe9.feishu.cn/drive/folder/IzgnfMwc6lfDpGdupzvcS5AFn2f) · [对比图](Box2TopX/20261221-box2topx-r01/comparisons/plots/heldout_d3_comparison.png) |
 
 ---
 

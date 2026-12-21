@@ -1,0 +1,42 @@
+[
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/T1_native_xbot52/viking_crouch_fall_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/animations/T1_native_viking_crouch_fall_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/T1_native_xbot52/crawling_swim_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/animations/T1_native_crawling_swim_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/stage4_60f/smoke/S03_left_arm_raise_K3_9_T4_pchip_t075_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/animations/S03_K3_9_T4_pchip_t075_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/stage4_60f/test/N07_run_G4_45_T4_pchip_t075_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/animations/N07_run_G4_45_T4_pchip_t075_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/stage4_60f/test/N07_run_G4_45_T4_pchip_t075_s42_R5.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/animations/N07_run_G4_45_T4_pchip_t075_R5_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/stage4_60f/test/N12_punch_kick_G3_30_T4_pchip_t075_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/animations/N12_punch_kick_G3_30_T4_pchip_t075_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/stage5_longseq/standing-arm-elbow_T2_topx_dense_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/animations/standing-arm-elbow_full212_T2_dense_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/stage5_longseq/standing-arm-elbow_T4_topx_pchip_t075_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/animations/standing-arm-elbow_full212_T4_pchip_t075_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/stage5_longseq/tpose-arms_T4_topx_pchip_t075_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/animations/tpose-arms_full221_T4_pchip_t075_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/stage5_longseq/standing-lifting_arm_T3_topx_sparse_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/animations/standing-lifting_arm_full129_T3_sparse_s42"
+  }
+]

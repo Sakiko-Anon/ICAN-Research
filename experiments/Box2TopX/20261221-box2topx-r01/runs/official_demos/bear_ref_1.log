@@ -1,0 +1,27 @@
+[topx] axes: 13/13 side-named joints lie on their named side of the model's frame (+X = left)
+[topx] rig ref_1: J=20, s_rig=25.26, rest height 14.31 (extent x 7.2 y 14.3 z 19.5; +Y up, +Z forward, +X left)
+[topx] joint descriptions: {'file': 20}
+    CATRigPelvis_00                          [file     ] Hips joint.
+    CATRigLLeg1_01                           [file     ] Left Thigh joint.
+    CATRigSpine1_04                          [file     ] Spine joint.
+    CATRigRLeg1.001_017                      [file     ] Right Thigh joint.
+    CATRigLLeg2_02                           [file     ] Left Shin joint.
+    CATRigSpine2_05                          [file     ] Spine joint.
+    CATRigRLeg2.001_018                      [file     ] Right Shin joint.
+    CATRigLLegAnkle_03                       [file     ] Left Ankle joint.
+    CATRigChest_06                           [file     ] Chest joint.
+    CATRigRLegAnkle.001_019                  [file     ] Right Ankle joint.
+    CATRigLLeg1.001_07                       [file     ] Left Thigh joint.
+    CATRigRLeg1_010                          [file     ] Right Thigh joint.
+    CATRigNeck_013                           [file     ] Neck joint.
+    CATRigLLeg2.001_08                       [file     ] Left Shin joint.
+    CATRigRLeg2_011                          [file     ] Right Shin joint.
+    CATRigHeas_014                           [file     ] Head joint.
+    CATRigLLegAnkle.001_09                   [file     ] Left Ankle joint.
+    CATRigRLegAnkle_012                      [file     ] Right Ankle joint.
+    CATRigLEar_015                           [file     ] Left Ear joint.
+    CATRigHeasBone002_016                    [file     ] Head joint.
+[topx] generated 200 frames; |direct - fk| max 0.016 x s_rig; degenerate 6D cells 0
+[topx] wrote /mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/official_demos/bear/ref_1.npz / .gif / .bvh (BVH read-back FK error 8.1e-08 x s_rig)
+
+--- STDERR ---

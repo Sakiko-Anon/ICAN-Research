@@ -1,0 +1,51 @@
+[topx] axes: 32/32 side-named joints lie on their named side of the model's frame (+X = left)
+[topx] rig ref_1: J=44, s_rig=22.66, rest height 18.19 (extent x 12.5 y 18.2 z 5.12; +Y up, +Z forward, +X left)
+[topx] joint descriptions: {'file': 44}
+    mixamorig:Hips_01                        [file     ] Hips joint.
+    mixamorig:Spine_02                       [file     ] Spine joint.
+    mixamorig:RightUpLeg_039                 [file     ] Right Thigh joint.
+    mixamorig:Spine1_03                      [file     ] Spine joint.
+    mixamorig:RightLeg_040                   [file     ] Right Shin joint.
+    mixamorig:Spine2_00                      [file     ] Spine joint.
+    mixamorig:RightFoot_041                  [file     ] Right Foot joint.
+    mixamorig:Neck_04                        [file     ] Neck joint.
+    mixamorig:LeftShoulder_07                [file     ] Left Shoulder joint.
+    mixamorig:RightShoulder_023              [file     ] Right Shoulder joint.
+    mixamorig:RightToeBase_042               [file     ] Right Toe joint.
+    mixamorig:Head_05                        [file     ] Head joint.
+    mixamorig:LeftArm_08                     [file     ] Left Upper Arm joint.
+    mixamorig:RightArm_024                   [file     ] Right Upper Arm joint.
+    mixamorig:RightToe_End_043               [file     ] Right Toe End joint.
+    mixamorig:HeadTop_End_06                 [file     ] Head End joint.
+    mixamorig:LeftForeArm_09                 [file     ] Left Forearm joint.
+    mixamorig:RightForeArm_025               [file     ] Right Forearm joint.
+    mixamorig:LeftHand_010                   [file     ] Left Hand joint.
+    mixamorig:RightHand_026                  [file     ] Right Hand joint.
+    mixamorig:LeftHandIndex1_011             [file     ] Left Index Finger joint.
+    mixamorig:LeftHandMiddle1_014            [file     ] Left Middle Finger joint.
+    mixamorig:LeftHandRing1_017              [file     ] Left Ring Finger joint.
+    mixamorig:LeftHandPinky1_020             [file     ] Left Pinky Finger joint.
+    mixamorig:RightHandIndex1_027            [file     ] Right Index Finger joint.
+    mixamorig:RightHandMiddle1_030           [file     ] Right Middle Finger joint.
+    mixamorig:RightHandRing1_033             [file     ] Right Ring Finger joint.
+    mixamorig:RightHandPinky1_036            [file     ] Right Pinky Finger joint.
+    mixamorig:LeftHandIndex2_012             [file     ] Left Index Finger joint.
+    mixamorig:LeftHandMiddle2_015            [file     ] Left Middle Finger joint.
+    mixamorig:LeftHandRing2_018              [file     ] Left Ring Finger joint.
+    mixamorig:LeftHandPinky2_021             [file     ] Left Pinky Finger joint.
+    mixamorig:RightHandIndex2_028            [file     ] Right Index Finger joint.
+    mixamorig:RightHandMiddle2_031           [file     ] Right Middle Finger joint.
+    mixamorig:RightHandRing2_034             [file     ] Right Ring Finger joint.
+    mixamorig:RightHandPinky2_037            [file     ] Right Pinky Finger joint.
+    mixamorig:LeftHandIndex3_013             [file     ] Left Index Finger joint.
+    mixamorig:LeftHandMiddle3_016            [file     ] Left Middle Finger joint.
+    mixamorig:LeftHandRing3_019              [file     ] Left Ring Finger joint.
+    mixamorig:LeftHandPinky3_022             [file     ] Left Pinky Finger joint.
+    mixamorig:RightHandIndex3_029            [file     ] Right Index Finger joint.
+    mixamorig:RightHandMiddle3_032           [file     ] Right Middle Finger joint.
+    mixamorig:RightHandRing3_035             [file     ] Right Ring Finger joint.
+    mixamorig:RightHandPinky3_038            [file     ] Right Pinky Finger joint.
+[topx] generated 149 frames; |direct - fk| max 0.010 x s_rig; degenerate 6D cells 0
+[topx] wrote /mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/official_demos/crawling_human/ref_1.npz / .gif / .bvh (BVH read-back FK error 1.2e-07 x s_rig)
+
+--- STDERR ---

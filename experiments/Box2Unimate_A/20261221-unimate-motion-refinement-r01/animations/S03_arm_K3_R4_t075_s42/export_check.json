@@ -1,0 +1,12 @@
+{
+  "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261221-unimate-motion-refinement-r01/runs/refinement/dev/S03_left_arm_raise/K3_9_R4_pchip_low075_s42/raw_outputs.npz",
+  "blend": "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261221-unimate-motion-refinement-r01/animations/S03_arm_K3_R4_t075_s42/animation.blend",
+  "glb": "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261221-unimate-motion-refinement-r01/animations/S03_arm_K3_R4_t075_s42/animation.glb",
+  "fbx": "/mnt/d/Projects/SSH/ican/experiments/Box2Unimate_A/20261221-unimate-motion-refinement-r01/animations/S03_arm_K3_R4_t075_s42/animation.fbx",
+  "frames": 60,
+  "joints": 52,
+  "rest_align_err": 1e-06,
+  "fk_to_blender_max_err": 1e-06,
+  "glb_roundtrip_max_err": 1e-06,
+  "pass": true
+}

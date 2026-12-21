@@ -1,0 +1,18 @@
+{
+ "LowerTorso_07": "Lower Body joint.",
+ "UpperLeg_L_02": "Left Thigh joint.",
+ "UpperLeg_R_05": "Right Thigh joint.",
+ "UpperTorso_011": "Upper Body joint.",
+ "LowerLeg_L_03": "Left Shin joint.",
+ "LowerLeg_R_06": "Right Shin joint.",
+ "Shoulder_L_012": "Left Shoulder joint.",
+ "Shoulder_R_015": "Right Shoulder joint.",
+ "Foot_L_04": "Left Foot joint.",
+ "Foot_R_09": "Right Foot joint.",
+ "UpperArm_L_013": "Left Upper Arm joint.",
+ "UpperArm_R_016": "Right Upper Arm joint.",
+ "Toe_L_08": "Left Toe joint.",
+ "Toe_R_010": "Right Toe joint.",
+ "LowerArm_L_014": "Left Forearm joint.",
+ "LowerArm_R_017": "Right Forearm joint."
+}

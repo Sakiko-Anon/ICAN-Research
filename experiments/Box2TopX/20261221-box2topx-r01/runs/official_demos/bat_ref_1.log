@@ -1,0 +1,55 @@
+[topx] axes: 32/32 side-named joints lie on their named side of the model's frame (+X = left)
+[topx] rig ref_1: J=48, s_rig=25.19, rest height 17.46 (extent x 15.5 y 17.5 z 9.45; +Y up, +Z forward, +X left)
+[topx] joint descriptions: {'file': 48}
+    hip_01                                   [file     ] Hips joint.
+    waist_02                                 [file     ] Waist joint.
+    leg_L_046                                [file     ] Left Thigh joint.
+    leg_R_049                                [file     ] Right Thigh joint.
+    chest_03                                 [file     ] Chest joint.
+    knee_L_047                               [file     ] Left Knee joint.
+    knee_R_050                               [file     ] Right Knee joint.
+    neck_00                                  [file     ] Neck joint.
+    shoulder_L_018                           [file     ] Left Shoulder joint.
+    shoulder_R_028                           [file     ] Right Shoulder joint.
+    wing_L1_038                              [file     ] Left Wing joint.
+    wing_R1_042                              [file     ] Right Wing joint.
+    foot_L_048                               [file     ] Left Foot joint.
+    foot_R_051                               [file     ] Right Foot joint.
+    head_04                                  [file     ] Head joint.
+    arm_L_019                                [file     ] Left Upper Arm joint.
+    arm_R_029                                [file     ] Right Upper Arm joint.
+    wing_L2_039                              [file     ] Left Wing joint.
+    wing_R2_043                              [file     ] Right Wing joint.
+    hair_FL1_05                              [file     ] Front Left Mane joint.
+    hair_BL1_07                              [file     ] Back Left Mane joint.
+    hair_BC1_010                             [file     ] Back Center Mane joint.
+    hair_BR1_013                             [file     ] Back Right Mane joint.
+    hair_FR1_016                             [file     ] Front Right Mane joint.
+    elbow_L_020                              [file     ] Left Elbow joint.
+    elbow_R_030                              [file     ] Right Elbow joint.
+    wing_L3_040                              [file     ] Left Wing joint.
+    wing_R3_044                              [file     ] Right Wing joint.
+    hair_BL2_08                              [file     ] Back Left Mane joint.
+    hair_BC2_011                             [file     ] Back Center Mane joint.
+    hair_BR2_014                             [file     ] Back Right Mane joint.
+    hand_L_021                               [file     ] Left Hand joint.
+    hand_R_031                               [file     ] Right Hand joint.
+    wing_L4_041                              [file     ] Left Wing joint.
+    wing_R4_045                              [file     ] Right Wing joint.
+    hair_BC3_012                             [file     ] Back Center Mane joint.
+    finger_L1_022                            [file     ] Left Finger joint.
+    finger_L3_024                            [file     ] Left Finger joint.
+    finger_L5_026                            [file     ] Left Finger joint.
+    finger_R1_032                            [file     ] Right Finger joint.
+    finger_R3_034                            [file     ] Right Finger joint.
+    finger_R5_036                            [file     ] Right Finger joint.
+    finger_L2_023                            [file     ] Left Finger joint.
+    finger_L4_025                            [file     ] Left Finger joint.
+    finger_L6_027                            [file     ] Left Finger joint.
+    finger_R2_033                            [file     ] Right Finger joint.
+    finger_R4_035                            [file     ] Right Finger joint.
+    finger_R6_037                            [file     ] Right Finger joint.
+[topx] generated 60 frames; |direct - fk| max 0.014 x s_rig; degenerate 6D cells 0
+[topx] wrote /mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261221-box2topx-r01/runs/official_demos/bat/ref_1.npz / .gif / .bvh (BVH read-back FK error 6.9e-08 x s_rig)
+
+--- STDERR ---
