@@ -1,0 +1,66 @@
+[
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/U0_roundtrip/S03_left_arm_raise/motion.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/U0_S03_left_arm_raise"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/U0_roundtrip/S08_root_translate_yaw/motion.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/U0_S08_root_translate_yaw"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/U1_full_lock/S03_left_arm_raise/s42/outputs.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/U1_S03_left_arm_raise_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/U2_official/S03_left_arm_raise/official_inbetween_stride8/s42/outputs.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/U2_S03_inbetween_stride8_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/ablations/S03_left_arm_raise/A0_dense_s42/outputs.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/S03_A0_dense_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/ablations/S03_left_arm_raise/A3_dense_s42/outputs.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/S03_A3_dense_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/ablations/S03_left_arm_raise/A5_dense_s42/outputs.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/S03_A5_dense_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/ablations/S03_left_arm_raise/A5_sparse_s42/outputs.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/S03_A5_sparse_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/baselines/S03_left_arm_raise/M6_linear_sparse/motion.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/S03_M6_linear_sparse"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/baselines/S03_left_arm_raise/M7_smooth_sparse/motion.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/S03_M7_smooth_sparse"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/ablations/standing-lifting_arm/A0_dense_s42/outputs.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/real_lifting_arm_A0_dense_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/ablations/standing-lifting_arm/A3_dense_s42/outputs.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/real_lifting_arm_A3_dense_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/ablations/standing-lifting_arm/A5_dense_s42/outputs.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/real_lifting_arm_A5_dense_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/ablations/tpose-arms/A0_dense_s42/outputs.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/real_tpose_arms_A0_dense_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/ablations/tpose-arms/A3_dense_s42/outputs.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/real_tpose_arms_A3_dense_s42"
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/ablations/tpose-arms/A5_dense_s42/outputs.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/real_tpose_arms_A5_dense_s42"
+  }
+]

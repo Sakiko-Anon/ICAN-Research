@@ -1,0 +1,46 @@
+{
+  "experiment_id": "20261220-unimate-condition-validation-r01",
+  "target_skeleton": "X-Bot 52 joints (Mixamo, original T-pose rest pose preserved)",
+  "reference_experiment": "experiments/mogen_comparison/20261220-simple-motion-comparison-r01",
+  "model_dir": "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3",
+  "checkpoint": "checkpoints/checkpoint_step_150000.pt",
+  "checkpoint_sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6",
+  "fps": 30,
+  "window_length_features": 60,
+  "window_length_input_poses": 61,
+  "cfg_scale": 3,
+  "ode_num_steps": 50,
+  "seeds": [42, 43],
+  "paired_noise_across_ablations": true,
+  "official_parity_max_abs_diff": 0.0,
+  "synthetic_clips": [
+    "S01_tpose_idle",
+    "S02_standing_idle",
+    "S03_left_arm_raise",
+    "S04_left_elbow_bend",
+    "S05_left_arm_elbow_compound",
+    "S06_right_leg_knee",
+    "S07_tpose_dual_arms_opposite",
+    "S08_root_translate_yaw"
+  ],
+  "real_win60_clips": [
+    "standing-idle",
+    "standing-lifting_arm",
+    "standing-bending_elbow",
+    "standing-arm-elbow",
+    "standing-leg-knee",
+    "tpose-arms"
+  ],
+  "ablations": {
+    "A0": "Historical Box2UniMate_A: root [1,3..8] + end-effector RIFKE_pos [0:3]",
+    "A1": "root [1,3..8] + active chain RIFKE_pos [0:3]",
+    "A2": "root [1,3..8] + Hips child HML rot [3:9] + active chain HML child rot slots [3:9]",
+    "A3": "A1 + A2 (active chain pos + HML rot + Hips rot + root)",
+    "A4": "A3 + active chain vel [9:12] + root [0,2,9,10,11]",
+    "A5": "A3 + non-target joint pose constraints (all other joints pos [0:3] & HML rot [3:9])"
+  },
+  "densities": {
+    "dense": "all valid frames in the 60-frame window",
+    "sparse": "exact anchors from 20261220-simple-motion-comparison-r01 (stride 8 + endpoints; stride 4 + endpoints for standing-leg-knee)"
+  }
+}

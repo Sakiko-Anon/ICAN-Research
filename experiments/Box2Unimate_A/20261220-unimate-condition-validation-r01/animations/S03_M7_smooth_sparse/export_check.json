@@ -1,0 +1,12 @@
+{
+  "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/runs/baselines/S03_left_arm_raise/M7_smooth_sparse/motion.npz",
+  "blend": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/S03_M7_smooth_sparse/animation.blend",
+  "glb": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/S03_M7_smooth_sparse/animation.glb",
+  "fbx": "/mnt/d/Projects/SSH/ican/experiments/Box2UniMate_A/20261220-unimate-condition-validation-r01/animations/S03_M7_smooth_sparse/animation.fbx",
+  "frames": 60,
+  "joints": 52,
+  "rest_align_err": 1e-06,
+  "fk_to_blender_max_err": 1e-06,
+  "glb_roundtrip_max_err": 1e-06,
+  "pass": true
+}

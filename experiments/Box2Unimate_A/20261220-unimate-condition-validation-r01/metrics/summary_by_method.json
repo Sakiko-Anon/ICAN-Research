@@ -1,0 +1,2204 @@
+{
+  "real_mocap_m5ref|A0|dense": {
+    "n": 12,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.02868,
+      "max": 0.2073
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.34808,
+      "max": 0.67068
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.21631,
+      "max": 0.52448
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.26958,
+      "max": 0.43136
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.07362,
+      "max": 0.1306
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.34808,
+      "max": 0.67068
+    },
+    "rot_chain_mean_deg": {
+      "mean": 30.30648,
+      "max": 47.859
+    },
+    "rot_all_mean_deg": {
+      "mean": 25.63462,
+      "max": 37.5514
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.26958,
+      "max": 0.43136
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.34808,
+      "max": 0.67068
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 30.30648,
+      "max": 47.859
+    },
+    "inactive_motion_bu": {
+      "mean": 0.27228,
+      "max": 0.45122
+    },
+    "idle_drift_bu": {
+      "mean": 0.01529,
+      "max": 0.02031
+    },
+    "root_drift_bu": {
+      "mean": 0.02868,
+      "max": 0.2073
+    },
+    "jerk_p95": {
+      "mean": 883.05917,
+      "max": 1624.56
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|A0|sparse": {
+    "n": 12,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.35907,
+      "max": 0.7984
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.41715,
+      "max": 0.91994
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.26538,
+      "max": 0.71486
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.29012,
+      "max": 0.43965
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.05474,
+      "max": 0.09912
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.18867,
+      "max": 0.47051
+    },
+    "rot_chain_mean_deg": {
+      "mean": 32.38449,
+      "max": 48.1494
+    },
+    "rot_all_mean_deg": {
+      "mean": 25.95591,
+      "max": 38.1423
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.28866,
+      "max": 0.41433
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.29039,
+      "max": 0.44421
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.41925,
+      "max": 0.90922
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.41714,
+      "max": 0.92381
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 32.96714,
+      "max": 49.2579
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 32.27804,
+      "max": 47.9538
+    },
+    "inactive_motion_bu": {
+      "mean": 0.28407,
+      "max": 0.45965
+    },
+    "idle_drift_bu": {
+      "mean": 0.01624,
+      "max": 0.02075
+    },
+    "root_drift_bu": {
+      "mean": 0.02867,
+      "max": 0.15216
+    },
+    "jerk_p95": {
+      "mean": 525.00667,
+      "max": 1050.94
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|A1|dense": {
+    "n": 12,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.01473,
+      "max": 0.0489
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.31004,
+      "max": 0.42885
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.18814,
+      "max": 0.32231
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.26189,
+      "max": 0.42803
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.07481,
+      "max": 0.11707
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.31004,
+      "max": 0.42885
+    },
+    "rot_chain_mean_deg": {
+      "mean": 30.24762,
+      "max": 47.5973
+    },
+    "rot_all_mean_deg": {
+      "mean": 25.45779,
+      "max": 37.1821
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.26189,
+      "max": 0.42803
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.31004,
+      "max": 0.42885
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 30.24762,
+      "max": 47.5973
+    },
+    "inactive_motion_bu": {
+      "mean": 0.26912,
+      "max": 0.44793
+    },
+    "idle_drift_bu": {
+      "mean": 0.01516,
+      "max": 0.0203
+    },
+    "root_drift_bu": {
+      "mean": 0.01473,
+      "max": 0.0489
+    },
+    "jerk_p95": {
+      "mean": 928.5825,
+      "max": 1867.83
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|A1|sparse": {
+    "n": 12,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.31568,
+      "max": 0.61159
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.3844,
+      "max": 0.80568
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.23951,
+      "max": 0.62707
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.28335,
+      "max": 0.43891
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.05758,
+      "max": 0.12076
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.17514,
+      "max": 0.42538
+    },
+    "rot_chain_mean_deg": {
+      "mean": 31.06374,
+      "max": 48.0839
+    },
+    "rot_all_mean_deg": {
+      "mean": 25.75038,
+      "max": 37.8174
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.28194,
+      "max": 0.41247
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.28359,
+      "max": 0.44353
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.38683,
+      "max": 0.79588
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.38424,
+      "max": 0.80921
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 31.67756,
+      "max": 49.1782
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 30.94291,
+      "max": 47.8908
+    },
+    "inactive_motion_bu": {
+      "mean": 0.28317,
+      "max": 0.45891
+    },
+    "idle_drift_bu": {
+      "mean": 0.01665,
+      "max": 0.02117
+    },
+    "root_drift_bu": {
+      "mean": 0.0282,
+      "max": 0.18609
+    },
+    "jerk_p95": {
+      "mean": 553.46167,
+      "max": 1034.21
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|A2|dense": {
+    "n": 12,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.24088,
+      "max": 0.46049
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.06714,
+      "max": 0.20662
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.04424,
+      "max": 0.13608
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.16631,
+      "max": 0.3836
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.12823,
+      "max": 0.22905
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.19618,
+      "max": 0.4446
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_all_mean_deg": {
+      "mean": 21.77808,
+      "max": 33.8214
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.16631,
+      "max": 0.3836
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.06714,
+      "max": 0.20662
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "inactive_motion_bu": {
+      "mean": 0.17475,
+      "max": 0.40344
+    },
+    "idle_drift_bu": {
+      "mean": 0.01397,
+      "max": 0.01742
+    },
+    "root_drift_bu": {
+      "mean": 0.01855,
+      "max": 0.05924
+    },
+    "jerk_p95": {
+      "mean": 492.87417,
+      "max": 694.68
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|A2|sparse": {
+    "n": 12,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.39546,
+      "max": 1.02354
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.33299,
+      "max": 0.82659
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.21016,
+      "max": 0.63899
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.25305,
+      "max": 0.42384
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.09437,
+      "max": 0.1258
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.16674,
+      "max": 0.50645
+    },
+    "rot_chain_mean_deg": {
+      "mean": 20.6321,
+      "max": 33.9664
+    },
+    "rot_all_mean_deg": {
+      "mean": 24.43723,
+      "max": 36.7986
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.15358,
+      "max": 0.35441
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.26756,
+      "max": 0.43494
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.04734,
+      "max": 0.15439
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.36908,
+      "max": 0.96525
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 24.99404,
+      "max": 39.9605
+    },
+    "inactive_motion_bu": {
+      "mean": 0.25271,
+      "max": 0.44394
+    },
+    "idle_drift_bu": {
+      "mean": 0.09512,
+      "max": 0.11791
+    },
+    "root_drift_bu": {
+      "mean": 0.01859,
+      "max": 0.09352
+    },
+    "jerk_p95": {
+      "mean": 20624.01333,
+      "max": 36106.48
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|A3|dense": {
+    "n": 12,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.01427,
+      "max": 0.02928
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.05652,
+      "max": 0.18054
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.03748,
+      "max": 0.11922
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.15697,
+      "max": 0.37858
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.10491,
+      "max": 0.1965
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.05652,
+      "max": 0.18054
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_all_mean_deg": {
+      "mean": 21.70748,
+      "max": 33.3076
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.15697,
+      "max": 0.37858
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.05652,
+      "max": 0.18054
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "inactive_motion_bu": {
+      "mean": 0.16502,
+      "max": 0.39818
+    },
+    "idle_drift_bu": {
+      "mean": 0.01362,
+      "max": 0.01695
+    },
+    "root_drift_bu": {
+      "mean": 0.01427,
+      "max": 0.02928
+    },
+    "jerk_p95": {
+      "mean": 564.41833,
+      "max": 818.38
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|A3|sparse": {
+    "n": 12,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.28964,
+      "max": 0.51303
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.29572,
+      "max": 0.58234
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.18197,
+      "max": 0.4492
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.2458,
+      "max": 0.42279
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.08201,
+      "max": 0.11958
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.04784,
+      "max": 0.09799
+    },
+    "rot_chain_mean_deg": {
+      "mean": 19.61123,
+      "max": 33.8524
+    },
+    "rot_all_mean_deg": {
+      "mean": 24.28034,
+      "max": 36.7381
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.15295,
+      "max": 0.35433
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.2588,
+      "max": 0.43376
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.04553,
+      "max": 0.14905
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.32594,
+      "max": 0.68003
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 23.61166,
+      "max": 39.8264
+    },
+    "inactive_motion_bu": {
+      "mean": 0.25082,
+      "max": 0.4429
+    },
+    "idle_drift_bu": {
+      "mean": 0.0937,
+      "max": 0.11656
+    },
+    "root_drift_bu": {
+      "mean": 0.01599,
+      "max": 0.06195
+    },
+    "jerk_p95": {
+      "mean": 19812.675,
+      "max": 35839.77
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|A4|dense": {
+    "n": 12,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.05492,
+      "max": 0.17825
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.03653,
+      "max": 0.11775
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.15606,
+      "max": 0.37785
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.10414,
+      "max": 0.19866
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.05492,
+      "max": 0.17825
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_all_mean_deg": {
+      "mean": 21.68329,
+      "max": 33.2979
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.15606,
+      "max": 0.37785
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.05492,
+      "max": 0.17825
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "inactive_motion_bu": {
+      "mean": 0.16408,
+      "max": 0.39741
+    },
+    "idle_drift_bu": {
+      "mean": 0.01345,
+      "max": 0.01708
+    },
+    "root_drift_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "jerk_p95": {
+      "mean": 554.69167,
+      "max": 824.09
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|A4|sparse": {
+    "n": 12,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.28569,
+      "max": 0.48778
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.29436,
+      "max": 0.57248
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.18082,
+      "max": 0.44095
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.24544,
+      "max": 0.42276
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.08218,
+      "max": 0.11949
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.04914,
+      "max": 0.10485
+    },
+    "rot_chain_mean_deg": {
+      "mean": 19.60623,
+      "max": 33.9604
+    },
+    "rot_all_mean_deg": {
+      "mean": 24.26467,
+      "max": 36.7245
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.15266,
+      "max": 0.35423
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.2584,
+      "max": 0.43373
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.04544,
+      "max": 0.14897
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.32436,
+      "max": 0.66851
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 23.60398,
+      "max": 39.9535
+    },
+    "inactive_motion_bu": {
+      "mean": 0.25059,
+      "max": 0.44286
+    },
+    "idle_drift_bu": {
+      "mean": 0.09386,
+      "max": 0.11671
+    },
+    "root_drift_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "jerk_p95": {
+      "mean": 19836.69833,
+      "max": 36088.02
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|A5|dense": {
+    "n": 12,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.01519,
+      "max": 0.03177
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_all_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "inactive_motion_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "idle_drift_bu": {
+      "mean": 0.00404,
+      "max": 0.00404
+    },
+    "root_drift_bu": {
+      "mean": 0.01519,
+      "max": 0.03177
+    },
+    "jerk_p95": {
+      "mean": 310.01333,
+      "max": 531.82
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|A5|sparse": {
+    "n": 12,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.24124,
+      "max": 0.52295
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.26754,
+      "max": 0.56798
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.16675,
+      "max": 0.44042
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.19338,
+      "max": 0.33526
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.03587,
+      "max": 0.05342
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.04357,
+      "max": 0.08829
+    },
+    "rot_chain_mean_deg": {
+      "mean": 19.00169,
+      "max": 34.2195
+    },
+    "rot_all_mean_deg": {
+      "mean": 14.34916,
+      "max": 23.8798
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.21112,
+      "max": 0.36364
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.2963,
+      "max": 0.66326
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 22.87964,
+      "max": 40.2582
+    },
+    "inactive_motion_bu": {
+      "mean": 0.1891,
+      "max": 0.35089
+    },
+    "idle_drift_bu": {
+      "mean": 0.07638,
+      "max": 0.09638
+    },
+    "root_drift_bu": {
+      "mean": 0.02236,
+      "max": 0.12252
+    },
+    "jerk_p95": {
+      "mean": 21753.37333,
+      "max": 36762.4
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|M5_ref_gt|ref": {
+    "n": 6,
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_all_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "inactive_motion_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "idle_drift_bu": {
+      "mean": 0.00404,
+      "max": 0.00404
+    },
+    "root_drift_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "jerk_p95": {
+      "mean": 310.01333,
+      "max": 531.82
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|M6_linear_sparse|sparse": {
+    "n": 6,
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.00712,
+      "max": 0.01677
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.00439,
+      "max": 0.00873
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.00445,
+      "max": 0.01246
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.4903,
+      "max": 1.2608
+    },
+    "rot_all_mean_deg": {
+      "mean": 0.04898,
+      "max": 0.1293
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.00486,
+      "max": 0.01351
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.00787,
+      "max": 0.01819
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 0.58633,
+      "max": 1.4833
+    },
+    "inactive_motion_bu": {
+      "mean": 0.00418,
+      "max": 0.01286
+    },
+    "idle_drift_bu": {
+      "mean": 0.00398,
+      "max": 0.00398
+    },
+    "root_drift_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "jerk_p95": {
+      "mean": 242.51,
+      "max": 531.82
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "real_mocap_m5ref|M7_smooth_sparse|sparse": {
+    "n": 6,
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.01024,
+      "max": 0.01599
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.00606,
+      "max": 0.00843
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.00714,
+      "max": 0.01215
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.72665,
+      "max": 1.2463
+    },
+    "rot_all_mean_deg": {
+      "mean": 0.07757,
+      "max": 0.1278
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.00777,
+      "max": 0.01318
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.01124,
+      "max": 0.01734
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 0.8691,
+      "max": 1.4662
+    },
+    "inactive_motion_bu": {
+      "mean": 0.00703,
+      "max": 0.01254
+    },
+    "idle_drift_bu": {
+      "mean": 0.00419,
+      "max": 0.00419
+    },
+    "root_drift_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "jerk_p95": {
+      "mean": 153.81333,
+      "max": 675.82
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|A0|dense": {
+    "n": 16,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.06035,
+      "max": 0.39697
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.27012,
+      "max": 0.52966
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.1506,
+      "max": 0.29231
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.25367,
+      "max": 0.42299
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.07818,
+      "max": 0.13194
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.27012,
+      "max": 0.52966
+    },
+    "rot_chain_mean_deg": {
+      "mean": 26.75803,
+      "max": 40.5275
+    },
+    "rot_all_mean_deg": {
+      "mean": 25.8606,
+      "max": 45.1531
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.25367,
+      "max": 0.42299
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.27012,
+      "max": 0.52966
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 26.75803,
+      "max": 40.5275
+    },
+    "inactive_motion_bu": {
+      "mean": 0.26459,
+      "max": 0.44248
+    },
+    "idle_drift_bu": {
+      "mean": 0.02745,
+      "max": 0.0442
+    },
+    "root_drift_bu": {
+      "mean": 0.06035,
+      "max": 0.39697
+    },
+    "jerk_p95": {
+      "mean": 901.63125,
+      "max": 1495.63
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|A0|sparse": {
+    "n": 16,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.29857,
+      "max": 0.45192
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.30204,
+      "max": 0.55194
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.16935,
+      "max": 0.30486
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.27195,
+      "max": 0.4298
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.06587,
+      "max": 0.13227
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.13735,
+      "max": 0.22296
+    },
+    "rot_chain_mean_deg": {
+      "mean": 27.65522,
+      "max": 41.2261
+    },
+    "rot_all_mean_deg": {
+      "mean": 26.04845,
+      "max": 45.5902
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.27195,
+      "max": 0.41136
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.27191,
+      "max": 0.43297
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.30823,
+      "max": 0.5396
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.30087,
+      "max": 0.55409
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 28.14757,
+      "max": 41.1481
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 27.56834,
+      "max": 41.3026
+    },
+    "inactive_motion_bu": {
+      "mean": 0.28285,
+      "max": 0.44939
+    },
+    "idle_drift_bu": {
+      "mean": 0.02754,
+      "max": 0.03949
+    },
+    "root_drift_bu": {
+      "mean": 0.05913,
+      "max": 0.39583
+    },
+    "jerk_p95": {
+      "mean": 511.63625,
+      "max": 803.02
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|A1|dense": {
+    "n": 16,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.07155,
+      "max": 0.45164
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.25476,
+      "max": 0.5236
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.13787,
+      "max": 0.28855
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.24756,
+      "max": 0.41951
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.07863,
+      "max": 0.13211
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.24641,
+      "max": 0.5236
+    },
+    "rot_chain_mean_deg": {
+      "mean": 25.83621,
+      "max": 39.7858
+    },
+    "rot_all_mean_deg": {
+      "mean": 25.68714,
+      "max": 44.5204
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.24756,
+      "max": 0.41951
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.25476,
+      "max": 0.5236
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 25.83621,
+      "max": 39.7858
+    },
+    "inactive_motion_bu": {
+      "mean": 0.25892,
+      "max": 0.43905
+    },
+    "idle_drift_bu": {
+      "mean": 0.02731,
+      "max": 0.04478
+    },
+    "root_drift_bu": {
+      "mean": 0.06158,
+      "max": 0.39559
+    },
+    "jerk_p95": {
+      "mean": 895.68375,
+      "max": 1618.01
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|A1|sparse": {
+    "n": 16,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.29354,
+      "max": 0.45186
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.29733,
+      "max": 0.55054
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.16555,
+      "max": 0.30399
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.27038,
+      "max": 0.42893
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.06633,
+      "max": 0.13235
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.1336,
+      "max": 0.22305
+    },
+    "rot_chain_mean_deg": {
+      "mean": 27.45805,
+      "max": 41.0721
+    },
+    "rot_all_mean_deg": {
+      "mean": 26.01265,
+      "max": 45.4594
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.27024,
+      "max": 0.40995
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.27036,
+      "max": 0.4322
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.30304,
+      "max": 0.53807
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.29625,
+      "max": 0.55271
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 27.90716,
+      "max": 41.047
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 27.37878,
+      "max": 41.1611
+    },
+    "inactive_motion_bu": {
+      "mean": 0.28154,
+      "max": 0.44853
+    },
+    "idle_drift_bu": {
+      "mean": 0.02707,
+      "max": 0.03827
+    },
+    "root_drift_bu": {
+      "mean": 0.05968,
+      "max": 0.39581
+    },
+    "jerk_p95": {
+      "mean": 554.0425,
+      "max": 923.33
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|A2|dense": {
+    "n": 16,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.23085,
+      "max": 0.46627
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.08154,
+      "max": 0.19936
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.04224,
+      "max": 0.12094
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.15405,
+      "max": 0.39097
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.12714,
+      "max": 0.31928
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.15069,
+      "max": 0.32323
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_all_mean_deg": {
+      "mean": 22.08124,
+      "max": 38.5428
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.15405,
+      "max": 0.39097
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.08154,
+      "max": 0.19936
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "inactive_motion_bu": {
+      "mean": 0.16185,
+      "max": 0.41116
+    },
+    "idle_drift_bu": {
+      "mean": 0.02055,
+      "max": 0.03716
+    },
+    "root_drift_bu": {
+      "mean": 0.05949,
+      "max": 0.4099
+    },
+    "jerk_p95": {
+      "mean": 440.10938,
+      "max": 896.88
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|A2|sparse": {
+    "n": 16,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.3184,
+      "max": 0.48368
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.24767,
+      "max": 0.43079
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.13539,
+      "max": 0.24715
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.23619,
+      "max": 0.41637
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.0896,
+      "max": 0.18737
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.1098,
+      "max": 0.18868
+    },
+    "rot_chain_mean_deg": {
+      "mean": 17.12769,
+      "max": 27.1103
+    },
+    "rot_all_mean_deg": {
+      "mean": 24.52758,
+      "max": 43.194
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.14942,
+      "max": 0.35484
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.2473,
+      "max": 0.42631
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.06793,
+      "max": 0.18407
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.26585,
+      "max": 0.46683
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 20.15022,
+      "max": 31.8945
+    },
+    "inactive_motion_bu": {
+      "mean": 0.24591,
+      "max": 0.43623
+    },
+    "idle_drift_bu": {
+      "mean": 0.1575,
+      "max": 0.26417
+    },
+    "root_drift_bu": {
+      "mean": 0.05779,
+      "max": 0.42657
+    },
+    "jerk_p95": {
+      "mean": 15705.51,
+      "max": 34120.63
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|A3|dense": {
+    "n": 16,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.0703,
+      "max": 0.46642
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.069,
+      "max": 0.1993
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.03275,
+      "max": 0.10973
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.14732,
+      "max": 0.38839
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.10193,
+      "max": 0.22534
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.05157,
+      "max": 0.16725
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_all_mean_deg": {
+      "mean": 21.91923,
+      "max": 37.3
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.14732,
+      "max": 0.38839
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.069,
+      "max": 0.1993
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "inactive_motion_bu": {
+      "mean": 0.15505,
+      "max": 0.40847
+    },
+    "idle_drift_bu": {
+      "mean": 0.01577,
+      "max": 0.02588
+    },
+    "root_drift_bu": {
+      "mean": 0.06062,
+      "max": 0.41009
+    },
+    "jerk_p95": {
+      "mean": 517.67125,
+      "max": 1165.27
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|A3|sparse": {
+    "n": 16,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.27665,
+      "max": 0.48366
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.23708,
+      "max": 0.42561
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.1277,
+      "max": 0.23669
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.23205,
+      "max": 0.4151
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.08482,
+      "max": 0.17536
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.04739,
+      "max": 0.12027
+    },
+    "rot_chain_mean_deg": {
+      "mean": 16.7948,
+      "max": 26.9746
+    },
+    "rot_all_mean_deg": {
+      "mean": 24.44866,
+      "max": 43.0324
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.14762,
+      "max": 0.35465
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.24285,
+      "max": 0.42488
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.06537,
+      "max": 0.18405
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.25445,
+      "max": 0.46121
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 19.75859,
+      "max": 31.7348
+    },
+    "inactive_motion_bu": {
+      "mean": 0.24224,
+      "max": 0.43495
+    },
+    "idle_drift_bu": {
+      "mean": 0.15393,
+      "max": 0.26078
+    },
+    "root_drift_bu": {
+      "mean": 0.0588,
+      "max": 0.42655
+    },
+    "jerk_p95": {
+      "mean": 15493.75312,
+      "max": 33584.04
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|A4|dense": {
+    "n": 16,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.02187,
+      "max": 0.20619
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.06805,
+      "max": 0.19979
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.03208,
+      "max": 0.10797
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.14679,
+      "max": 0.3881
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.10137,
+      "max": 0.22532
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.05072,
+      "max": 0.16448
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_all_mean_deg": {
+      "mean": 21.89246,
+      "max": 37.2921
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.14679,
+      "max": 0.3881
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.06805,
+      "max": 0.19979
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "inactive_motion_bu": {
+      "mean": 0.1545,
+      "max": 0.40817
+    },
+    "idle_drift_bu": {
+      "mean": 0.01554,
+      "max": 0.02547
+    },
+    "root_drift_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "jerk_p95": {
+      "mean": 523.20063,
+      "max": 1151.46
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|A4|sparse": {
+    "n": 16,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.24361,
+      "max": 0.41683
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.23642,
+      "max": 0.42551
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.12709,
+      "max": 0.23661
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.23185,
+      "max": 0.41497
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.08489,
+      "max": 0.17529
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.04752,
+      "max": 0.12017
+    },
+    "rot_chain_mean_deg": {
+      "mean": 16.71551,
+      "max": 26.9728
+    },
+    "rot_all_mean_deg": {
+      "mean": 24.42649,
+      "max": 43.0317
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.14757,
+      "max": 0.35457
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.24262,
+      "max": 0.42474
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.06541,
+      "max": 0.18456
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.25373,
+      "max": 0.4611
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 19.66531,
+      "max": 31.7327
+    },
+    "inactive_motion_bu": {
+      "mean": 0.24209,
+      "max": 0.43482
+    },
+    "idle_drift_bu": {
+      "mean": 0.15402,
+      "max": 0.261
+    },
+    "root_drift_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "jerk_p95": {
+      "mean": 15497.8925,
+      "max": 33675.39
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|A5|dense": {
+    "n": 16,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.06099,
+      "max": 0.4218
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_all_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "inactive_motion_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "idle_drift_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "root_drift_bu": {
+      "mean": 0.06099,
+      "max": 0.4218
+    },
+    "jerk_p95": {
+      "mean": 1.1625,
+      "max": 3.18
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|A5|sparse": {
+    "n": 16,
+    "ric_pos_rms_ee_bu": {
+      "mean": 0.21399,
+      "max": 0.44777
+    },
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.19573,
+      "max": 0.43807
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.10759,
+      "max": 0.24324
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.17414,
+      "max": 0.33271
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.03647,
+      "max": 0.07054
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.03623,
+      "max": 0.06838
+    },
+    "rot_chain_mean_deg": {
+      "mean": 15.74177,
+      "max": 26.8922
+    },
+    "rot_all_mean_deg": {
+      "mean": 15.38471,
+      "max": 27.9654
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.18888,
+      "max": 0.36088
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.2123,
+      "max": 0.47515
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 18.51973,
+      "max": 31.6379
+    },
+    "inactive_motion_bu": {
+      "mean": 0.18012,
+      "max": 0.34837
+    },
+    "idle_drift_bu": {
+      "mean": 0.12578,
+      "max": 0.24164
+    },
+    "root_drift_bu": {
+      "mean": 0.06478,
+      "max": 0.41723
+    },
+    "jerk_p95": {
+      "mean": 19632.94375,
+      "max": 37014.64
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|M5_ref_gt|ref": {
+    "n": 8,
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_all_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "inactive_motion_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "idle_drift_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "root_drift_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "jerk_p95": {
+      "mean": 1.1625,
+      "max": 3.18
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|M6_linear_sparse|sparse": {
+    "n": 8,
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.00179,
+      "max": 0.00362
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.00104,
+      "max": 0.00208
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.00122,
+      "max": 0.00264
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.07646,
+      "max": 0.2207
+    },
+    "rot_all_mean_deg": {
+      "mean": 0.008,
+      "max": 0.017
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.00132,
+      "max": 0.00286
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.00195,
+      "max": 0.00393
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 0.08996,
+      "max": 0.2596
+    },
+    "inactive_motion_bu": {
+      "mean": 0.00119,
+      "max": 0.00282
+    },
+    "idle_drift_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "root_drift_bu": {
+      "mean": 0.00043,
+      "max": 0.00342
+    },
+    "jerk_p95": {
+      "mean": 55.99875,
+      "max": 134.34
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  },
+  "synthetic_gt|M7_smooth_sparse|sparse": {
+    "n": 8,
+    "fk_ee_rel_rms_bu": {
+      "mean": 0.00041,
+      "max": 0.00084
+    },
+    "fk_chain_rel_rms_bu": {
+      "mean": 0.00024,
+      "max": 0.00046
+    },
+    "fk_all_rel_rms_bu": {
+      "mean": 0.00028,
+      "max": 0.0006
+    },
+    "ric_fk_gap_all_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "ric_fk_gap_ee_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rot_chain_mean_deg": {
+      "mean": 0.01539,
+      "max": 0.0443
+    },
+    "rot_all_mean_deg": {
+      "mean": 0.00163,
+      "max": 0.0034
+    },
+    "kf_fk_all_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_all_rel_bu": {
+      "mean": 0.0003,
+      "max": 0.00065
+    },
+    "kf_fk_ee_rel_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_fk_ee_rel_bu": {
+      "mean": 0.00044,
+      "max": 0.00091
+    },
+    "kf_rot_chain_mean_deg": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "nkf_rot_chain_mean_deg": {
+      "mean": 0.01811,
+      "max": 0.0521
+    },
+    "inactive_motion_bu": {
+      "mean": 0.00027,
+      "max": 0.00064
+    },
+    "idle_drift_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "root_drift_bu": {
+      "mean": 0.0001,
+      "max": 0.00078
+    },
+    "jerk_p95": {
+      "mean": 5.4625,
+      "max": 12.11
+    },
+    "bone_len_max_err_bu": {
+      "mean": 0.0,
+      "max": 0.0
+    }
+  }
+}

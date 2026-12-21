@@ -1,0 +1,106 @@
+{
+  "S01_tpose_idle": {
+    "prompt": "a person stands still in a T-pose with both arms outstretched",
+    "chain": [
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand"
+    ],
+    "limb": "both_arms",
+    "n_poses": 61,
+    "n_features": 60
+  },
+  "S02_standing_idle": {
+    "prompt": "a person stands still in place with both arms hanging down at their sides",
+    "chain": [
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand"
+    ],
+    "limb": "left_arm",
+    "n_poses": 61,
+    "n_features": 60
+  },
+  "S03_left_arm_raise": {
+    "prompt": "a person standing still raises their left arm out to the side",
+    "chain": [
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand"
+    ],
+    "limb": "left_arm",
+    "n_poses": 61,
+    "n_features": 60
+  },
+  "S04_left_elbow_bend": {
+    "prompt": "a person standing still bends their left elbow so the forearm points out to the left",
+    "chain": [
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand"
+    ],
+    "limb": "left_arm",
+    "n_poses": 61,
+    "n_features": 60
+  },
+  "S05_left_arm_elbow_compound": {
+    "prompt": "a person standing still raises their left arm out to the side while bending the left elbow",
+    "chain": [
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand"
+    ],
+    "limb": "left_arm",
+    "n_poses": 61,
+    "n_features": 60
+  },
+  "S06_right_leg_knee": {
+    "prompt": "a person standing on their left leg raises their right leg forward and bends the right knee",
+    "chain": [
+      "Hips",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot"
+    ],
+    "limb": "right_leg",
+    "n_poses": 61,
+    "n_features": 60
+  },
+  "S07_tpose_dual_arms_opposite": {
+    "prompt": "a person standing with arms outstretched raises their right arm up while lowering their left arm down",
+    "chain": [
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand"
+    ],
+    "limb": "both_arms",
+    "n_poses": 61,
+    "n_features": 60
+  },
+  "S08_root_translate_yaw": {
+    "prompt": "a person walks forward slightly while turning to the left",
+    "chain": [
+      "Hips",
+      "Spine",
+      "RightUpLeg",
+      "LeftUpLeg"
+    ],
+    "limb": "root",
+    "n_poses": 61,
+    "n_features": 60
+  }
+}

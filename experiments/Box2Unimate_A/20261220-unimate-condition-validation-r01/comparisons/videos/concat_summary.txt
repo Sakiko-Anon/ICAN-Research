@@ -1,0 +1,4 @@
+file 'S03_left_arm_raise_dense_ablation.mp4'
+file 'S03_left_arm_raise_sparse_vs_interp.mp4'
+file 'standing-lifting_arm_dense_ablation.mp4'
+file 'tpose-arms_dense_ablation.mp4'

@@ -1,0 +1,460 @@
+{
+  "S03_left_arm_raise": {
+    "official_inbetween_endpoints": {
+      "s42": {
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "resolved_frames": [
+          0,
+          59
+        ],
+        "kept_norm_max_err": 0.0,
+        "elapsed_s": 10.9,
+        "keyframe": {
+          "ric_rms_bu": 0.004553,
+          "fk_id_rms_bu": 0.004553,
+          "fk_anim_rms_bu": 0.004553,
+          "ric_fk_gap_bu": 0.0,
+          "rot_nonleaf_max_deg": 0.0,
+          "rot_nonleaf_mean_deg": 0.0,
+          "root_pos_max_err_bu": 0.006439,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 9e-08
+        },
+        "non_keyframe": {
+          "ric_rms_bu": 0.409682,
+          "fk_id_rms_bu": 0.422553,
+          "fk_anim_rms_bu": 0.422553,
+          "ric_fk_gap_bu": 0.026978,
+          "rot_nonleaf_max_deg": 112.337,
+          "rot_nonleaf_mean_deg": 19.0913,
+          "root_pos_max_err_bu": 0.017451,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 1.46051508
+        }
+      },
+      "s43": {
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "resolved_frames": [
+          0,
+          59
+        ],
+        "kept_norm_max_err": 0.0,
+        "elapsed_s": 10.804,
+        "keyframe": {
+          "ric_rms_bu": 0.006052,
+          "fk_id_rms_bu": 0.006052,
+          "fk_anim_rms_bu": 0.006052,
+          "ric_fk_gap_bu": 0.0,
+          "rot_nonleaf_max_deg": 0.0,
+          "rot_nonleaf_mean_deg": 0.0,
+          "root_pos_max_err_bu": 0.008559,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 9e-08
+        },
+        "non_keyframe": {
+          "ric_rms_bu": 0.320118,
+          "fk_id_rms_bu": 0.340015,
+          "fk_anim_rms_bu": 0.340015,
+          "ric_fk_gap_bu": 0.035794,
+          "rot_nonleaf_max_deg": 103.8463,
+          "rot_nonleaf_mean_deg": 32.3601,
+          "root_pos_max_err_bu": 0.042369,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 1.23755379
+        }
+      }
+    },
+    "official_inbetween_stride8": {
+      "s42": {
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "resolved_frames": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          59
+        ],
+        "kept_norm_max_err": 0.0,
+        "elapsed_s": 10.762,
+        "keyframe": {
+          "ric_rms_bu": 0.007917,
+          "fk_id_rms_bu": 0.007917,
+          "fk_anim_rms_bu": 0.007917,
+          "ric_fk_gap_bu": 0.0,
+          "rot_nonleaf_max_deg": 0.0,
+          "rot_nonleaf_mean_deg": 0.0,
+          "root_pos_max_err_bu": 0.01266,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 9e-08
+        },
+        "non_keyframe": {
+          "ric_rms_bu": 0.291485,
+          "fk_id_rms_bu": 0.335983,
+          "fk_anim_rms_bu": 0.335983,
+          "ric_fk_gap_bu": 0.0498,
+          "rot_nonleaf_max_deg": 100.0904,
+          "rot_nonleaf_mean_deg": 14.8872,
+          "root_pos_max_err_bu": 0.015239,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 1.18959339
+        }
+      },
+      "s43": {
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "resolved_frames": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          59
+        ],
+        "kept_norm_max_err": 0.0,
+        "elapsed_s": 10.488,
+        "keyframe": {
+          "ric_rms_bu": 0.006831,
+          "fk_id_rms_bu": 0.006831,
+          "fk_anim_rms_bu": 0.006831,
+          "ric_fk_gap_bu": 0.0,
+          "rot_nonleaf_max_deg": 0.0,
+          "rot_nonleaf_mean_deg": 0.0,
+          "root_pos_max_err_bu": 0.012899,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 9e-08
+        },
+        "non_keyframe": {
+          "ric_rms_bu": 0.262488,
+          "fk_id_rms_bu": 0.305824,
+          "fk_anim_rms_bu": 0.305824,
+          "ric_fk_gap_bu": 0.050367,
+          "rot_nonleaf_max_deg": 111.4754,
+          "rot_nonleaf_mean_deg": 22.6438,
+          "root_pos_max_err_bu": 0.02522,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 1.35662796
+        }
+      }
+    },
+    "official_motion_edit_joint_mask": {
+      "s42": {
+        "mask_shape": [
+          1,
+          71,
+          1,
+          1
+        ],
+        "n_kept_joints": 43,
+        "free_joints": [
+          "mixamorig:LeftShoulder",
+          "mixamorig:LeftArm",
+          "mixamorig:LeftForeArm",
+          "mixamorig:LeftHand",
+          "mixamorig:LeftHandThumb1",
+          "mixamorig:LeftHandPinky1",
+          "mixamorig:LeftHandRing1",
+          "mixamorig:LeftHandIndex1",
+          "mixamorig:LeftHandMiddle1"
+        ],
+        "kept_joints_fk_rms_bu": 0.072697,
+        "free_chain_fk_rms_bu": 0.08435,
+        "all": {
+          "ric_rms_bu": 0.023042,
+          "fk_id_rms_bu": 0.083952,
+          "fk_anim_rms_bu": 0.083952,
+          "ric_fk_gap_bu": 0.073073,
+          "rot_nonleaf_max_deg": 46.5354,
+          "rot_nonleaf_mean_deg": 1.3931,
+          "root_pos_max_err_bu": 0.0,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 0.71736842
+        },
+        "elapsed_s": 10.472
+      },
+      "s43": {
+        "mask_shape": [
+          1,
+          71,
+          1,
+          1
+        ],
+        "n_kept_joints": 43,
+        "free_joints": [
+          "mixamorig:LeftShoulder",
+          "mixamorig:LeftArm",
+          "mixamorig:LeftForeArm",
+          "mixamorig:LeftHand",
+          "mixamorig:LeftHandThumb1",
+          "mixamorig:LeftHandPinky1",
+          "mixamorig:LeftHandRing1",
+          "mixamorig:LeftHandIndex1",
+          "mixamorig:LeftHandMiddle1"
+        ],
+        "kept_joints_fk_rms_bu": 0.055274,
+        "free_chain_fk_rms_bu": 0.060002,
+        "all": {
+          "ric_rms_bu": 0.017589,
+          "fk_id_rms_bu": 0.063063,
+          "fk_anim_rms_bu": 0.063063,
+          "ric_fk_gap_bu": 0.055208,
+          "rot_nonleaf_max_deg": 57.6356,
+          "rot_nonleaf_mean_deg": 2.2533,
+          "root_pos_max_err_bu": 0.0,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 0.82185957
+        },
+        "elapsed_s": 10.489
+      }
+    }
+  },
+  "S06_right_leg_knee": {
+    "official_inbetween_endpoints": {
+      "s42": {
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "resolved_frames": [
+          0,
+          59
+        ],
+        "kept_norm_max_err": 0.0,
+        "elapsed_s": 10.502,
+        "keyframe": {
+          "ric_rms_bu": 0.02396,
+          "fk_id_rms_bu": 0.02396,
+          "fk_anim_rms_bu": 0.02396,
+          "ric_fk_gap_bu": 0.0,
+          "rot_nonleaf_max_deg": 0.0,
+          "rot_nonleaf_mean_deg": 0.0,
+          "root_pos_max_err_bu": 0.033885,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 8e-08
+        },
+        "non_keyframe": {
+          "ric_rms_bu": 0.117429,
+          "fk_id_rms_bu": 0.12355,
+          "fk_anim_rms_bu": 0.12355,
+          "ric_fk_gap_bu": 0.03212,
+          "rot_nonleaf_max_deg": 75.6476,
+          "rot_nonleaf_mean_deg": 22.9774,
+          "root_pos_max_err_bu": 0.109971,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 1.08740227
+        }
+      },
+      "s43": {
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "resolved_frames": [
+          0,
+          59
+        ],
+        "kept_norm_max_err": 0.0,
+        "elapsed_s": 10.572,
+        "keyframe": {
+          "ric_rms_bu": 0.160521,
+          "fk_id_rms_bu": 0.160521,
+          "fk_anim_rms_bu": 0.160521,
+          "ric_fk_gap_bu": 0.0,
+          "rot_nonleaf_max_deg": 0.0,
+          "rot_nonleaf_mean_deg": 0.0,
+          "root_pos_max_err_bu": 0.227011,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 8e-08
+        },
+        "non_keyframe": {
+          "ric_rms_bu": 0.210075,
+          "fk_id_rms_bu": 0.201088,
+          "fk_anim_rms_bu": 0.201088,
+          "ric_fk_gap_bu": 0.021697,
+          "rot_nonleaf_max_deg": 117.7495,
+          "rot_nonleaf_mean_deg": 35.8259,
+          "root_pos_max_err_bu": 0.253171,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 1.46483345
+        }
+      }
+    },
+    "official_inbetween_stride8": {
+      "s42": {
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "resolved_frames": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          59
+        ],
+        "kept_norm_max_err": 0.0,
+        "elapsed_s": 10.616,
+        "keyframe": {
+          "ric_rms_bu": 0.069418,
+          "fk_id_rms_bu": 0.069418,
+          "fk_anim_rms_bu": 0.069418,
+          "ric_fk_gap_bu": 0.0,
+          "rot_nonleaf_max_deg": 0.0,
+          "rot_nonleaf_mean_deg": 0.0,
+          "root_pos_max_err_bu": 0.09371,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 8e-08
+        },
+        "non_keyframe": {
+          "ric_rms_bu": 0.081973,
+          "fk_id_rms_bu": 0.102352,
+          "fk_anim_rms_bu": 0.102352,
+          "ric_fk_gap_bu": 0.037382,
+          "rot_nonleaf_max_deg": 59.7817,
+          "rot_nonleaf_mean_deg": 17.2806,
+          "root_pos_max_err_bu": 0.093743,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 0.80408641
+        }
+      },
+      "s43": {
+        "mask_shape": [
+          1,
+          1,
+          1,
+          60
+        ],
+        "resolved_frames": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          59
+        ],
+        "kept_norm_max_err": 0.0,
+        "elapsed_s": 10.633,
+        "keyframe": {
+          "ric_rms_bu": 0.108984,
+          "fk_id_rms_bu": 0.108984,
+          "fk_anim_rms_bu": 0.108984,
+          "ric_fk_gap_bu": 0.0,
+          "rot_nonleaf_max_deg": 0.0,
+          "rot_nonleaf_mean_deg": 0.0,
+          "root_pos_max_err_bu": 0.165438,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 8e-08
+        },
+        "non_keyframe": {
+          "ric_rms_bu": 0.134473,
+          "fk_id_rms_bu": 0.136896,
+          "fk_anim_rms_bu": 0.136896,
+          "ric_fk_gap_bu": 0.023374,
+          "rot_nonleaf_max_deg": 117.833,
+          "rot_nonleaf_mean_deg": 23.6729,
+          "root_pos_max_err_bu": 0.170808,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 1.45424709
+        }
+      }
+    },
+    "official_motion_edit_joint_mask": {
+      "s42": {
+        "mask_shape": [
+          1,
+          71,
+          1,
+          1
+        ],
+        "n_kept_joints": 48,
+        "free_joints": [
+          "mixamorig:RightUpLeg",
+          "mixamorig:RightLeg",
+          "mixamorig:RightFoot",
+          "mixamorig:RightToeBase"
+        ],
+        "kept_joints_fk_rms_bu": 0.001161,
+        "free_chain_fk_rms_bu": 0.159839,
+        "all": {
+          "ric_rms_bu": 0.04314,
+          "fk_id_rms_bu": 0.044345,
+          "fk_anim_rms_bu": 0.044345,
+          "ric_fk_gap_bu": 0.00578,
+          "rot_nonleaf_max_deg": 86.1881,
+          "rot_nonleaf_mean_deg": 1.9389,
+          "root_pos_max_err_bu": 0.0,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 1.08396161
+        },
+        "elapsed_s": 10.582
+      },
+      "s43": {
+        "mask_shape": [
+          1,
+          71,
+          1,
+          1
+        ],
+        "n_kept_joints": 48,
+        "free_joints": [
+          "mixamorig:RightUpLeg",
+          "mixamorig:RightLeg",
+          "mixamorig:RightFoot",
+          "mixamorig:RightToeBase"
+        ],
+        "kept_joints_fk_rms_bu": 0.000589,
+        "free_chain_fk_rms_bu": 0.236355,
+        "all": {
+          "ric_rms_bu": 0.065742,
+          "fk_id_rms_bu": 0.065555,
+          "fk_anim_rms_bu": 0.065555,
+          "ric_fk_gap_bu": 0.001617,
+          "rot_nonleaf_max_deg": 71.0044,
+          "rot_nonleaf_mean_deg": 1.9001,
+          "root_pos_max_err_bu": 0.0,
+          "bone_len_max_err_bu": 0.0,
+          "feat_max_abs_err": 0.90261281
+        },
+        "elapsed_s": 10.57
+      }
+    }
+  }
+}

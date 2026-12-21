@@ -1,0 +1,444 @@
+{
+  "S01_tpose_idle": {
+    "chain": [
+      "mixamorig:LeftShoulder",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:RightShoulder",
+      "mixamorig:RightArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand"
+    ],
+    "chain_rot_slots": [
+      "mixamorig:LeftArm",
+      "mixamorig:RightArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:RightHand",
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandPinky1",
+      "mixamorig:LeftHandRing1",
+      "mixamorig:LeftHandIndex1",
+      "mixamorig:LeftHandMiddle1",
+      "mixamorig:RightHandThumb1",
+      "mixamorig:RightHandPinky1",
+      "mixamorig:RightHandRing1",
+      "mixamorig:RightHandIndex1",
+      "mixamorig:RightHandMiddle1"
+    ],
+    "hips_rot_slots": [
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg"
+    ],
+    "end_effectors": [
+      "mixamorig:LeftHand",
+      "mixamorig:RightHand"
+    ],
+    "sparse_frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      59
+    ]
+  },
+  "S05_left_arm_elbow_compound": {
+    "chain": [
+      "mixamorig:LeftShoulder",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand"
+    ],
+    "chain_rot_slots": [
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandPinky1",
+      "mixamorig:LeftHandRing1",
+      "mixamorig:LeftHandIndex1",
+      "mixamorig:LeftHandMiddle1"
+    ],
+    "hips_rot_slots": [
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg"
+    ],
+    "end_effectors": [
+      "mixamorig:LeftHand"
+    ],
+    "sparse_frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      59
+    ]
+  },
+  "S06_right_leg_knee": {
+    "chain": [
+      "mixamorig:RightUpLeg",
+      "mixamorig:RightLeg",
+      "mixamorig:RightFoot",
+      "mixamorig:RightToeBase"
+    ],
+    "chain_rot_slots": [
+      "mixamorig:RightLeg",
+      "mixamorig:RightFoot",
+      "mixamorig:RightToeBase"
+    ],
+    "hips_rot_slots": [
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg"
+    ],
+    "end_effectors": [
+      "mixamorig:RightFoot"
+    ],
+    "sparse_frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      59
+    ]
+  },
+  "S07_tpose_dual_arms_opposite": {
+    "chain": [
+      "mixamorig:LeftShoulder",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:RightShoulder",
+      "mixamorig:RightArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand"
+    ],
+    "chain_rot_slots": [
+      "mixamorig:LeftArm",
+      "mixamorig:RightArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:RightHand",
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandPinky1",
+      "mixamorig:LeftHandRing1",
+      "mixamorig:LeftHandIndex1",
+      "mixamorig:LeftHandMiddle1",
+      "mixamorig:RightHandThumb1",
+      "mixamorig:RightHandPinky1",
+      "mixamorig:RightHandRing1",
+      "mixamorig:RightHandIndex1",
+      "mixamorig:RightHandMiddle1"
+    ],
+    "hips_rot_slots": [
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg"
+    ],
+    "end_effectors": [
+      "mixamorig:LeftHand",
+      "mixamorig:RightHand"
+    ],
+    "sparse_frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      59
+    ]
+  },
+  "S08_root_translate_yaw": {
+    "chain": [
+      "mixamorig:Hips",
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg"
+    ],
+    "chain_rot_slots": [
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg",
+      "mixamorig:Spine1",
+      "mixamorig:RightLeg",
+      "mixamorig:LeftLeg"
+    ],
+    "hips_rot_slots": [
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg"
+    ],
+    "end_effectors": [
+      "mixamorig:LeftHand",
+      "mixamorig:RightHand"
+    ],
+    "sparse_frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      59
+    ]
+  },
+  "standing-idle": {
+    "chain": [
+      "mixamorig:LeftShoulder",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand"
+    ],
+    "chain_rot_slots": [
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandPinky1",
+      "mixamorig:LeftHandRing1",
+      "mixamorig:LeftHandIndex1",
+      "mixamorig:LeftHandMiddle1"
+    ],
+    "hips_rot_slots": [
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg"
+    ],
+    "end_effectors": [
+      "mixamorig:LeftHand"
+    ],
+    "sparse_frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      59
+    ]
+  },
+  "standing-lifting_arm": {
+    "chain": [
+      "mixamorig:LeftShoulder",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand"
+    ],
+    "chain_rot_slots": [
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandPinky1",
+      "mixamorig:LeftHandRing1",
+      "mixamorig:LeftHandIndex1",
+      "mixamorig:LeftHandMiddle1"
+    ],
+    "hips_rot_slots": [
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg"
+    ],
+    "end_effectors": [
+      "mixamorig:LeftHand"
+    ],
+    "sparse_frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      59
+    ]
+  },
+  "standing-bending_elbow": {
+    "chain": [
+      "mixamorig:LeftShoulder",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand"
+    ],
+    "chain_rot_slots": [
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandPinky1",
+      "mixamorig:LeftHandRing1",
+      "mixamorig:LeftHandIndex1",
+      "mixamorig:LeftHandMiddle1"
+    ],
+    "hips_rot_slots": [
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg"
+    ],
+    "end_effectors": [
+      "mixamorig:LeftHand"
+    ],
+    "sparse_frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      59
+    ]
+  },
+  "standing-arm-elbow": {
+    "chain": [
+      "mixamorig:LeftShoulder",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand"
+    ],
+    "chain_rot_slots": [
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandPinky1",
+      "mixamorig:LeftHandRing1",
+      "mixamorig:LeftHandIndex1",
+      "mixamorig:LeftHandMiddle1"
+    ],
+    "hips_rot_slots": [
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg"
+    ],
+    "end_effectors": [
+      "mixamorig:LeftHand"
+    ],
+    "sparse_frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      59
+    ]
+  },
+  "standing-leg-knee": {
+    "chain": [
+      "mixamorig:RightUpLeg",
+      "mixamorig:RightLeg",
+      "mixamorig:RightFoot",
+      "mixamorig:RightToeBase"
+    ],
+    "chain_rot_slots": [
+      "mixamorig:RightLeg",
+      "mixamorig:RightFoot",
+      "mixamorig:RightToeBase"
+    ],
+    "hips_rot_slots": [
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg"
+    ],
+    "end_effectors": [
+      "mixamorig:RightFoot"
+    ],
+    "sparse_frames": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      59
+    ]
+  },
+  "tpose-arms": {
+    "chain": [
+      "mixamorig:LeftShoulder",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:RightShoulder",
+      "mixamorig:RightArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand"
+    ],
+    "chain_rot_slots": [
+      "mixamorig:LeftArm",
+      "mixamorig:RightArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:RightHand",
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandPinky1",
+      "mixamorig:LeftHandRing1",
+      "mixamorig:LeftHandIndex1",
+      "mixamorig:LeftHandMiddle1",
+      "mixamorig:RightHandThumb1",
+      "mixamorig:RightHandPinky1",
+      "mixamorig:RightHandRing1",
+      "mixamorig:RightHandIndex1",
+      "mixamorig:RightHandMiddle1"
+    ],
+    "hips_rot_slots": [
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg"
+    ],
+    "end_effectors": [
+      "mixamorig:LeftHand",
+      "mixamorig:RightHand"
+    ],
+    "sparse_frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      59
+    ]
+  }
+}

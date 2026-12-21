@@ -2,13 +2,13 @@
 
 [回工作区首页](../README.md) · [新实验与复跑规范](RUN_TEMPLATE.md) · [机器可读历史索引](runs.json) · [飞书实验多维表格](https://gcntfe9jqoe9.feishu.cn/base/GjbQbGa9NaQ9L4sBNF1cvpK0nQf?table=tblRNN5L0v7cYfqD) · [飞书云盘大文件总目录](https://gcntfe9jqoe9.feishu.cn/drive/folder/CyfZfN87xlJ8rXdS7oBcwJoYnUf) · [ICAN 科研知识库](https://gcntfe9jqoe9.feishu.cn/wiki/Atppw5f6bi8X8YkBtoBc3K0dn7b)
 
-本索引汇总 ICAN 项目截至 **2026-12-11** 的全部 **34 项实验记录**（25 轮正式实验目录 + 1 个搭建基线 + 8 组早期历史实验）。普通文本、脚本、指标与代表性预览图保存在 GitHub；大型二进制产物（GLB/FBX/BVH/MP4/NPZ/BLEND 等）保留在本地受控工作区或团队飞书云盘，并在各实验 `manifest.json` 中记录大小与 SHA256。
+本索引汇总 ICAN 项目截至 **2026-12-20** 的全部 **35 项实验记录**（26 轮正式实验目录 + 1 个搭建基线 + 8 组早期历史实验）。普通文本、脚本、指标与代表性预览图保存在 GitHub；大型二进制产物（GLB/FBX/BVH/MP4/NPZ/BLEND 等）保留在本地受控工作区或团队飞书云盘，并在各实验 `manifest.json` 中记录大小与 SHA256。
 
 阅读与验收时严格区分两栏：**技术链路**（程序是否完整跑通、导出与回读是否正常）与 **研究结果与边界**（动作质量或定位结论是否达到目标，以及尚存局限），不把“链路跑通”等同于“目标实现”。
 
 ---
 
-## 一、正式实验档案（25 轮标准目录 + 1 个搭建基线）
+## 一、正式实验档案（26 轮标准目录 + 1 个搭建基线）
 
 ### 1. DancingBox（左臂上下段拆分、遮挡恢复与全长 MoCap，5 轮）
 
@@ -22,7 +22,7 @@
 
 ---
 
-### 2. Box2UniMate_A（BBox 几何到 UniMate 适配、误差诊断与长序列拼接，5 轮）
+### 2. Box2UniMate_A（BBox 几何到 UniMate 适配、误差诊断、长序列拼接与控制接口验证，6 轮）
 
 | 实验 ID | 做了什么 | 技术链路 | 研究结果与边界 | 报告与产物入口 |
 |---|---|---|---|---|
@@ -31,6 +31,7 @@
 | `20261210-video01-unimate-stitch-r01` | 针对 60 帧分窗硬切跳变，在 4 组 Dense/Sparse × Seed 42/43 上对比离线余弦/SLERP 融合与 FK 条件滑窗 | PASS（8 条 371 帧动画与 Blender 回读全通） | **PARTIAL**：相对硬切控制保持 8/8 通过；连续性离线融合 2/4 通过（仅 Seed 42 达标），FK 条件滑窗 0/4 通过（每窗首个新增帧仍跳变且节奏失真）；FK 腕绝对误差仍在 ~0.75 BU | [目录](Box2Unimate_A/20261210-video01-unimate-stitch-r01/) · [报告](Box2Unimate_A/20261210-video01-unimate-stitch-r01/REPORT_zh.md) · [预览](Box2Unimate_A/20261210-video01-unimate-stitch-r01/comparison/trajectories/seam_error_comparison.png) |
 | `20261211-video01-arm-split-unimate-stitch-5060-r01` | 将全长分臂 B1 产物（115 有效帧）替换整臂代理，重跑 12 条（硬切/余弦SLERP/FK滑窗）UniMate 拼接动画 | PASS（12 条动画与 4 条对比视频回读通过） | **PARTIAL**：12/12 路世界腕 RMS 较整臂下降至 0.589–0.685 BU，但绝对误差仍大且 S195 抬臂偏低；连续性融合 2/4、滑窗 0/4；S231–370 长尾 140 帧无双段支撑 | [目录](Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/) · [报告](Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/REPORT_zh.md) · [预览](Box2Unimate_A/20261211-video01-arm-split-unimate-stitch-5060-r01/outputs/split_angle_comparison.png) |
 | `20261211-video01-split-forearm-mapping-audit-r01` | 审计上轮 Dense-42 视频中粉色腕点跳变/缺失原因，并定位分臂前臂方向在何处丢失 | PASS（像素回读、映射链审计与旋转替换完成） | **故障定位确证**：粉色点 S34→S80 缺失 45 帧系遮挡与门控所致；Split reference 可精确复现前臂轴（<10⁻⁶°），但 UniMate 生成偏离 55.8°–57.2°。离线同时替换肩+肘旋转可将偏差压至 13.9° / 0.127 BU，证实缺失环节是未锁肩肘旋转子槽 | [目录](Box2Unimate_A/20261211-video01-split-forearm-mapping-audit-r01/) · [报告](Box2Unimate_A/20261211-video01-split-forearm-mapping-audit-r01/REPORT_zh.md) · [预览](Box2Unimate_A/20261211-video01-split-forearm-mapping-audit-r01/outputs/forearm_diagnostics.png) |
+| `20261220-unimate-condition-validation-r01` | 源码审计 + 8 段数字真值（`S01–S08`）+ 6 段真实 `win60` 上完成 `U0` 回环、`U1` 全锁、`U2` 官方接口对照、336 组 `A0–A5` 约束消融及 `M5/M6/M7` 公平对比 | PASS（`U0`/`U1` 机器精度，官方一致性 `0.000e+00`，16/16 Blender 回读 `1e-6`） | **Dense 接口已修复；Sparse 局限确认**：定位历史 `Box2UniMate_A` 未锁 HML 父子旋转槽与 `Hips` 3 子槽；改锁 HML 旋转后（`A2–A4`）目标链误差 `0.0000°`，`A5 Dense` 全身 `FK/gap/inact = 0.0000 BU`。但 Sparse 下官方 `U2` 与 `A5` 仍现剧烈锯齿（`nkf_all=0.189–0.211 BU`, `jerk95≈20,000`），远差于 `M6` SLERP / `M7` PCHIP（`0.0003–0.0078 BU`） | [目录](Box2Unimate_A/20261220-unimate-condition-validation-r01/) · [报告](Box2Unimate_A/20261220-unimate-condition-validation-r01/REPORT_zh.md) · [审计](Box2Unimate_A/20261220-unimate-condition-validation-r01/INTERFACE_AUDIT.md) · [云盘](https://gcntfe9jqoe9.feishu.cn/drive/folder/WC1Qf7xYRlMMfOdNdO1cOLuBnD9) · [曲线](Box2Unimate_A/20261220-unimate-condition-validation-r01/comparisons/plots/angle_curves_comparison.png) |
 
 ---
 
