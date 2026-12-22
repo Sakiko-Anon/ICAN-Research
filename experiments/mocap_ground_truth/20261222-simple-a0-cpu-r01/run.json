@@ -1,0 +1,12 @@
+{
+  "id": "20261222-simple-a0-cpu-r01",
+  "baseline": "experiments/mogen_comparison/20261220-simple-motion-comparison-r01",
+  "related": "T-001 (reczz28hiKi9ScFN), T-004 (reczz28hiKi9RBgM); no exact A0 task",
+  "sha": "8803e32cff5248ef51d50a7687fbcddc993378a7",
+  "dirty": "untracked plan, dancingbox/unimate deletions, prior comparison report modified; git status in private",
+  "inputs": "Input_Videos/Simple_Test/*.mp4; decoded S=0..N-1, 30 fps expected; hashes in inventory.json",
+  "environment": "Windows CPU Python 3.11 Pillow 13.0 numpy 2.4.2 FFmpeg 9; no weights",
+  "seed": 20261222,
+  "protocol": "A vs B blind, 2 per clip. 144 rows each, status >=85%, both VH >=48, median <=5 px p95 <=12 px + manual moving side review",
+  "commands": "python prepare.py preview; python prepare.py build; python test.py; outputs in private and packs"
+}

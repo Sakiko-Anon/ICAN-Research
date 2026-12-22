@@ -1,0 +1,65 @@
+{
+  "status": "technical preparation complete, human trial pending",
+  "files": {
+    ".gitignore": [
+      48,
+      "1eaed7b4a588e3523d8eb4f6bf74e9098e076e4c573e92a89fca003f961f783f"
+    ],
+    "annotate.py": [
+      8548,
+      "8aad785a3bd2b45f518be3cdc2ce81d3918416cd79d8bffe4cbd9e8b7c9dfa39"
+    ],
+    "check.py": [
+      2963,
+      "68eb650d46fcef8d4a6617bf08e0d515fd742c81aa86b70b5e77ec2eb62d4ce7"
+    ],
+    "COMMANDS.md": [
+      1485,
+      "6a277ffe437ba3af93f76865b90aac635b2ea6a668680e785ac370ed615f7faf"
+    ],
+    "inventory.json": [
+      15596,
+      "76d08eb550c6d70d1de1d1e58d9079d754d8fc72ecf8ac737307e62d0038ee6a"
+    ],
+    "package.py": [
+      701,
+      "ccb8a4ce3e490f12faec969344437477e2588dcb1369d695f8e616c56049d15d"
+    ],
+    "prepare.py": [
+      4325,
+      "036281f5397d11e16a43efc0c836130c34f14a6d34931bc2739fec628afd0573"
+    ],
+    "README.md": [
+      1192,
+      "32a014ab993c2afa947c03227640b3cf68873346c57e6d90648f341d93cbef64"
+    ],
+    "REPORT_zh.md": [
+      4998,
+      "a1dc72b3af11667ba4ac4fe6a7f1643aedf8e25868c3bb74b576ea39950ed79d"
+    ],
+    "run.json": [
+      850,
+      "07f1067b45a7213c08e4185b5424c342800ec7ee628bf50a5d9eeff2f4e0f468"
+    ],
+    "start.cmd": [
+      66,
+      "28aec1759c983353ce765ddecfcfccca27ccc4eafb42653d0ccb1e86dc3d5820"
+    ],
+    "test.py": [
+      2269,
+      "0c0fb2b901af9cf944b0f880cdb3691b419a1ab60b052c139855c16c80b5bb13"
+    ],
+    "\u64cd\u4f5c\u8bf4\u660e.txt": [
+      2093,
+      "6e7163a654c968c732673a695a1b3c7498edc84b51e46657df4384f5ab2ba5b7"
+    ],
+    "packs\\A.zip": [
+      24938736,
+      "2d79fb825cbd1dd78b97f21da51c511028a281b5ef4adcb376d669dc6007ff7f"
+    ],
+    "packs\\B.zip": [
+      24938736,
+      "6efb3871cb14f9f6925af3a0bf3f0f539c9b8d3f98fd6d152c3375a2c2f4b426"
+    ]
+  }
+}
