@@ -1,0 +1,681 @@
+{
+  "label": "bird",
+  "body_plan": "avian",
+  "J": 55,
+  "s_rig": 3.6982905467400866,
+  "side_check": {
+    "agree": 38,
+    "n_sided": 38,
+    "implied_fwd": [
+      -0.0001032678744334753,
+      0.0,
+      0.9999999946678729
+    ]
+  },
+  "source_counts": {
+    "lexicon": 48,
+    "structure": 7
+  },
+  "joints": [
+    {
+      "idx": 0,
+      "name": "root",
+      "parent": -1,
+      "desc": "the root joint at the base of an avian skeleton",
+      "src": "structure",
+      "P_rest": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "idx": 1,
+      "name": "hips",
+      "parent": 0,
+      "desc": "Hips joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0,
+        0.5027,
+        -0.0848
+      ]
+    },
+    {
+      "idx": 2,
+      "name": "spine_0",
+      "parent": 1,
+      "desc": "Spine joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0002,
+        0.485,
+        0.0579
+      ]
+    },
+    {
+      "idx": 3,
+      "name": "spine_1",
+      "parent": 2,
+      "desc": "Spine joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.0048,
+        0.4827,
+        0.257
+      ]
+    },
+    {
+      "idx": 4,
+      "name": "spine_2",
+      "parent": 3,
+      "desc": "Spine joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.0049,
+        0.4959,
+        0.4193
+      ]
+    },
+    {
+      "idx": 5,
+      "name": "spine_3",
+      "parent": 4,
+      "desc": "Spine joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.0049,
+        0.5216,
+        0.5398
+      ]
+    },
+    {
+      "idx": 6,
+      "name": "head",
+      "parent": 5,
+      "desc": "Head joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.0049,
+        0.5722,
+        0.6871
+      ]
+    },
+    {
+      "idx": 7,
+      "name": "mouth_upper",
+      "parent": 6,
+      "desc": "the fourth joint of a four-bone branching chain on the mid-line of an avian skeleton, one bone down the chain from the head, where two limbs branch",
+      "src": "structure",
+      "P_rest": [
+        0.0049,
+        0.56,
+        0.848
+      ]
+    },
+    {
+      "idx": 8,
+      "name": "mouth_upper_tip",
+      "parent": 7,
+      "desc": "a single-bone limb on the mid-line of an avian skeleton, first limb from the front, two bones down the chain from the head",
+      "src": "structure",
+      "P_rest": [
+        0.0049,
+        0.5247,
+        1.0343
+      ]
+    },
+    {
+      "idx": 9,
+      "name": "mouth_lower",
+      "parent": 7,
+      "desc": "the first joint of a two-bone limb on the mid-line of an avian skeleton, second limb from the front, two bones down the chain from the head and below it",
+      "src": "structure",
+      "P_rest": [
+        0.0049,
+        0.4815,
+        0.8708
+      ]
+    },
+    {
+      "idx": 10,
+      "name": "mouth_lower_tip",
+      "parent": 9,
+      "desc": "the tip of a two-bone limb on the mid-line of an avian skeleton, second limb from the front, three bones down the chain from the head and below it",
+      "src": "structure",
+      "P_rest": [
+        0.0049,
+        0.4365,
+        0.9985
+      ]
+    },
+    {
+      "idx": 11,
+      "name": "wing_1_L",
+      "parent": 3,
+      "desc": "Left Wing joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.1039,
+        0.4598,
+        0.3227
+      ]
+    },
+    {
+      "idx": 12,
+      "name": "wing_2_L",
+      "parent": 11,
+      "desc": "Left Wing joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.3914,
+        0.6584,
+        0.2238
+      ]
+    },
+    {
+      "idx": 13,
+      "name": "wing_feather_1_1_L",
+      "parent": 12,
+      "desc": "Left Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.3311,
+        0.6584,
+        0.0933
+      ]
+    },
+    {
+      "idx": 14,
+      "name": "wing_feather_1_2_L",
+      "parent": 13,
+      "desc": "Left Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.3475,
+        0.6584,
+        -0.1715
+      ]
+    },
+    {
+      "idx": 15,
+      "name": "wing_3_L",
+      "parent": 12,
+      "desc": "Left Wing joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.6255,
+        0.675,
+        0.2734
+      ]
+    },
+    {
+      "idx": 16,
+      "name": "wing_4_L",
+      "parent": 15,
+      "desc": "Left Wing joint.",
+      "src": "lexicon",
+      "P_rest": [
+        1.108,
+        0.6605,
+        0.0658
+      ]
+    },
+    {
+      "idx": 17,
+      "name": "wing_5_L",
+      "parent": 16,
+      "desc": "Left Wing joint.",
+      "src": "lexicon",
+      "P_rest": [
+        1.3308,
+        0.628,
+        -0.0975
+      ]
+    },
+    {
+      "idx": 18,
+      "name": "wing_tip_L",
+      "parent": 17,
+      "desc": "Left Wing joint.",
+      "src": "lexicon",
+      "P_rest": [
+        1.5748,
+        0.5985,
+        -0.3273
+      ]
+    },
+    {
+      "idx": 19,
+      "name": "wing_feather_4_1_L",
+      "parent": 17,
+      "desc": "Left Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        1.2538,
+        0.6729,
+        -0.1646
+      ]
+    },
+    {
+      "idx": 20,
+      "name": "wing_feather_4_2_L",
+      "parent": 19,
+      "desc": "Left Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        1.1679,
+        0.6712,
+        -0.3152
+      ]
+    },
+    {
+      "idx": 21,
+      "name": "wing_feather_3_1_L",
+      "parent": 16,
+      "desc": "Left Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        1.0397,
+        0.6645,
+        -0.0258
+      ]
+    },
+    {
+      "idx": 22,
+      "name": "wing_feather_3_2_L",
+      "parent": 21,
+      "desc": "Left Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.9312,
+        0.6629,
+        -0.1864
+      ]
+    },
+    {
+      "idx": 23,
+      "name": "wing_feather_2_1_L",
+      "parent": 15,
+      "desc": "Left Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.6032,
+        0.6902,
+        0.1473
+      ]
+    },
+    {
+      "idx": 24,
+      "name": "wing_feather_2_2_L",
+      "parent": 23,
+      "desc": "Left Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.6332,
+        0.6897,
+        -0.108
+      ]
+    },
+    {
+      "idx": 25,
+      "name": "wing_1_R",
+      "parent": 3,
+      "desc": "Right Wing joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.1039,
+        0.4598,
+        0.3227
+      ]
+    },
+    {
+      "idx": 26,
+      "name": "wing_2_R",
+      "parent": 25,
+      "desc": "Right Wing joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.3914,
+        0.6584,
+        0.2238
+      ]
+    },
+    {
+      "idx": 27,
+      "name": "wing_feather_1_1_R",
+      "parent": 26,
+      "desc": "Right Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.3311,
+        0.6584,
+        0.0933
+      ]
+    },
+    {
+      "idx": 28,
+      "name": "wing_feather_1_2_R",
+      "parent": 27,
+      "desc": "Right Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.3475,
+        0.6584,
+        -0.1715
+      ]
+    },
+    {
+      "idx": 29,
+      "name": "wing_3_R",
+      "parent": 26,
+      "desc": "Right Wing joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.6255,
+        0.675,
+        0.2734
+      ]
+    },
+    {
+      "idx": 30,
+      "name": "wing_4_R",
+      "parent": 29,
+      "desc": "Right Wing joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -1.109,
+        0.6605,
+        0.0645
+      ]
+    },
+    {
+      "idx": 31,
+      "name": "wing_5_R",
+      "parent": 30,
+      "desc": "Right Wing joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -1.3317,
+        0.628,
+        -0.0987
+      ]
+    },
+    {
+      "idx": 32,
+      "name": "wing_tip_R",
+      "parent": 31,
+      "desc": "Right Wing joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -1.5748,
+        0.5985,
+        -0.3273
+      ]
+    },
+    {
+      "idx": 33,
+      "name": "wing_feather_4_1_R",
+      "parent": 31,
+      "desc": "Right Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -1.2538,
+        0.6729,
+        -0.1646
+      ]
+    },
+    {
+      "idx": 34,
+      "name": "wing_feather_4_2_R",
+      "parent": 33,
+      "desc": "Right Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -1.1679,
+        0.6712,
+        -0.3152
+      ]
+    },
+    {
+      "idx": 35,
+      "name": "wing_feather_3_1_R",
+      "parent": 30,
+      "desc": "Right Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -1.0397,
+        0.6645,
+        -0.0258
+      ]
+    },
+    {
+      "idx": 36,
+      "name": "wing_feather_3_2_R",
+      "parent": 35,
+      "desc": "Right Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.9312,
+        0.6629,
+        -0.1864
+      ]
+    },
+    {
+      "idx": 37,
+      "name": "wing_feather_2_1_R",
+      "parent": 29,
+      "desc": "Right Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.6032,
+        0.6902,
+        0.1473
+      ]
+    },
+    {
+      "idx": 38,
+      "name": "wing_feather_2_2_R",
+      "parent": 37,
+      "desc": "Right Wing Feather joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.6332,
+        0.6897,
+        -0.108
+      ]
+    },
+    {
+      "idx": 39,
+      "name": "tail_1",
+      "parent": 1,
+      "desc": "Tail joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0,
+        0.5268,
+        -0.2648
+      ]
+    },
+    {
+      "idx": 40,
+      "name": "tail_2",
+      "parent": 39,
+      "desc": "Tail joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0,
+        0.5622,
+        -0.4246
+      ]
+    },
+    {
+      "idx": 41,
+      "name": "tail_3",
+      "parent": 40,
+      "desc": "Tail joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0,
+        0.5866,
+        -0.6
+      ]
+    },
+    {
+      "idx": 42,
+      "name": "tail_tip",
+      "parent": 41,
+      "desc": "Tail End joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0,
+        0.5789,
+        -0.7769
+      ]
+    },
+    {
+      "idx": 43,
+      "name": "UpperLeg_L",
+      "parent": 1,
+      "desc": "Left Thigh joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.016,
+        0.4443,
+        -0.1441
+      ]
+    },
+    {
+      "idx": 44,
+      "name": "LowerLeg_L",
+      "parent": 43,
+      "desc": "Left Shin joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.1158,
+        0.3995,
+        -0.0839
+      ]
+    },
+    {
+      "idx": 45,
+      "name": "AnkleLeg_L",
+      "parent": 44,
+      "desc": "Left Ankle joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.0857,
+        0.2307,
+        -0.1997
+      ]
+    },
+    {
+      "idx": 46,
+      "name": "Foot_L",
+      "parent": 45,
+      "desc": "Left Foot joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.0857,
+        0.0288,
+        -0.0647
+      ]
+    },
+    {
+      "idx": 47,
+      "name": "Toes_L",
+      "parent": 46,
+      "desc": "Left Toe joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.0857,
+        0.0213,
+        0.0512
+      ]
+    },
+    {
+      "idx": 48,
+      "name": "Toes_tip_L",
+      "parent": 47,
+      "desc": "the tip of a six-bone limb on the left side of an avian skeleton, third limb from the front, one bone down the chain from the left toe",
+      "src": "structure",
+      "P_rest": [
+        0.0857,
+        0.0167,
+        0.1575
+      ]
+    },
+    {
+      "idx": 49,
+      "name": "UpperLeg_R",
+      "parent": 1,
+      "desc": "Right Thigh joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.016,
+        0.4443,
+        -0.1441
+      ]
+    },
+    {
+      "idx": 50,
+      "name": "LowerLeg_R",
+      "parent": 49,
+      "desc": "Right Shin joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.1158,
+        0.3995,
+        -0.0839
+      ]
+    },
+    {
+      "idx": 51,
+      "name": "AnkleLeg_R",
+      "parent": 50,
+      "desc": "Right Ankle joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0857,
+        0.2307,
+        -0.1997
+      ]
+    },
+    {
+      "idx": 52,
+      "name": "Foot_R",
+      "parent": 51,
+      "desc": "Right Foot joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0857,
+        0.0288,
+        -0.0647
+      ]
+    },
+    {
+      "idx": 53,
+      "name": "Toes_R",
+      "parent": 52,
+      "desc": "Right Toe joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0857,
+        0.0213,
+        0.0512
+      ]
+    },
+    {
+      "idx": 54,
+      "name": "Toes_tip_R",
+      "parent": 53,
+      "desc": "the tip of a six-bone limb on the right side of an avian skeleton, second limb from the front, one bone down the chain from the right toe",
+      "src": "structure",
+      "P_rest": [
+        -0.0857,
+        0.0167,
+        0.1575
+      ]
+    }
+  ]
+}

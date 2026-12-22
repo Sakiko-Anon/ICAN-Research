@@ -1,0 +1,145 @@
+{
+  "folder_token": "FgI8fhlyqlYBuPdZmxFcHESAn2f",
+  "folder_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/FgI8fhlyqlYBuPdZmxFcHESAn2f",
+  "uploaded_at": "2026-12-22",
+  "total_uploaded_files": 17,
+  "total_uploaded_bytes": 119787627,
+  "files": [
+    {
+      "name": "ablation_abcd_left_arm_raise.mp4",
+      "category": "comparison_video_h264",
+      "size_bytes": 138555,
+      "sha256": "3fc0ced7c4b181e149260d4eb95ec94d7f0125e4ea1162f9c82bff9d4ada2b39",
+      "token": "D2XzboyFWoY48dx5NaicJ9hbn0g",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/D2XzboyFWoY48dx5NaicJ9hbn0g"
+    },
+    {
+      "name": "nonhumanoid_bird_llama3.mp4",
+      "category": "comparison_video_h264",
+      "size_bytes": 86394,
+      "sha256": "b93ae6daa087d770e63aedb0c0f3dbf9db6121ac8030380fd54671ec36227cd8",
+      "token": "FPsebQKoSoPDwexEicgcZtqknaf",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/FPsebQKoSoPDwexEicgcZtqknaf"
+    },
+    {
+      "name": "nonhumanoid_sheep_llama3.mp4",
+      "category": "comparison_video_h264",
+      "size_bytes": 68772,
+      "sha256": "d1fd7ee3cd8ac2fab2dd1c3387ea89f1f87f40f89813b23102114b787a0b7459",
+      "token": "HacqbWUBIokQcox5VUdcEWoOnbc",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/HacqbWUBIokQcox5VUdcEWoOnbc"
+    },
+    {
+      "name": "retest_N07_run_K3_9_sem.mp4",
+      "category": "comparison_video_h264",
+      "size_bytes": 201147,
+      "sha256": "e76318795c951a8e2cfc25a2444d8920bc915593083dbd0be5076c71213d77aa",
+      "token": "AFcQbHJfNog5qUxNEhfczXgunob",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/AFcQbHJfNog5qUxNEhfczXgunob"
+    },
+    {
+      "name": "retest_N12_punch_kick_G3_30_sem.mp4",
+      "category": "comparison_video_h264",
+      "size_bytes": 198241,
+      "sha256": "6627ef449387e304fd00f93ac0758d16dbee9ace92c14f7502d25b5aa3cb65f9",
+      "token": "Ptb1b9vePoAmNAx6V11cGOPWnBh",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/Ptb1b9vePoAmNAx6V11cGOPWnBh"
+    },
+    {
+      "name": "retest_standing-lifting_arm_K3_9_sem.mp4",
+      "category": "comparison_video_h264",
+      "size_bytes": 117494,
+      "sha256": "3b35b0c8238b56d4c22706d908bbd7282741e711620ace94d8169f3cd7b34427",
+      "token": "PZO1bFX5Joj3JCxyLzdcJv5NnJb",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/PZO1bFX5Joj3JCxyLzdcJv5NnJb"
+    },
+    {
+      "name": "animations_blender_xbot52_part01.zip",
+      "category": "animations_zip",
+      "size_bytes": 15093136,
+      "sha256": "bf6d316b9e3cad7abfe905c5f9ddc1318507a59e1faa7e1b2bf85a5c97c6002d",
+      "token": "JkAQbq4TDoHuhcxJtZcceSU3nqe",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/JkAQbq4TDoHuhcxJtZcceSU3nqe"
+    },
+    {
+      "name": "animations_blender_xbot52_part02.zip",
+      "category": "animations_zip",
+      "size_bytes": 15508743,
+      "sha256": "7f677ed1376b7803fd4b0fdfb4760eb2e001a13ba74be23e874e7799a8f93cfe",
+      "token": "Zu4dbeYaGoQqJHxME00cKYO8nud",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/Zu4dbeYaGoQqJHxME00cKYO8nud"
+    },
+    {
+      "name": "animations_blender_xbot52_part03.zip",
+      "category": "animations_zip",
+      "size_bytes": 15034688,
+      "sha256": "b954ffa200ab92a4a0ccfe2600fe2bcc69f5bd7d0c97c63906d31b027634e017",
+      "token": "Q7J8bhidso0uz9xt1Vackkilnae",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/Q7J8bhidso0uz9xt1Vackkilnae"
+    },
+    {
+      "name": "animations_blender_xbot52_part04.zip",
+      "category": "animations_zip",
+      "size_bytes": 6735458,
+      "sha256": "64aae2d0dd1f9be298e89a61976e10d5c36c15c32ef625c646155e63de1c21ca",
+      "token": "XGzdbwgsuoCyXkxzIfAcomoJnrh",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/XGzdbwgsuoCyXkxzIfAcomoJnrh"
+    },
+    {
+      "name": "embeddings_and_rigs.zip",
+      "category": "embeddings_zip",
+      "size_bytes": 2462211,
+      "sha256": "453f95356e18945850bc7825e0be31bc404ee48e2a88966796c7dd63e340e6b9",
+      "token": "ZZASbgEUooxkXxxHWKccS7s9nTe",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/ZZASbgEUooxkXxxHWKccS7s9nTe"
+    },
+    {
+      "name": "runs_native_ablation_nonhumanoid_part01.zip",
+      "category": "runs_zip",
+      "size_bytes": 15311236,
+      "sha256": "8243424cecc02697ec9493de84210d9532bf823001b90c75f0020f50ad422256",
+      "token": "S555b8RrvomAa8xSH8WckTWlnRf",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/S555b8RrvomAa8xSH8WckTWlnRf"
+    },
+    {
+      "name": "runs_native_ablation_nonhumanoid_part02.zip",
+      "category": "runs_zip",
+      "size_bytes": 15311617,
+      "sha256": "b31905f344d1a425fddf51be8ef5f9712d2b31e3c9f5f105cea107dbaaeaba87",
+      "token": "EyYObvLbjor9i1xmLrWc97Onnqh",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/EyYObvLbjor9i1xmLrWc97Onnqh"
+    },
+    {
+      "name": "runs_native_ablation_nonhumanoid_part03.zip",
+      "category": "runs_zip",
+      "size_bytes": 4604939,
+      "sha256": "c1374d4e81db0039082c4a53cd46d982ce932be3af142d5d8aeb31c8646555c7",
+      "token": "PLzVbVuMtoygguxVsVxc34GEngh",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/PLzVbVuMtoygguxVsVxc34GEngh"
+    },
+    {
+      "name": "runs_box2topx_semantic_retest_part01.zip",
+      "category": "runs_retest_zip",
+      "size_bytes": 15334768,
+      "sha256": "cce423012a51f7cd3da0c238711b8e173f387038603cd509f1c6bd46bf640f32",
+      "token": "SdwvbFvvro3EUpxa8gPcSW3AnBf",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/SdwvbFvvro3EUpxa8gPcSW3AnBf"
+    },
+    {
+      "name": "runs_box2topx_semantic_retest_part02.zip",
+      "category": "runs_retest_zip",
+      "size_bytes": 13578564,
+      "sha256": "a436bf7bad0ca6d6c1e60184a3af52ae4e619eb1f2cf8b7728e66219248bead6",
+      "token": "TIV0bGsoMoThlLxflUjcHe2en7b",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/TIV0bGsoMoThlLxflUjcHe2en7b"
+    },
+    {
+      "name": "README_drive.txt",
+      "category": "readme",
+      "size_bytes": 1664,
+      "sha256": "b63489953f3620051b0128b72e19814afb0b78af80703ad46f25735559672c38",
+      "token": "TrSnbDxQloESRDxJvJycC6Conbc",
+      "url": "https://gcntfe9jqoe9.feishu.cn/file/TrSnbDxQloESRDxJvJycC6Conbc"
+    }
+  ]
+}

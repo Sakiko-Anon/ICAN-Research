@@ -1,0 +1,20 @@
+{
+  "captions": [
+    {
+      "key": "demo_viking_worker_1",
+      "text": "An object falls backward and lies on its back.",
+      "save_name": "demos/viking_worker_text_emb_1.npy"
+    },
+    {
+      "key": "demo_crawling_human_1",
+      "text": "An object swims in place with arms and legs moving.",
+      "save_name": "demos/crawling_human_text_emb_1.npy"
+    },
+    {
+      "key": "xbot_left_arm_raise_obj",
+      "text": "An object raises its left arm sideways.",
+      "save_name": "captions/xbot_left_arm_raise_obj.npy"
+    }
+  ],
+  "rigs": []
+}

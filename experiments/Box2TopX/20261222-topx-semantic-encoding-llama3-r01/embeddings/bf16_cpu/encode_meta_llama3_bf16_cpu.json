@@ -1,0 +1,44 @@
+{
+  "backbone": "llama3",
+  "base_id": "meta-llama/Meta-Llama-3-8B-Instruct",
+  "mntp_id": "McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp",
+  "supervised_id": "McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp-supervised",
+  "loaded_base_arg": "/home/felix/hf-cache/llama3_llm2vec/merged_llm2vec_llama3",
+  "loaded_peft_arg": null,
+  "mode": "bf16_cpu",
+  "load_s": 27.28,
+  "load_peak_vram_mb": 0.0,
+  "captions": [
+    {
+      "key": "demo_viking_worker_1",
+      "text": "An object falls backward and lies on its back.",
+      "save_name": "demos/viking_worker_text_emb_1.npy",
+      "norm": 130.6924
+    },
+    {
+      "key": "demo_crawling_human_1",
+      "text": "An object swims in place with arms and legs moving.",
+      "save_name": "demos/crawling_human_text_emb_1.npy",
+      "norm": 135.2564
+    },
+    {
+      "key": "xbot_left_arm_raise_obj",
+      "text": "An object raises its left arm sideways.",
+      "save_name": "captions/xbot_left_arm_raise_obj.npy",
+      "norm": 131.4842
+    }
+  ],
+  "rigs": [],
+  "token_span_audit": [
+    {
+      "sample_cap": "An object falls backward and lies on its back.",
+      "wrapped": "<|start_header_id|>user<|end_header_id|>\n\n!@#$%^&*()An object falls backward and lies on its back.<|eot_id|>",
+      "n_total_tokens": 16,
+      "n_embed_tokens": 11,
+      "decoded_embed_span": "An object falls backward and lies on its back.<|eot_id|>"
+    }
+  ],
+  "captions_encode_s": 216.18,
+  "final_peak_vram_mb": 0.0,
+  "final_peak_rss_mb": 10472.0
+}

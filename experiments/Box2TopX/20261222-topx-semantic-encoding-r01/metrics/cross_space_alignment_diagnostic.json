@@ -1,0 +1,38 @@
+{
+  "loro_ridge": {
+    "bat": {
+      "alpha": 0.1,
+      "cos_mean": 0.9534,
+      "cos_min": 0.8812,
+      "rel_l2_mean": 0.2562,
+      "n_train_uniq": 47,
+      "zero_shot_cap_cos_mean": 0.6382
+    },
+    "crawling_human": {
+      "alpha": 0.01,
+      "cos_mean": 0.9741,
+      "cos_min": 0.9071,
+      "rel_l2_mean": 0.1781,
+      "n_train_uniq": 52,
+      "zero_shot_cap_cos_mean": 0.6474
+    },
+    "stag": {
+      "alpha": 0.01,
+      "cos_mean": 0.9766,
+      "cos_min": 0.8945,
+      "rel_l2_mean": 0.1239,
+      "n_train_uniq": 54,
+      "zero_shot_cap_cos_mean": 0.6512
+    },
+    "viking_worker": {
+      "alpha": 0.01,
+      "cos_mean": 0.9776,
+      "cos_min": 0.7941,
+      "rel_l2_mean": 0.1244,
+      "n_train_uniq": 52,
+      "zero_shot_cap_cos_mean": 0.6409
+    }
+  },
+  "raw_cap_cos_mean": 0.0007,
+  "note": "Exploratory diagnostic only; NOT used for primary raw Mistral-7B results."
+}

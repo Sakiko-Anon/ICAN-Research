@@ -1,0 +1,174 @@
+{
+  "vector_comparisons": {
+    "nf4_gpu": {
+      "captions": {
+        "bat_text_emb_1": {
+          "cosine_min": 0.984888,
+          "cosine_mean": 0.984888,
+          "cosine_max": 0.984888,
+          "rel_l2_mean": 0.173827,
+          "rel_l2_max": 0.173827,
+          "max_abs": 1.478711,
+          "norm_got_mean": 134.2803,
+          "norm_ref_mean": 134.3146
+        },
+        "crawling_human_text_emb_1": {
+          "cosine_min": 0.984635,
+          "cosine_mean": 0.984635,
+          "cosine_max": 0.984635,
+          "rel_l2_mean": 0.174718,
+          "rel_l2_max": 0.174718,
+          "max_abs": 1.492086,
+          "norm_got_mean": 133.8422,
+          "norm_ref_mean": 135.1514
+        },
+        "stag_text_emb_1": {
+          "cosine_min": 0.98517,
+          "cosine_mean": 0.98517,
+          "cosine_max": 0.98517,
+          "rel_l2_mean": 0.172666,
+          "rel_l2_max": 0.172666,
+          "max_abs": 1.552856,
+          "norm_got_mean": 133.2907,
+          "norm_ref_mean": 132.6955
+        },
+        "viking_worker_text_emb_1": {
+          "cosine_min": 0.98542,
+          "cosine_mean": 0.98542,
+          "cosine_max": 0.98542,
+          "rel_l2_mean": 0.170483,
+          "rel_l2_max": 0.170483,
+          "max_abs": 1.316029,
+          "norm_got_mean": 130.3292,
+          "norm_ref_mean": 130.817
+        },
+        "viking_worker_text_emb_2": {
+          "cosine_min": 0.984811,
+          "cosine_mean": 0.984811,
+          "cosine_max": 0.984811,
+          "rel_l2_mean": 0.173717,
+          "rel_l2_max": 0.173717,
+          "max_abs": 1.206836,
+          "norm_got_mean": 129.5753,
+          "norm_ref_mean": 130.8336
+        }
+      },
+      "rigs": {
+        "bat": {
+          "cosine_min": 0.971227,
+          "cosine_mean": 0.982056,
+          "cosine_max": 0.985938,
+          "rel_l2_mean": 0.188423,
+          "rel_l2_max": 0.240472,
+          "max_abs": 2.421875,
+          "norm_got_mean": 132.7651,
+          "norm_ref_mean": 133.0652,
+          "pairwise_sim_corr": 0.98552
+        },
+        "crawling_human": {
+          "cosine_min": 0.980449,
+          "cosine_mean": 0.983809,
+          "cosine_max": 0.986457,
+          "rel_l2_mean": 0.180001,
+          "rel_l2_max": 0.198524,
+          "max_abs": 1.710938,
+          "norm_got_mean": 133.0795,
+          "norm_ref_mean": 132.882,
+          "pairwise_sim_corr": 0.99644
+        },
+        "stag": {
+          "cosine_min": 0.980449,
+          "cosine_mean": 0.984439,
+          "cosine_max": 0.986545,
+          "rel_l2_mean": 0.176197,
+          "rel_l2_max": 0.198524,
+          "max_abs": 1.710938,
+          "norm_got_mean": 132.8232,
+          "norm_ref_mean": 132.9858,
+          "pairwise_sim_corr": 0.98918
+        },
+        "viking_worker": {
+          "cosine_min": 0.980449,
+          "cosine_mean": 0.984225,
+          "cosine_max": 0.986457,
+          "rel_l2_mean": 0.177374,
+          "rel_l2_max": 0.198524,
+          "max_abs": 1.710938,
+          "norm_got_mean": 132.6001,
+          "norm_ref_mean": 132.7813,
+          "pairwise_sim_corr": 0.99395
+        }
+      },
+      "captions_pairwise_sim_corr": 0.99684
+    },
+    "bf16_cpu": {
+      "captions": {
+        "crawling_human_text_emb_1": {
+          "cosine_min": 0.999955,
+          "cosine_mean": 0.999955,
+          "cosine_max": 0.999955,
+          "rel_l2_mean": 0.009533,
+          "rel_l2_max": 0.009533,
+          "max_abs": 0.089854,
+          "norm_got_mean": 135.2564,
+          "norm_ref_mean": 135.1514
+        },
+        "viking_worker_text_emb_1": {
+          "cosine_min": 0.999965,
+          "cosine_mean": 0.999965,
+          "cosine_max": 0.999965,
+          "rel_l2_mean": 0.008469,
+          "rel_l2_max": 0.008469,
+          "max_abs": 0.079335,
+          "norm_got_mean": 130.6924,
+          "norm_ref_mean": 130.817
+        }
+      },
+      "rigs": {}
+    }
+  },
+  "quant_vs_bf16": {
+    "nf4_gpu": {
+      "captions/xbot_left_arm_raise_obj.npy": {
+        "cosine_min": 0.984708,
+        "cosine_mean": 0.984708,
+        "cosine_max": 0.984708,
+        "rel_l2_mean": 0.174939,
+        "rel_l2_max": 0.174939,
+        "max_abs": 1.304688,
+        "norm_got_mean": 131.564,
+        "norm_ref_mean": 131.4842
+      },
+      "demos/crawling_human_text_emb_1.npy": {
+        "cosine_min": 0.984679,
+        "cosine_mean": 0.984679,
+        "cosine_max": 0.984679,
+        "rel_l2_mean": 0.174446,
+        "rel_l2_max": 0.174446,
+        "max_abs": 1.502624,
+        "norm_got_mean": 133.8422,
+        "norm_ref_mean": 135.2564
+      },
+      "demos/viking_worker_text_emb_1.npy": {
+        "cosine_min": 0.985489,
+        "cosine_mean": 0.985489,
+        "cosine_max": 0.985489,
+        "rel_l2_mean": 0.170144,
+        "rel_l2_max": 0.170144,
+        "max_abs": 1.309337,
+        "norm_got_mean": 130.3292,
+        "norm_ref_mean": 130.6924
+      }
+    }
+  },
+  "animation_comparisons": [
+    {
+      "demo": "viking_worker_1",
+      "mode": "nf4_gpu",
+      "seed": 17,
+      "fk_rms_over_srig": 0.05653,
+      "fk_max_over_srig": 0.08006,
+      "note": "Measured in initial verify_demo_embeddings.py run (prior to --skip_gen bf16_cpu check)."
+    }
+  ]
+}

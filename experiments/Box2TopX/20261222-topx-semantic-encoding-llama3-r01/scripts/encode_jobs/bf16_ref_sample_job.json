@@ -1,0 +1,57 @@
+{
+  "captions": [
+    {
+      "key": "demo_viking_worker_1",
+      "text": "An object falls backward and lies on its back.",
+      "save_name": "demos/viking_worker_text_emb_1.npy"
+    },
+    {
+      "key": "demo_crawling_human_1",
+      "text": "An object swims in place with arms and legs moving.",
+      "save_name": "demos/crawling_human_text_emb_1.npy"
+    },
+    {
+      "key": "xbot_left_arm_raise_obj",
+      "text": "An object raises its left arm sideways.",
+      "save_name": "captions/xbot_left_arm_raise_obj.npy"
+    }
+  ],
+  "rigs": [
+    {
+      "key": "demo_viking_worker",
+      "descriptions": [
+        "the root joint at the base of a bipedal skeleton",
+        "Spine joint.",
+        "Left Thigh joint.",
+        "Right Thigh joint.",
+        "Spine joint.",
+        "Left Shin joint.",
+        "Left Thigh Twist joint.",
+        "Right Shin joint.",
+        "Right Thigh Twist joint.",
+        "Spine joint.",
+        "Left Foot joint.",
+        "Left Shin Twist joint.",
+        "Right Foot joint.",
+        "Right Shin Twist joint.",
+        "Neck joint.",
+        "Left Shoulder joint.",
+        "Right Shoulder joint.",
+        "Left Toe joint.",
+        "Right Toe joint.",
+        "Head joint.",
+        "Left Upper Arm joint.",
+        "Right Upper Arm joint.",
+        "Left Upper Arm Twist joint.",
+        "Left Forearm joint.",
+        "Right Upper Arm Twist joint.",
+        "Right Forearm joint.",
+        "Left Forearm Twist joint.",
+        "Left Hand joint.",
+        "Right Forearm Twist joint.",
+        "Right Hand joint."
+      ],
+      "save_name": "demos/viking_worker_joint_sem.npy"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/runs/native_text/xbot_left_arm_raise_obj_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/animations/native_left_arm_raise_obj_s42",
+    "fps": 30
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/runs/native_text/xbot_right_arm_raise_obj_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/animations/native_right_arm_raise_obj_s42",
+    "fps": 30
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/runs/native_text/xbot_right_leg_knee_obj_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/animations/native_right_leg_knee_obj_s42",
+    "fps": 30
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/runs/semantic_ablation/xbot_left_arm_raise_obj_A_cached_zero_cfg1_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/animations/ablation_A_cached_zero_cfg1_s42",
+    "fps": 30
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/runs/semantic_ablation/xbot_left_arm_raise_obj_B_cached_text_cfg2_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/animations/ablation_B_cached_llama3_cfg2_s42",
+    "fps": 30
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/runs/semantic_ablation/xbot_left_arm_raise_obj_C_native_zero_cfg1_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/animations/ablation_C_native_zero_cfg1_s42",
+    "fps": 30
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/runs/semantic_ablation/xbot_left_arm_raise_obj_D_native_text_cfg2_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/animations/ablation_D_native_llama3_cfg2_s42",
+    "fps": 30
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/runs/box2topx_semantic_retest/standing-lifting_arm_K3_9_T3_full_sem_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/animations/retest_lifting_arm_K3_9_T3_full_sem_s42",
+    "fps": 30
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/runs/box2topx_semantic_retest/standing-lifting_arm_K3_9_T4_R5_full_sem_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/animations/retest_lifting_arm_K3_9_T4_R5_full_sem_s42",
+    "fps": 30
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/runs/box2topx_semantic_retest/N07_run_K3_9_T3_full_sem_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/animations/retest_N07_run_K3_9_T3_full_sem_s42",
+    "fps": 30
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/runs/box2topx_semantic_retest/N07_run_K3_9_T4_R5_full_sem_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/animations/retest_N07_run_K3_9_T4_R5_full_sem_s42",
+    "fps": 30
+  },
+  {
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/runs/box2topx_semantic_retest/N12_punch_kick_G3_30_T4_R5_full_sem_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/animations/retest_N12_punch_kick_G3_30_T4_R5_full_sem_s42",
+    "fps": 30
+  }
+]

@@ -1,0 +1,311 @@
+{
+  "backbone": "llama3",
+  "base_id": "meta-llama/Meta-Llama-3-8B-Instruct",
+  "mntp_id": "McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp",
+  "supervised_id": "McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp-supervised",
+  "loaded_base_arg": "/home/felix/hf-cache/llama3_llm2vec/merged_llm2vec_llama3",
+  "loaded_peft_arg": null,
+  "mode": "nf4_gpu",
+  "load_s": 168.55,
+  "load_peak_vram_mb": 4778.4,
+  "captions": [
+    {
+      "key": "demo_viking_worker_1",
+      "text": "An object falls backward and lies on its back.",
+      "save_name": "demos/viking_worker_text_emb_1.npy",
+      "norm": 130.3292
+    },
+    {
+      "key": "demo_viking_worker_2",
+      "text": "An object crouches and falls forward.",
+      "save_name": "demos/viking_worker_text_emb_2.npy",
+      "norm": 129.5753
+    },
+    {
+      "key": "demo_crawling_human_1",
+      "text": "An object swims in place with arms and legs moving.",
+      "save_name": "demos/crawling_human_text_emb_1.npy",
+      "norm": 133.8422
+    },
+    {
+      "key": "demo_stag_1",
+      "text": "An object rears up and lowers its head.",
+      "save_name": "demos/stag_text_emb_1.npy",
+      "norm": 133.2907
+    },
+    {
+      "key": "demo_bat_1",
+      "text": "An object flaps its wings in place.",
+      "save_name": "demos/bat_text_emb_1.npy",
+      "norm": 134.2803
+    },
+    {
+      "key": "xbot_idle_hum",
+      "text": "A humanoid stands still.",
+      "save_name": "captions/xbot_idle_hum.npy",
+      "norm": 135.6583
+    },
+    {
+      "key": "xbot_left_arm_raise_hum",
+      "text": "A humanoid raises its left arm sideways.",
+      "save_name": "captions/xbot_left_arm_raise_hum.npy",
+      "norm": 130.8545
+    },
+    {
+      "key": "xbot_left_elbow_bend_hum",
+      "text": "A humanoid bends its left elbow.",
+      "save_name": "captions/xbot_left_elbow_bend_hum.npy",
+      "norm": 130.8068
+    },
+    {
+      "key": "xbot_left_arm_compound_hum",
+      "text": "A humanoid raises its left arm and bends its elbow.",
+      "save_name": "captions/xbot_left_arm_compound_hum.npy",
+      "norm": 130.4194
+    },
+    {
+      "key": "xbot_right_leg_knee_hum",
+      "text": "A humanoid lifts its right leg and bends its knee.",
+      "save_name": "captions/xbot_right_leg_knee_hum.npy",
+      "norm": 132.1301
+    },
+    {
+      "key": "xbot_dual_arms_opp_hum",
+      "text": "A humanoid raises one arm while lowering the other.",
+      "save_name": "captions/xbot_dual_arms_opp_hum.npy",
+      "norm": 129.0344
+    },
+    {
+      "key": "xbot_right_arm_raise_hum",
+      "text": "A humanoid raises its right arm sideways.",
+      "save_name": "captions/xbot_right_arm_raise_hum.npy",
+      "norm": 129.8184
+    },
+    {
+      "key": "xbot_left_leg_knee_hum",
+      "text": "A humanoid lifts its left leg and bends its knee.",
+      "save_name": "captions/xbot_left_leg_knee_hum.npy",
+      "norm": 133.2428
+    },
+    {
+      "key": "xbot_left_arm_fast_hum",
+      "text": "A humanoid raises its left arm sideways quickly.",
+      "save_name": "captions/xbot_left_arm_fast_hum.npy",
+      "norm": 130.6955
+    },
+    {
+      "key": "xbot_left_arm_slow_hum",
+      "text": "A humanoid raises its left arm sideways slowly.",
+      "save_name": "captions/xbot_left_arm_slow_hum.npy",
+      "norm": 132.3222
+    },
+    {
+      "key": "xbot_idle_obj",
+      "text": "An object stands still.",
+      "save_name": "captions/xbot_idle_obj.npy",
+      "norm": 133.0114
+    },
+    {
+      "key": "xbot_left_arm_raise_obj",
+      "text": "An object raises its left arm sideways.",
+      "save_name": "captions/xbot_left_arm_raise_obj.npy",
+      "norm": 131.5641
+    },
+    {
+      "key": "xbot_right_arm_raise_obj",
+      "text": "An object raises its right arm sideways.",
+      "save_name": "captions/xbot_right_arm_raise_obj.npy",
+      "norm": 131.0755
+    },
+    {
+      "key": "xbot_left_elbow_bend_obj",
+      "text": "An object bends its left elbow.",
+      "save_name": "captions/xbot_left_elbow_bend_obj.npy",
+      "norm": 133.4916
+    },
+    {
+      "key": "xbot_left_arm_compound_obj",
+      "text": "An object raises its left arm and bends its elbow.",
+      "save_name": "captions/xbot_left_arm_compound_obj.npy",
+      "norm": 131.5023
+    },
+    {
+      "key": "xbot_right_leg_knee_obj",
+      "text": "An object lifts its right leg and bends its knee.",
+      "save_name": "captions/xbot_right_leg_knee_obj.npy",
+      "norm": 133.7428
+    },
+    {
+      "key": "xbot_dual_arms_opp_obj",
+      "text": "An object raises one arm while lowering the other.",
+      "save_name": "captions/xbot_dual_arms_opp_obj.npy",
+      "norm": 129.3615
+    },
+    {
+      "key": "xbot_left_arm_fast_obj",
+      "text": "An object raises its left arm sideways quickly.",
+      "save_name": "captions/xbot_left_arm_fast_obj.npy",
+      "norm": 132.109
+    },
+    {
+      "key": "xbot_left_arm_slow_obj",
+      "text": "An object raises its left arm sideways slowly.",
+      "save_name": "captions/xbot_left_arm_slow_obj.npy",
+      "norm": 132.7572
+    },
+    {
+      "key": "d3_N07_run",
+      "text": "An object runs forward.",
+      "save_name": "captions/d3_N07_run.npy",
+      "norm": 134.8959
+    },
+    {
+      "key": "d3_N08_walk_turn",
+      "text": "An object walks forward and turns.",
+      "save_name": "captions/d3_N08_walk_turn.npy",
+      "norm": 130.9752
+    },
+    {
+      "key": "d3_N09_squat_hold",
+      "text": "An object squats down and holds.",
+      "save_name": "captions/d3_N09_squat_hold.npy",
+      "norm": 132.8732
+    },
+    {
+      "key": "d3_N10_jump_forward",
+      "text": "An object jumps forward.",
+      "save_name": "captions/d3_N10_jump_forward.npy",
+      "norm": 133.3479
+    },
+    {
+      "key": "d3_N11_wave_left",
+      "text": "An object waves its left hand.",
+      "save_name": "captions/d3_N11_wave_left.npy",
+      "norm": 133.0516
+    },
+    {
+      "key": "d3_N12_punch_kick",
+      "text": "An object punches and kicks.",
+      "save_name": "captions/d3_N12_punch_kick.npy",
+      "norm": 134.5786
+    },
+    {
+      "key": "sheep_walk",
+      "text": "An object walks forward.",
+      "save_name": "captions/sheep_walk.npy",
+      "norm": 133.53
+    },
+    {
+      "key": "sheep_jump",
+      "text": "An object jumps up.",
+      "save_name": "captions/sheep_jump.npy",
+      "norm": 133.7905
+    },
+    {
+      "key": "sheep_lower_head",
+      "text": "An object lowers its head.",
+      "save_name": "captions/sheep_lower_head.npy",
+      "norm": 135.2504
+    },
+    {
+      "key": "sheep_walk_sp",
+      "text": "A sheep walks forward.",
+      "save_name": "captions/sheep_walk_sp.npy",
+      "norm": 138.4187
+    },
+    {
+      "key": "bird_walk",
+      "text": "An object walks forward.",
+      "save_name": "captions/bird_walk.npy",
+      "norm": 133.53
+    },
+    {
+      "key": "bird_jump",
+      "text": "An object jumps up.",
+      "save_name": "captions/bird_jump.npy",
+      "norm": 133.7905
+    },
+    {
+      "key": "bird_lower_head",
+      "text": "An object lowers its head.",
+      "save_name": "captions/bird_lower_head.npy",
+      "norm": 135.2504
+    },
+    {
+      "key": "bird_flap",
+      "text": "An object flaps its wings in place.",
+      "save_name": "captions/bird_flap.npy",
+      "norm": 134.2803
+    }
+  ],
+  "rigs": [
+    {
+      "key": "demo_bat",
+      "n_joints": 48,
+      "n_unique": 28,
+      "save_name": "demos/bat_joint_sem.npy",
+      "encode_s": 2.22,
+      "mean_norm": 132.7651
+    },
+    {
+      "key": "demo_crawling_human",
+      "n_joints": 44,
+      "n_unique": 26,
+      "save_name": "demos/crawling_human_joint_sem.npy",
+      "encode_s": 1.92,
+      "mean_norm": 133.0795
+    },
+    {
+      "key": "demo_stag",
+      "n_joints": 28,
+      "n_unique": 26,
+      "save_name": "demos/stag_joint_sem.npy",
+      "encode_s": 1.92,
+      "mean_norm": 132.8232
+    },
+    {
+      "key": "demo_viking_worker",
+      "n_joints": 30,
+      "n_unique": 28,
+      "save_name": "demos/viking_worker_joint_sem.npy",
+      "encode_s": 2.1,
+      "mean_norm": 132.6001
+    },
+    {
+      "key": "xbot52",
+      "n_joints": 52,
+      "n_unique": 30,
+      "save_name": "rigs/xbot52_joint_sem.npy",
+      "encode_s": 2.22,
+      "mean_norm": 133.241
+    },
+    {
+      "key": "sheep",
+      "n_joints": 24,
+      "n_unique": 23,
+      "save_name": "rigs/sheep_joint_sem.npy",
+      "encode_s": 1.85,
+      "mean_norm": 131.9515
+    },
+    {
+      "key": "bird",
+      "n_joints": 55,
+      "n_unique": 26,
+      "save_name": "rigs/bird_joint_sem.npy",
+      "encode_s": 2.03,
+      "mean_norm": 132.6998
+    }
+  ],
+  "token_span_audit": [
+    {
+      "sample_cap": "An object falls backward and lies on its back.",
+      "wrapped": "<|start_header_id|>user<|end_header_id|>\n\n!@#$%^&*()An object falls backward and lies on its back.<|eot_id|>",
+      "n_total_tokens": 16,
+      "n_embed_tokens": 11,
+      "decoded_embed_span": "An object falls backward and lies on its back.<|eot_id|>"
+    }
+  ],
+  "captions_encode_s": 11.72,
+  "final_peak_vram_mb": 4778.4,
+  "final_peak_rss_mb": 5708.4
+}

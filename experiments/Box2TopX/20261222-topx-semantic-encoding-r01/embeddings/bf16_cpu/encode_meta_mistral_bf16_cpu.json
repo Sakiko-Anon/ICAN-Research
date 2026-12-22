@@ -1,0 +1,53 @@
+{
+  "backbone": "mistral",
+  "base_id": "mistralai/Mistral-7B-Instruct-v0.2",
+  "mntp_id": "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp",
+  "supervised_id": "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-supervised",
+  "loaded_base_arg": "/home/felix/hf-cache/mistral_llm2vec/merged_llm2vec_mistral",
+  "loaded_peft_arg": null,
+  "mode": "bf16_cpu",
+  "load_s": 22.19,
+  "load_peak_vram_mb": 0.0,
+  "captions": [
+    {
+      "key": "demo_viking_worker_1",
+      "text": "An object falls backward and lies on its back.",
+      "save_name": "demos/viking_worker_text_emb_1.npy",
+      "norm": 299.3063
+    },
+    {
+      "key": "demo_crawling_human_1",
+      "text": "An object swims in place with arms and legs moving.",
+      "save_name": "demos/crawling_human_text_emb_1.npy",
+      "norm": 291.9767
+    },
+    {
+      "key": "xbot_left_arm_raise_obj",
+      "text": "An object raises its left arm sideways.",
+      "save_name": "captions/xbot_left_arm_raise_obj.npy",
+      "norm": 290.7124
+    }
+  ],
+  "rigs": [
+    {
+      "key": "demo_viking_worker",
+      "n_joints": 30,
+      "n_unique": 28,
+      "save_name": "demos/viking_worker_joint_sem.npy",
+      "encode_s": 3260.73,
+      "mean_norm": 301.1783
+    }
+  ],
+  "token_span_audit": [
+    {
+      "sample_cap": "An object falls backward and lies on its back.",
+      "wrapped": "[INST] !@#$%^&*()An object falls backward and lies on its back. [/INST]",
+      "n_total_tokens": 18,
+      "n_embed_tokens": 14,
+      "decoded_embed_span": "An object falls backward and lies on its back. [/INST]"
+    }
+  ],
+  "captions_encode_s": 189.32,
+  "final_peak_vram_mb": 0.0,
+  "final_peak_rss_mb": 11126.9
+}

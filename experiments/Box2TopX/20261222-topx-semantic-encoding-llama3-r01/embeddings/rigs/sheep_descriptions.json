@@ -1,0 +1,309 @@
+{
+  "label": "sheep",
+  "body_plan": "quadrupedal",
+  "J": 24,
+  "s_rig": 1.7368047228910748,
+  "side_check": {
+    "agree": 16,
+    "n_sided": 16,
+    "implied_fwd": [
+      2.1026808897003414e-07,
+      -0.0,
+      0.9999999999999779
+    ]
+  },
+  "source_counts": {
+    "lexicon": 15,
+    "structure": 9
+  },
+  "joints": [
+    {
+      "idx": 0,
+      "name": "root",
+      "parent": -1,
+      "desc": "the root joint at the base of a quadrupedal skeleton",
+      "src": "structure",
+      "P_rest": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "idx": 1,
+      "name": "Body",
+      "parent": 0,
+      "desc": "Body joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.0015,
+        0.6404,
+        -0.0048
+      ]
+    },
+    {
+      "idx": 2,
+      "name": "Shoulders",
+      "parent": 1,
+      "desc": "Shoulder joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0177,
+        0.7266,
+        0.2823
+      ]
+    },
+    {
+      "idx": 3,
+      "name": "Neck",
+      "parent": 2,
+      "desc": "Neck joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0088,
+        0.9141,
+        0.4874
+      ]
+    },
+    {
+      "idx": 4,
+      "name": "Head",
+      "parent": 3,
+      "desc": "Head joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0088,
+        1.125,
+        0.6552
+      ]
+    },
+    {
+      "idx": 5,
+      "name": "FrontLeg.L",
+      "parent": 1,
+      "desc": "Left Front Leg joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.0747,
+        0.6609,
+        0.3036
+      ]
+    },
+    {
+      "idx": 6,
+      "name": "FrontUpLeg.L",
+      "parent": 5,
+      "desc": "the second joint of a four-bone limb on the left side of a quadrupedal skeleton, first limb from the front, one bone down the chain from the left front leg",
+      "src": "structure",
+      "P_rest": [
+        0.2423,
+        0.6609,
+        0.3036
+      ]
+    },
+    {
+      "idx": 7,
+      "name": "FrontLowLeg.L",
+      "parent": 6,
+      "desc": "the third joint of a four-bone limb on the left side of a quadrupedal skeleton, first limb from the front, two bones down the chain from the left front leg and below it",
+      "src": "structure",
+      "P_rest": [
+        0.2423,
+        0.3247,
+        0.3713
+      ]
+    },
+    {
+      "idx": 8,
+      "name": "FrontFoot.L",
+      "parent": 7,
+      "desc": "Left Front Foot joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.2395,
+        0.0278,
+        0.3234
+      ]
+    },
+    {
+      "idx": 9,
+      "name": "FrontLeg.R",
+      "parent": 1,
+      "desc": "Right Front Leg joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0888,
+        0.6609,
+        0.3036
+      ]
+    },
+    {
+      "idx": 10,
+      "name": "FrontUpLeg.R",
+      "parent": 9,
+      "desc": "the second joint of a four-bone limb on the right side of a quadrupedal skeleton, first limb from the front, one bone down the chain from the right front leg",
+      "src": "structure",
+      "P_rest": [
+        -0.2565,
+        0.6609,
+        0.3036
+      ]
+    },
+    {
+      "idx": 11,
+      "name": "FrontLowLeg.R",
+      "parent": 10,
+      "desc": "the third joint of a four-bone limb on the right side of a quadrupedal skeleton, first limb from the front, two bones down the chain from the right front leg and below it",
+      "src": "structure",
+      "P_rest": [
+        -0.2565,
+        0.3247,
+        0.3713
+      ]
+    },
+    {
+      "idx": 12,
+      "name": "FrontFoot.R",
+      "parent": 11,
+      "desc": "Right Front Foot joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.2537,
+        0.0278,
+        0.3234
+      ]
+    },
+    {
+      "idx": 13,
+      "name": "BackLeg.L",
+      "parent": 1,
+      "desc": "Left Hind Leg joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.0747,
+        0.6609,
+        -0.3412
+      ]
+    },
+    {
+      "idx": 14,
+      "name": "BackUpLeg.L",
+      "parent": 13,
+      "desc": "the second joint of a four-bone limb on the left side of a quadrupedal skeleton, second limb from the front, one bone down the chain from the left hind leg",
+      "src": "structure",
+      "P_rest": [
+        0.2053,
+        0.6609,
+        -0.3412
+      ]
+    },
+    {
+      "idx": 15,
+      "name": "BackLowLeg.L",
+      "parent": 14,
+      "desc": "the third joint of a four-bone limb on the left side of a quadrupedal skeleton, second limb from the front, two bones down the chain from the left hind leg and below it",
+      "src": "structure",
+      "P_rest": [
+        0.2053,
+        0.4155,
+        -0.518
+      ]
+    },
+    {
+      "idx": 16,
+      "name": "BackFoot.L",
+      "parent": 15,
+      "desc": "Left Back Foot joint.",
+      "src": "lexicon",
+      "P_rest": [
+        0.2184,
+        0.0278,
+        -0.4549
+      ]
+    },
+    {
+      "idx": 17,
+      "name": "BackLeg.R",
+      "parent": 1,
+      "desc": "Right Hind Leg joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0888,
+        0.6609,
+        -0.3412
+      ]
+    },
+    {
+      "idx": 18,
+      "name": "BackUpLeg.R",
+      "parent": 17,
+      "desc": "the second joint of a four-bone limb on the right side of a quadrupedal skeleton, second limb from the front, one bone down the chain from the right hind leg",
+      "src": "structure",
+      "P_rest": [
+        -0.2195,
+        0.6609,
+        -0.3412
+      ]
+    },
+    {
+      "idx": 19,
+      "name": "BackLowLeg.R",
+      "parent": 18,
+      "desc": "the third joint of a four-bone limb on the right side of a quadrupedal skeleton, second limb from the front, two bones down the chain from the right hind leg and below it",
+      "src": "structure",
+      "P_rest": [
+        -0.2195,
+        0.4155,
+        -0.518
+      ]
+    },
+    {
+      "idx": 20,
+      "name": "BackFoot.R",
+      "parent": 19,
+      "desc": "Right Back Foot joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.2325,
+        0.0278,
+        -0.4549
+      ]
+    },
+    {
+      "idx": 21,
+      "name": "Hips",
+      "parent": 1,
+      "desc": "Hips joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0075,
+        0.8584,
+        -0.3122
+      ]
+    },
+    {
+      "idx": 22,
+      "name": "Torso",
+      "parent": 21,
+      "desc": "Body joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0075,
+        0.8439,
+        0.0957
+      ]
+    },
+    {
+      "idx": 23,
+      "name": "Back",
+      "parent": 1,
+      "desc": "Spine joint.",
+      "src": "lexicon",
+      "P_rest": [
+        -0.0075,
+        0.7799,
+        -0.5704
+      ]
+    }
+  ]
+}

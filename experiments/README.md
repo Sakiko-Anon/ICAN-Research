@@ -2,7 +2,7 @@
 
 [回工作区首页](../README.md) · [新实验与复跑规范](RUN_TEMPLATE.md) · [机器可读历史索引](runs.json) · [飞书实验多维表格](https://gcntfe9jqoe9.feishu.cn/base/GjbQbGa9NaQ9L4sBNF1cvpK0nQf?table=tblRNN5L0v7cYfqD) · [飞书云盘大文件总目录](https://gcntfe9jqoe9.feishu.cn/drive/folder/CyfZfN87xlJ8rXdS7oBcwJoYnUf) · [ICAN 科研知识库](https://gcntfe9jqoe9.feishu.cn/wiki/Atppw5f6bi8X8YkBtoBc3K0dn7b)
 
-本索引汇总 ICAN 项目截至 **2026-12-21** 的全部 **37 项实验记录**（28 轮正式实验目录 + 1 个搭建基线 + 8 组早期历史实验）。普通文本、脚本、指标与代表性预览图保存在 GitHub；大型二进制产物（GLB/FBX/BVH/MP4/NPZ/BLEND 等）保留在本地受控工作区或团队飞书云盘，并在各实验 `manifest.json` 中记录大小与 SHA256。
+本索引汇总 ICAN 项目截至 **2026-12-22** 的全部 **39 项实验记录**（30 轮正式实验目录 + 1 个搭建基线 + 8 组早期历史实验）。普通文本、脚本、指标与代表性预览图保存在 GitHub；大型二进制产物（GLB/FBX/BVH/MP4/NPZ/BLEND 等）保留在本地受控工作区或团队飞书云盘，并在各实验 `manifest.json` 中记录大小与 SHA256。
 
 阅读与验收时严格区分两栏：**技术链路**（程序是否完整跑通、导出与回读是否正常）与 **研究结果与边界**（动作质量或定位结论是否达到目标，以及尚存局限），不把“链路跑通”等同于“目标实现”。
 
@@ -36,11 +36,13 @@
 
 ---
 
-### 2b. Box2TopX（TopX 本地部署、KTJD-17 接口审计与 Box2TopX 替换验证，1 轮）
+### 2b. Box2TopX（TopX 本地部署、KTJD-17 接口审计、Box2TopX 替换验证与语义编码复现，3 轮）
 
 | 实验 ID | 做了什么 | 技术链路 | 研究结果与边界 | 报告与产物入口 |
 |---|---|---|---|---|
 | `20261221-box2topx-r01` | 在独立 `topx` 环境本地部署 `TopX-OOD-Code` + `topx.pt`、完成 `KTJD-17` 审计与 X-Bot 52 适配，对比 `B1/B2/U1/U2` 与 `T1–T4`（60 帧与 120/180/240 帧长序列） | PASS（12/12 Demo、`S01–S08` 回环 `<=1.49e-8 BU`、全条件锁定 8/8、`seed_diff=0`、Blender 10/10 回读 `1e-6`） | **解决 RIC–FK 分离与 60 帧拼接接缝，纯噪声关键帧仍坍塌**：原生 `dir-fk` 仅 `0.004–0.008 BU`（显存 645 MB、240 帧恒定 `~11s`）；纯噪声 `T3` 仍比 `U1` 降 21–42% 误差但出现非关键帧伏地；`T4_pchip_t075` 在 `G2_20`（`0.1220` vs `0.1224`）微弱胜出 PCHIP 且 `seed_sd` 为 UniMate 一半，全长真实视频消除 `0.424→0.008 BU` 接缝；LLM2Vec 8B 因 HF 401 门禁改用 52/52 官方 Demo 预计算映射，手部/旋转 `rot_d` 高于 PCHIP（`5.25°` vs `1.74°`） | [目录](Box2TopX/20261221-box2topx-r01/) · [报告](Box2TopX/20261221-box2topx-r01/REPORT_zh.md) · [审计](Box2TopX/20261221-box2topx-r01/INTERFACE_AUDIT.md) · [失败分析](Box2TopX/20261221-box2topx-r01/FAILURE_ANALYSIS.md) · [云盘](https://gcntfe9jqoe9.feishu.cn/drive/folder/IzgnfMwc6lfDpGdupzvcS5AFn2f) · [对比图](Box2TopX/20261221-box2topx-r01/comparisons/plots/heldout_d3_comparison.png) |
+| `20261222-topx-semantic-encoding-r01` | 因 Llama-3-8B 门禁审批中，改用 `LLM2Vec-Mistral-7B`（冻结 `topx.pt`）完整复现离线合并、4-bit NF4 / `bf16_cpu` 编码、Demo 核验、A/B/C/D 消融、360 组 Box2TopX 补全复测与 `Sheep`/`Bird` 扩展 | PASS（`nf4_gpu` `3.97 GB` / `cos>0.991` vs `bf16_cpu`，Blender 12/12 回读 `1e-6~2e-6`，BVH 16/16 回读 `<=1.1e-6`） | **FAIL（跨编码器未对齐负结果）**：原始 Mistral-7B 与官方 Llama-3-8B 坐标近乎正交（`cos≈0.00`, 范数 `2.27×`），致 `|dir-fk|/s` 恶化 40–210×、`D3_test K3_9` `T4_R5` 从 `0.0532` 升至 `0.3816`（主因为 `joint_sem`）；但两者相对几何相关性高达 `pair_r=0.943~0.969`，留一骨架线性映射可恢复关节 `cos=0.953~0.978` | [目录](Box2TopX/20261222-topx-semantic-encoding-r01/) · [报告](Box2TopX/20261222-topx-semantic-encoding-r01/REPORT_zh.md) · [审计](Box2TopX/20261222-topx-semantic-encoding-r01/ENCODING_AUDIT.md) · [失败分析](Box2TopX/20261222-topx-semantic-encoding-r01/FAILURE_ANALYSIS.md) · [云盘](https://gcntfe9jqoe9.feishu.cn/drive/folder/MX06fYi1Wlj7TYdbRl5cLX87nng) · [对齐图](Box2TopX/20261222-topx-semantic-encoding-r01/comparisons/plots/embedding_alignment_mistral_vs_llama3.png) |
+| `20261222-topx-semantic-encoding-llama3-r01` | Llama-3-8B 审批通过后替换 Mistral-7B，完整复现官方 `LLM2Vec-Meta-Llama-3-8B-Instruct` 离线合并、`nf4_gpu`/`bf16_cpu` 编码、38 组文本、48 组 A/B/C/D 消融、360 组 Box2TopX 补全复测与 `Sheep`/`Bird` 扩展 | PASS（`bf16_cpu` **`cos=0.99996`** vs 官方；`nf4_gpu` `4.78 GB` / `cos=0.982~0.985` / `fk_rms=0.0565`，Blender 12/12 回读 `1e-6~2e-6`，BVH 16/16 回读 `<=1.0e-6`） | **PARTIAL/PASS**：彻底恢复物理一致性（`|dir-fk|/s=0.0087~0.0134`, `Sheep=0.015~0.080`, `Bird=0.025~0.068`）；**`T3` 补全 18/18 降误 `-9.8%~-25.5%`**（`D2` `-20.8%~-32.1%`），`T4+R5` 在 `D3_test G3_30` 最优（`0.1462` vs `PCHIP 0.1477`，4/6 胜出）；局限：X-Bot 单臂文本仍偏置右臂，短缺口仍以 `PCHIP` 最稳 | [目录](Box2TopX/20261222-topx-semantic-encoding-llama3-r01/) · [报告](Box2TopX/20261222-topx-semantic-encoding-llama3-r01/REPORT_zh.md) · [审计](Box2TopX/20261222-topx-semantic-encoding-llama3-r01/ENCODING_AUDIT.md) · [失败分析](Box2TopX/20261222-topx-semantic-encoding-llama3-r01/FAILURE_ANALYSIS.md) · [云盘](https://gcntfe9jqoe9.feishu.cn/drive/folder/FgI8fhlyqlYBuPdZmxFcHESAn2f) · [对齐图](Box2TopX/20261222-topx-semantic-encoding-llama3-r01/comparisons/plots/embedding_alignment_llama3_vs_official.png) |
 
 ---
 

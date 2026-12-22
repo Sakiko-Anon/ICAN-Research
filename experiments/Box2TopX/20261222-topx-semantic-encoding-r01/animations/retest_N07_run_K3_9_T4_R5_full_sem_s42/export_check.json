@@ -1,0 +1,12 @@
+{
+  "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-r01/runs/box2topx_semantic_retest/N07_run_K3_9_T4_R5_full_sem_s42.npz",
+  "blend": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-r01/animations/retest_N07_run_K3_9_T4_R5_full_sem_s42/animation.blend",
+  "glb": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-r01/animations/retest_N07_run_K3_9_T4_R5_full_sem_s42/animation.glb",
+  "fbx": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-semantic-encoding-r01/animations/retest_N07_run_K3_9_T4_R5_full_sem_s42/animation.fbx",
+  "frames": 60,
+  "joints": 52,
+  "rest_align_err": 1e-06,
+  "fk_to_blender_max_err": 1e-06,
+  "glb_roundtrip_max_err": 1e-06,
+  "pass": true
+}

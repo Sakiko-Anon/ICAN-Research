@@ -1,0 +1,425 @@
+{
+  "label": "xbot52",
+  "body_plan": "bipedal",
+  "J": 52,
+  "diff_vs_prev_cached_count": 0,
+  "diffs": [],
+  "joints": [
+    {
+      "idx": 0,
+      "name": "mixamorig:Hips",
+      "parent": -1,
+      "desc": "Hips joint.",
+      "src": "lexicon",
+      "prev_desc": "Hips joint."
+    },
+    {
+      "idx": 1,
+      "name": "mixamorig:Spine",
+      "parent": 0,
+      "desc": "Spine joint.",
+      "src": "lexicon",
+      "prev_desc": "Spine joint."
+    },
+    {
+      "idx": 2,
+      "name": "mixamorig:RightUpLeg",
+      "parent": 0,
+      "desc": "Right Thigh joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Thigh joint."
+    },
+    {
+      "idx": 3,
+      "name": "mixamorig:LeftUpLeg",
+      "parent": 0,
+      "desc": "Left Thigh joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Thigh joint."
+    },
+    {
+      "idx": 4,
+      "name": "mixamorig:Spine1",
+      "parent": 1,
+      "desc": "Spine joint.",
+      "src": "lexicon",
+      "prev_desc": "Spine joint."
+    },
+    {
+      "idx": 5,
+      "name": "mixamorig:RightLeg",
+      "parent": 2,
+      "desc": "Right Shin joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Shin joint."
+    },
+    {
+      "idx": 6,
+      "name": "mixamorig:LeftLeg",
+      "parent": 3,
+      "desc": "Left Shin joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Shin joint."
+    },
+    {
+      "idx": 7,
+      "name": "mixamorig:Spine2",
+      "parent": 4,
+      "desc": "Spine joint.",
+      "src": "lexicon",
+      "prev_desc": "Spine joint."
+    },
+    {
+      "idx": 8,
+      "name": "mixamorig:RightFoot",
+      "parent": 5,
+      "desc": "Right Foot joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Foot joint."
+    },
+    {
+      "idx": 9,
+      "name": "mixamorig:LeftFoot",
+      "parent": 6,
+      "desc": "Left Foot joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Foot joint."
+    },
+    {
+      "idx": 10,
+      "name": "mixamorig:LeftShoulder",
+      "parent": 7,
+      "desc": "Left Shoulder joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Shoulder joint."
+    },
+    {
+      "idx": 11,
+      "name": "mixamorig:RightShoulder",
+      "parent": 7,
+      "desc": "Right Shoulder joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Shoulder joint."
+    },
+    {
+      "idx": 12,
+      "name": "mixamorig:Neck",
+      "parent": 7,
+      "desc": "Neck joint.",
+      "src": "lexicon",
+      "prev_desc": "Neck joint."
+    },
+    {
+      "idx": 13,
+      "name": "mixamorig:RightToeBase",
+      "parent": 8,
+      "desc": "Right Toe joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Toe joint."
+    },
+    {
+      "idx": 14,
+      "name": "mixamorig:LeftToeBase",
+      "parent": 9,
+      "desc": "Left Toe joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Toe joint."
+    },
+    {
+      "idx": 15,
+      "name": "mixamorig:LeftArm",
+      "parent": 10,
+      "desc": "Left Upper Arm joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Upper Arm joint."
+    },
+    {
+      "idx": 16,
+      "name": "mixamorig:RightArm",
+      "parent": 11,
+      "desc": "Right Upper Arm joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Upper Arm joint."
+    },
+    {
+      "idx": 17,
+      "name": "mixamorig:Head",
+      "parent": 12,
+      "desc": "Head joint.",
+      "src": "lexicon",
+      "prev_desc": "Head joint."
+    },
+    {
+      "idx": 18,
+      "name": "mixamorig:LeftForeArm",
+      "parent": 15,
+      "desc": "Left Forearm joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Forearm joint."
+    },
+    {
+      "idx": 19,
+      "name": "mixamorig:RightForeArm",
+      "parent": 16,
+      "desc": "Right Forearm joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Forearm joint."
+    },
+    {
+      "idx": 20,
+      "name": "mixamorig:LeftHand",
+      "parent": 18,
+      "desc": "Left Hand joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Hand joint."
+    },
+    {
+      "idx": 21,
+      "name": "mixamorig:RightHand",
+      "parent": 19,
+      "desc": "Right Hand joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Hand joint."
+    },
+    {
+      "idx": 22,
+      "name": "mixamorig:LeftHandThumb1",
+      "parent": 20,
+      "desc": "Left Thumb Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Thumb Finger joint."
+    },
+    {
+      "idx": 23,
+      "name": "mixamorig:LeftHandPinky1",
+      "parent": 20,
+      "desc": "Left Pinky Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Pinky Finger joint."
+    },
+    {
+      "idx": 24,
+      "name": "mixamorig:LeftHandRing1",
+      "parent": 20,
+      "desc": "Left Ring Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Ring Finger joint."
+    },
+    {
+      "idx": 25,
+      "name": "mixamorig:LeftHandIndex1",
+      "parent": 20,
+      "desc": "Left Index Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Index Finger joint."
+    },
+    {
+      "idx": 26,
+      "name": "mixamorig:LeftHandMiddle1",
+      "parent": 20,
+      "desc": "Left Middle Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Middle Finger joint."
+    },
+    {
+      "idx": 27,
+      "name": "mixamorig:RightHandThumb1",
+      "parent": 21,
+      "desc": "Right Thumb Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Thumb Finger joint."
+    },
+    {
+      "idx": 28,
+      "name": "mixamorig:RightHandPinky1",
+      "parent": 21,
+      "desc": "Right Pinky Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Pinky Finger joint."
+    },
+    {
+      "idx": 29,
+      "name": "mixamorig:RightHandRing1",
+      "parent": 21,
+      "desc": "Right Ring Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Ring Finger joint."
+    },
+    {
+      "idx": 30,
+      "name": "mixamorig:RightHandIndex1",
+      "parent": 21,
+      "desc": "Right Index Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Index Finger joint."
+    },
+    {
+      "idx": 31,
+      "name": "mixamorig:RightHandMiddle1",
+      "parent": 21,
+      "desc": "Right Middle Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Middle Finger joint."
+    },
+    {
+      "idx": 32,
+      "name": "mixamorig:LeftHandThumb2",
+      "parent": 22,
+      "desc": "Left Thumb Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Thumb Finger joint."
+    },
+    {
+      "idx": 33,
+      "name": "mixamorig:LeftHandPinky2",
+      "parent": 23,
+      "desc": "Left Pinky Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Pinky Finger joint."
+    },
+    {
+      "idx": 34,
+      "name": "mixamorig:LeftHandRing2",
+      "parent": 24,
+      "desc": "Left Ring Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Ring Finger joint."
+    },
+    {
+      "idx": 35,
+      "name": "mixamorig:LeftHandIndex2",
+      "parent": 25,
+      "desc": "Left Index Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Index Finger joint."
+    },
+    {
+      "idx": 36,
+      "name": "mixamorig:LeftHandMiddle2",
+      "parent": 26,
+      "desc": "Left Middle Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Middle Finger joint."
+    },
+    {
+      "idx": 37,
+      "name": "mixamorig:RightHandThumb2",
+      "parent": 27,
+      "desc": "Right Thumb Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Thumb Finger joint."
+    },
+    {
+      "idx": 38,
+      "name": "mixamorig:RightHandPinky2",
+      "parent": 28,
+      "desc": "Right Pinky Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Pinky Finger joint."
+    },
+    {
+      "idx": 39,
+      "name": "mixamorig:RightHandRing2",
+      "parent": 29,
+      "desc": "Right Ring Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Ring Finger joint."
+    },
+    {
+      "idx": 40,
+      "name": "mixamorig:RightHandIndex2",
+      "parent": 30,
+      "desc": "Right Index Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Index Finger joint."
+    },
+    {
+      "idx": 41,
+      "name": "mixamorig:RightHandMiddle2",
+      "parent": 31,
+      "desc": "Right Middle Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Middle Finger joint."
+    },
+    {
+      "idx": 42,
+      "name": "mixamorig:LeftHandThumb3",
+      "parent": 32,
+      "desc": "Left Thumb Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Thumb Finger joint."
+    },
+    {
+      "idx": 43,
+      "name": "mixamorig:LeftHandPinky3",
+      "parent": 33,
+      "desc": "Left Pinky Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Pinky Finger joint."
+    },
+    {
+      "idx": 44,
+      "name": "mixamorig:LeftHandRing3",
+      "parent": 34,
+      "desc": "Left Ring Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Ring Finger joint."
+    },
+    {
+      "idx": 45,
+      "name": "mixamorig:LeftHandIndex3",
+      "parent": 35,
+      "desc": "Left Index Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Index Finger joint."
+    },
+    {
+      "idx": 46,
+      "name": "mixamorig:LeftHandMiddle3",
+      "parent": 36,
+      "desc": "Left Middle Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Left Middle Finger joint."
+    },
+    {
+      "idx": 47,
+      "name": "mixamorig:RightHandThumb3",
+      "parent": 37,
+      "desc": "Right Thumb Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Thumb Finger joint."
+    },
+    {
+      "idx": 48,
+      "name": "mixamorig:RightHandPinky3",
+      "parent": 38,
+      "desc": "Right Pinky Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Pinky Finger joint."
+    },
+    {
+      "idx": 49,
+      "name": "mixamorig:RightHandRing3",
+      "parent": 39,
+      "desc": "Right Ring Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Ring Finger joint."
+    },
+    {
+      "idx": 50,
+      "name": "mixamorig:RightHandIndex3",
+      "parent": 40,
+      "desc": "Right Index Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Index Finger joint."
+    },
+    {
+      "idx": 51,
+      "name": "mixamorig:RightHandMiddle3",
+      "parent": 41,
+      "desc": "Right Middle Finger joint.",
+      "src": "lexicon",
+      "prev_desc": "Right Middle Finger joint."
+    }
+  ]
+}
