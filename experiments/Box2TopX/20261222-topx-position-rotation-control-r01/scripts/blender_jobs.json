@@ -1,0 +1,72 @@
+[
+  {
+    "name": "S03_C2_T3",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/S03_left_arm_raise__dense60__C2/T3_TopX_Pure_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/S03_C2_T3"
+  },
+  {
+    "name": "S03_C3_T3",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/S03_left_arm_raise__dense60__C3/T3_TopX_Pure_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/S03_C3_T3"
+  },
+  {
+    "name": "S03_C5_T3",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/S03_left_arm_raise__dense60__C5/T3_TopX_Pure_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/S03_C5_T3"
+  },
+  {
+    "name": "S09_ref_axial",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/inputs/synthetic/S09_forearm_axial_twist.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/S09_ref_axial"
+  },
+  {
+    "name": "S09_C2_T3",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/S09_forearm_axial_twist__dense60__C2/T3_TopX_Pure_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/S09_C2_T3"
+  },
+  {
+    "name": "S09_C3_T3",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/S09_forearm_axial_twist__dense60__C3/T3_TopX_Pure_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/S09_C3_T3"
+  },
+  {
+    "name": "N08_C2_T3",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/N08_walk_turn__dense60__C2/T3_TopX_Pure_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/N08_C2_T3"
+  },
+  {
+    "name": "N08_C3root_T3",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/N08_walk_turn__dense60__C3_root/T3_TopX_Pure_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/N08_C3root_T3"
+  },
+  {
+    "name": "N08_C5_T4",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/N08_walk_turn__dense60__C5/T4_TopX_Guided_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/N08_C5_T4"
+  },
+  {
+    "name": "N08_G2_20_C5_T4R5",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/N08_walk_turn__G2_20__C5/T4_R5_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/N08_G2_20_C5_T4R5"
+  },
+  {
+    "name": "DB_lifting_arm_R2a_naive",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/DB__standing-lifting_arm/R2a_DB_pos_naive_bbox_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/DB_lifting_arm_R2a_naive"
+  },
+  {
+    "name": "DB_lifting_arm_R3_pos_dir",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/DB__standing-lifting_arm/R3_DB_pos_dir_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/DB_lifting_arm_R3_pos_dir"
+  },
+  {
+    "name": "DB_lifting_arm_R5_guided",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/DB__standing-lifting_arm/R5_DB_ik_topx_guided_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/DB_lifting_arm_R5_guided"
+  },
+  {
+    "name": "DB_tpose_arms_R5_guided",
+    "npz": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/DB__tpose-arms/R5_DB_ik_topx_guided_s42.npz",
+    "out_dir": "/mnt/d/Projects/SSH/ican/experiments/Box2TopX/20261222-topx-position-rotation-control-r01/animations/blender/DB_tpose_arms_R5_guided"
+  }
+]

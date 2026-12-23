@@ -1,0 +1,363 @@
+{
+  "synthetic": {
+    "S01_tpose_idle": {
+      "frames": 60,
+      "fk_check_max_err": 0.0,
+      "type": "reused_synthetic"
+    },
+    "S02_standing_idle": {
+      "frames": 60,
+      "fk_check_max_err": 0.0,
+      "type": "reused_synthetic"
+    },
+    "S03_left_arm_raise": {
+      "frames": 60,
+      "fk_check_max_err": 3.3306690738754696e-16,
+      "type": "reused_synthetic"
+    },
+    "S04_left_elbow_bend": {
+      "frames": 60,
+      "fk_check_max_err": 1.6653345369377348e-16,
+      "type": "reused_synthetic"
+    },
+    "S05_left_arm_elbow_compound": {
+      "frames": 60,
+      "fk_check_max_err": 2.220446049250313e-16,
+      "type": "reused_synthetic"
+    },
+    "S06_right_leg_knee": {
+      "frames": 60,
+      "fk_check_max_err": 2.7755575615628914e-16,
+      "type": "reused_synthetic"
+    },
+    "S07_tpose_dual_arms_opposite": {
+      "frames": 60,
+      "fk_check_max_err": 3.3306690738754696e-16,
+      "type": "reused_synthetic"
+    },
+    "S08_root_translate_yaw": {
+      "frames": 60,
+      "fk_check_max_err": 0.0,
+      "type": "reused_synthetic"
+    },
+    "S09_forearm_axial_twist": {
+      "frames": 60,
+      "type": "new_axial_unidentifiable",
+      "elbow_max_pos_disp_bu": 0.0,
+      "hand_max_pos_disp_bu": 1.4946834900704541e-16,
+      "peak_swing_deg": 0.0,
+      "peak_twist_deg": 89.9681
+    },
+    "S10_wrist_roll": {
+      "frames": 60,
+      "type": "new_axial_unidentifiable",
+      "elbow_max_pos_disp_bu": 0.0,
+      "hand_max_pos_disp_bu": 0.0,
+      "thumb_max_pos_disp_bu": 0.03691,
+      "peak_swing_deg": 0.0,
+      "peak_twist_deg": 89.9681
+    }
+  },
+  "d3": {
+    "N01_walk": {
+      "split": "dev",
+      "category": "walk",
+      "prompt": "a person walks forward steadily",
+      "source_note": "digital_reference_not_optical_mocap_gt",
+      "fk_check_max_err": 4.440892098500626e-16
+    },
+    "N02_squat": {
+      "split": "dev",
+      "category": "squat",
+      "prompt": "a person squats down and stands back up",
+      "source_note": "digital_reference_not_optical_mocap_gt",
+      "fk_check_max_err": 4.440892098500626e-16
+    },
+    "N03_jump": {
+      "split": "dev",
+      "category": "jump",
+      "prompt": "a person jumps up into the air and lands on both feet",
+      "source_note": "digital_reference_not_optical_mocap_gt",
+      "fk_check_max_err": 5.551115123125783e-16
+    },
+    "N04_wave": {
+      "split": "dev",
+      "category": "wave",
+      "prompt": "a person stands and waves their right hand",
+      "source_note": "digital_reference_not_optical_mocap_gt",
+      "fk_check_max_err": 6.661338147750939e-16
+    },
+    "N05_turn": {
+      "split": "dev",
+      "category": "turn",
+      "prompt": "a person turns around in place to face the opposite direction",
+      "source_note": "digital_reference_not_optical_mocap_gt",
+      "fk_check_max_err": 5.551115123125783e-16
+    },
+    "N06_arm_swing_step": {
+      "split": "dev",
+      "category": "coordinated",
+      "prompt": "a person steps forward while swinging both arms widely",
+      "source_note": "digital_reference_not_optical_mocap_gt",
+      "fk_check_max_err": 6.661338147750939e-16
+    },
+    "N07_run": {
+      "split": "test",
+      "category": "run",
+      "prompt": "a person runs forward quickly",
+      "source_note": "digital_reference_not_optical_mocap_gt",
+      "fk_check_max_err": 5.551115123125783e-16
+    },
+    "N08_walk_turn": {
+      "split": "test",
+      "category": "turn",
+      "prompt": "a person walks forward and turns to the left",
+      "source_note": "digital_reference_not_optical_mocap_gt",
+      "fk_check_max_err": 6.661338147750939e-16
+    },
+    "N09_squat_hold": {
+      "split": "test",
+      "category": "squat",
+      "prompt": "a person bends their knees deeply to squat down",
+      "source_note": "digital_reference_not_optical_mocap_gt",
+      "fk_check_max_err": 6.661338147750939e-16
+    },
+    "N10_jump_forward": {
+      "split": "test",
+      "category": "jump",
+      "prompt": "a person jumps forward and lands softly",
+      "source_note": "digital_reference_not_optical_mocap_gt",
+      "fk_check_max_err": 4.440892098500626e-16
+    },
+    "N11_wave_left": {
+      "split": "test",
+      "category": "wave",
+      "prompt": "a person waves hello with their left arm",
+      "source_note": "digital_reference_not_optical_mocap_gt",
+      "fk_check_max_err": 6.661338147750939e-16
+    },
+    "N12_punch_kick": {
+      "split": "test",
+      "category": "coordinated",
+      "prompt": "a person throws a punch and kicks their right leg forward",
+      "source_note": "digital_reference_not_optical_mocap_gt",
+      "fk_check_max_err": 5.551115123125783e-16
+    }
+  },
+  "dancingbox": {
+    "standing-idle": {
+      "init_pose": "standing",
+      "win60": [
+        0,
+        60
+      ],
+      "labels": [
+        "torso",
+        "left_upper_arm",
+        "left_forearm"
+      ],
+      "primary_limb": "left_arm",
+      "valid_frac_win60": 1.0,
+      "exact_mocap_frames_in_win60": 15,
+      "scale_pi3_to_bu": 1.702,
+      "bbox_center_offset_bu": {
+        "left_upper_arm": {
+          "dist_to_prox_joint_bu": 0.2757,
+          "dist_to_segment_mid_bu": 0.1924
+        },
+        "left_forearm": {
+          "dist_to_prox_joint_bu": 0.2244,
+          "dist_to_segment_mid_bu": 0.1584
+        }
+      },
+      "reference_note": "M5_direct_ik_win60_is_proxy_NOT_ground_truth"
+    },
+    "standing-lifting_arm": {
+      "init_pose": "standing",
+      "win60": [
+        32,
+        92
+      ],
+      "labels": [
+        "torso",
+        "left_upper_arm",
+        "left_forearm"
+      ],
+      "primary_limb": "left_arm",
+      "valid_frac_win60": 1.0,
+      "exact_mocap_frames_in_win60": 12,
+      "scale_pi3_to_bu": 1.4122,
+      "bbox_center_offset_bu": {
+        "left_upper_arm": {
+          "dist_to_prox_joint_bu": 0.3156,
+          "dist_to_segment_mid_bu": 0.2479
+        },
+        "left_forearm": {
+          "dist_to_prox_joint_bu": 0.231,
+          "dist_to_segment_mid_bu": 0.2399
+        }
+      },
+      "reference_note": "M5_direct_ik_win60_is_proxy_NOT_ground_truth"
+    },
+    "standing-bending_elbow": {
+      "init_pose": "standing",
+      "win60": [
+        56,
+        116
+      ],
+      "labels": [
+        "torso",
+        "left_upper_arm",
+        "left_forearm"
+      ],
+      "primary_limb": "left_arm",
+      "valid_frac_win60": 1.0,
+      "exact_mocap_frames_in_win60": 10,
+      "scale_pi3_to_bu": 1.1604,
+      "bbox_center_offset_bu": {
+        "left_upper_arm": {
+          "dist_to_prox_joint_bu": 0.3213,
+          "dist_to_segment_mid_bu": 0.2166
+        },
+        "left_forearm": {
+          "dist_to_prox_joint_bu": 0.1787,
+          "dist_to_segment_mid_bu": 0.1693
+        }
+      },
+      "reference_note": "M5_direct_ik_win60_is_proxy_NOT_ground_truth"
+    },
+    "standing-arm-elbow": {
+      "init_pose": "standing",
+      "win60": [
+        64,
+        124
+      ],
+      "labels": [
+        "torso",
+        "left_upper_arm",
+        "left_forearm"
+      ],
+      "primary_limb": "left_arm",
+      "valid_frac_win60": 1.0,
+      "exact_mocap_frames_in_win60": 8,
+      "scale_pi3_to_bu": 1.5703,
+      "bbox_center_offset_bu": {
+        "left_upper_arm": {
+          "dist_to_prox_joint_bu": 0.3045,
+          "dist_to_segment_mid_bu": 0.2639
+        },
+        "left_forearm": {
+          "dist_to_prox_joint_bu": 0.2461,
+          "dist_to_segment_mid_bu": 0.2318
+        }
+      },
+      "reference_note": "M5_direct_ik_win60_is_proxy_NOT_ground_truth"
+    },
+    "standing-leg-knee": {
+      "init_pose": "standing",
+      "win60": [
+        36,
+        96
+      ],
+      "labels": [
+        "torso",
+        "right_thigh",
+        "right_shin"
+      ],
+      "primary_limb": "right_leg",
+      "valid_frac_win60": 1.0,
+      "exact_mocap_frames_in_win60": 10,
+      "scale_pi3_to_bu": 1.4977,
+      "bbox_center_offset_bu": {
+        "right_thigh": {
+          "dist_to_prox_joint_bu": 0.1097,
+          "dist_to_segment_mid_bu": 0.1238
+        },
+        "right_shin": {
+          "dist_to_prox_joint_bu": 0.1315,
+          "dist_to_segment_mid_bu": 0.2873
+        }
+      },
+      "reference_note": "M5_direct_ik_win60_is_proxy_NOT_ground_truth"
+    },
+    "tpose-arms": {
+      "init_pose": "tpose",
+      "win60": [
+        64,
+        124
+      ],
+      "labels": [
+        "torso",
+        "left_upper_arm",
+        "left_forearm",
+        "right_upper_arm",
+        "right_forearm"
+      ],
+      "primary_limb": "both_arms",
+      "valid_frac_win60": 1.0,
+      "exact_mocap_frames_in_win60": 8,
+      "scale_pi3_to_bu": 1.3092,
+      "bbox_center_offset_bu": {
+        "left_upper_arm": {
+          "dist_to_prox_joint_bu": 0.3024,
+          "dist_to_segment_mid_bu": 0.233
+        },
+        "right_upper_arm": {
+          "dist_to_prox_joint_bu": 0.2423,
+          "dist_to_segment_mid_bu": 0.302
+        },
+        "left_forearm": {
+          "dist_to_prox_joint_bu": 0.2135,
+          "dist_to_segment_mid_bu": 0.215
+        },
+        "right_forearm": {
+          "dist_to_prox_joint_bu": 0.319,
+          "dist_to_segment_mid_bu": 0.4116
+        }
+      },
+      "reference_note": "M5_direct_ik_win60_is_proxy_NOT_ground_truth"
+    }
+  },
+  "zero_leakage_unit_tests": {
+    "C2": {
+      "gt_rot_leak_max_diff": 0.0,
+      "gt_rot_init_leak_max_diff": 0.0,
+      "hidden_frame_leak_max_diff": 0.0,
+      "vel_contact_locked_cells": 0,
+      "pass": true
+    },
+    "C4": {
+      "gt_rot_leak_max_diff": 0.0,
+      "gt_rot_init_leak_max_diff": 0.0,
+      "hidden_frame_leak_max_diff": 0.0,
+      "vel_contact_locked_cells": 0,
+      "pass": true
+    },
+    "C5": {
+      "gt_rot_leak_max_diff": 0.0,
+      "gt_rot_init_leak_max_diff": 0.0,
+      "hidden_frame_leak_max_diff": 0.0,
+      "vel_contact_locked_cells": 0,
+      "pass": true
+    },
+    "C6": {
+      "gt_rot_leak_max_diff": 0.0,
+      "gt_rot_init_leak_max_diff": 0.0,
+      "hidden_frame_leak_max_diff": 0.0,
+      "vel_contact_locked_cells": 0,
+      "pass": true
+    },
+    "C3": {
+      "gt_pos_leak_max_diff": 0.0,
+      "gt_pos_init_leak_max_diff": 0.0,
+      "pos_channels_locked_cells": 0,
+      "vel_contact_locked_cells": 0,
+      "pass": true
+    },
+    "C1_sparse": {
+      "hidden_frame_leak_max_diff": 0.0,
+      "vel_contact_locked_cells": 0,
+      "pass": true
+    }
+  }
+}

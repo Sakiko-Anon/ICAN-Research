@@ -1,0 +1,18 @@
+{
+  "experiment_id": "20261222-topx-position-rotation-control-r01",
+  "file_count": 287,
+  "total_mb": 225.36,
+  "matrix_rows": 216,
+  "run_id": "20261222-topx-position-rotation-control-r01",
+  "module": "Box2TopX",
+  "date": "2026-12-22",
+  "status": "运行完成",
+  "primary_preview": "comparisons/plots/fig1_c1_c6_direct_vs_fk_test.png",
+  "feishu_drive": {
+    "folder_token": "RthufY96ClRN3EdGvrecPKFQn1E",
+    "folder_url": "https://gcntfe9jqoe9.feishu.cn/drive/folder/RthufY96ClRN3EdGvrecPKFQn1E",
+    "file_count": 19,
+    "total_mb": 106.03,
+    "upload_record": "metrics/feishu_drive_upload.json"
+  }
+}

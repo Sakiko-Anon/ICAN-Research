@@ -1,0 +1,50 @@
+{
+  "captions": [
+    {
+      "key": "d3_N01_walk",
+      "text": "a person walks forward steadily",
+      "save_name": "captions/d3_N01_walk.npy"
+    },
+    {
+      "key": "d3_N02_squat",
+      "text": "a person squats down and stands back up",
+      "save_name": "captions/d3_N02_squat.npy"
+    },
+    {
+      "key": "d3_N03_jump",
+      "text": "a person jumps up into the air and lands on both feet",
+      "save_name": "captions/d3_N03_jump.npy"
+    },
+    {
+      "key": "d3_N04_wave",
+      "text": "a person stands and waves their right hand",
+      "save_name": "captions/d3_N04_wave.npy"
+    },
+    {
+      "key": "d3_N05_turn",
+      "text": "a person turns around in place to face the opposite direction",
+      "save_name": "captions/d3_N05_turn.npy"
+    },
+    {
+      "key": "d3_N06_arm_swing_step",
+      "text": "a person steps forward while swinging both arms widely",
+      "save_name": "captions/d3_N06_arm_swing_step.npy"
+    },
+    {
+      "key": "s08_root_translate_yaw",
+      "text": "a humanoid walks forward while turning its body",
+      "save_name": "captions/s08_root_translate_yaw.npy"
+    },
+    {
+      "key": "s09_forearm_axial_twist",
+      "text": "a humanoid rotates its left forearm around its axis",
+      "save_name": "captions/s09_forearm_axial_twist.npy"
+    },
+    {
+      "key": "s10_wrist_roll",
+      "text": "a humanoid twists its left wrist back and forth",
+      "save_name": "captions/s10_wrist_roll.npy"
+    }
+  ],
+  "rigs": []
+}
