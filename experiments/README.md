@@ -2,13 +2,13 @@
 
 [回工作区首页](../README.md) · [新实验与复跑规范](RUN_TEMPLATE.md) · [机器可读历史索引](runs.json) · [飞书实验多维表格](https://gcntfe9jqoe9.feishu.cn/base/GjbQbGa9NaQ9L4sBNF1cvpK0nQf?table=tblRNN5L0v7cYfqD) · [飞书云盘大文件总目录](https://gcntfe9jqoe9.feishu.cn/drive/folder/CyfZfN87xlJ8rXdS7oBcwJoYnUf) · [ICAN 科研知识库](https://gcntfe9jqoe9.feishu.cn/wiki/Atppw5f6bi8X8YkBtoBc3K0dn7b)
 
-本索引汇总 ICAN 项目截至 **2026-12-22** 的全部 **40 项实验记录**（31 轮正式实验目录 + 1 个搭建基线 + 8 组早期历史实验）。普通文本、脚本、指标与代表性预览图保存在 GitHub；大型二进制产物（GLB/FBX/BVH/MP4/NPZ/BLEND 等）保留在本地受控工作区或团队飞书云盘，并在各实验 `manifest.json` 中记录大小与 SHA256。
+本索引汇总 ICAN 项目截至 **2026-12-25** 的全部 **42 项实验记录**（**33 轮正式 `YYYYMMDD-*` 实验目录 + 1 个搭建基线 + 8 组不重叠的早期历史档案**；`runs.json` 中共 9 条，其中 `20261204-motion-expansion-5060-r01` 已在正式目录统计）。普通文本、脚本、指标与代表性预览图保存在 GitHub；大型二进制产物（GLB/FBX/BVH/MP4/NPZ/BLEND 等）保留在本地受控工作区或团队飞书云盘，并在各实验 `manifest.json` 中记录大小与 SHA256。
 
 阅读与验收时严格区分两栏：**技术链路**（程序是否完整跑通、导出与回读是否正常）与 **研究结果与边界**（动作质量或定位结论是否达到目标，以及尚存局限），不把“链路跑通”等同于“目标实现”。
 
 ---
 
-## 一、正式实验档案（28 轮标准目录 + 1 个搭建基线）
+## 一、正式实验档案（33 轮标准目录 + 1 个搭建基线）
 
 ### 1. DancingBox（左臂上下段拆分、遮挡恢复与全长 MoCap，5 轮）
 
@@ -52,7 +52,7 @@
 | 实验 ID | 做了什么 | 技术链路 | 研究结果与边界 | 报告与产物入口 |
 |---|---|---|---|---|
 | `20261210-video01-mogen-comparison-r01` | 用同一份完整 MoCap 与 52 关节 X-Bot，横向对比 `DancingBox MoGen`、`UniMate` 与确定性 `Fixed IK / Linear IK` | PASS（全流程采样、交付与 Blender 回读全通） | **FAIL（两生成路线均未过验收）**：DancingBox 较平顺且保留部分抬落，但非目标全身多余运动大、候选方差高；UniMate 存在硬切跳变与 RIC–FK 分离，腕 RMS（0.747–0.780）不如 Linear IK（0.012）。现阶段建议以可审计的确定性 IK 作为工程基线 | [目录](mogen_comparison/20261210-video01-mogen-comparison-r01/) · [报告](mogen_comparison/20261210-video01-mogen-comparison-r01/REPORT_zh.md) · [预览](mogen_comparison/20261210-video01-mogen-comparison-r01/comparison/contact_sheet/elevation_timeline.png) |
-| `20261220-simple-motion-comparison-r01` | 在 `Simple_Test` 6 段低遮挡短视频（立正/T-pose，静止/举臂/屈肘/复合/抬腿屈膝/双臂反向）与统一 52 关节 X-Bot 上全量横评 M1–M7（修复 Pi3 等比例 672×378 与分段分离，UniMate 单窗+全长双 seed，MoCapAnything V2 全 6 段） | PASS（6 段×7 方法、8 栏对比视频、汇总预览与 Blender 导出全通） | **M5/M6/M7 准确复现全部 6 动作；生成式路线未优于确定性基线**：M5/M6/M7 非目标肢体误动 0.000、骨长误差 `<1e-15`；UniMate 单窗仍现 RIC–FK 解耦（`RIC=0.0000` vs `FK=0.327–0.369`），全长接缝跳变 0.26–0.76 BU；DancingBox 归一化致蹲姿（`Hips.y=0.688–0.772` vs `0.875`）；MAV2 高频抖动最强（`Jerk P95=2515.5`） | [目录](mogen_comparison/20261220-simple-motion-comparison-r01/) · [报告](mogen_comparison/20261220-simple-motion-comparison-r01/REPORT_zh.md) · [总览图](mogen_comparison/20261220-simple-motion-comparison-r01/comparisons/contact_sheets/ALL6_midframe_overview.jpg) |
+| `20261220-simple-motion-comparison-r01` | 在 `Simple_Test` 6 段低遮挡短视频（立正/T-pose，静止/举臂/屈肘/复合/抬腿屈膝/双臂反向）与统一 52 关节 X-Bot 上全量横评 M1–M7（修复 Pi3 等比例 672×378 与分段分离，UniMate 单窗+全长双 seed，MoCapAnything V2 全 6 段） | PASS（6 段×7 方法、8 栏对比视频、汇总预览与 60/60 Blender 导出全通） | **M5/M6/M7 准确复现全部 6 动作；生成式路线未优于确定性基线**：M5/M6/M7 非目标肢体误动 0.000、骨长误差 `<1e-15`；UniMate 单窗仍现 RIC–FK 解耦（`RIC=0.0000` vs `FK=0.327–0.369`），全长接缝跳变 0.26–0.76 BU；DancingBox 归一化致蹲姿（`Hips.y=0.688–0.772` vs `0.875`）；MAV2 高频抖动最强（`Jerk P95=2515.5`） | [目录](mogen_comparison/20261220-simple-motion-comparison-r01/) · [报告](mogen_comparison/20261220-simple-motion-comparison-r01/REPORT_zh.md) · [云盘](https://gcntfe9jqoe9.feishu.cn/drive/folder/D8aBfQMmflf6jjdsuTpcReXOnCc) · [总览图](mogen_comparison/20261220-simple-motion-comparison-r01/comparisons/contact_sheets/ALL6_midframe_overview.jpg) |
 
 ---
 
@@ -85,21 +85,44 @@
 
 ---
 
+### 6. mocap_ground_truth（独立真值评测计划与双人盲标试标准备，1 轮）
+
+| 实验 ID | 做了什么 | 技术链路 | 研究结果与边界 | 报告与产物入口 |
+|---|---|---|---|---|
+| `20261222-simple-a0-cpu-r01` | 针对 `Simple_Test` 6 段横屏原片（1030 帧）逐帧 FFprobe 核验、每片抽 2 帧去元数据随机打乱打包（`A.zip`/`B.zip`），配套离线 Tk 标注工具、一致性门禁检查与合成测试 | PASS（原图尺寸/哈希/无 EXIF/ZIP 校验与模拟 144 行门禁测试全过） | **待真人执行**：双人盲标尚未回收，尚无实际五态一致率、像素差、相机配准或独立三维真值评分；历史 `M1`/`M4` 输出仅作时间轴与读档核查 | [目录](mocap_ground_truth/20261222-simple-a0-cpu-r01/) · [报告](mocap_ground_truth/20261222-simple-a0-cpu-r01/REPORT_zh.md) · [命令](mocap_ground_truth/20261222-simple-a0-cpu-r01/COMMANDS.md) |
+
+---
+
 ## 二、代表性可视化预览（GitHub 原生展示）
 
-### 1. MoGen 横向对照 `20261210-video01-mogen-comparison-r01` · 举臂高度曲线对比
+### 1. Box2TopX `20261222-topx-position-rotation-control-r01` · 留出集 `C1–C6` Direct vs FK 误差对比
+![fig1_c1_c6_direct_vs_fk_test](Box2TopX/20261222-topx-position-rotation-control-r01/comparisons/plots/fig1_c1_c6_direct_vs_fk_test.png)
+
+### 2. Box2TopX `20261222-topx-semantic-encoding-llama3-r01` · 官方 Llama-3-8B 对齐验证
+![embedding_alignment_llama3_vs_official](Box2TopX/20261222-topx-semantic-encoding-llama3-r01/comparisons/plots/embedding_alignment_llama3_vs_official.png)
+
+### 3. Box2TopX `20261222-topx-semantic-encoding-r01` · Mistral-7B 替换对齐诊断（负结果）
+![embedding_alignment_mistral_vs_llama3](Box2TopX/20261222-topx-semantic-encoding-r01/comparisons/plots/embedding_alignment_mistral_vs_llama3.png)
+
+### 4. Box2UniMate_A `20261221-unimate-motion-refinement-r01` · 留出集插值引导修正 `R0–R5` 汇总
+![exp3_test_heldout_comparison](Box2Unimate_A/20261221-unimate-motion-refinement-r01/comparisons/plots/exp3_test_heldout_comparison.png)
+
+### 5. MoGen 横向对照 `20261220-simple-motion-comparison-r01` · `Simple_Test` 6 段中帧总览
+![ALL6_midframe_overview](mogen_comparison/20261220-simple-motion-comparison-r01/comparisons/contact_sheets/ALL6_midframe_overview.jpg)
+
+### 6. MoGen 横向对照 `20261210-video01-mogen-comparison-r01` · 举臂高度曲线对比
 ![elevation_timeline](mogen_comparison/20261210-video01-mogen-comparison-r01/comparison/contact_sheet/elevation_timeline.png)
 
-### 2. Box2UniMate_A `20261211-video01-split-forearm-mapping-audit-r01` · 前臂方向与旋转替换诊断
+### 7. Box2UniMate_A `20261211-video01-split-forearm-mapping-audit-r01` · 前臂方向与旋转替换诊断
 ![forearm_diagnostics](Box2Unimate_A/20261211-video01-split-forearm-mapping-audit-r01/outputs/forearm_diagnostics.png)
 
-### 3. MoCapAnything V2 `20261207-camera-3videos-xbot-r01` · X-Bot 52 关节实拍 `video01` 预览
+### 8. MoCapAnything V2 `20261207-camera-3videos-xbot-r01` · X-Bot 52 关节实拍 `video01` 预览
 ![xbot_video01_preview](MoCapAnything_V2_setup/20261207-camera-3videos-xbot-r01/outputs/previews/video01_preview.png)
 
-### 4. DancingBox `20261210-video01-arm-split-full-5060-r01` · 全长分臂后程遮挡与补点对照
+### 9. DancingBox `20261210-video01-arm-split-full-5060-r01` · 全长分臂后程遮挡与补点对照
 ![late_holdouts_comparison](dancingbox/20261210-video01-arm-split-full-5060-r01/overlays/late_holdouts_comparison.jpg)
 
-### 5. UniMate `20261204-motion-expansion-5060-r01` · 修骨羊步行 ×6（310 帧 / 10.33s）
+### 10. UniMate `20261204-motion-expansion-5060-r01` · 修骨羊步行 ×6（310 帧 / 10.33s）
 ![D_o10_s42_keyframes](unimate/20261204-motion-expansion-5060-r01/media/D_o10_s42_keyframes.jpg)
 
 ---
@@ -121,7 +144,9 @@
 
 ## 四、阶段复盘、实验规划与维护工具
 
+- **阶段进展与研究规划**：[项目阶段性进展与未来研究规划（2026-12-17）](../docs/ICAN_Progress_and_Research_Plan_20261217.md)（梳理截至 12-17 的 34 项实验）
 - **阶段复盘**：[Box2UniMate_A r01 复盘与改进路线](../docs/Box2Unimate_A_r01_POSTMORTEM_AND_ROADMAP.md)
+- **独立真值评测与 A0 试标**：[20261222-simple-a0-cpu-r01](mocap_ground_truth/20261222-simple-a0-cpu-r01/)（跨轮评测计划文件 `mocap_ground_truth/README.md` 暂仅保留于本地工作区）
 - **阶段规划（仅计划，非已完成成果）**：[2026-12-08 实验统筹计划](../docs/ICAN_Experiment_Plan_20261208.md)
 - **新增实验**：复制 [unimate/_template](unimate/_template/) 或 [dancingbox/_template](dancingbox/_template/)，遵循 [RUN_TEMPLATE.md](RUN_TEMPLATE.md)。
 - **刷新清单与同步飞书**：
