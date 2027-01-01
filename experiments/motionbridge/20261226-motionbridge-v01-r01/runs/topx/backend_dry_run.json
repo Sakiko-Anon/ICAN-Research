@@ -1,0 +1,42 @@
+{
+  "backend": "topx",
+  "feature_shape": [
+    60,
+    52,
+    17
+  ],
+  "locked_cell_count": 2040,
+  "total_cells": 53040,
+  "locked_fraction": 0.038462,
+  "pos_channel_locked_fraction": 0.076923,
+  "rot_channel_locked_fraction": 0.057692,
+  "vel_channel_locked_count": 0,
+  "root_xz_locked_fraction": 1.0,
+  "root_heading_locked_fraction": 1.0,
+  "t_start_requested": 0.75,
+  "i_start": 38,
+  "t_start_actual": 0.76,
+  "steps": 50,
+  "cfg_text": 2.0,
+  "seed": 42,
+  "apply_r5": false,
+  "semantic_audit": {
+    "joint_sem_path": "D:\\Projects\\SSH\\ican\\experiments\\Box2TopX\\20261222-topx-semantic-encoding-llama3-r01\\embeddings\\nf4_gpu\\rigs\\xbot52_joint_sem.npy",
+    "text_emb_path": "D:\\Projects\\SSH\\ican\\experiments\\Box2TopX\\20261222-topx-semantic-encoding-llama3-r01\\embeddings\\nf4_gpu\\captions\\xbot_left_arm_raise_obj.npy",
+    "zero_text_emb_path": "D:\\Projects\\SSH\\ican\\topx\\cache\\xbot52\\zero_text_emb.npy",
+    "use_text_prompt": true,
+    "action_description": "a person standing still raises their left arm out to the side",
+    "encoder_contract": "LLM2Vec-Meta-Llama-3-8B-Instruct (official 4096-D space; do NOT substitute Mistral-7B)",
+    "joint_sem_status": "OK",
+    "joint_sem_shape": [
+      52,
+      4096
+    ],
+    "text_emb_status": "OK"
+  },
+  "missing_assets": [],
+  "warnings": [
+    "TopX KTJD-17 has no pure bone-direction channel; locking 3:9 6D rotations from minimal-arc Swing assumes neutral axial twist (not an exact direction-only constraint).",
+    "Non-root pos_mask is enabled on joints without rot_mask: TopX decodes FK solely from 3:9 rotations, so direct position channels (0:3) can hit constraints while FK decouples."
+  ]
+}

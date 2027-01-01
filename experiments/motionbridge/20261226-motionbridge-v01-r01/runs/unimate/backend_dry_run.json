@@ -1,0 +1,58 @@
+{
+  "backend": "unimate",
+  "feature_shape": [
+    1,
+    71,
+    12,
+    60
+  ],
+  "n_input_poses_requested": 60,
+  "n_encoded_poses": 61,
+  "n_feat_valid": 60,
+  "tail_frame_policy": "duplicate_last",
+  "tail_note": "60 input poses padded by duplicating last pose -> 61 poses -> 60 HML feature frames (decoded to 60 poses).",
+  "locked_cell_count": 2400,
+  "total_valid_cells": 37440,
+  "locked_fraction": 0.064103,
+  "rot_slot_locked_fraction": 0.096154,
+  "vel_channel_locked_count": 0,
+  "multi_child_parent_slots": {
+    "mixamorig:Hips": [
+      "mixamorig:Spine",
+      "mixamorig:RightUpLeg",
+      "mixamorig:LeftUpLeg"
+    ],
+    "mixamorig:Spine2": [
+      "mixamorig:LeftShoulder",
+      "mixamorig:RightShoulder",
+      "mixamorig:Neck"
+    ],
+    "mixamorig:LeftHand": [
+      "mixamorig:LeftHandThumb1",
+      "mixamorig:LeftHandPinky1",
+      "mixamorig:LeftHandRing1",
+      "mixamorig:LeftHandIndex1",
+      "mixamorig:LeftHandMiddle1"
+    ],
+    "mixamorig:RightHand": [
+      "mixamorig:RightHandThumb1",
+      "mixamorig:RightHandPinky1",
+      "mixamorig:RightHandRing1",
+      "mixamorig:RightHandIndex1",
+      "mixamorig:RightHandMiddle1"
+    ]
+  },
+  "t_start": 0.75,
+  "steps": 50,
+  "cfg_scale": 3.0,
+  "seed": 42,
+  "use_text_prompt": true,
+  "prompt_text": "a person standing still raises their left arm out to the side",
+  "apply_r5": false,
+  "missing_assets": [],
+  "warnings": [
+    "UniMate HML-12 has no native bone-direction channel; direction constraints are approximated by locking 6D minimal-arc Swing rotations in child slots (assumes neutral axial twist).",
+    "Non-root pos_mask is set without parent rot_mask: UniMate's recover_unimate_anim_from_rot ignores non-root 0:3 position channels, which causes RIC-FK decoupling.",
+    "Velocity channels (9:12) are kept unlocked to prevent cross-frame hidden-frame leakage."
+  ]
+}

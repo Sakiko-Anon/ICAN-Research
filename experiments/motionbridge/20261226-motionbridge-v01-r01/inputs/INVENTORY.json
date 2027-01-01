@@ -1,0 +1,88 @@
+{
+  "experiment_id": "20261226-motionbridge-v01-r01",
+  "audit_date": "2026-12-26",
+  "git_head": "4d204fb815d6eca8e8b9e8f35277862f841b0e42",
+  "environments": {
+    "windows_python": "3.11.9 (numpy 2.4.2, scipy 1.17.1, pytest 9.1.1)",
+    "windows_blender": "4.5.10 LTS (C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe)",
+    "wsl_distro": "Ubuntu-22.04",
+    "wsl_gpu": "NVIDIA GeForce RTX 5060 Laptop GPU (8151 MiB)",
+    "wsl_conda_envs": ["unimate", "topx", "llm2vec", "mocapanything_v2", "s1bbox", "s2motion"],
+    "wsl_blender": "4.0.2 (/home/felix/bin/blender)"
+  },
+  "assets": [
+    {
+      "role": "topx_checkpoint",
+      "path": "topx/models/topx.pt",
+      "size_bytes": 293162895,
+      "sha256_prefix": "f6d8e086235d1f99",
+      "status": "OK"
+    },
+    {
+      "role": "topx_xbot52_rig_cache",
+      "path": "topx/cache/xbot52/xbot52_rig.npz",
+      "size_bytes": 27642,
+      "sha256_prefix": "7aeefb65b7df24d4",
+      "status": "OK"
+    },
+    {
+      "role": "topx_llama3_joint_sem",
+      "path": "experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/embeddings/nf4_gpu/rigs/xbot52_joint_sem.npy",
+      "size_bytes": 852096,
+      "sha256_prefix": "625d6194f194c423",
+      "status": "OK"
+    },
+    {
+      "role": "topx_llama3_caption_left_arm_raise",
+      "path": "experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/embeddings/nf4_gpu/captions/xbot_left_arm_raise_obj.npy",
+      "size_bytes": 16512,
+      "sha256_prefix": "93b3e0e24a877c67",
+      "status": "OK"
+    },
+    {
+      "role": "unimate_checkpoint",
+      "path": "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/checkpoints/checkpoint_step_150000.pt",
+      "size_bytes": 1185836040,
+      "sha256_prefix": "f991ddd87262c251",
+      "status": "OK"
+    },
+    {
+      "role": "unimate_dataset_stats",
+      "path": "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3/dataset_stats.npy",
+      "size_bytes": 950,
+      "sha256_prefix": "0ff2b9ef3ea9a15b",
+      "status": "OK"
+    },
+    {
+      "role": "unimate_xbot52_cond",
+      "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/cond.npy",
+      "size_bytes": 25302,
+      "sha256_prefix": "e4151f94a44c0b47",
+      "status": "OK"
+    },
+    {
+      "role": "xbot52_glb_mesh",
+      "path": "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/XBot52.glb",
+      "size_bytes": 1790972,
+      "sha256_prefix": "7e3999df562b7d27",
+      "status": "OK"
+    },
+    {
+      "role": "simple_test_regression_clips",
+      "paths": [
+        "experiments/mogen_comparison/20261220-simple-motion-comparison-r01/mocap/standing-lifting_arm",
+        "experiments/mogen_comparison/20261220-simple-motion-comparison-r01/mocap/standing-leg-knee",
+        "experiments/mogen_comparison/20261220-simple-motion-comparison-r01/mocap/tpose-arms"
+      ],
+      "status": "OK"
+    },
+    {
+      "role": "mav2_cpu_smoke_input",
+      "path": "experiments/mogen_comparison/20261220-simple-motion-comparison-r01/animations/standing-lifting_arm/M4_mocapanything_v2/motion.npz",
+      "size_bytes": 358768,
+      "sha256_prefix": "d9054a9ddda8c4d5",
+      "status": "OK"
+    }
+  ],
+  "blockers": []
+}

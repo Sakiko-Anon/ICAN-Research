@@ -1,0 +1,71 @@
+# MotionBridge v0.1 example run configuration (standing-lifting_arm, 60-frame window)
+# All paths are relative to `assets_root` (defaults to current repository root ".").
+assets_root: "."
+
+input:
+  source_type: "dancingbox"
+  path: "experiments/mogen_comparison/20261220-simple-motion-comparison-r01/mocap/standing-lifting_arm"
+  source_fps: 30.0
+
+proxy: "configs/motionbridge/simple_test_proxy.json"
+target: "configs/motionbridge/xbot52_rig.json"
+mapping: "configs/motionbridge/simple_test_xbot52_mapping.json"
+
+policy:
+  mode: "dense"
+  target_fps: 30.0
+  resampling_domain: "local_quat_slerp"
+  reference_pose: "standing"
+  root_policy: "reference_pose"
+  unobserved_limb_policy: "unconstrained"
+  assume_neutral_twist_for_lock: true
+  lock_derived_positions: true
+  lock_directions: true
+  window: [32, 92]
+  slice_to_window: true
+  action_description: "a person standing still raises their left arm out to the side"
+
+initial_pose:
+  method: "pchip"
+
+backends:
+  deterministic:
+    method: "pchip"
+  unimate:
+    seed: 42
+    t_start: 0.75
+    steps: 50
+    cfg_scale: 3.0
+    apply_r5: false
+    tail_frame_policy: "duplicate_last"
+    use_text_prompt: true
+    unimate_repo: "unimate/UniMate_Local/UniMate"
+    checkpoint_dir: "unimate/UniMate_Local/UniMate/outputs/unimate_uniml3d_f60_v3"
+    rig_cond_npy: "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/cond.npy"
+    rig_key: "XBot52"
+    wsl_distro: "Ubuntu-22.04"
+    conda_env: "unimate"
+    hf_home: "/home/felix/hf-cache"
+  topx:
+    seed: 42
+    t_start: 0.75
+    steps: 50
+    cfg_text: 2.0
+    apply_r5: false
+    use_text_prompt: true
+    topx_repo: "topx/TopX-OOD-Code"
+    checkpoint_path: "topx/models/topx.pt"
+    rig_cache_npz: "topx/cache/xbot52/xbot52_rig.npz"
+    joint_sem_npy: "experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/embeddings/nf4_gpu/rigs/xbot52_joint_sem.npy"
+    text_emb_npy: "experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/embeddings/nf4_gpu/captions/xbot_left_arm_raise_obj.npy"
+    zero_text_emb_npy: "topx/cache/xbot52/zero_text_emb.npy"
+    wsl_distro: "Ubuntu-22.04"
+    conda_env: "topx"
+
+export:
+  rig_asset: "experiments/mogen_comparison/20261210-video01-mogen-comparison-r01/box2unimate_a/rig52/XBot52.glb"
+  blender_executable: "auto"
+  save_blend: true
+  save_glb: true
+  save_fbx: true
+  render_preview: true

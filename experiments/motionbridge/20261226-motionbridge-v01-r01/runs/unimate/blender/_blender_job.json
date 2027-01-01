@@ -1,0 +1,12 @@
+{
+  "npz": "D:\\Projects\\SSH\\ican\\experiments\\motionbridge\\20261226-motionbridge-v01-r01\\runs\\unimate\\blender\\motion.npz",
+  "rig_asset": "D:\\Projects\\SSH\\ican\\experiments\\mogen_comparison\\20261210-video01-mogen-comparison-r01\\box2unimate_a\\rig52\\XBot52.glb",
+  "out_dir": "D:\\Projects\\SSH\\ican\\experiments\\motionbridge\\20261226-motionbridge-v01-r01\\runs\\unimate\\blender",
+  "audit_out": "D:\\Projects\\SSH\\ican\\experiments\\motionbridge\\20261226-motionbridge-v01-r01\\runs\\unimate\\blender\\export_audit.json",
+  "fps": 30,
+  "save_blend": true,
+  "save_glb": true,
+  "save_fbx": true,
+  "render_preview": true,
+  "preview_frames": null
+}

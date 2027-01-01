@@ -1,0 +1,246 @@
+{
+  "dense_win60": {
+    "condition_mask_summary": {
+      "num_frames": 60,
+      "num_joints": 52,
+      "num_edges": 2,
+      "fps": 30.0,
+      "pos_mask_fraction": 0.076923,
+      "rot_mask_fraction": 0.057692,
+      "dir_mask_fraction": 1.0,
+      "root_pos_mask_fraction": 1.0,
+      "root_rot_mask_fraction": 1.0,
+      "twist_observable_fraction": 0.0,
+      "num_keyframes": 60,
+      "has_action_description": true
+    },
+    "unimate": {
+      "backend": "unimate",
+      "feature_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "n_input_poses_requested": 60,
+      "n_encoded_poses": 61,
+      "n_feat_valid": 60,
+      "tail_frame_policy": "duplicate_last",
+      "tail_note": "60 input poses padded by duplicating last pose -> 61 poses -> 60 HML feature frames (decoded to 60 poses).",
+      "locked_cell_count": 2400,
+      "total_valid_cells": 37440,
+      "locked_fraction": 0.064103,
+      "rot_slot_locked_fraction": 0.096154,
+      "vel_channel_locked_count": 0,
+      "multi_child_parent_slots": {
+        "mixamorig:Hips": [
+          "mixamorig:Spine",
+          "mixamorig:RightUpLeg",
+          "mixamorig:LeftUpLeg"
+        ],
+        "mixamorig:Spine2": [
+          "mixamorig:LeftShoulder",
+          "mixamorig:RightShoulder",
+          "mixamorig:Neck"
+        ],
+        "mixamorig:LeftHand": [
+          "mixamorig:LeftHandThumb1",
+          "mixamorig:LeftHandPinky1",
+          "mixamorig:LeftHandRing1",
+          "mixamorig:LeftHandIndex1",
+          "mixamorig:LeftHandMiddle1"
+        ],
+        "mixamorig:RightHand": [
+          "mixamorig:RightHandThumb1",
+          "mixamorig:RightHandPinky1",
+          "mixamorig:RightHandRing1",
+          "mixamorig:RightHandIndex1",
+          "mixamorig:RightHandMiddle1"
+        ]
+      },
+      "t_start": 0.75,
+      "steps": 50,
+      "cfg_scale": 3.0,
+      "seed": 42,
+      "use_text_prompt": true,
+      "prompt_text": "a person standing still raises their left arm out to the side",
+      "apply_r5": false,
+      "missing_assets": [],
+      "warnings": [
+        "UniMate HML-12 has no native bone-direction channel; direction constraints are approximated by locking 6D minimal-arc Swing rotations in child slots (assumes neutral axial twist).",
+        "Non-root pos_mask is set without parent rot_mask: UniMate's recover_unimate_anim_from_rot ignores non-root 0:3 position channels, which causes RIC-FK decoupling.",
+        "Velocity channels (9:12) are kept unlocked to prevent cross-frame hidden-frame leakage.",
+        "t_start > 0 without prebuilt initial_pose: adapter will build PCHIP initial pose before sampling."
+      ]
+    },
+    "topx": {
+      "backend": "topx",
+      "feature_shape": [
+        60,
+        52,
+        17
+      ],
+      "locked_cell_count": 2040,
+      "total_cells": 53040,
+      "locked_fraction": 0.038462,
+      "pos_channel_locked_fraction": 0.076923,
+      "rot_channel_locked_fraction": 0.057692,
+      "vel_channel_locked_count": 0,
+      "root_xz_locked_fraction": 1.0,
+      "root_heading_locked_fraction": 1.0,
+      "t_start_requested": 0.75,
+      "i_start": 38,
+      "t_start_actual": 0.76,
+      "steps": 50,
+      "cfg_text": 2.0,
+      "seed": 42,
+      "apply_r5": false,
+      "semantic_audit": {
+        "joint_sem_path": "D:\\Projects\\SSH\\ican\\experiments\\Box2TopX\\20261222-topx-semantic-encoding-llama3-r01\\embeddings\\nf4_gpu\\rigs\\xbot52_joint_sem.npy",
+        "text_emb_path": "D:\\Projects\\SSH\\ican\\experiments\\Box2TopX\\20261222-topx-semantic-encoding-llama3-r01\\embeddings\\nf4_gpu\\captions\\xbot_left_arm_raise_obj.npy",
+        "zero_text_emb_path": "D:\\Projects\\SSH\\ican\\topx\\cache\\xbot52\\zero_text_emb.npy",
+        "use_text_prompt": true,
+        "action_description": "a person standing still raises their left arm out to the side",
+        "encoder_contract": "LLM2Vec-Meta-Llama-3-8B-Instruct (official 4096-D space; do NOT substitute Mistral-7B)",
+        "joint_sem_status": "OK",
+        "joint_sem_shape": [
+          52,
+          4096
+        ],
+        "text_emb_status": "OK"
+      },
+      "missing_assets": [],
+      "warnings": [
+        "TopX KTJD-17 has no pure bone-direction channel; locking 3:9 6D rotations from minimal-arc Swing assumes neutral axial twist (not an exact direction-only constraint).",
+        "Non-root pos_mask is enabled on joints without rot_mask: TopX decodes FK solely from 3:9 rotations, so direct position channels (0:3) can hit constraints while FK decouples."
+      ]
+    }
+  },
+  "sparse_stride8_win60": {
+    "condition_mask_summary": {
+      "num_frames": 60,
+      "num_joints": 52,
+      "num_edges": 2,
+      "fps": 30.0,
+      "pos_mask_fraction": 0.027885,
+      "rot_mask_fraction": 0.025,
+      "dir_mask_fraction": 0.15,
+      "root_pos_mask_fraction": 1.0,
+      "root_rot_mask_fraction": 1.0,
+      "twist_observable_fraction": 0.0,
+      "num_keyframes": 9,
+      "has_action_description": true
+    },
+    "keyframe_ids": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      59
+    ],
+    "unimate": {
+      "backend": "unimate",
+      "feature_shape": [
+        1,
+        71,
+        12,
+        60
+      ],
+      "n_input_poses_requested": 60,
+      "n_encoded_poses": 61,
+      "n_feat_valid": 60,
+      "tail_frame_policy": "duplicate_last",
+      "tail_note": "60 input poses padded by duplicating last pose -> 61 poses -> 60 HML feature frames (decoded to 60 poses).",
+      "locked_cell_count": 1329,
+      "total_valid_cells": 37440,
+      "locked_fraction": 0.035497,
+      "rot_slot_locked_fraction": 0.063462,
+      "vel_channel_locked_count": 0,
+      "multi_child_parent_slots": {
+        "mixamorig:Hips": [
+          "mixamorig:Spine",
+          "mixamorig:RightUpLeg",
+          "mixamorig:LeftUpLeg"
+        ],
+        "mixamorig:Spine2": [
+          "mixamorig:LeftShoulder",
+          "mixamorig:RightShoulder",
+          "mixamorig:Neck"
+        ],
+        "mixamorig:LeftHand": [
+          "mixamorig:LeftHandThumb1",
+          "mixamorig:LeftHandPinky1",
+          "mixamorig:LeftHandRing1",
+          "mixamorig:LeftHandIndex1",
+          "mixamorig:LeftHandMiddle1"
+        ],
+        "mixamorig:RightHand": [
+          "mixamorig:RightHandThumb1",
+          "mixamorig:RightHandPinky1",
+          "mixamorig:RightHandRing1",
+          "mixamorig:RightHandIndex1",
+          "mixamorig:RightHandMiddle1"
+        ]
+      },
+      "t_start": 0.75,
+      "steps": 50,
+      "cfg_scale": 3.0,
+      "seed": 42,
+      "use_text_prompt": true,
+      "prompt_text": "a person standing still raises their left arm out to the side",
+      "apply_r5": false,
+      "missing_assets": [],
+      "warnings": [
+        "UniMate HML-12 has no native bone-direction channel; direction constraints are approximated by locking 6D minimal-arc Swing rotations in child slots (assumes neutral axial twist).",
+        "Non-root pos_mask is set without parent rot_mask: UniMate's recover_unimate_anim_from_rot ignores non-root 0:3 position channels, which causes RIC-FK decoupling.",
+        "Velocity channels (9:12) are kept unlocked to prevent cross-frame hidden-frame leakage."
+      ]
+    },
+    "topx": {
+      "backend": "topx",
+      "feature_shape": [
+        60,
+        52,
+        17
+      ],
+      "locked_cell_count": 969,
+      "total_cells": 53040,
+      "locked_fraction": 0.018269,
+      "pos_channel_locked_fraction": 0.027885,
+      "rot_channel_locked_fraction": 0.025,
+      "vel_channel_locked_count": 0,
+      "root_xz_locked_fraction": 1.0,
+      "root_heading_locked_fraction": 1.0,
+      "t_start_requested": 0.75,
+      "i_start": 38,
+      "t_start_actual": 0.76,
+      "steps": 50,
+      "cfg_text": 2.0,
+      "seed": 42,
+      "apply_r5": false,
+      "semantic_audit": {
+        "joint_sem_path": "D:\\Projects\\SSH\\ican\\experiments\\Box2TopX\\20261222-topx-semantic-encoding-llama3-r01\\embeddings\\nf4_gpu\\rigs\\xbot52_joint_sem.npy",
+        "text_emb_path": "D:\\Projects\\SSH\\ican\\experiments\\Box2TopX\\20261222-topx-semantic-encoding-llama3-r01\\embeddings\\nf4_gpu\\captions\\xbot_left_arm_raise_obj.npy",
+        "zero_text_emb_path": "D:\\Projects\\SSH\\ican\\topx\\cache\\xbot52\\zero_text_emb.npy",
+        "use_text_prompt": true,
+        "action_description": "a person standing still raises their left arm out to the side",
+        "encoder_contract": "LLM2Vec-Meta-Llama-3-8B-Instruct (official 4096-D space; do NOT substitute Mistral-7B)",
+        "joint_sem_status": "OK",
+        "joint_sem_shape": [
+          52,
+          4096
+        ],
+        "text_emb_status": "OK"
+      },
+      "missing_assets": [],
+      "warnings": [
+        "TopX KTJD-17 has no pure bone-direction channel; locking 3:9 6D rotations from minimal-arc Swing assumes neutral axial twist (not an exact direction-only constraint).",
+        "Non-root pos_mask is enabled on joints without rot_mask: TopX decodes FK solely from 3:9 rotations, so direct position channels (0:3) can hit constraints while FK decouples."
+      ]
+    }
+  }
+}

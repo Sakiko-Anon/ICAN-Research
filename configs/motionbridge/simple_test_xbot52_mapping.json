@@ -1,0 +1,162 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "MappingSpec",
+  "mapping_id": "simple_test_xbot52",
+  "source_proxy": "wooden_humanoid_simple_test",
+  "target_skeleton": "xbot52",
+  "chains": [
+    {
+      "role": "left_arm",
+      "anchor": {
+        "type": "reference_pose",
+        "joint": "mixamorig:LeftArm"
+      },
+      "direction_sign": 1.0,
+      "parts": [
+        {
+          "source_part": "left_upper_arm",
+          "target_edge": ["mixamorig:LeftArm", "mixamorig:LeftForeArm"],
+          "direction_sign": 1.0,
+          "map_direction": true,
+          "map_position": false,
+          "map_rotation": false,
+          "missing_policy": "unconstrained"
+        },
+        {
+          "source_part": "left_forearm",
+          "target_edge": ["mixamorig:LeftForeArm", "mixamorig:LeftHand"],
+          "direction_sign": 1.0,
+          "map_direction": true,
+          "map_position": false,
+          "map_rotation": false,
+          "missing_policy": "unconstrained"
+        }
+      ]
+    },
+    {
+      "role": "right_arm",
+      "anchor": {
+        "type": "reference_pose",
+        "joint": "mixamorig:RightArm"
+      },
+      "direction_sign": 1.0,
+      "parts": [
+        {
+          "source_part": "right_upper_arm",
+          "target_edge": ["mixamorig:RightArm", "mixamorig:RightForeArm"],
+          "direction_sign": 1.0,
+          "map_direction": true,
+          "map_position": false,
+          "map_rotation": false,
+          "missing_policy": "unconstrained"
+        },
+        {
+          "source_part": "right_forearm",
+          "target_edge": ["mixamorig:RightForeArm", "mixamorig:RightHand"],
+          "direction_sign": 1.0,
+          "map_direction": true,
+          "map_position": false,
+          "map_rotation": false,
+          "missing_policy": "unconstrained"
+        }
+      ]
+    },
+    {
+      "role": "right_leg",
+      "anchor": {
+        "type": "reference_pose",
+        "joint": "mixamorig:RightUpLeg"
+      },
+      "direction_sign": 1.0,
+      "parts": [
+        {
+          "source_part": "right_thigh",
+          "target_edge": ["mixamorig:RightUpLeg", "mixamorig:RightLeg"],
+          "direction_sign": 1.0,
+          "map_direction": true,
+          "map_position": false,
+          "map_rotation": false,
+          "missing_policy": "unconstrained"
+        },
+        {
+          "source_part": "right_shin",
+          "target_edge": ["mixamorig:RightLeg", "mixamorig:RightFoot"],
+          "direction_sign": 1.0,
+          "map_direction": true,
+          "map_position": false,
+          "map_rotation": false,
+          "missing_policy": "unconstrained"
+        }
+      ]
+    },
+    {
+      "role": "left_leg",
+      "anchor": {
+        "type": "reference_pose",
+        "joint": "mixamorig:LeftUpLeg"
+      },
+      "direction_sign": 1.0,
+      "parts": [
+        {
+          "source_part": "left_thigh",
+          "target_edge": ["mixamorig:LeftUpLeg", "mixamorig:LeftLeg"],
+          "direction_sign": 1.0,
+          "map_direction": true,
+          "map_position": false,
+          "map_rotation": false,
+          "missing_policy": "unconstrained"
+        },
+        {
+          "source_part": "left_shin",
+          "target_edge": ["mixamorig:LeftLeg", "mixamorig:LeftFoot"],
+          "direction_sign": 1.0,
+          "map_direction": true,
+          "map_position": false,
+          "map_rotation": false,
+          "missing_policy": "unconstrained"
+        }
+      ]
+    }
+  ],
+  "joint_mappings": [],
+  "root_policy": "reference_pose",
+  "unobserved_limb_policy": "reference_pose",
+  "reference_pose_config": {
+    "default": "standing",
+    "presets": {
+      "rest": {
+        "edge_directions": []
+      },
+      "tpose": {
+        "edge_directions": []
+      },
+      "standing": {
+        "edge_directions": [
+          {
+            "parent": "mixamorig:LeftArm",
+            "child": "mixamorig:LeftForeArm",
+            "direction": [0.10, -0.99, 0.02]
+          },
+          {
+            "parent": "mixamorig:LeftForeArm",
+            "child": "mixamorig:LeftHand",
+            "direction": [0.10, -0.99, 0.02]
+          },
+          {
+            "parent": "mixamorig:RightArm",
+            "child": "mixamorig:RightForeArm",
+            "direction": [-0.10, -0.99, 0.02]
+          },
+          {
+            "parent": "mixamorig:RightForeArm",
+            "child": "mixamorig:RightHand",
+            "direction": [-0.10, -0.99, 0.02]
+          }
+        ]
+      }
+    }
+  },
+  "metadata": {
+    "description": "Explicit ID-based mapping from wooden humanoid proxy parts to X-Bot 52 skeleton edges. Zero hardcoded numeric joint indices."
+  }
+}

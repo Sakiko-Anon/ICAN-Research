@@ -1,0 +1,530 @@
+{
+  "experiment_id": "20261226-motionbridge-v01-r01",
+  "module": "motionbridge",
+  "title": "MotionBridge v0.1 公共运动中间层抽取、适配与端到端回归验收",
+  "date": "2026-12-26",
+  "status": "PASS",
+  "code_version": "4d204fb815d6eca8e8b9e8f35277862f841b0e42",
+  "primary_preview": "previews/three_backends_keyframes.png",
+  "summary": "抽取并统一 DancingBox/IK/SLERP/PCHIP/UniMate/TopX/Blender 核心链路为独立 motionbridge 包；CPU 契约与 3 视频确定性回归 20/20 通过，同源 standing-lifting_arm 60 帧三后端实跑与 Blender 4.5.10 LTS 导出回读 3/3 通过。",
+  "feishu_drive": {
+    "folder_url": "",
+    "note": "大体积 .npz/.blend/.glb/.fbx 产物保留于本地受控工作区，待确认上传云盘后补充链接。",
+    "files": []
+  },
+  "files": [
+    {
+      "path": "COMMANDS.md",
+      "size_bytes": 2834,
+      "storage": "github",
+      "sha256": "8e5deacaad6e512e07293eddea3ea6fa2d3d871b26f96fb8f2923f868c42a077"
+    },
+    {
+      "path": "config/example_run.yaml",
+      "size_bytes": 2387,
+      "storage": "github",
+      "sha256": "a45d0bd3e3860ff21627a9dcdca87e7f6d4521cb4333ed4955359f1b7074c17f"
+    },
+    {
+      "path": "FAILURE_ANALYSIS.md",
+      "size_bytes": 3939,
+      "storage": "github",
+      "sha256": "c52795d060b832aea8ae3378b8dab7874e0fb30df4ca2482961ef13340a73023"
+    },
+    {
+      "path": "inputs/INVENTORY.json",
+      "size_bytes": 3265,
+      "storage": "github",
+      "sha256": "d7bbfd8a453ae7312e077826fa63fc629252102b9d5cfe5e8e5e77282a2113bb"
+    },
+    {
+      "path": "logs/01_prepare.log",
+      "size_bytes": 3878,
+      "storage": "github",
+      "sha256": "5c257cb2826c93169c053f7fd482c4cebd5889be9edef71ca58277a6945053ff"
+    },
+    {
+      "path": "logs/02_deterministic.log",
+      "size_bytes": 4596,
+      "storage": "github",
+      "sha256": "2a56c5dba542e4e06d2dfa5050a806a4fd934cb78c9ad3d9df9df1d4e9bb1598"
+    },
+    {
+      "path": "logs/02_deterministic_verify.log",
+      "size_bytes": 2364,
+      "storage": "github",
+      "sha256": "3bbd59c43942c15231193b767a98c56087cd03309222618c3db2c1649f94c188"
+    },
+    {
+      "path": "logs/03_unimate.log",
+      "size_bytes": 5442,
+      "storage": "github",
+      "sha256": "a9f88dc2d13eafc0ba30eef99ac0416bfc8385b470f34a67a0204564d033c09d"
+    },
+    {
+      "path": "logs/04_topx.log",
+      "size_bytes": 5636,
+      "storage": "github",
+      "sha256": "9d9e14e72dcbec586507767c73141e3be64502d32d149ce3a2d6eadf1543d56b"
+    },
+    {
+      "path": "logs/05_verify_det.log",
+      "size_bytes": 2362,
+      "storage": "github",
+      "sha256": "502a485d1b9f374504e07c62060fc17b88e6d9cc6abc3ccf5829efa34d2f5643"
+    },
+    {
+      "path": "logs/05_verify_topx.log",
+      "size_bytes": 2662,
+      "storage": "github",
+      "sha256": "298704138829e4f5143c191cf6ce51c41f38e23ed2c7fd4d494b185ee3f0ed4c"
+    },
+    {
+      "path": "logs/05_verify_unimate.log",
+      "size_bytes": 2868,
+      "storage": "github",
+      "sha256": "a95de332d3b163e6ecb459bf690430b3c0a6838239428f45fcf3f2218fef8886"
+    },
+    {
+      "path": "logs/06_export_deterministic.log",
+      "size_bytes": 1230,
+      "storage": "github",
+      "sha256": "b5f0242b60f0a2cef771d6f2ae4ab8573c7a1883c5bd1172f2017c14581cb003"
+    },
+    {
+      "path": "logs/06_export_topx.log",
+      "size_bytes": 1232,
+      "storage": "github",
+      "sha256": "880016ad65cf849522dc4d86079bcaef05deaf0ebdbabf56c40341afef2b0c7e"
+    },
+    {
+      "path": "logs/06_export_unimate.log",
+      "size_bytes": 1232,
+      "storage": "github",
+      "sha256": "b67dc22520b1d335e60101c3839c0b1474978f11f988e9fb0159fb5031bef0ff"
+    },
+    {
+      "path": "metrics/adapter_dry_run_audit.json",
+      "size_bytes": 9314,
+      "storage": "github",
+      "sha256": "0209a17271ae8002e219e6e6ac6322ed6e1b01f1288c9f7552289016db1e0dbe"
+    },
+    {
+      "path": "metrics/backend_smoke_comparison.csv",
+      "size_bytes": 1103,
+      "storage": "github",
+      "sha256": "32578e803130eea02ffaed28fedc0d940af7b4324f9e19f2ea31d33ff12b173f"
+    },
+    {
+      "path": "metrics/backend_smoke_comparison.json",
+      "size_bytes": 2615,
+      "storage": "github",
+      "sha256": "d269d3099fb04e5906bb0aae5b5781f5788ec49781ab4c9a19005882fb139188"
+    },
+    {
+      "path": "metrics/deterministic_regression.csv",
+      "size_bytes": 1614,
+      "storage": "github",
+      "sha256": "7099382c3062e2ef72237206a8e9bc98c943cfb6a6bb9b4f1875dda3c044c1b8"
+    },
+    {
+      "path": "metrics/deterministic_regression.json",
+      "size_bytes": 3984,
+      "storage": "github",
+      "sha256": "f7972f0bc5967647438140f82627171ce46da8bac7c03bb4fd0975e70fe82eaf"
+    },
+    {
+      "path": "outputs/sample_bundles/condition/metadata.json",
+      "size_bytes": 69098,
+      "storage": "github",
+      "sha256": "9ea545f6fc56d821664c8d6143ebbed2a6534b125038df1c3478bdca262b7ff9"
+    },
+    {
+      "path": "outputs/sample_bundles/initial_pose/metadata.json",
+      "size_bytes": 58643,
+      "storage": "github",
+      "sha256": "08cd5de2e240b52a4c6a74f10588c34c6c37dbfe6dedad3f248f4699b72f1d3f"
+    },
+    {
+      "path": "outputs/sample_bundles/observation/metadata.json",
+      "size_bytes": 5129,
+      "storage": "github",
+      "sha256": "3048512dc2c71ae713ccbbf8744b21eb0a63d0394f6feceda7af9692889de029"
+    },
+    {
+      "path": "outputs/sample_bundles/prepare_manifest.json",
+      "size_bytes": 1936,
+      "storage": "github",
+      "sha256": "96d2dddc4e64975f62393a8931a5e0bc7ee90026dbf8b128ac2802c35ea0a1c2"
+    },
+    {
+      "path": "outputs/sample_bundles/result_deterministic/metadata.json",
+      "size_bytes": 60093,
+      "storage": "github",
+      "sha256": "780603339050714c4d1fa9985f0fb9a2ed15015d9e65cc79d26c640b330111cf"
+    },
+    {
+      "path": "outputs/sample_bundles/result_topx/metadata.json",
+      "size_bytes": 60773,
+      "storage": "github",
+      "sha256": "4dec2c1bdd04f78044c63d221c5525f0f1a68afc7351aa71894d24e1dec9b5c9"
+    },
+    {
+      "path": "outputs/sample_bundles/result_unimate/metadata.json",
+      "size_bytes": 60520,
+      "storage": "github",
+      "sha256": "7a092c5f4cc327058b28a28b6d760eeb5284fae62c0dcf924197def3ab36dbc0"
+    },
+    {
+      "path": "previews/three_backends_keyframes.png",
+      "size_bytes": 325943,
+      "storage": "github",
+      "sha256": "7f97cee33f7c2fbbc3cb621f17414dd66f472b94623baa58bbd24a6535d761e1"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 1952,
+      "storage": "github",
+      "sha256": "7d68b03d75b2fbe0727747ee9ed9e6d6df809291f354249e479b11c2e51ee4c3"
+    },
+    {
+      "path": "REPORT_zh.md",
+      "size_bytes": 12637,
+      "storage": "github",
+      "sha256": "07076b864b0fc44dd61b2ef7da5ca2a2e0247563b57d037462b221c4794cd499"
+    },
+    {
+      "path": "runs/deterministic/backend_dry_run.json",
+      "size_bytes": 702,
+      "storage": "github",
+      "sha256": "ffb6c37acea92bbb20a8f5c7cea3fc1954fe6c09f8bbb8b227d828fd019f1772"
+    },
+    {
+      "path": "runs/deterministic/blender/_blender_job.json",
+      "size_bytes": 699,
+      "storage": "github",
+      "sha256": "4b4ea2d1c55c26434c189cb9062c0dd232df3c36ffa74450eb21bfad41ea4962"
+    },
+    {
+      "path": "runs/deterministic/blender/animation.blend",
+      "size_bytes": 7394986,
+      "storage": "local_or_drive",
+      "sha256": "4f8841f3985929892503381648b2d72b326c22c8083566ab76dbec4febfe568b"
+    },
+    {
+      "path": "runs/deterministic/blender/animation.fbx",
+      "size_bytes": 2133372,
+      "storage": "local_or_drive",
+      "sha256": "799b08a720c4aed3e77aa2d0890bc6f299f7cc094c32309c79052e5cde2c1ba6"
+    },
+    {
+      "path": "runs/deterministic/blender/animation.glb",
+      "size_bytes": 1827288,
+      "storage": "local_or_drive",
+      "sha256": "5446fde2df17dce123e3a4bfc56cd796c2a1a700120d15be60e1839f1bc6a0c0"
+    },
+    {
+      "path": "runs/deterministic/blender/export_audit.json",
+      "size_bytes": 612,
+      "storage": "github",
+      "sha256": "a9cc4d4929c9b50822d11a4c085392a331cfe96d21e73aa7104bfef16b3911e0"
+    },
+    {
+      "path": "runs/deterministic/blender/motion.npz",
+      "size_bytes": 60292,
+      "storage": "local_or_drive",
+      "sha256": "5b7c0ee838eb5f868072edb9c80aeeeeb8526108bc52095b6ce4e6a93e977ba7"
+    },
+    {
+      "path": "runs/deterministic/blender/preview_f000.png",
+      "size_bytes": 123395,
+      "storage": "github",
+      "sha256": "6ed5ec5982cdd54882da84e643b49e5c80f90205c42ce89466c2850cee232674"
+    },
+    {
+      "path": "runs/deterministic/blender/preview_f020.png",
+      "size_bytes": 123453,
+      "storage": "github",
+      "sha256": "03b29356fa0c186448e3e3dc2df06ab593df3366959e65309a221723f3184ae8"
+    },
+    {
+      "path": "runs/deterministic/blender/preview_f040.png",
+      "size_bytes": 122844,
+      "storage": "github",
+      "sha256": "e43334dce0df9d262244383e65e387313bd711c6ff43f6de0176598c142f5c35"
+    },
+    {
+      "path": "runs/deterministic/blender/preview_f059.png",
+      "size_bytes": 123249,
+      "storage": "github",
+      "sha256": "467d2559e2477a4ad2c9bb9311eaf34e62e8dd7a4ddb1b198ad1d4701aa41045"
+    },
+    {
+      "path": "runs/deterministic/motion.npz",
+      "size_bytes": 60292,
+      "storage": "local_or_drive",
+      "sha256": "5b7c0ee838eb5f868072edb9c80aeeeeb8526108bc52095b6ce4e6a93e977ba7"
+    },
+    {
+      "path": "runs/deterministic/result/arrays.npz",
+      "size_bytes": 33922,
+      "storage": "local_or_drive",
+      "sha256": "a0d3c17d61a3af70ecd73ddd5b64983e262ac296cd47ce58ee2722848d1e0713"
+    },
+    {
+      "path": "runs/deterministic/result/metadata.json",
+      "size_bytes": 60093,
+      "storage": "github",
+      "sha256": "780603339050714c4d1fa9985f0fb9a2ed15015d9e65cc79d26c640b330111cf"
+    },
+    {
+      "path": "runs/deterministic/run_record.json",
+      "size_bytes": 2295,
+      "storage": "github",
+      "sha256": "cabb7a96084438f92d6397cff3c8048a067ed1cc505eff8c24dfc2670e6575b2"
+    },
+    {
+      "path": "runs/prepare/condition/arrays.npz",
+      "size_bytes": 22868,
+      "storage": "local_or_drive",
+      "sha256": "fc15907be737328c4b6f7a6ca48adfa2a476084a3121127083663ed979c8eb5f"
+    },
+    {
+      "path": "runs/prepare/condition/metadata.json",
+      "size_bytes": 69098,
+      "storage": "github",
+      "sha256": "9ea545f6fc56d821664c8d6143ebbed2a6534b125038df1c3478bdca262b7ff9"
+    },
+    {
+      "path": "runs/prepare/initial_pose/arrays.npz",
+      "size_bytes": 34382,
+      "storage": "local_or_drive",
+      "sha256": "3264d0ae601dac18ad8ca52c093ab1e7260a30608becd16f9e077e3b47153e8b"
+    },
+    {
+      "path": "runs/prepare/initial_pose/metadata.json",
+      "size_bytes": 58643,
+      "storage": "github",
+      "sha256": "08cd5de2e240b52a4c6a74f10588c34c6c37dbfe6dedad3f248f4699b72f1d3f"
+    },
+    {
+      "path": "runs/prepare/observation/arrays.npz",
+      "size_bytes": 20638,
+      "storage": "local_or_drive",
+      "sha256": "ac74a9aafef3246385b705e81c4e5f7beded299f68783799d14276805224159f"
+    },
+    {
+      "path": "runs/prepare/observation/metadata.json",
+      "size_bytes": 5129,
+      "storage": "github",
+      "sha256": "3048512dc2c71ae713ccbbf8744b21eb0a63d0394f6feceda7af9692889de029"
+    },
+    {
+      "path": "runs/prepare/prepare_manifest.json",
+      "size_bytes": 1936,
+      "storage": "github",
+      "sha256": "96d2dddc4e64975f62393a8931a5e0bc7ee90026dbf8b128ac2802c35ea0a1c2"
+    },
+    {
+      "path": "runs/topx/backend_dry_run.json",
+      "size_bytes": 1734,
+      "storage": "github",
+      "sha256": "bb311777336b2c7815e98ae19827fe286ceb5ff9651a3a4ab98782ffb5b2d739"
+    },
+    {
+      "path": "runs/topx/blender/_blender_job.json",
+      "size_bytes": 672,
+      "storage": "github",
+      "sha256": "62267259c26ad280db5f5383c38d33dd39431366fb54b21ead3976342b7a125c"
+    },
+    {
+      "path": "runs/topx/blender/animation.blend",
+      "size_bytes": 7394986,
+      "storage": "local_or_drive",
+      "sha256": "01722fc429d02cc47ad70978f4ea5092d447ca89fd45b3f4c4539325e2f9f339"
+    },
+    {
+      "path": "runs/topx/blender/animation.fbx",
+      "size_bytes": 2176332,
+      "storage": "local_or_drive",
+      "sha256": "934e8d8c438dc2ba09e8a816149b113ff08f97312cd6bc6bf81969972f9ba5f7"
+    },
+    {
+      "path": "runs/topx/blender/animation.glb",
+      "size_bytes": 1875284,
+      "storage": "local_or_drive",
+      "sha256": "2825bdddfb88cad41d06b99e56f1fe4caa59394a6c827a609e2b3bcd964ba654"
+    },
+    {
+      "path": "runs/topx/blender/export_audit.json",
+      "size_bytes": 613,
+      "storage": "github",
+      "sha256": "07fa2d6f748db36f1ce8d8bb6020f6b71c62fcc206cb66f17cccad4e38e5ca43"
+    },
+    {
+      "path": "runs/topx/blender/motion.npz",
+      "size_bytes": 299568,
+      "storage": "local_or_drive",
+      "sha256": "5fd05114bc28dd9df7eaf8d87c5f201ff54255101f3a8ad5770281458e253ddd"
+    },
+    {
+      "path": "runs/topx/blender/preview_f000.png",
+      "size_bytes": 123835,
+      "storage": "github",
+      "sha256": "f98f57c12a649ca877e30f1e409d7948d9b7f671b0b0bcd42792e73fed1d76e2"
+    },
+    {
+      "path": "runs/topx/blender/preview_f020.png",
+      "size_bytes": 123596,
+      "storage": "github",
+      "sha256": "3e6cc3e6fa7c4c5b97abb4102a443a733bf5c5ed5df2527d1ac7520d1017ae73"
+    },
+    {
+      "path": "runs/topx/blender/preview_f040.png",
+      "size_bytes": 123327,
+      "storage": "github",
+      "sha256": "cc79f9de5d236900a5d543965d2428c1554728bb70ba5efd4110903696e5f2d0"
+    },
+    {
+      "path": "runs/topx/blender/preview_f059.png",
+      "size_bytes": 122694,
+      "storage": "github",
+      "sha256": "b1617b66e54ad48b722cb3f86e6817ee97d06a786e1de82c1aaec4a37f1f20e4"
+    },
+    {
+      "path": "runs/topx/motion.npz",
+      "size_bytes": 299568,
+      "storage": "local_or_drive",
+      "sha256": "5fd05114bc28dd9df7eaf8d87c5f201ff54255101f3a8ad5770281458e253ddd"
+    },
+    {
+      "path": "runs/topx/result/arrays.npz",
+      "size_bytes": 232222,
+      "storage": "local_or_drive",
+      "sha256": "309ae631009cecce65398752fd4eca62659c174e7c35c53845b7183301ffa307"
+    },
+    {
+      "path": "runs/topx/result/metadata.json",
+      "size_bytes": 60773,
+      "storage": "github",
+      "sha256": "4dec2c1bdd04f78044c63d221c5525f0f1a68afc7351aa71894d24e1dec9b5c9"
+    },
+    {
+      "path": "runs/topx/run_record.json",
+      "size_bytes": 2815,
+      "storage": "github",
+      "sha256": "5ed7b466816ca1cd9617f20ec726ae5ef374a36f85b6adbce13bb6d0f8a8829e"
+    },
+    {
+      "path": "runs/unimate/backend_dry_run.json",
+      "size_bytes": 1926,
+      "storage": "github",
+      "sha256": "6c28db91daff332b9b5813ec8fd3f607ca0acb402b3212014a62bee457adde8d"
+    },
+    {
+      "path": "runs/unimate/blender/_blender_job.json",
+      "size_bytes": 681,
+      "storage": "github",
+      "sha256": "864a4a868c51e825df87cd8957734ffbaeb3a677bbd1a8ecfda5ced465c43bdf"
+    },
+    {
+      "path": "runs/unimate/blender/animation.blend",
+      "size_bytes": 7394986,
+      "storage": "local_or_drive",
+      "sha256": "8e9915f0c53551c4e1dcd29d75c8b2e1291ece9e6721f9b38381655b2498e9bb"
+    },
+    {
+      "path": "runs/unimate/blender/animation.fbx",
+      "size_bytes": 2175452,
+      "storage": "local_or_drive",
+      "sha256": "5653d9781f12ba7207dca86e7f093db07b955b36956020c010c9e59c691fda21"
+    },
+    {
+      "path": "runs/unimate/blender/animation.glb",
+      "size_bytes": 1863616,
+      "storage": "local_or_drive",
+      "sha256": "c4c5206d721439ce1a4256d157f4706985d874752239da6ba1605c3ab75c4e18"
+    },
+    {
+      "path": "runs/unimate/blender/export_audit.json",
+      "size_bytes": 613,
+      "storage": "github",
+      "sha256": "61675c9db8bef7fa69024be8890c74d3f6ddc0edae182ac39fc03c2ae93ef040"
+    },
+    {
+      "path": "runs/unimate/blender/motion.npz",
+      "size_bytes": 215278,
+      "storage": "local_or_drive",
+      "sha256": "cfe06a8fdfad8df0937a5419618913ed64e543d9f72fa1039e631d0bfd6dd750"
+    },
+    {
+      "path": "runs/unimate/blender/preview_f000.png",
+      "size_bytes": 123698,
+      "storage": "github",
+      "sha256": "3ccf045715b640dc812a1e960b5207b2746dc5702d3968d9d60d3d74bc1743af"
+    },
+    {
+      "path": "runs/unimate/blender/preview_f020.png",
+      "size_bytes": 123934,
+      "storage": "github",
+      "sha256": "1a1794f032e7aee07f2447b0a9a3e6a5c2d9bf140326f5c67c9385845fa8ed57"
+    },
+    {
+      "path": "runs/unimate/blender/preview_f040.png",
+      "size_bytes": 123182,
+      "storage": "github",
+      "sha256": "289e0202609ac96dfd4dcdf751271baac5cb97434fd543991745199d9a221af9"
+    },
+    {
+      "path": "runs/unimate/blender/preview_f059.png",
+      "size_bytes": 124164,
+      "storage": "github",
+      "sha256": "8f352f016c99983bac684b69a1ef4d8f8987cbce991c3d035b0e2eaf03514738"
+    },
+    {
+      "path": "runs/unimate/motion.npz",
+      "size_bytes": 215278,
+      "storage": "local_or_drive",
+      "sha256": "cfe06a8fdfad8df0937a5419618913ed64e543d9f72fa1039e631d0bfd6dd750"
+    },
+    {
+      "path": "runs/unimate/result/arrays.npz",
+      "size_bytes": 144069,
+      "storage": "local_or_drive",
+      "sha256": "ba435a69b44f589c87563f119be3a163b4292337c6905160f6f21de114bd06b7"
+    },
+    {
+      "path": "runs/unimate/result/metadata.json",
+      "size_bytes": 60520,
+      "storage": "github",
+      "sha256": "7a092c5f4cc327058b28a28b6d760eeb5284fae62c0dcf924197def3ab36dbc0"
+    },
+    {
+      "path": "runs/unimate/run_record.json",
+      "size_bytes": 2718,
+      "storage": "github",
+      "sha256": "2599ba7492c898498e790938ef7d247bb10f741f8213c03fa0c973ad851532c7"
+    },
+    {
+      "path": "scripts/collect_acceptance_metrics.py",
+      "size_bytes": 12005,
+      "storage": "github",
+      "sha256": "3d9653606faa6a535f7265cbc767daf587b7e693456f4f5c2f7fa897c221516a"
+    },
+    {
+      "path": "TASK.md",
+      "size_bytes": 2688,
+      "storage": "github",
+      "sha256": "10be43a0de0d34c61311b7a34ac283a841f57ac01d0f2246d50aeb16cf507d17"
+    }
+  ],
+  "file_summary": {
+    "total_files": 84,
+    "total_bytes": 38424296,
+    "github_files": 63,
+    "github_bytes": 2549617,
+    "local_only_files": 21,
+    "local_only_bytes": 35874679,
+    "large_github_files": []
+  }
+}

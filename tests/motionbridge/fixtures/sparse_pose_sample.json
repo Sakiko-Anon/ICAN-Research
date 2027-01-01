@@ -1,0 +1,29 @@
+{
+  "joint_ids": [
+    "mixamorig:Hips",
+    "mixamorig:LeftArm",
+    "mixamorig:LeftForeArm"
+  ],
+  "timestamps": [0.0, 0.5, 1.0],
+  "fps": 30.0,
+  "total_source_frames": 31,
+  "joint_rotations": [
+    [[1.0, 0.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0]],
+    [[1.0, 0.0, 0.0, 0.0], [0.92387953, 0.0, 0.0, 0.38268343], [1.0, 0.0, 0.0, 0.0]],
+    [[1.0, 0.0, 0.0, 0.0], [0.70710678, 0.0, 0.0, 0.70710678], [0.92387953, 0.0, 0.38268343, 0.0]]
+  ],
+  "root_positions": [
+    [0.0, 0.8752, 0.0],
+    [0.0, 0.9052, 0.0],
+    [0.0, 0.8752, 0.0]
+  ],
+  "frame_spec": {
+    "handedness": "right",
+    "up": "+Y",
+    "forward": "+Z",
+    "length_unit": "BU",
+    "scale": 1.0,
+    "quat_order": "wxyz",
+    "rest_convention": "identity_world_aligned"
+  }
+}

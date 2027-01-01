@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "2026-12-26T02:57:16.184148+00:00",
+  "git": {
+    "git_sha": "4d204fb815d6eca8e8b9e8f35277862f841b0e42",
+    "worktree_dirty": true,
+    "dirty_file_count": 407
+  },
+  "backend": "topx",
+  "condition_dir": "D:\\Projects\\SSH\\ican\\experiments\\motionbridge\\20261226-motionbridge-v01-r01\\runs\\prepare\\condition",
+  "condition_sha256": "82e0adf552f33dfb319bae24a3c2d79c790c34bf0a1c416abb7a075e9a8caf7c",
+  "initial_pose_sha256": "789aa488c520ff9743f259bfa7ab96f6cd3b5114059007cff15461848b238218",
+  "result_dir": "D:\\Projects\\SSH\\ican\\experiments\\motionbridge\\20261226-motionbridge-v01-r01\\runs\\topx\\result",
+  "result_sha256": "992f1b67208a6d0f00a9bcc3bf753b2c1990686e42011fafba2bebd318e94b21",
+  "motion_npz": "D:\\Projects\\SSH\\ican\\experiments\\motionbridge\\20261226-motionbridge-v01-r01\\runs\\topx\\motion.npz",
+  "elapsed_s": 21.3475,
+  "seed": 42,
+  "warnings": [
+    "TopX KTJD-17 has no pure bone-direction channel; locking 3:9 6D rotations from minimal-arc Swing assumes neutral axial twist (not an exact direction-only constraint).",
+    "Non-root pos_mask is enabled on joints without rot_mask: TopX decodes FK solely from 3:9 rotations, so direct position channels (0:3) can hit constraints while FK decouples."
+  ],
+  "metrics": {
+    "backend": "topx",
+    "num_frames": 60,
+    "fps": 30.0,
+    "finite_ok": true,
+    "fps_match": true,
+    "timestamps_match": true,
+    "bone_length_max_err": 5.551115123125783e-16,
+    "bone_length_rms_err": 9.381196924698991e-17,
+    "fk_dir_err_mean_deg": 0.0467,
+    "fk_dir_err_max_deg": 0.2853,
+    "locked_fk_pos_rms": 0.006135,
+    "locked_rot_mean_deg": 0.4277,
+    "inactive_limb_drift_rms": 0.01055,
+    "direct_minus_fk_rms": 0.015201,
+    "vs_reference_fk_rms": null,
+    "vs_reference_rot_mean_deg": null
+  },
+  "backend_config": {
+    "checkpoint": "topx.pt",
+    "checkpoint_sha256": "f6d8e086235d1f99069cce47a2a7e5d59141a9442b7b5b2880937716b0ee405a",
+    "joint_sem_file": "xbot52_joint_sem.npy",
+    "joint_sem_sha256": "625d6194f194c4231ef3af2d5966af766e6df5017d014ff8d191afbf7b56e2d4",
+    "text_emb_source": "xbot_left_arm_raise_obj.npy",
+    "t_start_requested": 0.75,
+    "t_start_actual": 0.76,
+    "i_start": 38,
+    "steps": 50,
+    "cfg_text": 2.0,
+    "apply_r5": false,
+    "use_text_prompt": true,
+    "device": "cuda",
+    "peak_vram_mb": 617.96
+  },
+  "backend_mask_stats": {
+    "feature_shape": [
+      60,
+      52,
+      17
+    ],
+    "locked_cell_count": 2040,
+    "locked_fraction": 0.038462,
+    "pos_channel_locked_fraction": 0.076923,
+    "rot_channel_locked_fraction": 0.057692,
+    "vel_channel_locked_count": 0,
+    "kept_norm_max_err": 0.0,
+    "direct_minus_fk_rms": 0.015201,
+    "degenerate_6d_count": 0
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "timestamp_utc": "2026-12-26T02:56:24.711317+00:00",
+  "git": {
+    "git_sha": "4d204fb815d6eca8e8b9e8f35277862f841b0e42",
+    "worktree_dirty": true,
+    "dirty_file_count": 407
+  },
+  "backend": "unimate",
+  "condition_dir": "D:\\Projects\\SSH\\ican\\experiments\\motionbridge\\20261226-motionbridge-v01-r01\\runs\\prepare\\condition",
+  "condition_sha256": "82e0adf552f33dfb319bae24a3c2d79c790c34bf0a1c416abb7a075e9a8caf7c",
+  "initial_pose_sha256": "789aa488c520ff9743f259bfa7ab96f6cd3b5114059007cff15461848b238218",
+  "result_dir": "D:\\Projects\\SSH\\ican\\experiments\\motionbridge\\20261226-motionbridge-v01-r01\\runs\\unimate\\result",
+  "result_sha256": "01263eb8094ba2fb97702b28d147bd6ff481eb7ddd956473932e5f96a583b41f",
+  "motion_npz": "D:\\Projects\\SSH\\ican\\experiments\\motionbridge\\20261226-motionbridge-v01-r01\\runs\\unimate\\motion.npz",
+  "elapsed_s": 39.0823,
+  "seed": 42,
+  "warnings": [
+    "UniMate HML-12 has no native bone-direction channel; direction constraints are approximated by locking 6D minimal-arc Swing rotations in child slots (assumes neutral axial twist).",
+    "Non-root pos_mask is set without parent rot_mask: UniMate's recover_unimate_anim_from_rot ignores non-root 0:3 position channels, which causes RIC-FK decoupling.",
+    "Velocity channels (9:12) are kept unlocked to prevent cross-frame hidden-frame leakage."
+  ],
+  "metrics": {
+    "backend": "unimate",
+    "num_frames": 60,
+    "fps": 30.0,
+    "finite_ok": true,
+    "fps_match": true,
+    "timestamps_match": true,
+    "bone_length_max_err": 1.6653345369377348e-16,
+    "bone_length_rms_err": 4.0856882300439386e-17,
+    "fk_dir_err_mean_deg": 0.5093,
+    "fk_dir_err_max_deg": 1.1101,
+    "locked_fk_pos_rms": 0.007931,
+    "locked_rot_mean_deg": 0.0,
+    "inactive_limb_drift_rms": 0.014414,
+    "direct_minus_fk_rms": null,
+    "vs_reference_fk_rms": null,
+    "vs_reference_rot_mean_deg": null
+  },
+  "backend_config": {
+    "checkpoint": "checkpoint_step_150000.pt",
+    "checkpoint_sha256": "f991ddd87262c251f4681d18297a6163ab4f139daa28c86d5ef0a66771df7bc6",
+    "t_start_requested": 0.75,
+    "t_start_actual": 0.75,
+    "steps_base": 50,
+    "steps_executed": 12,
+    "cfg_scale": 3.0,
+    "apply_r5": false,
+    "use_text_prompt": true,
+    "tail_frame_policy": "duplicate_last",
+    "device": "cuda:0",
+    "peak_vram_mb": 426.3
+  },
+  "backend_mask_stats": {
+    "feature_shape": [
+      1,
+      71,
+      12,
+      60
+    ],
+    "n_feat_valid": 60,
+    "locked_cell_count": 2400,
+    "locked_fraction": 0.064103,
+    "rot_slot_locked_fraction": 0.096154,
+    "vel_channel_locked_count": 0,
+    "kept_norm_max_err": 0.0
+  }
+}

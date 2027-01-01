@@ -1,0 +1,24 @@
+{
+  "backend": "deterministic",
+  "method": "pchip",
+  "num_frames": 60,
+  "num_joints": 52,
+  "mask_summary": {
+    "num_frames": 60,
+    "num_joints": 52,
+    "num_edges": 2,
+    "fps": 30.0,
+    "pos_mask_fraction": 0.076923,
+    "rot_mask_fraction": 0.057692,
+    "dir_mask_fraction": 1.0,
+    "root_pos_mask_fraction": 1.0,
+    "root_rot_mask_fraction": 1.0,
+    "twist_observable_fraction": 0.0,
+    "num_keyframes": 60,
+    "has_action_description": true
+  },
+  "warnings": [
+    "DeterministicBackend ignores action_description text prompt (pure kinematic solver).",
+    "Direction-only constraints cannot observe axial twist; minimal-arc zero-twist Swing is used."
+  ]
+}

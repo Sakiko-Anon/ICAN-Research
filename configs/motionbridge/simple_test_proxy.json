@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "ProxySpec",
+  "proxy_id": "wooden_humanoid_simple_test",
+  "part_ids": [
+    "torso",
+    "left_upper_arm",
+    "left_forearm",
+    "right_upper_arm",
+    "right_forearm",
+    "right_thigh",
+    "right_shin",
+    "left_thigh",
+    "left_shin"
+  ],
+  "part_names": [
+    "Torso",
+    "Left Upper Arm",
+    "Left Forearm",
+    "Right Upper Arm",
+    "Right Forearm",
+    "Right Thigh",
+    "Right Shin",
+    "Left Thigh",
+    "Left Shin"
+  ],
+  "connections": [
+    ["torso", "left_upper_arm"],
+    ["left_upper_arm", "left_forearm"],
+    ["torso", "right_upper_arm"],
+    ["right_upper_arm", "right_forearm"],
+    ["torso", "right_thigh"],
+    ["right_thigh", "right_shin"],
+    ["torso", "left_thigh"],
+    ["left_thigh", "left_shin"]
+  ],
+  "topology_complete": false,
+  "frame_spec": {
+    "handedness": "right",
+    "up": "+Y",
+    "forward": "+Z",
+    "length_unit": "uncalibrated_pi3",
+    "scale": 1.0,
+    "quat_order": "wxyz",
+    "rest_convention": "world_canonical_yup",
+    "notes": "Physical wooden mannequin proxy tracked by DancingBox split-BBox. Partial limbs may be active per capture; scale is uncalibrated Pi3 units."
+  },
+  "calibration_pose": "standing",
+  "anchors": {
+    "torso_anchor_observed": false,
+    "notes": "Root global translation is not reliably observed in single-camera uncalibrated Pi3 captures."
+  },
+  "metadata": {
+    "description": "Simple_Test wooden humanoid proxy parts tracked in 20261220-simple-motion-comparison-r01"
+  }
+}

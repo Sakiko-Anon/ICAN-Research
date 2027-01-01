@@ -1,0 +1,52 @@
+{
+  "timestamp_utc": "2026-12-26T02:54:14.982687+00:00",
+  "git": {
+    "git_sha": "4d204fb815d6eca8e8b9e8f35277862f841b0e42",
+    "worktree_dirty": true,
+    "dirty_file_count": 407
+  },
+  "observation_dir": "D:\\Projects\\SSH\\ican\\experiments\\motionbridge\\20261226-motionbridge-v01-r01\\runs\\prepare\\observation",
+  "observation_sha256": "29fc6ac539b78bf76c1ab5b42e97d131cc17556116dc121769bd052f6d8b5654",
+  "condition_dir": "D:\\Projects\\SSH\\ican\\experiments\\motionbridge\\20261226-motionbridge-v01-r01\\runs\\prepare\\condition",
+  "condition_sha256": "82e0adf552f33dfb319bae24a3c2d79c790c34bf0a1c416abb7a075e9a8caf7c",
+  "initial_pose_dir": "D:\\Projects\\SSH\\ican\\experiments\\motionbridge\\20261226-motionbridge-v01-r01\\runs\\prepare\\initial_pose",
+  "initial_pose_sha256": "789aa488c520ff9743f259bfa7ab96f6cd3b5114059007cff15461848b238218",
+  "observation_summary": {
+    "num_frames": 26,
+    "duration_s": 4.166667,
+    "num_parts": 3,
+    "num_joints": 0,
+    "part_coverage": {
+      "torso": {
+        "direction_valid_frames": 26,
+        "direction_coverage_pct": 100.0
+      },
+      "left_upper_arm": {
+        "direction_valid_frames": 26,
+        "direction_coverage_pct": 100.0
+      },
+      "left_forearm": {
+        "direction_valid_frames": 26,
+        "direction_coverage_pct": 100.0
+      }
+    },
+    "joint_coverage_count": 0,
+    "confidence_kind": "uncalibrated_heuristic",
+    "length_unit": "uncalibrated_pi3",
+    "root_translation_observed": false
+  },
+  "condition_mask_summary": {
+    "num_frames": 60,
+    "num_joints": 52,
+    "num_edges": 2,
+    "fps": 30.0,
+    "pos_mask_fraction": 0.076923,
+    "rot_mask_fraction": 0.057692,
+    "dir_mask_fraction": 1.0,
+    "root_pos_mask_fraction": 1.0,
+    "root_rot_mask_fraction": 1.0,
+    "twist_observable_fraction": 0.0,
+    "num_keyframes": 60,
+    "has_action_description": true
+  }
+}
