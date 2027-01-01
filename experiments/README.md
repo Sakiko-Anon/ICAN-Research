@@ -2,13 +2,13 @@
 
 [回工作区首页](../README.md) · [新实验与复跑规范](RUN_TEMPLATE.md) · [机器可读历史索引](runs.json) · [飞书实验多维表格](https://gcntfe9jqoe9.feishu.cn/base/GjbQbGa9NaQ9L4sBNF1cvpK0nQf?table=tblRNN5L0v7cYfqD) · [飞书云盘大文件总目录](https://gcntfe9jqoe9.feishu.cn/drive/folder/CyfZfN87xlJ8rXdS7oBcwJoYnUf) · [ICAN 科研知识库](https://gcntfe9jqoe9.feishu.cn/wiki/Atppw5f6bi8X8YkBtoBc3K0dn7b)
 
-本索引汇总 ICAN 项目截至 **2026-12-25** 的全部 **42 项实验记录**（**33 轮正式 `YYYYMMDD-*` 实验目录 + 1 个搭建基线 + 8 组不重叠的早期历史档案**；`runs.json` 中共 9 条，其中 `20261204-motion-expansion-5060-r01` 已在正式目录统计）。普通文本、脚本、指标与代表性预览图保存在 GitHub；大型二进制产物（GLB/FBX/BVH/MP4/NPZ/BLEND 等）保留在本地受控工作区或团队飞书云盘，并在各实验 `manifest.json` 中记录大小与 SHA256。
+本索引汇总 ICAN 项目截至 **2026-12-26** 的全部 **43 项实验记录**（**34 轮正式 `YYYYMMDD-*` 实验目录 + 1 个搭建基线 + 8 组不重叠的早期历史档案**；`runs.json` 中共 9 条，其中 `20261204-motion-expansion-5060-r01` 已在正式目录统计）。普通文本、脚本、指标与代表性预览图保存在 GitHub；大型二进制产物（GLB/FBX/BVH/MP4/NPZ/BLEND 等）保留在本地受控工作区或团队飞书云盘，并在各实验 `manifest.json` 中记录大小与 SHA256。
 
 阅读与验收时严格区分两栏：**技术链路**（程序是否完整跑通、导出与回读是否正常）与 **研究结果与边界**（动作质量或定位结论是否达到目标，以及尚存局限），不把“链路跑通”等同于“目标实现”。
 
 ---
 
-## 一、正式实验档案（33 轮标准目录 + 1 个搭建基线）
+## 一、正式实验档案（34 轮标准目录 + 1 个搭建基线）
 
 ### 1. DancingBox（左臂上下段拆分、遮挡恢复与全长 MoCap，5 轮）
 
@@ -89,7 +89,15 @@
 
 | 实验 ID | 做了什么 | 技术链路 | 研究结果与边界 | 报告与产物入口 |
 |---|---|---|---|---|
-| `20261222-simple-a0-cpu-r01` | 针对 `Simple_Test` 6 段横屏原片（1030 帧）逐帧 FFprobe 核验、每片抽 2 帧去元数据随机打乱打包（`A.zip`/`B.zip`），配套离线 Tk 标注工具、一致性门禁检查与合成测试 | PASS（原图尺寸/哈希/无 EXIF/ZIP 校验与模拟 144 行门禁测试全过） | **待真人执行**：双人盲标尚未回收，尚无实际五态一致率、像素差、相机配准或独立三维真值评分；历史 `M1`/`M4` 输出仅作时间轴与读档核查 | [目录](mocap_ground_truth/20261222-simple-a0-cpu-r01/) · [报告](mocap_ground_truth/20261222-simple-a0-cpu-r01/REPORT_zh.md) · [命令](mocap_ground_truth/20261222-simple-a0-cpu-r01/COMMANDS.md) |
+| `20261222-simple-a0-cpu-r01` | 针对 `Simple_Test` 6 段横屏原片（1030 帧）逐帧 FFprobe 核验、每片抽 2 帧去元数据随机打乱打包（`A.zip`/`B.zip`），配套离线 Tk 标注工具、一致性门禁检查与合成测试 | PASS（原图尺寸/哈希/无 EXIF/ZIP 校验与模拟 144 行门禁测试全过） | **待真人执行**：双人盲标尚未回收，尚无实际五态一致率、像素差、相机配准或独立三维真值评分；历史 `M1`/`M4` 输出仅作时间轴与读档核查 | [总计划](mocap_ground_truth/README.md) · [目录](mocap_ground_truth/20261222-simple-a0-cpu-r01/) · [报告](mocap_ground_truth/20261222-simple-a0-cpu-r01/REPORT_zh.md) · [命令](mocap_ground_truth/20261222-simple-a0-cpu-r01/COMMANDS.md) |
+
+---
+
+### 7. MotionBridge（公共运动中间层 v0.1 工程验收，1 轮）
+
+| 实验 ID | 做了什么 | 技术链路 | 研究结果与边界 | 报告与产物入口 |
+|---|---|---|---|---|
+| `20261226-motionbridge-v01-r01` | 抽取统一运动数据契约、通用拓扑 FK/IK/SLERP/PCHIP、三大后端（Deterministic / UniMate / TopX）统一 CLI 调度与 Blender 4.5.10 LTS 导出回读，完成 CPU 单测、3 视频确定性回归与同源 60 帧三后端冒烟 | PASS（CPU 单测 20/20、确定性回归 9/9、三后端同源实跑与 Blender 回读 3/3 全过） | **工程重构验收通过；不构成新精度评测**：历史确定性回归误差 `1.9e-16~3.7e-8 BU`；三后端同源均准确复现左臂侧举（骨长 `<1e-15 BU`）；自动映射、非人形实拍闭环与置信度自适应留待 v0.2（大体积二进制待上传飞书云盘） | [目录](motionbridge/20261226-motionbridge-v01-r01/) · [报告](motionbridge/20261226-motionbridge-v01-r01/REPORT_zh.md) · [模块文档](../docs/motionbridge/README.md) · [预览](motionbridge/20261226-motionbridge-v01-r01/previews/three_backends_keyframes.png) |
 
 ---
 
@@ -146,7 +154,8 @@
 
 - **阶段进展与研究规划**：[项目阶段性进展与未来研究规划（2026-12-17）](../docs/ICAN_Progress_and_Research_Plan_20261217.md)（梳理截至 12-17 的 34 项实验）
 - **阶段复盘**：[Box2UniMate_A r01 复盘与改进路线](../docs/Box2Unimate_A_r01_POSTMORTEM_AND_ROADMAP.md)
-- **独立真值评测与 A0 试标**：[20261222-simple-a0-cpu-r01](mocap_ground_truth/20261222-simple-a0-cpu-r01/)（跨轮评测计划文件 `mocap_ground_truth/README.md` 暂仅保留于本地工作区）
+- **独立真值评测与 A0 试标**：[跨轮评测计划](mocap_ground_truth/README.md) · [A0 试标准备（20261222-simple-a0-cpu-r01）](mocap_ground_truth/20261222-simple-a0-cpu-r01/)
+- **公共运动中间层**：[MotionBridge v0.1 文档](../docs/motionbridge/README.md) · [v0.1 验收档案](motionbridge/20261226-motionbridge-v01-r01/)
 - **阶段规划（仅计划，非已完成成果）**：[2026-12-08 实验统筹计划](../docs/ICAN_Experiment_Plan_20261208.md)
 - **新增实验**：复制 [unimate/_template](unimate/_template/) 或 [dancingbox/_template](dancingbox/_template/)，遵循 [RUN_TEMPLATE.md](RUN_TEMPLATE.md)。
 - **刷新清单与同步飞书**：

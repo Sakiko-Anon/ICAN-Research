@@ -20,3 +20,10 @@ python tools/feishu_sync.py
 - 以 `实验 ID` 匹配记录。预览或同步遇到重复 ID 会报错，方便成员先核对。跨机器首次登记请由实验负责人执行，Lark CLI 的记录写入按 record ID 进行，首次创建跨机器没有原子唯一约束。
 - 写入范围为档案摘要、已知运行状态、GitHub 报告和产物索引。已有实验名称、模块、代码版本、源路径和实验日期只补空值。新建且运行完成的实验进入待验收，此后的验收状态、假设状态、研究结论、复核人、飞书报告及关联字段由成员编辑。
 - 验证失败时可修正后重试。超时后先做在线预览，核对飞书是否已有该 ID。若终端以 Hermes 启动且 CLI 自动选择了另一套运行环境，请在普通终端中使用已授权的独立 `research` profile。
+
+
+## 云盘按模块归档
+
+新实验的大文件放在[实验云盘](https://gcntfe9jqoe9.feishu.cn/drive/folder/CyfZfN87xlJ8rXdS7oBcwJoYnUf)内与本地 `experiments/<模块>/<实验 ID>/` 对应的目录，不在根目录平铺；`runs.json` 的早期档案保留在 `Historical_Archives/<project>/`。复跑或增量上传时，先按 manifest 或实验台账中已有的云盘文件夹链接定位，避免创建同名副本。
+
+对 `20261220-simple-motion-comparison-r01`，使用归档的 `scripts/upload_to_feishu_drive_chunked.py`（固定指向原实验文件夹）。同目录的初版 `upload_to_feishu_drive.py` 按旧根目录查找并可能重建文件夹，仅作历史记录，不用于重传。

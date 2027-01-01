@@ -15,6 +15,8 @@ secrets*.json
 # 已有本地工作区与独立上游仓库
 /Application/
 /Application_V2_QA_20261124/
+/ICAN-WIKI/
+.pytest_cache/
 /provided_models/
 /dancingbox/DancingBox/
 /dancingbox/Assets/
