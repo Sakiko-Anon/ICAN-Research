@@ -1,4 +1,4 @@
-"""Abstract Mapper interface reserved for Automatic Mapper v0.2."""
+"""Shared interface for configured and automatic mapping."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ class Mapper(ABC):
     """Resolves a ProxySpec and target SkeletonSpec into a validated MappingSpec.
 
     v0.1 provides `ConfiguredMapper` (explicit YAML/JSON configuration).
-    v0.2 will plug in graph/geometry/semantic automatic mappers implementing this same interface.
+    v0.2 provides AutomaticMapper for registered segment graphs.
     """
 
     @abstractmethod

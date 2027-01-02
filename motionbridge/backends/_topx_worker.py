@@ -54,7 +54,6 @@ def _load_topx_rig_dict(rig_cache_npz: Path) -> dict:
             "s_rig": float(z["s_rig"]),
             "source": str(rig_cache_npz.name),
             "joint_descriptions": [str(x) for x in z["joint_descriptions"]],
-            "tpos_offsets": z["tpos_offsets"].astype(np.float64),
             "u_forward_local": (z["R_rest_global"][0].T @ np.array([0.0, 0.0, 1.0], dtype=np.float64)),
         }
 
@@ -95,6 +94,10 @@ def main() -> None:
     rig = _load_topx_rig_dict(rig_cache_npz)
     if rig["joint_names"] != skel.joint_ids:
         raise ValueError("TopX rig_cache_npz joint ordering does not match condition.skeleton.joint_ids")
+    if not np.array_equal(rig["parents"], skel.parents) or not np.allclose(
+        rig["P_rest_global"], skel.rest_global_positions, atol=1e-6
+    ):
+        raise ValueError("TopX cache parents or rest positions do not match target")
 
     joint_sem = np.load(joint_sem_path, allow_pickle=False).astype(np.float32)
     use_text = bool(cfg.get("use_text_prompt", False))

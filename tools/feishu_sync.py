@@ -21,6 +21,7 @@ BASE = "GjbQbGa9NaQ9L4sBNF1cvpK0nQf"
 TABLE = "tblRNN5L0v7cYfqD"
 REPO = "https://github.com/Sakiko-Anon/ICAN-Research"
 MODULES = {
+    "motionbridge": "MotionBridge",
     "unimate": "UniMate",
     "dancingbox": "DancingBox",
     "box2unimate_a": "Box2UniMate_A",

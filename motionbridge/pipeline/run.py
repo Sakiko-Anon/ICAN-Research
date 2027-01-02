@@ -24,9 +24,9 @@ from motionbridge.io.bundle import (
     save_observation_bundle,
     save_result_bundle,
 )
-from motionbridge.io.pose import load_mapping, load_observation, load_proxy, load_skeleton
+from motionbridge.io.pose import load_observation, load_proxy, load_skeleton
 from motionbridge.kinematics.fk import check_bone_lengths
-from motionbridge.mapping.configured import ConfiguredMapper
+from motionbridge.mapping.report import resolve_config
 from motionbridge.pipeline.build_condition import build_motion_condition
 from motionbridge.pipeline.initialize import build_initial_pose
 from motionbridge.schema.condition import MotionCondition
@@ -183,7 +183,10 @@ def prepare_from_config(cfg: dict[str, Any], out_dir: Path | str, *, assets_root
     )
     proxy = load_proxy(resolve_asset_path(cfg["proxy"], root))
     target = load_skeleton(resolve_asset_path(cfg["target"], root))
-    mapping = ConfiguredMapper().resolve(proxy, target, resolve_asset_path(cfg["mapping"], root))
+    mapping = resolve_config(cfg, root, proxy, target, out)
+    if inp.get("aliases"):
+        aliases = load_run_config(root / inp["aliases"])
+        obs.part_ids = [aliases[k] for k in obs.part_ids]
 
     obs_dir = save_observation_bundle(obs, out / "observation")
     obs_sha = compute_bundle_sha256(obs_dir)

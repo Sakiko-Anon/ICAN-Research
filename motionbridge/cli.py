@@ -1,4 +1,4 @@
-"""Configuration-driven CLI for MotionBridge v0.1.
+"""Configuration-driven CLI for MotionBridge.
 
 Usage examples:
   python -m motionbridge.cli inspect --config configs/motionbridge/example_run.yaml
@@ -21,14 +21,25 @@ from motionbridge.backends import BACKENDS, get_backend
 from motionbridge.backends._subprocess_bridge import resolve_asset_path
 from motionbridge.export.blender import export_blender_animation
 from motionbridge.io.bundle import load_result_bundle
-from motionbridge.io.pose import load_mapping, load_observation, load_proxy, load_skeleton
-from motionbridge.mapping.configured import ConfiguredMapper
+from motionbridge.io.pose import load_observation, load_proxy, load_skeleton
+from motionbridge.mapping.report import resolve_config
+from motionbridge.schema.validation import ValidationError
 from motionbridge.pipeline.run import (
     generate_from_bundles,
     load_run_config,
     prepare_from_config,
     verify_run_dir,
 )
+
+
+def _cmd_map(args: argparse.Namespace) -> int:
+    cfg = load_run_config(args.config)
+    root = Path(args.assets_root or cfg.get("assets_root") or Path.cwd()).resolve()
+    proxy = load_proxy(root / cfg["proxy"])
+    target = load_skeleton(root / cfg["target"])
+    mapping = resolve_config(cfg, root, proxy, target, args.out)
+    print(json.dumps(mapping.to_json_dict(), ensure_ascii=False, indent=2))
+    return 0
 
 
 def _cmd_inspect(args: argparse.Namespace) -> int:
@@ -42,7 +53,23 @@ def _cmd_inspect(args: argparse.Namespace) -> int:
     )
     proxy = load_proxy(resolve_asset_path(cfg["proxy"], root))
     target = load_skeleton(resolve_asset_path(cfg["target"], root))
-    mapping = ConfiguredMapper().resolve(proxy, target, resolve_asset_path(cfg["mapping"], root))
+    mapping = resolve_config(cfg, root, proxy, target)
+    if inp.get("aliases"):
+        aliases = load_run_config(root / inp["aliases"])
+        obs.part_ids = [aliases[k] for k in obs.part_ids]
+    assets = {}
+    for name, required in {
+        "unimate": ["unimate_repo", "checkpoint_dir", "rig_cond_npy"],
+        "topx": ["topx_repo", "checkpoint_path", "rig_cache_npz", "joint_sem_npy"],
+    }.items():
+        opts = cfg.get("backends", {}).get(name)
+        if not opts:
+            assets[name] = {"status": "NOT_CONFIGURED"}
+            continue
+        if name == "topx" and opts.get("use_text_prompt", bool(cfg.get("policy", {}).get("action_description"))):
+            required.append("text_emb_npy")
+        missing = [k for k in required if not opts.get(k) or not (root / opts[k]).exists()]
+        assets[name] = {"status": "BLOCKED" if missing else "FILES_PRESENT", "missing": missing}
 
     out = {
         "config": str(Path(args.config).resolve()),
@@ -56,11 +83,14 @@ def _cmd_inspect(args: argparse.Namespace) -> int:
             "frame_spec": target.frame_spec.to_dict(),
         },
         "mapping": {
+            "mode": mapping.metadata.get("mode", "manual"),
+            "status": mapping.metadata.get("status", "validated"),
             "mapping_id": mapping.mapping_id,
             "num_chains": len(mapping.chains),
             "roles": [c.role for c in mapping.chains],
         },
         "observation_summary": obs.summary(),
+        "backend_assets": assets,
         "backends": {k: get_backend(k).capabilities().to_dict() for k in sorted(BACKENDS.keys())},
     }
     print(json.dumps(out, indent=2, ensure_ascii=False))
@@ -140,8 +170,13 @@ def _cmd_verify(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="motionbridge", description="MotionBridge v0.1 CLI")
+    p = argparse.ArgumentParser(prog="motionbridge", description="MotionBridge v0.2 CLI")
     sub = p.add_subparsers(dest="command", required=True)
+    p_map = sub.add_parser("map", help="Resolve a registration without reading action frames")
+    p_map.add_argument("--config", required=True)
+    p_map.add_argument("--assets-root")
+    p_map.add_argument("--out", required=True)
+    p_map.set_defaults(func=_cmd_map)
 
     p_ins = sub.add_parser("inspect", help="Inspect config, observation, skeleton, mapping, and backend capabilities")
     p_ins.add_argument("--config", required=True)
@@ -186,7 +221,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    return int(args.func(args))
+    try:
+        return int(args.func(args))
+    except (ValidationError, ValueError, OSError, KeyError) as exc:
+        print(json.dumps({"code": getattr(exc, "code", "INVALID_INPUT"), "detail": str(exc)}, ensure_ascii=False), file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

@@ -77,8 +77,25 @@ def _render_preview_frames(out_dir: Path, frame_indices: list[int]) -> list[str]
     cam_obj = bpy.data.objects.new("MB_Cam", cam_data)
     scene.collection.objects.link(cam_obj)
     scene.camera = cam_obj
-    cam_obj.location = Vector((0.0, -3.2, 1.15))
-    direction = Vector((0.0, 0.0, 0.95)) - cam_obj.location
+    # Use one fixed framing over all preview samples, including long wings.
+    points = []
+    for index in frame_indices:
+        scene.frame_set(index + 1)
+        graph = bpy.context.evaluated_depsgraph_get()
+        for obj in scene.objects:
+            if obj.type == "MESH" and not obj.hide_render:
+                mesh = obj.evaluated_get(graph)
+                points.extend(mesh.matrix_world @ Vector(corner) for corner in mesh.bound_box)
+    if not points:
+        points = [Vector((-1, 0, 0)), Vector((1, 0, 2))]
+    bounds = np.array([p[:] for p in points])
+    center = Vector((bounds.min(0) + bounds.max(0)) / 2)
+    radius = max(0.01, max((p - center).length for p in points))
+    cam_data.type = "ORTHO"
+    cam_data.ortho_scale = radius * 2.12
+    cam_data.clip_end = radius * 10 + 2
+    cam_obj.location = center + Vector((0.6, -3.0, 1.3)) * radius
+    direction = center - cam_obj.location
     cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
 
     # Add light if not Workbench

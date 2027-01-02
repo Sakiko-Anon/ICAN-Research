@@ -1,0 +1,26 @@
+assets_root: .
+proxy: configs/motionbridge/registrations/avian_proxy.json
+mapping:
+  mode: automatic
+  registration: configs/motionbridge/registrations/avian.json
+  morphology: avian
+  use_names: false
+  fixed_body: true
+policy:
+  mode: dense
+  target_fps: 30
+  root_policy: reference_pose
+  unobserved_limb_policy: unconstrained
+  assume_neutral_twist_for_lock: true
+  lock_derived_positions: true
+initial_pose:
+  method: pchip
+backends:
+  deterministic:
+    method: pchip
+target: configs/motionbridge/auto_examples/bird.json
+input:
+  path: configs/motionbridge/auto_examples/observations/left
+  source_type: bundle
+export:
+  rig_asset: provided_models/Bird Rig/bird.glb

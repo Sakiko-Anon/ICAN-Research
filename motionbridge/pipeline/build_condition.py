@@ -78,6 +78,27 @@ def build_motion_condition(
     validate_observation(obs)
     validate_mapping(mapping, proxy, target)
     pol = dict(policy or {})
+    automatic = "cache_key" in mapping.metadata
+    if automatic:
+        from motionbridge.mapping.assignment import check_chains
+        from motionbridge.mapping.registration import require
+        check_chains(mapping)
+        fixed = mapping.metadata["fixed_body"]
+        require(len(set(obs.part_ids)) == len(obs.part_ids) and set(obs.part_ids) <= set(proxy.part_ids) and obs.part_directions is not None
+                and any(pm.source_part in obs.part_ids for _, pm in mapping.all_part_mappings()),
+                "NO_REGISTERED_INPUT", "No corresponding registered segment observations")
+        for field in ("up", "forward", "handedness", "length_unit", "scale"):
+            require(getattr(obs.frame_spec, field) == getattr(proxy.frame_spec, field),
+                    "FRAME_MISMATCH", field)
+        require(pol.get("root_policy", mapping.root_policy) in
+                (("reference_pose", "unconstrained") if fixed else ("unconstrained",)),
+                "UNOBSERVED_ROOT", "Register fixed_body before requesting a fixed reference root")
+        pol.setdefault("assume_neutral_twist_for_lock", False)
+        pol.setdefault("lock_derived_positions", False)
+        if mapping.metadata["status"] == "PARTIAL":
+            pol["unobserved_limb_policy"] = "unconstrained"
+        if not fixed or pol.get("root_policy", mapping.root_policy) != "reference_pose":
+            pol["lock_derived_positions"] = False
 
     target_fps = float(pol.get("target_fps", obs.source_ref.get("source_fps", 30.0)))
     num_frames_opt = pol.get("num_frames")
@@ -223,6 +244,11 @@ def build_motion_condition(
             d_tgt_u[finite_nz] = unit(d_tgt[finite_nz])
             src_dirs_mapped[:, e, :] = d_tgt_u
             src_valid_mapped[:, e] = obs.direction_valid[:, k] & finite_nz
+            if automatic and obs.provenance_part is not None:
+                src_valid_mapped[:, e] &= ~np.isin(obs.provenance_part[:, k], [
+                    Provenance.OCCLUDED_INTERP, Provenance.UNKNOWN, Provenance.ASSUMED])
+            if automatic and obs.confidence_kind == ConfidenceKind.CALIBRATED_PROB and obs.confidence_part is not None:
+                src_valid_mapped[:, e] &= obs.confidence_part[:, k] >= float(pol.get("min_direction_confidence", 0.5))
 
         # Always compute resampled directions & exact/resampled/occluded provenance
         res_dirs, res_dir_valid, res_dir_prov = resample_directions(
@@ -555,6 +581,36 @@ def build_motion_condition(
         twist_obs = twist_obs[sl]
         keyframe_ids = keyframe_ids[(keyframe_ids >= wlo) & (keyframe_ids < whi)] - wlo
 
+    if automatic:
+        # A distal observation alone cannot pin an absolute position, nor a
+        # local rotation relative to an unseen moving parent.
+        by_part = {pm.source_part: e for e, (_, pm) in enumerate(active_part_maps)}
+        for chain in mapping.chains:
+            # An entirely inactive chain follows the explicit reference/free
+            # policy. Only active chains have visibility-dependent FK slots.
+            if not any(pm.source_part in by_part for pm in chain.parts):
+                continue
+            visible = np.ones(len(dir_mask), dtype=bool)
+            for part in chain.parts:
+                p = target.joint_index(part.target_parent)
+                c = target.joint_index(part.target_child)
+                e = by_part.get(part.source_part)
+                if e is None:
+                    visible[:] = False
+                else:
+                    visible &= dir_mask[:, e]
+                rot_mask[:, p] &= visible
+                pos_mask[:, c] &= visible
+        for j in driven_pos_joints:
+            valid = np.zeros(len(dir_mask), dtype=bool)
+            for e in range(E):
+                if j in (edge_parents[e], edge_children[e]):
+                    valid |= dir_mask[:, e]
+            pos_mask[:, j] &= valid
+        positions[~pos_mask] = np.nan
+        local_rotations[~rot_mask] = np.nan
+        bone_directions[~dir_mask] = np.nan
+
     # Normalize hemisphere on all masked rotations
     for j in range(J):
         vj = rot_mask[:, j]
@@ -589,6 +645,7 @@ def build_motion_condition(
         confidence_kind=ConfidenceKind.UNKNOWN,
         action_description=pol.get("action_description"),
         mapping_ref={
+            **({"automatic": mapping.metadata} if automatic else {}),
             "mapping_id": mapping.mapping_id,
             "source_proxy": mapping.source_proxy,
             "target_skeleton": mapping.target_skeleton,

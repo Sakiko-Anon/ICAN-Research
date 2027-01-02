@@ -1,0 +1,161 @@
+{
+  "version": 2,
+  "proxy_id": "registered_mannequin",
+  "morphology": "humanoid",
+  "body_anchor": "5f43fed1ae",
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "body_frame": {
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "forward": [
+      0,
+      0,
+      1
+    ],
+    "left": [
+      1,
+      0,
+      0
+    ],
+    "handedness": "right",
+    "source": "registered canonical axes"
+  },
+  "length_unit": "uncalibrated_pi3",
+  "part_geometry": {
+    "69c180dc7d": {
+      "proximal": [
+        0.06359145738497873,
+        0.06991804813942094,
+        0.002672194811892862
+      ],
+      "distal": [
+        0.12741457247944923,
+        0.05912715081547625,
+        -0.013457660564249421
+      ],
+      "axis": [
+        0.9567483301896152,
+        -0.1617622859782056,
+        -0.2417965994684132
+      ],
+      "origin": "heuristic endpoints; signed proximal-to-distal upstream"
+    },
+    "ed943ebcaf": {
+      "proximal": [
+        0.12634337893139092,
+        0.053846066475018224,
+        -0.017346119848381216
+      ],
+      "distal": [
+        0.19246922695152363,
+        0.05514240378446792,
+        -0.026046548175288457
+      ],
+      "axis": [
+        0.9912677339861693,
+        0.019432905372021695,
+        -0.13042485095535733
+      ],
+      "origin": "heuristic endpoints; signed proximal-to-distal upstream"
+    },
+    "64f9786b0a": {
+      "proximal": [
+        -0.055267385778110224,
+        0.06828064947348747,
+        0.022980246257220213
+      ],
+      "distal": [
+        -0.11185100351287394,
+        0.07925247773125563,
+        0.05123632960030945
+      ],
+      "axis": [
+        -0.8814874180141598,
+        0.1709245352103542,
+        0.4401871592241812
+      ],
+      "origin": "heuristic endpoints; signed proximal-to-distal upstream"
+    },
+    "3de0b826da": {
+      "proximal": [
+        -0.11456188686748842,
+        0.07248466107888979,
+        0.04564203251592236
+      ],
+      "distal": [
+        -0.1770124540227715,
+        0.07599654312735193,
+        0.060067232813478005
+      ],
+      "axis": [
+        -0.9728856407392495,
+        0.05470982526745097,
+        0.22472286279456494
+      ],
+      "origin": "heuristic endpoints; signed proximal-to-distal upstream"
+    },
+    "042be60857": {
+      "proximal": [
+        -0.013858077225651721,
+        -0.08013146659645046,
+        -0.013035000343130319
+      ],
+      "distal": [
+        -0.012716539106004685,
+        -0.21026880006739304,
+        -0.02017547288006408
+      ],
+      "axis": [
+        0.00875828554680249,
+        -0.9984598036817143,
+        -0.054784239213057515
+      ],
+      "origin": "heuristic endpoints; signed proximal-to-distal upstream"
+    },
+    "8c2f3b88c3": {
+      "proximal": [
+        -0.01311196311995541,
+        -0.2234511942323179,
+        -0.035506293957197045
+      ],
+      "distal": [
+        -0.01808580421691903,
+        -0.3235848432496317,
+        0.04777952872275363
+      ],
+      "axis": [
+        -0.0381610739421459,
+        -0.7682608892711369,
+        0.6389983868930376
+      ],
+      "origin": "heuristic endpoints; signed proximal-to-distal upstream"
+    }
+  },
+  "calibration": {
+    "frame": 0,
+    "time_s": 0,
+    "quality": "heuristic",
+    "sha256": "c25b683e4afdb029009f058039e4452c723a17f03251f8cc8104f4b2c5470df6",
+    "sources": [
+      {
+        "clip": "tpose-arms",
+        "frame": 0,
+        "time_s": 0.0,
+        "hash": "1362687e41b6a1ec8b49e7c7cfca18dbc4c3dae850b82302e61dabd416ea00c1"
+      },
+      {
+        "clip": "standing-leg-knee",
+        "frame": 0,
+        "time_s": 0.0,
+        "hash": "33fdfada7c7673070a9a96a7eeed436ee02597011fff13ad631a3ff64fe4e195"
+      }
+    ]
+  }
+}

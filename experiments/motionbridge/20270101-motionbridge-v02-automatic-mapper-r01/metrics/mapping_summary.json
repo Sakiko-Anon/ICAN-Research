@@ -1,0 +1,659 @@
+{
+  "version": "0.2.0",
+  "groups": {
+    "calibration_anonymous": {
+      "humanoid": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 16,
+        "accepted": 16,
+        "correct_chains": 8,
+        "chains": 8,
+        "sign_correct": 16,
+        "sided_errors": 0,
+        "legal": 16,
+        "candidates": 32,
+        "cases": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 2
+        },
+        "median_ms": 2.692100126296282,
+        "p95_ms": 3.2489300705492496
+      },
+      "avian": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 8,
+        "accepted": 8,
+        "correct_chains": 4,
+        "chains": 4,
+        "sign_correct": 8,
+        "sided_errors": 0,
+        "legal": 8,
+        "candidates": 8,
+        "cases": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 2
+        },
+        "median_ms": 1.2882500886917114,
+        "p95_ms": 1.3059350661933422
+      },
+      "quadruped": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 16,
+        "accepted": 16,
+        "correct_chains": 8,
+        "chains": 8,
+        "sign_correct": 16,
+        "sided_errors": 0,
+        "legal": 16,
+        "candidates": 32,
+        "cases": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 2
+        },
+        "median_ms": 2.044950146228075,
+        "p95_ms": 2.098455186933279
+      },
+      "all": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 40,
+        "accepted": 40,
+        "correct_chains": 20,
+        "chains": 20,
+        "sign_correct": 40,
+        "sided_errors": 0,
+        "legal": 40,
+        "candidates": 72,
+        "cases": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 6
+        },
+        "median_ms": 2.0294501446187496,
+        "p95_ms": 3.009200096130371
+      }
+    },
+    "calibration_named": {
+      "humanoid": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 16,
+        "accepted": 16,
+        "correct_chains": 8,
+        "chains": 8,
+        "sign_correct": 16,
+        "sided_errors": 0,
+        "legal": 16,
+        "candidates": 32,
+        "cases": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 2
+        },
+        "median_ms": 2.608249895274639,
+        "p95_ms": 2.987375110387802
+      },
+      "avian": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 8,
+        "accepted": 8,
+        "correct_chains": 4,
+        "chains": 4,
+        "sign_correct": 8,
+        "sided_errors": 0,
+        "legal": 8,
+        "candidates": 8,
+        "cases": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 2
+        },
+        "median_ms": 1.5747500583529472,
+        "p95_ms": 1.7281548120081425
+      },
+      "quadruped": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 16,
+        "accepted": 16,
+        "correct_chains": 8,
+        "chains": 8,
+        "sign_correct": 16,
+        "sided_errors": 0,
+        "legal": 16,
+        "candidates": 32,
+        "cases": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 2
+        },
+        "median_ms": 1.9985998515039682,
+        "p95_ms": 2.0661896327510476
+      },
+      "all": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 40,
+        "accepted": 40,
+        "correct_chains": 20,
+        "chains": 20,
+        "sign_correct": 40,
+        "sided_errors": 0,
+        "legal": 40,
+        "candidates": 72,
+        "cases": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 6
+        },
+        "median_ms": 1.9985998515039682,
+        "p95_ms": 2.818875014781952
+      }
+    },
+    "holdout_anonymous": {
+      "humanoid": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 40,
+        "accepted": 40,
+        "correct_chains": 16,
+        "chains": 16,
+        "sign_correct": 40,
+        "sided_errors": 0,
+        "legal": 40,
+        "candidates": 64,
+        "cases": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 4
+        },
+        "median_ms": 2.4274997413158417,
+        "p95_ms": 3.019669884815812
+      },
+      "avian": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 20,
+        "accepted": 20,
+        "correct_chains": 8,
+        "chains": 8,
+        "sign_correct": 20,
+        "sided_errors": 0,
+        "legal": 20,
+        "candidates": 16,
+        "cases": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 4
+        },
+        "median_ms": 1.6320501454174519,
+        "p95_ms": 1.7782199429348111
+      },
+      "quadruped": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 40,
+        "accepted": 40,
+        "correct_chains": 16,
+        "chains": 16,
+        "sign_correct": 40,
+        "sided_errors": 0,
+        "legal": 40,
+        "candidates": 64,
+        "cases": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 4
+        },
+        "median_ms": 2.4280499201267958,
+        "p95_ms": 2.7025199960917234
+      },
+      "all": {
+        "tp": 100,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 100,
+        "accepted": 100,
+        "correct_chains": 40,
+        "chains": 40,
+        "sign_correct": 100,
+        "sided_errors": 0,
+        "legal": 100,
+        "candidates": 144,
+        "cases": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 12
+        },
+        "median_ms": 2.2267999593168497,
+        "p95_ms": 2.8903349768370385
+      }
+    },
+    "holdout_named": {
+      "humanoid": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 40,
+        "accepted": 40,
+        "correct_chains": 16,
+        "chains": 16,
+        "sign_correct": 40,
+        "sided_errors": 0,
+        "legal": 40,
+        "candidates": 64,
+        "cases": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 4
+        },
+        "median_ms": 2.2046498488634825,
+        "p95_ms": 2.561180223710835
+      },
+      "avian": {
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 20,
+        "accepted": 20,
+        "correct_chains": 8,
+        "chains": 8,
+        "sign_correct": 20,
+        "sided_errors": 0,
+        "legal": 20,
+        "candidates": 16,
+        "cases": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 4
+        },
+        "median_ms": 1.430249772965908,
+        "p95_ms": 1.5525698196142912
+      },
+      "quadruped": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 40,
+        "accepted": 40,
+        "correct_chains": 16,
+        "chains": 16,
+        "sign_correct": 40,
+        "sided_errors": 0,
+        "legal": 40,
+        "candidates": 64,
+        "cases": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 4
+        },
+        "median_ms": 2.363049890846014,
+        "p95_ms": 2.8150499798357487
+      },
+      "all": {
+        "tp": 100,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 100,
+        "accepted": 100,
+        "correct_chains": 40,
+        "chains": 40,
+        "sign_correct": 100,
+        "sided_errors": 0,
+        "legal": 100,
+        "candidates": 144,
+        "cases": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 12
+        },
+        "median_ms": 2.060099970549345,
+        "p95_ms": 2.7206451632082462
+      }
+    },
+    "real_rig_anonymous": {
+      "humanoid": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 6,
+        "accepted": 6,
+        "correct_chains": 3,
+        "chains": 3,
+        "sign_correct": 6,
+        "sided_errors": 0,
+        "legal": 6,
+        "candidates": 9,
+        "cases": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 1
+        },
+        "median_ms": 2.7065002359449863,
+        "p95_ms": 2.7065002359449863
+      },
+      "avian": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 4,
+        "accepted": 4,
+        "correct_chains": 2,
+        "chains": 2,
+        "sign_correct": 4,
+        "sided_errors": 0,
+        "legal": 4,
+        "candidates": 4,
+        "cases": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 1
+        },
+        "median_ms": 2.3610000498592854,
+        "p95_ms": 2.3610000498592854
+      },
+      "quadruped": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 8,
+        "accepted": 8,
+        "correct_chains": 4,
+        "chains": 4,
+        "sign_correct": 8,
+        "sided_errors": 0,
+        "legal": 8,
+        "candidates": 16,
+        "cases": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 1
+        },
+        "median_ms": 2.352300100028515,
+        "p95_ms": 2.352300100028515
+      },
+      "all": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 18,
+        "accepted": 18,
+        "correct_chains": 9,
+        "chains": 9,
+        "sign_correct": 18,
+        "sided_errors": 0,
+        "legal": 18,
+        "candidates": 29,
+        "cases": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 3
+        },
+        "median_ms": 2.3610000498592854,
+        "p95_ms": 2.6719502173364162
+      }
+    },
+    "real_rig_named": {
+      "humanoid": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 6,
+        "accepted": 6,
+        "correct_chains": 3,
+        "chains": 3,
+        "sign_correct": 6,
+        "sided_errors": 0,
+        "legal": 6,
+        "candidates": 9,
+        "cases": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 1
+        },
+        "median_ms": 2.769999671727419,
+        "p95_ms": 2.769999671727419
+      },
+      "avian": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 4,
+        "accepted": 4,
+        "correct_chains": 2,
+        "chains": 2,
+        "sign_correct": 4,
+        "sided_errors": 0,
+        "legal": 4,
+        "candidates": 4,
+        "cases": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 1
+        },
+        "median_ms": 2.893999684602022,
+        "p95_ms": 2.893999684602022
+      },
+      "quadruped": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 8,
+        "accepted": 8,
+        "correct_chains": 4,
+        "chains": 4,
+        "sign_correct": 8,
+        "sided_errors": 0,
+        "legal": 8,
+        "candidates": 16,
+        "cases": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 1
+        },
+        "median_ms": 2.2422000765800476,
+        "p95_ms": 2.2422000765800476
+      },
+      "all": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "eligible": 18,
+        "accepted": 18,
+        "correct_chains": 9,
+        "chains": 9,
+        "sign_correct": 18,
+        "sided_errors": 0,
+        "legal": 18,
+        "candidates": 29,
+        "cases": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "chain_accuracy": 1.0,
+        "coverage": 1.0,
+        "sign_accuracy": 1.0,
+        "legality": 1.0,
+        "statuses": {
+          "ACCEPTED": 3
+        },
+        "median_ms": 2.769999671727419,
+        "p95_ms": 2.881599683314562
+      }
+    }
+  },
+  "independent_synthetic_holdout": 12,
+  "negative": 15,
+  "safe": 15,
+  "invariance": {
+    "anonymous": [
+      12,
+      12
+    ],
+    "auxiliary": [
+      12,
+      12
+    ],
+    "permutation": [
+      12,
+      12
+    ],
+    "pose": [
+      12,
+      12
+    ],
+    "repeat": [
+      12,
+      12
+    ],
+    "rest_rotation": [
+      12,
+      12
+    ],
+    "rigid": [
+      12,
+      12
+    ],
+    "scale": [
+      12,
+      12
+    ]
+  },
+  "real_rig_ms": {
+    "n": 60,
+    "median": 2.6013501919806004,
+    "p95": 3.338175220414996
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "ProxySpec",
+  "proxy_id": "b9a9119d81",
+  "part_ids": [
+    "a96205b932",
+    "df6b83cafd",
+    "daa09ac018",
+    "75a0a53907",
+    "d959ea4cbc"
+  ],
+  "part_names": [
+    "body",
+    "left_wing",
+    "left_wing",
+    "right_wing",
+    "right_wing"
+  ],
+  "connections": [
+    [
+      "a96205b932",
+      "df6b83cafd"
+    ],
+    [
+      "df6b83cafd",
+      "daa09ac018"
+    ],
+    [
+      "a96205b932",
+      "75a0a53907"
+    ],
+    [
+      "75a0a53907",
+      "d959ea4cbc"
+    ]
+  ],
+  "topology_complete": true,
+  "frame_spec": {
+    "handedness": "right",
+    "up": "+Y",
+    "forward": "+Z",
+    "length_unit": "BU",
+    "scale": 1.0,
+    "quat_order": "wxyz",
+    "rest_convention": "identity_world_aligned",
+    "notes": ""
+  },
+  "calibration_pose": "standing",
+  "anchors": {},
+  "metadata": {}
+}

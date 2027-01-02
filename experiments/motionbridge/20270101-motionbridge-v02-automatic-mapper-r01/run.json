@@ -1,0 +1,52 @@
+{
+  "experiment_id": "20270101-motionbridge-v02-automatic-mapper-r01",
+  "run_id": "20270101-motionbridge-v02-automatic-mapper-r01",
+  "title": "MotionBridge v0.2 自动功能链映射与跨形态工程验收",
+  "date": "2027-01-01",
+  "module": "motionbridge",
+  "project": "motionbridge",
+  "baseline": "20261226-motionbridge-v01-r01",
+  "code_version": "323b79a57ee287d12c3b5ecfc56d35c3641358b3",
+  "status": "待复核",
+  "summary": "CORE PASS / physical BLOCKED。匿名合成留出 100/100，实拍人形回归 9/9，鸟类与四足为真实 rig 加数字代理。缺少鸟形实物拍摄和人工复核。",
+  "primary_preview": "previews/avian.svg",
+  "feishu_drive": {
+    "folder_url": "",
+    "files": [],
+    "note": "本地档案。storage=github 仅为未忽略文件分类，未推送。"
+  },
+  "feishu_task_id": null,
+  "worktree": "inputs/before.txt",
+  "code_inventory": "config/code_and_inputs.json",
+  "assets": [
+    "inputs/INVENTORY.json",
+    "inputs/resolved_assets.json"
+  ],
+  "evaluation": "metrics/mapping_summary.json",
+  "seed": 42,
+  "model": "TopX Llama3 NF4 semantic cache",
+  "prompt": "An object flaps its wings in place.",
+  "model_window": [
+    0,
+    60
+  ],
+  "fps": 30,
+  "legacy_frames": [
+    129,
+    176,
+    221
+  ],
+  "interval": "digital=1; human=frame_mapping.json",
+  "execution": {
+    "technical": "PASS",
+    "physical": "BLOCKED",
+    "overall": "PARTIAL"
+  },
+  "commands": "COMMANDS.md",
+  "outputs": [
+    "runs",
+    "outputs",
+    "metrics",
+    "previews"
+  ]
+}

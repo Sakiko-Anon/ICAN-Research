@@ -1,4 +1,4 @@
-"""MotionBridge v0.1 — Common motion intermediate layer for proxy-driven 3D skeletal animation."""
+"""MotionBridge — Common motion intermediate layer for proxy-driven 3D skeletal animation."""
 
 from motionbridge.schema.condition import MotionCondition
 from motionbridge.schema.mapping import (
@@ -12,7 +12,7 @@ from motionbridge.schema.result import MotionInitialPose, MotionResult
 from motionbridge.schema.rig import FrameSpec, ProxySpec, SkeletonSpec
 from motionbridge.schema.validation import ValidationError
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",

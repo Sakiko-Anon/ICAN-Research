@@ -1,0 +1,75 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "ProxySpec",
+  "proxy_id": "8dabbd5eb2",
+  "part_ids": [
+    "3584aa35f0",
+    "11c55e666e",
+    "5c10f07274",
+    "2f66c5cd9b",
+    "8d637c5138",
+    "c7e1b35878",
+    "13025af287",
+    "bdc690af2d",
+    "06f8078580"
+  ],
+  "part_names": [
+    "body",
+    "left_front",
+    "left_front",
+    "right_front",
+    "right_front",
+    "left_hind",
+    "left_hind",
+    "right_hind",
+    "right_hind"
+  ],
+  "connections": [
+    [
+      "3584aa35f0",
+      "11c55e666e"
+    ],
+    [
+      "11c55e666e",
+      "5c10f07274"
+    ],
+    [
+      "3584aa35f0",
+      "2f66c5cd9b"
+    ],
+    [
+      "2f66c5cd9b",
+      "8d637c5138"
+    ],
+    [
+      "3584aa35f0",
+      "c7e1b35878"
+    ],
+    [
+      "c7e1b35878",
+      "13025af287"
+    ],
+    [
+      "3584aa35f0",
+      "bdc690af2d"
+    ],
+    [
+      "bdc690af2d",
+      "06f8078580"
+    ]
+  ],
+  "topology_complete": true,
+  "frame_spec": {
+    "handedness": "right",
+    "up": "+Y",
+    "forward": "+Z",
+    "length_unit": "BU",
+    "scale": 1.0,
+    "quat_order": "wxyz",
+    "rest_convention": "identity_world_aligned",
+    "notes": ""
+  },
+  "calibration_pose": "standing",
+  "anchors": {},
+  "metadata": {}
+}

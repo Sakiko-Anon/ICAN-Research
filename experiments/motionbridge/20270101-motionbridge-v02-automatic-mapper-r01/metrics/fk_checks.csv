@@ -1,0 +1,10 @@
+case,backend,rest_delta_max_deg,fk_recompute_max,frames,edges,visible_directions,twist_observed
+avian,deterministic,1.005870448530676e-14,0.0,60,4,240,0
+avian,topx,2.6764419614312777e-14,1.9836985815319826e-15,60,4,240,0
+extra,deterministic,1.4226650776754478e-14,0.0,60,8,480,0
+gap,deterministic,1.005870448530676e-14,0.0,60,4,223,0
+humanoid,deterministic,1.272221899018335e-14,0.0,60,2,120,0
+humanoid,topx,2.6991607368170486e-14,8.455206652451151e-16,60,2,120,0
+left,deterministic,9.022831463520013e-15,0.0,60,4,240,0
+quadruped,deterministic,1.4226650776754478e-14,0.0,60,8,480,0
+right,deterministic,1.005870448530676e-14,0.0,60,4,240,0

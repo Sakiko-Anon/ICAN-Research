@@ -1,0 +1,63 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "ProxySpec",
+  "proxy_id": "registered_mannequin",
+  "part_ids": [
+    "5f43fed1ae",
+    "69c180dc7d",
+    "ed943ebcaf",
+    "64f9786b0a",
+    "3de0b826da",
+    "042be60857",
+    "8c2f3b88c3"
+  ],
+  "part_names": [
+    "5f43fed1ae",
+    "69c180dc7d",
+    "ed943ebcaf",
+    "64f9786b0a",
+    "3de0b826da",
+    "042be60857",
+    "8c2f3b88c3"
+  ],
+  "connections": [
+    [
+      "5f43fed1ae",
+      "69c180dc7d"
+    ],
+    [
+      "69c180dc7d",
+      "ed943ebcaf"
+    ],
+    [
+      "5f43fed1ae",
+      "64f9786b0a"
+    ],
+    [
+      "64f9786b0a",
+      "3de0b826da"
+    ],
+    [
+      "5f43fed1ae",
+      "042be60857"
+    ],
+    [
+      "042be60857",
+      "8c2f3b88c3"
+    ]
+  ],
+  "topology_complete": false,
+  "frame_spec": {
+    "handedness": "right",
+    "up": "+Y",
+    "forward": "+Z",
+    "length_unit": "uncalibrated_pi3",
+    "scale": 1.0,
+    "quat_order": "wxyz",
+    "rest_convention": "identity_world_aligned",
+    "notes": ""
+  },
+  "calibration_pose": "standing",
+  "anchors": {},
+  "metadata": {}
+}

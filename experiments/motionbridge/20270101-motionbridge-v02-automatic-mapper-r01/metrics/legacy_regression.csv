@@ -1,0 +1,10 @@
+video,method,frames,condition_equal,fk_rms,rot_deg,bone_max,passed
+standing-lifting_arm,direct_ik,129,True,0.0,0.0,1.6653345369377348e-16,True
+standing-lifting_arm,slerp,129,True,0.0,0.0,1.942890293094024e-16,True
+standing-lifting_arm,pchip,129,True,0.0,0.0,1.6653345369377348e-16,True
+standing-leg-knee,direct_ik,176,True,0.0,0.0,3.3306690738754696e-16,True
+standing-leg-knee,slerp,176,True,0.0,0.0,3.3306690738754696e-16,True
+standing-leg-knee,pchip,176,True,0.0,0.0,2.7755575615628914e-16,True
+tpose-arms,direct_ik,221,True,0.0,0.0,2.498001805406602e-16,True
+tpose-arms,slerp,221,True,0.0,0.0,2.498001805406602e-16,True
+tpose-arms,pchip,221,True,0.0,0.0,2.220446049250313e-16,True

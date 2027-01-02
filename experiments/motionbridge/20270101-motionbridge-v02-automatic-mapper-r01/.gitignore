@@ -1,0 +1,12 @@
+# Rebuildable local intermediates and superseded pilot views.
+/outputs/avian_det/
+/outputs/*/_blender_job.json
+/outputs/*/preview_f*.png
+!/outputs/bird_topx02/preview_f020.png
+/runs/*/*/result/
+/runs/*/prep/observation/
+/runs/*/prep/condition/
+/runs/*/prep/initial_pose/
+/intermediate/pilot/
+/intermediate/cpu_demo/
+/*.patch

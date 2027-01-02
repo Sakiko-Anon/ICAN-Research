@@ -110,8 +110,13 @@ def import_skeleton_from_topx_npz(
     with np.load(p, allow_pickle=False) as z:
         joint_names = [str(x) for x in z["joint_names"].tolist()]
         parents = z["parents"].astype(np.int32)
-        tpos_offsets = z["tpos_offsets"].astype(np.float64)
         P_rest = z["P_rest_global"].astype(np.float64)
+        # Continuation-frame rigs can omit the canonical world-aligned offsets.
+        if "tpos_offsets" in z:
+            tpos_offsets = z["tpos_offsets"].astype(np.float64)
+        else:
+            tpos_offsets = P_rest - P_rest[parents]
+            tpos_offsets[parents < 0] = 0
         J = len(joint_names)
         rest_local_rot = np.zeros((J, 4), dtype=np.float64)
         rest_local_rot[:, 0] = 1.0  # identity in canonical world-aligned tpos_offsets frame

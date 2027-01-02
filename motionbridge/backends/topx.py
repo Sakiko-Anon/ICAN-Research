@@ -186,6 +186,8 @@ class TopXAdapter(MotionBackend):
 
         if use_text:
             if text_emb_path is None or not text_emb_path.is_file():
+                if "automatic" in condition.mapping_ref:
+                    missing_assets.append(f"text_emb_npy={text_emb_path}")
                 warnings.append(
                     f"use_text_prompt=True but text_emb_npy not found ({text_emb_path}); will fall back to zero_text_emb if available."
                 )

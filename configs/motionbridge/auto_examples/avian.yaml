@@ -1,0 +1,41 @@
+assets_root: .
+proxy: configs/motionbridge/registrations/avian_proxy.json
+mapping:
+  mode: automatic
+  registration: configs/motionbridge/registrations/avian.json
+  morphology: avian
+  use_names: false
+  fixed_body: true
+policy:
+  mode: dense
+  target_fps: 30
+  root_policy: reference_pose
+  unobserved_limb_policy: unconstrained
+  assume_neutral_twist_for_lock: true
+  lock_derived_positions: true
+  action_description: An object flaps its wings in place.
+initial_pose:
+  method: pchip
+backends:
+  deterministic:
+    method: pchip
+  topx:
+    conda_env: null
+    seed: 42
+    steps: 50
+    t_start: 0.75
+    cfg_text: 2.0
+    use_text_prompt: true
+    topx_repo: topx/TopX-OOD-Code
+    checkpoint_path: topx/models/topx.pt
+    rig_cache_npz: experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/embeddings/rigs/bird_rig.npz
+    joint_sem_npy: experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/embeddings/nf4_gpu/rigs/bird_joint_sem.npy
+    text_emb_npy: experiments/Box2TopX/20261222-topx-semantic-encoding-llama3-r01/embeddings/nf4_gpu/captions/bird_flap.npy
+    python_executable: D:/Python/envs/transformer-learning/Scripts/python.exe
+target: configs/motionbridge/auto_examples/bird.json
+input:
+  path: configs/motionbridge/auto_examples/observations/async
+  source_type: bundle
+export:
+  rig_asset: provided_models/Bird Rig/bird.glb
+

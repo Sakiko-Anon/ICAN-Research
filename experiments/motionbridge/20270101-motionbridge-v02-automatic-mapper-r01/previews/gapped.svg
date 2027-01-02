@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="442" viewBox="0 0 940 442">
+<rect width="100%" height="100%" fill="#fbfaf6"/>
+<text x="24" y="30" font-family="sans-serif" font-size="15" fill="#203044">Registered segments · L / U / F</text>
+<text x="494" y="30" font-family="sans-serif" font-size="15" fill="#203044">Target rig · grey = free</text>
+<text x="26" y="398" font-family="sans-serif" font-size="15" fill="#00776b">right_wing</text>
+<text x="26" y="425" font-family="sans-serif" font-size="15" fill="#203044">PARTIAL   UNSUPPORTED_GAPPED_CHAIN</text>
+<path d="M279.90,184.91 L343.67,195.54" stroke="#aeb9bf" stroke-width="2" stroke-linecap="round"/><circle cx="279.90" cy="184.91" r="3" fill="#253442"/>
+<path d="M343.67,195.54 L424.00,208.94" stroke="#aeb9bf" stroke-width="2" stroke-linecap="round"/><circle cx="343.67" cy="195.54" r="3" fill="#253442"/>
+<path d="M185.29,184.91 L116.54,196.97" stroke="#00776b" stroke-width="5" stroke-linecap="round"/><circle cx="185.29" cy="184.91" r="3" fill="#253442"/>
+<path d="M116.54,196.97 L36.00,211.09" stroke="#00776b" stroke-width="5" stroke-linecap="round"/><circle cx="116.54" cy="196.97" r="3" fill="#253442"/>
+<path d="M695.97,263.01 L695.97,132.99" stroke="#aeb9bf" stroke-width="2" stroke-linecap="round"/><circle cx="695.97" cy="263.01" r="3" fill="#253442"/>
+<path d="M695.97,132.99 L730.65,132.99" stroke="#aeb9bf" stroke-width="2" stroke-linecap="round"/><circle cx="695.97" cy="132.99" r="3" fill="#253442"/>
+<path d="M730.65,132.99 L824.44,152.08" stroke="#aeb9bf" stroke-width="2" stroke-linecap="round"/><circle cx="730.65" cy="132.99" r="3" fill="#253442"/>
+<path d="M825.31,152.08 L896.00,163.67" stroke="#aeb9bf" stroke-width="2" stroke-linecap="round"/><circle cx="825.31" cy="152.08" r="3" fill="#253442"/>
+<path d="M695.97,132.99 L661.30,132.99" stroke="#aeb9bf" stroke-width="2" stroke-linecap="round"/><circle cx="695.97" cy="132.99" r="3" fill="#253442"/>
+<path d="M661.30,132.99 L589.64,141.85" stroke="#00776b" stroke-width="5" stroke-linecap="round"/><circle cx="661.30" cy="132.99" r="3" fill="#253442"/>
+<path d="M589.64,141.85 L508.00,142.12" stroke="#00776b" stroke-width="5" stroke-linecap="round"/><circle cx="589.64" cy="141.85" r="3" fill="#253442"/>
+<path d="M824.44,152.08 L825.31,152.08" stroke="#aeb9bf" stroke-width="2" stroke-linecap="round"/><circle cx="824.44" cy="152.08" r="3" fill="#253442"/>
+<path d="M42 350h28 M42 350v-27 M42 350l17 15" stroke="#253442" fill="none"/>
+<text x="74" y="354" font-family="sans-serif" font-size="15" fill="#203044">L</text>
+<text x="37" y="317" font-family="sans-serif" font-size="15" fill="#203044">U</text>
+<text x="62" y="376" font-family="sans-serif" font-size="15" fill="#203044">F</text>
+</svg>

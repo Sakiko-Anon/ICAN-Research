@@ -1,0 +1,2069 @@
+{
+  "experiment_id": "20270101-motionbridge-v02-automatic-mapper-r01",
+  "run_id": "20270101-motionbridge-v02-automatic-mapper-r01",
+  "title": "MotionBridge v0.2 自动功能链映射与跨形态工程验收",
+  "date": "2027-01-01",
+  "module": "motionbridge",
+  "project": "motionbridge",
+  "baseline": "20261226-motionbridge-v01-r01",
+  "code_version": "323b79a57ee287d12c3b5ecfc56d35c3641358b3",
+  "status": "待复核",
+  "summary": "CORE PASS / physical BLOCKED。匿名合成留出 100/100，实拍人形回归 9/9，鸟类与四足为真实 rig 加数字代理。缺少鸟形实物拍摄和人工复核。",
+  "primary_preview": "previews/avian.svg",
+  "feishu_drive": {
+    "folder_url": "",
+    "files": [],
+    "note": "本地档案。storage=github 仅为未忽略文件分类，未推送。"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "size_bytes": 325,
+      "storage": "github",
+      "sha256": "400974c8f12ee70c0be6ee2629934350d62612506b5faf6265078d41400db4e6"
+    },
+    {
+      "path": "COMMANDS.md",
+      "size_bytes": 3973,
+      "storage": "github",
+      "sha256": "9bda18af3b32b838f16e881d553d2de1f824977ccb78ab8355fb820fd3beff72"
+    },
+    {
+      "path": "config/code_and_inputs.json",
+      "size_bytes": 13011,
+      "storage": "github",
+      "sha256": "0585dae7da9cf2a0c66e9335f8b0accfe47149cea02c7dcdf611fc6fec595414"
+    },
+    {
+      "path": "config/freeze.json",
+      "size_bytes": 1875,
+      "storage": "github",
+      "sha256": "e5c6e5ef53f8f4d99a4fff9a5cb1f2d26805601c6e1fbcdad06fcdd6e7c96ea3"
+    },
+    {
+      "path": "FAILURE_ANALYSIS.md",
+      "size_bytes": 2880,
+      "storage": "github",
+      "sha256": "dfe03cb7807ebb6b0a80a3837387a0a808cba4a0827bd97cb78260a66c12d39d"
+    },
+    {
+      "path": "ground_truth/avian.json",
+      "size_bytes": 512,
+      "storage": "github",
+      "sha256": "75920071e05c45d8e232f2532b335f4934961e45159f372e6d2b08ac36775b97"
+    },
+    {
+      "path": "ground_truth/avian_0.json",
+      "size_bytes": 528,
+      "storage": "github",
+      "sha256": "fbcd85e729fe2559d9059ed362d7d38823119142b55403beed780f232ec5f51d"
+    },
+    {
+      "path": "ground_truth/avian_1.json",
+      "size_bytes": 528,
+      "storage": "github",
+      "sha256": "8fd8f1a877b1002bda0c8e4f02b6a7b7e115b9a5b7a2054833e2fb98f09938e0"
+    },
+    {
+      "path": "ground_truth/avian_2.json",
+      "size_bytes": 791,
+      "storage": "github",
+      "sha256": "12d8efd8ac5e71c3545018cbc1aea3271eecc1b35e146fccedad4b0f721a49de"
+    },
+    {
+      "path": "ground_truth/avian_3.json",
+      "size_bytes": 529,
+      "storage": "github",
+      "sha256": "61225d42ea828c3cc3a437ad089602927d1aed970da977aec0c6b05db6e29b42"
+    },
+    {
+      "path": "ground_truth/avian_4.json",
+      "size_bytes": 791,
+      "storage": "github",
+      "sha256": "23c098d81a7218828ad469147368d412723540e591bd55ffc19d42d192d1195a"
+    },
+    {
+      "path": "ground_truth/avian_5.json",
+      "size_bytes": 529,
+      "storage": "github",
+      "sha256": "954d3f73b7068eba822dd9a0f943cd7526994dfb4de8d8740695b809bcfd7422"
+    },
+    {
+      "path": "ground_truth/historic.json",
+      "size_bytes": 908,
+      "storage": "github",
+      "sha256": "5570a3176a51506ae3dca8265607b4d34d51d98020b1063202c14e2af3c6892e"
+    },
+    {
+      "path": "ground_truth/humanoid_0.json",
+      "size_bytes": 1048,
+      "storage": "github",
+      "sha256": "41787e2b19c57a703444869afe1fa254984552b996a0d46c58523da56be62b00"
+    },
+    {
+      "path": "ground_truth/humanoid_1.json",
+      "size_bytes": 1045,
+      "storage": "github",
+      "sha256": "56de7f75a3eae424743a73f0127521c741481aaf818f5cb8b91fc781bc9e6a94"
+    },
+    {
+      "path": "ground_truth/humanoid_2.json",
+      "size_bytes": 1565,
+      "storage": "github",
+      "sha256": "65e325a8713c3733afe6261d11eceef112a0a3e9e30dab32b4fb447f39815e4f"
+    },
+    {
+      "path": "ground_truth/humanoid_3.json",
+      "size_bytes": 1046,
+      "storage": "github",
+      "sha256": "35f0725da59dc654c3f393e67f8a814b40582adca6e85b39421080293401dade"
+    },
+    {
+      "path": "ground_truth/humanoid_4.json",
+      "size_bytes": 1566,
+      "storage": "github",
+      "sha256": "7506eec252f9825cbd3d803123663b29712944d2ce89b4c02c285a8cdd48983e"
+    },
+    {
+      "path": "ground_truth/humanoid_5.json",
+      "size_bytes": 1045,
+      "storage": "github",
+      "sha256": "02e249732f58b4694c83845dddde56ceafb37a4b88a4dfe681b86d24978e69be"
+    },
+    {
+      "path": "ground_truth/quadruped.json",
+      "size_bytes": 1086,
+      "storage": "github",
+      "sha256": "bdd36cf0f3ccb1b193b55002ac693526683904af9ad6f3dfdba7a6075ed0dd19"
+    },
+    {
+      "path": "ground_truth/quadruped_0.json",
+      "size_bytes": 1058,
+      "storage": "github",
+      "sha256": "5c808aa812175f068c936cb74e0c461fc8246a1b88a5100be392c1d56f18a76b"
+    },
+    {
+      "path": "ground_truth/quadruped_1.json",
+      "size_bytes": 1059,
+      "storage": "github",
+      "sha256": "81fc64ff46ce69535a2c6bfc006c4763582389a7c7860029a5943293cefd0af9"
+    },
+    {
+      "path": "ground_truth/quadruped_2.json",
+      "size_bytes": 1583,
+      "storage": "github",
+      "sha256": "617590bf730f399bec6554955b1577828e89828b1a40b357165c10bb8ad57df9"
+    },
+    {
+      "path": "ground_truth/quadruped_3.json",
+      "size_bytes": 1058,
+      "storage": "github",
+      "sha256": "b090c1678d6f4ae44aecba92b1f4db17a77f26622202ac6008bff472a6a13c14"
+    },
+    {
+      "path": "ground_truth/quadruped_4.json",
+      "size_bytes": 1584,
+      "storage": "github",
+      "sha256": "34378ed82c986a7d056c11dd97de54d55df330d97b907cbee2f774305db1f67a"
+    },
+    {
+      "path": "ground_truth/quadruped_5.json",
+      "size_bytes": 1058,
+      "storage": "github",
+      "sha256": "975f992f680808739a01d2a44c6f725d7228a980811fd319ab2365eb922f196b"
+    },
+    {
+      "path": "inputs/aliases.json",
+      "size_bytes": 232,
+      "storage": "github",
+      "sha256": "02b8a4f0321955791a23adbe2c866a75816afde1ec0bc671488414f23fa73a7d"
+    },
+    {
+      "path": "inputs/avian_0.json",
+      "size_bytes": 6438,
+      "storage": "github",
+      "sha256": "15db805a80986924a2675bf21a0e03144dd1536e385c8e0eaf0182f4bde351bf"
+    },
+    {
+      "path": "inputs/avian_1.json",
+      "size_bytes": 7178,
+      "storage": "github",
+      "sha256": "300c53c74aa0206bc8c834e01e2fd6396ddbb0d1c5bf5dea8fb9b83f770ae43c"
+    },
+    {
+      "path": "inputs/avian_2.json",
+      "size_bytes": 8771,
+      "storage": "github",
+      "sha256": "42c366432630a0fb2ed99bb0fc780f0626a0761a24d8c920c2608251c5ef6cb8"
+    },
+    {
+      "path": "inputs/avian_3.json",
+      "size_bytes": 7330,
+      "storage": "github",
+      "sha256": "37d559cd41505e7cdea09503160b11d6d1c5d291cd0ca06488e55fc6d048befc"
+    },
+    {
+      "path": "inputs/avian_4.json",
+      "size_bytes": 9892,
+      "storage": "github",
+      "sha256": "2e014829eee423f1dcd78ed703d873ccdc45154e3a58bdf44c993086ee92e3ad"
+    },
+    {
+      "path": "inputs/avian_5.json",
+      "size_bytes": 9938,
+      "storage": "github",
+      "sha256": "3c888cdb06a6517de0dfded1bfe9c2fcd6f4676db1343a34320f10f2f28b0c3a"
+    },
+    {
+      "path": "inputs/before.txt",
+      "size_bytes": 8964,
+      "storage": "github",
+      "sha256": "c8e7e61e098359f20ac1194c7b8843c3d5ef344a177b51643d550ec520a102af"
+    },
+    {
+      "path": "inputs/humanoid_0.json",
+      "size_bytes": 10422,
+      "storage": "github",
+      "sha256": "3761c5105c05bb46b2d7559049c3613847a6e598bed0190bfb56d05d23f2cc74"
+    },
+    {
+      "path": "inputs/humanoid_1.json",
+      "size_bytes": 11676,
+      "storage": "github",
+      "sha256": "3ad144a59decd6e8fcf91860f809ee5baf7563d2d47d75df0b14ac84f30dbad6"
+    },
+    {
+      "path": "inputs/humanoid_2.json",
+      "size_bytes": 14550,
+      "storage": "github",
+      "sha256": "6cc02cba0889ffb61e10b1958089bf8409e8338d17642d02fcbfc64f2cc7166f"
+    },
+    {
+      "path": "inputs/humanoid_3.json",
+      "size_bytes": 11953,
+      "storage": "github",
+      "sha256": "1ef5fab1fb30dc4e9b16ab5d4b8fece25de4dcf0e916ec132e6d4fb5892a31e8"
+    },
+    {
+      "path": "inputs/humanoid_4.json",
+      "size_bytes": 16819,
+      "storage": "github",
+      "sha256": "38f2c20e6477e00a3c9d5fce0e99308e3c90dbd67a07adffb7895ed47c432a61"
+    },
+    {
+      "path": "inputs/humanoid_5.json",
+      "size_bytes": 16301,
+      "storage": "github",
+      "sha256": "acaf4a470cf37b387deceb7b21a4e0ecaf5ed8b6c0b70f526f74a354efadbbd0"
+    },
+    {
+      "path": "inputs/INVENTORY.json",
+      "size_bytes": 4538,
+      "storage": "github",
+      "sha256": "b64cdcfe8d0522352df6206ae289962c24c74464d94fc033ce276eaadc4f1360"
+    },
+    {
+      "path": "inputs/quadruped_0.json",
+      "size_bytes": 10481,
+      "storage": "github",
+      "sha256": "a810bed76fe05aab2a15c49dcb106ca530aeaec78a6d5b5f2e73a18b10127cd2"
+    },
+    {
+      "path": "inputs/quadruped_1.json",
+      "size_bytes": 11750,
+      "storage": "github",
+      "sha256": "501cb0b9bed990fada2faddc6522dfa7cbc38f67cb1205565ab03b6e11e4b3f2"
+    },
+    {
+      "path": "inputs/quadruped_2.json",
+      "size_bytes": 14613,
+      "storage": "github",
+      "sha256": "417040993d467c28387f8eec30f3ee5bd24795674e723e2f48b5934b0d52fc5a"
+    },
+    {
+      "path": "inputs/quadruped_3.json",
+      "size_bytes": 12002,
+      "storage": "github",
+      "sha256": "3dadb2650071cd1f2e4d1a1a4e331b00e698fa98426d3b408c155d5c9378b2bd"
+    },
+    {
+      "path": "inputs/quadruped_4.json",
+      "size_bytes": 16903,
+      "storage": "github",
+      "sha256": "201a47f9acb9ffb062040349dbf6f7d909f10917d1426effeb8888a3a5427c11"
+    },
+    {
+      "path": "inputs/quadruped_5.json",
+      "size_bytes": 16357,
+      "storage": "github",
+      "sha256": "f3c7d7fa55f28371fc0e7d4ba109fb297dedefe27d1143fb6c2d3778018eaee1"
+    },
+    {
+      "path": "inputs/resolved_assets.json",
+      "size_bytes": 3036,
+      "storage": "github",
+      "sha256": "4c3640636863a5152c2c77cd9a3f1ae3d1ad594b0a382a41a018ff29786068b1"
+    },
+    {
+      "path": "intermediate/cpu_demo/config.json",
+      "size_bytes": 871,
+      "storage": "local_or_drive",
+      "sha256": "77ad78047ab01845107484dac4a1ffa340af35f0482e798dffe0fd4927c1c28e"
+    },
+    {
+      "path": "intermediate/cpu_demo/det/backend_dry_run.json",
+      "size_bytes": 610,
+      "storage": "local_or_drive",
+      "sha256": "8cb82a3fa23cc688b490b6e573ed5f646077008603b9dcbcc31fd80b5fcc7461"
+    },
+    {
+      "path": "intermediate/cpu_demo/det/motion.npz",
+      "size_bytes": 19670,
+      "storage": "local_or_drive",
+      "sha256": "95894521004cef795e9ea5f365680faf2e6ba2f7bfb7dc7869ce5b4ac06c4324"
+    },
+    {
+      "path": "intermediate/cpu_demo/det/result/arrays.npz",
+      "size_bytes": 14476,
+      "storage": "local_or_drive",
+      "sha256": "e44f65eaf901567d0f89a1383df077ecac0d5cfa90b57a053ac9c2c0da1fbf3a"
+    },
+    {
+      "path": "intermediate/cpu_demo/det/result/metadata.json",
+      "size_bytes": 4008,
+      "storage": "local_or_drive",
+      "sha256": "4d83583dec1f38905c9c5bc69785445dfc322a87aba5698ac8455443b3fe95b1"
+    },
+    {
+      "path": "intermediate/cpu_demo/det/run_record.json",
+      "size_bytes": 2235,
+      "storage": "local_or_drive",
+      "sha256": "45949a487f6cd283fbf7098404f0cddf47e630cf9a8b05d3b6e2a5e6ef9ae8a5"
+    },
+    {
+      "path": "intermediate/cpu_demo/map/candidates.json",
+      "size_bytes": 3241,
+      "storage": "local_or_drive",
+      "sha256": "c1c6ce9f6cef19c1c263f844a9c87ba83cb98a11d7df3f35fea2dda01fa1d934"
+    },
+    {
+      "path": "intermediate/cpu_demo/map/mapping.json",
+      "size_bytes": 3702,
+      "storage": "local_or_drive",
+      "sha256": "f524cc55cb183a7c0e373472b67377109a1b7eafa26c002f11d192fc4f7307c5"
+    },
+    {
+      "path": "intermediate/cpu_demo/map/mapping.svg",
+      "size_bytes": 3150,
+      "storage": "local_or_drive",
+      "sha256": "7d2aa9999935be1ea1adfb9a04d93e3bb8b26759127d8aa1a41d519c9cc0cec5"
+    },
+    {
+      "path": "intermediate/cpu_demo/map/mapping_audit.json",
+      "size_bytes": 7983,
+      "storage": "local_or_drive",
+      "sha256": "7d64eee7d6a33391126071798d613a1956552c77d38b6d4019b9be96ba286aed"
+    },
+    {
+      "path": "intermediate/cpu_demo/observation/arrays.npz",
+      "size_bytes": 5448,
+      "storage": "local_or_drive",
+      "sha256": "2796685a1750c1ce32b97e865adf020db596bfdc1eba6960cfccb2860982068b"
+    },
+    {
+      "path": "intermediate/cpu_demo/observation/metadata.json",
+      "size_bytes": 1959,
+      "storage": "local_or_drive",
+      "sha256": "b3488d5cbc9d84f9b7922d85fb0dfecc1a1fcbba14239ac362c7d59ad4703540"
+    },
+    {
+      "path": "intermediate/cpu_demo/prepare/candidates.json",
+      "size_bytes": 3241,
+      "storage": "local_or_drive",
+      "sha256": "c1c6ce9f6cef19c1c263f844a9c87ba83cb98a11d7df3f35fea2dda01fa1d934"
+    },
+    {
+      "path": "intermediate/cpu_demo/prepare/condition/arrays.npz",
+      "size_bytes": 23827,
+      "storage": "local_or_drive",
+      "sha256": "7f0d9a03fef21b095382af16a4b047aa1df881017d077d2d2070e6773a45fc65"
+    },
+    {
+      "path": "intermediate/cpu_demo/prepare/condition/metadata.json",
+      "size_bytes": 8382,
+      "storage": "local_or_drive",
+      "sha256": "df7aed7750c28f0a908774a78ef6e0057e526b5e41abb64a53d9804e2742cf43"
+    },
+    {
+      "path": "intermediate/cpu_demo/prepare/initial_pose/arrays.npz",
+      "size_bytes": 14916,
+      "storage": "local_or_drive",
+      "sha256": "c9db4b5cfc7fa1d3e5c90dfff69f3b178fe67456aeff303816d48408e7c25c0b"
+    },
+    {
+      "path": "intermediate/cpu_demo/prepare/initial_pose/metadata.json",
+      "size_bytes": 2721,
+      "storage": "local_or_drive",
+      "sha256": "1bf342894f0a1b1da259f5b5e16d75f0ba2dfa603f291db661ce990dcb6f8cfd"
+    },
+    {
+      "path": "intermediate/cpu_demo/prepare/mapping.json",
+      "size_bytes": 3702,
+      "storage": "local_or_drive",
+      "sha256": "f524cc55cb183a7c0e373472b67377109a1b7eafa26c002f11d192fc4f7307c5"
+    },
+    {
+      "path": "intermediate/cpu_demo/prepare/mapping.svg",
+      "size_bytes": 3150,
+      "storage": "local_or_drive",
+      "sha256": "7d2aa9999935be1ea1adfb9a04d93e3bb8b26759127d8aa1a41d519c9cc0cec5"
+    },
+    {
+      "path": "intermediate/cpu_demo/prepare/mapping_audit.json",
+      "size_bytes": 7983,
+      "storage": "local_or_drive",
+      "sha256": "7d64eee7d6a33391126071798d613a1956552c77d38b6d4019b9be96ba286aed"
+    },
+    {
+      "path": "intermediate/cpu_demo/prepare/observation/arrays.npz",
+      "size_bytes": 5448,
+      "storage": "local_or_drive",
+      "sha256": "2796685a1750c1ce32b97e865adf020db596bfdc1eba6960cfccb2860982068b"
+    },
+    {
+      "path": "intermediate/cpu_demo/prepare/observation/metadata.json",
+      "size_bytes": 1959,
+      "storage": "local_or_drive",
+      "sha256": "b3488d5cbc9d84f9b7922d85fb0dfecc1a1fcbba14239ac362c7d59ad4703540"
+    },
+    {
+      "path": "intermediate/cpu_demo/prepare/prepare_manifest.json",
+      "size_bytes": 2125,
+      "storage": "local_or_drive",
+      "sha256": "3e7af34715bd272177733630d0b424b0b224a511e59b0e5974dd75b0314faf08"
+    },
+    {
+      "path": "intermediate/cpu_demo/registration.json",
+      "size_bytes": 2186,
+      "storage": "local_or_drive",
+      "sha256": "2fe549257c20e53f69dffbc23c74f533f341ee51af931d033ae2e26669525e80"
+    },
+    {
+      "path": "intermediate/cpu_demo/source.json",
+      "size_bytes": 898,
+      "storage": "local_or_drive",
+      "sha256": "64a3f552f731dc250b7fc79ffb94f4e06a9a7c13724b6b7b2337471d0f652a22"
+    },
+    {
+      "path": "intermediate/cpu_demo/target.json",
+      "size_bytes": 3278,
+      "storage": "local_or_drive",
+      "sha256": "8a1b071c4e16077f07e53a3a7bbf6d013f60304a90202a38f967c4c6b21f163d"
+    },
+    {
+      "path": "intermediate/pilot/candidates.json",
+      "size_bytes": 4651,
+      "storage": "local_or_drive",
+      "sha256": "c90bf100caf18069b56fec0a3f2e8563e109f3649faf532433d3ae5e75e1a90e"
+    },
+    {
+      "path": "intermediate/pilot/mapping.json",
+      "size_bytes": 3676,
+      "storage": "local_or_drive",
+      "sha256": "f8e34b50febbd9661958270f0ff2433985ba2d3815ea81a4650d342d4e20d07a"
+    },
+    {
+      "path": "intermediate/pilot/mapping.svg",
+      "size_bytes": 9926,
+      "storage": "local_or_drive",
+      "sha256": "270b2fdd9ee4f0bf5d8611a7fcba04680314ab33775bdf3d7a52aceb953b590b"
+    },
+    {
+      "path": "intermediate/pilot/mapping_audit.json",
+      "size_bytes": 13006,
+      "storage": "local_or_drive",
+      "sha256": "7a2d189943e54623a7d9c3bc78d287b3d971c246f719ec24db1cc1f374172adb"
+    },
+    {
+      "path": "intermediate/README.md",
+      "size_bytes": 187,
+      "storage": "github",
+      "sha256": "1092dbb9e671eaf7eab8d668a9b1d811065971358a07e539a19de214544e7dd1"
+    },
+    {
+      "path": "logs/baseline.txt",
+      "size_bytes": 109,
+      "storage": "github",
+      "sha256": "489c722aa9c0bf1dfa5951cfde6b2414df2fd3e9dd5f9a65a18fdf27b32fc750"
+    },
+    {
+      "path": "logs/check.txt",
+      "size_bytes": 107,
+      "storage": "github",
+      "sha256": "e88c8ecacf6d49376a1e96d13660533c929a03ced5ef45241be4b557684ac4f1"
+    },
+    {
+      "path": "logs/demo_det.txt",
+      "size_bytes": 2237,
+      "storage": "github",
+      "sha256": "6546afd64fb0c9f2a0ba6e54e9fdb28604c02cf81f2983652dd2c0b68ffe0c8e"
+    },
+    {
+      "path": "logs/demo_map.txt",
+      "size_bytes": 3704,
+      "storage": "github",
+      "sha256": "86bd3d5de73b9b206c8fc144649c2c402ae1f9302cb0732d498f8768a509d5b0"
+    },
+    {
+      "path": "logs/demo_prepare.txt",
+      "size_bytes": 2127,
+      "storage": "github",
+      "sha256": "e891afbeefcce464839030a4ba76d9410a9075029825ad8b63e1a2e30e1a7127"
+    },
+    {
+      "path": "logs/demo_verify.json",
+      "size_bytes": 1107,
+      "storage": "github",
+      "sha256": "cc538e7d7d5a02594c0ed757268c51627571955a70456f4669e279ece43a3935"
+    },
+    {
+      "path": "logs/evaluate.txt",
+      "size_bytes": 1864,
+      "storage": "github",
+      "sha256": "a1d60e41b7870a19a04ea24438a0a24a2f46dc89054310218dbb4ccdd3de6631"
+    },
+    {
+      "path": "logs/export_avian_det.txt",
+      "size_bytes": 615,
+      "storage": "github",
+      "sha256": "77f79e9e66cbdcefd01294bc7ceace947f11324f0b4694aa60ff223a92f24c97"
+    },
+    {
+      "path": "logs/export_deterministic.txt",
+      "size_bytes": 615,
+      "storage": "github",
+      "sha256": "77f79e9e66cbdcefd01294bc7ceace947f11324f0b4694aa60ff223a92f24c97"
+    },
+    {
+      "path": "logs/export_humanoid.txt",
+      "size_bytes": 614,
+      "storage": "github",
+      "sha256": "05364321ad85d766b78409e70090cb2ded20e6ec79e638f02d8c5f5d2cba1ba5"
+    },
+    {
+      "path": "logs/export_quadruped.txt",
+      "size_bytes": 611,
+      "storage": "github",
+      "sha256": "70a0d52b503293b369d6c3a5638dbb249ddce8949c582df8056f1329a1cfe4b0"
+    },
+    {
+      "path": "logs/export_topx02.txt",
+      "size_bytes": 615,
+      "storage": "github",
+      "sha256": "0c8c19d0d05634f1731e01dae1b24f836019f6852722d1038dd2ff3b27f4bde2"
+    },
+    {
+      "path": "logs/extra.log",
+      "size_bytes": 502,
+      "storage": "github",
+      "sha256": "c16665b9129e60bb0c1fa579b82e5286b059a1ff9eeec03955972780666ebe50"
+    },
+    {
+      "path": "logs/feishu_preflight.txt",
+      "size_bytes": 87,
+      "storage": "github",
+      "sha256": "0ba3423b9c5dddc32e4dc592436df6ab689fa71a9637948965b1e752d6b83e5b"
+    },
+    {
+      "path": "logs/feishu_remote.txt",
+      "size_bytes": 738,
+      "storage": "github",
+      "sha256": "5bcef2703ee2a02069504d6c0abbcd1384fe23189387f5c8d65d6e8645a33168"
+    },
+    {
+      "path": "logs/inspect.json",
+      "size_bytes": 4703,
+      "storage": "github",
+      "sha256": "890db7d72125fa70f3755d7ef9630ac0bb2fd53791d9039c561d703087445cf7"
+    },
+    {
+      "path": "logs/legacy02.log",
+      "size_bytes": 1780,
+      "storage": "github",
+      "sha256": "75263895676f9d334c7db1e6caa16a1da6ac8d78a3e0bc2b829859c86c43763c"
+    },
+    {
+      "path": "logs/legacy_before_mask_fix.csv",
+      "size_bytes": 712,
+      "storage": "github",
+      "sha256": "74b757347a3b655376f269dcbb41835c9e31b795d849e718b085ea1da637dd84"
+    },
+    {
+      "path": "logs/manual.json",
+      "size_bytes": 4786,
+      "storage": "github",
+      "sha256": "820f19ae98efa0887c8afa6e6602ea8dddbae5c8c9de8dc74cfe7bdefab4e24a"
+    },
+    {
+      "path": "logs/map.txt",
+      "size_bytes": 3678,
+      "storage": "github",
+      "sha256": "01092f09b8020190594f41a6a5a21614547c641c659a8e8fa78ca13d48df0ebe"
+    },
+    {
+      "path": "logs/patch_check.txt",
+      "size_bytes": 268,
+      "storage": "github",
+      "sha256": "266122597297304bf0afb369c616ae490d6a0eede7aefa2ae03431fc6b7031a0"
+    },
+    {
+      "path": "logs/pilot.txt",
+      "size_bytes": 2084,
+      "storage": "github",
+      "sha256": "029a08ad5b37a5ed11879599f95b37a6bdc63e57ccdfa6928925cd8b75f9b161"
+    },
+    {
+      "path": "logs/smoke.log",
+      "size_bytes": 2037,
+      "storage": "github",
+      "sha256": "6f2692ddd60b45e417231dc84e40e8b34b1bfd32ddc10b6f19356fc6bb1b829e"
+    },
+    {
+      "path": "logs/test01.txt",
+      "size_bytes": 101,
+      "storage": "github",
+      "sha256": "3ef24973b0705ffa138a323688121508a5926453230ff03e9547d9cd9a8043b6"
+    },
+    {
+      "path": "logs/test02.txt",
+      "size_bytes": 101,
+      "storage": "github",
+      "sha256": "60c0b349bfc1ee713266fc1fcff47c9b1ec93ca25681c5dc7774465a8adf0c0f"
+    },
+    {
+      "path": "logs/test03.txt",
+      "size_bytes": 101,
+      "storage": "github",
+      "sha256": "90112d50c1d70c6f189070f207ad7671a1a03c245d491e459c61c034a5ef9fff"
+    },
+    {
+      "path": "logs/topx.txt",
+      "size_bytes": 1635,
+      "storage": "github",
+      "sha256": "39f3114120482a00d787a6a078a280b41f2397ffe565b2fd1d9770c80b63732d"
+    },
+    {
+      "path": "logs/topx02.txt",
+      "size_bytes": 2869,
+      "storage": "github",
+      "sha256": "29a9f8a6acccc52339b9fe28020d813d585846050dbcfc41c10f8aa91637f85b"
+    },
+    {
+      "path": "logs/verify_deterministic.txt",
+      "size_bytes": 1198,
+      "storage": "github",
+      "sha256": "79e33167761a9d06b72de58435bf7f978ffddb1fbc0d58fc40076d5bffb8df95"
+    },
+    {
+      "path": "logs/verify_topx02.txt",
+      "size_bytes": 1353,
+      "storage": "github",
+      "sha256": "4f8f3e2902ccf0bf403e91cd1c4293a5bef3ab5ed4f55edfda0e757d5ebed71b"
+    },
+    {
+      "path": "metrics/backend_smoke.csv",
+      "size_bytes": 1861,
+      "storage": "github",
+      "sha256": "a38c0698e4b3e325dcc0a57a76a30b930bfcbb732fa3cc08cdda48b72d2d7e93"
+    },
+    {
+      "path": "metrics/fk_checks.csv",
+      "size_bytes": 649,
+      "storage": "github",
+      "sha256": "76a288a93bfddb140629c037c7ada80d57f9c30857a3d4b3c6ae000eeb42a021"
+    },
+    {
+      "path": "metrics/invariance_results.csv",
+      "size_bytes": 3592,
+      "storage": "github",
+      "sha256": "6adb64b87c75c5d7f32c3193eeea9eee234f47a0ef19709f47ea813e6234a7d1"
+    },
+    {
+      "path": "metrics/legacy_regression.csv",
+      "size_bytes": 694,
+      "storage": "github",
+      "sha256": "f61cedca691d2569376fcb08ed71253c92d7c01c1deb712138c5f9198dfb6449"
+    },
+    {
+      "path": "metrics/mapping_case_results.csv",
+      "size_bytes": 7082,
+      "storage": "github",
+      "sha256": "e916b5bc93c6519ff11439b61d33ad6111fa3df9242ac57e84389b2dbaad573a"
+    },
+    {
+      "path": "metrics/mapping_edges.csv",
+      "size_bytes": 106407,
+      "storage": "github",
+      "sha256": "756e747afc0506de10cb87df5b0ec72c7890c65194a579be4d15f8db1aaedcc7"
+    },
+    {
+      "path": "metrics/mapping_summary.json",
+      "size_bytes": 15669,
+      "storage": "github",
+      "sha256": "b70abd16b4c636bfd2aa8a490b54428213e6e1409371bfad9b4805ce063ac214"
+    },
+    {
+      "path": "metrics/rejection_cases.csv",
+      "size_bytes": 2063,
+      "storage": "github",
+      "sha256": "13610be82527e6ed874a6ea095918f4f2107fc04d5e2a296ef7bb60849807189"
+    },
+    {
+      "path": "MotionBridge_v0.2.patch",
+      "size_bytes": 298963,
+      "storage": "local_or_drive",
+      "sha256": "0c0fa3688c7b9f99e5df827f35d125d5c626ae7005b363d73ce84b2e3c370951"
+    },
+    {
+      "path": "outputs/avian_det/_blender_job.json",
+      "size_bytes": 653,
+      "storage": "local_or_drive",
+      "sha256": "95ef48efc844941537b16e99d03eefababc0c9b34fc15d60e56f407290045a03"
+    },
+    {
+      "path": "outputs/avian_det/animation.blend",
+      "size_bytes": 1866341,
+      "storage": "local_or_drive",
+      "sha256": "14443eeb7aa8d9eed7b99aa4cf67583aea133826bca914b02597e2da392da9d0"
+    },
+    {
+      "path": "outputs/avian_det/animation.fbx",
+      "size_bytes": 715676,
+      "storage": "local_or_drive",
+      "sha256": "9f14187d888fb355df0d3da4b0a806943c78c632f3700922ac5876ca40c72ee7"
+    },
+    {
+      "path": "outputs/avian_det/animation.glb",
+      "size_bytes": 1096444,
+      "storage": "local_or_drive",
+      "sha256": "ba31cca82b817c04dd0dac01901c38f7c4184a0190f019eb3aed6f63d1696c4d"
+    },
+    {
+      "path": "outputs/avian_det/export_audit.json",
+      "size_bytes": 613,
+      "storage": "local_or_drive",
+      "sha256": "d7a4af7944efffe1135aea577a1b1de9283bf27aec1d8d84fc9702805f114031"
+    },
+    {
+      "path": "outputs/avian_det/motion.npz",
+      "size_bytes": 83268,
+      "storage": "local_or_drive",
+      "sha256": "0ece77907d23fec29becfc8df9601174636130f7570f7f35c6d81a85561e23e6"
+    },
+    {
+      "path": "outputs/avian_det/preview_f000.png",
+      "size_bytes": 110373,
+      "storage": "local_or_drive",
+      "sha256": "a9ee9a729ca43586e5f9b9560d3b8be7efc39d69790c1255b71cb3f8a107547a"
+    },
+    {
+      "path": "outputs/avian_det/preview_f020.png",
+      "size_bytes": 110743,
+      "storage": "local_or_drive",
+      "sha256": "e4fad4ea796e8be7e3d72f47560c5233c7e11b4849c01e5aa03fa5a7b41ade7d"
+    },
+    {
+      "path": "outputs/avian_det/preview_f040.png",
+      "size_bytes": 107834,
+      "storage": "local_or_drive",
+      "sha256": "a09fac52f13cc4374c6772e6178401d62227842d8a92986859798c2788c832c2"
+    },
+    {
+      "path": "outputs/avian_det/preview_f059.png",
+      "size_bytes": 112751,
+      "storage": "local_or_drive",
+      "sha256": "2dab9966571377e7680c52e0a6e6ef714f51cde5adc664650620f6e4d5d88578"
+    },
+    {
+      "path": "outputs/bird_deterministic/_blender_job.json",
+      "size_bytes": 680,
+      "storage": "local_or_drive",
+      "sha256": "26c8351f1b3c426e74bbb7a5959a037beb12a7cfc1dac8e1177060706d210e24"
+    },
+    {
+      "path": "outputs/bird_deterministic/animation.blend",
+      "size_bytes": 1866341,
+      "storage": "local_or_drive",
+      "sha256": "bce489b4d34e6005e611ff2170befe6bc3d6e58610dcb8c998cbd03d3bb90719"
+    },
+    {
+      "path": "outputs/bird_deterministic/animation.fbx",
+      "size_bytes": 715708,
+      "storage": "local_or_drive",
+      "sha256": "890f8ed060b17b8abedef05cffdc1c2281008a7f1cd5d5f4d1420a6e35a0178d"
+    },
+    {
+      "path": "outputs/bird_deterministic/animation.glb",
+      "size_bytes": 1096444,
+      "storage": "local_or_drive",
+      "sha256": "ba31cca82b817c04dd0dac01901c38f7c4184a0190f019eb3aed6f63d1696c4d"
+    },
+    {
+      "path": "outputs/bird_deterministic/export_audit.json",
+      "size_bytes": 613,
+      "storage": "github",
+      "sha256": "d7a4af7944efffe1135aea577a1b1de9283bf27aec1d8d84fc9702805f114031"
+    },
+    {
+      "path": "outputs/bird_deterministic/motion.npz",
+      "size_bytes": 83268,
+      "storage": "local_or_drive",
+      "sha256": "0ece77907d23fec29becfc8df9601174636130f7570f7f35c6d81a85561e23e6"
+    },
+    {
+      "path": "outputs/bird_deterministic/preview_f000.png",
+      "size_bytes": 88121,
+      "storage": "local_or_drive",
+      "sha256": "8801d3e6bbcce89502432803655dab8d2d8bb411d76078b0278a4dd153d48975"
+    },
+    {
+      "path": "outputs/bird_deterministic/preview_f020.png",
+      "size_bytes": 90754,
+      "storage": "local_or_drive",
+      "sha256": "44f3ae0b315a082c21f9941472bed63a75aba51e26c2a457ffeab21a7f7bba50"
+    },
+    {
+      "path": "outputs/bird_deterministic/preview_f040.png",
+      "size_bytes": 85960,
+      "storage": "local_or_drive",
+      "sha256": "478502314d12d7eb27a4a52470c325236e73c3a6322a996d614e6caeb2ca084d"
+    },
+    {
+      "path": "outputs/bird_deterministic/preview_f059.png",
+      "size_bytes": 88388,
+      "storage": "local_or_drive",
+      "sha256": "333ca8f9fdbb755da02c38c156bb572b7f8d2b689f7594f090ff040507ed3d1f"
+    },
+    {
+      "path": "outputs/bird_topx02/_blender_job.json",
+      "size_bytes": 659,
+      "storage": "local_or_drive",
+      "sha256": "74ffc9509b2cdc28a7eda1f7ebc907a8f62c8b9b6bfda772137334ac34eb6345"
+    },
+    {
+      "path": "outputs/bird_topx02/animation.blend",
+      "size_bytes": 1866341,
+      "storage": "local_or_drive",
+      "sha256": "b8dd1204b9c29ca1124bfee2a5335ec8e537893fbce76b5653139939d3c714c1"
+    },
+    {
+      "path": "outputs/bird_topx02/animation.fbx",
+      "size_bytes": 766636,
+      "storage": "local_or_drive",
+      "sha256": "8dd8e18fed2c2bbfe0744a91a648e5b1e6434658c9abba69da0444117c390392"
+    },
+    {
+      "path": "outputs/bird_topx02/animation.glb",
+      "size_bytes": 1146200,
+      "storage": "local_or_drive",
+      "sha256": "5288a1676e41e06db2c855e80f35dbd8798d9dbfdaf6a9f4afc61991a3c1abb4"
+    },
+    {
+      "path": "outputs/bird_topx02/export_audit.json",
+      "size_bytes": 613,
+      "storage": "github",
+      "sha256": "53018b0d1c297fafb51cd996b0ed9bbe6b812dec3bfbff1866b93e03025c4780"
+    },
+    {
+      "path": "outputs/bird_topx02/motion.npz",
+      "size_bytes": 319997,
+      "storage": "local_or_drive",
+      "sha256": "dfa5a64d00fb2e97855314809bdb8940e8d710aaf2d5913315e48b79ce1f7208"
+    },
+    {
+      "path": "outputs/bird_topx02/preview_f000.png",
+      "size_bytes": 88581,
+      "storage": "local_or_drive",
+      "sha256": "a3827cdf4e11bf4cd0fb663835d421485b54b422949c06712c129ae2563406e3"
+    },
+    {
+      "path": "outputs/bird_topx02/preview_f020.png",
+      "size_bytes": 90730,
+      "storage": "github",
+      "sha256": "1e12cd35853dc548fb50bbd7a8ce1a3b50fa13fe07405a3e16822a4ea05e5bc5"
+    },
+    {
+      "path": "outputs/bird_topx02/preview_f040.png",
+      "size_bytes": 85235,
+      "storage": "local_or_drive",
+      "sha256": "00b0e8ac6d129dd852291ad04c738d863ce9804ff8dbd87d5084084d0750174c"
+    },
+    {
+      "path": "outputs/bird_topx02/preview_f059.png",
+      "size_bytes": 88034,
+      "storage": "local_or_drive",
+      "sha256": "b6bba447ba30e8b362909e5b36fe76a1f29633a8df493b2449fc5dff29c04be8"
+    },
+    {
+      "path": "outputs/humanoid/_blender_job.json",
+      "size_bytes": 717,
+      "storage": "local_or_drive",
+      "sha256": "1b37c70693f2e4e812050e8ffd3f34a40f875353e24337d05a400631ca1f53de"
+    },
+    {
+      "path": "outputs/humanoid/animation.blend",
+      "size_bytes": 7394986,
+      "storage": "local_or_drive",
+      "sha256": "9b32491fbed008a2b2385d030959515ccfe61db85e2ea597909f782263187d1c"
+    },
+    {
+      "path": "outputs/humanoid/animation.fbx",
+      "size_bytes": 2133388,
+      "storage": "local_or_drive",
+      "sha256": "e0b8b604137e13a24f9b2f1d1b86088a11a2a51bfc3f1d74b9ad62edf21abe96"
+    },
+    {
+      "path": "outputs/humanoid/animation.glb",
+      "size_bytes": 1827288,
+      "storage": "local_or_drive",
+      "sha256": "5446fde2df17dce123e3a4bfc56cd796c2a1a700120d15be60e1839f1bc6a0c0"
+    },
+    {
+      "path": "outputs/humanoid/export_audit.json",
+      "size_bytes": 612,
+      "storage": "github",
+      "sha256": "a9cc4d4929c9b50822d11a4c085392a331cfe96d21e73aa7104bfef16b3911e0"
+    },
+    {
+      "path": "outputs/humanoid/motion.npz",
+      "size_bytes": 60292,
+      "storage": "local_or_drive",
+      "sha256": "5b7c0ee838eb5f868072edb9c80aeeeeb8526108bc52095b6ce4e6a93e977ba7"
+    },
+    {
+      "path": "outputs/humanoid/preview_f000.png",
+      "size_bytes": 89766,
+      "storage": "local_or_drive",
+      "sha256": "3bb212960a75577ee3a6e65c4552afd932f285b058b18e5082d0c67dd6b3afa7"
+    },
+    {
+      "path": "outputs/humanoid/preview_f020.png",
+      "size_bytes": 89789,
+      "storage": "local_or_drive",
+      "sha256": "62762428b9a5bcfd4ad8015b985c0e2f4ae09eafe5246c9e895ff1d9653a7284"
+    },
+    {
+      "path": "outputs/humanoid/preview_f040.png",
+      "size_bytes": 89133,
+      "storage": "local_or_drive",
+      "sha256": "ada630fedbf9517e58585b8f0fad79509c451c9b49a7c450af5d6ddea7f14d64"
+    },
+    {
+      "path": "outputs/humanoid/preview_f059.png",
+      "size_bytes": 89726,
+      "storage": "local_or_drive",
+      "sha256": "693be9344f8bda06d98ff113af687ac4667ae2b6d3b9ece362931d7b403ff357"
+    },
+    {
+      "path": "outputs/quadruped/_blender_job.json",
+      "size_bytes": 697,
+      "storage": "local_or_drive",
+      "sha256": "b1a36914d317149014f76aee65eb4d75c526e2c0fba8da8050881f9b78a4195e"
+    },
+    {
+      "path": "outputs/quadruped/animation.blend",
+      "size_bytes": 1097640,
+      "storage": "local_or_drive",
+      "sha256": "c18d39bf1e78e2cbfb3d4d44084abee558099a79fd79e2c4cca2595ea1ec2a04"
+    },
+    {
+      "path": "outputs/quadruped/animation.fbx",
+      "size_bytes": 323676,
+      "storage": "local_or_drive",
+      "sha256": "71fb10fdbc89619d511a6e12b09fb828cb892c878c02d306ad27b2a249b6eb6c"
+    },
+    {
+      "path": "outputs/quadruped/animation.glb",
+      "size_bytes": 108428,
+      "storage": "local_or_drive",
+      "sha256": "e8006bef2629d6ce670a658f4f0ed21fe9a3d5ade822acafc238c6eafe79b823"
+    },
+    {
+      "path": "outputs/quadruped/export_audit.json",
+      "size_bytes": 609,
+      "storage": "github",
+      "sha256": "148138fde92d488e7637cab53f1f5fe660e4627ab90b05f7536aa0d3c5662ad0"
+    },
+    {
+      "path": "outputs/quadruped/motion.npz",
+      "size_bytes": 24698,
+      "storage": "local_or_drive",
+      "sha256": "8ca5871894516ba41f4826c56aa46a7e9faa74936b542416d6d7816d9a89c660"
+    },
+    {
+      "path": "outputs/quadruped/preview_f000.png",
+      "size_bytes": 90198,
+      "storage": "local_or_drive",
+      "sha256": "38665620813544a6c1591298c64691b41d45930b55500e809cf506b9cb774c98"
+    },
+    {
+      "path": "outputs/quadruped/preview_f020.png",
+      "size_bytes": 90663,
+      "storage": "local_or_drive",
+      "sha256": "c51c3ec011b4e88122706dbe27c23d5a181e8e2eacb2d36c0c39afcb6b4876f7"
+    },
+    {
+      "path": "outputs/quadruped/preview_f040.png",
+      "size_bytes": 90114,
+      "storage": "local_or_drive",
+      "sha256": "3abf9101c8e96df1c35e368b138086b9716b704540aff39eb10bbfa00cb729df"
+    },
+    {
+      "path": "outputs/quadruped/preview_f059.png",
+      "size_bytes": 90329,
+      "storage": "local_or_drive",
+      "sha256": "5e2321e0639a5eb175e03997956304178be3ba4fdd4b0cca81f07309cc3778a2"
+    },
+    {
+      "path": "previews/avian.svg",
+      "size_bytes": 9926,
+      "storage": "github",
+      "sha256": "270b2fdd9ee4f0bf5d8611a7fcba04680314ab33775bdf3d7a52aceb953b590b"
+    },
+    {
+      "path": "previews/avian_0.svg",
+      "size_bytes": 2688,
+      "storage": "github",
+      "sha256": "4431680329960162e134e92c04756e2a485e7e3177ca8de3980cb1db6284e9a4"
+    },
+    {
+      "path": "previews/avian_1.svg",
+      "size_bytes": 3150,
+      "storage": "github",
+      "sha256": "7d2aa9999935be1ea1adfb9a04d93e3bb8b26759127d8aa1a41d519c9cc0cec5"
+    },
+    {
+      "path": "previews/avian_2.svg",
+      "size_bytes": 3609,
+      "storage": "github",
+      "sha256": "a370f9d7c1aaf9cff2efb59a77c73693dc5f65d34de592a519c8db49dda3cfbd"
+    },
+    {
+      "path": "previews/avian_3.svg",
+      "size_bytes": 3150,
+      "storage": "github",
+      "sha256": "ceaa97585f3629ad343d672865823f352dc191e46e8ac7736cea953fc11901e6"
+    },
+    {
+      "path": "previews/avian_4.svg",
+      "size_bytes": 4225,
+      "storage": "github",
+      "sha256": "57195178aefefb03b24f6804b63a9afbcdd2a69256532db47d643f3ff1f13003"
+    },
+    {
+      "path": "previews/avian_5.svg",
+      "size_bytes": 4536,
+      "storage": "github",
+      "sha256": "3fa0ab3a9ba3c6feaf8fecfdd10efe421d901d4af9e30da09e57ffbcf7b52c49"
+    },
+    {
+      "path": "previews/duplicate.svg",
+      "size_bytes": 3069,
+      "storage": "github",
+      "sha256": "80096e10c9d03dd898fdef01c5815cc2473bfa379309c0ccdf5488cc6b881186"
+    },
+    {
+      "path": "previews/gapped.svg",
+      "size_bytes": 2770,
+      "storage": "github",
+      "sha256": "d4697c1b3105b923332edf8493e19bde6d0ccf2bccec98a97a4315b261a5fc8a"
+    },
+    {
+      "path": "previews/historic.svg",
+      "size_bytes": 9740,
+      "storage": "github",
+      "sha256": "2ece6d9ec11ff83942d8e396d97225cf207a8337e10af66f3bf646afb1fabce0"
+    },
+    {
+      "path": "previews/humanoid_0.svg",
+      "size_bytes": 4384,
+      "storage": "github",
+      "sha256": "7fa46d82fa840a1f4cfe71e1aef9e6a700056b4710dc025c169065b4777bacca"
+    },
+    {
+      "path": "previews/humanoid_1.svg",
+      "size_bytes": 5148,
+      "storage": "github",
+      "sha256": "c226f59aab1821020835d67ce91a0e80a95e8c0aedebe64bd31993a61910d4ea"
+    },
+    {
+      "path": "previews/humanoid_2.svg",
+      "size_bytes": 5906,
+      "storage": "github",
+      "sha256": "eb5cf2a230eaeeaadc36a6912a864151df0333629db755343a141772f70fe85c"
+    },
+    {
+      "path": "previews/humanoid_3.svg",
+      "size_bytes": 5172,
+      "storage": "github",
+      "sha256": "3f5f2ad794950fdca98b88d5e09aef295ae228fce35d8b1e8faa78389452c0b7"
+    },
+    {
+      "path": "previews/humanoid_4.svg",
+      "size_bytes": 7165,
+      "storage": "github",
+      "sha256": "e7c778eaf9ec57384cd44d0dc3eb3d263f5e6c892eaadae288a105fb470de5bd"
+    },
+    {
+      "path": "previews/humanoid_5.svg",
+      "size_bytes": 7482,
+      "storage": "github",
+      "sha256": "2380172f6552a67a916cf929443b77770c362afd2f149ad0f83911beedd8cf01"
+    },
+    {
+      "path": "previews/quadruped.svg",
+      "size_bytes": 5953,
+      "storage": "github",
+      "sha256": "ff5c7cddce1e845eebc2167085e055dd69031353609aaf3fefe3f5fd85735416"
+    },
+    {
+      "path": "previews/quadruped_0.svg",
+      "size_bytes": 4417,
+      "storage": "github",
+      "sha256": "c70ed556010a95147871798dc3d16f5d43967cafe22ca788bf2f8c9161ad21e7"
+    },
+    {
+      "path": "previews/quadruped_1.svg",
+      "size_bytes": 5187,
+      "storage": "github",
+      "sha256": "5a101bcab650ae43e4b7add52836031d730482320ae94e52722dcc4a8f5c7235"
+    },
+    {
+      "path": "previews/quadruped_2.svg",
+      "size_bytes": 5954,
+      "storage": "github",
+      "sha256": "cf546cb9bba17716be469f1e7e02b592ca327401c0ab56e31b79c88cf6487d05"
+    },
+    {
+      "path": "previews/quadruped_3.svg",
+      "size_bytes": 5187,
+      "storage": "github",
+      "sha256": "f6a2d13be688df3a3a410b9b8865670003aa343c57b8588067f1fc9dd57051fc"
+    },
+    {
+      "path": "previews/quadruped_4.svg",
+      "size_bytes": 7189,
+      "storage": "github",
+      "sha256": "b0465ef0c34b1f05205b5ed0a557605d5f57e9fc57956efa696a9fc880281050"
+    },
+    {
+      "path": "previews/quadruped_5.svg",
+      "size_bytes": 7497,
+      "storage": "github",
+      "sha256": "ec6d0bbd4bb029aa4580306806f913052148a0228102ab9ecedbed1722972643"
+    },
+    {
+      "path": "protocol.md",
+      "size_bytes": 1360,
+      "storage": "github",
+      "sha256": "d5d3ddf9e36be14a9ebe0f4f73ea06fa056eb07a30d1e577741b3ebf7c5fceb0"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 1418,
+      "storage": "github",
+      "sha256": "61f7c56bfe21c7ec7681cb9b7b39b5f9c79bae2974535a82dcb5fb32a8e2c5c0"
+    },
+    {
+      "path": "REPORT_zh.md",
+      "size_bytes": 6853,
+      "storage": "github",
+      "sha256": "4fb0e6b108f2b6af5c43331d7a59981d0f0a936a22ecd4e4185186789c2e8a2b"
+    },
+    {
+      "path": "run.json",
+      "size_bytes": 1526,
+      "storage": "github",
+      "sha256": "0c786652bee7c916f09319df69071dcf5adafeea7e8c38d53fd4d00928f2dfd6"
+    },
+    {
+      "path": "runs/avian/deterministic/backend_dry_run.json",
+      "size_bytes": 702,
+      "storage": "github",
+      "sha256": "741a87cd2c3ac27b675aa097985f352f7e70fe4f5805301e60fa88126b08b56e"
+    },
+    {
+      "path": "runs/avian/deterministic/motion.npz",
+      "size_bytes": 83268,
+      "storage": "local_or_drive",
+      "sha256": "0ece77907d23fec29becfc8df9601174636130f7570f7f35c6d81a85561e23e6"
+    },
+    {
+      "path": "runs/avian/deterministic/result/arrays.npz",
+      "size_bytes": 46621,
+      "storage": "local_or_drive",
+      "sha256": "64eb718e62175a6d84c2f422b74dcce496dadc5298ae957aba7ace13b723435c"
+    },
+    {
+      "path": "runs/avian/deterministic/result/metadata.json",
+      "size_bytes": 61969,
+      "storage": "local_or_drive",
+      "sha256": "15dd40c740c322981e39333eeead7eac6e37fcc3aea452d5d99505b66f7bdb6e"
+    },
+    {
+      "path": "runs/avian/deterministic/run_record.json",
+      "size_bytes": 2357,
+      "storage": "github",
+      "sha256": "bc660401a359fd54f9831d39dee90e27c91068549fe6d072b45fea895e513bc3"
+    },
+    {
+      "path": "runs/avian/deterministic/verify.json",
+      "size_bytes": 1198,
+      "storage": "github",
+      "sha256": "79e33167761a9d06b72de58435bf7f978ffddb1fbc0d58fc40076d5bffb8df95"
+    },
+    {
+      "path": "runs/avian/prep/candidates.json",
+      "size_bytes": 4651,
+      "storage": "github",
+      "sha256": "c90bf100caf18069b56fec0a3f2e8563e109f3649faf532433d3ae5e75e1a90e"
+    },
+    {
+      "path": "runs/avian/prep/condition/arrays.npz",
+      "size_bytes": 26619,
+      "storage": "local_or_drive",
+      "sha256": "e33d7aa251abf2d4d245feb2e239e0bbb6b6e06480d64fdd3cbc700d1e4244e0"
+    },
+    {
+      "path": "runs/avian/prep/condition/metadata.json",
+      "size_bytes": 69472,
+      "storage": "local_or_drive",
+      "sha256": "8db2185b00503c6df7424ae30383ecba58e1b6f31c91c322e76887eb29b4704c"
+    },
+    {
+      "path": "runs/avian/prep/initial_pose/arrays.npz",
+      "size_bytes": 47085,
+      "storage": "local_or_drive",
+      "sha256": "9489b8cf1990fbfaf7bcb550d79d2bd2c3cd09830669a2110e4f12b5af024555"
+    },
+    {
+      "path": "runs/avian/prep/initial_pose/metadata.json",
+      "size_bytes": 60525,
+      "storage": "local_or_drive",
+      "sha256": "ba05d0d3f4943ab0f6fb4afc8a158e7df26b6ac92804c77c270c32aec3bcbf5e"
+    },
+    {
+      "path": "runs/avian/prep/mapping.json",
+      "size_bytes": 3676,
+      "storage": "github",
+      "sha256": "f8e34b50febbd9661958270f0ff2433985ba2d3815ea81a4650d342d4e20d07a"
+    },
+    {
+      "path": "runs/avian/prep/mapping.svg",
+      "size_bytes": 9926,
+      "storage": "github",
+      "sha256": "270b2fdd9ee4f0bf5d8611a7fcba04680314ab33775bdf3d7a52aceb953b590b"
+    },
+    {
+      "path": "runs/avian/prep/mapping_audit.json",
+      "size_bytes": 13006,
+      "storage": "github",
+      "sha256": "7a2d189943e54623a7d9c3bc78d287b3d971c246f719ec24db1cc1f374172adb"
+    },
+    {
+      "path": "runs/avian/prep/observation/arrays.npz",
+      "size_bytes": 4053,
+      "storage": "local_or_drive",
+      "sha256": "52ad3c8f8a27f8ec3d0f132ffb7e2d49e03845c1ec54991b39da8b409016e52e"
+    },
+    {
+      "path": "runs/avian/prep/observation/metadata.json",
+      "size_bytes": 2015,
+      "storage": "local_or_drive",
+      "sha256": "8aa3b6f3bb64b46ed3120109d33050374c5f794aeaa7f4150670c31ad39b7fc2"
+    },
+    {
+      "path": "runs/avian/prep/prepare_manifest.json",
+      "size_bytes": 2082,
+      "storage": "github",
+      "sha256": "7f1aefd8d9d53d6745085d18cd96a7ee38dff8541e3adaa1f9b99e074b0185ba"
+    },
+    {
+      "path": "runs/avian/topx/backend_dry_run.json",
+      "size_bytes": 1631,
+      "storage": "github",
+      "sha256": "c9f02d7a09c5222071ff536557dcf910e4edb2a1386a98e22d1538938496b1ac"
+    },
+    {
+      "path": "runs/avian/topx02/backend_dry_run.json",
+      "size_bytes": 1631,
+      "storage": "github",
+      "sha256": "c9f02d7a09c5222071ff536557dcf910e4edb2a1386a98e22d1538938496b1ac"
+    },
+    {
+      "path": "runs/avian/topx02/motion.npz",
+      "size_bytes": 319997,
+      "storage": "local_or_drive",
+      "sha256": "dfa5a64d00fb2e97855314809bdb8940e8d710aaf2d5913315e48b79ce1f7208"
+    },
+    {
+      "path": "runs/avian/topx02/result/arrays.npz",
+      "size_bytes": 245590,
+      "storage": "local_or_drive",
+      "sha256": "d113c1a2d73a11d452eae1a88227303c45b2557fc227164cee62d36646ac20ef"
+    },
+    {
+      "path": "runs/avian/topx02/result/metadata.json",
+      "size_bytes": 62634,
+      "storage": "local_or_drive",
+      "sha256": "7a0a208e922d233fc348dbbb0e6e6cabfebfe0a8214d621d6b1cd123a199c2cd"
+    },
+    {
+      "path": "runs/avian/topx02/run_record.json",
+      "size_bytes": 2867,
+      "storage": "github",
+      "sha256": "03df0796fe2be1507773fb7f967a1f7d1b1de20e3c2a0568efedbd1e9d34e23e"
+    },
+    {
+      "path": "runs/avian/topx02/verify.json",
+      "size_bytes": 1353,
+      "storage": "github",
+      "sha256": "4f8f3e2902ccf0bf403e91cd1c4293a5bef3ab5ed4f55edfda0e757d5ebed71b"
+    },
+    {
+      "path": "runs/extra/deterministic/backend_dry_run.json",
+      "size_bytes": 607,
+      "storage": "github",
+      "sha256": "674b83edf6a4953a9ebb7d6be9ab51d663c5364fb469ddea8f37a0b8c805679e"
+    },
+    {
+      "path": "runs/extra/deterministic/motion.npz",
+      "size_bytes": 24698,
+      "storage": "local_or_drive",
+      "sha256": "8ca5871894516ba41f4826c56aa46a7e9faa74936b542416d6d7816d9a89c660"
+    },
+    {
+      "path": "runs/extra/deterministic/result/arrays.npz",
+      "size_bytes": 18098,
+      "storage": "local_or_drive",
+      "sha256": "401cecdd40780ffd49522e398821170b5b0b4cf56743ae2f246e2fc6fe4caf5a"
+    },
+    {
+      "path": "runs/extra/deterministic/result/metadata.json",
+      "size_bytes": 30107,
+      "storage": "local_or_drive",
+      "sha256": "4d55775f00dad7e113dd4cdb3b16a371aa4656631ab33c5b92222ab01feb7c15"
+    },
+    {
+      "path": "runs/extra/deterministic/run_record.json",
+      "size_bytes": 2201,
+      "storage": "github",
+      "sha256": "ca68a91cc469f3eb5b9b30c601a3b9473a52774f681d146134ab3a368f7c3dd8"
+    },
+    {
+      "path": "runs/extra/prep/candidates.json",
+      "size_bytes": 9617,
+      "storage": "github",
+      "sha256": "8226341cf45d63874a5461aaa74ac49089d026408ca9bfdd342d5d63c430246d"
+    },
+    {
+      "path": "runs/extra/prep/condition/arrays.npz",
+      "size_bytes": 29643,
+      "storage": "local_or_drive",
+      "sha256": "fd7da142f8931aac0f55d36f59edf604382c2b92fa9faca1119412deea0ae361"
+    },
+    {
+      "path": "runs/extra/prep/condition/metadata.json",
+      "size_bytes": 36686,
+      "storage": "local_or_drive",
+      "sha256": "6d358413ae39248a7c92dfd749547f77f3f1464decbe273b7c60ae27e8ee6ecd"
+    },
+    {
+      "path": "runs/extra/prep/initial_pose/arrays.npz",
+      "size_bytes": 18545,
+      "storage": "local_or_drive",
+      "sha256": "ef02eaf074d0daec0757f51b64267021741950d9849e6a1fc712070750eb39ff"
+    },
+    {
+      "path": "runs/extra/prep/initial_pose/metadata.json",
+      "size_bytes": 28852,
+      "storage": "local_or_drive",
+      "sha256": "320716daa48ba645588a905570001f8ad34a928f162ac09d3bc7cf8b5d25bd6c"
+    },
+    {
+      "path": "runs/extra/prep/mapping.json",
+      "size_bytes": 5989,
+      "storage": "github",
+      "sha256": "423e5d43e7306dfbf8b2ea799db4a8559f919db462ba2529a961bcb433b5db12"
+    },
+    {
+      "path": "runs/extra/prep/mapping.svg",
+      "size_bytes": 6115,
+      "storage": "github",
+      "sha256": "f74d9b59978b63a714ec884511c53d64029d6c604e2e819b98f50d3fe29038bc"
+    },
+    {
+      "path": "runs/extra/prep/mapping_audit.json",
+      "size_bytes": 15175,
+      "storage": "github",
+      "sha256": "354b23388d790f7fda8d9e73501f3b528998bed2f24567d071556b4e77e4d95a"
+    },
+    {
+      "path": "runs/extra/prep/observation/arrays.npz",
+      "size_bytes": 7346,
+      "storage": "local_or_drive",
+      "sha256": "c73a02e32807f325af8f48572e7aa47366f5a84743fab9c3a23470d212b47268"
+    },
+    {
+      "path": "runs/extra/prep/observation/metadata.json",
+      "size_bytes": 2675,
+      "storage": "local_or_drive",
+      "sha256": "0fa3029f7293a250af38864721c26cac2761ef26737b890a808295bfad25cf1f"
+    },
+    {
+      "path": "runs/extra/prep/prepare_manifest.json",
+      "size_bytes": 2645,
+      "storage": "github",
+      "sha256": "9a85374548b9edb0762b868f14cb94e4f7909ec9b811bf2698ecfebcf74a504a"
+    },
+    {
+      "path": "runs/gap/deterministic/backend_dry_run.json",
+      "size_bytes": 615,
+      "storage": "github",
+      "sha256": "ea84200ac5004220c3956764c3bd060237fe6eec98dc587e00703479b1effb52"
+    },
+    {
+      "path": "runs/gap/deterministic/motion.npz",
+      "size_bytes": 83446,
+      "storage": "local_or_drive",
+      "sha256": "ff4525f1fc50a65ee3fdf82d0e14ce9cb35db7451d8b62124331b207b25064da"
+    },
+    {
+      "path": "runs/gap/deterministic/result/arrays.npz",
+      "size_bytes": 46711,
+      "storage": "local_or_drive",
+      "sha256": "3f4ed44ba2c5874656296e626fbe1f0cc50ef714495d6e0d806ab95bd2742a43"
+    },
+    {
+      "path": "runs/gap/deterministic/result/metadata.json",
+      "size_bytes": 61800,
+      "storage": "local_or_drive",
+      "sha256": "e8832a2b1472a25f6cfc6a46b9b1b7e903a8fca6fc63e1a61008184fa02df60b"
+    },
+    {
+      "path": "runs/gap/deterministic/run_record.json",
+      "size_bytes": 2217,
+      "storage": "github",
+      "sha256": "6b178e4d3a9fa7771ab7c5950f7cb1a80484ee15774415e091f05f2694c95bae"
+    },
+    {
+      "path": "runs/gap/deterministic/verify.json",
+      "size_bytes": 1103,
+      "storage": "github",
+      "sha256": "2b977f0f9aa0086b358b70a07570b4dc37f3102ea883dacddd177c29dfd9368f"
+    },
+    {
+      "path": "runs/gap/prep/candidates.json",
+      "size_bytes": 4651,
+      "storage": "github",
+      "sha256": "c90bf100caf18069b56fec0a3f2e8563e109f3649faf532433d3ae5e75e1a90e"
+    },
+    {
+      "path": "runs/gap/prep/condition/arrays.npz",
+      "size_bytes": 25985,
+      "storage": "local_or_drive",
+      "sha256": "37ffa7ab5422184d75b083c13ed8d3d39c4b338ceb62dd49737e69df284e8b7a"
+    },
+    {
+      "path": "runs/gap/prep/condition/metadata.json",
+      "size_bytes": 69443,
+      "storage": "local_or_drive",
+      "sha256": "f6c2c9b01a120028559b7a57903208cab0cf0f17d3406a44827f2c22baee9486"
+    },
+    {
+      "path": "runs/gap/prep/initial_pose/arrays.npz",
+      "size_bytes": 47182,
+      "storage": "local_or_drive",
+      "sha256": "ef117c05a1506634992fbc01a5a2a2b3b76bed7a2aedd8da5e1d469348740783"
+    },
+    {
+      "path": "runs/gap/prep/initial_pose/metadata.json",
+      "size_bytes": 60525,
+      "storage": "local_or_drive",
+      "sha256": "cbe2a42aaa9d05349010b6fee3b13eafb9099b3eed39ce9a6112ac4297a46efb"
+    },
+    {
+      "path": "runs/gap/prep/mapping.json",
+      "size_bytes": 3676,
+      "storage": "github",
+      "sha256": "f8e34b50febbd9661958270f0ff2433985ba2d3815ea81a4650d342d4e20d07a"
+    },
+    {
+      "path": "runs/gap/prep/mapping.svg",
+      "size_bytes": 9926,
+      "storage": "github",
+      "sha256": "270b2fdd9ee4f0bf5d8611a7fcba04680314ab33775bdf3d7a52aceb953b590b"
+    },
+    {
+      "path": "runs/gap/prep/mapping_audit.json",
+      "size_bytes": 13006,
+      "storage": "github",
+      "sha256": "7a2d189943e54623a7d9c3bc78d287b3d971c246f719ec24db1cc1f374172adb"
+    },
+    {
+      "path": "runs/gap/prep/observation/arrays.npz",
+      "size_bytes": 4112,
+      "storage": "local_or_drive",
+      "sha256": "41cd3d6133042d3fac639a6c0ee8dc633e989a1d7f6795a8d98328d4f310ba7b"
+    },
+    {
+      "path": "runs/gap/prep/observation/metadata.json",
+      "size_bytes": 2013,
+      "storage": "local_or_drive",
+      "sha256": "ee24ade97f4c9079e0eba27ea100ade89406b49d11b76922685d33bf99805e2d"
+    },
+    {
+      "path": "runs/gap/prep/prepare_manifest.json",
+      "size_bytes": 2082,
+      "storage": "github",
+      "sha256": "8aa3f788ae51144e2c916cdde39da1f1f4f2f5017db5f900fba44ae04fbe82b1"
+    },
+    {
+      "path": "runs/humanoid/deterministic/backend_dry_run.json",
+      "size_bytes": 702,
+      "storage": "github",
+      "sha256": "ffb6c37acea92bbb20a8f5c7cea3fc1954fe6c09f8bbb8b227d828fd019f1772"
+    },
+    {
+      "path": "runs/humanoid/deterministic/motion.npz",
+      "size_bytes": 60292,
+      "storage": "local_or_drive",
+      "sha256": "5b7c0ee838eb5f868072edb9c80aeeeeb8526108bc52095b6ce4e6a93e977ba7"
+    },
+    {
+      "path": "runs/humanoid/deterministic/result/arrays.npz",
+      "size_bytes": 33922,
+      "storage": "local_or_drive",
+      "sha256": "a0d3c17d61a3af70ecd73ddd5b64983e262ac296cd47ce58ee2722848d1e0713"
+    },
+    {
+      "path": "runs/humanoid/deterministic/result/metadata.json",
+      "size_bytes": 60073,
+      "storage": "local_or_drive",
+      "sha256": "b94385550227fdb3fd4701bb33eafa54538a8e997405cadeceb1ff59e04141c2"
+    },
+    {
+      "path": "runs/humanoid/deterministic/run_record.json",
+      "size_bytes": 2326,
+      "storage": "github",
+      "sha256": "b74acb7b8365360b624e10dbed36a4d22936e82dbdc08b0d988b2ccf8ebd7cb8"
+    },
+    {
+      "path": "runs/humanoid/deterministic/verify.json",
+      "size_bytes": 1207,
+      "storage": "github",
+      "sha256": "fc2de6f96ba1c38c56ce400ea7cd74d5b0bbd580d0f3c4b22dc9bb48e0d23531"
+    },
+    {
+      "path": "runs/humanoid/prep/candidates.json",
+      "size_bytes": 6258,
+      "storage": "github",
+      "sha256": "c73a9310a8445e6e3eca7d3665c92f434379a4284371b32ec952f44edba445fa"
+    },
+    {
+      "path": "runs/humanoid/prep/condition/arrays.npz",
+      "size_bytes": 22868,
+      "storage": "local_or_drive",
+      "sha256": "fc15907be737328c4b6f7a6ca48adfa2a476084a3121127083663ed979c8eb5f"
+    },
+    {
+      "path": "runs/humanoid/prep/condition/metadata.json",
+      "size_bytes": 70096,
+      "storage": "local_or_drive",
+      "sha256": "278ddddd5729b821ccc0d1f446356f7ec984928126dd7ffdd8f96cd8dcfa40f8"
+    },
+    {
+      "path": "runs/humanoid/prep/initial_pose/arrays.npz",
+      "size_bytes": 34382,
+      "storage": "local_or_drive",
+      "sha256": "3264d0ae601dac18ad8ca52c093ab1e7260a30608becd16f9e077e3b47153e8b"
+    },
+    {
+      "path": "runs/humanoid/prep/initial_pose/metadata.json",
+      "size_bytes": 58646,
+      "storage": "local_or_drive",
+      "sha256": "8b460069f0666170ca3f534af0867ef91cb343e934c88983607555b196633e9f"
+    },
+    {
+      "path": "runs/humanoid/prep/mapping.json",
+      "size_bytes": 5878,
+      "storage": "github",
+      "sha256": "ad8df2ce14d7f7a80fd44e326ea48313fc29176dcecf218cc97f887e169ee513"
+    },
+    {
+      "path": "runs/humanoid/prep/mapping.svg",
+      "size_bytes": 9740,
+      "storage": "github",
+      "sha256": "2ece6d9ec11ff83942d8e396d97225cf207a8337e10af66f3bf646afb1fabce0"
+    },
+    {
+      "path": "runs/humanoid/prep/mapping_audit.json",
+      "size_bytes": 15894,
+      "storage": "github",
+      "sha256": "85346f5ac69a2c1983229f79be71166e02ea4af83ac143cd61ffe80593f50ca9"
+    },
+    {
+      "path": "runs/humanoid/prep/observation/arrays.npz",
+      "size_bytes": 20638,
+      "storage": "local_or_drive",
+      "sha256": "ac74a9aafef3246385b705e81c4e5f7beded299f68783799d14276805224159f"
+    },
+    {
+      "path": "runs/humanoid/prep/observation/metadata.json",
+      "size_bytes": 5127,
+      "storage": "local_or_drive",
+      "sha256": "3c43e066a727c92a59cbe1b251cfe78df37013851b3eb0f51a0b56935a0edf55"
+    },
+    {
+      "path": "runs/humanoid/prep/prepare_manifest.json",
+      "size_bytes": 2007,
+      "storage": "github",
+      "sha256": "12d6fcec00b83cdba61d0d206baa650d93a793a25bbea54f31b1ed83108274fd"
+    },
+    {
+      "path": "runs/humanoid/topx/backend_dry_run.json",
+      "size_bytes": 1734,
+      "storage": "github",
+      "sha256": "bb311777336b2c7815e98ae19827fe286ceb5ff9651a3a4ab98782ffb5b2d739"
+    },
+    {
+      "path": "runs/humanoid/topx/motion.npz",
+      "size_bytes": 299845,
+      "storage": "local_or_drive",
+      "sha256": "09dd9e471a7df27a15485390637bd2b83c56b801db620fccd4df5fa281ec11f4"
+    },
+    {
+      "path": "runs/humanoid/topx/result/arrays.npz",
+      "size_bytes": 232409,
+      "storage": "local_or_drive",
+      "sha256": "16617fc4fbdfc94eb2b9859bfa14feb5cbc169dd0eb3873f89ce9cdda1992fc6"
+    },
+    {
+      "path": "runs/humanoid/topx/result/metadata.json",
+      "size_bytes": 60800,
+      "storage": "local_or_drive",
+      "sha256": "2d6110c9b099411518a5a96fef4b054ec3ecc8010e4d2b3066b16edf32862f95"
+    },
+    {
+      "path": "runs/humanoid/topx/run_record.json",
+      "size_bytes": 2894,
+      "storage": "github",
+      "sha256": "db1f5b39fa762e3be670fec6ac9717676191880ca6387f04040c30e95f0411c8"
+    },
+    {
+      "path": "runs/humanoid/topx/verify.json",
+      "size_bytes": 1358,
+      "storage": "github",
+      "sha256": "60552eb9f1ce59dcbab1fcc7bd9d3906cd8a3cccc5aacd2d9c64edac67fbad25"
+    },
+    {
+      "path": "runs/humanoid/topx_dry/backend_dry_run.json",
+      "size_bytes": 1734,
+      "storage": "github",
+      "sha256": "bb311777336b2c7815e98ae19827fe286ceb5ff9651a3a4ab98782ffb5b2d739"
+    },
+    {
+      "path": "runs/humanoid/unimate_dry/backend_dry_run.json",
+      "size_bytes": 1926,
+      "storage": "github",
+      "sha256": "6c28db91daff332b9b5813ec8fd3f607ca0acb402b3212014a62bee457adde8d"
+    },
+    {
+      "path": "runs/left/deterministic/backend_dry_run.json",
+      "size_bytes": 610,
+      "storage": "github",
+      "sha256": "afb72b2cfcbfa476bbddc3bea9c09ac02c6ee673332f8305dea072a774439e80"
+    },
+    {
+      "path": "runs/left/deterministic/motion.npz",
+      "size_bytes": 45605,
+      "storage": "local_or_drive",
+      "sha256": "20f09b83df3238dd37bbc657377021fff8e6eac5b37ab6aa6449fbd6f144257f"
+    },
+    {
+      "path": "runs/left/deterministic/result/arrays.npz",
+      "size_bytes": 26014,
+      "storage": "local_or_drive",
+      "sha256": "d35fd9b41362c5bf85594bd2272e1457926229a16556f3881b8fc9ce06524079"
+    },
+    {
+      "path": "runs/left/deterministic/result/metadata.json",
+      "size_bytes": 61795,
+      "storage": "local_or_drive",
+      "sha256": "26684d47999682211ccbef85637c7f7ee0c092e0920b84023b1e1a429bab03f2"
+    },
+    {
+      "path": "runs/left/deterministic/run_record.json",
+      "size_bytes": 2214,
+      "storage": "github",
+      "sha256": "dfae0e2ab51808e7e5dde2de652a6f2ca5081166d95af6ef9f74d508c5bbe777"
+    },
+    {
+      "path": "runs/left/deterministic/verify.json",
+      "size_bytes": 1102,
+      "storage": "github",
+      "sha256": "8571074a5220bd0648ca94f0e6d17931b7aaf3892c32f441d476e4b4fe043ecf"
+    },
+    {
+      "path": "runs/left/prep/candidates.json",
+      "size_bytes": 4651,
+      "storage": "github",
+      "sha256": "c90bf100caf18069b56fec0a3f2e8563e109f3649faf532433d3ae5e75e1a90e"
+    },
+    {
+      "path": "runs/left/prep/condition/arrays.npz",
+      "size_bytes": 19741,
+      "storage": "local_or_drive",
+      "sha256": "66764f8f53761b9425c482e6336401e8372271a87f3670ffc9501f472b2e52e5"
+    },
+    {
+      "path": "runs/left/prep/condition/metadata.json",
+      "size_bytes": 69439,
+      "storage": "local_or_drive",
+      "sha256": "16cc15b7ec01e2e6c6c817e3025d7930cda3d5f22b8160459baf141a4f548074"
+    },
+    {
+      "path": "runs/left/prep/initial_pose/arrays.npz",
+      "size_bytes": 26478,
+      "storage": "local_or_drive",
+      "sha256": "eafb15c65a4f222d4926dff1e212015ab62ce9a4c6d9b98e4e6b5f10d43179de"
+    },
+    {
+      "path": "runs/left/prep/initial_pose/metadata.json",
+      "size_bytes": 60525,
+      "storage": "local_or_drive",
+      "sha256": "5922c4e2d0c6b8c2d24a6e03cdd2e546100c18a2a38989c70b8fbaa06e4dba84"
+    },
+    {
+      "path": "runs/left/prep/mapping.json",
+      "size_bytes": 3676,
+      "storage": "github",
+      "sha256": "f8e34b50febbd9661958270f0ff2433985ba2d3815ea81a4650d342d4e20d07a"
+    },
+    {
+      "path": "runs/left/prep/mapping.svg",
+      "size_bytes": 9926,
+      "storage": "github",
+      "sha256": "270b2fdd9ee4f0bf5d8611a7fcba04680314ab33775bdf3d7a52aceb953b590b"
+    },
+    {
+      "path": "runs/left/prep/mapping_audit.json",
+      "size_bytes": 13006,
+      "storage": "github",
+      "sha256": "7a2d189943e54623a7d9c3bc78d287b3d971c246f719ec24db1cc1f374172adb"
+    },
+    {
+      "path": "runs/left/prep/observation/arrays.npz",
+      "size_bytes": 2783,
+      "storage": "local_or_drive",
+      "sha256": "a100397b8a371971905a2bf253540c2cb357078eb5ddad0d68dd1563f0892394"
+    },
+    {
+      "path": "runs/left/prep/observation/metadata.json",
+      "size_bytes": 2014,
+      "storage": "local_or_drive",
+      "sha256": "7638a2efe9e70dcec04b3c521108396763afaecaf45177b116d0f59b01944118"
+    },
+    {
+      "path": "runs/left/prep/prepare_manifest.json",
+      "size_bytes": 2080,
+      "storage": "github",
+      "sha256": "a5ae1acb874cfedf141908147300757efea2169971ce5742a64ca1b2e3f5881e"
+    },
+    {
+      "path": "runs/quadruped/deterministic/backend_dry_run.json",
+      "size_bytes": 607,
+      "storage": "github",
+      "sha256": "674b83edf6a4953a9ebb7d6be9ab51d663c5364fb469ddea8f37a0b8c805679e"
+    },
+    {
+      "path": "runs/quadruped/deterministic/motion.npz",
+      "size_bytes": 24698,
+      "storage": "local_or_drive",
+      "sha256": "8ca5871894516ba41f4826c56aa46a7e9faa74936b542416d6d7816d9a89c660"
+    },
+    {
+      "path": "runs/quadruped/deterministic/result/arrays.npz",
+      "size_bytes": 18098,
+      "storage": "local_or_drive",
+      "sha256": "401cecdd40780ffd49522e398821170b5b0b4cf56743ae2f246e2fc6fe4caf5a"
+    },
+    {
+      "path": "runs/quadruped/deterministic/result/metadata.json",
+      "size_bytes": 30111,
+      "storage": "local_or_drive",
+      "sha256": "995646c46f4a37e1817594d018c2b23d142ff1b810345ac244ebc0f928e48dbb"
+    },
+    {
+      "path": "runs/quadruped/deterministic/run_record.json",
+      "size_bytes": 2213,
+      "storage": "github",
+      "sha256": "0ada6f0e3d05a24e480a991ff8cbb6f086299abf5d58f3630fcd39ab53567707"
+    },
+    {
+      "path": "runs/quadruped/deterministic/verify.json",
+      "size_bytes": 1109,
+      "storage": "github",
+      "sha256": "1423ed04d83446038cb15f84503c70e60bdc89d6fb918fdbeaacc6dc6eb3cac0"
+    },
+    {
+      "path": "runs/quadruped/prep/candidates.json",
+      "size_bytes": 9416,
+      "storage": "github",
+      "sha256": "9f4159d7110bed1d698a56dda9b5cafce816547e0a60ffcb4c85c6d6451704aa"
+    },
+    {
+      "path": "runs/quadruped/prep/condition/arrays.npz",
+      "size_bytes": 29643,
+      "storage": "local_or_drive",
+      "sha256": "fd7da142f8931aac0f55d36f59edf604382c2b92fa9faca1119412deea0ae361"
+    },
+    {
+      "path": "runs/quadruped/prep/condition/metadata.json",
+      "size_bytes": 36567,
+      "storage": "local_or_drive",
+      "sha256": "1be67a7fd7ec40f1cb2869cc230b6328265b5ad2e2d161c75109c7c46e9efdd1"
+    },
+    {
+      "path": "runs/quadruped/prep/initial_pose/arrays.npz",
+      "size_bytes": 18545,
+      "storage": "local_or_drive",
+      "sha256": "ef02eaf074d0daec0757f51b64267021741950d9849e6a1fc712070750eb39ff"
+    },
+    {
+      "path": "runs/quadruped/prep/initial_pose/metadata.json",
+      "size_bytes": 28852,
+      "storage": "local_or_drive",
+      "sha256": "c7a69ea34e1ce7239e91549717383fbe0dba84ead57ac02fff2bc17f12c8b54c"
+    },
+    {
+      "path": "runs/quadruped/prep/mapping.json",
+      "size_bytes": 5990,
+      "storage": "github",
+      "sha256": "e2318eb75625fc2109684a4ac2edee4feae67dfb1ed1f5681438222a4e1e1f8b"
+    },
+    {
+      "path": "runs/quadruped/prep/mapping.svg",
+      "size_bytes": 5953,
+      "storage": "github",
+      "sha256": "ff5c7cddce1e845eebc2167085e055dd69031353609aaf3fefe3f5fd85735416"
+    },
+    {
+      "path": "runs/quadruped/prep/mapping_audit.json",
+      "size_bytes": 14865,
+      "storage": "github",
+      "sha256": "0a9838de8b92cbe07ca756791cf7d9649a7ca03e8da071929ba68f830226e769"
+    },
+    {
+      "path": "runs/quadruped/prep/observation/arrays.npz",
+      "size_bytes": 6814,
+      "storage": "local_or_drive",
+      "sha256": "a31bc2c6f8eb98fa3d98ccb669d7c5b5678ab435657bbe63e84103276537f349"
+    },
+    {
+      "path": "runs/quadruped/prep/observation/metadata.json",
+      "size_bytes": 2544,
+      "storage": "local_or_drive",
+      "sha256": "c3c164d503dace4e1b3805d30942ac470d1def07270f66125b4719e0ff741f8a"
+    },
+    {
+      "path": "runs/quadruped/prep/prepare_manifest.json",
+      "size_bytes": 2544,
+      "storage": "github",
+      "sha256": "85529f0af3b273b1da967bf2852c39c9c3075bddc8804ba241344b633bd955f9"
+    },
+    {
+      "path": "runs/right/deterministic/backend_dry_run.json",
+      "size_bytes": 610,
+      "storage": "github",
+      "sha256": "afb72b2cfcbfa476bbddc3bea9c09ac02c6ee673332f8305dea072a774439e80"
+    },
+    {
+      "path": "runs/right/deterministic/motion.npz",
+      "size_bytes": 47104,
+      "storage": "local_or_drive",
+      "sha256": "149f50de7ea18e4df8b2b9c021d8093f0180f7a4f1e05e9d93e4937b284ced33"
+    },
+    {
+      "path": "runs/right/deterministic/result/arrays.npz",
+      "size_bytes": 27064,
+      "storage": "local_or_drive",
+      "sha256": "829349baf73e23035ad2f61ee1ba70cf302f60832be8c481480ad9ee70398a61"
+    },
+    {
+      "path": "runs/right/deterministic/result/metadata.json",
+      "size_bytes": 61798,
+      "storage": "local_or_drive",
+      "sha256": "956e0f415c18f2078f119066c3ededf8afe40c5740e4ce8107aff7ac91902e6c"
+    },
+    {
+      "path": "runs/right/deterministic/run_record.json",
+      "size_bytes": 2219,
+      "storage": "github",
+      "sha256": "309d88b90f0cd9bee7bb668aae1be366fca53baa875c764b9625f4b1141bbd1b"
+    },
+    {
+      "path": "runs/right/deterministic/verify.json",
+      "size_bytes": 1106,
+      "storage": "github",
+      "sha256": "447a3467e0b2d4c6c559376565d5f96d79f2e5cec00d3b16567140f023eaa64b"
+    },
+    {
+      "path": "runs/right/prep/candidates.json",
+      "size_bytes": 4651,
+      "storage": "github",
+      "sha256": "c90bf100caf18069b56fec0a3f2e8563e109f3649faf532433d3ae5e75e1a90e"
+    },
+    {
+      "path": "runs/right/prep/condition/arrays.npz",
+      "size_bytes": 21148,
+      "storage": "local_or_drive",
+      "sha256": "0a83c02e5d303a73b6bc454e98cfa35d0f0c846c7e88b75a9cb6d537328f3dbd"
+    },
+    {
+      "path": "runs/right/prep/condition/metadata.json",
+      "size_bytes": 69440,
+      "storage": "local_or_drive",
+      "sha256": "be290aa5ea9c16f8f54d2696593f908a33c95aff94a5b8959353813481d26cf8"
+    },
+    {
+      "path": "runs/right/prep/initial_pose/arrays.npz",
+      "size_bytes": 27528,
+      "storage": "local_or_drive",
+      "sha256": "c1908d5845191d8fa64d1e140cf161bd1a74087d446881a4efac8d1f051688fa"
+    },
+    {
+      "path": "runs/right/prep/initial_pose/metadata.json",
+      "size_bytes": 60525,
+      "storage": "local_or_drive",
+      "sha256": "c722bfc6a6ea9fc90041cfa5fd2fee837ee07f848b3364f34c950042eaeea886"
+    },
+    {
+      "path": "runs/right/prep/mapping.json",
+      "size_bytes": 3676,
+      "storage": "github",
+      "sha256": "f8e34b50febbd9661958270f0ff2433985ba2d3815ea81a4650d342d4e20d07a"
+    },
+    {
+      "path": "runs/right/prep/mapping.svg",
+      "size_bytes": 9926,
+      "storage": "github",
+      "sha256": "270b2fdd9ee4f0bf5d8611a7fcba04680314ab33775bdf3d7a52aceb953b590b"
+    },
+    {
+      "path": "runs/right/prep/mapping_audit.json",
+      "size_bytes": 13006,
+      "storage": "github",
+      "sha256": "7a2d189943e54623a7d9c3bc78d287b3d971c246f719ec24db1cc1f374172adb"
+    },
+    {
+      "path": "runs/right/prep/observation/arrays.npz",
+      "size_bytes": 2981,
+      "storage": "local_or_drive",
+      "sha256": "431996334008d902999bccc7de5511c5d6b2970bb372cc8ac0ce0704a16a36cf"
+    },
+    {
+      "path": "runs/right/prep/observation/metadata.json",
+      "size_bytes": 2015,
+      "storage": "local_or_drive",
+      "sha256": "b15daf4dbb511852ace7845cb51509ba5a606f30068f959fcfcb98ce60718dbd"
+    },
+    {
+      "path": "runs/right/prep/prepare_manifest.json",
+      "size_bytes": 2083,
+      "storage": "github",
+      "sha256": "dc17aa5ce18923ce9abf7b10feb5bd1162dc5d5ffe621f54e1230a5deb20bc86"
+    },
+    {
+      "path": "scripts/__pycache__/evaluate.cpython-311.pyc",
+      "size_bytes": 29254,
+      "storage": "local_or_drive",
+      "sha256": "63f374391d86a19ba587230d16a6508f561065bdf042bc40445524e21ff9562e"
+    },
+    {
+      "path": "scripts/__pycache__/examples.cpython-311.pyc",
+      "size_bytes": 6867,
+      "storage": "local_or_drive",
+      "sha256": "e729757e4dd23fad5b4e4f628ee496cefb29f692a00572be5db53ccbb43f3a27"
+    },
+    {
+      "path": "scripts/__pycache__/freeze.cpython-311.pyc",
+      "size_bytes": 15313,
+      "storage": "local_or_drive",
+      "sha256": "9b0ed9d57e3c920eaab812337ff84af612fd5984b92f1aeb5a0511c2bd4f1c31"
+    },
+    {
+      "path": "scripts/__pycache__/smoke.cpython-311.pyc",
+      "size_bytes": 10240,
+      "storage": "local_or_drive",
+      "sha256": "39d028ab74dcc02a66435d5b82631b24f7d750d9fb1a3383b33b9048fe499bc6"
+    },
+    {
+      "path": "scripts/check_results.py",
+      "size_bytes": 5135,
+      "storage": "github",
+      "sha256": "99bec641b5f6ccc507a913cea3e7921abc52a163f261cfb391220c501db09dca"
+    },
+    {
+      "path": "scripts/demo.py",
+      "size_bytes": 2163,
+      "storage": "github",
+      "sha256": "a5cfbd27366a027ec2f083e4dadd8bebc5c14e6c4b366eb4e6ef1110b46d4264"
+    },
+    {
+      "path": "scripts/evaluate.py",
+      "size_bytes": 16952,
+      "storage": "github",
+      "sha256": "a7bd61ab693a31585769627ffe97b5375becd9b8bf76cf642c343b9c35c4b849"
+    },
+    {
+      "path": "scripts/examples.py",
+      "size_bytes": 5144,
+      "storage": "github",
+      "sha256": "bd16d0aa2f6632f12c878574adac09794c6d4367acc14b906b9c79c4a7eb2fbf"
+    },
+    {
+      "path": "scripts/freeze.py",
+      "size_bytes": 8720,
+      "storage": "github",
+      "sha256": "bedd097fc641093a9c3d6ebfd0b4ebebe8303b0333b364c2cac5d0f5c27b0e00"
+    },
+    {
+      "path": "scripts/partial.py",
+      "size_bytes": 1939,
+      "storage": "github",
+      "sha256": "1a5efe1b746047e55c786a9380d5fbeb53977450bfc8fd0369af4cd5aee63fca"
+    },
+    {
+      "path": "scripts/smoke.py",
+      "size_bytes": 7135,
+      "storage": "github",
+      "sha256": "ff1cafbf7c8f4ec1de667df5043cf00ebb5f34a0b6f452f117cec37ac60fa375"
+    },
+    {
+      "path": "TASK.md",
+      "size_bytes": 43364,
+      "storage": "github",
+      "sha256": "849c015c03a52b1b636163ce95cf51ab22aa319190f3e6a9eaca09ff279e0c7f"
+    }
+  ],
+  "file_summary": {
+    "total_files": 340,
+    "total_bytes": 31401697,
+    "github_files": 191,
+    "github_bytes": 1068379,
+    "local_only_files": 149,
+    "local_only_bytes": 30333318,
+    "large_github_files": []
+  }
+}
